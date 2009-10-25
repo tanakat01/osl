@@ -14,7 +14,7 @@ static int qsearch(osl::state::SimpleState &s, osl::Move lastMove)
 {
   typedef osl::search::QuiescenceSearch2<osl::eval::PieceEval> qsearch_t;
 
-  osl::state::HashEffectState state(s);
+  osl::state::NumEffectState state(s);
   osl::search::SimpleHashTable table(100000, -16, false);
   osl::search::SearchState2Core::checkmate_t checkmate_searcher;
   osl::search::SearchState2Core core(state, checkmate_searcher);

@@ -6,7 +6,6 @@
  */
 #include "osl/record/csaString.h"
 #include "osl/state/numEffectState.h"
-#include "osl/state/hashEffectState.h"
 
 #ifdef MORE_STATE
 #  include "osl/boardBitEffect.h"
@@ -203,22 +202,7 @@ int main(int argc,char **argv){
   moveCount=0;
   dropCount=0;
   misc::PerfMon timer;
-  if(hashMode){
-    std::cerr << "hashMode" << std::endl;
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    
-    if(directMode){
-      std::cerr << "directMode" << std::endl;
-#ifdef ENABLE_DIRECT_MODE
-      nextMovesDirect<BLACK,HashEffectState,false>(hState,0);
-#endif
-    }
-    else{
-      nextMoves<BLACK,HashEffectState,false>(hState,0);
-    }
-  }
-  else if(effectMode){
+  if(effectMode){
     std::cerr << "effectMode" << std::endl;
     NumEffectState neState(state);
     

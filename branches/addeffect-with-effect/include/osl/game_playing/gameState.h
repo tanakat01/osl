@@ -3,7 +3,7 @@
 #ifndef _GAMESTATE_H
 #define _GAMESTATE_H
 
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/stl/vector.h"
 #include <boost/scoped_ptr.hpp>
 #include <boost/shared_ptr.hpp>

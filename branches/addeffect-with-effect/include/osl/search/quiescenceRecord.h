@@ -4,7 +4,6 @@
 #define _QUIESCENCERECORD_H
 
 #include "osl/search/dualThreatmateState.h"
-#include "osl/checkmate/oracleAges.h"
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
@@ -139,8 +138,6 @@ namespace osl
 #endif
     public:
       DualThreatmateState threatmate;
-      /**  oracle を試した数 */
-      AttackOracleAges attack_oracle, threatmate_oracle;
       QuiescenceRecord()
       {
       }
@@ -148,9 +145,7 @@ namespace osl
        * copy constructor: copy everything except for mutex
        */
       QuiescenceRecord(const QuiescenceRecord& src)
-	: QuiescenceRecordBase(src), threatmate(src.threatmate),
-	  attack_oracle(src.attack_oracle),
-	  threatmate_oracle(src.threatmate_oracle)
+	: QuiescenceRecordBase(src), threatmate(src.threatmate)
       {
       }
       QuiescenceRecord& operator=(const QuiescenceRecord& src)
@@ -160,8 +155,6 @@ namespace osl
 	
 	QuiescenceRecordBase::operator=(src);
 	threatmate = src.threatmate;
-	attack_oracle = src.attack_oracle;
-	threatmate_oracle = src.threatmate_oracle;
 	return *this;
       }
 

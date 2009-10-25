@@ -6,6 +6,9 @@
 #include "osl/checkmate/proofDisproof.h"
 #include "osl/move.h"
 #include "osl/pieceStand.h"
+
+#define NAGAI_DAG_TEST
+
 namespace osl
 {
   namespace checkmate
@@ -13,11 +16,17 @@ namespace osl
     struct DfpnRecordBase
     {
       ProofDisproof proof_disproof;
-      uint64_t solved;		// 手番に否定的に結果が判明したリスト loop は除く
+      /** 手番に否定的に結果が判明したリスト loop は除く */
+      uint64_t solved;		
+#ifdef NAGAI_DAG_TEST
+      /** 合流を引き起こす指手一覧 */
+      uint64_t dag_moves;
+#endif
       Move best_move;
       PieceStand proof_pieces;
       unsigned int node_count, tried_oracle;
-      Move last_move;		// 簡易: 無限ループ回避
+      /** 合流検知+simulation中の簡易 無限ループ回避 */
+      Move last_move;		
       /** solved のmax */
       PieceStand proof_pieces_candidate;
       unsigned int min_pdp;	// solved のmin
@@ -25,10 +34,20 @@ namespace osl
       enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
       ProofPiecesType proof_pieces_set;
       char need_full_width, false_branch;
+#ifdef NAGAI_DAG_TEST
+      bool dag_terminal;
+#endif
 
       DfpnRecordBase() 
-	: solved(0), node_count(0), tried_oracle(0), min_pdp(ProofDisproof::PROOF_MAX),
+	: solved(0),
+#ifdef NAGAI_DAG_TEST
+	  dag_moves(0), 
+#endif
+	  node_count(0), tried_oracle(0), min_pdp(ProofDisproof::PROOF_MAX),
 	  proof_pieces_set(UNSET), need_full_width(false), false_branch(false)
+#ifdef NAGAI_DAG_TEST
+	, dag_terminal(0)
+#endif
       {
       }
     };
@@ -43,6 +62,14 @@ namespace osl
       void setFrom(const DfpnRecordBase& src) 
       {
 	static_cast<DfpnRecordBase*>(this)->operator=(src);
+	node_count = 0;
+	solved = 0;
+	last_to = Position();
+	need_full_width = false_branch = false;
+#ifdef NAGAI_DAG_TEST
+	dag_moves = 0;
+	dag_terminal = false;
+#endif
       }
       unsigned int proof() const { return proof_disproof.proof(); }
       unsigned int disproof() const { return proof_disproof.disproof(); }

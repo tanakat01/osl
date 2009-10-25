@@ -1,7 +1,7 @@
 /* dualDfpn.t.cc
  */
 #include "osl/checkmate/dualDfpn.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
 
@@ -42,7 +42,7 @@ const size_t limit = 400000;
 void DualDfpnTest::testNoCheckmate()
 {
   {
-    HashEffectState state(CsaString(
+    NumEffectState state(CsaString(
 			   "P1 *  *  *  * -OU *  *  *  * \n"
 			   "P2 *  *  *  *  * +GI *  *  * \n"
 			   "P3 *  *  *  *  *  *  *  *  * \n"
@@ -60,7 +60,7 @@ void DualDfpnTest::testNoCheckmate()
     Move check_move = Move::INVALID();
     const PathEncoding path(WHITE, 3);
     const bool win = checker.isWinningState<WHITE>
-      (10, state, state.getHash(), path, check_move);
+      (10, state, HashKey(state), path, check_move);
     CPPUNIT_ASSERT_EQUAL(false, win);
   }
 }
@@ -68,7 +68,7 @@ void DualDfpnTest::testNoCheckmate()
 void DualDfpnTest::testDistance()
 {
   // bug 35
-  SimpleState state=CsaString(
+  NumEffectState state(CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
     "P2 *  *  *  *  *  *  *  *  * \n"
     "P3 *  *  *  *  *  *  * +FU * \n"
@@ -80,8 +80,7 @@ void DualDfpnTest::testDistance()
     "P9 *  * +OU *  *  *  *  *  * \n"
     "P+00KI\n"
     "P-00AL\n"
-    "+\n").getInitialState();
-  HashEffectState hState(state);
+    "+\n").getInitialState());
   DualDfpn checker(limit);
   if (! isShortTest)
     checker.setVerbose();
@@ -89,11 +88,11 @@ void DualDfpnTest::testDistance()
   const int distance = 3;
   const PathEncoding path(BLACK, distance);
   const bool win = checker.isWinningState<BLACK>
-    (10, hState, hState.getHash(), path, check_move);
+    (10, state, HashKey(state), path, check_move);
   CPPUNIT_ASSERT_EQUAL(true, win);
   CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK), check_move);
 
-  CPPUNIT_ASSERT_EQUAL(distance, checker.distance(BLACK, hState.getHash()));
+  CPPUNIT_ASSERT_EQUAL(distance, checker.distance(BLACK, HashKey(state)));
 }
 
 void DualDfpnTest::testPawnCheckmate()
@@ -112,19 +111,19 @@ void DualDfpnTest::testPawnCheckmate()
     "P+00KI\n"
     "P-00AL\n"
     "-\n").getInitialState();
-  HashEffectState hStateNoEscape(stateNoEscape);
+  NumEffectState hStateNoEscape(stateNoEscape);
   const Move last_move = Move(Position(2,3), PAWN, BLACK);
   DualDfpn checker(limit);
   checker.setVerbose(!isShortTest);
   const PathEncoding path(WHITE);
   CPPUNIT_ASSERT_EQUAL(false, 
-		       checker.isLosingState<WHITE>(500, hStateNoEscape, hStateNoEscape.getHash(),
+		       checker.isLosingState<WHITE>(500, hStateNoEscape, HashKey(hStateNoEscape),
 						    path, last_move));
 }
 
 void DualDfpnTest::testPawnCheckmateDefense()
 {
-  HashEffectState state(CsaString(
+  NumEffectState state(CsaString(
     "P1+KA *  * -KI *  *  *  *  * \n"
     "P2 *  *  * -KI *  *  *  *  * \n"
     "P3 * -FU+KY-OU-UM+RY-FU-FU * \n"
@@ -140,7 +139,7 @@ void DualDfpnTest::testPawnCheckmateDefense()
   DualDfpn checker(limit);
   const PathEncoding path(WHITE);
   Move check_move;
-  checker.isWinningState(500, state, state.getHash(),
+  checker.isWinningState(500, state, HashKey(state),
 			 path, check_move);
 // 動かすだけ 途中で攻め方を打ち歩詰めにする王手回避が出現
 }
@@ -165,7 +164,7 @@ void DualDfpnTest::testCheck()
     "+\n").getInitialState();
 
   ApplyMoveOfTurn::doMove(state, Move(Position(9,2),PAWN,BLACK));
-  HashEffectState hState(state);
+  NumEffectState hState(state);
 
   {
     DualDfpn checker(limit);
@@ -174,7 +173,7 @@ void DualDfpnTest::testCheck()
     const PathEncoding path(WHITE);
     // 3 手詰なのですぐに詰めてほしいところ
     const bool win = checker.isWinningState<WHITE>
-      (70, hState, hState.getHash(), path, checkmate_move);
+      (70, hState, HashKey(hState), path, checkmate_move);
     CPPUNIT_ASSERT(win);
     CPPUNIT_ASSERT(! checkmate_move.isPass());
   }
@@ -185,7 +184,7 @@ void DualDfpnTest::testCheck()
     DualDfpn checker(limit);
     checker.setVerbose(!isShortTest);
     const PathEncoding path(BLACK);
-    const bool lose = checker.isLosingState<BLACK>(10, hState, hState.getHash(), path);
+    const bool lose = checker.isLosingState<BLACK>(10, hState, HashKey(hState), path);
     CPPUNIT_ASSERT(lose);
   }
 }
@@ -216,13 +215,13 @@ void DualDfpnTest::testInfty()
 "P+00KY\n"
 "P+00HI\n"
 "-\n").getInitialState();
-  HashEffectState hState(state);
+  NumEffectState hState(state);
   const PathEncoding path(WHITE);
   DualDfpn checker(limit);
   checker.setVerbose(!isShortTest);
   Move checkmate_move = Move::INVALID();
   const bool win = checker.isWinningState<WHITE>
-    (1000, hState, hState.getHash(), path, checkmate_move);
+    (1000, hState, HashKey(hState), path, checkmate_move);
   CPPUNIT_ASSERT(win);
 }
 
@@ -249,11 +248,11 @@ void DualDfpnTest::testInfty2()
 "P-00HI\n"
 "+\n").getInitialState();
   
-  HashEffectState hState((NumEffectState(state)));
+  NumEffectState hState((NumEffectState(state)));
   const PathEncoding path(BLACK);
   DualDfpn checker(limit);
   checker.setVerbose(!isShortTest);
-  const bool lose = checker.isLosingState<BLACK>(100, hState, hState.getHash(), path);
+  const bool lose = checker.isLosingState<BLACK>(100, hState, HashKey(hState), path);
   CPPUNIT_ASSERT(! lose);
 }
 

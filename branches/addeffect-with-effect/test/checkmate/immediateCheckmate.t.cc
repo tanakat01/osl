@@ -1,10 +1,7 @@
 /* immediateCheckmate.t.cc
  */
 #include "osl/checkmate/immediateCheckmate.h"
-#include "osl/checkmate/checkmateSearcher.h"
-#include "osl/checkmate/checkmateSearcher.tcc"
-#include "osl/checkmate/analyzer/checkTableAnalyzer.h"
-#include "osl/checkmate/simpleCheckHashTable.h"
+#include "osl/checkmate/dfpn.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/allMoves.h"
@@ -21,8 +18,6 @@
 #include <fstream>
 
 
-static const int total_node_limit = CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT * 100;
-
 class ImmediateCheckmateTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(ImmediateCheckmateTest);
@@ -36,6 +31,7 @@ class ImmediateCheckmateTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void setUp();
   void testOne();
   void testKing8Info();
   void testCheckmate();
@@ -54,8 +50,6 @@ using namespace osl::state;
 using namespace osl::move_generator;
 using namespace osl::move_action;
 extern bool isShortTest;
-
-typedef CheckmateSearcher<DominanceTable> Searcher;
 
 typedef AllMoves<Store> DoAll;
 
@@ -1204,11 +1198,18 @@ void ImmediateCheckmateTest::testDropShort()
   }
 }
 
-typedef Searcher::table_t table_t;
-table_t btable(BLACK);
-table_t wtable(WHITE);
-Searcher bsearcher(BLACK,btable,total_node_limit);
-Searcher wsearcher(WHITE,wtable,total_node_limit);
+typedef DfpnTable table_t;
+boost::scoped_ptr<table_t> btable, wtable;
+boost::scoped_ptr<Dfpn> bsearcher, wsearcher;
+void ImmediateCheckmateTest::setUp()
+{
+  btable.reset(new DfpnTable(BLACK));
+  wtable.reset(new DfpnTable(WHITE));
+  bsearcher.reset(new Dfpn);
+  wsearcher.reset(new Dfpn);
+  bsearcher->setTable(btable.get());
+  wsearcher->setTable(wtable.get());
+}
 
 void ImmediateCheckmateTest::testCheckmate()
 {
@@ -1230,8 +1231,8 @@ void ImmediateCheckmateTest::testCheckmate()
     Move bestMove;
   
     const PathEncoding path(WHITE);
-    wtable.clear();
-    ProofDisproof pdp=wsearcher.hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
+    wtable->clear();
+    ProofDisproof pdp=wsearcher->hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
     CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
   }
   {
@@ -1254,8 +1255,8 @@ void ImmediateCheckmateTest::testCheckmate()
     Move bestMove;
   
     const PathEncoding path(WHITE);
-    wtable.clear();
-    ProofDisproof pdp=wsearcher.hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
+    wtable->clear();
+    ProofDisproof pdp=wsearcher->hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
     CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
   }
   
@@ -1284,12 +1285,12 @@ static void level1(const NumEffectState &state_org)
 	  ProofDisproof pdp;
 	  const PathEncoding path(pl);
 	  if(pl==BLACK){
-	    btable.clear();
-	    pdp=bsearcher.hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
+	    btable->clear();
+	    pdp=bsearcher->hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
 	  }
 	  else{
-	    wtable.clear();
-	    pdp=wsearcher.hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
+	    wtable->clear();
+	    pdp=wsearcher->hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
 	  }
 	  CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
 	}
@@ -1360,8 +1361,6 @@ static void testFile(std::string filename)
 }
 void ImmediateCheckmateTest::testFiles()
 {
-	bsearcher.setVerbose(false);
-	wsearcher.setVerbose(false);
   std::ifstream ifs(OslConfig::testFile("kisenCheckProblems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;

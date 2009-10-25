@@ -5,6 +5,7 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
+#include "osl/hash/hashKey.h"
 #include "osl/sennichite.h"
 
 #include <cppunit/TestCase.h>
@@ -150,7 +151,7 @@ void HistoryToTableTest::testDominance()
   
   {
     // black have more pawn
-    HashEffectState dominance_state(CsaString(
+    NumEffectState dominance_state(CsaString(
 				      "P1-KY *  *  *  *  *  * +NY * \n"
 				      "P2 * -OU-KI-KI *  *  *  * +RY\n"
 				      "P3 * -GI-KE+KI *  *  *  * +HI\n"
@@ -163,7 +164,7 @@ void HistoryToTableTest::testDominance()
 				      "P-00FU00FU00FU00FU00FU00GI00KA\n"
 				      "P+00FU00KI\n"
 				      "+\n").getInitialState());
-    const SimpleHashRecord *record = table.find(dominance_state.getHash());
+    const SimpleHashRecord *record = table.find(HashKey(dominance_state));
     CPPUNIT_ASSERT(record);
     CPPUNIT_ASSERT(record->hasLowerBound(limit));
     CPPUNIT_ASSERT(record->hasUpperBound(limit));
@@ -173,7 +174,7 @@ void HistoryToTableTest::testDominance()
 
   {
     // white have more gold
-    HashEffectState dominance_state(CsaString(
+    NumEffectState dominance_state(CsaString(
 				      "P1-KY *  *  *  *  *  * +NY * \n"
 				      "P2 * -OU-KI-KI *  *  *  * +RY\n"
 				      "P3 * -GI-KE+KI *  *  *  * +HI\n"
@@ -185,7 +186,7 @@ void HistoryToTableTest::testDominance()
 				      "P9+OU+KE *  *  *  *  * +KE * \n"
 				      "P-00FU00FU00FU00FU00FU00FU00KI00GI00KA\n"
 				      "+\n").getInitialState());
-    const SimpleHashRecord *record = table.find(dominance_state.getHash());
+    const SimpleHashRecord *record = table.find(HashKey(dominance_state));
     CPPUNIT_ASSERT(record);
     CPPUNIT_ASSERT(record->hasLowerBound(limit));
     CPPUNIT_ASSERT(record->hasUpperBound(limit));

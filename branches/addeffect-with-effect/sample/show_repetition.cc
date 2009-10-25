@@ -15,23 +15,23 @@ using namespace osl;
 
 void processRecord(osl::vector<Move> const& moves)
 {
-  HashEffectState state((SimpleState(HIRATE)));
+  NumEffectState state((SimpleState(HIRATE)));
   RepetitionCounter counter(state);
   for (size_t i=0; i<moves.size (); ++i)
   {
     std::cout << i+1 << " " << record::csa::show(moves[i]) << std::endl;
     std::cout << counter.isSennichite(state, moves[i]) << std::endl;
     std::cout << "(" 
-	      << counter.isAlmostSennichite(state.getHash().newHashWithMove(moves[i]))
+	      << counter.isAlmostSennichite(HashKey(state).newHashWithMove(moves[i]))
 	      << ")\n";
     ApplyMoveOfTurn::doMove(state, moves[i]);
     counter.push(state);
-    const int times = counter.countRepetition(state.getHash());
+    const int times = counter.countRepetition(HashKey(state));
     if (times > 1)
     {
       std::cout << times
 		<< "-times, first appeared at "
-		<< counter.getFirstMove(state.getHash())
+		<< counter.getFirstMove(HashKey(state))
 		<< " check " << counter.checkCount(BLACK) 
 		<< " " << counter.checkCount(WHITE)
 		<< "\n";

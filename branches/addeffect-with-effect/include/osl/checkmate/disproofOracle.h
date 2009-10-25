@@ -3,8 +3,8 @@
 #ifndef _DISPROOFORACLE_H
 #define _DISPROOFORACLE_H
 
-#include "osl/checkmate/checkHashRecord.h"
-#include "osl/checkmate/checkAssert.h"
+#include "checkHashRecord.h"
+#include "checkAssert.h"
 #include "osl/pathEncoding.h"
 
 #include <cstddef>

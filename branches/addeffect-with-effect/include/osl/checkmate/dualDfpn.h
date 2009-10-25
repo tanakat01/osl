@@ -6,14 +6,17 @@
 #include "osl/hash/hashKey.h"
 #include "osl/pathEncoding.h"
 #include "osl/container/moveStack.h"
+#include <boost/cstdint.hpp>
 #include <boost/shared_ptr.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <cstddef>
+#include <limits>
 namespace osl
 {
   class RepetitionCounter;
   namespace checkmate
   {
+    class DfpnTable;
     class DualDfpn
     {
       struct Shared;
@@ -22,7 +25,7 @@ namespace osl
       boost::shared_ptr<Shared> shared;
       boost::scoped_ptr<Local> local;
     public:
-      explicit DualDfpn(size_t limit=(size_t)-1);
+      explicit DualDfpn(uint64_t ignored=std::numeric_limits<uint64_t>::max());
       DualDfpn(const DualDfpn& src);
       ~DualDfpn();
 
@@ -53,6 +56,7 @@ namespace osl
       void writeRootHistory(const RepetitionCounter& counter,
 			    const MoveStack& moves,
 			    const SimpleState& state, Player attack);
+      const DfpnTable& table(Player) const;
     private:
       void updateBlockingVerify();
     };

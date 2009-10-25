@@ -62,6 +62,12 @@ void HashKeyTest::testFiles(){
     for (size_t i=0;i<moves.size();i++)
     {
       const HashKey next = key.newHashWithMove(moves[i]);
+      {
+	HashKey copy = key;
+	copy = copy.newMakeMove(moves[i]);
+	CPPUNIT_ASSERT_EQUAL(copy, next);
+	CPPUNIT_ASSERT_EQUAL(copy.newUnmakeMove(moves[i]), key);
+      }
 
       key = key.newHashWithMove(moves[i]);
       ApplyMoveOfTurn::doMove(state, moves[i]);

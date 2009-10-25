@@ -2,7 +2,7 @@
 #include "osl/search/dominanceCheck.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -66,9 +66,9 @@ void SearchDominanceCheck::testLoseBlack()
     "+1312TO\n";
   CsaString test_record(test_record_str);
   
-  HashEffectState state(test_record.getInitialState());
+  NumEffectState state(test_record.getInitialState());
   const vector<Move>& moves = test_record.getRecord().getMoves();
-  confirmDetectionInLast(state.getHash(), moves, DominanceCheck::LOSE);
+  confirmDetectionInLast(HashKey(state), moves, DominanceCheck::LOSE);
 }
 
 void SearchDominanceCheck::testLoseWhite()
@@ -92,9 +92,9 @@ void SearchDominanceCheck::testLoseWhite()
     "-9798TO\n";
   CsaString test_record(test_record_str);
   
-  HashEffectState state(test_record.getInitialState());
+  NumEffectState state(test_record.getInitialState());
   const vector<Move>& moves = test_record.getRecord().getMoves();
-  confirmDetectionInLast(state.getHash(), moves, DominanceCheck::LOSE);
+  confirmDetectionInLast(HashKey(state), moves, DominanceCheck::LOSE);
 }
 
 void SearchDominanceCheck::testWinWhite()
@@ -118,9 +118,9 @@ void SearchDominanceCheck::testWinWhite()
     "-1211OU\n";
   CsaString test_record(test_record_str);
   
-  HashEffectState state(test_record.getInitialState());
+  NumEffectState state(test_record.getInitialState());
   const vector<Move>& moves = test_record.getRecord().getMoves();
-  confirmDetectionInLast(state.getHash(), moves, DominanceCheck::WIN);
+  confirmDetectionInLast(HashKey(state), moves, DominanceCheck::WIN);
 }
 
 void SearchDominanceCheck::testWinBlack()
@@ -144,9 +144,9 @@ void SearchDominanceCheck::testWinBlack()
     "+9899OU\n";
   CsaString test_record(test_record_str);
   
-  HashEffectState state(test_record.getInitialState());
+  NumEffectState state(test_record.getInitialState());
   const vector<Move>& moves = test_record.getRecord().getMoves();
-  confirmDetectionInLast(state.getHash(), moves, DominanceCheck::WIN);
+  confirmDetectionInLast(HashKey(state), moves, DominanceCheck::WIN);
 }
 
 // ;;; Local Variables:
