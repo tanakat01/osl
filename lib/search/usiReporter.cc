@@ -54,7 +54,7 @@ UsiReporter::rootMove(Move cur, bool allow_frequent_display)
   {
     MilliSeconds now = MilliSeconds::now();
     {
-      LightMutex::scoped_lock lk(usi_root_move_mutex);
+      SCOPED_LOCK(lk, usi_root_move_mutex);
       if ((now - prev).toSeconds() < 0.5)
 	return;
       prev = now;
