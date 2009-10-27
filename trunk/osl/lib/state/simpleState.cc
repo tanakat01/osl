@@ -219,6 +219,10 @@ bool osl::SimpleState::isConsistent(bool show_error) const
     {
       Piece p0=getPieceOf(num0);
       Ptype ptype=p0.ptype();
+#ifdef ALLOW_KING_ABSENCE
+      if (p0.isEmpty() && Piece_Table.getPtypeOf(num0) == KING)
+	continue;
+#endif
       if (p0.number()!=num0) {
 	if (show_error) 
 	  std::cerr << "pieces[" << num0 << "] (" 

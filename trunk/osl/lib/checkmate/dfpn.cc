@@ -398,7 +398,7 @@ struct osl::checkmate::Dfpn::Tree
   }
   bool inCheck(Player P) const
   {
-    return state.hasEffectBy(alt(P), state.getKingPosition(P));
+    return state.inCheck(P);
   }
   const Piece king(Player P) const { return state.getKingPiece(P); }
   void newVisit(Player P, Move move, const HashKey& next_hash)

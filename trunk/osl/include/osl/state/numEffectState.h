@@ -222,6 +222,10 @@ namespace osl
       void recalcPinOpen(Position changed, Direction &lastDir, Player defense)
       {
 	Position target=getKingPosition(defense);
+#ifdef ALLOW_KING_ABSENCE
+	if (target.isPieceStand())
+	  return;
+#endif
 	const Direction longD=Board_Table.getLongDirection<BLACK>(changed,target);
 	if(!isLong(longD) || (lastDir!=UL && longD==lastDir)) return;
 	lastDir=longD;
@@ -600,7 +604,12 @@ namespace osl
       /** Pの玉が王手状態 */
       bool inCheck(Player P) const 
       {
-	return hasEffectBy(alt(P), getKingPosition(P));
+	const Position king = getKingPosition(P);
+#ifdef ALLOW_KING_ABSENCE
+	if (king.isPieceStand())
+	  return false;
+#endif
+	return hasEffectBy(alt(P), king);
       }
       /** 手番の玉が王手状態 */
       bool inCheck() const { return inCheck(getTurn()); }
