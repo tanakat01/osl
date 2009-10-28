@@ -15,6 +15,7 @@ class UsiTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testParse);
   CPPUNIT_TEST(testParseBoardError);
   CPPUNIT_TEST(testParseError);
+  CPPUNIT_TEST(testKingAbsence);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMove();
@@ -23,6 +24,7 @@ public:
   void testParse();
   void testParseBoardError();
   void testParseError();
+  void testKingAbsence();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(UsiTest);
@@ -150,6 +152,14 @@ void UsiTest::testParseError()
   CPPUNIT_ASSERT_THROW(usi::parse("sfen lnsgkgsnl/1r7/3pppppp/9/9/9/PPPPPPP2/1B5R1/LN1GKGSNL w S0Pb3p 1", state), // 0 is invalid
     osl::record::usi::ParseError);
   CPPUNIT_ASSERT_NO_THROW(usi::parse("sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - a", state)); // invalid moves are not respected
+}
+
+void UsiTest::testKingAbsence()
+{
+#ifdef ALLOW_KING_ABSENCE
+  SimpleState state;
+  usi::parse("sfen 3l+R4/1l1g5/2k1n4/1p+p2s3/4+r+B3/1G1s+p4/9/2N2+p3/9 b BGS2NPgs2l13p 1", state);
+#endif
 }
 
 /* ------------------------------------------------------------------------- */
