@@ -346,6 +346,7 @@ struct osl::checkmate::Dfpn::Node : NodeBase
   {
     assert(moves.size());
     assert(record.proof_disproof.isCheckmateSuccess());
+    record.proof_disproof = ProofDisproof::Checkmate(); // prevent backup of NoEscape
     PieceStand result = record.proof_pieces_candidate;
     const Player defender = alt(attack);
     if (! effect_util::UnblockableCheck::isMember(defender, state))
