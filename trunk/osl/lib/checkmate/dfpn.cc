@@ -10,6 +10,7 @@
 #include "osl/checkmate/disproofPieces.h"
 #include "osl/checkmate/oracleAdjust.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
+#include "osl/checkmate/proofTreeDepthDfpn.h"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_generator/addEffect_.h"
 #include "osl/move_action/store.h"
@@ -32,8 +33,6 @@
 #include "osl/oslConfig.h"
 #include <boost/tuple/tuple.hpp>
 #include <boost/tuple/tuple_comparison.hpp>
-#include <boost/ptr_container/ptr_vector.hpp>
-#include <boost/thread/thread.hpp>
 #include <iostream>
 #include <iomanip>
 #include <bitset>
@@ -847,7 +846,8 @@ struct osl::checkmate::Dfpn::CallDefense
 
 
 osl::checkmate::Dfpn::Dfpn()
-  : table(0), tree(new Tree), path_table(new DfpnPathTable), blocking_verify(true), parallel(false)
+  : table(0), tree(new Tree), path_table(new DfpnPathTable), parallel_shared(0),
+    blocking_verify(true)
 {
 }
 osl::checkmate::Dfpn::~Dfpn()
@@ -873,17 +873,18 @@ void osl::checkmate::Dfpn::setIllegal(const HashKey& key, PieceStand white_stand
 const osl::checkmate::ProofDisproof 
 osl::checkmate::
 Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
-		       const PathEncoding& path, size_t limit, Move& best_move, Move last_move)
+		       const PathEncoding& path, size_t limit, Move& best_move, Move last_move,
+		       vector<Move> *pv)
 {
   PieceStand dummy;
-  return hasCheckmateMove(state, key, path, limit, best_move, dummy, last_move);
+  return hasCheckmateMove(state, key, path, limit, best_move, dummy, last_move, pv);
 }
 
 const osl::checkmate::ProofDisproof 
 osl::checkmate::
 Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof_pieces,
-		       Move last_move)
+		       Move last_move, vector<Move> *pv)
 {
   assert(table);
   if (! table)
@@ -911,6 +912,8 @@ Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
   catch (DepthLimitReached&) {
     return ProofDisproof();
   }
+  if (parallel_shared && root.record.proof_disproof.isFinal())
+    parallel_shared->stop_all = true;
   if (root.path_record
       && (std::find(root.path_record->twin_list.begin(), root.path_record->twin_list.end(), path)
 	  != root.path_record->twin_list.end()))
@@ -918,6 +921,11 @@ Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
   best_move = root.record.best_move;
   if (root.record.proof_disproof.isCheckmateSuccess())
     proof_pieces = root.record.proofPieces();
+  // retrieve pv
+  if (pv && root.record.proof_disproof.isCheckmateSuccess()) {
+    ProofTreeDepthDfpn analyzer(*table);
+    analyzer.retrievePV(state, true, *pv);
+  }
   return root.record.proof_disproof;
 }
 
@@ -1165,6 +1173,9 @@ template <osl::Player P>
 void osl::checkmate::
 Dfpn::attack()
 {
+  if (parallel_shared && parallel_shared->stop_all)
+    throw DepthLimitReached();
+  
   assert(! tree->inCheck(alt(P)));
   Node& node = tree->node[tree->depth];
 #if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
@@ -1422,7 +1433,7 @@ Dfpn::attack()
 				   - node.proof_cost[next_i], 
 				   node.threshold.disproof()
 				   - (sum_disproof - node.children[next_i].disproof()));
-    if (parallel)
+    if (parallel_shared)
     {
       DfpnRecord child = node.children[next_i];
       child.proof_disproof = ProofDisproof(child.proof()+1, child.disproof());
@@ -1855,7 +1866,7 @@ Dfpn::defense()
 				   - (sum_proof - node.children[next_i].proof()),
 				   std::min(min_disproof2+disproof_average,
 					    (size_t)node.threshold.disproof()));
-    if (parallel)
+    if (parallel_shared)
     {
       DfpnRecord child = node.children[next_i];
       child.proof_disproof = ProofDisproof(child.proof(), child.disproof()+1);
@@ -1890,6 +1901,66 @@ Dfpn::defense()
       blockingSimulation<P>(next_i, ProofOracle(next.hash_key, next.white_stand));
     }
   }
+}
+
+void osl::checkmate::
+Dfpn::analyze(const PathEncoding& path_src, 
+	      const NumEffectState& src, const vector<Move>& moves) const
+{
+  NumEffectState state(src);
+  HashKey key(state);
+  PathEncoding path(path_src);
+  for (size_t i=0; i<moves.size(); ++i) {
+    if (! state.isAlmostValidMove(moves[i]))
+      break;
+    ApplyMoveOfTurn::doMove(state, moves[i]);
+    key = key.newMakeMove(moves[i]);
+    path.pushMove(moves[i]);
+    std::cerr << i << ' ' << moves[i] << " " << path << "\n";
+
+    DfpnRecord record = table->probe(key, PieceStand(WHITE, state));
+    const DfpnPathRecord *path_record = path_table->probe(key);
+    std::cerr << "  " << record.proof_disproof << ' ' << record.node_count;
+    if (path_record) {
+      std::cerr << " distance " << path_record->distance << " twins";
+      for (SimpleTwinList::const_iterator p=path_record->twin_list.begin();
+	   p!=path_record->twin_list.end(); ++p) {
+	std::cerr << ' ' << *p;
+      }
+    }
+    std::cerr << "\n";
+    MoveVector moves;
+    if (state.getTurn() == table->attack()) {
+      if (state.getTurn() == BLACK)
+	generateCheck<BLACK>(state, moves);
+      else
+	generateCheck<WHITE>(state, moves);
+    }    
+    else {
+      const Position grand_parent_delay_last_to
+	= (record.last_to != state.getKingPosition(state.getTurn())) ? record.last_to : Position();
+      if (state.getTurn() == BLACK)
+	generateEscape<WHITE>(state, true, grand_parent_delay_last_to, moves);
+      else
+	generateEscape<BLACK>(state, true, grand_parent_delay_last_to, moves);
+    }
+    for (size_t j=0; j<moves.size(); ++j) {
+      std::cerr << "    " << moves[j];
+      DfpnRecord child = table->probe(key.newMakeMove(moves[j]), 
+				      PieceStand(WHITE, state).nextStand(WHITE, moves[j]));
+      std::cerr << ' ' << child.proof_disproof << ' ' << child.node_count;
+      const DfpnPathRecord *child_path_record = path_table->probe(key.newMakeMove(moves[j]));
+      if (child_path_record) {
+	std::cerr << " d " << child_path_record->distance << " twins";
+	for (SimpleTwinList::const_iterator p=child_path_record->twin_list.begin();
+	     p!=child_path_record->twin_list.end(); ++p) {
+	  std::cerr << ' ' << *p;
+	}
+      }
+      std::cerr << "\n";
+    }
+  }
+  std::cerr << state;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -2266,144 +2337,6 @@ Dfpn::distance(const HashKey& key) const
   return -1;
 }
 
-/* ------------------------------------------------------------------------- */
-#ifdef OSL_DFPN_SMP
-osl::checkmate::
-DfpnPar::DfpnPar(size_t threads) : num_threads(threads)
-{
-  if (threads == 0)
-    num_threads = OslConfig::numCPUs();
-  workers.reset(new Dfpn[num_threads]);
-  for (size_t i=0; i<num_threads; ++i)
-    workers[i].setParallel(true);
-}
-
-osl::checkmate::
-DfpnPar::~DfpnPar()
-{
-}
-
-void osl::checkmate::
-DfpnPar::setTable(DfpnTable *new_table) 
-{ 
-  table = new_table; 
-  for (size_t i=0; i<num_threads; ++i)
-    workers[i].setTable(table);
-}
-
-const osl::checkmate::ProofDisproof 
-osl::checkmate::
-DfpnPar::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
-			  const PathEncoding& path, size_t limit, Move& best_move,
-			  Move last_move)
-{
-  PieceStand proof;
-  return hasCheckmateMove(state, key, path, limit, best_move, proof, last_move);
-}
-
-struct osl::checkmate::DfpnPar::AttackWorker
-{
-  DfpnPar *parent;
-  int thread_id;
-  
-  AttackWorker(DfpnPar *p, int id) 
-    : parent(p), thread_id(id)
-  {
-  }
-  void operator()() const 
-  {
-    parent->results[thread_id]
-      = parent->workers[thread_id].hasCheckmateMove
-      (*(parent->state), parent->key, parent->path,
-       parent->limit, parent->best_moves[thread_id], parent->proofs[thread_id], parent->last_move);
-  }
-};
-
-const osl::checkmate::ProofDisproof 
-osl::checkmate::
-DfpnPar::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
-			  const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof,
-			  Move last_move)
-{
-  this->state = &state;
-  this->key = key;
-  this->path = path;
-  this->last_move = last_move;
-  this->limit = limit;
-  best_moves.reset(new Move[num_threads]);
-  proofs.reset(new PieceStand[num_threads]);
-  results.reset(new ProofDisproof[num_threads]);
-  boost::ptr_vector<boost::thread> threads;
-  for (size_t i=0; i<num_threads; ++i)
-    threads.push_back(new boost::thread(AttackWorker(this, i)));
-  ProofDisproof ret;
-  unsigned int min_proof = ProofDisproof::PROOF_MAX;
-  for (size_t i=0; i<num_threads; ++i) {
-    threads[i].join();
-    if (results[i].proof() >= min_proof) 
-      continue;
-    ret = results[i];
-    min_proof = ret.proof();
-    best_move = best_moves[i];
-    proof = proofs[i];
-  }   
-  return ret;
-}
-
-struct osl::checkmate::DfpnPar::DefenseWorker
-{
-  DfpnPar *parent;
-  int thread_id;
-  
-  DefenseWorker(DfpnPar *p, int id) 
-    : parent(p), thread_id(id)
-  {
-  }
-  void operator()() const 
-  {
-    parent->results[thread_id]
-      = parent->workers[thread_id].hasEscapeMove
-      (*(parent->state), parent->key, parent->path,
-       parent->limit, parent->last_move);
-  }
-};
-
-const osl::checkmate::ProofDisproof
-osl::checkmate::
-DfpnPar::hasEscapeMove(const NumEffectState& state, 
-		       const HashKey& key, const PathEncoding& path, 
-		       size_t limit, Move last_move)
-{
-  this->state = &state;
-  this->key = key;
-  this->path = path;
-  this->last_move = last_move;
-  this->limit = limit;
-  results.reset(new ProofDisproof[num_threads]);
-  boost::ptr_vector<boost::thread> threads;
-  for (size_t i=0; i<num_threads; ++i)
-    threads.push_back(new boost::thread(DefenseWorker(this, i)));
-  ProofDisproof ret;
-  unsigned int min_disproof = ProofDisproof::DISPROOF_MAX;
-  for (size_t i=0; i<num_threads; ++i) {
-    threads[i].join();
-    if (results[i].disproof() >= min_disproof) 
-      continue;
-    ret = results[i];
-    min_disproof = ret.disproof();
-  }   
-  return ret;
-}
-
-size_t osl::checkmate::
-DfpnPar::nodeCount() const
-{
-  size_t sum = 0;
-  for (size_t i=0; i<num_threads; ++i)
-    sum += workers[i].nodeCount();
-  return sum;
-}
-#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
