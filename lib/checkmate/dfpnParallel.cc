@@ -1,6 +1,7 @@
 /* dfpnParallel.cc
  */
 #include "osl/checkmate/dfpnParallel.h"
+#include "osl/checkmate/proofTreeDepthDfpn.h"
 #include <boost/ptr_container/ptr_vector.hpp>
 #include <boost/thread/thread.hpp>
 
@@ -52,7 +53,7 @@ struct osl::checkmate::DfpnParallel::AttackWorker
     WorkerData& work = parent->worker_data[thread_id];
     work.result = parent->workers[thread_id].hasCheckmateMove
       (*(parent->state), parent->key, parent->path,
-       parent->limit, work.best_move, work.proof, parent->last_move, &work.pv);
+       parent->limit, work.best_move, work.proof, parent->last_move);
   }
 };
 
@@ -82,8 +83,10 @@ DfpnParallel::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
     min_proof = ret.proof();
     best_move = worker_data[i].best_move;
     proof = worker_data[i].proof;
-    if (pv)
-      *pv = worker_data[i].pv;
+  }
+  if (pv && ret.isCheckmateSuccess()) {
+    ProofTreeDepthDfpn analyzer(*table);
+    analyzer.retrievePV(state, true, *pv);
   }
   return ret;
 }

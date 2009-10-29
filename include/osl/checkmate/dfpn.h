@@ -45,6 +45,7 @@ namespace osl
       const DfpnRecord probe(const HashKey& key, PieceStand white) const;
       template <Player Attack>
       const DfpnRecord findProofOracle(const HashKey& key, PieceStand white, Move last_move=Move()) const;
+      const DfpnRecord findProofOracle(const HashKey& key, PieceStand white, Move last_move=Move()) const;
       template <Player Attack>
       void showProofOracles(const HashKey& key, PieceStand white, Move last_move=Move()) const;
       size_t size() const;

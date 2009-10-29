@@ -27,7 +27,6 @@ namespace osl
 	Move best_move;
 	PieceStand proof;
 	ProofDisproof result;
-	vector<Move> pv;
       };
       boost::scoped_array<WorkerData> worker_data;
       DfpnShared shared;
