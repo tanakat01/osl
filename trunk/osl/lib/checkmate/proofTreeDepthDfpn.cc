@@ -3,8 +3,10 @@
 #include "osl/checkmate/proofTreeDepthDfpn.h"
 #include "osl/checkmate/dfpn.h"
 #include "osl/checkmate/dfpnRecord.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/container/moveVector.h"
 #include "osl/stl/hash_map.h"
+#include "osl/stl/slist.h"
 #include "osl/apply_move/applyMove.h"
 
 /**
@@ -12,12 +14,57 @@
  * -1 は探索中
  */
 struct osl::checkmate::ProofTreeDepthDfpn::Table
-  : public osl::hash_map<HashKey, std::pair<int, Move> >
 {
-  NumEffectState state;
+  boost::scoped_array<NumEffectState> state;
+  typedef osl::hash_map<HashKey, std::pair<int, Move> > map_t;
+  typedef std::pair<const HashKey, std::pair<int, Move> > entry_t;
+  typedef slist<const entry_t*> list_t;
+  typedef hash_map<SignatureKey, list_t> index_t;
+  map_t depth_table;
+  index_t depth_index;
   const DfpnTable& table;
-  Table(const DfpnTable& t) : table(t)
+  Table(const DfpnTable& t) : state(new NumEffectState[Dfpn::MaxDepth]), table(t)
   {
+  }
+  void store(const HashKey& key, int depth, Move best_move=Move()) 
+  {
+    depth_table[key] = std::make_pair(depth, best_move);
+    const entry_t& e = *depth_table.find(key);
+    depth_index[key.getSignatureKey()].push_front(&e);
+  }
+  bool find(const HashKey& key, int& depth, Move& best_move) const
+  {
+    map_t::const_iterator p=depth_table.find(key);
+    if (p == depth_table.end())
+      return false;
+    depth = p->second.first;
+    best_move = p->second.second;
+    return true;
+  }
+  bool expectMoreDepth(Player attack, const HashKey& key, int depth) const
+  {
+    index_t::const_iterator p=depth_index.find(key.getSignatureKey());
+    if (p == depth_index.end())
+      return true;
+    const list_t& l = p->second;
+    for (list_t::const_iterator q=l.begin(); q!=l.end(); ++q) {
+      assert((*q)->first.getSignatureKey() == key.getSignatureKey());
+      if (attack == BLACK) {
+	if ((*q)->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
+	  if ((*q)->second.first >= depth)
+	    return true;
+	} else if ((*q)->second.first < depth)
+	  return false;
+      }
+      else {
+	if ((*q)->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
+	  if ((*q)->second.first < depth)
+	    return false;
+	} else if ((*q)->second.first >= depth)
+	  return true;
+      }	
+    }
+    return true;
   }
 };
 
@@ -36,7 +83,7 @@ int osl::checkmate::
 ProofTreeDepthDfpn::depth(const HashKey& key, const NumEffectState& state, bool is_or_node) const
 {
   Move dummy;
-  table->state = state;
+  table->state[0] = state;
   return (is_or_node ? orNode(key, dummy) : andNode(key, dummy));
 }
 
@@ -45,8 +92,8 @@ ProofTreeDepthDfpn::retrievePV
 (const state::NumEffectState& src, bool is_or_node,
  vector<Move>& pv) const
 {
-  table->state = src;
-  HashKey key(table->state);
+  table->state[0] = src;
+  HashKey key(table->state[0]);
   pv.clear();
   for (int i=0; i<Dfpn::MaxDepth; ++i) {
     Move next;
@@ -59,7 +106,7 @@ ProofTreeDepthDfpn::retrievePV
     if (! next.isNormal())
       return;
     pv.push_back(next);
-    ApplyMoveOfTurn::doMove(table->state, next);
+    ApplyMoveOfTurn::doMove(table->state[0], next);
     key = key.newMakeMove(next);
   }
 }
@@ -67,98 +114,87 @@ ProofTreeDepthDfpn::retrievePV
 int osl::checkmate::
 ProofTreeDepthDfpn::orNode(const HashKey& key, Move& best_move, int height) const
 {
-  assert(key == HashKey(table->state));  
+  assert(key == HashKey(table->state[height]));  
   best_move = Move();
-  const PieceStand white_stand = PieceStand(WHITE, table->state);
+  if (height >= Dfpn::MaxDepth)
+    return -1;
+  const PieceStand white_stand = PieceStand(WHITE, table->state[height]);
   DfpnRecord record = table->table.probe(key, white_stand);
   if (! record.proof_disproof.isCheckmateSuccess()) {
-    // todo test immediate checkmate
-    best_move = Move();
+    // test ImmediateCheckmate
+    FixedDepthSearcher fixed_searcher(table->state[height]);
+    ProofDisproof pdp = fixed_searcher.hasCheckmateMoveOfTurn(2, best_move);
+    if (pdp.isCheckmateSuccess())
+      table->store(key, 1, best_move);
+    else
+      table->store(key, 1, Move()); // XXX
     return 1;
   }
-  const Table::const_iterator p = table->find(key);
-  if (p != table->end()) {
-    best_move = p->second.second;
-    return p->second.first;
+  {
+    int recorded;
+    if (table->find(key, recorded, best_move)) 
+      return recorded;
   }
-  (*table)[key] = std::make_pair(-1, Move());
+  table->store(key, -1, Move());
 
   if (! record.best_move.isNormal())
   {
     // XXX // ImmediateCheckmate
-    (*table)[key] = std::make_pair(1, Move());
-    return 1;
+    table->store(key, 1, Move());
   }
-  boost::scoped_ptr<MoveVector> moves(new MoveVector);
-  if (table->state.getTurn() == BLACK)
-    Dfpn::generateCheck<BLACK>(table->state, *moves);
-  else
-    Dfpn::generateCheck<WHITE>(table->state, *moves);
 
-  // try best_move first
-  {
-    MoveVector::iterator p = std::find(moves->begin(), moves->end(), record.best_move);
-    if (p == moves->end())
-      return -1; // 不整合
-    std::swap(*moves->begin(), *p);
-  }
-  boost::scoped_ptr<NumEffectState> backup(new NumEffectState);
-  for (size_t i=0; i<moves->size(); ++i)
-  {
-    const HashKey new_key = key.newHashWithMove((*moves)[i]);
-    const PieceStand next_white_stand = (table->state.getTurn() == WHITE) 
-      ? white_stand.nextStand(WHITE, (*moves)[i]) : white_stand;
-    DfpnRecord new_record = table->table.probe(new_key, next_white_stand);
-    if (! new_record.proof_disproof.isCheckmateSuccess() && new_record.node_count > 1)
-      continue;
-    *backup = table->state;
-    ApplyMoveOfTurn::doMove(table->state, (*moves)[i]);
+  const HashKey new_key = key.newHashWithMove(record.best_move);
+  const PieceStand next_white_stand = (table->state[height].getTurn() == WHITE) 
+    ? white_stand.nextStand(WHITE, record.best_move) : white_stand;
+  DfpnRecord new_record = table->table.probe(new_key, next_white_stand);
+  if (! new_record.proof_disproof.isCheckmateSuccess())
+    new_record = table->table.findProofOracle(new_key, next_white_stand, record.best_move);
+  if (new_record.proof_disproof.isCheckmateSuccess()) {
+    table->state[height+1] = table->state[height];
+    ApplyMoveOfTurn::doMove(table->state[height+1], record.best_move);
     Move dummy;
     const int depth = andNode(new_key, dummy, height+1);
-    table->state = *backup;
     if (depth >= 0)
     {
-      best_move = (*moves)[i];
-      (*table)[key] = std::make_pair(depth+1, best_move);
+      best_move = record.best_move;
+      table->store(key, depth+1, best_move);
       return depth+1;
     }
   }
-  if (! moves->empty())
-    return -1;			// ループ迷いこみ
-
-  (*table)[key] = std::make_pair(0, Move());
-  return 0;	// or node で指手がなくて詰 => 逃げてない
+  return 0;
 }
 
 int osl::checkmate::
 ProofTreeDepthDfpn::andNode(const HashKey& key, Move& best_move, int height) const
 {
   best_move = Move();
-  const PieceStand white_stand = PieceStand(WHITE, table->state);
+  if (height >= Dfpn::MaxDepth)
+    return -1;
+  const PieceStand white_stand = PieceStand(WHITE, table->state[height]);
   DfpnRecord record = table->table.probe(key, white_stand);
-  const Table::const_iterator p = table->find(key);
-  if (p != table->end()) {
-    best_move = p->second.second;
-    return p->second.first;
+  {
+    int recorded;
+    if (table->find(key, recorded, best_move)) 
+      return recorded;
   }
-  (*table)[key] = std::make_pair(-1, Move());
+  table->store(key, -1, Move());
 
   int result = 0;	// and node で指手がなくて詰 => 逃げられない
   boost::scoped_ptr<MoveVector> moves(new MoveVector);
-  if (table->state.getTurn() == BLACK)
-    Dfpn::generateEscape<WHITE>(table->state, true, Position(), *moves);
+  if (table->state[height].getTurn() == BLACK)
+    Dfpn::generateEscape<WHITE>(table->state[height], true, Position(), *moves);
   else
-    Dfpn::generateEscape<BLACK>(table->state, true, Position(), *moves);
+    Dfpn::generateEscape<BLACK>(table->state[height], true, Position(), *moves);
 
-  boost::scoped_ptr<NumEffectState> backup(new NumEffectState);
   for (size_t i=0; i<moves->size(); ++i)
   {
     const HashKey new_key = key.newHashWithMove((*moves)[i]);
-    *backup = table->state;
-    ApplyMoveOfTurn::doMove(table->state, (*moves)[i]);
+    if (i > 0 && ! table->expectMoreDepth(alt((*moves)[i].player()), new_key, result))
+      continue;
+    table->state[height+1] = table->state[height];
+    ApplyMoveOfTurn::doMove(table->state[height+1], (*moves)[i]);
     Move dummy;
     const int depth = orNode(new_key, dummy, height+1);
-    table->state = *backup;
     if (depth < 0) {
       return depth;		// loop found
     }
@@ -168,7 +204,7 @@ ProofTreeDepthDfpn::andNode(const HashKey& key, Move& best_move, int height) con
     }
   }
   
-  (*table)[key] = std::make_pair(result, best_move);
+  table->store(key, result, best_move);
   return result;
 }
 

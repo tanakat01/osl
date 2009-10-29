@@ -206,10 +206,10 @@ void testWinOrLose(const char *filename,
       for (size_t i=0; i<pv.size(); ++i) {
 	std::cerr << std::setw(4) << std::setfill(' ') << i+1
 		  << ' ' << record::csa::show(pv[i]) << " ";
-	if (i % 4 == 3) 
+	if (i % 6 == 5) 
 	  std::cerr << "\n";
       }
-      if (pv.size() % 4 != 0)
+      if (pv.size() % 6 != 0)
 	  std::cerr << "\n";
     }
     if (debug) {

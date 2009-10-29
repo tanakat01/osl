@@ -441,7 +441,7 @@ struct osl::checkmate::Dfpn::Tree
 	      << " threshold " << node.threshold
 	      << " my_distance " << my_distance << "\n";
     for (size_t i=0; i<node.moves.size(); ++i) {
-      std::cerr << "  " << node.moves[i]
+      std::cerr << "  " << i << " " << node.moves[i]
 		<< " " << node.children[i].proof_disproof
 		<< " " << node.proof_cost[i]
 		<< " " << node.children[i].best_move
@@ -756,6 +756,14 @@ DfpnTable::findProofOracle(const HashKey& key, PieceStand white_stand, Move last
   if (l == 0)
     return DfpnRecord(key.blackStand(), white_stand);
   return l->findProofOracle<Attack>(key, white_stand, last_move);
+}
+const osl::checkmate::DfpnRecord osl::checkmate::
+DfpnTable::findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move) const
+{
+  if (table[0].attack == BLACK)
+    return findProofOracle<BLACK>(key, white_stand, last_move);
+  else
+    return findProofOracle<WHITE>(key, white_stand, last_move);
 }
 
 template <osl::Player Attack>
@@ -1644,33 +1652,35 @@ Dfpn::defense()
 	// ++node_count;
       }
 #endif
+      if (! node.children[i].proof_disproof.isCheckmateFail()) {
+	node.children_path[i] = path_table->probe(new_key);
+	if (node.isLoop(i)) {
+	  node.setLoopDetection();
+	  return;
+	}
+#ifdef GRAND_PARENT_SIMULATION
+	if (grand_parent_simulation && node.children[i].proof_disproof == ProofDisproof(1,1)) {
+	  const Node& gparent = tree->node[tree->depth-2];
+	  size_t gi=std::find(gparent.moves.begin(), gparent.moves.end(), node.moves[i]) - gparent.moves.begin();
+	  if (gi < gparent.moves.size() 
+	      && (
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+		(gparent.record.solved & (1ull<<gi))
+		|| 
+#endif
+		gparent.children[gi].proof_disproof.isCheckmateSuccess())) {
+	    grandParentSimulation<P>(i, gparent, gi);
+	    if (node.children[i].proof_disproof.isCheckmateSuccess())
+	      node.setCheckmateChildInDefense(i);
+	  }
+	}
+#endif
+      }
       if (node.children[i].proof_disproof.isCheckmateFail()) {
 	tree->setNoCheckmateDefense(P, i);
 	table->store(node.hash_key, record);
 	return;
       }      
-      node.children_path[i] = path_table->probe(new_key);
-      if (node.isLoop(i)) {
-	node.setLoopDetection();
-	return;
-      }
-#ifdef GRAND_PARENT_SIMULATION
-      if (grand_parent_simulation && node.children[i].proof_disproof == ProofDisproof(1,1)) {
-	const Node& gparent = tree->node[tree->depth-2];
-	size_t gi=std::find(gparent.moves.begin(), gparent.moves.end(), node.moves[i]) - gparent.moves.begin();
-	if (gi < gparent.moves.size() 
-	    && (
-#ifdef MEMORIZE_SOLVED_IN_BITSET
-	      (gparent.record.solved & (1ull<<gi))
-	      || 
-#endif
-	      gparent.children[gi].proof_disproof.isCheckmateSuccess())) {
-	  grandParentSimulation<P>(i, gparent, gi);
-	  if (node.children[i].proof_disproof.isCheckmateSuccess())
-	    node.setCheckmateChildInDefense(i);
-	}
-      }
-#endif
     }
     if (record.need_full_width==1) {
       record.need_full_width++;
@@ -1733,6 +1743,12 @@ Dfpn::defense()
       }
       size_t disproof = node.children[i].disproof();
       size_t proof = node.children[i].proof();
+      if (node.children[i].proof_disproof.isCheckmateFail()) {
+	// simulation で表を読んだら更新されていた等
+	tree->setNoCheckmateDefense(P, i);
+	table->store(node.hash_key, record);
+	return;
+      }      
       if (node.children_path[i]) {
 	if (node.isLoop(i)) {
 	  node.setLoopDetection();
@@ -1827,8 +1843,10 @@ Dfpn::defense()
     }
     if (min_disproof >= ProofDisproof::DISPROOF_MAX) {
       assert(! record.need_full_width);
+      record.proof_disproof = ProofDisproof(1,1);
       record.need_full_width = 1;
-      continue;
+      table->store(node.hash_key, record);
+      return;
     }
 #ifdef KISHIMOTO_WIDEN_THRESHOLD
     if (loop == 0 && sum_proof >= node.threshold.proof() && sum_proof > IgnoreUpwardProofThreshold)
@@ -1916,10 +1934,10 @@ Dfpn::analyze(const PathEncoding& path_src,
     ApplyMoveOfTurn::doMove(state, moves[i]);
     key = key.newMakeMove(moves[i]);
     path.pushMove(moves[i]);
-    std::cerr << i << ' ' << moves[i] << " " << path << "\n";
-
     DfpnRecord record = table->probe(key, PieceStand(WHITE, state));
     const DfpnPathRecord *path_record = path_table->probe(key);
+    std::cerr << i << ' ' << moves[i] << " " << path
+	      << ' ' << record::csa::show(record.best_move) << "\n";
     std::cerr << "  " << record.proof_disproof << ' ' << record.node_count;
     if (path_record) {
       std::cerr << " distance " << path_record->distance << " twins";
