@@ -1,6 +1,8 @@
 #include "osl/checkmate/dfpn.h"
+#include "osl/checkmate/dfpnParallel.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
+#include "osl/record/csaIOError.h"
 #include "osl/state/numEffectState.h"
 #include "osl/misc/perfmon.h"
 #include "osl/misc/milliSeconds.h"
@@ -12,6 +14,7 @@
 #include <boost/scoped_ptr.hpp>
 #include <string>
 #include <iostream>
+#include <iomanip>
 #include <fstream>
 #include <cstdlib>
 #include <unistd.h>
@@ -32,29 +35,37 @@ int limit = 100000;
 bool blocking_verify = true;
 bool debug = false;
 
-void search(const char *filename);
+template<class DfpnSearch>
+void search(DfpnSearch&, const char *filename);
 void usage(const char *program_name)
 {
-  std::cerr << "usage: " << program_name << " [-v] [-f] [-l limit] csa-files\n";
+  std::cerr << "usage: " << program_name << " [-d] [-v] [-f] [-l limit] [-N] csa-files\n";
 }
 int main(int argc, char **argv)
 {
   const char *program_name = argv[0];
   bool error_flag = false;
+  int parallel = 0;
   extern char *optarg;
   extern int optind;
 
   char c;
-  while ((c = getopt(argc, argv, "fl:Vvh")) != EOF)
+  while ((c = getopt(argc, argv, "dfl:N:vh")) != EOF)
   {
     switch(c)
     {
+    case 'd':	debug = true;
+      break;
     case 'f':	force_attack = true;
       break;
     case 'l':	limit = atoi(optarg);
       break;
+    case 'N':	parallel = atoi(optarg);
+      break;
+#if 0
     case 'V':	blocking_verify = false;
       break;
+#endif
     case 'v':	verbose = true;
       break;
     default:	error_flag = true;
@@ -72,7 +83,21 @@ int main(int argc, char **argv)
   {
     for (int i=0; i<argc; ++i)
     {
-      search(argv[i]);
+      if (parallel) 
+      {
+#ifdef OSL_DFPN_SMP
+	DfpnParallel dfpn(parallel);
+	search(dfpn, argv[i]);
+#else
+	std::cerr << "to use parallel dfpn, try compile with -DOSL_SMP or -DOSL_DFPN_SMP\n";
+	return 1;
+#endif
+      }
+      else 
+      {
+	Dfpn dfpn;
+	search(dfpn, argv[i]);
+      }
       total_cycles = 0;
     }
     std::cerr << "check " << num_checkmate << " nocheckmate " << num_nocheckmate << " escape " << num_escape
@@ -87,20 +112,10 @@ int main(int argc, char **argv)
   }
 }
 
-/**
- * CSA 形式のファイルから stream から1局面(だけを)読む
- */
-void readCsaState(std::istream& is, SimpleState& state)
-{
-  Record rec;
-  record::csa::InputStream irs(is);
-  irs.load(&rec);
-  state = rec.getInitialState();
-}
-
 double real_seconds = 0.0;
 
-void analyzeCheckmate(Dfpn& searcher, const NumEffectState& state, Move checkmate_move)
+template <class DfpnSearch>
+void analyzeCheckmate(DfpnSearch& searcher, const NumEffectState& state, Move checkmate_move)
 {
   NumEffectState new_state = state;
   std::cerr << state << " " << checkmate_move << "\n";
@@ -135,9 +150,12 @@ void analyzeCheckmate(Dfpn& searcher, const NumEffectState& state, Move checkmat
   }
 }
 
+template <class DfpnSearch>
 void testWinOrLose(const char *filename,
-		   Dfpn& searcher,
-		   const SimpleState& sstate, int limit)
+		   DfpnSearch& searcher,
+		   const SimpleState& sstate, int limit,
+		   ProofDisproof& result, Move& best_move,
+		   const vector<Move>& moves)
 {
   const Player P = sstate.getTurn();
   NumEffectState state(sstate);
@@ -149,21 +167,20 @@ void testWinOrLose(const char *filename,
     // 相手から王手がかかっている
     MilliSeconds timer = MilliSeconds::now();
     misc::PerfMon clock;
-    ProofDisproof pdp = searcher.hasEscapeMove(state, HashKey(state), path, limit, Move::PASS(alt(P)));
+    result = searcher.hasEscapeMove(state, HashKey(state), path, limit, Move::PASS(alt(P)));
     total_cycles += clock.stop();
     real_seconds = timer.elapsedSeconds();
 
     if (verbose)
-      std::cerr << pdp << "\n";
-    if (pdp.isCheckmateSuccess()) {
+      std::cerr << result << "\n";
+    if (result.isCheckmateSuccess()) {
       ++num_checkmate;
     }
     else {
-      if (pdp.isCheckmateFail()
-	  /*|| record->findLoop(path, table.getTwinTable())*/)
+      if (result.isCheckmateFail())
 	++num_escape;
       else {
-	assert(! pdp.isFinal());
+	assert(! result.isFinal());
 	++num_unkown;
       }
     }
@@ -171,52 +188,72 @@ void testWinOrLose(const char *filename,
   }
 
   Move checkmate_move;
+  vector<Move> pv;
   MilliSeconds timer = MilliSeconds::now();
   PerfMon clock;
-  const ProofDisproof pdp = searcher.
-    hasCheckmateMove(state, HashKey(state), path, limit, checkmate_move);
+  result = searcher.
+    hasCheckmateMove(state, HashKey(state), path, limit, checkmate_move, Move(), &pv);
   total_cycles += clock.stop();
   real_seconds = timer.elapsedSeconds();
   if (verbose)
-    std::cerr << pdp << "\n";
+    std::cerr << result << "\n";
 
-  if (pdp.isCheckmateSuccess()) {
+  if (result.isCheckmateSuccess()) {
     ++num_checkmate;
-    if (verbose)
+    best_move = checkmate_move;
+    if (verbose) {
       std::cerr << checkmate_move << "\n";
-    if (debug)
-      analyzeCheckmate(searcher, state, checkmate_move);
+      for (size_t i=0; i<pv.size(); ++i) {
+	std::cerr << std::setw(4) << std::setfill(' ') << i+1
+		  << ' ' << record::csa::show(pv[i]) << " ";
+	if (i % 6 == 5) 
+	  std::cerr << "\n";
+      }
+      if (pv.size() % 6 != 0)
+	  std::cerr << "\n";
+    }
+    if (debug) {
+      // analyzeCheckmate(searcher, state, checkmate_move);
+      if (! moves.empty())
+	searcher.analyze(path, state, moves);
+    }
   }
   else {
-    if (pdp.isFinal()
-	/*|| record->findLoop(path, table.getTwinTable())*/)
+    if (result.isFinal())
       ++num_nocheckmate;
     else
       ++num_unkown;
+    if (debug)
+      searcher.analyze(path, state, moves);
   }
 }
 
-void search(const char *filename)
+template <class DfpnSearch>
+void search(DfpnSearch& searcher, const char *filename)
 {
-  std::ifstream is(filename);
-  if (! is) {
+  NumEffectState state;
+  vector<Move> moves;
+  try {
+    CsaFile file(filename);
+    state = file.getInitialState();
+    moves = file.getRecord().getMoves();
+  }
+  catch (CsaIOError&) {
     std::cerr << "\nskipping " << filename << "\n";
     return;
   }
   if (verbose)
     std::cerr << "\nsolving " << filename << "\n";
   
-  Dfpn searcher;
-  searcher.setBlockingVerify(blocking_verify);
-  SimpleState state;
-  readCsaState(is, state);
-  NumEffectState nstate(state);
+  // searcher.setBlockingVerify(blocking_verify);
   const bool attack = force_attack
     || state.getKingPosition(state.getTurn()).isPieceStand()
-    || ! nstate.inCheck(state.getTurn());
+    || ! state.inCheck(state.getTurn());
   DfpnTable table(attack ? state.getTurn() : alt(state.getTurn()));
   searcher.setTable(&table);
-  testWinOrLose(filename, searcher, state, limit);
+  ProofDisproof result;
+  Move best_move;
+  testWinOrLose(filename, searcher, state, limit, result, best_move, moves);
   const size_t table_used = searcher.currentTable().size();
   total_nodes += searcher.nodeCount();
   total_tables += table_used;
@@ -226,10 +263,13 @@ void search(const char *filename)
 		     searcher.nodeCount());
     PerfMon::message(total_cycles, "unique", table_used);
     std::cerr << "real " << real_seconds << " sec. nps " << searcher.nodeCount()/real_seconds << "\n";
-  } else {
-    std::cout << filename << "\t" << searcher.nodeCount() 
-	      << "\t" << table_used << "\t" << real_seconds << "\n" << std::flush;
   }
+  std::cout << filename << "\t" << searcher.nodeCount() 
+	    << "\t" << table_used << "\t" << real_seconds
+	    << " " << result;
+  if (best_move.isNormal())
+    std::cout << " " << record::csa::show(best_move);
+  std::cout << "\n" << std::flush;
 }
 
 
