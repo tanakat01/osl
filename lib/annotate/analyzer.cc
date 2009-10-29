@@ -3,6 +3,9 @@
 #include "osl/annotate/analyzer.h"
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/dfpn.h"
+#ifdef OSL_DFPN_SMP
+#  include "osl/checkmate/dfpnParallel.h"
+#endif
 #include "osl/move_generator/legalMoves.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/threatmate/mlPredictor.h"
@@ -22,7 +25,11 @@ Analyzer::~Analyzer()
 osl::annotate::Trivalent osl::annotate:: 
 Analyzer::isCheckmate(NumEffectState& state, Move& best_move, bool attack, size_t *node_count)
 {
+#ifdef OSL_DFPN_SMP
+  checkmate::DfpnParallel dfpn;
+#else
   checkmate::Dfpn dfpn;
+#endif
   checkmate::DfpnTable table(attack ? state.getTurn() : alt(state.getTurn()));
   dfpn.setTable(&table);
   const PathEncoding path(state.getTurn());
@@ -154,8 +161,13 @@ CheckmateForCapture::match(AnalysesResult& shared,
     ApplyMoveOfTurn::doMove(s, moves[i]);
     Move checkmate_move;
     const bool checkmate
+#ifdef OSL_DFPN_SMP
+      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
+				    checkmate_move, moves[i]);
+#else
       = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
 			    checkmate_move, moves[i]);
+#endif
     if (checkmate) 
     { 
       ++shared.checkmate_for_capture.checkmate_count;
@@ -199,8 +211,13 @@ CheckmateForEscape::match(AnalysesResult& shared,
     ApplyMoveOfTurn::doMove(s, moves[i]);
     Move checkmate_move;
     const bool checkmate
+#ifdef OSL_DFPN_SMP
+      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
+				    checkmate_move, moves[i]);
+#else
       = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
 			    checkmate_move, moves[i]);
+#endif
     if (checkmate)
       ++shared.checkmate_for_escape.checkmate_count;
     else
@@ -247,8 +264,13 @@ ThreatmateIfMorePieces::match(AnalysesResult& shared,
       
       Move hand_move;
       const bool threatmate
+#ifdef OSL_DFPN_SMP
+	= dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
+				      hand_move, Move::PASS(alt(s.getTurn())));
+#else
 	= dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
 			      hand_move, Move::PASS(alt(s.getTurn())));
+#endif
       if (threatmate)
 	shared.threatmate_if_more_pieces.hand_ptype.push_back(ptype);
       continue;
@@ -272,8 +294,13 @@ ThreatmateIfMorePieces::match(AnalysesResult& shared,
 	    
     Move board_move;
     const bool threatmate
+#ifdef OSL_DFPN_SMP
+      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
+				    board_move, Move::PASS(alt(s.getTurn())));
+#else
       = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
 			    board_move, Move::PASS(alt(s.getTurn())));
+#endif
     if (threatmate)
       shared.threatmate_if_more_pieces.board_ptype.push_back(p);
   }
