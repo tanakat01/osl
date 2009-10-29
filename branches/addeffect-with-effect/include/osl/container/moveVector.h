@@ -2,7 +2,6 @@
 #define _MOVE_VECTOR_H
 #include "osl/move.h"
 #include "osl/misc/fixedCapacityVector.h"
-#include "osl/misc/random.h"
 #include <iosfwd>
 namespace osl
 {

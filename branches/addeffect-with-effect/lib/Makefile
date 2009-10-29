@@ -134,7 +134,7 @@ CHECKMATE_OBJS = pieceCost.o \
 	fixedDepthSearcher.o \
 	fixedDepthSearcher2.o\
 	proofDisproof.o \
-	limitToCheckCount.o dfpn.o dualDfpn.o \
+	limitToCheckCount.o dfpn.o dualDfpn.o dfpnParallel.o \
 	checkmateIfCapture.o immediateCheckmate.o 
 NTESUKI_OBJS = ntesukiRecord.o ntesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
 	ntesukiSearcher.o ntesukiSimulationSearcher.o oracleProverLight.o \

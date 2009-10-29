@@ -107,18 +107,18 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
     state.setTurn((word == "b") ? BLACK : WHITE);
     is >> word;
     if (word != "-") {
-      int prefix = 1;
+      int prefix = 0;
       for (size_t i=0; i<word.size(); ++i) {
 	if (isalpha(word[i])) {
 	  PtypeO ptypeo = charToPtypeO(word[i]);
-	  for (int j=0; j<prefix; ++j)
+	  for (int j=0; j<std::max(1, prefix); ++j)
 	    state.setPiece(getOwner(ptypeo), Position::STAND(), getPtype(ptypeo));
-	  prefix = 1;
+	  prefix = 0;
 	}
 	else {
 	  if (!isdigit(word[i]))
             throw ParseError(word);
-	  prefix = word[i] - '0';
+	  prefix = (word[i] - '0') + prefix*10;
           if (prefix == 0)
             throw ParseError(word);
 	}

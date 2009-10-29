@@ -281,6 +281,10 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
   }
   for (int z=0; z<2; ++z) {
     const Player p = indexToPlayer(z);
+#ifdef ALLOW_KING_ABSENCE
+    if (getKingPosition(p).isPieceStand())
+      continue;
+#endif
     const PieceMask pin2 = effect_util::Pin::make(*this, p);
     if (pin(p) != pin2) {
       if (showError)
