@@ -159,6 +159,7 @@ void UsiTest::testKingAbsence()
 #ifdef ALLOW_KING_ABSENCE
   SimpleState state;
   usi::parse("sfen 3l+R4/1l1g5/2k1n4/1p+p2s3/4+r+B3/1G1s+p4/9/2N2+p3/9 b BGS2NPgs2l13p 1", state);
+  usi::parse("sfen 6n2/+PS1+Ps1k2/3s+B1l2/1Lp1G1p1S/3p1n1+R+p/3+p1+nG2/4Pp1G1/6G+r1/5L1N+B b 2Pl7p 1", state);
 #endif
 }
 

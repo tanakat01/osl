@@ -118,17 +118,25 @@ ProofTreeDepthDfpn::orNode(const HashKey& key, Move& best_move, int height) cons
   best_move = Move();
   if (height >= Dfpn::MaxDepth)
     return -1;
+
+  // always test ImmediateCheckmate since users do not want to see redundant solutions
+  FixedDepthSearcher fixed_searcher(table->state[height]);
+  ProofDisproof pdp = fixed_searcher.hasCheckmateMoveOfTurn(0, best_move);
+  if (pdp.isCheckmateSuccess()) {
+    table->store(key, 1, best_move);
+    return 1;
+  }
+  pdp = fixed_searcher.hasCheckmateMoveOfTurn(2, best_move);
+  if (pdp.isCheckmateSuccess()) {
+    table->store(key, 3, best_move);
+    return 3;
+  }
+
   const PieceStand white_stand = PieceStand(WHITE, table->state[height]);
   DfpnRecord record = table->table.probe(key, white_stand);
   if (! record.proof_disproof.isCheckmateSuccess()) {
-    // test ImmediateCheckmate
-    FixedDepthSearcher fixed_searcher(table->state[height]);
-    ProofDisproof pdp = fixed_searcher.hasCheckmateMoveOfTurn(2, best_move);
-    if (pdp.isCheckmateSuccess())
-      table->store(key, 1, best_move);
-    else
-      table->store(key, 1, Move()); // XXX
-    return 1;
+    table->store(key, 5, Move()); // XXX
+    return 5;
   }
   {
     int recorded;

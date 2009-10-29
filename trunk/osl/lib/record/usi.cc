@@ -107,7 +107,7 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
     state.setTurn((word == "b") ? BLACK : WHITE);
     is >> word;
     if (word != "-") {
-      int prefix = 1;
+      int prefix = 0;
       for (size_t i=0; i<word.size(); ++i) {
 	if (isalpha(word[i])) {
 	  PtypeO ptypeo = charToPtypeO(word[i]);
