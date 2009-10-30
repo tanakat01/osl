@@ -11,12 +11,20 @@
 #include <boost/scoped_ptr.hpp>
 #include <cstddef>
 #include <limits>
+
+#ifdef OSL_SMP
+#  ifndef OSL_DFPN_SMP
+#    define OSL_DFPN_SMP
+#  endif
+#endif
+
 namespace osl
 {
   class RepetitionCounter;
   namespace checkmate
   {
     class DfpnTable;
+    /** 一般用詰み探索: 先手後手の詰みを別々に管理 */
     class DualDfpn
     {
       struct Shared;
@@ -31,15 +39,30 @@ namespace osl
 
       void setRootPlayer(Player);
       /**
+       * 詰みを発見. 
+       * 別々のスレッドから呼び出し可能
        * @return 相手玉が詰み
        */
       template <Player P>
-      bool isWinningState(int node_limit, NumEffectState& state, 
+      bool isWinningState(int node_limit, const NumEffectState& state, 
 			  const HashKey& key, const PathEncoding& path,
 			  Move& best_move, Move last_move=Move::INVALID());
-      bool isWinningState(int node_limit, NumEffectState& state, 
+      bool isWinningState(int node_limit, const NumEffectState& state, 
 			  const HashKey& key, const PathEncoding& path,
 			  Move& best_move, Move last_move=Move::INVALID());
+#ifdef OSL_DFPN_SMP
+      /** 
+       * 詰みを発見. 
+       * 同時に動作可能なスレッドは一つ
+       */
+      template <Player P>
+      bool isWinningStateParallel(int node_limit, const NumEffectState& state, 
+				  const HashKey& key, const PathEncoding& path,
+				  Move& best_move, Move last_move=Move::INVALID());
+      bool isWinningStateParallel(int node_limit, const NumEffectState& state, 
+				  const HashKey& key, const PathEncoding& path,
+				  Move& best_move, Move last_move=Move::INVALID());
+#endif
       template <Player P>
       bool isLosingState(int node_limit, NumEffectState& state, 
 			 const HashKey& key, const PathEncoding& path,

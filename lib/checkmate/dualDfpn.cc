@@ -2,6 +2,9 @@
  */
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/dfpn.h"
+#ifdef OSL_DFPN_SMP
+#  include "osl/checkmate/dfpnParallel.h"
+#endif
 #include "osl/repetitionCounter.h"
 #include "osl/stl/hash_map.h"
 #include "osl/stl/slist.h"
@@ -15,15 +18,6 @@
 #  include "osl/stat/ratio.h"
 #endif
 #include <iostream>
-
-#ifdef DFPN_EXTRA_DEBUG
-#  include "osl/checkmate/dualCheckmateSearcher.h"
-#  include "osl/checkmate/dfpnRecord.h"
-#  include "osl/apply_move/applyMove.h"
-#  include "osl/move_generator/legalMoves.h"
-#  include "osl/record/csaString.h"
-#  include <bitset>
-#endif
 
 #define DFPN_SHARE_TABLE
 
@@ -154,6 +148,9 @@ struct osl::checkmate::DualDfpn::Shared
   LightMutex mutex;
   CArray<LightMutex,max_oracle_list_size> proof_by_oracle_mutex;
 #endif
+#ifdef OSL_DFPN_SMP
+  DfpnParallel parallel_search;
+#endif
   typedef slist<PathEncoding> disproof_list_t;
   typedef hash_map<HashKey, disproof_list_t> disproof_table_t;
   disproof_table_t disproof_table;
@@ -277,64 +274,13 @@ DualDfpn::~DualDfpn()
 {
 }
 
-#ifdef DFPN_EXTRA_DEBUG
-namespace osl
-{
-  bool confirmCheckmate(int node_limit, NumEffectState& state_org, 
-			const HashKey& key, const PathEncoding& path,
-			const Move best_move, Move last_move)
-  {
-    const size_t confirm_limit = 20000000;
-    DualCheckmateSearcher<> dfpn(confirm_limit);
-    std::stringstream ss;
-    ss << state_org;
-    NumEffectState state(CsaString(ss.str().c_str()).getInitialState());
-    Move dummy;
-    bool win = dfpn.isWinningState(confirm_limit, state, key, path,
-				   dummy, last_move);
-    if (! win) {
-      std::cerr << "confirmCheckmate failed\n";
-      std::cerr << state << best_move << " " << node_limit << " " << dummy << "\n";
-      const CheckHashTable& table = dfpn.getTable(state.getTurn());
-      const CheckHashRecord *record = table.find(key);
-      if (record)
-	std::cerr << record->proofDisproof() << "\n";
-    }
-    return win;
-  }
-  void showPV(const NumEffectState& state0, Move best_move, const checkmate::DfpnTable& table)
-  {
-    using namespace checkmate;
-    DfpnRecord r = table.probe(HashKey(state0), PieceStand(WHITE,state0));
-    NumEffectState state = state0;
-    while (true) {
-      HashKey(state).dumpContentsCerr();
-      std::cerr << " " << r.proof_disproof << " " << r.best_move << "\n";
-      if (! r.best_move.isNormal())
-	break;
-      ApplyMoveOfTurn::doMove(state, r.best_move);
-      r = table.probe(HashKey(state), PieceStand(WHITE, state));
-      HashKey(state).dumpContentsCerr();
-      std::cerr << " " << r.proof_disproof << " " << r.best_move
-		<< " " << std::bitset<32>(r.solved) << " " << (int)r.need_full_width << "\n";
-      MoveVector moves;
-      LegalMoves::generate(state, moves);
-      std::cerr << moves;
-      if (moves.size() < 1) break;
-      ApplyMoveOfTurn::doMove(state, moves[0]);
-      r = table.probe(HashKey(state), PieceStand(WHITE, state));
-    }
-  }
-}
-#endif
-
 template <osl::Player P>
 bool
 #if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((noinline))
 #endif
  osl::checkmate::
-DualDfpn::isWinningState(int node_limit, NumEffectState& state, 
+DualDfpn::isWinningState(int node_limit, const NumEffectState& state, 
 			 const HashKey& key, const PathEncoding& path,
 			 Move& best_move, Move last_move)
 {
@@ -362,10 +308,6 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 #endif
       shared->proof_by_oracle[i].add(pdp.isCheckmateSuccess());
     }
-#ifdef DFPN_EXTRA_DEBUG
-    if (pdp.isCheckmateSuccess())
-      assert(confirmCheckmate(node_limit, state, key, path, best_move, last_move));
-#endif
     if (pdp.isFinal())
       return pdp.isCheckmateSuccess();
   }
@@ -411,9 +353,6 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
     need_migration = true;
 #endif
-#ifdef DFPN_EXTRA_DEBUG
-    assert(confirmCheckmate(node_limit, state, key, path, best_move, last_move));
-#endif
   }
   // main
   PieceStand proof_pieces;
@@ -427,10 +366,6 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   if (need_migration)
     migration_success.add(pdp.isCheckmateSuccess());
 #endif
-#ifdef DFPN_EXTRA_DEBUG
-  if (pdp.isCheckmateSuccess())
-    assert(confirmCheckmate(node_limit, state, key, path, best_move, last_move));
-#endif
   if (pdp.isLoopDetection()) {
 #ifdef OSL_SMP
     SCOPED_LOCK(lk,shared->mutex);
@@ -441,7 +376,7 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 }
 
 bool osl::checkmate::
-DualDfpn::isWinningState(int node_limit, NumEffectState& state, 
+DualDfpn::isWinningState(int node_limit, const NumEffectState& state, 
 			   const HashKey& key, const PathEncoding& path,
 			   Move& best_move, Move last_move)
 {
@@ -450,6 +385,53 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   else
     return isWinningState<WHITE>(node_limit, state, key, path, best_move, last_move);
 }
+
+#ifdef OSL_DFPN_SMP
+template <osl::Player P>
+bool
+#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
+__attribute__ ((noinline))
+#endif
+osl::checkmate::
+DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state, 
+				 const HashKey& key, const PathEncoding& path,
+				 Move& best_move, Move last_move)
+{
+  PieceStand proof_pieces;
+  size_t count;
+  ProofDisproof pdp;
+  {
+#ifdef OSL_SMP
+    SCOPED_LOCK(lk,shared->mutex);
+#endif
+    pdp = shared->parallel_search.hasCheckmateMove
+      (state, key, path, node_limit, best_move, proof_pieces, last_move);
+    count = shared->parallel_search.nodeCount();
+  }
+  shared->addMainNodeCount(count);
+  if (pdp.isCheckmateSuccess())
+    shared->pool[P].addProof(state, key, proof_pieces);
+#ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
+  if (need_migration)
+    migration_success.add(pdp.isCheckmateSuccess());
+#endif
+  if (pdp.isLoopDetection()) {
+    shared->disproof_table[key].push_front(path);
+  }
+  return pdp.isCheckmateSuccess();
+}
+
+bool osl::checkmate::
+DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state, 
+				 const HashKey& key, const PathEncoding& path,
+				 Move& best_move, Move last_move)
+{
+  if (state.getTurn() == BLACK)
+    return isWinningStateParallel<BLACK>(node_limit, state, key, path, best_move, last_move);
+  else
+    return isWinningStateParallel<WHITE>(node_limit, state, key, path, best_move, last_move);
+}
+#endif
 
 template <osl::Player P>
 bool

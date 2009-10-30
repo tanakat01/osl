@@ -77,7 +77,9 @@ DfpnParallel::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
   unsigned int min_proof = ProofDisproof::PROOF_MAX;
   for (size_t i=0; i<num_threads; ++i) {
     threads[i].join();
-    if (worker_data[i].result.proof() >= min_proof) 
+    if (ret.isFinal()
+	|| (worker_data[i].result.proof() >= min_proof 
+	    && ! worker_data[i].result.isFinal()))
       continue;    
     ret = worker_data[i].result;
     min_proof = ret.proof();
