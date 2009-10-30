@@ -52,7 +52,7 @@ namespace osl
       void showStats() const;
 
       void setAttack(Player);
-      void store(const HashKey& key, const DfpnRecord& value, bool stable=true);
+      void store(const HashKey& key, DfpnRecord& value, bool stable=true);
       void clear();
       size_t totalSize() { return total_size; }
       Player attack() const;

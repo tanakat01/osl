@@ -65,6 +65,8 @@
 
 static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
 static const int MaxDagTraceDepth = 64;
+static const unsigned int NoPromoeIgnoreProofThreshold = 100;
+static const unsigned int NoPromoeIgnoreDisproofThreshold = 200;
 static const unsigned int IgnoreUpwardProofThreshold = 100;
 static const unsigned int IgnoreUpwardDisproofThreshold = 100;
 static const unsigned int min_record_node_count = 1;
@@ -430,6 +432,11 @@ struct osl::checkmate::Dfpn::Tree
 #ifndef NDEBUG
     if (depth == 0)
       depth = this->depth;
+    for (int i=0; i<=depth; ++i) {
+      std::cerr << "history " << i << " " << node[i].moved << " ";
+      node[i].hash_key.dumpContentsCerr();
+      std::cerr << "\n";
+    }
     const int my_distance = node[depth].path_record ? node[depth].path_record->distance : -1;
     const Node &node = this->node[depth];
     std::cerr << "time " << node.visit_time << " (" << timer << ") here " << lines << "\n" << state;
@@ -437,6 +444,7 @@ struct osl::checkmate::Dfpn::Tree
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     std::cerr << " solved " << std::bitset<32>(node.record.solved) << "\n";
 #endif
+    std::cerr << " dags   " << std::bitset<32>(node.record.solved) << "\n";
     std::cerr << " last_to " << node.record.last_to
 	      << " threshold " << node.threshold
 	      << " my_distance " << my_distance << "\n";
@@ -520,15 +528,22 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
   const DfpnRecord findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move) const;
   template <Player Attack>
   void showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const;
-  bool store(const DfpnRecord& value, bool stable)
+  bool store(DfpnRecord& value, bool stable)
   {
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);
 #endif
     for (list_t::iterator p=begin(); p!=end(); ++p) {
       if (p->stands[BLACK] == value.stands[BLACK]) {
+#ifdef OSL_DFPN_SMP
 	if (p->proof_disproof.isFinal())
 	  return false;
+	value.min_pdp = std::min(value.min_pdp, p->min_pdp);
+	value.proof_pieces_candidate = value.proof_pieces_candidate.max(p->proof_pieces_candidate);
+	value.dag_moves |= p->dag_moves;
+	value.solved |= p->solved;
+	value.false_branch |= p->false_branch;
+#endif
 	*p = value;
 	p->stable = stable;
 	return false;
@@ -781,7 +796,7 @@ DfpnTable::showProofOracles(const HashKey& key, PieceStand white_stand, Move las
 }
 
 void osl::checkmate::
-DfpnTable::store(const HashKey& key, const DfpnRecord& value, bool stable)
+DfpnTable::store(const HashKey& key, DfpnRecord& value, bool stable)
 {
   assert(key.blackStand() == value.stands[BLACK]);
   assert(! value.proof_disproof.isLoopDetection());
@@ -920,12 +935,15 @@ Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
   catch (DepthLimitReached&) {
     return ProofDisproof();
   }
-  if (parallel_shared && root.record.proof_disproof.isFinal())
-    parallel_shared->stop_all = true;
   if (root.path_record
       && (std::find(root.path_record->twin_list.begin(), root.path_record->twin_list.end(), path)
-	  != root.path_record->twin_list.end()))
+	  != root.path_record->twin_list.end())) {
+    if (parallel_shared)
+      parallel_shared->stop_all = true;
     return ProofDisproof::LoopDetection();
+  }
+  if (parallel_shared && root.record.proof_disproof.isFinal())
+    parallel_shared->stop_all = true;
   best_move = root.record.best_move;
   if (root.record.proof_disproof.isCheckmateSuccess())
     proof_pieces = root.record.proofPieces();
@@ -1345,7 +1363,11 @@ Dfpn::attack()
 	  && ! node.moves[i].isDrop()) {
 	// ignore a no-promote move until it becomes the last one, if there is the corresponding promote move  
 	assert(node.moves[i].ptype() == node.moves[i-1].oldPtype());
-	continue;
+	record.dag_moves |= ((1ull << i) | (1ull << (i-1)));
+	if (node.threshold.proof() < NoPromoeIgnoreProofThreshold
+	    && node.threshold.disproof() < NoPromoeIgnoreDisproofThreshold)
+	  continue;
+	// fall through
       }
       size_t proof = node.children[i].proof();
       size_t disproof = node.children[i].disproof();
@@ -1375,15 +1397,19 @@ Dfpn::attack()
 	    }
 	    else
 #endif
-	    if (node.moves[i].isDrop()) {
+	    if (node.moves[i].isDrop()
+		|| (isMajor(node.moves[i].ptype())
+		    && node.moves[i].capturePtype() == PTYPE_EMPTY
+		    && ! node.moves[i].isPromote()
+		    && ! tree->state.hasEffectBy(alt(P), node.moves[i].to()))) {
 	      const EffectContent e
 		= Ptype_Table.getEffect(node.moves[i].ptypeO(),
 					Offset32(tree->king(alt(P)).position(), node.moves[i].to()));
 	      if (! e.hasUnblockableEffect()) {
 		size_t *target = &max_drop_disproof_lance;
-		if (node.moves[i].ptype() == ROOK)
+		if (unpromote(node.moves[i].ptype()) == ROOK)
 		  target = &max_drop_disproof_rook;
-		else if (node.moves[i].ptype() == BISHOP)
+		else if (unpromote(node.moves[i].ptype()) == BISHOP)
 		  target = &max_drop_disproof_bishop;
 		*target = std::max(*target, disproof);
 		disproof = LongDropCount;
