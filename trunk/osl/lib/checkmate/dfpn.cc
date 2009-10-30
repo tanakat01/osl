@@ -938,7 +938,8 @@ Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
   if (root.path_record
       && (std::find(root.path_record->twin_list.begin(), root.path_record->twin_list.end(), path)
 	  != root.path_record->twin_list.end())) {
-    parallel_shared->stop_all = true;
+    if (parallel_shared)
+      parallel_shared->stop_all = true;
     return ProofDisproof::LoopDetection();
   }
   if (parallel_shared && root.record.proof_disproof.isFinal())
