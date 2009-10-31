@@ -4,6 +4,7 @@
 #include "osl/checkmate/dfpn.h"
 #include "osl/checkmate/dfpnRecord.h"
 #include "osl/checkmate/fixedDepthSearcher.h"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
 #include "osl/container/moveVector.h"
 #include "osl/stl/hash_map.h"
 #include "osl/stl/slist.h"
