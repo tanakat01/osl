@@ -13,7 +13,7 @@ DfpnParallel::DfpnParallel(size_t threads) : num_threads(threads)
     num_threads = OslConfig::numCPUs();
   workers.reset(new Dfpn[num_threads]);
   for (size_t i=0; i<num_threads; ++i)
-    workers[i].setParallel(&shared);
+    workers[i].setParallel(i, &shared);
 }
 
 osl::checkmate::

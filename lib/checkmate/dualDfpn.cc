@@ -149,7 +149,7 @@ struct osl::checkmate::DualDfpn::Shared
   CArray<LightMutex,max_oracle_list_size> proof_by_oracle_mutex;
 #endif
 #ifdef OSL_DFPN_SMP
-  DfpnParallel parallel_search;
+  boost::scoped_ptr<DfpnParallel> parallel_search;
 #endif
   typedef slist<PathEncoding> disproof_list_t;
   typedef hash_map<HashKey, disproof_list_t> disproof_table_t;
@@ -404,9 +404,11 @@ DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state,
 #ifdef OSL_SMP
     SCOPED_LOCK(lk,shared->mutex);
 #endif
-    pdp = shared->parallel_search.hasCheckmateMove
+    if (! shared->parallel_search)
+      shared->parallel_search.reset(new DfpnParallel);
+    pdp = shared->parallel_search->hasCheckmateMove
       (state, key, path, node_limit, best_move, proof_pieces, last_move);
-    count = shared->parallel_search.nodeCount();
+    count = shared->parallel_search->nodeCount();
   }
   shared->addMainNodeCount(count);
   if (pdp.isCheckmateSuccess())

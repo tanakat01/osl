@@ -9,6 +9,24 @@ namespace osl
 {
   namespace checkmate
   {
+    struct DfpnShared
+    {
+      volatile bool stop_all;
+      CArray<volatile bool, 32> restart_thread;
+      CArray<HashKey, 32> restart_key;
+      DfpnShared() : stop_all(false)
+      {
+	restart_thread.fill(false);
+      }
+      void restartThreads(const HashKey& key, unsigned int threads)
+      {
+	for (int i=0; i<32; ++i)
+	  if ((1u << i) & threads) {
+	    restart_thread[i] = true;
+	    restart_key[i] = key;
+	  }
+      }
+    };
 #ifdef OSL_DFPN_SMP
     class DfpnParallel : boost::noncopyable
     {

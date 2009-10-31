@@ -52,7 +52,9 @@ namespace osl
       void showStats() const;
 
       void setAttack(Player);
-      void store(const HashKey& key, DfpnRecord& value, bool stable=true);
+      void setWorking(const HashKey& key, const DfpnRecord& value, int thread_id);
+      void leaveWorking(const HashKey& key, int thread_id);
+      void store(const HashKey& key, DfpnRecord& value, int leaving_thread_id=-1);
       void clear();
       size_t totalSize() { return total_size; }
       Player attack() const;
@@ -84,13 +86,7 @@ namespace osl
     /** 詰探索局面表 -- thread local */
     struct DfpnPathTable;
     /** DfpnParallel の協調動作用 */
-    struct DfpnShared
-    {
-      volatile bool stop_all;
-      DfpnShared() : stop_all(false)
-      {
-      }
-    };
+    class DfpnShared;
     /** 詰探索 */
     class Dfpn : boost::noncopyable
     {
@@ -107,6 +103,7 @@ namespace osl
       size_t node_count;
       size_t node_count_limit;
       DfpnShared *parallel_shared;
+      int thread_id;
       bool blocking_verify;
     public:
       Dfpn();
@@ -114,8 +111,13 @@ namespace osl
       void setTable(DfpnTable *new_table) { table = new_table; }
       void setIllegal(const HashKey& key, PieceStand white);
       void setBlockingVerify(bool enable=true) { blocking_verify = enable; }
-      void setParallel(DfpnShared *s) { parallel_shared = s; }
-      
+      void setParallel(int id, DfpnShared *s) 
+      {
+	if (s)
+	  assert(id >= 0);
+	thread_id = id; 
+	parallel_shared = s; 
+      }
       const ProofDisproof 
       hasCheckmateMove(const NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move,
