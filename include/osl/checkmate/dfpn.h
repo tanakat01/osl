@@ -55,6 +55,7 @@ namespace osl
       void setWorking(const HashKey& key, const DfpnRecord& value, int thread_id);
       void leaveWorking(const HashKey& key, int thread_id);
       void store(const HashKey& key, DfpnRecord& value, int leaving_thread_id=-1);
+      void addDag(const HashKey& key, DfpnRecord& value);
       void clear();
       size_t totalSize() { return total_size; }
       Player attack() const;

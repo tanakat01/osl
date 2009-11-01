@@ -4,6 +4,7 @@
 #define OSL_DFPNPARALLEL_H
 
 #include "osl/checkmate/dfpn.h"
+#include "osl/misc/lightMutex.h"
 
 namespace osl
 {
@@ -11,19 +12,31 @@ namespace osl
   {
     struct DfpnShared
     {
+      struct ThreadData
+      {
+	HashKey restart_key;
+	volatile int depth;
+	volatile bool restart;
+	LightMutex mutex;
+	ThreadData() : depth(0), restart(false)
+	{
+	}
+      } __attribute__ ((aligned (64)));
       volatile bool stop_all;
-      CArray<volatile bool, 32> restart_thread;
-      CArray<HashKey, 32> restart_key;
+      CArray<ThreadData, 32> data;
       DfpnShared() : stop_all(false)
       {
-	restart_thread.fill(false);
       }
-      void restartThreads(const HashKey& key, unsigned int threads)
+      void restartThreads(const HashKey& key, int depth, unsigned int threads)
       {
 	for (int i=0; i<32; ++i)
 	  if ((1u << i) & threads) {
-	    restart_thread[i] = true;
-	    restart_key[i] = key;
+	    SCOPED_LOCK(lk, data[i].mutex);
+	    if (! data[i].restart || data[i].depth > depth) {
+	      data[i].restart_key = key;
+	      data[i].depth = depth;
+	      data[i].restart = true;
+	    }
 	  }
       }
     };
