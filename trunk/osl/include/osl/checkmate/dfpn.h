@@ -92,7 +92,11 @@ namespace osl
     class Dfpn : boost::noncopyable
     {
     public:
+#ifdef MINIMAL
+      enum { MaxDepth = 256 };
+#else
       enum { MaxDepth = 1024 };
+#endif
       typedef DfpnTable table_t;
     private:
       DfpnTable *table;
