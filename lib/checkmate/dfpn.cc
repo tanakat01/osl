@@ -1285,6 +1285,8 @@ Dfpn::findDagSource()
     HashKey parent_key = key.newUnmakeMove(cur.last_move);
     white_stand = white_stand.previousStand(WHITE, cur.last_move);
     DfpnRecord parent = table->probe(parent_key, white_stand);
+    if (parent.proof_disproof.isFinal())
+      return;
     // loop invariants
     // { parent, parent_key, white_stand } --(cur.last_move)-> { cur, key }
     if (parent.best_move != cur.last_move)
