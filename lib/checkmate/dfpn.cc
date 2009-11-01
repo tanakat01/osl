@@ -1131,12 +1131,12 @@ Dfpn::tryProofMain(const NumEffectState& state, const HashKey& key,
       && (std::find(root.path_record->twin_list.begin(), root.path_record->twin_list.end(), path)
 	  != root.path_record->twin_list.end()))
     return ProofDisproof::LoopDetection();
-  best_move = root.record.best_move;
-  root.record.tried_oracle = oracle_id+1;
   if (UseTable) {
     root.record.last_move = last_move;
     table->store(root.hash_key, root.record);
   }
+  best_move = root.record.best_move;
+  root.record.tried_oracle = oracle_id+1;
   return root.record.proof_disproof;
 }
 

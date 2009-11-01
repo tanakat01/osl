@@ -308,6 +308,8 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
 #endif
       shared->proof_by_oracle[i].add(pdp.isCheckmateSuccess());
     }
+    if (pdp.isCheckmateSuccess()) 
+      assert(best_move.isNormal());
     if (pdp.isFinal())
       return pdp.isCheckmateSuccess();
   }
@@ -349,6 +351,7 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
     }
     if (! pdp.isCheckmateSuccess())
       return false;
+    assert(best_move.isNormal());
     // fall through if checkmate success (TODO: efficient proof tree migration)
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
     need_migration = true;
@@ -372,6 +375,8 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
 #endif
     shared->disproof_table[key].push_front(path);
   }
+  if (pdp.isCheckmateSuccess())
+    assert(best_move.isNormal());
   return pdp.isCheckmateSuccess();
 }
 
@@ -420,6 +425,8 @@ DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state,
   if (pdp.isLoopDetection()) {
     shared->disproof_table[key].push_front(path);
   }
+  if (pdp.isCheckmateSuccess())
+    assert(best_move.isNormal());
   return pdp.isCheckmateSuccess();
 }
 
