@@ -534,13 +534,17 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
     for (list_t::iterator p=begin(); p!=end(); ++p) {
       if (p->stands[BLACK] == value.stands[BLACK]) {
 #ifdef OSL_DFPN_SMP
-	if (p->proof_disproof.isFinal())
+	if (p->proof_disproof.isFinal()) {
+	  value = *p;
 	  return false;
-	value.min_pdp = std::min(value.min_pdp, p->min_pdp);
-	value.proof_pieces_candidate = value.proof_pieces_candidate.max(p->proof_pieces_candidate);
-	value.dag_moves |= p->dag_moves;
-	value.solved |= p->solved;
-	value.false_branch |= p->false_branch;
+	}
+	if (! value.proof_disproof.isFinal()) {
+	  value.min_pdp = std::min(value.min_pdp, p->min_pdp);
+	  value.proof_pieces_candidate = value.proof_pieces_candidate.max(p->proof_pieces_candidate);
+	  value.dag_moves |= p->dag_moves;
+	  value.solved |= p->solved;
+	  value.false_branch |= p->false_branch;
+	}
 	value.working_threads = p->working_threads;
 	if (leaving_thread_id >= 0) {
 	  assert(value.working_threads & (1u << leaving_thread_id));
@@ -553,6 +557,26 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
     }
     push_front(value);
     return true;
+  }
+  void addDag(DfpnRecord& value)
+  {
+#ifdef USE_TBB_HASH
+    SCOPED_LOCK(lk,mutex);
+#endif
+    for (list_t::iterator p=begin(); p!=end(); ++p) {
+      if (p->stands[BLACK] == value.stands[BLACK]) {
+#ifdef OSL_DFPN_SMP
+	value.min_pdp = std::min(value.min_pdp, p->min_pdp);
+	value.proof_pieces_candidate = value.proof_pieces_candidate.max(p->proof_pieces_candidate);
+	value.dag_moves |= p->dag_moves;
+	value.solved |= p->solved;
+	value.false_branch |= p->false_branch;
+	value.working_threads = p->working_threads;
+#endif
+	p->dag_moves = value.dag_moves;
+	return;
+      }
+    }
   }
   bool setWorking(const DfpnRecord& value, int thread_id)
   {
@@ -618,7 +642,7 @@ List::probe(const HashKey& key, PieceStand white_stand) const
       }
     }
 #ifdef INITIAL_DOMINANCE
-    else if (p->working_threads == 0) {
+    else {
       if (p->stands[A].isSuperiorOrEqualTo(attack_stand)) {
 	proof_ll = std::max(proof_ll, p->proof());
       }
@@ -850,6 +874,25 @@ DfpnTable::store(const HashKey& key, DfpnRecord& value, int leaving_thread_id)
     total_size += 1;
   }
 }
+void osl::checkmate::
+DfpnTable::addDag(const HashKey& key, DfpnRecord& value)
+{
+  assert(key.blackStand() == value.stands[BLACK]);
+  assert(! value.proof_disproof.isLoopDetection());
+  const int i=keyToIndex(key);
+#ifdef USE_TBB_HASH
+  Table::accessor it;
+  table[i].insert(it,key.getSignatureKey());
+  List& l = it->second;
+#else
+#  ifdef OSL_DFPN_SMP
+  SCOPED_LOCK(lk,mutex[i]);
+#  endif
+  List& l = table[i][key.getSignatureKey()];
+#endif
+  l.addDag(value);
+}
+
 void osl::checkmate::
 DfpnTable::setWorking(const HashKey& key, const DfpnRecord& value, int thread_id)
 {
@@ -1253,6 +1296,8 @@ Dfpn::findDagSource()
 	      || tree->node[i].moves[m] == cur.last_move)
 	    tree->node[i].record.dag_moves |= (1ull << m);
 	}
+	if (parallel_shared)
+	  table->addDag(tree->node[i].hash_key, tree->node[i].record);
 	node.record.dag_terminal = true;
 	return;
       }
@@ -1270,17 +1315,6 @@ template <osl::Player P>
 void osl::checkmate::
 Dfpn::attack()
 {
-  if (parallel_shared) {
-    if (parallel_shared->stop_all)
-      throw DepthLimitReached();
-    if (parallel_shared->restart_thread[thread_id]) {
-      for (int i=0; i<tree->depth; ++i)
-	if (tree->node[i].hash_key == parallel_shared->restart_key[thread_id])
-	  return;
-      // false alert
-      parallel_shared->restart_thread[thread_id] = false;
-    }
-  }
   assert(! tree->inCheck(alt(P)));
   Node& node = tree->node[tree->depth];
 #if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
@@ -1348,6 +1382,25 @@ Dfpn::attack()
       return;
     }
   }
+
+  if (parallel_shared) {
+    if (parallel_shared->stop_all)
+      throw DepthLimitReached();
+    if (parallel_shared->data[thread_id].restart) {
+      for (int i=0; i<tree->depth; ++i) {
+	if (tree->node[i].hash_key
+	    == parallel_shared->data[thread_id].restart_key)
+	  return;
+#if 0
+	if (tree->node[i].record.dag_terminal)
+	  break;		// ignore
+#endif
+      }
+      // false alert
+      parallel_shared->data[thread_id].restart = false;
+    }
+  }
+
   // move generation
   generateCheck<P>(tree->state, node.moves);
   if (node.moves.empty()) {
@@ -1452,8 +1505,10 @@ Dfpn::attack()
       size_t disproof = node.children[i].disproof();
       if (proof && disproof) {
 	proof += node.proof_cost[i];
-	if (parallel_shared) 
+	if (parallel_shared && node.children[i].working_threads) {
+	  // proof += misc::BitOp::countBit(node.children[i].working_threads)/2+1;
 	  proof += misc::BitOp::countBit(node.children[i].working_threads);
+	}
       }
       if (node.children_path[i]) {	
 	if (node.isLoop(i)) {
@@ -1482,7 +1537,7 @@ Dfpn::attack()
 	    if (node.moves[i].isDrop()
 		|| (isMajor(node.moves[i].ptype())
 		    && node.moves[i].capturePtype() == PTYPE_EMPTY
-		    && ! node.moves[i].isPromote()
+		    && ! node.moves[i].isPromote() && isPromoted(node.moves[i].ptype())
 		    && ! tree->state.hasEffectBy(alt(P), node.moves[i].to()))) {
 	      const EffectContent e
 		= Ptype_Table.getEffect(node.moves[i].ptypeO(),
@@ -1542,12 +1597,21 @@ Dfpn::attack()
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record, thread_id);
       if (parallel_shared && record.proof_disproof.isFinal())
-	parallel_shared->restartThreads(node.hash_key, record.working_threads);
+	parallel_shared->restartThreads(node.hash_key, tree->depth, record.working_threads);
       return;
     }
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (record.solved & (1ull << next_i)));
 #endif
+    if (parallel_shared && std::max((size_t)min_proof, sum_disproof) > 100) {
+      record.proof_disproof = ProofDisproof(min_proof, sum_disproof);
+      table->store(node.hash_key, record, -2);
+      if (record.proof_disproof.isFinal()) {
+	table->leaveWorking(node.hash_key, thread_id);	
+	return;
+      }
+    }
+
     record.best_move = node.moves[next_i];
     tree->newVisit(P, node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
@@ -1559,14 +1623,14 @@ Dfpn::attack()
     tree->depth += 1;
     ApplyMoveWithPath<P>::doUndoMove(tree->state, next.path, next.moved, helper);
     tree->depth -= 1;
-    if (parallel_shared && parallel_shared->restart_thread[thread_id]) {
+    if (parallel_shared && parallel_shared->data[thread_id].restart) {
       if (tree->depth == 0)
-	parallel_shared->restart_thread[thread_id] = false;
+	parallel_shared->data[thread_id].restart = false;
       else {
-	if (parallel_shared->restart_key[thread_id] == node.hash_key) {
+	if (parallel_shared->data[thread_id].restart_key == node.hash_key) {
 	  record = table->probe<P>(node.hash_key, node.white_stand);
 	  assert(record.proof_disproof.isFinal());
-	  parallel_shared->restart_thread[thread_id] = false;
+	  parallel_shared->data[thread_id].restart = false;
 	}
 	table->leaveWorking(node.hash_key, thread_id);
 	return;
@@ -1583,7 +1647,7 @@ Dfpn::attack()
       record.last_move = node.moved;
       table->store(node.hash_key, record, thread_id);
       if (parallel_shared)
-	parallel_shared->restartThreads(node.hash_key, record.working_threads);
+	parallel_shared->restartThreads(node.hash_key, tree->depth, record.working_threads);
       return;
     }      
     else if (next.record.proof_disproof.isCheckmateFail()
@@ -1596,7 +1660,7 @@ Dfpn::attack()
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record, thread_id);
       if (parallel_shared)
-	parallel_shared->restartThreads(node.hash_key, record.working_threads);
+	parallel_shared->restartThreads(node.hash_key, tree->depth, record.working_threads);
       return;
     }
   }
@@ -1680,6 +1744,24 @@ template <osl::Player P>
 void osl::checkmate::
 Dfpn::defense()
 {
+#if 0
+  if (parallel_shared) {
+    if (parallel_shared->stop_all)
+      throw DepthLimitReached();
+    if (parallel_shared->data[thread_id].restart) {
+      for (int i=0; i<tree->depth; ++i) {
+	if (tree->node[i].hash_key == parallel_shared->data[thread_id].restart_key)
+	  return;
+#if 0
+	if (tree->node[i].record.dag_terminal)
+	  break;
+#endif
+      }
+      // false alert
+      parallel_shared->data[thread_id].restart = false;
+    }
+  }
+#endif
   Node& node = tree->node[tree->depth];
 #if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
   node.visit_time = ++timer;
@@ -1877,12 +1959,14 @@ Dfpn::defense()
 	tree->setNoCheckmateDefense(P, i);
 	table->store(node.hash_key, record, thread_id);
 	if (parallel_shared)
-	  parallel_shared->restartThreads(node.hash_key, record.working_threads);
+	  parallel_shared->restartThreads(node.hash_key, tree->depth, record.working_threads);
 	return;
       }      
       if (proof && disproof) {
-	if (parallel_shared) 
+	if (parallel_shared && node.children[i].working_threads) {
+	  // disproof += misc::BitOp::countBit(node.children[i].working_threads)/2+1;
 	  disproof += misc::BitOp::countBit(node.children[i].working_threads);
+	}
       }
       if (node.children_path[i]) {
 	if (node.isLoop(i)) {
@@ -1893,13 +1977,6 @@ Dfpn::defense()
 	}
 	if (! node.children[i].proof_disproof.isFinal()) {
 	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
-#ifdef NAGAI_DAG_TEST
-	  if (record.dag_moves & (1ull << i)) {
-	    max_proof_dag = std::max(max_proof_dag, proof);
-	    proof = 0;
-	  }
-	  else
-#endif
 #ifdef IGNORE_MONSTER_CHILD
 	    if (node.children_path[i]->distance <= node.path_record->distance
 		&& (! record.need_full_width || min_disproof < ProofDisproof::DISPROOF_LIMIT) // todo: this condition is not accurate 
@@ -1909,6 +1986,13 @@ Dfpn::defense()
 	      continue;		// ignore upward move with too much pdp, untill it becomes the last one
 	    }
 	    else
+#endif
+#ifdef NAGAI_DAG_TEST
+	  if (record.dag_moves & (1ull << i)) {
+	    max_proof_dag = std::max(max_proof_dag, proof);
+	    proof = 0;
+	  }
+	  else
 #endif
 #ifdef DELAY_UPWARD
 	    if (node.children_path[i]->distance <= node.path_record->distance) {
@@ -2009,12 +2093,21 @@ Dfpn::defense()
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record, thread_id);
       if (parallel_shared && record.proof_disproof.isFinal())
-	parallel_shared->restartThreads(node.hash_key, record.working_threads);
+	parallel_shared->restartThreads(node.hash_key, tree->depth, record.working_threads);
       return;
     }
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (record.solved & (1ull << next_i)));
 #endif
+    if (parallel_shared && std::max(sum_proof, (size_t)min_disproof) > 100) {
+      record.proof_disproof = ProofDisproof(sum_proof, min_disproof);
+      table->store(node.hash_key, record, -2);
+      if (record.proof_disproof.isFinal()) {
+	table->leaveWorking(node.hash_key, thread_id);	
+	return;
+      }
+    }
+
     record.best_move = node.moves[next_i];
     tree->newVisit(alt(P), node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
@@ -2026,14 +2119,14 @@ Dfpn::defense()
     tree->depth += 1;
     ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, node.moves[next_i], helper);
     tree->depth -= 1;
-    if (parallel_shared && parallel_shared->restart_thread[thread_id]) {
+    if (parallel_shared && parallel_shared->data[thread_id].restart) {
       if (tree->depth == 0)
-	parallel_shared->restart_thread[thread_id] = false;
+	parallel_shared->data[thread_id].restart = false;
       else {
-	if (parallel_shared->restart_key[thread_id] == node.hash_key) {
+	if (parallel_shared->data[thread_id].restart_key == node.hash_key) {
 	  record = table->probe<P>(node.hash_key, node.white_stand);
 	  assert(record.proof_disproof.isFinal());
-	  parallel_shared->restart_thread[thread_id] = false;
+	  parallel_shared->data[thread_id].restart = false;
 	}
 	table->leaveWorking(node.hash_key, thread_id);
 	return;
@@ -2050,7 +2143,7 @@ Dfpn::defense()
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record, thread_id);
       if (parallel_shared && record.proof_disproof.isFinal())
-	parallel_shared->restartThreads(node.hash_key, record.working_threads);
+	parallel_shared->restartThreads(node.hash_key, tree->depth, record.working_threads);
       return;
     }      
     if (next.record.proof_disproof.isCheckmateSuccess())
@@ -2060,7 +2153,7 @@ Dfpn::defense()
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record, thread_id);
       if (parallel_shared && record.proof_disproof.isFinal())
-	parallel_shared->restartThreads(node.hash_key, record.working_threads);
+	parallel_shared->restartThreads(node.hash_key, tree->depth, record.working_threads);
       return;
     }
     if (next.moved.isDrop() && next.record.proof_disproof.isCheckmateSuccess()) {
