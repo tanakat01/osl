@@ -69,6 +69,7 @@ namespace osl
 #ifdef OSL_SMP
 	SCOPED_LOCK(lk,mutex);
 #endif
+	assert(m.isNormal());
 	threatmate_move = m;
 	current_status = THREATMATE; 
       }
