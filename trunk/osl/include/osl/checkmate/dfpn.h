@@ -59,6 +59,8 @@ namespace osl
       void clear();
       size_t totalSize() { return total_size; }
       Player attack() const;
+
+      void testTable();
     private:
 #ifdef OSL_DFPN_SMP
       typedef osl::misc::LightMutex Mutex;

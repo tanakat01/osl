@@ -327,9 +327,14 @@ namespace osl
       static bool isWinningState(checkmate_t& search, NumEffectState& state,
 				 const HashKey& key, PathEncoding path,
 				 int node_limit, Move& checkmate_move, 
-				 Move last_move)
+				 Move last_move, bool parallel=false)
       {
 	assert(P == path.turn());
+#ifdef OSL_DFPN_SMP_SEARCH
+	if (parallel)
+	  return search.isWinningStateParallel<P>
+	    (node_limit, state, key, path, checkmate_move, last_move);
+#endif
 	const bool win = search.isWinningState<P>
 	  (node_limit, state, key, path, checkmate_move, last_move);
 	return win;
@@ -337,21 +342,21 @@ namespace osl
       static bool isWinningState(checkmate_t& search, NumEffectState& state,
 				 const HashKey& key, PathEncoding path,
 				 int node_limit, Move& checkmate_move, 
-				 Move last_move)
+				 Move last_move, bool parallel=false)
       {
 	if (state.getTurn() == BLACK)
 	  return isWinningState<BLACK>
-	    (search, state, key, path, node_limit, checkmate_move, last_move);
+	    (search, state, key, path, node_limit, checkmate_move, last_move, parallel);
 	else
 	  return isWinningState<WHITE>
-	    (search, state, key, path, node_limit, checkmate_move, last_move);
+	    (search, state, key, path, node_limit, checkmate_move, last_move, parallel);
       }
       template <Player P>
-      bool isWinningState(int node_limit, Move& checkmate_move)
+      bool isWinningState(int node_limit, Move& checkmate_move, bool parallel=false)
       {
 	search_assert(P == path().turn());
 	return isWinningState<P>(*checkmate_searcher, current_state, currentHash(),
-				 path(), node_limit, checkmate_move, lastMove());
+				 path(), node_limit, checkmate_move, lastMove(), parallel);
       }
       /** FixedDepthSearcher を呼ぶ */
       template <Player P>
@@ -365,7 +370,7 @@ namespace osl
        * P の手番でPの玉に詰めろがかかっているかどうか
        */
       template <Player P>
-      bool isThreatmateState(int node_limit, Move& threatmate_move)
+      bool isThreatmateState(int node_limit, Move& threatmate_move, bool parallel=false)
       {
 	search_assert(P == path().turn());
 	current_state.changeTurn();
@@ -373,7 +378,15 @@ namespace osl
 	threatmate_hash.changeTurn();
 	const PathEncoding threatmate_path(current_state.getTurn());
 	const Player Opponent = PlayerTraits<P>::opponent;
-	const bool threatmate 
+	bool threatmate;
+#ifdef OSL_DFPN_SMP_SEARCH
+	if (parallel)
+	  threatmate = checkmate_searcher->template isWinningStateParallel<Opponent>
+	    (node_limit, current_state, 
+	     threatmate_hash, threatmate_path, threatmate_move, Move::PASS(P));
+	else
+#endif
+	threatmate
 	  = checkmate_searcher->template isWinningState<Opponent>
 	  (node_limit, current_state, 
 	   threatmate_hash, threatmate_path, threatmate_move, Move::PASS(P));

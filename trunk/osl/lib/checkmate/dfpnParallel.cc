@@ -7,7 +7,8 @@
 
 #ifdef OSL_DFPN_SMP
 osl::checkmate::
-DfpnParallel::DfpnParallel(size_t threads) : num_threads(threads)
+DfpnParallel::DfpnParallel(size_t threads)
+  : table(0), num_threads(threads), state(0)
 {
   if (threads == 0)
     num_threads = OslConfig::numCPUs();
@@ -19,6 +20,9 @@ DfpnParallel::DfpnParallel(size_t threads) : num_threads(threads)
 osl::checkmate::
 DfpnParallel::~DfpnParallel()
 {
+#ifndef NDEBUG
+  table->testTable();
+#endif
 }
 
 void osl::checkmate::
@@ -50,6 +54,7 @@ struct osl::checkmate::DfpnParallel::AttackWorker
   }
   void operator()() const 
   {
+    assert(! parent->shared.data[thread_id].restart);
     WorkerData& work = parent->worker_data[thread_id];
     work.result = parent->workers[thread_id].hasCheckmateMove
       (*(parent->state), parent->key, parent->path,
@@ -68,7 +73,7 @@ DfpnParallel::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
   this->path = path;
   this->last_move = last_move;
   this->limit = limit;
-  shared.stop_all = false;
+  shared.clear();
   worker_data.reset(new WorkerData[num_threads]);
   boost::ptr_vector<boost::thread> threads;
   for (size_t i=0; i<num_threads; ++i)
@@ -122,7 +127,7 @@ DfpnParallel::hasEscapeMove(const NumEffectState& state,
   this->path = path;
   this->last_move = last_move;
   this->limit = limit;
-  shared.stop_all = false;
+  shared.clear();
   worker_data.reset(new WorkerData[num_threads]);
   boost::ptr_vector<boost::thread> threads;
   for (size_t i=0; i<num_threads; ++i)
