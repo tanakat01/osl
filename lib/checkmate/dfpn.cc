@@ -536,6 +536,7 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
 #ifdef OSL_DFPN_SMP
 	if (p->proof_disproof.isFinal()) {
 	  value = *p;
+	  p->working_threads &= ~(1u << leaving_thread_id);
 	  return false;
 	}
 	if (! value.proof_disproof.isFinal()) {
@@ -555,6 +556,7 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
 	return false;
       }
     }
+    value.working_threads &= ~(1u << leaving_thread_id);
     push_front(value);
     return true;
   }
@@ -601,12 +603,20 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
 #endif
     for (list_t::iterator p=begin(); p!=end(); ++p) {
       if (p->stands[BLACK] == black) {
-	assert(p->working_threads & (1u << thread_id));
+	// assert(p->working_threads & (1u << thread_id)); // fail when stop_all
 	p->working_threads &= ~(1u << thread_id);
 	return;
       }
     }
-    assert(0);
+    // assert(0); // fail when stop_all
+  }
+  void testTable() const
+  {
+    for (list_t::const_iterator p=begin(); p!=end(); ++p) {
+      if (p->working_threads)
+	std::cerr << std::bitset<16>(p->working_threads) << "\n";
+      assert(p->working_threads == 0);
+    }
   }
 };
 template <osl::Player A>
@@ -945,6 +955,19 @@ DfpnTable::clear()
   }
 }
 
+void osl::checkmate::
+DfpnTable::testTable()
+{
+  total_size = 0;
+  for (int i=0; i<DIVSIZE; ++i) {
+#if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
+    SCOPED_LOCK(lk,mutex[i]);
+#endif
+    for (Table::const_iterator p=table[i].begin(); p!=table[i].end(); ++p)
+      p->second.testTable();
+  }
+}
+
 size_t osl::checkmate::
 DfpnTable::size() const
 {
@@ -1047,6 +1070,8 @@ Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
       attack<WHITE>();
   }
   catch (DepthLimitReached&) {
+    for (int i=0; i<=tree->depth; ++i)
+      table->leaveWorking(tree->node[i].hash_key, thread_id);
     return ProofDisproof();
   }
   if (root.path_record
@@ -1125,6 +1150,8 @@ Dfpn::tryProofMain(const NumEffectState& state, const HashKey& key,
       proofOracleAttack<WHITE,UseTable>(oracle);
   }
   catch (DepthLimitReached&) {
+    for (int i=0; i<=tree->depth; ++i)
+      table->leaveWorking(tree->node[i].hash_key, thread_id);
     return ProofDisproof();
   }
   if (UseTable && root.path_record
@@ -1348,8 +1375,10 @@ Dfpn::attack()
   }
 #endif
   assert(tree->depth + 2 < MaxDepth);
-  if (tree->depth + 2 >= MaxDepth)
+  if (tree->depth + 2 >= MaxDepth) {
+    std::cerr << "throw " << thread_id << "\n";
     throw DepthLimitReached();
+  }
   record = table->probe<P>(node.hash_key, node.white_stand);
   assert(record.stands[BLACK] == node.hash_key.blackStand());
   assert(record.stands[WHITE] == node.white_stand);
@@ -1386,8 +1415,10 @@ Dfpn::attack()
   }
 
   if (parallel_shared) {
-    if (parallel_shared->stop_all)
+    if (parallel_shared->stop_all) {
+      // std::cerr << "throw " << thread_id << "\n";
       throw DepthLimitReached();
+    }
     if (parallel_shared->data[thread_id].restart) {
       for (int i=0; i<tree->depth; ++i) {
 	if (tree->node[i].hash_key
@@ -1399,7 +1430,7 @@ Dfpn::attack()
 #endif
       }
       // false alert
-      parallel_shared->data[thread_id].restart = false;
+      parallel_shared->data[thread_id].clear();
     }
   }
 
@@ -1625,19 +1656,6 @@ Dfpn::attack()
     tree->depth += 1;
     ApplyMoveWithPath<P>::doUndoMove(tree->state, next.path, next.moved, helper);
     tree->depth -= 1;
-    if (parallel_shared && parallel_shared->data[thread_id].restart) {
-      if (tree->depth == 0)
-	parallel_shared->data[thread_id].restart = false;
-      else {
-	if (parallel_shared->data[thread_id].restart_key == node.hash_key) {
-	  record = table->probe<P>(node.hash_key, node.white_stand);
-	  assert(record.proof_disproof.isFinal());
-	  parallel_shared->data[thread_id].restart = false;
-	}
-	table->leaveWorking(node.hash_key, thread_id);
-	return;
-      }
-    } 
     node.children[next_i] = next.record;
     node.children_path[next_i] = next.path_record;
     if (next.record.proof_disproof == ProofDisproof::NoEscape()
@@ -1665,6 +1683,20 @@ Dfpn::attack()
 	parallel_shared->restartThreads(node.hash_key, tree->depth, record.working_threads);
       return;
     }
+    if (parallel_shared && parallel_shared->data[thread_id].restart) {
+      if (tree->depth == 0)
+	parallel_shared->data[thread_id].clear();
+      else {
+	if (parallel_shared->data[thread_id].restart_key == node.hash_key) {
+	  record = table->probe<P>(node.hash_key, node.white_stand);
+	  if (! record.proof_disproof.isFinal()) 
+	    continue;
+	  parallel_shared->data[thread_id].clear();
+	}
+	table->leaveWorking(node.hash_key, thread_id);
+	return;
+      }
+    } 
   }
 }
 
@@ -1760,7 +1792,7 @@ Dfpn::defense()
 #endif
       }
       // false alert
-      parallel_shared->data[thread_id].restart = false;
+      parallel_shared->data[thread_id].clear();
     }
   }
 #endif
@@ -2123,12 +2155,12 @@ Dfpn::defense()
     tree->depth -= 1;
     if (parallel_shared && parallel_shared->data[thread_id].restart) {
       if (tree->depth == 0)
-	parallel_shared->data[thread_id].restart = false;
+	parallel_shared->data[thread_id].clear();
       else {
 	if (parallel_shared->data[thread_id].restart_key == node.hash_key) {
 	  record = table->probe<P>(node.hash_key, node.white_stand);
 	  assert(record.proof_disproof.isFinal());
-	  parallel_shared->data[thread_id].restart = false;
+	  parallel_shared->data[thread_id].clear();
 	}
 	table->leaveWorking(node.hash_key, thread_id);
 	return;
@@ -2272,8 +2304,10 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
   const size_t node_count_org = node_count++;
 
   assert(tree->depth + 2 < MaxDepth);
-  if (tree->depth + 2 >= MaxDepth)
+  if (tree->depth + 2 >= MaxDepth) {
+    std::cerr << "throw " << thread_id << "\n";
     throw DepthLimitReached();
+  }
   record = table->probe<P>(node.hash_key, node.white_stand);
   if (record.proof_disproof.isFinal())
     return;

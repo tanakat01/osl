@@ -21,6 +21,11 @@ namespace osl
 	ThreadData() : depth(0), restart(false)
 	{
 	}
+	void clear()
+	{
+	  restart = false;
+	  restart_key = HashKey();
+	}
       } __attribute__ ((aligned (64)));
       volatile bool stop_all;
       CArray<ThreadData, 32> data;
@@ -38,6 +43,12 @@ namespace osl
 	      data[i].restart = true;
 	    }
 	  }
+      }
+      void clear()
+      {
+	stop_all = false;
+	for (size_t i=0; i<data.size(); ++i)
+	  data[i].clear();
       }
     };
 #ifdef OSL_DFPN_SMP

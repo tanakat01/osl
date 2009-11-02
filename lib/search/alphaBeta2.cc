@@ -417,6 +417,11 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
     checkmate_limit += 100;
   } else if (record->threatmate().mayHaveCheckmate(alt(P))) {
     checkmate_limit = countCheckAfterThreatmate(alt(P),2)*320 + 100;
+#ifdef MORE_CHECKMATE_IF_CAPTURE_MAJOR
+    if (lastMove().isNormal() && isMajorNonPieceOK(lastMove().capturePtype())
+	&& ! state().hasEffectBy(P, lastMove().to()))
+      checkmate_limit += 20000;
+#endif
   }
   if (curDepth() == 1 && hasLastRecord(1)) {
     const SimpleHashRecord *parent = lastRecord(1); // root
@@ -1550,7 +1555,7 @@ findCheckmateInPV(int verify_node)
     {
       const bool new_win = this->isWinningState
 	(*checkmate_searcher, state, key, path, 
-	 verify_node, checkmate_move, pv[i]);
+	 verify_node, checkmate_move, pv[i], true);
       if (new_win)
       {
 	found = true;
@@ -1569,7 +1574,7 @@ findCheckmateInPV(int verify_node)
     {
       const bool new_threatmate = this->isWinningState
 	(*checkmate_searcher, state, HashKey(state), PathEncoding(T), 
-	 verify_node, threatmate_move, Move::PASS(alt(T)));
+	 verify_node, threatmate_move, Move::PASS(alt(T)), true);
       if (new_threatmate)
       {
 	record->threatmate().setThreatmate(alt(T), threatmate_move);
@@ -1992,7 +1997,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #endif
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool win = this->template isWinningState<P>
-	(checkmate_node, checkmate_move);
+	(checkmate_node, checkmate_move, true);
       this->recorder.backFromCheckmateSearch();
       this->updateCheckmateCount();
 #ifdef CHECKMATE_COUNT
@@ -2021,7 +2026,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool threatmate 
 	= this->template isThreatmateState<P>
-	(checkmate_node, threatmate_move);
+	(checkmate_node, threatmate_move, true);
 #ifdef CHECKMATE_COUNT
       root_checkmate += this->checkmateSearcher().totalNodeCount() - count;
 #endif
@@ -2045,7 +2050,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	Move hand_move;
 	this->template isWinningState<PlayerTraits<P>::opponent>
 	  (*this->checkmate_searcher, state, HashKey(state), PathEncoding(alt(P)),
-	  checkmate_node, hand_move, Move::PASS(P));
+	   checkmate_node, hand_move, Move::PASS(P), true);
       }
     }
     this->testStop();
