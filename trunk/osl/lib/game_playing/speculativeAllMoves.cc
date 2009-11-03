@@ -483,8 +483,8 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
       assert(searcher);
       if (now_finished)
 	return MoveWithComment(Move::INVALID());
-      if (stop_now && ++wait_count > 30) {
-	std::cerr << "error stop now failed for 30 times\n";
+      if (stop_now && ++wait_count > 60) {
+	std::cerr << "error stop now failed for 60 times\n";
 	abort();
       }
     
@@ -499,7 +499,10 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
       boost::mutex::scoped_lock lk(searcher->mutex);
       boost::xtime xt;
       boost::xtime_get(&xt, boost::TIME_UTC);
-      xt.sec += 1;		// 1 sec
+      if (wait_count <= 10)
+	xt.sec += 1;		// 1 sec
+      else
+	xt.sec += 2;		// 2 sec
       searcher->condition.timed_wait(lk, xt);
     }
   }
