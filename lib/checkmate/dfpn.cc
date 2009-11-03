@@ -963,7 +963,7 @@ DfpnTable::testTable()
 #if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
     SCOPED_LOCK(lk,mutex[i]);
 #endif
-    for (Table::const_iterator p=table[i].begin(); p!=table[i].end(); ++p)
+    for (Table::iterator p=table[i].begin(); p!=table[i].end(); ++p)
       p->second.testTable();
   }
 }
@@ -1013,6 +1013,12 @@ osl::checkmate::Dfpn::Dfpn()
 osl::checkmate::Dfpn::~Dfpn()
 {
 }
+
+void osl::checkmate::Dfpn::clear()
+{
+  path_table->clear();
+}
+
 
 void osl::checkmate::Dfpn::setIllegal(const HashKey& key, PieceStand white_stand)
 {

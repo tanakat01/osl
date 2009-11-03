@@ -424,10 +424,6 @@ DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state,
   shared->addMainNodeCount(count);
   if (pdp.isCheckmateSuccess())
     shared->pool[P].addProof(state, key, proof_pieces);
-#ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
-  if (need_migration)
-    migration_success.add(pdp.isCheckmateSuccess());
-#endif
   if (pdp.isLoopDetection()) {
     shared->disproof_table[key].push_front(path);
   }

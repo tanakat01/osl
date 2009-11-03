@@ -142,6 +142,7 @@ namespace osl
       const DfpnTable& currentTable() const { return *table; }
       void analyze(const PathEncoding& path, 
 		   const NumEffectState& state, const vector<Move>& moves) const;
+      void clear();
 
       // private:
       template <Player P> void attack();
