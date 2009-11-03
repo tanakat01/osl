@@ -61,8 +61,15 @@ int main(int argc, char **argv)
     return 1;
   }
 
-  for (size_t i=0; i<files.size(); ++i)
-    run(files[i]);
+  try
+  {
+    for (size_t i=0; i<files.size(); ++i)
+      run(files[i]);
+  }
+  catch (...)
+  {
+    return 1;
+  }
   return 0;
 }
 
@@ -122,7 +129,7 @@ void run(const std::string& filename)
 	  if (move.isInvalid() 
 	      || (! move.isPass() && ! copy.isValidMove(move)))
 	    break;
-	  ss << record::ki2::show(move, copy);
+	  ss << record::ki2::show(move, copy, j ? search_info[i].moves[j-1] : moves[i]);
 	  ApplyMoveOfTurn::doMove(copy, move);
 	}
 	ss << "\r\n";
@@ -132,6 +139,7 @@ void run(const std::string& filename)
   }
   catch (CsaIOError&) {
     std::cerr << "parse error\n";
+    throw;
   }
 }
 
