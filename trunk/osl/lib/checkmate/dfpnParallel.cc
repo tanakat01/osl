@@ -59,6 +59,7 @@ struct osl::checkmate::DfpnParallel::AttackWorker
     work.result = parent->workers[thread_id].hasCheckmateMove
       (*(parent->state), parent->key, parent->path,
        parent->limit, work.best_move, work.proof, parent->last_move);
+    parent->workers[thread_id].clear();
   }
 };
 
