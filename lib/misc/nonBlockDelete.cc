@@ -151,6 +151,17 @@ NonBlockDelete::deleteAll()
   boost::thread::yield();
 }
 
+bool osl::misc::
+NonBlockDelete::deleteOne()
+{
+  NonBlockDelete& the_instance = instance();
+  if (the_instance.queue->size() == 0)
+    return false;
+  boost::shared_ptr<void> ptr
+    = the_instance.queue->pop_front_non_block();
+  return true;
+}
+
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
