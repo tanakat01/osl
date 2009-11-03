@@ -1,6 +1,6 @@
 #ifndef _MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H
 #define _MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H
-#include "osl/loki.h"
+#include "osl/misc/loki.h"
 #include "osl/effect_action/simpleNoPromote.h"
 #include "osl/effect_action/noPromote.h"
 #include "osl/effect_action/simplePromote.h"
