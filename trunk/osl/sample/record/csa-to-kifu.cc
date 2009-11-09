@@ -107,7 +107,8 @@ void run(const std::string& filename)
       if (from.isPieceStand())
 	ss << record::K_UTSU;
       else
-	ss << "(" << from.x() << from.y() << ")   ";
+	ss << "(" << from.x() << from.y() << ")";
+      ss << "   ";
       if (time.size() > i) {
 	total[i%2] += time[i];
 	ss << "(" << std::setw(2) << std::setfill(' ') << time[i]/60
