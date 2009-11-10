@@ -154,6 +154,7 @@ DfpnParallel::nodeCount() const
   return sum;
 }
 
+#ifndef MINIMAL
 void osl::checkmate::
 DfpnParallel::analyze(const PathEncoding& path,
 		 const NumEffectState& src, const vector<Move>& moves) const
@@ -161,6 +162,7 @@ DfpnParallel::analyze(const PathEncoding& path,
   if (num_threads > 0)
     workers[0].analyze(path, src, moves);
 }
+#endif
 #endif
 
 /* ------------------------------------------------------------------------- */
