@@ -692,6 +692,7 @@ List::findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move
   return result;
 }
 
+#ifndef MINIMAL
 template <osl::Player A>
 void osl::checkmate::DfpnTable::
 List::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const
@@ -710,6 +711,7 @@ List::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_mov
     }
   }
 }
+#endif
 
 #ifdef USE_TBB_HASH
 struct osl::checkmate::DfpnTable::Table : public tbb::concurrent_hash_map<SignatureKey, List, TBBSignatureCompare> 
@@ -846,6 +848,7 @@ DfpnTable::findProofOracle(const HashKey& key, PieceStand white_stand, Move last
     return findProofOracle<WHITE>(key, white_stand, last_move);
 }
 
+#ifndef MINIMAL
 template <osl::Player Attack>
 void osl::checkmate::
 DfpnTable::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const
@@ -859,6 +862,7 @@ DfpnTable::showProofOracles(const HashKey& key, PieceStand white_stand, Move las
     return;
   return l->showProofOracles<Attack>(key, white_stand, last_move);
 }
+#endif
 
 void osl::checkmate::
 DfpnTable::store(const HashKey& key, DfpnRecord& value, int leaving_thread_id)
@@ -2202,6 +2206,7 @@ Dfpn::defense()
   }
 }
 
+#ifndef MINIMAL
 void osl::checkmate::
 Dfpn::analyze(const PathEncoding& path_src, 
 	      const NumEffectState& src, const vector<Move>& moves) const
@@ -2261,7 +2266,7 @@ Dfpn::analyze(const PathEncoding& path_src,
   }
   std::cerr << state;
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 template <osl::Player P, bool UseTable>
 struct osl::checkmate::Dfpn::CallProofOracleAttack
