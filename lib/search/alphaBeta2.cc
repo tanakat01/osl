@@ -1662,8 +1662,6 @@ computeBestMoveIteratively(int limit, const int step,
 	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
-	  if (this->table->verboseLevel() > 2)
-	    this->shared_root->showLastPv(limit_iterative);
 	  bool need_more_verify = false;
 	  if (this->stopping())
 	    break;
@@ -1758,8 +1756,6 @@ computeBestMoveIteratively(int limit, const int step,
 	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
-	  if (this->table->verboseLevel() > 2)
-	    this->shared_root->showLastPv(limit);
 	  bool need_more_verify = false;
 	  if (this->stopping())
 	    break;

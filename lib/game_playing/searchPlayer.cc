@@ -216,10 +216,12 @@ SearchPlayer::setNextIterationCoefficient(double new_value)
 void osl::game_playing::
 SearchPlayer::pushMove(Move move)
 {
+  NonBlockDelete::reset(checkmate_ptr);
 }
 void osl::game_playing::
 SearchPlayer::popMove()
 {
+  NonBlockDelete::reset(checkmate_ptr);
 }
 
 int osl::game_playing::
