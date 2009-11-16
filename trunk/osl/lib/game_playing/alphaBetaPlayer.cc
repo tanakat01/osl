@@ -31,7 +31,7 @@ AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, 
 {
   const MilliSeconds::Interval consumed
     = setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().getTurn()));
-  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
+  const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
   {
@@ -78,7 +78,7 @@ const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta2OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().getTurn()));
-  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
+  const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
   {
@@ -97,7 +97,7 @@ AlphaBeta2OpenMidEndingEvalPlayer::analyzeWithSeconds(const GameState& gs, const
 						      search::AlphaBeta2SharedRoot& out, int multi_pv_width)
 {
   const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().getTurn()));
-  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
+  const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
   {
@@ -147,7 +147,7 @@ const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta3OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
-  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
+  const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
   {

@@ -9,6 +9,7 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/timeControl.h"
+#include "osl/search/searchTimer.h"
 #include "osl/search/fixedEval.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/enter_king/enterKing.h"
@@ -103,6 +104,17 @@ SearchPlayer::resetRecorder(search::CountRecorder *new_recorder)
   recorder_ptr.reset(new_recorder);
 }
 
+const osl::search::TimeAssigned osl::game_playing::
+SearchPlayer::adjust(const search::TimeAssigned& org, const MilliSeconds::Interval& consumed)
+{
+  if (consumed < org.standard/8)
+    return search::TimeAssigned(org.standard - consumed, org.max - consumed);
+  // spent too much seconds in preparation
+  search::SearchTimer::adjustMemoryUseLimit(0.9);
+    return search::TimeAssigned(std::min(org.standard - org.standard/8, org.max - consumed),
+				org.max - consumed);
+}
+
 const osl::MilliSeconds::Interval osl::game_playing::
 SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
 {
@@ -158,7 +170,8 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   if (table_ptr->verboseLevel() > 2)
   {
     t = time(0);
-    std::cerr << "setup done " << ctime_r(&t, ctime_buf) 
+    std::cerr << "setup done in " << (MilliSeconds::now() - started).toSeconds()
+	      << " sec.  " << ctime_r(&t, ctime_buf) 
 	      << std::flush;
   }
 #ifndef MINIMAL
