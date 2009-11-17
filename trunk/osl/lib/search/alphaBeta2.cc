@@ -1561,7 +1561,8 @@ findCheckmateInPV(int verify_node)
 	found = true;
 	this->recordWinByCheckmate(state.getTurn(), record, checkmate_move);
 	if (this->table->isVerbose())
-	  std::cerr << "!  checkmate found after (" << i << ") th move " << pv[i] << "\n";
+	  std::cerr << "  pv checkmate " << record::csa::show(pv[i])
+		    << "(" << i << ")\n";
       }
     }
     state.changeTurn();
@@ -1580,11 +1581,13 @@ findCheckmateInPV(int verify_node)
 	record->threatmate().setThreatmate(alt(T), threatmate_move);
 	found = true;
 	if (this->table->isVerbose())
-	  std::cerr << "!  threatmate found after (" << i << ") th move " << pv[i] << "\n";
+	  std::cerr << "  pv threatmate " << record::csa::show(pv[i])
+		    << "(" << i << ")\n";
       }
     }
     state.changeTurn();
   }
+  this->checkmate_searcher->runGC();
   this->updateCheckmateCount();
   return found;
 }
@@ -2051,6 +2054,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     this->testStop();
   }
+  this->checkmate_searcher->runGC();
 #endif
   const int ValueNone = window.alpha(P) - EvalTraits<P>::delta;
   int best_value = ValueNone;
