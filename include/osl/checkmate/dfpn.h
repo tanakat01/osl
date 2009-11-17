@@ -61,6 +61,7 @@ namespace osl
       Player attack() const;
 
       void testTable();
+      size_t smallTreeGC(size_t threshold=10);
     private:
 #ifdef OSL_DFPN_SMP
       typedef osl::misc::LightMutex Mutex;
@@ -97,8 +98,10 @@ namespace osl
 #ifdef MINIMAL
       enum { MaxDepth = 256 };
 #else
-      enum { MaxDepth = 1024 };
+      enum { MaxDepth = 512 };
 #endif
+      enum { DfpnMaxUniqMoves = Move::MaxUniqMoves/4 }; // 150
+      typedef FixedCapacityVector<Move,DfpnMaxUniqMoves> DfpnMoveVector;
       typedef DfpnTable table_t;
     private:
       DfpnTable *table;
@@ -179,15 +182,15 @@ namespace osl
       int distance(const HashKey&) const;
       /** Pは攻撃側 */
       template <Player P>
-      static void generateCheck(const NumEffectState&, MoveVector&);
+      static void generateCheck(const NumEffectState&, DfpnMoveVector&);
       /** Pは攻撃側 */
       template <Player P>
       static void generateEscape(const NumEffectState&, bool need_full_width, 
-				 Position grand_parent_delay_last_to, MoveVector&);
+				 Position grand_parent_delay_last_to, DfpnMoveVector&);
       /** test suitability of simulation of grand-parent relation */
       bool grandParentSimulationSuitable() const;
       template <Player Turn>
-      static void sort(const NumEffectState&, MoveVector&);
+      static void sort(const NumEffectState&, DfpnMoveVector&);
     private:
       void findDagSource();
     };

@@ -2,8 +2,10 @@
 #define _GENERATE_CAPTURE_EFFECT_TO_AROUND_KING8_H
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_action/captureFrom.h"
+#include "osl/move_action/store.h"
 #include "osl/centering3x3.h"
 #include "osl/state/numEffectState.h"
+#include "osl/container/moveVector.h"
 
 namespace osl
 {
@@ -34,11 +36,11 @@ namespace osl
 	  capture_action>(p, capture);
       }
 
-      template <class Action>
-      static void generate(const NumEffectState& state, Action& action)
+      static void generate(const NumEffectState& state, MoveVector& moves)
       {
 	const Position position_king = 
 	  Centering3x3::adjustCenter(state.template getKingPosition<P>());
+	move_action::Store action(moves);
 	generateTo(state,
 		   position_king,
 		   action);
@@ -66,7 +68,7 @@ namespace osl
 	generateTo(state,
 		   position_king + Board_Table.getOffsetForBlack(DR),
 		   action);
-	action.moves->unique();
+	moves.unique();
       }
       
     };

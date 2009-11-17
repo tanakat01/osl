@@ -49,15 +49,13 @@ testSimple0()
   NumEffectState state(sstate);
   {
     MoveVector moves;
-    Store store(moves);
-    CaptureEffectToAroundKing8<BLACK>::generate<>(state, store);
+    CaptureEffectToAroundKing8<BLACK>::generate(state, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)3u, moves.size());
   }
 
   {
     MoveVector moves;
-    Store store(moves);
-    CaptureEffectToAroundKing8<WHITE>::generate<>(state, store);
+    CaptureEffectToAroundKing8<WHITE>::generate(state, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)3u, moves.size());
   }
 }
@@ -81,8 +79,7 @@ testCentering0()
   NumEffectState state(sstate);
   {
     MoveVector moves;
-    Store store(moves);
-    CaptureEffectToAroundKing8<WHITE>::generate<>(state, store);
+    CaptureEffectToAroundKing8<WHITE>::generate(state, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)2u, moves.size());
   }
 }
@@ -96,8 +93,7 @@ testTest11()
   NumEffectState state(sstate);
   {
     MoveVector moves;
-    Store store(moves);
-    CaptureEffectToAroundKing8<BLACK>::generate<>(state, store);
+    CaptureEffectToAroundKing8<BLACK>::generate(state, moves);
   }
 
 }
