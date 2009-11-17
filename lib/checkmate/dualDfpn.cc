@@ -2,6 +2,7 @@
  */
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/dfpn.h"
+#include "osl/checkmate/dfpnRecord.h"
 #ifdef OSL_DFPN_SMP
 #  include "osl/checkmate/dfpnParallel.h"
 #endif
@@ -17,7 +18,9 @@
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
 #  include "osl/stat/ratio.h"
 #endif
+#include "osl/misc/milliSeconds.h"
 #include <iostream>
+#include <iomanip>
 
 #define DFPN_SHARE_TABLE
 
@@ -273,6 +276,38 @@ osl::checkmate::
 DualDfpn::~DualDfpn()
 {
 }
+
+void osl::checkmate::
+DualDfpn::runGC()
+{
+#ifdef DFPN_SHARE_TABLE
+  size_t removed = 0;
+  size_t total = shared->table[BLACK].size() + shared->table[WHITE].size();
+  if (total < local_table_growth_limit*8)
+    return;
+# ifdef DFPN_DEBUG
+  MilliSeconds start = MilliSeconds::now();
+#endif
+  {
+#  ifdef OSL_SMP
+    SCOPED_LOCK(lk,shared->mutex);
+#  endif
+    removed += shared->table[BLACK].smallTreeGC();
+    removed += shared->table[WHITE].smallTreeGC();
+  }
+# ifdef DFPN_DEBUG
+  const double elapsed = start.elapsedSeconds();
+  if (removed > 10000 || elapsed > 0.1)
+    std::cerr << " GC " << removed
+	      << " entries " << std::setprecision(3)
+	      << ((sizeof(HashKey)+sizeof(DfpnRecord)+sizeof(char*)*2)
+		  * removed / (1<<20)) << "MB "
+	      << 100.0*removed/total << "%"
+	      << " (" << elapsed << " s)\n";
+#  endif
+#endif
+}
+
 
 template <osl::Player P>
 bool

@@ -71,6 +71,8 @@ namespace osl
 			 const HashKey& key, const PathEncoding& path,
 			 Move last_move=Move::INVALID());
 
+      void runGC();
+
       // debug
       void setVerbose(int level=1);
       int distance(Player attack, const HashKey& key) const;
