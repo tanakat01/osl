@@ -270,11 +270,11 @@ struct osl::checkmate::Dfpn::NodeBase
 
 struct osl::checkmate::Dfpn::Node : NodeBase
 {
-  MoveVector moves;
-  FixedCapacityVector<int,Move::MaxUniqMoves> proof_cost; // only attack
-  FixedCapacityVector<DfpnRecord,Move::MaxUniqMoves> children;
-  FixedCapacityVector<const DfpnPathRecord*,Move::MaxUniqMoves> children_path;
-  CArray<HashKey,Move::MaxUniqMoves> hashes;
+  DfpnMoveVector moves;
+  FixedCapacityVector<DfpnRecord,DfpnMaxUniqMoves> children;
+  FixedCapacityVector<const DfpnPathRecord*,DfpnMaxUniqMoves> children_path;
+  CArray<HashKey,DfpnMaxUniqMoves> hashes;
+  FixedCapacityVector<int8_t,DfpnMaxUniqMoves> proof_cost; // only attack
   size_t visit_time;
 
   const PieceStand nextWhiteStand(Player P, Move move) const
@@ -612,11 +612,39 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
   }
   void testTable() const
   {
+#ifdef USE_TBB_HASH
+    SCOPED_LOCK(lk,mutex);
+#endif
     for (list_t::const_iterator p=begin(); p!=end(); ++p) {
       if (p->working_threads)
 	std::cerr << std::bitset<16>(p->working_threads) << "\n";
       assert(p->working_threads == 0);
     }
+  }
+  size_t smallTreeGC(size_t threshold)
+  {
+    size_t removed = 0;
+#ifdef USE_TBB_HASH
+    SCOPED_LOCK(lk,mutex);
+#endif
+    list_t::iterator p=begin();
+    while (p!=end()) {
+      list_t::iterator q=p;
+      ++q;
+      if (q == end())
+	break;
+      if (! q->proof_disproof.isFinal() && q->node_count < threshold) {
+	erase_after(p);
+	++removed;
+	continue;
+      }
+      p = q;
+    }
+    if (! empty() && begin()->node_count < threshold) {
+      erase(begin());
+      ++removed;
+    }
+    return removed;
   }
 };
 template <osl::Player A>
@@ -962,7 +990,6 @@ DfpnTable::clear()
 void osl::checkmate::
 DfpnTable::testTable()
 {
-  total_size = 0;
   for (int i=0; i<DIVSIZE; ++i) {
 #if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
     SCOPED_LOCK(lk,mutex[i]);
@@ -970,6 +997,27 @@ DfpnTable::testTable()
     for (Table::iterator p=table[i].begin(); p!=table[i].end(); ++p)
       p->second.testTable();
   }
+}
+
+size_t osl::checkmate::
+DfpnTable::smallTreeGC(size_t threshold)
+{
+  size_t removed = 0;
+  for (int i=0; i<DIVSIZE; ++i) {
+#if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
+    SCOPED_LOCK(lk,mutex[i]);
+#endif
+    Table::iterator p=table[i].begin();
+    while (p!=table[i].end()) {
+      removed += p->second.smallTreeGC(threshold);
+      Table::iterator q = p;
+      ++p;
+      if (q->second.empty())
+	table[i].erase(q);
+    }
+  }
+  total_size -= removed;
+  return removed;
 }
 
 size_t osl::checkmate::
@@ -1262,7 +1310,7 @@ namespace osl
 
 template <osl::Player Turn>
 void osl::checkmate::
-Dfpn::sort(const NumEffectState& state, MoveVector& moves)
+Dfpn::sort(const NumEffectState& state, DfpnMoveVector& moves)
 {
 #ifdef MEMORIZE_SOLVED_IN_BITSET
   int last_sorted = 0, cur = 0; 
@@ -1280,13 +1328,13 @@ Dfpn::sort(const NumEffectState& state, MoveVector& moves)
 
 template <osl::Player P> 
 void osl::checkmate::
-Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
+Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves)
 {
   assert(moves.empty());
   if (state.inCheck(P))
   {
     using namespace osl::move_classifier;
-    MoveVector escape;
+    DfpnMoveVector escape;
     move_action::Store store(escape);
     move_generator::Escape<P,move_action::Store>::
       generateKingEscape(state, store);
@@ -1713,7 +1761,7 @@ Dfpn::attack()
 template <osl::Player P> 
 void osl::checkmate::
 Dfpn::generateEscape(const NumEffectState& state, bool need_full_width, 
-		     Position last_to, MoveVector& moves)
+		     Position last_to, DfpnMoveVector& moves)
 {
   assert(moves.empty());
 #ifdef GRAND_PARENT_DELAY
@@ -1723,7 +1771,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
 	  || ! state.hasEffectBy(P, last_to));
   if (delay_node)
   {
-    MoveVector all;
+    DfpnMoveVector all;
     move_action::Store store(all);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
       generateKingEscape(state, store);
@@ -1748,7 +1796,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
   }
 
   if (need_full_width) {
-    MoveVector others;
+    DfpnMoveVector others;
     move_action::Store store(others);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,false>::
       generateKingEscape(state, store);
@@ -1972,7 +2020,7 @@ Dfpn::defense()
       != debug_node.end())
     tree->dump(__LINE__);
 #endif
-  CArray<char,Move::MaxUniqMoves> target;
+  CArray<char,DfpnMaxUniqMoves> target;
   for (int loop=0; true; ++loop) {
     std::fill(target.begin(), target.begin()+(int)node.moves.size(), false);
     unsigned int min_disproof=record.min_pdp, min_disproof2=record.min_pdp;
@@ -2233,7 +2281,7 @@ Dfpn::analyze(const PathEncoding& path_src,
       }
     }
     std::cerr << "\n";
-    MoveVector moves;
+    DfpnMoveVector moves;
     if (state.getTurn() == table->attack()) {
       if (state.getTurn() == BLACK)
 	generateCheck<BLACK>(state, moves);

@@ -20,18 +20,17 @@ namespace osl
     {
       static void generateTo(const NumEffectState& state,
 			     Position p,
-			     move_action::Store action)
+			     move_action::Store& action)
       {
 	if (!p.isOnBoard()) return;
 	GenerateAddEffect<false>::generate(P, state, p, action);
       }
 
-      static void generate(const NumEffectState& state, move_action::Store& action)
+      static void generate(const NumEffectState& state, MoveVector& moves)
       {
-	
 	const Position king =  state.template getKingPosition<P>();
 	const Position center = Centering3x3::adjustCenter(king);
-
+	move_action::Store action(moves);
 	generateTo(state, center, action);
 	generateTo(state,
 		   center + Board_Table.getOffsetForBlack(UL),
@@ -57,7 +56,7 @@ namespace osl
 	generateTo(state,
 		   center + Board_Table.getOffsetForBlack(DR),
 		   action);
-	action.moves->unique();
+	moves.unique();
       }
     };
   }

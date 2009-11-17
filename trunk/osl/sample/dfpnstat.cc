@@ -135,18 +135,18 @@ void analyzeCheckmate(DfpnSearch& searcher, const NumEffectState& state, Move ch
   }
 
   {
-    MoveVector moves;
+    Dfpn::DfpnMoveVector moves;
     if (state.getTurn() == BLACK)
       Dfpn::generateEscape<BLACK>(new_state, false, Position(), moves);
     else
       Dfpn::generateEscape<WHITE>(new_state, false, Position(), moves);
-    std::cerr << "Escape " << moves;
+    std::cerr << "Escape " << moves.size()<< "\n";
     moves.clear();
     if (state.getTurn() == BLACK)
       Dfpn::generateEscape<BLACK>(new_state, true, Position(), moves);
     else
       Dfpn::generateEscape<BLACK>(new_state, true, Position(), moves);
-    std::cerr << "Escape full " << moves;
+    std::cerr << "Escape full " << moves.size() << "\n";
   }
 }
 
