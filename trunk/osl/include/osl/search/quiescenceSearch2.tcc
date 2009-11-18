@@ -640,8 +640,8 @@ searchInternal(int alpha, int beta, eval_t& ev, Move last_move,
   if (record)
   {
     const bool is_king_in_check = state.state().inCheck();
-    record->threatmate.update(P, (parent ? &(parent->threatmate) : 0), 
-			      is_king_in_check);
+    record->updateThreatmate(P, (parent ? &(parent->threatmate) : 0), 
+			     is_king_in_check);
     result = searchMain<P,true>(record, alpha, beta, ev, last_move,
 				additional_depth, need_eval_update);
 #ifdef MAKE_PV_IN_QUIESCE2

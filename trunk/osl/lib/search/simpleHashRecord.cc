@@ -16,7 +16,7 @@ SimpleHashRecord::dump(std::ostream& os) const
 	    << " " << best_move.getLogProb()
      << "\t";
   os << "limit: l " << lower_limit << " u " << upper_limit << "\n";
-  os << "in_check " << is_king_in_check << "\n";
+  os << "in_check " << inCheck() << "\n";
   if (hasLowerBound(0))
     os <<  lowerBound();
   else 
