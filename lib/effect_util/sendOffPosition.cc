@@ -32,7 +32,7 @@ Table::Table()
 	= Ptype_Table.getEffect(king, Offset32(dx, dy));
       if (! effect.hasEffect())
       {
-	reverse[i].push_back(normal[j]);
+	reverse[i].push_back(j);
       }
     }
   }
@@ -55,7 +55,7 @@ Table::Table()
 }
 
 template <osl::Player Attack>
-void
+osl::effect_util::SendOffPosition::SendOff8
 #if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((used))
 #endif
@@ -70,24 +70,41 @@ SendOffPosition::find(const NumEffectState& state, Position king_position,
     testPosition<Attack>(state, king_position+table.normal[i], i, flags);
   }
   const Offset8& offsets = table.reverse_all[flags];
+  SendOff8 data = 0;
   for (size_t i=0; i<offsets.size(); ++i)
   {
-    const Position candidate = king_position + offsets[i];
+    const Position candidate = king_position + table.normal[offsets[i]];
     if (! state.getPieceAt(candidate).isEdge()
-	&& state.countEffect(alt(Attack), candidate) == 1)
+	&& state.countEffect(alt(Attack), candidate) == 1) {
       out.push_back(candidate);
+      data |= (1<<offsets[i]);
+    }
   }
+  return data;
 }
 
 void osl::effect_util::
+SendOffPosition::unpack(SendOff8 flags8, Position king_position,
+			Position8& out)
+{
+  assert(out.empty());
+  unsigned int flags = flags8;
+  while (flags) {
+    const int i = misc::BitOp::takeOneBit(flags);
+    const Position candidate = king_position + table.normal[i];
+    out.push_back(candidate);
+  }
+}
+
+osl::effect_util::SendOffPosition::SendOff8 osl::effect_util::
 SendOffPosition::find(Player attack, const NumEffectState& state, 
 		      Position king_position,
 		      Position8& out)
 {
   if (attack == BLACK)
-    find<BLACK>(state, king_position, out);
+    return find<BLACK>(state, king_position, out);
   else
-    find<WHITE>(state, king_position, out);
+    return find<WHITE>(state, king_position, out);
 }
 
 /* ------------------------------------------------------------------------- */
