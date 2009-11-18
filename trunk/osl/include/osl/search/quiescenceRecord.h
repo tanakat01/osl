@@ -101,11 +101,10 @@ namespace osl
       QuiescenceThreat threat1, threat2;
       int checkmate_nodes;
       int threatmate_nodes;
-      mutable Position8 sendoffs;
       /** upper_bound, lower_bound, static_value を探索した深さ */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
-      mutable bool sendoffs_initialized;
+      mutable SendOffPosition::SendOff8 sendoffs;
     public:
       /**
        * 使えない深さ.
@@ -118,7 +117,7 @@ namespace osl
 	: checkmate_nodes(0), threatmate_nodes(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
-	  static_value_type(UNKNOWN), sendoffs_initialized(false)
+	  static_value_type(UNKNOWN), sendoffs(SendOffPosition::invalidData())
       {
       }
       ~QuiescenceRecordBase() {}
@@ -159,22 +158,21 @@ namespace osl
       }
 
       template <Player Turn>
-      const Position8& sendOffPosition(const NumEffectState& state) const
+      const Position8 sendOffPosition(const NumEffectState& state) const
       {
 #ifdef OSL_SMP
 	SCOPED_LOCK(lk,mutex);
 #endif
 	assert(Turn == state.getTurn());
-	if (! sendoffs_initialized)
-	{
-	  const Position king_position = state.getKingPosition(alt(Turn));
-	  effect_util::SendOffPosition::find<Turn>(state, king_position, 
-						   sendoffs);
-	  sendoffs_initialized = true;
-	}
-	return sendoffs;
+	Position8 ret;
+	const Position king_position = state.getKingPosition(alt(Turn));
+	if (sendoffs == SendOffPosition::invalidData())
+	  sendoffs = SendOffPosition::find<Turn>(state, king_position, ret);
+	else
+	  SendOffPosition::unpack(sendoffs, king_position, ret);
+	return ret;
       }
-      const Position8& 
+      const Position8
       sendOffPosition(Player turn, const NumEffectState& state) const
       {
 	if (turn == BLACK)
