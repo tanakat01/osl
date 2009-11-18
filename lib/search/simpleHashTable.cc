@@ -23,7 +23,12 @@ osl::search::SimpleHashTable::
 {
   if (verbose > 1 && size())
   {
-    std::cerr << "SimpleHashTable size: " << size() 
+    std::cerr << "record-size " << sizeof(SimpleHashRecord)
+	      << ' ' << sizeof(QuiescenceRecord)
+	      << ' ' << sizeof(HashKey) << "\n";
+    std::cerr << "SimpleHashTable size: " << size() << " ("
+	      << ((sizeof(SimpleHashRecord)+sizeof(HashKey)+sizeof(SimpleHashRecord*))
+		  * size() / (1<<20)) << "MB)"
 	      << ", cache hit " << table->num_cache_hit
 	      << ", table full " << table->num_record_after_full << "\n";
   }

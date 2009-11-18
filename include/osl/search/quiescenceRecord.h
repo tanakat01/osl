@@ -101,10 +101,12 @@ namespace osl
       QuiescenceThreat threat1, threat2;
       int checkmate_nodes;
       int threatmate_nodes;
+      DualThreatmateState threatmate;
       /** upper_bound, lower_bound, static_value を探索した深さ */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
       mutable SendOffPosition::SendOff8 sendoffs;
+      bool is_king_in_check;
     public:
       /**
        * 使えない深さ.
@@ -117,12 +119,13 @@ namespace osl
 	: checkmate_nodes(0), threatmate_nodes(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
-	  static_value_type(UNKNOWN), sendoffs(SendOffPosition::invalidData())
+	  static_value_type(UNKNOWN), sendoffs(SendOffPosition::invalidData()),
+	  is_king_in_check(false)
       {
       }
       ~QuiescenceRecordBase() {}
     };
-    
+    class SimpleHashRecord;
     /**
      * QuiescenceSearch で表に保存するデータ
      */
@@ -136,7 +139,6 @@ namespace osl
       mutable Mutex mutex;
 #endif
     public:
-      DualThreatmateState threatmate;
       QuiescenceRecord()
       {
       }
@@ -144,7 +146,7 @@ namespace osl
        * copy constructor: copy everything except for mutex
        */
       QuiescenceRecord(const QuiescenceRecord& src)
-	: QuiescenceRecordBase(src), threatmate(src.threatmate)
+	: QuiescenceRecordBase(src)
       {
       }
       QuiescenceRecord& operator=(const QuiescenceRecord& src)
@@ -153,7 +155,6 @@ namespace osl
 	  return *this;
 	
 	QuiescenceRecordBase::operator=(src);
-	threatmate = src.threatmate;
 	return *this;
       }
 
@@ -318,6 +319,14 @@ namespace osl
       {
 	return (index == 0) ? threat1 : threat2;
       }
+      void updateThreatmate(Player turn, const DualThreatmateState *parent, bool in_check)
+      {
+#ifdef OSL_SMP
+	SCOPED_LOCK(lk,mutex);
+#endif
+	threatmate.updateInLock(turn, parent, in_check);
+      }
+      friend class SimpleHashRecord;
     };
     
   } // namespace search

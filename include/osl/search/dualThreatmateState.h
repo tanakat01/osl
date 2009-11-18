@@ -44,7 +44,7 @@ namespace osl
       const Move threatmateMove(Player king) const { 
 	return status(king).threatmateMove(); 
       }
-      void update(Player turn, const DualThreatmateState *parent, bool in_check)
+      void updateInLock(Player turn, const DualThreatmateState *parent, bool in_check)
       {
 	if (parent)
 	{

@@ -644,8 +644,8 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   testThreatmate<P>(record, in_pv);
 #endif
   // 探索前に ThreatmateState を設定
-  record->threatmate().update(P, (parent ? &(parent->threatmate()) : 0), 
-			      state().inCheck());
+  record->qrecord.updateThreatmate(P, (parent ? &(parent->threatmate()) : 0), 
+				   state().inCheck());
 
   MoveLogProb best_move;	// invalidated
   int best_value = this->minusInfty(P);
@@ -1072,7 +1072,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   record.inCheck() = state().inCheck();
 
   DualThreatmateState threatmate;
-  threatmate.update(P, &parent_threatmate, record.inCheck());
+  threatmate.updateInLock(P, &parent_threatmate, record.inCheck());
 
   int best_value = this->minusInfty(P);
   // TODO: 玉の回りのtakeback延長

@@ -207,7 +207,7 @@ MoveGenerator::nextTacticalMoveWithGeneration(const SearchState2& state)
   assert(record);
   while (true) {
     assert(cur_index >= moves.size());
-    if (cur_state == KING_ESCAPE && record->is_king_in_check) {
+    if (cur_state == KING_ESCAPE && record->inCheck()) {
       cur_state = FINISH;
       break;
     }
@@ -249,7 +249,7 @@ void osl::search::
 MoveGenerator::generateKingEscape(const SearchState2& sstate)
 {
   env.history = sstate.history();
-  if (! record->is_king_in_check) 
+  if (! record->inCheck()) 
     return;
   using namespace move_action;
 

@@ -24,7 +24,7 @@ void SacrificeCheckTest::testCount2()
   RecordStack record_stack;
   CPPUNIT_ASSERT_EQUAL(0, SacrificeCheck::count2(record_stack, history, 100));
   SimpleHashRecord *record0 = new SimpleHashRecord();
-  record0->is_king_in_check = true;
+  record0->setInCheck(true);
   record_stack.push(&record0);
   history.push(Move(Position(5,5),SILVER,BLACK));
 
@@ -37,7 +37,7 @@ void SacrificeCheckTest::testCount2()
   CPPUNIT_ASSERT_EQUAL(1, SacrificeCheck::count2(record_stack, history, 100));
 
   SimpleHashRecord *record2 = new SimpleHashRecord();
-  record2->is_king_in_check = true;
+  record2->setInCheck(true);
   record_stack.push(&record2);
   history.push(Move(Position(5,6),GOLD,BLACK));
 
