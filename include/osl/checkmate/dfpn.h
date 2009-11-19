@@ -79,7 +79,7 @@ namespace osl
 #endif
       static int keyToIndex(const HashKey& key)
       {
-	unsigned long val=key.getSignature();
+	unsigned long val=key.signature();
 	return (val>>24)%DIVSIZE;
       }
       template <Player Attack>

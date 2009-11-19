@@ -20,17 +20,10 @@ void osl::hash::GeneralBoardKey<T,SIZE>::setRandom()
     elements[i]=misc::Random<T>::newValue();
 }
 
-template<typename BoardKeyBase>
-void osl::hash::GeneralSignatureBoardKey<BoardKeyBase>::setRandom()
-{
-  board_key.setRandom();
-  signature=random();
-}
-
 template<typename SignatureBoardKeyBase>
 void osl::hash::GeneralHashKey<SignatureBoardKeyBase>::setRandom()
 {
-  signatureKey.setRandom();
+  board_key.setRandom();
   // pieceStandには触らない
 }
 

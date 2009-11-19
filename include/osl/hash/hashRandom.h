@@ -23,7 +23,7 @@ namespace osl
       }
       static int value(const HashKey& key) 
       {
-	return value(key.getSignature());
+	return value(key.signature());
       }
     };
   }

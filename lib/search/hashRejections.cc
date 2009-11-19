@@ -11,7 +11,7 @@ struct osl::search::HashRejections::Table
   {
     PieceStand black_stand;    
   };
-  typedef hash_map<hash::SignatureKey, Entry> table_t;
+  typedef hash_map<hash::BoardKey, Entry> table_t;
   table_t table;
 };
 
@@ -22,7 +22,7 @@ struct osl::search::HashRejections::RootTable
     PieceStand black_stand;
     HashKey parent;
   };
-  typedef hash_map<hash::SignatureKey, Entry> table_t;
+  typedef hash_map<hash::BoardKey, Entry> table_t;
   table_t table;
 };
 
@@ -61,7 +61,7 @@ HashRejections::addRejectionRoot(const NumEffectState& parent, const HashKey& ke
     if (moves[i] == move)
       continue;
     const HashKey new_key = key.newHashWithMove(moves[i]);
-    RootTable::Entry& e = root_table->table[new_key.getSignatureKey()];
+    RootTable::Entry& e = root_table->table[new_key.boardKey()];
     e.parent = key;
     e.black_stand = new_key.blackStand();
   }
@@ -77,7 +77,7 @@ HashRejections::clearRejectionRoot(const NumEffectState& parent, const HashKey& 
     if (moves[i] == move)
       continue;
     const HashKey new_key = key.newHashWithMove(moves[i]);
-    root_table->table.erase(new_key.getSignatureKey());
+    root_table->table.erase(new_key.boardKey());
   }
 }
 
@@ -91,7 +91,7 @@ HashRejections::addRejection(const NumEffectState& parent, const HashKey& key, M
     if (moves[i] == move)
       continue;
     const HashKey new_key = key.newHashWithMove(moves[i]);
-    Table::Entry& e = table->table[new_key.getSignatureKey()];
+    Table::Entry& e = table->table[new_key.boardKey()];
     e.black_stand = new_key.blackStand();
   }
 }
@@ -106,7 +106,7 @@ HashRejections::clearRejection(const NumEffectState& parent, const HashKey& key,
     if (moves[i] == move)
       continue;
     const HashKey new_key = key.newHashWithMove(moves[i]);
-    table->table.erase(new_key.getSignatureKey());
+    table->table.erase(new_key.boardKey());
   }
 }
 
@@ -114,7 +114,7 @@ bool osl::search::
 HashRejections::rejectionProbe(const HashKey& cur, const HashKey& parent) const
 {
   {
-    RootTable::table_t::const_iterator p = root_table->table.find(cur.getSignatureKey());
+    RootTable::table_t::const_iterator p = root_table->table.find(cur.boardKey());
     if (p != root_table->table.end() && p->second.parent != parent) {
       if (cur.turn() == BLACK) 
       {
@@ -129,7 +129,7 @@ HashRejections::rejectionProbe(const HashKey& cur, const HashKey& parent) const
     }
   }
   {
-    Table::table_t::const_iterator p = table->table.find(cur.getSignatureKey());
+    Table::table_t::const_iterator p = table->table.find(cur.boardKey());
     if (p != table->table.end()) {
       if (cur.turn() == BLACK) 
       {
