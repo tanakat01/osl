@@ -20,7 +20,7 @@ struct osl::checkmate::ProofTreeDepthDfpn::Table
   typedef osl::hash_map<HashKey, std::pair<int, Move> > map_t;
   typedef std::pair<const HashKey, std::pair<int, Move> > entry_t;
   typedef slist<const entry_t*> list_t;
-  typedef hash_map<SignatureKey, list_t> index_t;
+  typedef hash_map<BoardKey, list_t> index_t;
   map_t depth_table;
   index_t depth_index;
   const DfpnTable& table;
@@ -31,7 +31,7 @@ struct osl::checkmate::ProofTreeDepthDfpn::Table
   {
     depth_table[key] = std::make_pair(depth, best_move);
     const entry_t& e = *depth_table.find(key);
-    depth_index[key.getSignatureKey()].push_front(&e);
+    depth_index[key.boardKey()].push_front(&e);
   }
   bool find(const HashKey& key, int& depth, Move& best_move) const
   {
@@ -44,12 +44,12 @@ struct osl::checkmate::ProofTreeDepthDfpn::Table
   }
   bool expectMoreDepth(Player attack, const HashKey& key, int depth) const
   {
-    index_t::const_iterator p=depth_index.find(key.getSignatureKey());
+    index_t::const_iterator p=depth_index.find(key.boardKey());
     if (p == depth_index.end())
       return true;
     const list_t& l = p->second;
     for (list_t::const_iterator q=l.begin(); q!=l.end(); ++q) {
-      assert((*q)->first.getSignatureKey() == key.getSignatureKey());
+      assert((*q)->first.boardKey() == key.boardKey());
       if (attack == BLACK) {
 	if ((*q)->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
 	  if ((*q)->second.first >= depth)

@@ -31,15 +31,14 @@ namespace hash
 	elements[i] = src[i];	// better than memmove
     }
     typedef Integer int_t;
-    size_t size() const{ 
-      return SIZE; 
-    }
+    size_t size() const{ return SIZE; }
     int_t operator[](size_t i) const{
       return elements[i];
     }
     int_t& operator[](size_t i){
       return elements[i];
     }
+    unsigned int signature() const { return elements[1]; }
     /**
      * メモリ破壊を検出するためにrのplayer bitが0であることを確認
      */
@@ -100,7 +99,7 @@ namespace hash
     return !(l==r);
   }
   /**
-   * set等で使うためのみの不等号
+   * set等で使うためのみの不等号.  
    * full orderであること以外に深い意味はない
    */
   template<typename Integer,size_t SIZE>
@@ -113,30 +112,33 @@ namespace hash
   }
 
   /**
-   * BoardKey + hash table用のsignature
+   * BoardKey + 駒台(piece stand)
    */
   template<typename BoardKeyBase>
-  class GeneralSignatureBoardKey
+  struct GeneralHashKey
   {
-  public:
     typedef BoardKeyBase base_t;
-    typedef typename BoardKeyBase::int_t int_t;
-  private:
     BoardKeyBase board_key;
-    unsigned int signature;
-  public:
-    GeneralSignatureBoardKey() : signature(0)
+    PieceStand piece_stand;
+
+    typedef typename BoardKeyBase::int_t int_t;
+
+    GeneralHashKey()
     {
     }
-    unsigned int getSignature() const
-    {
-      return signature;
+    const base_t& boardKey() const{
+      return board_key;
     }
-    void setSignature(int s)
+    unsigned int signature() const
     {
-      signature=s;
+      return board_key.signature();
     }
-    const BoardKeyBase& getBoardKey() const{ return board_key; }
+    const PieceStand& pieceStand() const{
+      return piece_stand;
+    }
+    void setPieceStand(const PieceStand& p){
+      piece_stand=p;
+    }
     size_t size() const{ 
       return board_key.size(); 
     }
@@ -146,17 +148,29 @@ namespace hash
     int_t& operator[](size_t i){
       return board_key[i];
     }
-    GeneralSignatureBoardKey& operator+=(const GeneralSignatureBoardKey& r)
+    /**
+     * 駒台の情報を除いて同じかどうか.
+     * 手番が異なるものは異なると定義する
+     */
+    bool isSameBoard(const GeneralHashKey& key) const
+    {
+      return board_key == key.boardKey();
+    }
+    GeneralHashKey& operator+=(const GeneralHashKey& r)
     {
       board_key+=r.board_key;
-      signature+=r.signature;
+      piece_stand.addAtmostOnePiece(r.piece_stand);
       return *this;
     }
-    GeneralSignatureBoardKey& operator-=(const GeneralSignatureBoardKey& r)
+    GeneralHashKey& operator-=(const GeneralHashKey& r)
     {
       board_key-=r.board_key;
-      signature-=r.signature;
+      piece_stand.subAtmostOnePiece(r.piece_stand);
       return *this;
+    }
+    const PieceStand blackStand() const 
+    { 
+      return piece_stand;
     }
     void changeTurn()
     {
@@ -170,115 +184,6 @@ namespace hash
     {
       return board_key.isPlayerOfTurn(p);
     }
-    void setRandom();
-  };
-
-  template<typename T>
-  inline bool operator==(const GeneralSignatureBoardKey<T>& l,
-			 const GeneralSignatureBoardKey<T>& r)
-  {
-    /**
-     * signatureが違う場合の方が多いだろう
-     */
-    return l.getSignature() == r.getSignature() &&
-      l.getBoardKey() == r.getBoardKey();
-  }
-  template<typename T>
-  inline bool operator!=(const GeneralSignatureBoardKey<T>& l,
-			 const GeneralSignatureBoardKey<T>& r)
-  {
-    return !(l==r);
-  }
-  /**
-   * set等で使うためのみの不等号.
-   * full orderであること以外に深い意味はない
-   */
-  template<typename T>
-  inline bool operator<(const GeneralSignatureBoardKey<T>& l,
-			const GeneralSignatureBoardKey<T>& r)
-  {
-    if (l.getSignature() < r.getSignature()) return true;
-    else if (r.getSignature() < l.getSignature()) return false;
-    return l.getBoardKey() < r.getBoardKey();
-  }
-
-  /**
-   * SignatureBoardKey + 駒台(piece stand)
-   */
-  template<typename SignatureBoardKeyBase>
-  struct GeneralHashKey
-  {
-    typedef SignatureBoardKeyBase base_t;
-    SignatureBoardKeyBase signatureKey;
-    PieceStand pieceStand;
-
-    typedef typename SignatureBoardKeyBase::int_t int_t;
-
-    GeneralHashKey()
-    {
-    }
-    const base_t& getSignatureKey() const{
-      return signatureKey;
-    }
-    unsigned int getSignature() const
-    {
-      return signatureKey.getSignature();
-    }
-    void setSignature(int s)
-    {
-      signatureKey.setSignature(s);
-    }
-    const PieceStand& getPieceStand() const{
-      return pieceStand;
-    }
-    void setPieceStand(const PieceStand& p){
-      pieceStand=p;
-    }
-    size_t size() const{ 
-      return signatureKey.size(); 
-    }
-    int_t operator[](size_t i) const{
-      return signatureKey[i];
-    }
-    int_t& operator[](size_t i){
-      return signatureKey[i];
-    }
-    /**
-     * 駒台の情報を除いて同じかどうか.
-     * 手番が異なるものは異なると定義する
-     */
-    bool isSameBoard(const GeneralHashKey& key) const
-    {
-      return signatureKey == key.getSignatureKey();
-    }
-    GeneralHashKey& operator+=(const GeneralHashKey& r)
-    {
-      signatureKey+=r.signatureKey;
-      pieceStand.addAtmostOnePiece(r.pieceStand);
-      return *this;
-    }
-    GeneralHashKey& operator-=(const GeneralHashKey& r)
-    {
-      signatureKey-=r.signatureKey;
-      pieceStand.subAtmostOnePiece(r.pieceStand);
-      return *this;
-    }
-    const PieceStand blackStand() const 
-    { 
-      return pieceStand;
-    }
-    void changeTurn()
-    {
-      signatureKey.changeTurn();
-    }
-    void setPlayer(Player p) 
-    { 
-      signatureKey.setPlayer(p);
-    }
-    bool isPlayerOfTurn(Player p) const
-    {
-      return signatureKey.isPlayerOfTurn(p);
-    }
     Player turn() const { return isPlayerOfTurn(BLACK) ? BLACK : WHITE; }
     /**
      * pieceStandには触らない
@@ -291,10 +196,10 @@ namespace hash
 			 const GeneralHashKey<T>& r)
   {
     /**
-     * signatureKeyが違う場合の方が多いだろう
+     * board_keyが違う場合の方が多いだろう
      */
-    return l.signatureKey == r.signatureKey &&
-      l.pieceStand == r.pieceStand;
+    return l.board_key == r.board_key &&
+      l.piece_stand == r.piece_stand;
   }
   template<typename T>
   inline bool operator!=(const GeneralHashKey<T>& l,
@@ -312,15 +217,13 @@ namespace hash
   {
     if (l.pieceStand < r.pieceStand) return true;
     else if (r.pieceStand < l.pieceStand) return false;
-    return l.signatureKey < r.signatureKey;
+    return l.board_key < r.board_key;
   }
 
   typedef GeneralBoardKey<unsigned int,4> BoardKey32;
   typedef GeneralBoardKey<unsigned long long,2> BoardKey64;
-  typedef GeneralSignatureBoardKey<BoardKey32> SignatureKey32;
-  typedef GeneralSignatureBoardKey<BoardKey64> SignatureKey64;
-  typedef GeneralHashKey<SignatureKey32> HashKey32;
-  typedef GeneralHashKey<SignatureKey64> HashKey64;
+  typedef GeneralHashKey<BoardKey32> HashKey32;
+  typedef GeneralHashKey<BoardKey64> HashKey64;
 } // namespace hash
 } // namespace osl
 

@@ -213,18 +213,18 @@ namespace osl
     };
     class DfpnPathTable 
     {
-      typedef hash_map<SignatureKey, DfpnPathList> table_t;
+      typedef hash_map<BoardKey, DfpnPathList> table_t;
       table_t table;
     public:
       template <Player Attack>
       DfpnPathRecord *allocate(const HashKey& key, int depth, LoopToDominance& loop) 
       {
-	DfpnPathList& l = table[key.getSignatureKey()];
+	DfpnPathList& l = table[key.boardKey()];
 	return l.allocate<Attack>(key.blackStand(), depth, loop);
       }
       const DfpnPathRecord *probe(const HashKey& key) const
       {
-	table_t::const_iterator p = table.find(key.getSignatureKey());
+	table_t::const_iterator p = table.find(key.boardKey());
 	if (p == table.end()) 
 	  return 0;
 	return p->second.probe(key.blackStand());
@@ -742,13 +742,13 @@ List::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_mov
 #endif
 
 #ifdef USE_TBB_HASH
-struct osl::checkmate::DfpnTable::Table : public tbb::concurrent_hash_map<SignatureKey, List, TBBSignatureCompare> 
+struct osl::checkmate::DfpnTable::Table : public tbb::concurrent_hash_map<BoardKey, List, TBBSignatureCompare> 
 {
   Player attack;
   explicit Table(Player a=BLACK) : attack(a) {}
 };
 #else
-struct osl::checkmate::DfpnTable::Table : public hash_map<SignatureKey, List> 
+struct osl::checkmate::DfpnTable::Table : public hash_map<BoardKey, List> 
 {
   Player attack;
   explicit Table(Player a=BLACK) : attack(a) {}
@@ -803,11 +803,11 @@ DfpnTable::find(const HashKey& key, int subindex)
   assert(table[subindex].attack == Attack);
 #ifdef USE_TBB_HASH
   Table::accessor it;
-  if(!table[subindex].find(it,key.getSignatureKey()))
+  if(!table[subindex].find(it,key.boardKey()))
     return 0;
   return &it->second;
 #else
-  Table::const_iterator p = table[subindex].find(key.getSignatureKey());
+  Table::const_iterator p = table[subindex].find(key.boardKey());
   if (p == table[subindex].end())
     return 0;
   return &p->second;
@@ -821,11 +821,11 @@ DfpnTable::find(const HashKey& key, int subindex) const
   assert(table[subindex].attack == Attack);
 #ifdef USE_TBB_HASH
   Table::accessor it;
-  if(!table[subindex].find(it,key.getSignatureKey()))
+  if(!table[subindex].find(it,key.boardKey()))
     return 0;
   return &it->second;
 #else
-  Table::const_iterator p = table[subindex].find(key.getSignatureKey());
+  Table::const_iterator p = table[subindex].find(key.boardKey());
   if (p == table[subindex].end())
     return 0;
   return &p->second;
@@ -900,13 +900,13 @@ DfpnTable::store(const HashKey& key, DfpnRecord& value, int leaving_thread_id)
   const int i=keyToIndex(key);
 #ifdef USE_TBB_HASH
   Table::accessor it;
-  table[i].insert(it,key.getSignatureKey());
+  table[i].insert(it,key.boardKey());
   List& l = it->second;
 #else
 #  ifdef OSL_DFPN_SMP
   SCOPED_LOCK(lk,mutex[i]);
 #  endif
-  List& l = table[i][key.getSignatureKey()];
+  List& l = table[i][key.boardKey()];
 #endif
   if (l.store(value, leaving_thread_id)) {
 #ifdef OSL_USE_RACE_DETECTOR
@@ -924,13 +924,13 @@ DfpnTable::addDag(const HashKey& key, DfpnRecord& value)
   const int i=keyToIndex(key);
 #ifdef USE_TBB_HASH
   Table::accessor it;
-  table[i].insert(it,key.getSignatureKey());
+  table[i].insert(it,key.boardKey());
   List& l = it->second;
 #else
 #  ifdef OSL_DFPN_SMP
   SCOPED_LOCK(lk,mutex[i]);
 #  endif
-  List& l = table[i][key.getSignatureKey()];
+  List& l = table[i][key.boardKey()];
 #endif
   l.addDag(value);
 }
@@ -942,13 +942,13 @@ DfpnTable::setWorking(const HashKey& key, const DfpnRecord& value, int thread_id
   const int i=keyToIndex(key);
 #ifdef USE_TBB_HASH
   Table::accessor it;
-  table[i].insert(it,key.getSignatureKey());
+  table[i].insert(it,key.boardKey());
   List& l = it->second;
 #else
 #  ifdef OSL_DFPN_SMP
   SCOPED_LOCK(lk,mutex[i]);
 #  endif
-  List& l = table[i][key.getSignatureKey()];
+  List& l = table[i][key.boardKey()];
 #endif
   if (l.setWorking(value, thread_id)) {
 #ifdef OSL_USE_RACE_DETECTOR
@@ -964,13 +964,13 @@ DfpnTable::leaveWorking(const HashKey& key, int thread_id)
   const int i=keyToIndex(key);
 #ifdef USE_TBB_HASH
   Table::accessor it;
-  table[i].insert(it,key.getSignatureKey());
+  table[i].insert(it,key.boardKey());
   List& l = it->second;
 #else
 #  ifdef OSL_DFPN_SMP
   SCOPED_LOCK(lk,mutex[i]);
 #  endif
-  List& l = table[i][key.getSignatureKey()];
+  List& l = table[i][key.boardKey()];
 #endif
   l.leaveWorking(key.blackStand(), thread_id);
 }
@@ -1432,11 +1432,11 @@ Dfpn::attack()
     return;
   }
 #endif
-  assert(tree->depth + 2 < MaxDepth);
   if (tree->depth + 2 >= MaxDepth) {
     std::cerr << "throw " << thread_id << "\n";
     throw DepthLimitReached();
   }
+  assert(tree->depth + 2 < MaxDepth);
   record = table->probe<P>(node.hash_key, node.white_stand);
   assert(record.stands[BLACK] == node.hash_key.blackStand());
   assert(record.stands[WHITE] == node.white_stand);

@@ -12,11 +12,8 @@ namespace osl
 #ifndef MINIMAL
 std::ostream& osl::hash::operator<<(std::ostream& os,const osl::hash::HashKey& h)
 {
-  os << h.getPieceStand();
-  os << ':' 
-     << std::setfill('0') << std::setbase(16) << std::setw(8)
-     << h.getSignature();
-  const BoardKey& board_key = h.getSignatureKey().getBoardKey();
+  os << h.pieceStand();
+  const BoardKey& board_key = h.boardKey();
   for (size_t i=0; i<board_key.size(); ++i)
   {
     os << ':' 
@@ -28,7 +25,7 @@ std::ostream& osl::hash::operator<<(std::ostream& os,const osl::hash::HashKey& h
 
 void osl::hash::HashKey::dumpContents(std::ostream& os) const
 {
-  os << getPieceStand().getFlags() << ' ' << getSignature();
+  os << pieceStand().getFlags();
   for (size_t i=0; i<size(); ++i) {
     os << ' ' << operator[](i);
   }
@@ -50,10 +47,7 @@ const osl::hash::HashKey osl::hash::HashKey::readFromDump(std::istream& is)
   HashKey key;
   int stand;
   is >> stand;
-  key.pieceStand = PieceStand(stand);
-  unsigned int signature;
-  is >> signature;
-  key.setSignature(signature);
+  key.piece_stand = PieceStand(stand);
   for (size_t i=0; i<key.size(); ++i) {
     is >> key[i];
   }

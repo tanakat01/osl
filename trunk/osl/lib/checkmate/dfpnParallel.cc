@@ -20,7 +20,7 @@ DfpnParallel::DfpnParallel(size_t threads)
 osl::checkmate::
 DfpnParallel::~DfpnParallel()
 {
-#ifndef NDEBUG
+#ifdef DFPN_DEBUG
   table->testTable();
 #endif
 }
