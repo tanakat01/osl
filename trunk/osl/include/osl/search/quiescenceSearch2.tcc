@@ -1018,7 +1018,11 @@ searchMain(QuiescenceRecord *record,
   // 詰めろ防止
   const bool has_threatmate
     = has_record 
-    && record->threatmate.isThreatmate(P);
+    && record->threatmate.isThreatmate(P)
+#ifdef OSL_SMP
+    && record->threatmate.threatmateMove(P).isNormal()
+#endif
+    ;
   if (has_threatmate)
   {
     moves.clear();
