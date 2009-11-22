@@ -33,7 +33,7 @@ namespace osl
       uint32_t working_threads;
       Position last_to;
       enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
-      ProofPiecesType proof_pieces_set;
+      int8_t proof_pieces_set;
       char need_full_width, false_branch;
 #ifdef NAGAI_DAG_TEST
       bool dag_terminal;
