@@ -40,7 +40,7 @@ namespace osl
       void addNodeCount(size_t diff)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	search_nodes += diff;
       }
@@ -51,7 +51,7 @@ namespace osl
       void setAbsoluteValue(Move best_move, int value, int limit)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	lower_limit = limit;
 	lower_bound = value;
@@ -72,7 +72,7 @@ namespace osl
       void setAbsoluteValue(MoveLogProb best_move, int value, int limit)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	lower_limit = limit;
 	lower_bound = value;
@@ -90,7 +90,7 @@ namespace osl
 			 int value)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	assert((value % 2) == 0);
 	assert(limit >= 0);
@@ -113,7 +113,7 @@ namespace osl
 			 int value)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	assert((value % 2) == 0);
 	assert(limit >= 0);
@@ -168,7 +168,7 @@ namespace osl
       int threatmateNodes() const { return qrecord.threatmate_nodes; }
       const MoveLogProb bestMove() const { 
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	return best_move; 
       }
@@ -200,7 +200,7 @@ namespace osl
       void resetValue()
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	lower_limit = -1;
 	upper_limit = -1;
@@ -210,7 +210,7 @@ namespace osl
       bool hasGreaterLowerBound(int limit, int threshold, int& val) const
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	if ((lowerLimit() < limit)
 	    || (EvalTraits<P>::betterThan(threshold, lowerBound())))
@@ -223,7 +223,7 @@ namespace osl
       bool hasLesserUpperBound(int limit, int threshold, int& val) const
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
 	if ((upperLimit() < limit)
 	    || (EvalTraits<P>::betterThan(upperBound(), threshold)))
@@ -241,16 +241,16 @@ namespace osl
       bool inCheck() const
       {
 #ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
-	return qrecord.is_king_in_check;
+	return qrecord.threatmate.flags.is_king_in_check;
       }
       void setInCheck(bool new_value)
       {
 #ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,qrecord.mutex);
+	SCOPED_LOCK_CHAR(lk,qrecord.mutex);
 #endif
-	qrecord.is_king_in_check = new_value;
+	qrecord.threatmate.flags.is_king_in_check = new_value;
       }
     };
   } // namespace search

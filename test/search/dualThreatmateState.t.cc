@@ -26,6 +26,7 @@ public:
     t.setThreatmate(BLACK, bmove); // 先手番、先手玉に詰めろ
     CPPUNIT_ASSERT(t.isThreatmate(BLACK));
     CPPUNIT_ASSERT(! t.isThreatmate(WHITE));
+    CPPUNIT_ASSERT_EQUAL(bmove, t.threatmateMove(BLACK));
 
     DualThreatmateState mc;
     mc.updateInLock(BLACK, &t, false);

@@ -15,9 +15,9 @@ namespace osl
   {
     struct ThreatmateStateData
     {
-      Move threatmate_move;
       char current_status;
     };
+    class DualThreatmateState;
     /**
      * 詰めろを考慮した詰将棋探索のための状態管理.
      * http://www31.ocn.ne.jp/~kfend/inside_kfend/ptc.html#c3
@@ -28,6 +28,7 @@ namespace osl
      */
     class ThreatmateState : protected ThreatmateStateData
     {
+      friend class DualThreatmateState;
     public:
       enum Status {
 	UNKNOWN = 0,
@@ -50,12 +51,6 @@ namespace osl
       void setThreatmate(Status s) { 
 	current_status = s; 
       }
-      void setThreatmate(Move m) { 
-	assert(m.isNormal());
-	threatmate_move = m;
-	current_status = THREATMATE; 
-      }
-
       bool isUnknown() const { 
 	return current_status == UNKNOWN; 
       }
@@ -71,9 +66,6 @@ namespace osl
       }
       Status status() const { 
 	return static_cast<Status>(current_status); 
-      }
-      const Move threatmateMove() const { 
-	return threatmate_move; 
       }
       const ThreatmateState newStatus(bool is_check) const
       {

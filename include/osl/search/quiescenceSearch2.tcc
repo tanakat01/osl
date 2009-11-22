@@ -996,7 +996,7 @@ searchMain(QuiescenceRecord *record,
 
   // TakeBack 優先
   assert(moves.empty());
-  if (((! has_record) || record->moves_size()==0)
+  if (((! has_record) || record->movesEmpty())
       && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.state().getPieceOnBoard(last_to);
@@ -1106,7 +1106,7 @@ searchMain(QuiescenceRecord *record,
   if ((depthFromRoot() < QSearch2PrivateTraits::DropDepthFromRoot)
       || (isMajorBasic(last2_move.capturePtype())
 	  && ((depthFromRoot() < QSearch2PrivateTraits::DropDepthFromRoot+2)
-	      || (has_record && record->moves_size() < 4)
+	      || (has_record && record->movesSizeLessThan(4))
 	    ))
       || QSearch2Util<has_record>::moreMoves(record))
   {
