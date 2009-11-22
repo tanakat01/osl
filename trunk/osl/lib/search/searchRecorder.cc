@@ -1,4 +1,4 @@
-/* mtdfRecorder.cc
+/* searchRecorder.cc
  */
 #include "osl/search/searchRecorder.h"
 #include "osl/search/realizationProbability.h"

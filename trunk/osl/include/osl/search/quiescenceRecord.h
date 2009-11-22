@@ -4,7 +4,6 @@
 #define _QUIESCENCERECORD_H
 
 #include "osl/search/dualThreatmateState.h"
-#include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
@@ -48,15 +47,19 @@ namespace osl
       }
     };    
 
-    struct BestMoves : public FixedCapacityVector<Move,4>
+    struct BestMoves : public CArray<Move,4>
     {
       BestMoves()
       {
-#ifdef OSL_SMP
+	// automaticallyfilled by invalid data by constructor
+      }
+      size_t capacity() const { return size(); }
+      size_t sizeFilled() const
+      {
 	for (size_t i=0; i<capacity(); ++i)
-	  push_back(Move());	// fill by invalid data
-	clear();
-#endif
+	  if (! operator[](i).isNormal())
+	    return i;
+	return capacity();
       }
       void add(Move m)
       {
@@ -67,25 +70,32 @@ namespace osl
 	  std::rotate(begin(), p, p+1);
 	  return;
 	}
-	if (size() == capacity())
-	  pop_back();
-	push_back(m);
-	std::rotate(begin(), begin()+(int)size()-1, begin()+(int)size());
+	size_t size = sizeFilled();
+	if (size == capacity())
+	  operator[](capacity()-1) = m;
+	else
+	  operator[](size++) = m;
+	std::rotate(begin(), begin()+(int)size-1, begin()+(int)size);
+      }
+      void clear()
+      {
+	fill(Move());
       }
       void addSecondary(const MoveVector& v) 
       {
-	FixedCapacityVector<Move,4> copy = *this;
+	CArray<Move,4> copy = *this;
 	clear();
-	if (! copy.empty())
-	  push_back(copy[0]);
-	for (size_t i=0; i<v.size() && size()<capacity(); ++i) {
+	size_t size = 0;
+	if (copy[0].isNormal())
+	  operator[](size++) = copy[0];
+	for (size_t i=0; i<v.size() && size<capacity(); ++i) {
 	  assert(v[i].isNormal());
-	  if (std::find(begin(), end(), v[i]) == end())
-	    push_back(v[i]);
+	  if (std::find(begin(), begin()+(int)size, v[i]) == begin()+(int)size)
+	    operator[](size++) = v[i];
 	}
-	for (size_t i=1; i<copy.size() && size()<capacity(); ++i)
-	  if (std::find(begin(), end(), copy[i]) == end())
-	    push_back(copy[i]);
+	for (size_t i=1; i<copy.size() && copy[i].isNormal() && size<capacity(); ++i)
+	  if (std::find(begin(), begin()+(int)size, copy[i]) == begin()+(int)size)
+	    operator[](size++) = copy[i];
       }
     };
     
@@ -96,17 +106,14 @@ namespace osl
     {
       int upper_bound, lower_bound;
       BestMoves best_moves;
-      int static_value;
       /** static_value への脅威 */
       QuiescenceThreat threat1, threat2;
+      int static_value;
       int checkmate_nodes;
-      int threatmate_nodes;
       DualThreatmateState threatmate;
+      int threatmate_nodes;
       /** upper_bound, lower_bound, static_value を探索した深さ */
-      char upper_depth, lower_depth, static_value_depth;
-      char static_value_type;
-      mutable SendOffPosition::SendOff8 sendoffs;
-      bool is_king_in_check;
+      int8_t upper_depth, lower_depth, static_value_depth;
     public:
       /**
        * 使えない深さ.
@@ -118,9 +125,7 @@ namespace osl
       QuiescenceRecordBase() 
 	: checkmate_nodes(0), threatmate_nodes(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
-	  static_value_depth(InitialDepth), 
-	  static_value_type(UNKNOWN), sendoffs(SendOffPosition::invalidData()),
-	  is_king_in_check(false)
+	  static_value_depth(InitialDepth)
       {
       }
       ~QuiescenceRecordBase() {}
@@ -135,7 +140,7 @@ namespace osl
       static const char *toString(StaticValueType);
     private:
 #ifdef OSL_SMP
-      typedef osl::misc::LightMutex Mutex;
+      typedef osl::misc::LightMutexChar Mutex;
       mutable Mutex mutex;
 #endif
     public:
@@ -162,15 +167,15 @@ namespace osl
       const Position8 sendOffPosition(const NumEffectState& state) const
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	assert(Turn == state.getTurn());
 	Position8 ret;
 	const Position king_position = state.getKingPosition(alt(Turn));
-	if (sendoffs == SendOffPosition::invalidData())
-	  sendoffs = SendOffPosition::find<Turn>(state, king_position, ret);
+	if (threatmate.sendoffs == SendOffPosition::invalidData())
+	  threatmate.sendoffs = SendOffPosition::find<Turn>(state, king_position, ret);
 	else
-	  SendOffPosition::unpack(sendoffs, king_position, ret);
+	  SendOffPosition::unpack(threatmate.sendoffs, king_position, ret);
 	return ret;
       }
       const Position8
@@ -188,7 +193,7 @@ namespace osl
       int checkmateNodesLeft(int max)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	if (max > checkmate_nodes)
 	{
@@ -205,7 +210,7 @@ namespace osl
       int threatmateNodesLeft(int max)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	if (max > threatmate_nodes)
 	{
@@ -222,7 +227,7 @@ namespace osl
       void clear()
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	best_moves.clear();
 	upper_depth = lower_depth = static_value_depth = InitialDepth;
@@ -232,7 +237,7 @@ namespace osl
 			  const QuiescenceThreat& t2=QuiescenceThreat())
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
@@ -240,14 +245,14 @@ namespace osl
 	static_value = value;
 	threat1 = t1;
 	threat2 = t2;
-	static_value_type = type;
+	threatmate.flags.static_value_type = type;
 	static_value_depth = depth;
       }
     public:
       void setLowerBound(int depth, int bound, Move best_move)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
@@ -261,7 +266,7 @@ namespace osl
       void setUpperBound(int depth, int bound)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
@@ -279,7 +284,7 @@ namespace osl
       void setHistoryValue(Move best_move, int value)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	best_moves.add(best_move);
 	setHistoryValue(value);
@@ -288,12 +293,12 @@ namespace osl
       void addKillerMoves(const MoveVector& new_moves)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif	
 	best_moves.addSecondary(new_moves);
       }
       StaticValueType staticValueType() const { 
-	return static_cast<StaticValueType>(static_value_type); 
+	return static_cast<StaticValueType>(threatmate.flags.static_value_type); 
       }
       bool hasStaticValue() const { return staticValueType() != UNKNOWN; }
       int staticValue() const { assert(hasStaticValue()); return static_value; }
@@ -302,16 +307,20 @@ namespace osl
       int lowerDepth() const { return lower_depth; }
       int upperBound() const { return upper_bound; }
       int lowerBound() const { return lower_bound; }
-      const Move bestMove() const { return best_moves.empty() ? Move() : best_moves[0]; }
+      const Move bestMove() const { return best_moves[0]; }
+      int movesEmpty() const { return ! best_moves[1].isNormal(); }
+      int movesSizeLessThan(size_t n) const { 
+	return best_moves.capacity() < n || ! best_moves[n-1].isNormal(); 
+      }
       int moves_size() const { 
-	return std::max(0, (int)best_moves.size()-1); 
+	return std::max(0, (int)best_moves.sizeFilled()-1); 
       }
       void loadMoves(MoveVector& dst) const{
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	dst.clear();
-	for (size_t i=1; i<best_moves.size(); ++i)
+	for (size_t i=1; i<best_moves.capacity() && best_moves[i].isNormal(); ++i)
 	  dst.push_back(best_moves[i]);
       }
       void dump(std::ostream&) const;
@@ -322,7 +331,7 @@ namespace osl
       void updateThreatmate(Player turn, const DualThreatmateState *parent, bool in_check)
       {
 #ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
+	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	threatmate.updateInLock(turn, parent, in_check);
       }
