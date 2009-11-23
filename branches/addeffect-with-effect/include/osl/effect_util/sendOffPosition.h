@@ -9,12 +9,13 @@ namespace osl
 {
   namespace effect_util
   {
-    struct Offset8 : public FixedCapacityVector<Offset,8>
+    struct Offset8 : public FixedCapacityVector<int,8>
     {
     };
     /** 送り金のような玉で取ると利きがはずれる駒が発生するマスを調査 */
     struct SendOffPosition
     {
+      typedef uint8_t SendOff8;
       template <Player Attack>
       static bool onlyOneSupport(const NumEffectState& state, Position target)
       {
@@ -25,11 +26,13 @@ namespace osl
 	  && (state.countEffect(alt(Attack), target) == 1);
       }
       template <Player Attack>
-      static void find(const NumEffectState& state, Position king_position,
-		       Position8& out);
-      static void find(Player attack,
-		       const NumEffectState& state, Position king_position,
-		       Position8& out);
+      static SendOff8 find(const NumEffectState& state, Position king_position,
+			      Position8& out);
+      static SendOff8 find(Player attack,
+			      const NumEffectState& state, Position king_position,
+			      Position8& out);
+      static SendOff8 invalidData() { return 0xff; }
+      static void unpack(SendOff8, Position king, Position8& out);
       struct Table
       {
 	CArray<Offset,8> normal;
@@ -50,6 +53,7 @@ namespace osl
       }
     };
   } // namespace effect_util
+  using effect_util::SendOffPosition;
 } // namespace osl
 
 #endif /* _SENDOFFPOSITION_H */

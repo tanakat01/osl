@@ -15,9 +15,9 @@ namespace osl
   {
     struct ThreatmateStateData
     {
-      Move threatmate_move;
       char current_status;
     };
+    class DualThreatmateState;
     /**
      * 詰めろを考慮した詰将棋探索のための状態管理.
      * http://www31.ocn.ne.jp/~kfend/inside_kfend/ptc.html#c3
@@ -28,6 +28,7 @@ namespace osl
      */
     class ThreatmateState : protected ThreatmateStateData
     {
+      friend class DualThreatmateState;
     public:
       enum Status {
 	UNKNOWN = 0,
@@ -42,79 +43,32 @@ namespace osl
       };
     private:
       static const CArray<Status,5*2> transition;
-#ifdef OSL_SMP
-      mutable LightMutex mutex;
-#endif
     public:
       ThreatmateState(Status s=UNKNOWN)
       {
 	current_status = s;
       }
-      ThreatmateState(const ThreatmateState& src) : ThreatmateStateData(src)
-      {
-      }
-      ThreatmateState& operator=(const ThreatmateState& src)
-      {
-	if (this != &src)
-	  ThreatmateStateData::operator=(src);
-	return *this;
-      }
       void setThreatmate(Status s) { 
-#ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,mutex);
-#endif
 	current_status = s; 
       }
-      void setThreatmate(Move m) { 
-#ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
-#endif
-	threatmate_move = m;
-	current_status = THREATMATE; 
-      }
-
       bool isUnknown() const { 
-#ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,mutex);
-#endif
 	return current_status == UNKNOWN; 
       }
       bool isThreatmate() const { 
-#ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,mutex);
-#endif
 	return current_status == THREATMATE; 
       }
       bool maybeThreatmate() const { 
-#ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,mutex);
-#endif
 	return (current_status == THREATMATE) 
 	  || (current_status == MAYBE_THREATMATE);
       }
       bool mayHaveCheckmate() const {
-#ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,mutex);
-#endif
 	return current_status == MAY_HAVE_CHECKMATE; 
       }
       Status status() const { 
-#ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,mutex);
-#endif
 	return static_cast<Status>(current_status); 
-      }
-      const Move threatmateMove() const { 
-#ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,mutex);
-#endif
-	return threatmate_move; 
       }
       const ThreatmateState newStatus(bool is_check) const
       {
-#ifdef OSL_USE_RACE_DETECTOR
-	SCOPED_LOCK(lk,mutex);
-#endif
 	return transition[current_status*2+is_check];
       }
 
@@ -123,11 +77,6 @@ namespace osl
 	if (maybeThreatmate() || ! parent)
 	  return;
 	const ThreatmateState new_status = parent->newStatus(in_check);
-#ifdef OSL_SMP
-	SCOPED_LOCK(lk,mutex);
-	if (! (current_status == THREATMATE
-	       || current_status == MAYBE_THREATMATE))
-#endif
 	  *this = new_status;
       }
     };

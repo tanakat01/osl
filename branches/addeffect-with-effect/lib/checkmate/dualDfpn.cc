@@ -2,6 +2,7 @@
  */
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/dfpn.h"
+#include "osl/checkmate/dfpnRecord.h"
 #ifdef OSL_DFPN_SMP
 #  include "osl/checkmate/dfpnParallel.h"
 #endif
@@ -17,7 +18,9 @@
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
 #  include "osl/stat/ratio.h"
 #endif
+#include "osl/misc/milliSeconds.h"
 #include <iostream>
+#include <iomanip>
 
 #define DFPN_SHARE_TABLE
 
@@ -149,7 +152,7 @@ struct osl::checkmate::DualDfpn::Shared
   CArray<LightMutex,max_oracle_list_size> proof_by_oracle_mutex;
 #endif
 #ifdef OSL_DFPN_SMP
-  DfpnParallel parallel_search;
+  CArray<boost::scoped_ptr<DfpnParallel>,2> parallel_search;
 #endif
   typedef slist<PathEncoding> disproof_list_t;
   typedef hash_map<HashKey, disproof_list_t> disproof_table_t;
@@ -274,6 +277,38 @@ DualDfpn::~DualDfpn()
 {
 }
 
+void osl::checkmate::
+DualDfpn::runGC()
+{
+#ifdef DFPN_SHARE_TABLE
+  size_t removed = 0;
+  size_t total = shared->table[BLACK].size() + shared->table[WHITE].size();
+  if (total < local_table_growth_limit*8)
+    return;
+# ifdef DFPN_DEBUG
+  MilliSeconds start = MilliSeconds::now();
+#endif
+  {
+#  ifdef OSL_SMP
+    SCOPED_LOCK(lk,shared->mutex);
+#  endif
+    removed += shared->table[BLACK].smallTreeGC();
+    removed += shared->table[WHITE].smallTreeGC();
+  }
+# ifdef DFPN_DEBUG
+  const double elapsed = start.elapsedSeconds();
+  if (removed > 10000 || elapsed > 0.1)
+    std::cerr << " GC " << removed
+	      << " entries " << std::setprecision(3)
+	      << ((sizeof(HashKey)+sizeof(DfpnRecord)+sizeof(char*)*2)
+		  * removed / (1<<20)) << "MB "
+	      << 100.0*removed/total << "%"
+	      << " (" << elapsed << " s)\n";
+#  endif
+#endif
+}
+
+
 template <osl::Player P>
 bool
 #if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
@@ -308,6 +343,8 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
 #endif
       shared->proof_by_oracle[i].add(pdp.isCheckmateSuccess());
     }
+    if (pdp.isCheckmateSuccess()) 
+      assert(best_move.isNormal());
     if (pdp.isFinal())
       return pdp.isCheckmateSuccess();
   }
@@ -349,6 +386,7 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
     }
     if (! pdp.isCheckmateSuccess())
       return false;
+    assert(best_move.isNormal());
     // fall through if checkmate success (TODO: efficient proof tree migration)
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
     need_migration = true;
@@ -372,6 +410,8 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
 #endif
     shared->disproof_table[key].push_front(path);
   }
+  if (pdp.isCheckmateSuccess())
+    assert(best_move.isNormal());
   return pdp.isCheckmateSuccess();
 }
 
@@ -404,20 +444,26 @@ DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state,
 #ifdef OSL_SMP
     SCOPED_LOCK(lk,shared->mutex);
 #endif
-    pdp = shared->parallel_search.hasCheckmateMove
+    if (! shared->parallel_search[P]) {
+      shared->parallel_search[P].reset(new DfpnParallel(std::min(OslConfig::numCPUs(), 8)));
+#ifdef DFPN_SHARE_TABLE
+      shared->parallel_search[P]->setTable(&(shared->table[P]));
+#else
+      shared->parallel_search[P]->setTable(&(local->table[P]));
+#endif
+    }
+    pdp = shared->parallel_search[P]->hasCheckmateMove
       (state, key, path, node_limit, best_move, proof_pieces, last_move);
-    count = shared->parallel_search.nodeCount();
+    count = shared->parallel_search[P]->nodeCount();
   }
   shared->addMainNodeCount(count);
   if (pdp.isCheckmateSuccess())
     shared->pool[P].addProof(state, key, proof_pieces);
-#ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
-  if (need_migration)
-    migration_success.add(pdp.isCheckmateSuccess());
-#endif
   if (pdp.isLoopDetection()) {
     shared->disproof_table[key].push_front(path);
   }
+  if (pdp.isCheckmateSuccess())
+    assert(best_move.isNormal());
   return pdp.isCheckmateSuccess();
 }
 

@@ -4,11 +4,53 @@
 #define OSL_DFPNPARALLEL_H
 
 #include "osl/checkmate/dfpn.h"
+#include "osl/misc/lightMutex.h"
 
 namespace osl
 {
   namespace checkmate
   {
+    struct DfpnShared
+    {
+      struct ThreadData
+      {
+	HashKey restart_key;
+	volatile int depth;
+	volatile bool restart;
+	LightMutex mutex;
+	ThreadData() : depth(0), restart(false)
+	{
+	}
+	void clear()
+	{
+	  restart = false;
+	  restart_key = HashKey();
+	}
+      } __attribute__ ((aligned (64)));
+      volatile bool stop_all;
+      CArray<ThreadData, 32> data;
+      DfpnShared() : stop_all(false)
+      {
+      }
+      void restartThreads(const HashKey& key, int depth, unsigned int threads)
+      {
+	for (int i=0; i<32; ++i)
+	  if ((1u << i) & threads) {
+	    SCOPED_LOCK(lk, data[i].mutex);
+	    if (! data[i].restart || data[i].depth > depth) {
+	      data[i].restart_key = key;
+	      data[i].depth = depth;
+	      data[i].restart = true;
+	    }
+	  }
+      }
+      void clear()
+      {
+	stop_all = false;
+	for (size_t i=0; i<data.size(); ++i)
+	  data[i].clear();
+      }
+    };
 #ifdef OSL_DFPN_SMP
     class DfpnParallel : boost::noncopyable
     {

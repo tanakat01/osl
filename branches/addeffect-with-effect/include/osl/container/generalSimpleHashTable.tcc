@@ -92,7 +92,7 @@ private:
 #ifdef USE_TBB_HASH
     return 0;
 #else
-    unsigned long val=key.getSignature();
+    unsigned long val=key.signature();
     return (val>>24)%DIVSIZE;
 #endif
   }

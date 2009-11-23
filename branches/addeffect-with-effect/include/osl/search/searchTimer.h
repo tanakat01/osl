@@ -147,6 +147,8 @@ namespace osl
 	  = (shared_timer->start_time + shared_timer->assigned.max - now).toSeconds();
 	return std::max(0, static_cast<int>(nps * left));
       }
+      /** メモリとノード数の関係を調整.　探索中は利用不可．*/
+      static void adjustMemoryUseLimit(double scale=0.9);
     private:
       void testAndUpdateNextTimeTest(uint64_t node_count);
       void throwStop();

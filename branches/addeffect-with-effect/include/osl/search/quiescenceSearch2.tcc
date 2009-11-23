@@ -640,8 +640,8 @@ searchInternal(int alpha, int beta, eval_t& ev, Move last_move,
   if (record)
   {
     const bool is_king_in_check = state.state().inCheck();
-    record->threatmate.update(P, (parent ? &(parent->threatmate) : 0), 
-			      is_king_in_check);
+    record->updateThreatmate(P, (parent ? &(parent->threatmate) : 0), 
+			     is_king_in_check);
     result = searchMain<P,true>(record, alpha, beta, ev, last_move,
 				additional_depth, need_eval_update);
 #ifdef MAKE_PV_IN_QUIESCE2
@@ -996,7 +996,7 @@ searchMain(QuiescenceRecord *record,
 
   // TakeBack 優先
   assert(moves.empty());
-  if (((! has_record) || record->moves_size()==0)
+  if (((! has_record) || record->movesEmpty())
       && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.state().getPieceOnBoard(last_to);
@@ -1018,7 +1018,11 @@ searchMain(QuiescenceRecord *record,
   // 詰めろ防止
   const bool has_threatmate
     = has_record 
-    && record->threatmate.isThreatmate(P);
+    && record->threatmate.isThreatmate(P)
+#ifdef OSL_SMP
+    && record->threatmate.threatmateMove(P).isNormal()
+#endif
+    ;
   if (has_threatmate)
   {
     moves.clear();
@@ -1102,7 +1106,7 @@ searchMain(QuiescenceRecord *record,
   if ((depthFromRoot() < QSearch2PrivateTraits::DropDepthFromRoot)
       || (isMajorBasic(last2_move.capturePtype())
 	  && ((depthFromRoot() < QSearch2PrivateTraits::DropDepthFromRoot+2)
-	      || (has_record && record->moves_size() < 4)
+	      || (has_record && record->movesSizeLessThan(4))
 	    ))
       || QSearch2Util<has_record>::moreMoves(record))
   {

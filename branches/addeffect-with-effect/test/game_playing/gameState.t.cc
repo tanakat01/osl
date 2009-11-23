@@ -124,7 +124,7 @@ void GameStateTest::testRootHistoryFiles()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0; i<(isShortTest ? 10: 300) && (ifs >> file_name); i++){
+  for (int i=0; i<(isShortTest ? 3: 300) && (ifs >> file_name); i++){
     if (file_name == "") 
       break;
     if (! isShortTest)

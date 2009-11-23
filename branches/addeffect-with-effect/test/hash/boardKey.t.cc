@@ -46,33 +46,19 @@ static void testAccessBoard()
 }
 
 template<typename T>
-static void testAccessSignature()
-{
-  testAccessBoard<T>();
-  T key;
-  key.setSignature(3u);
-  CPPUNIT_ASSERT_EQUAL(3u,key.getSignature());
-  key.setSignature(10u);
-  CPPUNIT_ASSERT_EQUAL(10u,key.getSignature());
-}
-
-template<typename T>
 static void testAccessHash()
 {
-  testAccessSignature<T>();
   T key;
   key.setPieceStand(PieceStand(3,2,1,0,1,1,1,1));
-  CPPUNIT_ASSERT_EQUAL(PieceStand(3,2,1,0,1,1,1,1),key.getPieceStand());
+  CPPUNIT_ASSERT_EQUAL(PieceStand(3,2,1,0,1,1,1,1),key.pieceStand());
   key.setPieceStand(PieceStand(1,1,1,1,3,2,1,0));
-  CPPUNIT_ASSERT_EQUAL(PieceStand(1,1,1,1,3,2,1,0),key.getPieceStand());
+  CPPUNIT_ASSERT_EQUAL(PieceStand(1,1,1,1,3,2,1,0),key.pieceStand());
 }
 
 void BoardKeyTest::testAccess()
 {
   testAccessBoard<BoardKey32>();
   testAccessBoard<BoardKey64>();
-  testAccessSignature<SignatureKey32>();
-  testAccessSignature<SignatureKey64>();
   testAccessHash<HashKey32>();
   testAccessHash<HashKey64>();
 }
@@ -85,14 +71,6 @@ void BoardKeyTest::testSize()
   }
   {
     BoardKey64 key;
-    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(2),key.size());
-  }
-  {
-    SignatureKey32 key;
-    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(4),key.size());
-  }
-  {
-    SignatureKey64 key;
     CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(2),key.size());
   }
   {
@@ -127,8 +105,7 @@ static void testEqualSignature()
   key1.setRandom();
   T key2(key1);
   CPPUNIT_ASSERT(key1==key2);
-  key2.setSignature(key1.getSignature()+10);
-  CPPUNIT_ASSERT(key1!=key2);
+  CPPUNIT_ASSERT(key1.signature() != key2.signature()+10);
 }
 
 template<class T>
@@ -149,8 +126,6 @@ void BoardKeyTest::testEqual()
 {
   testEqualBoard<BoardKey32>();
   testEqualBoard<BoardKey64>();
-  testEqualSignature<SignatureKey32>();
-  testEqualSignature<SignatureKey64>();
   testEqualHash<HashKey32>();
   testEqualHash<HashKey64>();
 }
@@ -198,14 +173,14 @@ static void testRandomSignature(){
   for(int i=0;i<10000;i++){
     T key2(key1);
     key2.setRandom();
-    CPPUNIT_ASSERT(key1.getSignature()!=key2.getSignature());
+    CPPUNIT_ASSERT(key1.signature()!=key2.signature());
   }
   /** すべてのbitが100回変わらないことはない */
   T key2(key1);
   unsigned int v=0u;
   for(int i=0;i<100;i++){
     key2.setRandom();
-    v|=key2.getSignature()^key1.getSignature();
+    v|=key2.signature()^key1.signature();
   }
   CPPUNIT_ASSERT_EQUAL(0u,~v);
 }
@@ -219,8 +194,6 @@ void BoardKeyTest::testRandom()
 {
   testRandomBoard<BoardKey32>();
   testRandomBoard<BoardKey64>();
-  testRandomSignature<SignatureKey32>();
-  testRandomSignature<SignatureKey64>();
   testRandomHash<HashKey32>();
   testRandomHash<HashKey64>();
 }
@@ -265,8 +238,6 @@ void BoardKeyTest::testPlayer()
 {
   testPlayerBoard<BoardKey32>();
   testPlayerBoard<BoardKey64>();
-  testPlayerBoard<SignatureKey32>();
-  testPlayerBoard<SignatureKey64>();
   testPlayerBoard<HashKey32>();
   testPlayerBoard<HashKey64>();
 }
@@ -348,8 +319,6 @@ void BoardKeyTest::testAddSub()
 {
   ::testAddSub<BoardKey32>();
   ::testAddSub<BoardKey64>();
-  ::testAddSub<SignatureKey32>();
-  ::testAddSub<SignatureKey64>();
   ::testAddSub<HashKey32>();
   ::testAddSub<HashKey64>();
 }

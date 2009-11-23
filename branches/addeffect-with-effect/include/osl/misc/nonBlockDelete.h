@@ -40,9 +40,9 @@ namespace osl
 
       /**
        * 空になるまで待つまたは自分で消去する 
-       * @return 自力で消した数
        */
       static void deleteAll();
+      static bool deleteOne();
       static int waiting();
     private:
       static NonBlockDelete& instance();

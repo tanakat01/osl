@@ -23,7 +23,7 @@ namespace osl
 	  // 王手回避で駒得
 	  assert(record_stack.hasLastRecord(i));
 	  const SimpleHashRecord *last_record = record_stack.lastRecord(i);
-	  if ((! last_record) || (! last_record->is_king_in_check))
+	  if ((! last_record) || (! last_record->inCheck()))
 	    break;
 	  const Move last_move = history.lastMove(i);
 	  if (last_move.capturePtype() == PTYPE_EMPTY)

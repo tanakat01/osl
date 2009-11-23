@@ -562,13 +562,7 @@ template <class EvalT>
 size_t osl::search::
 AlphaBeta2Parallel<EvalT>::checkmateCount() const
 {
-  size_t result = master->checkmateSearcher().totalNodeCount();
-#ifndef NEW_DFPN
-  for (int i=1; i<max_threads; ++i)
-    if (checkmate[i])
-      result += checkmate[i]->totalNodeCount();
-#endif
-  return result;
+  return master->checkmateSearcher().totalNodeCount();
 }
 
 template <class EvalT>

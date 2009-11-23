@@ -52,10 +52,16 @@ namespace osl
       void showStats() const;
 
       void setAttack(Player);
-      void store(const HashKey& key, DfpnRecord& value, bool stable=true);
+      void setWorking(const HashKey& key, const DfpnRecord& value, int thread_id);
+      void leaveWorking(const HashKey& key, int thread_id);
+      void store(const HashKey& key, DfpnRecord& value, int leaving_thread_id=-1);
+      void addDag(const HashKey& key, DfpnRecord& value);
       void clear();
       size_t totalSize() { return total_size; }
       Player attack() const;
+
+      void testTable();
+      size_t smallTreeGC(size_t threshold=10);
     private:
 #ifdef OSL_DFPN_SMP
       typedef osl::misc::LightMutex Mutex;
@@ -73,7 +79,7 @@ namespace osl
 #endif
       static int keyToIndex(const HashKey& key)
       {
-	unsigned long val=key.getSignature();
+	unsigned long val=key.signature();
 	return (val>>24)%DIVSIZE;
       }
       template <Player Attack>
@@ -84,18 +90,18 @@ namespace osl
     /** 詰探索局面表 -- thread local */
     struct DfpnPathTable;
     /** DfpnParallel の協調動作用 */
-    struct DfpnShared
-    {
-      volatile bool stop_all;
-      DfpnShared() : stop_all(false)
-      {
-      }
-    };
+    class DfpnShared;
     /** 詰探索 */
     class Dfpn : boost::noncopyable
     {
     public:
-      enum { MaxDepth = 1024 };
+#ifdef MINIMAL
+      enum { MaxDepth = 256 };
+#else
+      enum { MaxDepth = 512 };
+#endif
+      enum { DfpnMaxUniqMoves = Move::MaxUniqMoves/4 }; // 150
+      typedef FixedCapacityVector<Move,DfpnMaxUniqMoves> DfpnMoveVector;
       typedef DfpnTable table_t;
     private:
       DfpnTable *table;
@@ -107,6 +113,7 @@ namespace osl
       size_t node_count;
       size_t node_count_limit;
       DfpnShared *parallel_shared;
+      int thread_id;
       bool blocking_verify;
     public:
       Dfpn();
@@ -114,8 +121,13 @@ namespace osl
       void setTable(DfpnTable *new_table) { table = new_table; }
       void setIllegal(const HashKey& key, PieceStand white);
       void setBlockingVerify(bool enable=true) { blocking_verify = enable; }
-      void setParallel(DfpnShared *s) { parallel_shared = s; }
-      
+      void setParallel(int id, DfpnShared *s) 
+      {
+	if (s)
+	  assert(id >= 0);
+	thread_id = id; 
+	parallel_shared = s; 
+      }
       const ProofDisproof 
       hasCheckmateMove(const NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move,
@@ -133,6 +145,7 @@ namespace osl
       const DfpnTable& currentTable() const { return *table; }
       void analyze(const PathEncoding& path, 
 		   const NumEffectState& state, const vector<Move>& moves) const;
+      void clear();
 
       // private:
       template <Player P> void attack();
@@ -169,15 +182,15 @@ namespace osl
       int distance(const HashKey&) const;
       /** Pは攻撃側 */
       template <Player P>
-      static void generateCheck(const NumEffectState&, MoveVector&,bool&);
+      static void generateCheck(const NumEffectState&, DfpnMoveVector&, bool&);
       /** Pは攻撃側 */
       template <Player P>
       static void generateEscape(const NumEffectState&, bool need_full_width, 
-				 Position grand_parent_delay_last_to, MoveVector&);
+				 Position grand_parent_delay_last_to, DfpnMoveVector&);
       /** test suitability of simulation of grand-parent relation */
       bool grandParentSimulationSuitable() const;
       template <Player Turn>
-      static void sort(const NumEffectState&, MoveVector&);
+      static void sort(const NumEffectState&, DfpnMoveVector&);
     private:
       void findDagSource();
     };

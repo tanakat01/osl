@@ -14,15 +14,17 @@ namespace osl
      */
     struct Store
     {
-      MoveVector *moves;		// acquaintance
-      Store(MoveVector& v) : moves(&v)
+      FixedCapacityVectorPushBack<Move> moves;
+      template <size_t Capacity>
+      explicit Store(FixedCapacityVector<Move, Capacity>& v) 
+	: moves(v.pushBackHelper())
       {
       }
       /** コマをとらないMove */
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	Move move=Move(from,to,ptype,PTYPE_EMPTY,isPromote,p);
 	assert(move.isValid());
-	moves->push_back(move);
+	moves.push_back(move);
       }
       /** 
        *	コマを取るかもしれないMove 
@@ -37,14 +39,14 @@ namespace osl
       {
 	Move move = Move(from,to,ptype,p1.ptype(),isPromote,p);
 	assert(move.isValid());
-	moves->push_back(move);
+	moves.push_back(move);
       }
       /** コマを打つMove */
       void dropMove(Position to,Ptype ptype,Player p)
       {
 	Move move=Move(to,ptype,p);
 	assert(move.isValid());
-	moves->push_back(move);
+	moves.push_back(move);
       }
     };
   } // namespace move_action

@@ -4,6 +4,7 @@
 #define OSL_SEARCH__DUALTHREATMATESTATE_H
 
 #include "osl/search/threatmateState.h"
+#include "osl/effect_util/sendOffPosition.h"
 #include <iosfwd>
 
 namespace osl
@@ -12,28 +13,43 @@ namespace osl
   {
     class DualThreatmateState
     {
+      CArray<Move,2> threatmate_move;
       CArray<ThreatmateState,2> king_status;
       ThreatmateState& wstatus(Player king)
       {
 	return king_status[king];
       }
     public:
+      /** XXX: QuiescenceRecord への詰め込みのため */
+      mutable SendOffPosition::SendOff8 sendoffs;
+      struct Flags {
+	bool is_king_in_check:4;
+	char static_value_type:4;
+      } flags;
       explicit DualThreatmateState(ThreatmateState::Status b=ThreatmateState::UNKNOWN,
 				   ThreatmateState::Status w=ThreatmateState::UNKNOWN) 
+	: sendoffs(SendOffPosition::invalidData())
       {
 	wstatus(BLACK) = b;
 	wstatus(WHITE) = w;
+	flags.is_king_in_check = false;
+	flags.static_value_type = 0;
       }
       const ThreatmateState& status(Player king) const
       {
 	return king_status[king];
       }
       void setThreatmate(Player king, Move m) { 
-	wstatus(king).setThreatmate(m);
+	assert(m.isNormal());
+	wstatus(king).setThreatmate(ThreatmateState::THREATMATE);
+	threatmate_move[king] = m;
       }
 
       bool isThreatmate(Player king) const { 
 	return status(king).isThreatmate();
+      }
+      const Move threatmateMove(Player king) const { 
+	return threatmate_move[king];
       }
       bool maybeThreatmate(Player king) const { 
 	return status(king).maybeThreatmate();
@@ -41,10 +57,7 @@ namespace osl
       bool mayHaveCheckmate(Player king) const {
 	return status(king).mayHaveCheckmate();
       }
-      const Move threatmateMove(Player king) const { 
-	return status(king).threatmateMove(); 
-      }
-      void update(Player turn, const DualThreatmateState *parent, bool in_check)
+      void updateInLock(Player turn, const DualThreatmateState *parent, bool in_check)
       {
 	if (parent)
 	{

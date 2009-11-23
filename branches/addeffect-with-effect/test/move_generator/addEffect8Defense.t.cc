@@ -49,8 +49,7 @@ testSimple0()
   NumEffectState state(sstate);
   {
     MoveVector moves;
-    Store store(moves);
-    AddEffect8Defense<WHITE>::generate(state, store);
+    AddEffect8Defense<WHITE>::generate(state, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)
 			 (7 + 4	/*Drop GOLD*/
 			 + 2	/*KING*/
@@ -78,8 +77,7 @@ testSuicide0()
   NumEffectState state(sstate);
   {
     MoveVector moves;
-    Store store(moves);
-    AddEffect8Defense<WHITE>::generate(state, store);
+    AddEffect8Defense<WHITE>::generate(state, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)5u, moves.size());
   }
 }
@@ -93,8 +91,7 @@ testTest11()
   NumEffectState state(sstate);
   {
     MoveVector moves;
-    Store store(moves);
-    AddEffect8Defense<BLACK>::generate(state, store);
+    AddEffect8Defense<BLACK>::generate(state, moves);
   }
 
 }

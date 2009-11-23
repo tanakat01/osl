@@ -17,6 +17,24 @@ namespace osl
 {
   namespace misc
   {
+  template <typename T>
+  class FixedCapacityVectorPushBack
+  {
+    T *array;
+    size_t *index;
+    const size_t capacity;
+  public:
+    FixedCapacityVectorPushBack(T *a, size_t *i, size_t c)
+      : array(a), index(i), capacity(c)
+    {
+    }
+    void push_back(const T& e) 
+    {
+      assert(*index < capacity);
+      std::_Construct(array+(*index),e);
+      ++(*index);
+    }
+  };
   template <typename T, size_t Capacity>
   class FixedCapacityVector
   {
@@ -145,6 +163,11 @@ namespace osl
     {
       return isMember(e, begin(), end());
     }
+    FixedCapacityVectorPushBack<T> pushBackHelper() 
+    {
+      return FixedCapacityVectorPushBack<T>
+	(&*elements().begin(), &index, Capacity);
+    }
   };
     template <typename T, size_t C> inline
     bool operator==(const FixedCapacityVector<T,C>& l, const FixedCapacityVector<T,C>& r) 
@@ -158,6 +181,7 @@ namespace osl
     }
   } // namespace misc
   using misc::FixedCapacityVector;
+  using misc::FixedCapacityVectorPushBack;
 } // namespace osl
 
 template <typename T, size_t Capacity>

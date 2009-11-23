@@ -18,11 +18,9 @@ namespace osl
 #if OSL_WORDSIZE == 64
     typedef HashKey64 HashKeyBase;
     typedef BoardKey64 BoardKey;
-    typedef SignatureKey64 SignatureKey;
 #elif OSL_WORDSIZE == 32
     typedef HashKey32 HashKeyBase;
     typedef BoardKey32 BoardKey;
-    typedef SignatureKey32 SignatureKey;
 #endif
     class HashKey : public HashKeyBase
     {
@@ -59,7 +57,7 @@ namespace osl
 
   } // namespace hash
   using hash::HashKey;
-  using hash::SignatureKey;
+  using hash::BoardKey;
 
   namespace stl
   {
@@ -67,15 +65,15 @@ namespace osl
     template <>
     struct hash<osl::hash::HashKey>{
       unsigned long operator()(const HashKey& h) const{
-	return h.getSignature();
+	return h.signature();
       }
     };
     template<>
-    struct hash<osl::hash::SignatureKey>
+    struct hash<osl::hash::BoardKey>
     {
-      unsigned long operator()(const SignatureKey& h) const
+      unsigned long operator()(const BoardKey& h) const
       {
-	return h.getSignature();
+	return h.signature();
       }
     };
   } // namespace stl
@@ -83,7 +81,7 @@ namespace osl
   struct TBBHashCompare
   {
     size_t hash(HashKey const& key) const {
-      return (size_t)(key.getSignature());
+      return (size_t)(key.signature());
     }
     bool equal(HashKey const& key1, HashKey const& key2) const {
       return key1==key2;
@@ -91,10 +89,10 @@ namespace osl
   };
   struct TBBSignatureCompare
   {
-    size_t hash(hash::SignatureKey const& key) const {
-      return (size_t)key.getSignature();
+    size_t hash(hash::BoardKey const& key) const {
+      return (size_t)key.signature();
     }
-    bool equal(hash::SignatureKey const& key1, hash::SignatureKey const& key2) const {
+    bool equal(hash::BoardKey const& key1, hash::BoardKey const& key2) const {
       return key1==key2;
     }
   };
