@@ -22,6 +22,8 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(SendOffPositionTest);
 
+typedef osl::effect_util::SendOffPosition::SendOff8 SendOff8;
+
 void SendOffPositionTest::testSimple()
 {
   {
@@ -37,10 +39,12 @@ void SendOffPositionTest::testSimple()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs;
+    Position8 sendoffs, sendoffs2;
     Position king(7,2);
-    SendOffPosition::find<BLACK>(state, king, sendoffs);
+    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
     CPPUNIT_ASSERT(sendoffs.empty());
+    SendOffPosition::unpack(data, king, sendoffs2);
+    CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
   {
     NumEffectState state(CsaString(
@@ -55,10 +59,12 @@ void SendOffPositionTest::testSimple()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs;
+    Position8 sendoffs, sendoffs2;
     Position king(7,2);
-    SendOffPosition::find<BLACK>(state, king, sendoffs);
+    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
     CPPUNIT_ASSERT_EQUAL((size_t)3, sendoffs.size());
+    SendOffPosition::unpack(data, king, sendoffs2);
+    CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
   {
     NumEffectState state(CsaString(
@@ -73,10 +79,12 @@ void SendOffPositionTest::testSimple()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs;
+    Position8 sendoffs, sendoffs2;
     Position king(7,3);
-    SendOffPosition::find<BLACK>(state, king, sendoffs);
+    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
     CPPUNIT_ASSERT_EQUAL((size_t)5, sendoffs.size());
+    SendOffPosition::unpack(data, king, sendoffs2);
+    CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
 }
 void SendOffPositionTest::testDefense()
@@ -94,9 +102,9 @@ void SendOffPositionTest::testDefense()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs;
+    Position8 sendoffs, sendoffs2;
     Position king(7,3);
-    SendOffPosition::find<BLACK>(state, king, sendoffs);
+    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
 #if 0
     for (Position8::const_iterator p=sendoffs.begin(); p!=sendoffs.end(); ++p)
     {
@@ -104,6 +112,8 @@ void SendOffPositionTest::testDefense()
     }
 #endif
     CPPUNIT_ASSERT_EQUAL((size_t)3, sendoffs.size()); // 82, 83, 72
+    SendOffPosition::unpack(data, king, sendoffs2);
+    CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
 }
 
@@ -122,10 +132,12 @@ void SendOffPositionTest::testEdge()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs;
+    Position8 sendoffs, sendoffs2;
     Position king(9,2);
-    SendOffPosition::find<BLACK>(state, king, sendoffs);
+    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
     CPPUNIT_ASSERT_EQUAL((size_t)2, sendoffs.size()); // 93, 83
+    SendOffPosition::unpack(data, king, sendoffs2);
+    CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
 }
 

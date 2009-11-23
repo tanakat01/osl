@@ -115,6 +115,7 @@ namespace osl
       static int pawnValue();
       template <class Searcher>
       static int pawnValueOfTurn(Player turn);
+      const search::TimeAssigned adjust(const search::TimeAssigned& org, const MilliSeconds::Interval& elapsed);
     public:
       virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&)=0;
       void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }

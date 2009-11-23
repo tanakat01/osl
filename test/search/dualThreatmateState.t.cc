@@ -26,9 +26,10 @@ public:
     t.setThreatmate(BLACK, bmove); // 先手番、先手玉に詰めろ
     CPPUNIT_ASSERT(t.isThreatmate(BLACK));
     CPPUNIT_ASSERT(! t.isThreatmate(WHITE));
+    CPPUNIT_ASSERT_EQUAL(bmove, t.threatmateMove(BLACK));
 
     DualThreatmateState mc;
-    mc.update(BLACK, &t, false);
+    mc.updateInLock(BLACK, &t, false);
     CPPUNIT_ASSERT(mc.mayHaveCheckmate(BLACK));
     CPPUNIT_ASSERT(mc.status(WHITE).isUnknown());
 
@@ -37,10 +38,10 @@ public:
     CPPUNIT_ASSERT(mc.isThreatmate(WHITE));
     
     DualThreatmateState ct;
-    ct.update(WHITE, &mc, true);	// 後手が王手
+    ct.updateInLock(WHITE, &mc, true);	// 後手が王手
 
     DualThreatmateState cte;
-    cte.update(BLACK, &ct, false);	// 先手が逃げる
+    cte.updateInLock(BLACK, &ct, false);	// 先手が逃げる
 
     CPPUNIT_ASSERT(cte.status(BLACK).isUnknown());
     CPPUNIT_ASSERT(cte.maybeThreatmate(WHITE));

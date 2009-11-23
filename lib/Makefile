@@ -106,7 +106,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 # 入れる必要があるもの
 EXCEPTIONAL_SEARCH_OBJS = \
 	checkmate/immediateCheckmateTable.o checkmate/proofNumberTable.o  \
-	checkmate/king8Info.o checkmate/proofTreeDepthDfpn.o
+	checkmate/king8Info.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect_.o drop.o allMoves.o escape_.o \
 	pieceOnBoard.o capture_.o promote_.o addEffectTable.o legalMoves.o \
@@ -130,7 +130,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o \
 	quiescenceLog.o recordStack.o \
 	analyzer/dotWriter.o analyzer/logWriter.o 
-CHECKMATE_OBJS = pieceCost.o \
+CHECKMATE_OBJS = pieceCost.o proofTreeDepthDfpn.o \
 	fixedDepthSearcher.o \
 	fixedDepthSearcher2.o\
 	proofDisproof.o \

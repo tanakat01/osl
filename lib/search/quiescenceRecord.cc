@@ -25,12 +25,7 @@ QuiescenceRecord::dump(std::ostream& os) const
      << "threatmate read " << threatmate_nodes << "\n";
   os << "best move " <<  record::csa::show(bestMove()) << "\n";
   os << "threatmate " <<  threatmate << "\n";
-  os << "sendoffs " << sendoffs.size();
-  for (size_t i=0; i<sendoffs.size(); ++i)
-  {
-    os << " " << record::csa::show(sendoffs[i]);
-  }
-  os << "\n";
+  os << "sendoffs " << (unsigned int)threatmate.sendoffs << "\n";
   os << "moves " << moves_size();
   size_t i=0;
   MoveVector moves_copy;

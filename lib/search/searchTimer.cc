@@ -44,16 +44,16 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
   static int skip = 0;
   if (++skip % (100 / period100) == 0) {
     const double memory_use_ratio = OslConfig::memoryUseRatio();
-    if (memory_use_ratio > 0.9) {
+    if (memory_use_ratio > 0.85) {
       if (maximum_node_count > 0) {
 	if (node_count > maximum_node_count 
 	    || (memory_use_ratio > maximum_memory_use_ratio
-		&& node_count > 0.9*maximum_node_count)
-	    || (memory_use_ratio > 0.95
+		&& node_count > 0.85*maximum_node_count)
+	    || (memory_use_ratio > 0.87
 		&& node_count > 0.8*maximum_node_count))
 	{
-	  if (memory_use_ratio > 0.95 && memory_use_ratio > maximum_memory_use_ratio) {
-	    maximum_memory_use_ratio = std::min(0.96, memory_use_ratio);
+	  if (memory_use_ratio > 0.87 && memory_use_ratio > maximum_memory_use_ratio) {
+	    maximum_memory_use_ratio = std::min(0.88, memory_use_ratio);
 	    maximum_node_count = maximum_node_count * 0.9;
 	  }
 	  shared_timer->stop_reason = SearchTimerCommon::NoMoreMemory;
@@ -63,9 +63,9 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
 	}
       }
       maximum_memory_use_ratio = std::max(memory_use_ratio, maximum_memory_use_ratio);
-    } else if (memory_use_ratio < 0.85) {
+    } else if (memory_use_ratio < 0.82) {
       maximum_node_count = std::max(maximum_node_count, node_count);
-      maximum_memory_use_ratio = 0.9;
+      maximum_memory_use_ratio = 0.82;
     }
 #ifndef GPSONE
     if (OslConfig::usiMode()) {
@@ -75,6 +75,12 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
 #endif
   }
 }
+
+void osl::search::SearchTimer::adjustMemoryUseLimit(double scale)
+{
+  maximum_node_count *= scale;
+}
+
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

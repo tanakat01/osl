@@ -22,7 +22,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
 				int black_win, int white_win,
 				const Move& good_move)
 {
-  const PieceStand black_stand = key.getPieceStand();
+  const PieceStand black_stand = key.pieceStand();
   const Player turn = key.turn();
   for (size_t i=0; i<PieceStand::order.size(); ++i)
   {

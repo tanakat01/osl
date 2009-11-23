@@ -37,6 +37,7 @@ namespace misc
       const Interval operator+(Interval r) const { return Interval(interval + r.interval); }
       const Interval operator-(Interval r) const { return Interval(interval - r.interval); }
       const Interval operator*(int scale) const { return Interval(interval*scale); }
+      const Interval operator/(int scale) const { return Interval(interval/scale); }
     };
     explicit MilliSeconds(int64_t ms=0) : msec(ms) {}
     int64_t value() const { return msec; }
@@ -55,9 +56,17 @@ namespace misc
   {
     return l.value() == r.value();
   }
+  inline bool operator<(MilliSeconds l, MilliSeconds r)
+  {
+    return l.value() < r.value();
+  }
   inline bool operator==(MilliSeconds::Interval l, MilliSeconds::Interval r)
   {
     return l.value() == r.value();
+  }
+  inline bool operator<(MilliSeconds::Interval l, MilliSeconds::Interval r)
+  {
+    return l.value() < r.value();
   }
 } // namespace misc
   using misc::MilliSeconds;

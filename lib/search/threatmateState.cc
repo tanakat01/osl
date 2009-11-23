@@ -18,7 +18,7 @@ std::ostream& osl::search::operator<<(std::ostream& os, ThreatmateState s)
   switch (s.status())
   {
   case ThreatmateState::THREATMATE:
-    return os << "THREATMATE " << record::csa::show(s.threatmateMove());
+    return os << "THREATMATE "; // << record::csa::show(s.threatmate_move);
   case ThreatmateState::MAYBE_THREATMATE:
     return os << "maybe threatmate";
   case ThreatmateState::MAY_HAVE_CHECKMATE:
