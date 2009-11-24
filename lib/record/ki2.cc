@@ -32,14 +32,14 @@ namespace osl
         else if (line.size() > 6 && line.substr(0,6) == (K_BLACK+K_COLON))
         {
           Record *record = rv.getRecord();
-          const std::string player_name(line.substr(7));
+          const std::string player_name(line.substr(6));
           record->setPlayer(osl::BLACK, player_name);
           return OK;
         }
         else if (line.size() > 6 && line.substr(0,6) == (K_WHITE+K_COLON))
         {
           Record *record = rv.getRecord();
-          const std::string player_name(line.substr(7));
+          const std::string player_name(line.substr(6));
           record->setPlayer(osl::WHITE, player_name);
           return OK;
         }
