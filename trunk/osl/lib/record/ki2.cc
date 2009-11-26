@@ -43,6 +43,12 @@ namespace osl
           record->setPlayer(osl::WHITE, player_name);
           return OK;
         }
+        else if (line.size() > 6 && line.substr(0,6) == (K_KISEN+K_COLON))
+        {
+          Record *record = rv.getRecord();
+          record->setTounamentName(line.substr(6));
+          return OK;
+        }
         else if (line.size() > 8 && line.substr(0,8) == (K_TEAIWARI+K_COLON))
           return KOMAOCHI;
         else if (line.substr(0,2) != K_BLACK_SIGN && line.substr(0,2) != K_WHITE_SIGN)
