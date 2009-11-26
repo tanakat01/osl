@@ -4,6 +4,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/record/ki2.h"
 #include "osl/record/kisen.h"
+#include "osl/record/kakinoki.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/checkDuplicate.h"
 
@@ -20,6 +21,16 @@
 #include <fstream>
 #include <tr1/unordered_map>
 
+std::vector<std::string> good_tournaments;
+bool accept_tournament(const std::string& name) 
+{
+  if (good_tournaments.empty())
+    return true;
+  for (size_t i=0; i<good_tournaments.size(); ++i)
+    if (good_tournaments[i].find(name) == 0)
+      return true;
+  return false;
+}
 
 static void convert(const std::string &kisen_filename,
 		    const std::vector<std::string> &files,
@@ -55,6 +66,13 @@ static void convert(const std::string &kisen_filename,
       {
         const osl::Ki2File ki2(filename);
         record = ki2.getRecord();
+	if (! accept_tournament(record.tounamentName()))
+	  continue;
+      }
+      else if (boost::algorithm::iends_with(filename, ".kif"))
+      {
+        const osl::KakinokiFile kif(filename);
+        record = kif.getRecord();
       }
       else
       {
@@ -63,9 +81,9 @@ static void convert(const std::string &kisen_filename,
       }
 
       // 重複チェック 
-        const osl::vector<osl::Move>& moves = record.getMoves();
-        if (check_duplicates.regist(moves))
-          continue;
+      const osl::vector<osl::Move>& moves = record.getMoves();
+      if (check_duplicates.regist(moves))
+	continue;
 
       ks.save(&record);
       if (output_ipx)
@@ -85,12 +103,15 @@ static void convert(const std::string &kisen_filename,
 int main(int argc, char **argv)
 {
   bool output_ipx;
-  std::string kisen_filename;
+  std::string kisen_filename, tournament_filename;
   boost::program_options::options_description command_line_options;
   command_line_options.add_options()
     ("output-ipx",
      boost::program_options::value<bool>(&output_ipx)->default_value(true),
      "Whether output IPX file in addition to KIF file")
+    ("tournament-file", boost::program_options::value<std::string>(&tournament_filename)
+     ->default_value(""),
+     "ignore records unless the name of their tournament is listed in the file in EUC-JP")
     ("kisen-filename,o",
      boost::program_options::value<std::string>(&kisen_filename)->
      default_value("test.kif"),
@@ -126,6 +147,17 @@ int main(int argc, char **argv)
     return 1;
   }
 
+  if (tournament_filename != "")
+  {
+    std::ifstream is(tournament_filename.c_str());
+    std::string name;
+    while(std::getline(is, name))
+    {
+      boost::algorithm::trim(name);
+      good_tournaments.push_back(name);
+    }
+  }
+
   std::vector<std::string> files;
   if (vm.count("input-file"))
   {
@@ -150,3 +182,7 @@ int main(int argc, char **argv)
 
   return 0;
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
