@@ -114,23 +114,29 @@ namespace osl
 	return false;
       }
 #endif
-      template<osl::Player P,osl::Direction Dir,class Action>
-      void generateDir(const NumEffectState& state,Position target,Action& action,bool& hasPawnCheckmate)
+      /**
+       * int DirType : 0  - U
+       *               1  - LRD
+       *               2  - UL,UR,DL,DR
+       * dirOffset = DirectionPlayerTraits<Dir,P>::offset()
+       */
+      template<osl::Player P,int DirType,class Action>
+      void generateDir(const NumEffectState& state,Position target,Action& action,bool& hasPawnCheckmate,Offset dirOffset,Direction Dir,Direction primDir,int ptypeMaskNotKing)
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
+	Position pos=target-dirOffset;
 	if(!pos.isOnBoard()) return;
 	Piece p=state.getPieceAt(pos);
 	if(p.isOnBoardByOwner<P>()){
 	  if(state.pinOrOpen(altP).test(p.number())){
-	    if(Dir==U){
+	    if(DirType==0){
 	      if(p.ptype()==KNIGHT)
 		Open<P>::template generateMoveNotDir<Action,KNIGHT,U>(state,p,action,target);
 	      else
 		Open<P>::template generateMoveNotDir<Action,BISHOP,U>(state,p,action,target);
 	    }
 	    else{
-	      Open<P>::template generate<Action>(state,p,action,target,DirectionTraits<Dir>::primDir);
+	      Open<P>::template generate<Action>(state,p,action,target,primDir);
 	    }
 	  }
 	  return;
@@ -138,17 +144,17 @@ namespace osl
 	if((state.Iking8Info(altP)&(1ull<<(40+Dir)))!=0){
 	  // - posに利きがある
 	  generateMoveToPtypeMask<P,Action>(state,pos,p,action,
-					    DirectionTraits<Dir>::ptypeMaskNotKing);
+					    ptypeMaskNotKing);
 	}
 	if(p.isEmpty()){
 	  Position pos1=state.kingMobilityOfPlayer(altP,Dir);
 	  Piece p1=state.getPieceAt(pos1);
 	  if(p1.isOnBoardByOwner<P>()){
 	    if(state.pinOrOpen(altP).test(p1.number()))
-	      Open<P>::template generate<Action>(state,p1,action,target,DirectionTraits<Dir>::primDir);
+	      Open<P>::template generate<Action>(state,p1,action,target,primDir);
 	  }
 	  else if(p1.isOnBoardByOwner<altP>()){
-	    if(Dir==U){
+	    if(DirType==0){
 	      mask_t lance_mask=state.selectLong<LANCE>(pos1,P);
 	      if(lance_mask.any()){
 		assert(!lance_mask.hasMultipleBit());
@@ -157,7 +163,7 @@ namespace osl
 		action.unknownMove(p2.position(),pos1,p1,LANCE,false,P);
 	      }
 	    }
-	    if(Dir==U || Dir==D || Dir==R || Dir==L){
+	    if(DirType <= 1){
 	      mask_t rook_mask=state.effectBit<ROOK>(P,pos1);
 	      while(rook_mask.any()){
 		int num=rook_mask.takeOneBit()+PtypeFuns<ROOK>::indexNum*32;
@@ -172,7 +178,7 @@ namespace osl
 		}
 	      }
 	    }
-	    if(Dir==UL || Dir==UR || Dir==DL || Dir==DR){
+	    if(DirType==2){
 	      mask_t bishop_mask=state.effectBit<BISHOP>(P,pos1);
 	      // 利きをチェックする必要あり
 	      while(bishop_mask.any()){
@@ -191,7 +197,7 @@ namespace osl
 	  }
 	  // - PAWN, LANCEはここで調べる?
 	  //  + ただしPAWNはつみは禁止
-	  if(Dir==U){
+	  if(DirType==0){
 	    if(! state.isPawnMaskSet<P>(target.x()) &&
 	       state.hasPieceOnStand<PAWN>(P)){
 	      // 利きをさえぎるパターンの検証
@@ -214,13 +220,20 @@ namespace osl
 	  }
 	}
       }
-      template<osl::Player P,osl::Direction Dir,class Action>
-      void generateDirNotKing(const NumEffectState& state,Position target,Action& action,CArray<unsigned char,8>& pieceMobility, int& spaces, PieceMask const& notPieceMask)
+      /**
+       * int DirType : 0  - U
+       *               1  - LRD
+       *               2  - UL,UR,DL,DR
+       * dirOffset = DirectionPlayerTraits<Dir,P>::offset()
+       */
+      template<osl::Player P,int DirType,class Action>
+      void generateDirNotKing(const NumEffectState& state,Position target,Action& action,CArray<unsigned char,8>& pieceMobility, int& spaces, PieceMask const& notPieceMask,Offset dirOffset,Direction Dir,Direction primDir,int ptypeMask,Direction dirByBlack
+)
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
+	Position pos=target-dirOffset;
 	if(!pos.isOnBoard()){
-	  pieceMobility[DirectionPlayerTraits<Dir,P>::directionByBlack]=pos.uintValue();
+	  pieceMobility[dirByBlack]=pos.uintValue();
 	  return;
 	}
 	Piece p=state.getPieceAt(pos);
@@ -229,30 +242,30 @@ namespace osl
 	  const PieceMask pieceMask=state.getOnBoardMask(P)&state.getEffect(pos)&notPieceMask;
 	  if(pieceMask.any())
 	    generateMoveToPtypeMask<P,Action>(state,pos,p,action,
-					      DirectionTraits<Dir>::ptypeMask,pieceMask);
+					      ptypeMask,pieceMask);
 	}
 	Position nextPosition=pos;
 	if(p.isEmpty()){
 	  spaces|=(1u<<Dir);
-	  if(Dir==U && ! state.isPawnMaskSet<P>(target.x()) &&
+	  if(DirType==0 && ! state.isPawnMaskSet<P>(target.x()) &&
 	     state.hasPieceOnStand<PAWN>(P))
 	    action.dropMove(pos,PAWN,P);
 	  do{
-	    pos-=DirectionPlayerTraits<Dir,P>::offset();
+	    pos-=dirOffset;
 	    p=state.getPieceAt(pos);
 	  } while(p.isEmpty());
 	}
 	if(p.isOnBoardByOwner<P>() && state.hasEffectByPiece(p,target)){
 	  for(;;){
-	    Piece p1=state.longEffectOfDirection(P,p,DirectionTraits<Dir>::altDir);
+	    Piece p1=state.longEffectOfDirection(P,p,inverse(Dir));
 	    if(!p1.isOnBoardByOwner<P>()){
 	      break;
 	    }
 	    p=p1;
 	  } 
-	  pos=p.position()-DirectionPlayerTraits<Dir,P>::offset();
+	  pos=p.position()-dirOffset;
 	  while((p=state.getPieceAt(pos)).isEmpty())
-	    pos-=DirectionPlayerTraits<Dir,P>::offset();
+	    pos-=dirOffset;
 	}
 	else if (p.isOnBoardByOwner<altP>() && state.hasEffectByPiece(p,target)){
 	  // shadowは1つだけ見る
@@ -273,20 +286,20 @@ namespace osl
 	    p=p1;
 	  }
 	  else{
-	    pos=p.position()-DirectionPlayerTraits<Dir,P>::offset();
+	    pos=p.position()-dirOffset;
 	    while((p=state.getPieceAt(pos)).isEmpty())
-	      pos-=DirectionPlayerTraits<Dir,P>::offset();
+	      pos-=dirOffset;
 	  }
 	}
-      	pieceMobility[DirectionPlayerTraits<Dir,P>::directionByBlack]=pos.uintValue();
+      	pieceMobility[dirByBlack]=pos.uintValue();
 	if(p.isOnBoardByOwner<P>()){
-	  Piece p1=state.longEffectOfDirection(P,p,DirectionTraits<Dir>::altDir);
+	  Piece p1=state.longEffectOfDirection(P,p,inverse(Dir));
 	  if(p1.isOnBoardByOwner<P>()){
-	    Open<P>::template generate<Action>(state,p,action,target,DirectionTraits<Dir>::primDir);
+	    Open<P>::template generate<Action>(state,p,action,target,primDir);
 	  }
 	}
 	else if(p.isOnBoardByOwner<altP>() && pos!=nextPosition){
-	  if(Dir==U){
+	  if(DirType==0){
 	    mask_t lance_mask=state.selectLong<LANCE>(pos,P);
 	    if(lance_mask.any()){
 	      assert(!lance_mask.hasMultipleBit());
@@ -295,7 +308,7 @@ namespace osl
 	      action.unknownMove(p2.position(),pos,p,LANCE,false,P);
 	    }
 	  }
-	  if(Dir==U || Dir==D || Dir==R || Dir==L){
+	  if(DirType <= 1){
 	    mask_t rook_mask=state.effectBit<ROOK>(P,pos);
 	    while(rook_mask.any()){
 	      int num=rook_mask.takeOneBit()+PtypeFuns<ROOK>::indexNum*32;
@@ -311,7 +324,7 @@ namespace osl
 	      }
 	    }
 	  }
-	  if(Dir==UL || Dir==UR || Dir==DL || Dir==DR){
+	  if(DirType == 2){
 	    mask_t bishop_mask=state.effectBit<BISHOP>(P,pos);
 	    // 利きをチェックする必要あり
 	    while(bishop_mask.any()){
@@ -332,7 +345,7 @@ namespace osl
 	}
 	// - PAWN, LANCEはここで調べる?
 	//  + ただしPAWNはつみは禁止
-	if(Dir==U){
+	if(DirType == 0){
 	  if(state.hasPieceOnStand<LANCE>(P)){
 	    for(pos+=DirectionPlayerTraits<U,P>::offset();
 		pos!=target;pos+=DirectionPlayerTraits<U,P>::offset()){
@@ -361,11 +374,11 @@ namespace osl
 	  action.dropMove(pos,KNIGHT,P);
 	}
       }
-      template <osl::Player P,osl::Ptype T,osl::Direction Dir,class Action>
-      void generateDrop(const NumEffectState& state,Position target,Action& action,int spaceMask)
+      template <osl::Player P,class Action>
+      void generateDrop(const NumEffectState& state,Position target,Action& action,int spaceMask,osl::Ptype T,int dirMask,Offset offset)
       {
-	if((spaceMask&(1<<Dir))!=0){
-	  Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
+	if((spaceMask&dirMask)!=0){
+	  Position pos=target-offset;
 	  action.dropMove(pos,T,P);
 	}
       }
@@ -849,7 +862,9 @@ namespace osl
 	if(num != EMPTY_NUM){
 	  notPieceMask.reset(num);
 	}
-	detail::generateDirNotKing<P,U,Action>(state,target,action,pieceMobility,spaces,notPieceMask);
+	detail::generateDirNotKing<P,0,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
+					       DirectionPlayerTraits<U,P>::offset(),U,DirectionTraits<U>::primDir,DirectionTraits<U>::ptypeMask,DirectionPlayerTraits<U,P>::directionByBlack
+	  );
 	if(state.hasPieceOnStand<KNIGHT>(P)){
 	  detail::generateKnight<P,UUL,Action,true>(state,target,action);
 	  detail::generateKnight<P,UUR,Action,true>(state,target,action);
@@ -858,25 +873,51 @@ namespace osl
 	  detail::generateKnight<P,UUL,Action,false>(state,target,action);
 	  detail::generateKnight<P,UUR,Action,false>(state,target,action);
 	}
-	  detail::generateDirNotKing<P,UL,Action>(state,target,action,pieceMobility,spaces,notPieceMask);
-	  detail::generateDirNotKing<P,UR,Action>(state,target,action,pieceMobility,spaces,notPieceMask);
-	  detail::generateDirNotKing<P,L,Action>(state,target,action,pieceMobility,spaces,notPieceMask);
-	  detail::generateDirNotKing<P,R,Action>(state,target,action,pieceMobility,spaces,notPieceMask);
-	  detail::generateDirNotKing<P,D,Action>(state,target,action,pieceMobility,spaces,notPieceMask);
-	  detail::generateDirNotKing<P,DL,Action>(state,target,action,pieceMobility,spaces,notPieceMask);
-	  detail::generateDirNotKing<P,DR,Action>(state,target,action,pieceMobility,spaces,notPieceMask);
-	  detail::generateRookLongMoveNotKing<P,Action>(state,target,action,pieceMobility);
-	  detail::generateBishopLongMoveNotKing<P,Action>(state,target,action,pieceMobility);
+	detail::generateDirNotKing<P,2,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
+					       DirectionPlayerTraits<UL,P>::offset(),UL,DirectionTraits<UL>::primDir,DirectionTraits<UL>::ptypeMask,DirectionPlayerTraits<UL,P>::directionByBlack
+	  );
+	detail::generateDirNotKing<P,2,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
+					       DirectionPlayerTraits<UR,P>::offset(),UR,DirectionTraits<UR>::primDir,DirectionTraits<UR>::ptypeMask,DirectionPlayerTraits<UR,P>::directionByBlack
+	  );
+	detail::generateDirNotKing<P,1,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
+					       DirectionPlayerTraits<L,P>::offset(),L,DirectionTraits<L>::primDir,DirectionTraits<L>::ptypeMask,DirectionPlayerTraits<L,P>::directionByBlack
+	  );
+	detail::generateDirNotKing<P,1,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
+					       DirectionPlayerTraits<R,P>::offset(),R,DirectionTraits<R>::primDir,DirectionTraits<R>::ptypeMask,DirectionPlayerTraits<R,P>::directionByBlack
+	  );
+	detail::generateDirNotKing<P,1,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
+					       DirectionPlayerTraits<D,P>::offset(),D,DirectionTraits<D>::primDir,DirectionTraits<D>::ptypeMask,DirectionPlayerTraits<D,P>::directionByBlack
+	  );
+	detail::generateDirNotKing<P,2,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
+					       DirectionPlayerTraits<DL,P>::offset(),DL,DirectionTraits<DL>::primDir,DirectionTraits<DL>::ptypeMask,DirectionPlayerTraits<DL,P>::directionByBlack
+	  );
+	detail::generateDirNotKing<P,2,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
+					       DirectionPlayerTraits<DR,P>::offset(),DR,DirectionTraits<DR>::primDir,DirectionTraits<DR>::ptypeMask,DirectionPlayerTraits<DR,P>::directionByBlack
+	  );
+	detail::generateRookLongMoveNotKing<P,Action>(state,target,action,pieceMobility);
+	detail::generateBishopLongMoveNotKing<P,Action>(state,target,action,pieceMobility);
 	{ // gold drop
 	  unsigned int gold_mask=spaces&((1<<U)|(1<<UR)|(1<<UL)|(1<<L)|(1<<R)|(1<<D));
 	  if(gold_mask !=0){
 	    if(state.hasPieceOnStand<GOLD>(P)){
-	      detail::generateDrop<P,GOLD,U,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,UL,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,UR,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,L,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,R,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,D,Action>(state,target,action,gold_mask);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<U),DirectionPlayerTraits<U,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<UL),DirectionPlayerTraits<UL,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<UR),DirectionPlayerTraits<UR,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<L),DirectionPlayerTraits<L,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<R),DirectionPlayerTraits<R,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<D),DirectionPlayerTraits<D,P>::offset()
+		);
 	    }
 	  }
 	}
@@ -884,11 +925,21 @@ namespace osl
 	  unsigned int silver_mask=spaces&((1<<U)|(1<<UR)|(1<<UL)|(1<<DL)|(1<<DR));
 	  if(silver_mask !=0){
 	    if(state.hasPieceOnStand<SILVER>(P)){
-	      detail::generateDrop<P,SILVER,DL,Action>(state,target,action,silver_mask);
-	      detail::generateDrop<P,SILVER,DR,Action>(state,target,action,silver_mask);
-	      detail::generateDrop<P,SILVER,U,Action>(state,target,action,silver_mask);
-	      detail::generateDrop<P,SILVER,UL,Action>(state,target,action,silver_mask);
-	      detail::generateDrop<P,SILVER,UR,Action>(state,target,action,silver_mask);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<DL),DirectionPlayerTraits<DL,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<DR),DirectionPlayerTraits<DR,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<U),DirectionPlayerTraits<U,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<UL),DirectionPlayerTraits<UL,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<UR),DirectionPlayerTraits<UR,P>::offset()
+		);
 	    }
 	  }
 	}
@@ -923,10 +974,10 @@ namespace osl
 //	unsigned int rook_mask=spaces&((1<<U)|(1<<L)|(1<<R)|(1<<D));
 	  if(state.hasPieceOnStand<ROOK>(P)){
 	    Position l,r,d,u;
-	      l=Position::makeDirect(pieceMobility[P==BLACK ? L : R]);
-	      r=Position::makeDirect(pieceMobility[P==BLACK ? R : L]);
-	      d=Position::makeDirect(pieceMobility[P==BLACK ? D : U]);
-	      u=Position::makeDirect(pieceMobility[P==BLACK ? U : D]);
+	    l=Position::makeDirect(pieceMobility[P==BLACK ? L : R]);
+	    r=Position::makeDirect(pieceMobility[P==BLACK ? R : L]);
+	    d=Position::makeDirect(pieceMobility[P==BLACK ? D : U]);
+	    u=Position::makeDirect(pieceMobility[P==BLACK ? U : D]);
 	    for(Position pos=u-DirectionPlayerTraits<D,P>::offset();
 		pos!=target;pos-=DirectionPlayerTraits<D,P>::offset())
 	      if(state.getPieceAt(pos).isEmpty())
@@ -948,7 +999,9 @@ namespace osl
       }
       else{
 	assert(target==state.getKingPosition(altP));
-	detail::generateDir<P,U,Action>(state,target,action,hasPawnCheckmate);
+	detail::generateDir<P,0,Action>(state,target,action,hasPawnCheckmate,
+					DirectionPlayerTraits<U,P>::offset(),U,DirectionTraits<U>::primDir,DirectionTraits<U>::ptypeMaskNotKing
+	  );
 	if(state.hasPieceOnStand<KNIGHT>(P)){
 	  detail::generateKnight<P,UUL,Action,true>(state,target,action);
 	  detail::generateKnight<P,UUR,Action,true>(state,target,action);
@@ -957,26 +1010,54 @@ namespace osl
 	  detail::generateKnight<P,UUL,Action,false>(state,target,action);
 	  detail::generateKnight<P,UUR,Action,false>(state,target,action);
 	}
-	  detail::generateDir<P,UL,Action>(state,target,action,hasPawnCheckmate);
-	  detail::generateDir<P,UR,Action>(state,target,action,hasPawnCheckmate);
-	  detail::generateDir<P,L,Action>(state,target,action,hasPawnCheckmate);
-	  detail::generateDir<P,R,Action>(state,target,action,hasPawnCheckmate);
-	  detail::generateDir<P,D,Action>(state,target,action,hasPawnCheckmate);
-	  detail::generateDir<P,DL,Action>(state,target,action,hasPawnCheckmate);
-	  detail::generateDir<P,DR,Action>(state,target,action,hasPawnCheckmate);
-	  detail::generateRookLongMove<P,Action>(state,target,action);
-	  detail::generateBishopLongMove<P,Action>(state,target,action);
-	  int spaces=King8Info(state.Iking8Info(altP)).spaces();
+	detail::generateDir<P,2,Action>(state,target,action,hasPawnCheckmate,
+					DirectionPlayerTraits<UL,P>::offset(),UL,DirectionTraits<UL>::primDir,DirectionTraits<UL>::ptypeMaskNotKing
+	  );
+	detail::generateDir<P,2,Action>(state,target,action,hasPawnCheckmate,
+					DirectionPlayerTraits<UR,P>::offset(),UR,DirectionTraits<UR>::primDir,DirectionTraits<UR>::ptypeMaskNotKing
+
+	  );
+	detail::generateDir<P,1,Action>(state,target,action,hasPawnCheckmate,
+					DirectionPlayerTraits<L,P>::offset(),L,DirectionTraits<L>::primDir,DirectionTraits<L>::ptypeMaskNotKing
+
+	  );
+	detail::generateDir<P,1,Action>(state,target,action,hasPawnCheckmate,
+					DirectionPlayerTraits<R,P>::offset(),R,DirectionTraits<R>::primDir,DirectionTraits<R>::ptypeMaskNotKing
+	  );
+	detail::generateDir<P,1,Action>(state,target,action,hasPawnCheckmate,
+					DirectionPlayerTraits<D,P>::offset(),D,DirectionTraits<D>::primDir,DirectionTraits<D>::ptypeMaskNotKing
+	  );
+	detail::generateDir<P,2,Action>(state,target,action,hasPawnCheckmate,
+					DirectionPlayerTraits<DL,P>::offset(),DL,DirectionTraits<DL>::primDir,DirectionTraits<DL>::ptypeMaskNotKing
+	  );
+	detail::generateDir<P,2,Action>(state,target,action,hasPawnCheckmate,
+					DirectionPlayerTraits<DR,P>::offset(),DR,DirectionTraits<DR>::primDir,DirectionTraits<DR>::ptypeMaskNotKing
+	  );
+	detail::generateRookLongMove<P,Action>(state,target,action);
+	detail::generateBishopLongMove<P,Action>(state,target,action);
+	int spaces=King8Info(state.Iking8Info(altP)).spaces();
 	{ // gold drop
 	  unsigned int gold_mask=spaces&((1<<U)|(1<<UR)|(1<<UL)|(1<<L)|(1<<R)|(1<<D));
 	  if(gold_mask !=0){
 	    if(state.hasPieceOnStand<GOLD>(P)){
-	      detail::generateDrop<P,GOLD,U,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,UL,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,UR,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,L,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,R,Action>(state,target,action,gold_mask);
-	      detail::generateDrop<P,GOLD,D,Action>(state,target,action,gold_mask);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<U),DirectionPlayerTraits<U,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<UL),DirectionPlayerTraits<UL,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<UR),DirectionPlayerTraits<UR,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<L),DirectionPlayerTraits<L,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<R),DirectionPlayerTraits<R,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,gold_mask,
+					     GOLD,(1<<D),DirectionPlayerTraits<D,P>::offset()
+		);
 	    }
 	  }
 	}
@@ -984,11 +1065,21 @@ namespace osl
 	  unsigned int silver_mask=spaces&((1<<U)|(1<<UR)|(1<<UL)|(1<<DL)|(1<<DR));
 	  if(silver_mask !=0){
 	    if(state.hasPieceOnStand<SILVER>(P)){
-	      detail::generateDrop<P,SILVER,DL,Action>(state,target,action,silver_mask);
-	      detail::generateDrop<P,SILVER,DR,Action>(state,target,action,silver_mask);
-	      detail::generateDrop<P,SILVER,U,Action>(state,target,action,silver_mask);
-	      detail::generateDrop<P,SILVER,UL,Action>(state,target,action,silver_mask);
-	      detail::generateDrop<P,SILVER,UR,Action>(state,target,action,silver_mask);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<DL),DirectionPlayerTraits<DL,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<DR),DirectionPlayerTraits<DR,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<U),DirectionPlayerTraits<U,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<UL),DirectionPlayerTraits<UL,P>::offset()
+		);
+	      detail::generateDrop<P,Action>(state,target,action,silver_mask,
+					     SILVER,(1<<UR),DirectionPlayerTraits<UR,P>::offset()
+		);
 	    }
 	  }
 	}
@@ -996,44 +1087,44 @@ namespace osl
 //	unsigned int bishop_mask=spaces&((1<<UL)|(1<<UR)|(1<<DL)|(1<<DR));
 	  if(state.hasPieceOnStand<BISHOP>(P)){
 	    Position ul,dr,dl,ur;
-	      ul=state.kingMobilityOfPlayer(altP,UL);
-	      dr=state.kingMobilityOfPlayer(altP,DR);
-	      ur=state.kingMobilityOfPlayer(altP,UR);
-	      dl=state.kingMobilityOfPlayer(altP,DL);
+	    ul=state.kingMobilityOfPlayer(altP,UL);
+	    dr=state.kingMobilityOfPlayer(altP,DR);
+	    ur=state.kingMobilityOfPlayer(altP,UR);
+	    dl=state.kingMobilityOfPlayer(altP,DL);
 	    for(Position pos=dl+DirectionPlayerTraits<DL,P>::offset();
 		pos!=target;pos+=DirectionPlayerTraits<DL,P>::offset())
-		action.dropMove(pos,BISHOP,P);
+	      action.dropMove(pos,BISHOP,P);
 	    for(Position pos=dr-DirectionPlayerTraits<UL,P>::offset();
 		pos!=target;pos-=DirectionPlayerTraits<UL,P>::offset())
-		action.dropMove(pos,BISHOP,P);
+	      action.dropMove(pos,BISHOP,P);
 	    for(Position pos=ul+DirectionPlayerTraits<UL,P>::offset();
 		pos!=target;pos+=DirectionPlayerTraits<UL,P>::offset())
-		action.dropMove(pos,BISHOP,P);
+	      action.dropMove(pos,BISHOP,P);
 	    for(Position pos=ur-DirectionPlayerTraits<DL,P>::offset();
 		pos!=target;pos-=DirectionPlayerTraits<DL,P>::offset())
-		action.dropMove(pos,BISHOP,P);
+	      action.dropMove(pos,BISHOP,P);
 	  }
 	}
 	{
 //	unsigned int rook_mask=spaces&((1<<U)|(1<<L)|(1<<R)|(1<<D));
 	  if(state.hasPieceOnStand<ROOK>(P)){
 	    Position l,r,d,u;
-	      l=state.kingMobilityOfPlayer(altP,L);
-	      r=state.kingMobilityOfPlayer(altP,R);
-	      d=state.kingMobilityOfPlayer(altP,D);
-	      u=state.kingMobilityOfPlayer(altP,U);
+	    l=state.kingMobilityOfPlayer(altP,L);
+	    r=state.kingMobilityOfPlayer(altP,R);
+	    d=state.kingMobilityOfPlayer(altP,D);
+	    u=state.kingMobilityOfPlayer(altP,U);
 	    for(Position pos=u-DirectionPlayerTraits<D,P>::offset();
 		pos!=target;pos-=DirectionPlayerTraits<D,P>::offset())
-		action.dropMove(pos,ROOK,P);
+	      action.dropMove(pos,ROOK,P);
 	    for(Position pos=l+DirectionPlayerTraits<L,P>::offset();
 		pos!=target;pos+=DirectionPlayerTraits<L,P>::offset())
-		action.dropMove(pos,ROOK,P);
+	      action.dropMove(pos,ROOK,P);
 	    for(Position pos=r-DirectionPlayerTraits<L,P>::offset();
 		pos!=target;pos-=DirectionPlayerTraits<L,P>::offset())
-		action.dropMove(pos,ROOK,P);
+	      action.dropMove(pos,ROOK,P);
 	    for(Position pos=d+DirectionPlayerTraits<D,P>::offset();
 		pos!=target;pos+=DirectionPlayerTraits<D,P>::offset())
-		action.dropMove(pos,ROOK,P);
+	      action.dropMove(pos,ROOK,P);
 	  }
 	}
       }
