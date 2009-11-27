@@ -16,7 +16,7 @@ struct hash
 {
   unsigned long operator() (const osl::state::SimpleState &state) const
   {
-    return osl::hash::HashKey(state).getSignature();
+    return osl::hash::HashKey(state).signature();
   }
 };
 
