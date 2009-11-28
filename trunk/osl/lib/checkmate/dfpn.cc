@@ -24,6 +24,7 @@
 #include "osl/record/csa.h"
 #include "osl/container/moveVector.h"
 #ifdef USE_TBB_HASH
+#  include <cstring>
 #  include <tbb/concurrent_hash_map.h>
 #endif
 #include "osl/stl/hash_map.h"
@@ -1012,8 +1013,13 @@ DfpnTable::smallTreeGC(size_t threshold)
       removed += p->second.smallTreeGC(threshold);
       Table::iterator q = p;
       ++p;
-      if (q->second.empty())
+      if (q->second.empty()) {
+#ifdef USE_TBB_HASH
+	table[i].erase(q->first);
+#else
 	table[i].erase(q);
+#endif
+      }
     }
   }
   total_size -= removed;

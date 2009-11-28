@@ -5,6 +5,7 @@
 #include "osl/stl/hash_map.h"
 #include "osl/config.h"
 #ifdef USE_TBB_HASH
+#  include <cstring>
 #  include <tbb/concurrent_hash_map.h>
 #endif
 #ifdef OSL_SMP
