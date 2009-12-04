@@ -48,7 +48,6 @@ namespace osl
 	static void construct(T1 *ptr, const T2& value)
 	{
 	  ::new(ptr) T1(value);
-	  *ptr = T1(value);
 	}
       };
     }
