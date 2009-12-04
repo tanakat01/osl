@@ -2,6 +2,7 @@
 #include "osl/record/csaIOError.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/pieceStand.h"
+#include "osl/misc/iconvConvert.h"
 #include <boost/filesystem/convenience.hpp>
 #include <iostream>
 
@@ -351,8 +352,10 @@ KisenIpxWriter::save(const Record &record,
 {
   // total 256 bytes
   // Player name: 14 bytes each
-  writeString(record.getPlayer(BLACK), 14);
-  writeString(record.getPlayer(WHITE), 14);
+#ifndef _WIN32
+  writeString(misc::IconvConvert::convert("EUC-JP", "SJIS", record.getPlayer(BLACK)), 14);
+  writeString(misc::IconvConvert::convert("EUC-JP", "SJIS", record.getPlayer(WHITE)), 14);
+#endif
   writeString(black_title, 8);
   writeString(white_title, 8);
   for (int i = 44; i < 118; ++i)

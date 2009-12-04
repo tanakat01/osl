@@ -6,7 +6,7 @@
 
 namespace osl
 {
-  BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*6);
+  BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*5);
 } // namespace osl
 
 #ifndef MINIMAL
