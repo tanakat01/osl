@@ -1,10 +1,11 @@
 /* fixedCapacityVector.h
  */
-#ifndef _FIXED_CAPACITY_VECTOR_H
-#define _FIXED_CAPACITY_VECTOR_H
+#ifndef OSL_FIXED_CAPACITY_VECTOR_H
+#define OSL_FIXED_CAPACITY_VECTOR_H
 
 #include "osl/misc/carray.h"
 #include "osl/misc/cstdint.h"
+#include "osl/misc/construct.h"
 #include <algorithm>
 #include <cstddef>
 #include <cassert>
@@ -31,7 +32,7 @@ namespace osl
     void push_back(const T& e) 
     {
       assert(*index < capacity);
-      std::_Construct(array+(*index),e);
+      construct(array+(*index),e);
       ++(*index);
     }
   };
@@ -61,7 +62,7 @@ namespace osl
     FixedCapacityVector() : index(0) {}
     ~FixedCapacityVector() 
     {
-      std::_Destroy(begin(),end());
+      destroy(begin(),end());
     }
     FixedCapacityVector(FixedCapacityVector const& rhs){
       index=rhs.size();
@@ -73,7 +74,7 @@ namespace osl
       
       if(size()>rhs.size()){
 	iterator it=std::copy(rhs.begin(),rhs.end(),begin());
-	std::_Destroy(it,end());
+	destroy(it,end());
       }
       else{
 	iterator it=std::copy(&(rhs.elements()[0]),
@@ -100,26 +101,27 @@ namespace osl
     void push_back(const T& e)
     {
       assert(index < Capacity);
-      std::_Construct(&elements()[index],e);
+      construct(&elements()[index],e);
       ++index;
     }
     template <class RangeIterator>
     void push_back(const RangeIterator& first, const RangeIterator& last);
     void pop_back() { 
       --index; 
-      std::_Destroy(&elements().elements[index+1]);
+      destroy(&elements().elements[index+1]);
     }
     void clear() { 
+      int old_size = index;
       index = 0; 
       // 該当する部分のdestructorを呼ぶ
-      std::_Destroy(begin(),end());
+      destroy(begin(), begin()+old_size);
     }
     void resize(size_t new_length)
     {
       while (index < new_length)
 	push_back(T());
       if (new_length < index) {
-	std::_Destroy(begin()+(int)new_length,end());
+	destroy(begin()+(int)new_length,end());
 	index = new_length;
       }
     }
@@ -128,7 +130,7 @@ namespace osl
     {
       const iterator new_end = std::remove(begin(), end(), e);
       index -= (end() - new_end);
-      std::_Destroy(new_end,end());
+      destroy(new_end,end());
     }
 
     /** 重複する要素を取り除く */
@@ -137,7 +139,7 @@ namespace osl
       std::sort(begin(),end());
       iterator last = std::unique(begin(), end());
       index = (last - begin());
-      std::_Destroy(last,end());
+      destroy(last,end());
     }
 
     size_t size() const { return index; }
@@ -195,7 +197,7 @@ void osl::misc::FixedCapacityVector<T,Capacity>::push_back(const RangeIterator& 
 }
 
 
-#endif /* _FIXED_CAPACITY_VECTOR_H */
+#endif /* OSL_FIXED_CAPACITY_VECTOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
