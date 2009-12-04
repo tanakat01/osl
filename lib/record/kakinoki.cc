@@ -39,6 +39,11 @@ namespace osl
 	  record->setPlayer(WHITE, s.substr(6));
 	  return;
 	}
+        if (s.substr(0,6) == (K_KISEN+K_COLON))
+        {
+          record->setTounamentName(s.substr(6));
+          return;
+        }
       }
       if (s[0] != ' ') 
       {
