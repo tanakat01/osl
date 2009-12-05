@@ -101,7 +101,8 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
 	gameState.t.o alphaBetaPlayer.t.o alphaBetaOpenMidEndingEvalPlayer.t.o \
 	weightTracer.t.o
-RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o feature/patternLong.t.o
+RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o feature/patternLong.t.o \
+	feature/threatmate.t.o
 OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = 
