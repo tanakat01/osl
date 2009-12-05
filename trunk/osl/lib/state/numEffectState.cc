@@ -39,7 +39,7 @@ NumEffectState::NumEffectState(const SimpleState& st)
   for(int num=0;num<40;num++){
     Piece p=getPieceOf(num);
     if (p.isOnBoard()){
-      getOnBoardMask(p.owner()).set(num);
+      mutableOnBoardMask(p.owner()).set(num);
       if (p.isPromoted())
 	promoted.set(num);
       for(int i=0;i<2;i++){

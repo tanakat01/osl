@@ -27,7 +27,7 @@ namespace osl
       mask[0]=m1; mask[1]=m2;
     }
   protected:
-    misc::Mask32& writableMask(int index) { return mask[index]; }
+    misc::Mask32& mutableMask(int index) { return mask[index]; }
   public:
     const misc::Mask32& getMask(int index) const
     {
