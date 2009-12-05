@@ -28,6 +28,9 @@ namespace osl
       Threatmate() : Feature("Tm") {}
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const;
       struct Helper;
+
+      static bool isCandidate(const NumEffectState& state, Move move);
+      static bool knight2Step(const NumEffectState& state, Move move, Position king);
     };
 
   }
