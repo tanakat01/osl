@@ -21,6 +21,7 @@ class Neighboring8DirectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testBishop);
   CPPUNIT_TEST(testLance);
   CPPUNIT_TEST(testFindNearest);
+  CPPUNIT_TEST(testAdditional);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testTable();
@@ -29,6 +30,7 @@ public:
   void testBishop();
   void testLance();
   void testFindNearest();
+  void testAdditional();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(Neighboring8DirectTest);
@@ -268,6 +270,37 @@ void Neighboring8DirectTest::testEqual()
       }
       ApplyMoveOfTurn::doMove(state, moves[i]);
     }
+  }
+}
+
+void Neighboring8DirectTest::testAdditional()
+{
+  {
+    const NumEffectState state(CsaString(
+				 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+				 "P2 * -HI *  *  *  *  * -KA * \n"
+				 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+				 "P4 *  *  *  *  *  *  *  *  * \n"
+				 "P5 *  *  *  * +GI *  *  *  * \n"
+				 "P6 *  *  *  *  *  *  *  *  * \n"
+				 "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+				 "P8 *  *  *  *  *  *  * +HI * \n"
+				 "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
+				 "P+00KA\n"
+				 "+\n").getInitialState());
+    CPPUNIT_ASSERT(Neighboring8Direct::hasEffectOrAdditional
+		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(4,4)));
+    CPPUNIT_ASSERT(Neighboring8Direct::hasEffectOrAdditional
+		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(4,5)));
+    CPPUNIT_ASSERT(Neighboring8Direct::hasEffectOrAdditional
+		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(8,8)));
+
+    CPPUNIT_ASSERT(Neighboring8Direct::hasEffectOrAdditional
+		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(3,3)));
+    CPPUNIT_ASSERT(! Neighboring8Direct::hasEffectOrAdditional
+		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(2,3)));
+    CPPUNIT_ASSERT(! Neighboring8Direct::hasEffectOrAdditional
+		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(9,9)));
   }
 }
 

@@ -47,6 +47,33 @@ namespace osl
 	  }
 	  return state.isEmptyBetween(from, nearest, false);
 	}
+	bool hasEffectOrAdditional(const NumEffectState& state,
+				   PtypeO ptypeo, Position from, 
+				   Position target) const
+	{
+	  const Offset32 offset32 = Offset32(target, from);
+	  const Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
+	  if (e.has_unblockable_effect)
+	    return true;
+	  if (e.nearest.zero())
+	    return false;
+	  assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
+	  const Position nearest = from+e.nearest;
+	  if (nearest.isEdge())
+	  {
+	    return false;
+	  }
+	  Offset offset=Board_Table.getShortOffset(Offset32(nearest,from));
+	  assert(! offset.zero());
+	  Position pos=from+offset;
+	  Piece p = state.getPieceAt(pos);
+	  for (; p.isEmpty(); pos+=offset, p=state.getPieceAt(pos)) {
+	    if (pos==nearest)
+	      return true;
+	  }
+	  assert(p.isPiece());
+	  return pos == nearest || state.hasEffectByPiece(p, nearest);
+	}
 	Position findNearest(const NumEffectState& state,
 			     PtypeO ptypeo, Position from, 
 			     Position target) const
@@ -74,6 +101,16 @@ namespace osl
 			    Position target)
       {
 	return table.hasEffect(state, ptypeo, from, target);
+      }
+      /**
+       * ptypeo の駒がfromからtargetの8近傍に直接の利きを持つか
+       * そのような駒への追加/影利きになっている
+       */
+      static bool hasEffectOrAdditional(const NumEffectState& state,
+					PtypeO ptypeo, Position from, 
+					Position target)
+      {
+	return table.hasEffectOrAdditional(state, ptypeo, from, target);
       }
       static Position findNearest(const NumEffectState& state,
 				  PtypeO ptypeo, Position from, 
