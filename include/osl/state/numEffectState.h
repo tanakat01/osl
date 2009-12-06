@@ -11,6 +11,10 @@
 
 namespace osl
 {
+  namespace checkmate
+  {
+    class King8Info;
+  }
   namespace state
   {
     class NumEffectState;
@@ -48,7 +52,7 @@ namespace osl
       friend class apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>;
       friend class apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>;
       friend class osl::misc::FastCopier;
-      PieceMask& getOnBoardMask(Player p) {
+      PieceMask& mutableOnBoardMask(Player p) {
 	return onBoardMask[p];
       }
     public:
@@ -204,6 +208,7 @@ namespace osl
       {
 	return king8infos[king];
       }
+      const checkmate::King8Info king8Info(Player king) const;
       const PieceMask promotedPieces() const { return promoted; }
     private:
       template<Direction DIR>
@@ -1233,7 +1238,7 @@ prologue(state_t& s, Position to, Ptype ptype,
   s.setBoard(to,newPiece);
   s.standMask(P).xorMask(numIndex,numMask);
   s.stand_count[P][ptype-PTYPE_BASIC_MIN]--;
-  s.getOnBoardMask(P).xorMask(numIndex,numMask);
+  s.mutableOnBoardMask(P).xorMask(numIndex,numMask);
   {
     Direction lastD=UL;
     s.recalcPinOpen(to,lastD,P);
@@ -1278,7 +1283,7 @@ epilogue(state_t& s, Position to, Ptype ptype, Piece oldPiece,
 {
   s.standMask(P).xorMask(numIndex,numMask);
   s.stand_count[P][ptype-PTYPE_BASIC_MIN]++;
-  s.getOnBoardMask(P).xorMask(numIndex,numMask);
+  s.mutableOnBoardMask(P).xorMask(numIndex,numMask);
   s.setBoard(to,Piece::EMPTY());
   s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,ptypeO,to,num);
   s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to,num);
@@ -1318,7 +1323,7 @@ prologue(state_t& s, Position from, Position to, Piece target,
   num1=target.number();
   num1Index=PieceMask::numToIndex(num1);
   num1Mask=PieceMask::numToMask(num1);
-  s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
+  s.mutableOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
   s.standMask(P).xorMask(num1Index,num1Mask);
   oldPiece=s.getPieceAt(from);
   Piece newPiece=oldPiece.promoteWithMask(promoteMask);
@@ -1405,7 +1410,7 @@ epilogue(state_t& s, Position from, Position to, Piece target,
 {
   s.standMask(P).xorMask(num1Index,num1Mask);
   s.stand_count[P][unpromote(getPtype(capturePtypeO))-PTYPE_BASIC_MIN]--;
-  s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
+  s.mutableOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
   s.effects.effectedNumTable[num1]=s.effects.effectedNumTable[num0];
   s.effects.effectedNumTable[num0].clear();
   s.setPieceOf(num0,oldPiece);

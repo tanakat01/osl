@@ -10,11 +10,13 @@ class FixedCapacityVectorTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testUniq);
   CPPUNIT_TEST(testErase);
   CPPUNIT_TEST(testPushBack);
+  CPPUNIT_TEST(testDestruct);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniq();
   void testErase();
   void testPushBack();
+  void testDestruct();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(FixedCapacityVectorTest);
@@ -69,6 +71,54 @@ void FixedCapacityVectorTest::testErase()
   CPPUNIT_ASSERT_EQUAL((size_t)1, v.size());
   v.erase(2);
   CPPUNIT_ASSERT_EQUAL((size_t)0, v.size());
+}
+
+struct Counting
+{
+  static int count;
+  Counting() { ++count; }
+  Counting(const Counting&) { ++count; }
+  ~Counting() { --count; }
+};
+int Counting::count = 0;
+
+void FixedCapacityVectorTest::testDestruct()
+{
+  CPPUNIT_ASSERT_EQUAL(0, Counting::count);
+  {
+    Counting object;
+    CPPUNIT_ASSERT_EQUAL(1, Counting::count);
+  }
+  CPPUNIT_ASSERT_EQUAL(0, Counting::count);
+
+  {
+    int64_t storage;
+    CPPUNIT_ASSERT_EQUAL(0, Counting::count);
+    misc::construct(reinterpret_cast<Counting*>(&storage), Counting());
+    CPPUNIT_ASSERT_EQUAL(1, Counting::count);
+    misc::destroy(reinterpret_cast<Counting*>(&storage));;
+    CPPUNIT_ASSERT_EQUAL(0, Counting::count);
+  }
+  CPPUNIT_ASSERT_EQUAL(0, Counting::count);
+  
+  BOOST_STATIC_ASSERT((boost::has_trivial_destructor<FixedCapacityVector<int,4>::iterator::value_type>::value));
+  BOOST_STATIC_ASSERT((! boost::has_trivial_destructor<FixedCapacityVector<Counting,4>::iterator::value_type>::value));
+
+  {
+    FixedCapacityVector<Counting,4> v;
+    Counting object;
+    CPPUNIT_ASSERT_EQUAL(1, Counting::count);
+    v.push_back(object);
+    CPPUNIT_ASSERT_EQUAL(2, Counting::count);
+    v.pop_back();
+    CPPUNIT_ASSERT_EQUAL(1, Counting::count);
+    v.push_back(object);
+    v.push_back(object);
+    CPPUNIT_ASSERT_EQUAL(3, Counting::count);
+    v.clear();
+    CPPUNIT_ASSERT_EQUAL(1, Counting::count);
+  }
+  CPPUNIT_ASSERT_EQUAL(0, Counting::count);
 }
 
 /* ------------------------------------------------------------------------- */

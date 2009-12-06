@@ -99,7 +99,7 @@ namespace osl
       };
     private:
       SimpleState initialState;
-      std::string version, initial_comment;
+      std::string version, initial_comment, tounament_name;
       CArray<std::string,2> playerNames;
       vector<NodeRecord> nrs;
       vector<MoveRecord> mrs;
@@ -138,6 +138,8 @@ namespace osl
       const MoveRecord* moveOf(int index) const;
       void setResult(ResultType new_result) { result = new_result; }
       ResultType getResult() const { return result; }
+      void setTounamentName(const std::string& name) { tounament_name = name; }
+      const std::string& tounamentName() const { return tounament_name; }
     };
 
     class RecordVisitor;

@@ -11,7 +11,7 @@ namespace osl
   namespace effect_util
   {
     /**
-     * 8近傍へのきを判定する.
+     * 8近傍への利きを判定する.
      * 間に 1枚までの駒があっても良い.
      */
     class Neighboring8Effect
