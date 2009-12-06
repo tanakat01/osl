@@ -79,7 +79,7 @@ namespace osl
 	    return false;
 	  // new pin?
 	  const Direction dir = longToShort(Board_Table.getLongDirection(attack,Offset32(nearest, from)));
-	  return pos == state.kingMobilityOfPlyaer(alt(attack), dir);
+	  return pos == state.kingMobilityOfPlayer(alt(attack), dir);
 	}
 	Position findNearest(const NumEffectState& state,
 			     PtypeO ptypeo, Position from, 

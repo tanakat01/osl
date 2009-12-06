@@ -114,7 +114,7 @@ namespace osl
        * @param p 注目する玉のプレイヤ
        * @param d piece からみた向き
        */
-      Position kingMobilityOfPlyaer(Player p, Direction d) const
+      Position kingMobilityOfPlayer(Player p, Direction d) const
       {
 	if (p == BLACK)
 	  d = inverse(d);
