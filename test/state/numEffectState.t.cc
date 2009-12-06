@@ -1005,23 +1005,23 @@ void EffectTest::testKingMobility()
   CPPUNIT_ASSERT_EQUAL(Position(1, 3), state.kingMobilityAbs(WHITE, UL));
   CPPUNIT_ASSERT_EQUAL(Position(2, 0), state.kingMobilityAbs(WHITE, DL));
 
-  CPPUNIT_ASSERT_EQUAL(Position(8, 3), state.kingMobilityOfPlyaer(BLACK, U));
-  CPPUNIT_ASSERT_EQUAL(Position(8, 10), state.kingMobilityOfPlyaer(BLACK, D));
-  CPPUNIT_ASSERT_EQUAL(Position(10, 9), state.kingMobilityOfPlyaer(BLACK, L));
-  CPPUNIT_ASSERT_EQUAL(Position(6, 9), state.kingMobilityOfPlyaer(BLACK, R));
-  CPPUNIT_ASSERT_EQUAL(Position(5, 6), state.kingMobilityOfPlyaer(BLACK, UR));
-  CPPUNIT_ASSERT_EQUAL(Position(9, 10), state.kingMobilityOfPlyaer(BLACK, DL));
-  CPPUNIT_ASSERT_EQUAL(Position(10, 7), state.kingMobilityOfPlyaer(BLACK, UL));
-  CPPUNIT_ASSERT_EQUAL(Position(7, 10), state.kingMobilityOfPlyaer(BLACK, DR));
+  CPPUNIT_ASSERT_EQUAL(Position(8, 3), state.kingMobilityOfPlayer(BLACK, U));
+  CPPUNIT_ASSERT_EQUAL(Position(8, 10), state.kingMobilityOfPlayer(BLACK, D));
+  CPPUNIT_ASSERT_EQUAL(Position(10, 9), state.kingMobilityOfPlayer(BLACK, L));
+  CPPUNIT_ASSERT_EQUAL(Position(6, 9), state.kingMobilityOfPlayer(BLACK, R));
+  CPPUNIT_ASSERT_EQUAL(Position(5, 6), state.kingMobilityOfPlayer(BLACK, UR));
+  CPPUNIT_ASSERT_EQUAL(Position(9, 10), state.kingMobilityOfPlayer(BLACK, DL));
+  CPPUNIT_ASSERT_EQUAL(Position(10, 7), state.kingMobilityOfPlayer(BLACK, UL));
+  CPPUNIT_ASSERT_EQUAL(Position(7, 10), state.kingMobilityOfPlayer(BLACK, DR));
 
-  CPPUNIT_ASSERT_EQUAL(Position(3, 2), state.kingMobilityOfPlyaer(WHITE, U));
-  CPPUNIT_ASSERT_EQUAL(Position(3, 0), state.kingMobilityOfPlyaer(WHITE, D));
-  CPPUNIT_ASSERT_EQUAL(Position(2, 1), state.kingMobilityOfPlyaer(WHITE, L));
-  CPPUNIT_ASSERT_EQUAL(Position(8, 1), state.kingMobilityOfPlyaer(WHITE, R));
-  CPPUNIT_ASSERT_EQUAL(Position(4, 2), state.kingMobilityOfPlyaer(WHITE, UR));
-  CPPUNIT_ASSERT_EQUAL(Position(4, 0), state.kingMobilityOfPlyaer(WHITE, DR));
-  CPPUNIT_ASSERT_EQUAL(Position(1, 3), state.kingMobilityOfPlyaer(WHITE, UL));
-  CPPUNIT_ASSERT_EQUAL(Position(2, 0), state.kingMobilityOfPlyaer(WHITE, DL));
+  CPPUNIT_ASSERT_EQUAL(Position(3, 2), state.kingMobilityOfPlayer(WHITE, U));
+  CPPUNIT_ASSERT_EQUAL(Position(3, 0), state.kingMobilityOfPlayer(WHITE, D));
+  CPPUNIT_ASSERT_EQUAL(Position(2, 1), state.kingMobilityOfPlayer(WHITE, L));
+  CPPUNIT_ASSERT_EQUAL(Position(8, 1), state.kingMobilityOfPlayer(WHITE, R));
+  CPPUNIT_ASSERT_EQUAL(Position(4, 2), state.kingMobilityOfPlayer(WHITE, UR));
+  CPPUNIT_ASSERT_EQUAL(Position(4, 0), state.kingMobilityOfPlayer(WHITE, DR));
+  CPPUNIT_ASSERT_EQUAL(Position(1, 3), state.kingMobilityOfPlayer(WHITE, UL));
+  CPPUNIT_ASSERT_EQUAL(Position(2, 0), state.kingMobilityOfPlayer(WHITE, DL));
 }
 
 void EffectTest::testLongEffectOfDirection()
