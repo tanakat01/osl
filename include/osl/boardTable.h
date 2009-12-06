@@ -73,6 +73,13 @@ namespace osl
       assert(isValid(ret));
       return ret;
     }
+    Direction getLongDirection(Player P, Offset32 offset32) const
+    {
+      if (P == BLACK) 
+	return getLongDirection<BLACK>(offset32);
+      else
+	return getLongDirection<WHITE>(offset32);
+    }
     /** @param P どちらのPlayerにとっての方向かを指定 */
     template <Player P>
     Direction getLongDirection(Position from, Position to) const
