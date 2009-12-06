@@ -72,7 +72,14 @@ namespace osl
 	      return true;
 	  }
 	  assert(p.isPiece());
-	  return pos == nearest || state.hasEffectByPiece(p, nearest);
+	  if (pos == nearest || state.hasEffectByPiece(p, nearest))
+	    return true;
+	  const Player attack = getOwner(ptypeo);
+	  if (target != state.getKingPosition(alt(attack)))
+	    return false;
+	  // new pin?
+	  const Direction dir = longToShort(Board_Table.getLongDirection(attack,Offset32(nearest, from)));
+	  return pos == state.kingMobilityOfPlyaer(alt(attack), dir);
 	}
 	Position findNearest(const NumEffectState& state,
 			     PtypeO ptypeo, Position from, 
