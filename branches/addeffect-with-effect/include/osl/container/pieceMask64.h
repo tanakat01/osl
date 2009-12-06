@@ -19,7 +19,7 @@ namespace osl
     PieceMask64() { resetAll(); }
     explicit PieceMask64(misc::Mask64 const& m) : mask(m) {}
   protected:
-    misc::Mask64& writableMask(int) { return mask; }
+    misc::Mask64& mutableMask(int) { return mask; }
   public:
     const misc::Mask64& getMask(int) const { return mask; }
     void resetAll()

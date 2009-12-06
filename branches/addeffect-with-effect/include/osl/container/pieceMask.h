@@ -37,33 +37,33 @@ namespace osl
       return mask_t::makeDirect(1) << PieceMask::numToOffset(num); 
     }
     void setMask(int index,mask_t val) {
-      writableMask(index)=val;
+      mutableMask(index)=val;
     }
   private:
-    mask_t& writableMaskNum(int num) {
-      return writableMask(numToIndex(num));
+    mask_t& mutableMaskNum(int num) {
+      return mutableMask(numToIndex(num));
     }
     const mask_t getMaskNum(int num) const {
       return getMask(numToIndex(num));
     }
   public:
     void xorMask(int index,mask_t val) {
-      writableMask(index)^=val;
+      mutableMask(index)^=val;
     }
     void orMask(int index,mask_t val) {
-      writableMask(index)|=val;
+      mutableMask(index)|=val;
     }
     bool test(int num) const {
       return (getMaskNum(num)&numToMask(num)).any();
     }
     void set(int num) {
-      writableMaskNum(num)|=numToMask(num);
+      mutableMaskNum(num)|=numToMask(num);
     }
     void flip(int num) {
-      writableMaskNum(num)^=numToMask(num);
+      mutableMaskNum(num)^=numToMask(num);
     }
     void reset(int num) {
-      writableMaskNum(num)&= ~numToMask(num);
+      mutableMaskNum(num)&= ~numToMask(num);
     }
     bool any() const { return ! none(); }
 
@@ -84,7 +84,7 @@ namespace osl
     template <Ptype PTYPE>
     void clearBit()
     {
-      mask_t& mask = writableMask(PtypeFuns<PTYPE>::indexNum);
+      mask_t& mask = mutableMask(PtypeFuns<PTYPE>::indexNum);
       mask &= ~mask_t::makeDirect(PtypeFuns<PtypeFuns<PTYPE>::basicType>::indexMask);
     }
   };

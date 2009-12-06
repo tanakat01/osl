@@ -25,6 +25,12 @@ bool osl::state::operator==(const NumEffectState& st1,
 	  == static_cast<const SimpleState&>(st2));
 }
 
+const osl::checkmate::King8Info osl::state::
+NumEffectState::king8Info(Player king) const
+{
+  return King8Info(Iking8Info(king));
+}
+
 template<osl::Player P>
 void osl::state::NumEffectState::makeKing8Info()
 {
@@ -46,7 +52,7 @@ NumEffectState::NumEffectState(const SimpleState& st)
   for(int num=0;num<40;num++){
     Piece p=getPieceOf(num);
     if (p.isOnBoard()){
-      getOnBoardMask(p.owner()).set(num);
+      mutableOnBoardMask(p.owner()).set(num);
       if (p.isPromoted())
 	promoted.set(num);
       for(int i=0;i<2;i++){
