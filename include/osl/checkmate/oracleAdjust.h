@@ -17,10 +17,12 @@ namespace osl
 	if (! check_move.isDrop())
 	{
 	  // capture
-	  const Ptype existing = state.getPieceOnBoard(check_move.to()).ptype();
-	  if (existing == KING)
-	    return Move();
-	  check_move.setCapturePtype(existing);
+	  {
+	    const Piece p=state.getPieceOnBoard(check_move.to());
+	    if (p.isPtype<KING>())
+	      return Move();
+	    check_move=setCapture(check_move,p);
+	  }
 
 	  // from
 	  if (state.getPieceOnBoard(check_move.from()).ptype() != check_move.oldPtype()
@@ -58,7 +60,7 @@ namespace osl
 	    }
 	    if (p.isPiece()) {
 	      if (check_move.oldPtype() == p.ptype())
-		check_move.setFrom(p.position());
+		check_move=setFrom(check_move,p.position());
 	      else if (check_move.ptype() == p.ptype())
 		check_move = Move(p.position(), check_move.to(), check_move.ptype(), 
 				  check_move.capturePtype(), false, check_move.player());
