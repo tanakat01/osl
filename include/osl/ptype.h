@@ -157,8 +157,8 @@ namespace osl
   /** pieceを引数次第でpromoteさせる */
   inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask)
   {
-    assert(promoteMask==0 || promoteMask==0x80000);
-    PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-(promoteMask>>16)); 
+    assert(promoteMask==0 || promoteMask==0x800000);
+    PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)-(promoteMask>>20)); 
     return ret;
   }
   
@@ -168,15 +168,6 @@ namespace osl
     return static_cast<PtypeO>(static_cast<int>(ptypeO)|8); 
   }
 
-  /**
-   * pieceを引数次第でunpromoteさせる
-   */
-  inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask)
-  {
-    assert(promoteMask==0 || promoteMask==0x80000);
-    PtypeO ret=static_cast<PtypeO>(static_cast<int>(ptypeO)+(promoteMask>>16)); 
-    return ret;
-  }
   bool isValidPtypeO(int ptypeO);
   
   /**

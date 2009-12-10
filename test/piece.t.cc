@@ -95,6 +95,48 @@ void PieceTest::testIsPiece()
 }
 
 void PieceTest::testIsOnBoardBy(){
+  for(int pi=0;pi<2;pi++){
+    for(int ptype=PTYPE_PIECE_MIN;ptype<=PTYPE_MAX;ptype++){
+      Player pl=indexToPlayer(pi);
+      for(int num=0;num<40;num++){
+	{
+	  Piece p(pl,(Ptype)ptype,num,Position::STAND());
+	  CPPUNIT_ASSERT(!p.isOnBoardByOwner<BLACK>());
+	  CPPUNIT_ASSERT(!p.isOnBoardByOwner<WHITE>());
+	  CPPUNIT_ASSERT(!p.isOnBoardByOwner(BLACK));
+	  CPPUNIT_ASSERT(!p.isOnBoardByOwner(WHITE));
+	}
+	for(int x=1;x<=9;x++)
+	  for(int y=1;y<=9;y++){
+	    Piece p(pl,(Ptype)ptype,num,Position(x,y));
+	    if(pl==BLACK){
+	      CPPUNIT_ASSERT(p.isOnBoardByOwner<BLACK>());
+	      CPPUNIT_ASSERT(!p.isOnBoardByOwner<WHITE>());
+	      CPPUNIT_ASSERT(p.isOnBoardByOwner(BLACK));
+	      CPPUNIT_ASSERT(!p.isOnBoardByOwner(WHITE));
+	    }
+	    else{
+	      CPPUNIT_ASSERT(!p.isOnBoardByOwner<BLACK>());
+	      CPPUNIT_ASSERT(p.isOnBoardByOwner<WHITE>());
+	      CPPUNIT_ASSERT(!p.isOnBoardByOwner(BLACK));
+	      CPPUNIT_ASSERT(p.isOnBoardByOwner(WHITE));
+	    }
+	  }
+      }
+    }
+  }
+  {
+    CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner<BLACK>());
+    CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner<WHITE>());
+    CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner(BLACK));
+    CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner(WHITE));
+  }
+  {
+    CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner<BLACK>());
+    CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner<WHITE>());
+    CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner(BLACK));
+    CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner(WHITE));
+  }
   Piece p1=Piece(BLACK,PPAWN,0,Position(8,7));
   Piece p2=Piece(WHITE,KING,30,Position(6,4));
   Piece p3=Piece(BLACK,PAWN,0,Position::STAND());
@@ -160,10 +202,6 @@ void PieceTest::testPromote(){
   CPPUNIT_ASSERT(p1==p4);
   Piece p5=p1.checkPromote(1); 
   CPPUNIT_ASSERT(p2==p5);
-  Piece p6=p2.checkUnpromote(0);
-  CPPUNIT_ASSERT(p2==p6);
-  Piece p7=p2.checkUnpromote(1);
-  CPPUNIT_ASSERT(p1==p7);
 }
 
 void PieceTest::testCanMoveOn(){
