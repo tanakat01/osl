@@ -58,8 +58,8 @@ namespace osl
 	assert(candidate.isValid());
 	if (! candidate.isDrop())
 	{
-	  const Ptype existing = state.getPieceOnBoard(candidate.to()).ptype();
-	  candidate.setCapturePtype(existing);
+	  const Piece p=state.getPieceOnBoard(candidate.to());
+	  candidate=setCapture(candidate,p);
 	}
 	return candidate;
       }

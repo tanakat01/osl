@@ -3,6 +3,7 @@
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/position.h"
+#include "osl/piece.h"
 #include <iosfwd>
 
 /** move 関係でつかまえ所のないエラーがでるときに定義する */
@@ -13,6 +14,9 @@
 #else
 #  define move_assert(x) 
 #endif
+// 2009/12/10 以前のfromが下位にあるパターンと
+// operator< を同じにしたい時に定義する．
+// #define PRESERVE_MOVE_ORDER
 
 namespace osl
 {
@@ -22,8 +26,17 @@ namespace osl
    * - declare_win: isInvalid 以外の演算はできない
    * - pass: from, to, ptype, oldPtype はとれる．player()はとれない．
    * 
-   * Pieceとpromotepをそろえる 
+   * Pieceとpromotepをそろえる  -> 変える． 
    * 下位から 
+   * 2009/12/10から
+   * - to       : 8 bit 
+   * - from     : 8 bit 
+   * - capture ptype    : 4 bit 
+   * - dummy    : 3 bit 
+   * - promote? : 1 bit  
+   * - ptype    : 4 bit - promote moveの場合はpromote後のもの
+   * - owner    : signed 
+   * 2009/12/10以前
    * - from     : 8 bit 
    * - to       : 8 bit 
    * - dummy    : 3 bit 
@@ -34,12 +47,15 @@ namespace osl
    */
   class Move
   {
+  public:
+    static const int bitOffsetPromote=Piece::bitOffsetMovePromote;  // 23
+  private:
     int move;
     explicit Move(int value) : move(value)
     {
     }
     enum { 
-      INVALID_VALUE = 1, DECLARE_WIN = 2,
+      INVALID_VALUE = (1<<8), DECLARE_WIN = (2<<8),
       BLACK_PASS = 0, WHITE_PASS = (-1)<<28, 
     };
   public:
@@ -52,12 +68,12 @@ namespace osl
     void init(Position from, Position to, Ptype ptype,
 	      Ptype capture_ptype, bool is_promote, Player player)
     {
-      move = (from.uintValue()
-	      | (to.uintValue() <<8)
-	      | (static_cast<unsigned int>(is_promote)<<19)
-	      | (static_cast<unsigned int>(capture_ptype)<<20)
-	      | (static_cast<unsigned int>(ptype)<<24)
-	      | (static_cast<int>(player)<<28));
+      move =  (to.uintValue()
+ 	       + (from.uintValue()<<8)
+	       + (static_cast<unsigned int>(capture_ptype)<<16)
+	       + (static_cast<unsigned int>(is_promote)<<bitOffsetPromote)
+	       + (static_cast<unsigned int>(ptype)<<24)
+	       + (static_cast<int>(player)<<28));
     }
   public:
     Move() : move(INVALID_VALUE)
@@ -66,7 +82,7 @@ namespace osl
     /** INVALID でも PASS でもない. isValid()かどうかは分からない．*/
     bool isNormal() const { 
       // PASS や INVALID は to() が 00
-      return move & 0xff00; 
+      return move & 0x00ff; 
     }
     bool isPass() const { return (move & 0xffff) == 0; }
     static const Move makeDirect(int value) { return Move(value); }
@@ -103,25 +119,25 @@ namespace osl
     {
       assert(! isInvalid());
       move_assert(isValidOrPass());
-      const Position result = Position::makeDirect(move & 0xff);
+      const Position result = Position::makeDirect((move>>8) & 0xff);
       return result;
     }
     const Position to() const {
       assert(! isInvalid());
       move_assert(isValidOrPass());
-      const Position result = Position::makeDirect((move >> 8) & 0xff);
+      const Position result = Position::makeDirect(move & 0xff);
       return result;
     }
     /** fromとtoをまとめて同一性の判定など */
     unsigned int fromTo() const { return move & 0xffff; }
+    /**
+     * pieceに使うためのmaskなので
+     */
     int promoteMask() const {
       assert(isNormal());
-      return (static_cast<int>(move)&(1<<19));
+      return (static_cast<int>(move)&(1<<bitOffsetPromote));
     }
-    static int promoteMask(bool is_promote) {
-      return is_promote<<19;
-    }
-    bool isPromote() const { assert(isNormal()); return (move & (1<<19)); }
+    bool isPromote() const { assert(isNormal()); return (move & (1<<bitOffsetPromote))!=0; }
     bool isDrop() const { assert(isNormal()); return from().isPieceStand(); }
       
     Ptype ptype() const {
@@ -139,19 +155,19 @@ namespace osl
     /** 移動前のPtypeO, i.e., 成る手だった場合成る前 */
     PtypeO oldPtypeO() const {
       assert(! isInvalid());
-      const PtypeO result = static_cast<PtypeO>((move>>24)+((move >> (19-3))&8));
+      const PtypeO result = static_cast<PtypeO>((move>>24)+((move >> (bitOffsetPromote-3))&8));
       return result;
     }
     /** 移動前のPtype, i.e., 成る手だった場合成る前 */
     Ptype oldPtype() const { 
       assert(! isInvalid());
       move_assert(isValidOrPass());
-      const PtypeO old_ptypeo = static_cast<PtypeO>((move>>24)+((move >> (19-3))&8));
+      const PtypeO old_ptypeo = static_cast<PtypeO>((move>>24)+((move >> (bitOffsetPromote-3))&8));
       return getPtype(old_ptypeo); 
     }
     Ptype capturePtype() const {
       assert(isNormal());
-      const Ptype result = static_cast<Ptype>((move>>20)&0xf);
+      const Ptype result = static_cast<Ptype>((move>>16)&0xf);
       return result;
     }
     PtypeO capturePtypeO() const {
@@ -169,29 +185,6 @@ namespace osl
       const Player result = static_cast<Player>(move>>28);
       return result;
     }
-
-    const Move noPromote() const {
-      assert(isNormal());
-      move_assert(move.isPromote() && isPromoted(move.ptype()));
-      return Move(move^((1<<19)|(1<<27)));
-    }
-    void setCapturePtype(Ptype capture_ptype)
-    {
-      assert(isNormal());
-      unsigned int result = static_cast<unsigned int>(move);
-      result &= ~(15 << 20);
-      result += static_cast<unsigned int>(capture_ptype) << 20;
-      move = result;
-    }
-    void setFrom(Position new_from)
-    {
-      assert(isNormal());
-      unsigned int result = static_cast<unsigned int>(move);
-      result &= ~(0xff);
-      result += new_from.uintValue();
-      move = result;
-    }
-
     bool isValid() const;
     /** state に apply 可能でない場合にtrue */
     bool isInvalid() const { 
@@ -200,9 +193,62 @@ namespace osl
     bool isValidOrPass() const { return isPass() || isValid(); }
   };
 
+  /**
+   * promote moveからunpromote moveを作る
+   * @param m - promote move
+   */
+  inline Move unpromote(Move m){
+    assert(m.isNormal());
+    move_assert(m.isPromote() && isPromoted(m.ptype()));
+    return Move::makeDirect(m.intValue()^((1<<Move::bitOffsetPromote)^(1<<27)));
+  }
+  /**
+   * unpromote moveからpromote moveを作る
+   * @param m - unpromote move
+   */
+  inline Move promote(Move m){
+    assert(m.isNormal());
+    move_assert(!m.isPromote() && canPromote(m.ptype()));
+    return Move::makeDirect(m.intValue()^((1<<Move::bitOffsetPromote)^(1<<27)));
+  }
+  /**
+   * moveのtoをoffsetだけ変える．
+   */
+  inline Move addTo(Move m,Offset o){
+    assert((m.intValue()&0xff)==0);
+    return Move::makeDirect(m.intValue()+o.intValue());
+  }
+  inline Move setFrom(Move m,Position new_from)
+  {
+    assert(m.isNormal());
+    int result = static_cast<int>(m.intValue());
+    result &= ~(0xff00);
+    result += (new_from.uintValue()<<8);
+    return Move::makeDirect(result);
+  }
+  /**
+   * no capture moveからcapture moveを作る
+   */
+  inline Move addCapture(Move m,Piece capture)
+  {
+    assert(m.capturePtype()==PTYPE_EMPTY);
+    return Move::makeDirect(m.intValue()+(capture.intValue()&0xf0000));
+  }
+  inline Move setCapture(Move m,Piece capture)
+  {
+    return Move::makeDirect((m.intValue()&0xfff0ffff)+(capture.intValue()&0xf0000));
+  }
   inline bool operator<(Move lhs, Move rhs)
   {
+#ifdef PRESERVE_MOVE_ORDER
+    int l=lhs.intValue();
+    l=(l&0xffff0000)+((l>>8)&0xff)+((l<<8)&0xff00);
+    int r=rhs.intValue();
+    r=(r&0xffff0000)+((r>>8)&0xff)+((r<<8)&0xff00);
+    return l<r;
+#else
     return lhs.intValue() < rhs.intValue();
+#endif
   }
   inline bool operator==(Move lhs, Move rhs)
   {

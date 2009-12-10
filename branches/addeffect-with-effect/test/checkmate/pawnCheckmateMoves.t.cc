@@ -25,7 +25,7 @@ void PawnCheckmateMovesTest::testPair()
   
   const Move p = Move(from, to, PPAWN, PTYPE_EMPTY, true, BLACK);
   const Move np = Move(from, to, PAWN, PTYPE_EMPTY, false, BLACK);
-  CPPUNIT_ASSERT_EQUAL(np, p.noPromote());
+  CPPUNIT_ASSERT_EQUAL(np, unpromote(p));
   CPPUNIT_ASSERT(PawnCheckmateMoves::hasParingNoPromote(p));
 }
 
