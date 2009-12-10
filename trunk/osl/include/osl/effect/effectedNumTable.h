@@ -14,7 +14,7 @@ namespace osl
      * 盤面上の駒が「黒から見た」方向に長い利きをつけられている時に，
      * 利きをつけている駒の番号を得る
      * たとえば，Uの時は下から上方向の長い利きがついているものとする．
-     * その方向の利きがついていない場合はEMPTY_NUM(0xff)を入れておく．
+     * その方向の利きがついていない場合はEMPTY_NUM(0x80)を入れておく．
      */
     class EffectedNum
     {
@@ -23,7 +23,9 @@ namespace osl
     public:
       EffectedNum() { clear(); }
       void clear(){
-	b8.lv= 0xffffffffffffffffull;
+#define E(n) ((static_cast<unsigned long long>(EMPTY_NUM)<<((n)*8)))
+	b8.lv= E(0)|E(1)|E(2)|E(3)|E(4)|E(5)|E(6)|E(7);
+#undef E
       }
       int operator[](Direction d) const{
 	assert(0<=d && d<=7);

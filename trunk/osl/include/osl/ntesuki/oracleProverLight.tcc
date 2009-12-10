@@ -92,8 +92,8 @@ adjustMove(const osl::ntesuki::OracleProverLight::state_t state,
 {
   if (! candidate.isDrop())
   {
-    const osl::Ptype existing = state.getPieceOnBoard(candidate.to()).ptype();
-    candidate.setCapturePtype(existing);
+    const osl::Piece p = state.getPieceOnBoard(candidate.to());
+    candidate=setCapture(candidate,p);
   }
   return candidate;
 }

@@ -74,7 +74,7 @@ public:
     const bool promote = false;
     Move m(from, to, ptype, capture_ptype, promote, player);
     Move m_copy(m);
-    m.setFrom(Position(8,7));
+    m=setFrom(m,Position(8,7));
     CPPUNIT_ASSERT_EQUAL(Position(8,7), m.from());
     CPPUNIT_ASSERT_EQUAL(to, m.to());
     CPPUNIT_ASSERT_EQUAL(ptype, m.ptype());
@@ -82,7 +82,7 @@ public:
     CPPUNIT_ASSERT_EQUAL(promote, m.isPromote());
     CPPUNIT_ASSERT_EQUAL(player, m.player());
 
-    m.setFrom(Position(7,7));
+    m=setFrom(m,Position(7,7));
     CPPUNIT_ASSERT_EQUAL(m_copy, m);
   }
   void testCapturePtpeO()

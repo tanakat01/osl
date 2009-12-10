@@ -26,7 +26,7 @@ namespace osl
      * 隣だが，offsetも与える
      */
     static const EffectContent DIRECT(Offset offset) { 
-      return EffectContent((offset.intValue() << 1)|1); 
+      return EffectContent((offset.intValue() << 1)+1); 
     }
     /**
      * 短い利きがあるか，間がemptyなら長い利きがある
