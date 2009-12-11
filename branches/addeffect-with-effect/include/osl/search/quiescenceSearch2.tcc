@@ -1519,9 +1519,11 @@ examineTakeBack2(const MoveVector& moves,
     // 成る手が防げるか? TODO: 長い利きを近くで止める
     const Player Opponent = PlayerTraits<P>::opponent;
     MoveVector moves;
-    move_action::Store store(moves);
-    move_generator::GenerateAddEffect<false>::generate
-      (Opponent, state.state(), threat_move.to(), store);
+    {
+      move_action::Store store(moves);
+      move_generator::GenerateAddEffect<false>::generate
+	(Opponent, state.state(), threat_move.to(), store);
+    }
     if (moves.empty())
     {
       threat2 = QuiescenceThreat(best_value, threat_move);

@@ -58,8 +58,10 @@ static void myStateTest(State& state0){
   typedef AllMoves<Store> DoAll;
 
   MoveVector moves;
-  Store action(moves);
-  DoAll::generateMoves(BLACK,state0,action);
+  {
+    Store action(moves);
+    DoAll::generateMoves(BLACK,state0,action);
+  }
   //  std::cout << state0 << std::endl;
   for(size_t i=0;i<moves.size();i++){
     CPPUNIT_ASSERT(state0.isValidMove(moves[i]));
@@ -67,7 +69,10 @@ static void myStateTest(State& state0){
   Move tmpMove=moves[0];
   ApplyMoveOfTurn::doMove(state0, tmpMove);
   moves.clear();
-  DoAll::generateMoves(WHITE,state0,action);
+  {
+    Store action(moves);
+    DoAll::generateMoves(WHITE,state0,action);
+  }
   for(size_t i=0;i<moves.size();i++){
     CPPUNIT_ASSERT(state0.isValidMove(moves[i]));
   }
@@ -85,8 +90,10 @@ static void testMoveFile(const std::string& fileName){
   const vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector curMoves;
-    Store action(curMoves);
-    AllMoves<Store>::generateMoves(state.getTurn(),state,action);
+    {
+      Store action(curMoves);
+      AllMoves<Store>::generateMoves(state.getTurn(),state,action);
+    }
     curMoves.unique();
 #if 1
     // 動いた結果王が取られる手も生成してしまう．

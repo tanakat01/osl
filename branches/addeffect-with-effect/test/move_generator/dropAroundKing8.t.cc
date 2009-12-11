@@ -37,15 +37,19 @@ public:
       "-\n").getInitialState();
     {
       MoveVector moves;
-      Store store(moves);
-      DropAroundKing8<BLACK>::generate(state, store);
+      {
+	Store store(moves);
+	DropAroundKing8<BLACK>::generate(state, store);
+      }
       CPPUNIT_ASSERT_EQUAL((size_t)8u, moves.size());
     }
 
     {
       MoveVector moves;
-      Store store(moves);
-      DropAroundKing8<WHITE>::generate(state, store);
+      {
+	Store store(moves);
+	DropAroundKing8<WHITE>::generate(state, store);
+      }
       CPPUNIT_ASSERT_EQUAL((size_t)7 * 7u, moves.size());
     }
   }

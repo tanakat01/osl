@@ -73,9 +73,11 @@ void nextMoves(State& state,int level){
   if(level>maxLevel) return;
   MoveVector moves;
   DoUndoHelper<State,PlayerTraits<P>::opponent,isMoveEval> helper(state, level+1);
-  move_action::Store action(moves);
-  typedef move_generator::AllMoves<move_action::Store> generate_t;
-  generate_t::generateMoves(P,state,action);
+  {
+    move_action::Store action(moves);
+    typedef move_generator::AllMoves<move_action::Store> generate_t;
+    generate_t::generateMoves(P,state,action);
+  }
   size_t size=moves.size();
   for(size_t i=0;i<size;i++){
     callValWithMove<P,State>(state,moves[i],Int2Type<isMoveEval>());

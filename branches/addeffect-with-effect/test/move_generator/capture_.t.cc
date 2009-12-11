@@ -68,8 +68,10 @@ void generateCaptureMovesTest::testMove(SimpleState& state)
   State eState(state);
 
   MoveVector moves;
-  Store store(moves);
-  GenerateCapture::generate(BLACK,eState,Position(6,4),store);
+  {
+    Store store(moves);
+    GenerateCapture::generate(BLACK,eState,Position(6,4),store);
+  }
   moves.unique();
   CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,4),PROOK,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
@@ -100,9 +102,11 @@ static void testFile(const std::string& fileName)
   for(unsigned int i=0;i<moves.size();i++)
   {
     MoveVector allMoves;
-    Store store(allMoves);
-    AllMoves<Store>::
-      generateMoves(eState.getTurn(),eState,store);
+    {
+      Store store(allMoves);
+      AllMoves<Store>::
+	generateMoves(eState.getTurn(),eState,store);
+    }
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--)
       {
@@ -111,8 +115,10 @@ static void testFile(const std::string& fileName)
 	if(! p.isEmpty() && p.owner()==alt(eState.getTurn()))
 	{
 	  MoveVector captureMoves;
-	  Store storeCapture(captureMoves);
-	  GenerateCapture::generate(eState.getTurn(),eState,pos,storeCapture);
+	  {
+	    Store storeCapture(captureMoves);
+	    GenerateCapture::generate(eState.getTurn(),eState,pos,storeCapture);
+	  }
 	  captureMoves.unique();
 	  for(size_t j=0;j<captureMoves.size();j++)
 	  {
@@ -173,8 +179,10 @@ void generateCaptureMovesTest::testCase1()
   test_state_t eState(state);
 
   MoveVector moves;
-  Store store(moves);
-  GenerateCapture::generate(BLACK,eState,Position(3,6),store);
+  {
+    Store store(moves);
+    GenerateCapture::generate(BLACK,eState,Position(3,6),store);
+  }
   moves.unique();
 
   CPPUNIT_ASSERT(moves.isMember(Move(Position(3,7),Position(3,6),PAWN,PAWN,false,BLACK)) ||

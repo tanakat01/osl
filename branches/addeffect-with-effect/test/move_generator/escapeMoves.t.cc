@@ -67,18 +67,18 @@ void assertSafe(const NumEffectState& state, const MoveVector& moves)
 void EscapeMovesTest::testBug()
 {
   NumEffectState state(CsaString(
-    "P1-KY *  *  *  *  *  *  * +UM\n"
-    "P2 * +KI *  * +HI *  *  * -KY\n"
-    "P3 *  * -KE *  *  *  *  *  * \n"
-    "P4-FU-OU *  * -KI *  * -FU-FU\n"
-    "P5 * +KE-GI-FU *  *  * +KE * \n"
-    "P6+FU+OU *  * +FU+FU *  * +FU\n"
-    "P7 *  *  *  * +GI *  *  *  * \n"
-    "P8 *  *  *  *  *  *  * +HI * \n"
-    "P9+KY *  * -UM *  *  *  * +KY\n"
-    "P+00FU00FU00FU00FU00FU00FU00FU00FU00KI\n"
-    "P-00FU00FU00KE00GI00GI00KI\n"
-    "+\n").getInitialState());
+			 "P1-KY *  *  *  *  *  *  * +UM\n"
+			 "P2 * +KI *  * +HI *  *  * -KY\n"
+			 "P3 *  * -KE *  *  *  *  *  * \n"
+			 "P4-FU-OU *  * -KI *  * -FU-FU\n"
+			 "P5 * +KE-GI-FU *  *  * +KE * \n"
+			 "P6+FU+OU *  * +FU+FU *  * +FU\n"
+			 "P7 *  *  *  * +GI *  *  *  * \n"
+			 "P8 *  *  *  *  *  *  * +HI * \n"
+			 "P9+KY *  * -UM *  *  *  * +KY\n"
+			 "P+00FU00FU00FU00FU00FU00FU00FU00FU00KI\n"
+			 "P-00FU00FU00KE00GI00GI00KI\n"
+			 "+\n").getInitialState());
   test_state_t eState(state);
   const Position kingPosition = Position(8,6);
   {
@@ -91,25 +91,32 @@ void EscapeMovesTest::testBug()
   }
   
   MoveVector moves;
-  Store store(moves);
 
-  typedef move_action::NotKingOpenFilter<BLACK,Store>
-    safe_action_t;
-  safe_action_t safe(eState,store);
-  Escape<BLACK,Store>::
-    generateCaptureKing(eState,state.getPieceAt(kingPosition),
-			Position(7,5), safe);
+  {
+    Store store(moves);
+    typedef move_action::NotKingOpenFilter<BLACK,Store>
+      safe_action_t;
+    safe_action_t safe(eState,store);
+    Escape<BLACK,Store>::
+      generateCaptureKing(eState,state.getPieceAt(kingPosition),
+			  Position(7,5), safe);
+  }
   assertSafe(eState, moves);
   moves.clear();
-
-  Escape<BLACK,Store>::
-    generateEscape<KING>(eState,state.getPieceAt(kingPosition),store);
+  {
+    Store store(moves);
+    Escape<BLACK,Store>::
+      generateEscape<KING>(eState,state.getPieceAt(kingPosition),store);
+  }
   assertSafe(eState, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
 
   moves.clear();
-  Escape<BLACK,Store>::
-    generateKingEscape(eState, store);
+  {
+    Store store(moves);
+    Escape<BLACK,Store>::
+      generateKingEscape(eState, store);
+  }
   assertSafe(eState, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
 }
@@ -158,9 +165,11 @@ static void testValid(NumEffectState& state){
 ).getInitialState();
     test_state_t eState(state1);
     MoveVector moves;
-    Store store(moves);
-    Escape<WHITE,Store >::
-      generateMoves(eState,eState.getPieceAt(Position(7,3)),eState.getPieceAt(Position(7,4)),store);
+    {
+      Store store(moves);
+      Escape<WHITE,Store >::
+	generateMoves(eState,eState.getPieceAt(Position(7,3)),eState.getPieceAt(Position(7,4)),store);
+    }
     {
       size_t origSize=moves.size();
       moves.unique();
@@ -191,9 +200,11 @@ static void testValid(NumEffectState& state){
 ).getInitialState();
     test_state_t eState(state1);
     MoveVector moves;
-    Store store(moves);
-    Escape<WHITE,Store >::
-      generateMoves(eState,eState.getPieceAt(Position(4,1)),eState.getPieceAt(Position(5,2)),store);
+    {
+      Store store(moves);
+      Escape<WHITE,Store >::
+	generateMoves(eState,eState.getPieceAt(Position(4,1)),eState.getPieceAt(Position(5,2)),store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),Position(5,2),KING,SILVER,false,WHITE)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),Position(3,1),KING,PTYPE_EMPTY,false,WHITE)));
     // 開き王手になっている
@@ -202,10 +213,11 @@ static void testValid(NumEffectState& state){
 
   test_state_t eState(state);
   MoveVector moves;
-  Store store(moves);
-
-  Escape<BLACK,Store >::
-    generateMoves(eState,eState.getPieceAt(Position(8,9)),eState.getPieceAt(Position(8,3)),store);
+  {
+    Store store(moves);
+    Escape<BLACK,Store >::
+      generateMoves(eState,eState.getPieceAt(Position(8,9)),eState.getPieceAt(Position(8,3)),store);
+  }
     {
       size_t origSize=moves.size();
       moves.unique();
@@ -226,10 +238,12 @@ static void testCapture(NumEffectState& state){
 
   test_state_t eState(state);
   MoveVector moves;
-  Store store(moves);
-  Escape<BLACK,Store >::
-    generateMoves(eState,eState.getPieceAt(Position(8,9)),
-		  eState.getPieceAt(Position(8,3)),store);
+  {
+    Store store(moves);
+    Escape<BLACK,Store >::
+      generateMoves(eState,eState.getPieceAt(Position(8,9)),
+		    eState.getPieceAt(Position(8,3)),store);
+  }
     {
       size_t origSize=moves.size();
       moves.unique();
@@ -251,10 +265,12 @@ void EscapeMovesTest::testCapture(){
 static void testEscape(NumEffectState& state){
   test_state_t eState(state);
   MoveVector moves;
-  Store store(moves);
-  Escape<BLACK,Store >::
-    generateMoves(eState,eState.getPieceAt(Position(8,9)),
-		  eState.getPieceAt(Position(8,3)),store);
+  {
+    Store store(moves);
+    Escape<BLACK,Store >::
+      generateMoves(eState,eState.getPieceAt(Position(8,9)),
+		    eState.getPieceAt(Position(8,3)),store);
+  }
     {
       size_t origSize=moves.size();
       moves.unique();
@@ -280,10 +296,12 @@ void EscapeMovesTest::testEscape(){
 static void testBlocking(NumEffectState& state){
   test_state_t eState(state);
   MoveVector moves;
-  Store store(moves);
-  Escape<BLACK,Store >::
-    generateMoves(eState,eState.getPieceAt(Position(8,9)),
-		  eState.getPieceAt(Position(8,3)),store);
+  {
+    Store store(moves);
+    Escape<BLACK,Store >::
+      generateMoves(eState,eState.getPieceAt(Position(8,9)),
+		    eState.getPieceAt(Position(8,3)),store);
+  }
     {
       size_t origSize=moves.size();
       moves.unique();
@@ -333,9 +351,12 @@ static void testBlocking(NumEffectState& state){
 ).getInitialState();
   moves.clear();
   test_state_t eState1(state1);
-  Escape<WHITE,Store >::
-    generateMoves(eState1,eState1.getPieceAt(Position(3,2)),
-		  eState1.getPieceAt(Position(3,4)),store);
+  {
+    Store store(moves);
+    Escape<WHITE,Store >::
+      generateMoves(eState1,eState1.getPieceAt(Position(3,2)),
+		    eState1.getPieceAt(Position(3,4)),store);
+  }
     {
       size_t origSize=moves.size();
       moves.unique();
@@ -356,10 +377,12 @@ static void testMoveFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for (unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
+    {
     Store store(allMoves);
     //    std::cerr << "Before AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     AllMoves<Store>::
       generateMoves(neState.getTurn(),neState,store);
+    }
     //    std::cerr << "After AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     {
       size_t origSize=allMoves.size();
@@ -375,19 +398,21 @@ static void testMoveFile(const std::string& fileName){
 	  Piece p1=neState.findCheapThreat(alt(neState.getTurn()),pos);
 	  //
 	  MoveVector escapeMoves, escape_cheap;
-	  Store storeEscape(escapeMoves), store_cheap(escape_cheap);
-	  if(neState.getTurn()==BLACK) {
-	    Escape<BLACK,Store >::
-	      generateMoves(neState,p,p1,storeEscape);
-	    Escape<BLACK,Store,true>::
-	      generateMoves(neState,p,p1,store_cheap);
-	  }
-	  else
 	  {
-	    Escape<WHITE,Store >::
-	      generateMoves(neState,p,p1,storeEscape);
-	    Escape<WHITE,Store,true>::
-	      generateMoves(neState,p,p1,store_cheap);
+	    Store storeEscape(escapeMoves), store_cheap(escape_cheap);
+	    if(neState.getTurn()==BLACK) {
+	      Escape<BLACK,Store >::
+		generateMoves(neState,p,p1,storeEscape);
+	      Escape<BLACK,Store,true>::
+		generateMoves(neState,p,p1,store_cheap);
+	    }
+	    else
+	    {
+	      Escape<WHITE,Store >::
+		generateMoves(neState,p,p1,storeEscape);
+	      Escape<WHITE,Store,true>::
+		generateMoves(neState,p,p1,store_cheap);
+	    }
 	  }
 	  // 逃げる手は全部生成する
 	  for (size_t i=0;i<allMoves.size();i++)

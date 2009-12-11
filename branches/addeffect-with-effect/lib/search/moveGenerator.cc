@@ -258,9 +258,11 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
   assert(state.hasEffectBy(alt(P), king.position()));
 
   MoveVector src;
-  Store store(src);
-  move_generator::Escape<P,Store>::
-    generateMoves(state,king,store);
+  {
+    Store store(src);
+    move_generator::Escape<P,Store>::
+      generateMoves(state,king,store);
+  }
 
   if (src.size() == 1) {
     moves.push_back(MoveLogProb(src[0], 20));
@@ -300,13 +302,15 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
   const Position last_to = last_move.to();
   
   const NumEffectState& state = sstate.state();
-  MoveVector src;
-  Store store(src);
 #ifndef MINIMAL
   if (in_quiesce)
     return quiesceCapture<P>(state, last_to);
 #endif
-  move_generator::Capture<P>::generateShouldPromote(state, last_to, store);
+  MoveVector src;
+  {
+    Store store(src);
+    move_generator::Capture<P>::generateShouldPromote(state, last_to, store);
+  }
   assert(moves.empty());
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     assert(! ShouldPromoteCut::canIgnoreMove<P>(*p));
@@ -409,9 +413,11 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
   const NumEffectState& state = sstate.state();
   if (in_quiesce) {
     MoveVector src;
-    move_action::Store store(src);
-    move_generator::Promote<P,move_action::Store>::
-      generateMoves(state, store);
+    {
+      move_action::Store store(src);
+      move_generator::Promote<P,move_action::Store>::
+	generateMoves(state, store);
+    }
     makeCapture<P,PAWN>(state, src);
     addCapture<P>(state, env, src);
   }
@@ -424,8 +430,10 @@ void osl::search::
 MoveGenerator::quiesceCapture(const NumEffectState& state, Position to)
 {
   MoveVector moves;
-  move_action::Store store(moves);
-  move_generator::Capture<P>::generate(state, to, store);
+  {
+    move_action::Store store(moves);
+    move_generator::Capture<P>::generate(state, to, store);
+  }
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p) {
     if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
