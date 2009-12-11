@@ -40,6 +40,7 @@ namespace osl
       {
 	const Position position_king = 
 	  Centering3x3::adjustCenter(state.template getKingPosition<P>());
+	{
 	move_action::Store action(moves);
 	generateTo(state,
 		   position_king,
@@ -68,6 +69,7 @@ namespace osl
 	generateTo(state,
 		   position_king + Board_Table.getOffsetForBlack(DR),
 		   action);
+	}
 	moves.unique();
       }
       

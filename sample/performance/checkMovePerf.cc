@@ -66,36 +66,37 @@ void nextMoves(State& state,int level,Move lastMove)
   MoveVector moves;
   typedef DoUndoHelper<State,PlayerTraits<P>::opponent,!isAttack,withEffect> helper_t;
   helper_t helper(state, level+1);
-  Store store(moves);
-  if (isAttack)
   {
-    typedef SafeFilter<P,typename State::effect_state_t,Store> action_t;
-    action_t safeAction(state,store);
-    const Position opKingPosition
-      =state.template getKingPosition<PlayerTraits<P>::opponent>();
+    Store store(moves);
+    if (isAttack)
+    {
+      typedef SafeFilter<P,typename State::effect_state_t,Store> action_t;
+      action_t safeAction(state,store);
+      const Position opKingPosition
+	=state.template getKingPosition<PlayerTraits<P>::opponent>();
 #if 1
-    if (state.hasEffectBy(P,opKingPosition)) // 逃げる手になっていない
-      return; // 詰
+      if (state.hasEffectBy(P,opKingPosition)) // 逃げる手になっていない
+	return; // 詰
 #else
-    assert(!state.hasEffectBy(P,opKingPosition));
+      assert(!state.hasEffectBy(P,opKingPosition));
 #endif
-    if(withEffect)
-      AddEffectWithEffect<typename State::effect_state_t,action_t>::
-	generateMoves(P,(effect_t)state,opKingPosition,safeAction);
+      if(withEffect)
+	AddEffectWithEffect<typename State::effect_state_t,action_t>::
+	  generateMoves(P,(effect_t)state,opKingPosition,safeAction);
 #if 1
-    else
-      AddEffect<typename State::effect_state_t,action_t>::
-	generateMoves(P,state,opKingPosition,safeAction);
+      else
+	AddEffect<typename State::effect_state_t,action_t>::
+	  generateMoves(P,state,opKingPosition,safeAction);
 #endif
-  }
-  else
-  {
-    assert(!state.hasEffectBy(P,state.template getKingPosition<PlayerTraits<P>::opponent>()));
+    }
+    else
+    {
+      assert(!state.hasEffectBy(P,state.template getKingPosition<PlayerTraits<P>::opponent>()));
 
-    Escape<P,typename State::effect_state_t,Store>::
-      generateKingEscape((effect_t)state, lastMove,store);
+      Escape<P,typename State::effect_state_t,Store>::
+	generateKingEscape((effect_t)state, lastMove,store);
+    }
   }
-  
   size_t size=moves.size();
   for(size_t i=0;i<size;i++){
     // std::cerr << i << " " << moves[i] << "\n";

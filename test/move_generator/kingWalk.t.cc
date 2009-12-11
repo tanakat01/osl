@@ -38,15 +38,19 @@ public:
       "-\n").getInitialState();
     {
       MoveVector moves;
-      Store store(moves);
-      KingWalk<BLACK>::generate(state, store);
+      {
+	Store store(moves);
+	KingWalk<BLACK>::generate(state, store);
+      }
       CPPUNIT_ASSERT(8u == moves.size());
     }
 
     {
       MoveVector moves;
-      Store store(moves);
-      KingWalk<WHITE>::generate<>(state, store);
+      {
+	Store store(moves);
+	KingWalk<WHITE>::generate<>(state, store);
+      }
       CPPUNIT_ASSERT(5u == moves.size());
     }
   }

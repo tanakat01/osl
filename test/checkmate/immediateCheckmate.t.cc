@@ -622,8 +622,10 @@ static bool noEscape(const NumEffectState &state)
   // not 王手
   if(!state.hasEffectBy(alt(pl),state.getKingPosition(pl))) return false;
   MoveVector moves;
-  Store action(moves);
-  DoAll::generateMoves(state.getTurn(),state,action);
+  {
+    Store action(moves);
+    DoAll::generateMoves(state.getTurn(),state,action);
+  }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState next_state = state;
     ApplyMoveOfTurn::doMove(next_state, moves[i]);
@@ -650,8 +652,10 @@ template<bool onlyDrop>
 static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
 {
   MoveVector moves;
-  Store action(moves);
-  DoAll::generateMoves(state.getTurn(),state,action);
+  {
+    Store action(moves);
+    DoAll::generateMoves(state.getTurn(),state,action);
+  }
   for(size_t i=0;i<moves.size();i++){
     if(isImmediateCheck<onlyDrop>(state,moves[i])) {
       bestMove=moves[i];
@@ -1063,8 +1067,10 @@ static void level1(const NumEffectState &state_org)
 {
   state0Count++;
   MoveVector moves;
-  Store action(moves);
-  DoAll::generateMoves(state_org.getTurn(),state_org,action);
+  {
+    Store action(moves);
+    DoAll::generateMoves(state_org.getTurn(),state_org,action);
+  }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState state = state_org;
     ApplyMoveOfTurn::doMove(state, moves[i]);
@@ -1145,8 +1151,10 @@ static void testFile(std::string filename)
   NumEffectState state(sstate);
   // 2手進めたところで，チェックする
   MoveVector moves;
-  Store action(moves);
-  DoAll::generateMoves(state.getTurn(),state,action);
+  {
+    Store action(moves);
+    DoAll::generateMoves(state.getTurn(),state,action);
+  }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState new_state = state;
     ApplyMoveOfTurn::doMove(new_state, moves[i]);

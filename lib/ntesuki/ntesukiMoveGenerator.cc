@@ -49,10 +49,10 @@ namespace osl
     {
 #if OSL_WORDSIZE == 64
       const PieceMask bigPieceMask (container::PieceMaskBase(
-							     PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
-							     | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
-							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
-							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
+				      PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
+				      | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
+				      | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
+				      | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
       
       const PieceMask pieceMask = (state.getOnBoardMask (player)
 				   & state.getEffect (pos)
@@ -163,12 +163,14 @@ namespace osl
       {
 	/* 詰み探索の場合には，王手のみ生成 */
 	MoveVector move_candidates;
-	move_action::Store store(move_candidates);
-	move_action::SafeFilter<T, move_action::Store>
-	  store_safe(state, store);
-	move_generator::AddEffect<T, true>::generate(state,
-						     targetKing,
-						     store_safe);
+	{
+	  move_action::Store store(move_candidates);
+	  move_action::SafeFilter<T, move_action::Store>
+	    store_safe(state, store);
+	  move_generator::AddEffect<T, true>::generate(state,
+						       targetKing,
+						       store_safe);
+	}
 	moves = NtesukiMoveList(state, move_candidates);
 
 	for (NtesukiMoveList::iterator move_it = moves.begin();
@@ -205,15 +207,16 @@ namespace osl
 	
 	/* 取る手を生成 */
 	MoveVector captures;
-	move_action::Store store(captures);
+	{
+	  move_action::Store store(captures);
 	
-	capture<T, ROOK>(state, store);
-	capture<T, BISHOP>(state, store);
-	capture<T, GOLD>(state, store);
-	capture<T, SILVER>(state, store);
-	capture<T, KNIGHT>(state, store);
-	capture<T, LANCE>(state, store);
-	
+	  capture<T, ROOK>(state, store);
+	  capture<T, BISHOP>(state, store);
+	  capture<T, GOLD>(state, store);
+	  capture<T, SILVER>(state, store);
+	  capture<T, KNIGHT>(state, store);
+	  capture<T, LANCE>(state, store);
+	}
 	for (size_t i = 0; i < captures.size(); ++i)
 	{
 	  const Move m = captures[i];
@@ -258,10 +261,12 @@ namespace osl
 	    if (close_to_target)
 	    {
 	      MoveVector king_blocks;
-	      move_action::Store store2(king_blocks);
-	      move_action::SafeFilter<T, move_action::Store>
-		store_safe(state, store2);
-	      move_generator::AddEffect<T, false>::generate(state, pos, store_safe);
+	      {
+		move_action::Store store2(king_blocks);
+		move_action::SafeFilter<T, move_action::Store>
+		  store_safe(state, store2);
+		move_generator::AddEffect<T, false>::generate(state, pos, store_safe);
+	      }
 	      for (size_t i = 0; i < king_blocks.size(); ++i)
 	      {
 		const Move m = king_blocks[i];
