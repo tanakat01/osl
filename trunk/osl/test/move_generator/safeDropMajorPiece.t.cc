@@ -42,8 +42,10 @@ public:
     NumEffectState state(sstate);
     {
       MoveVector moves;
-      Store store(moves);
-      SafeDropMajorPiece<BLACK>::generate<>(state, store);
+      {
+	Store store(moves);
+	SafeDropMajorPiece<BLACK>::generate<>(state, store);
+      }
       CPPUNIT_ASSERT(23u == moves.size());
 
       for (size_t i = 0; i < moves.size(); i++)
@@ -75,8 +77,10 @@ public:
     NumEffectState state(sstate);
     {
       MoveVector moves;
-      Store store(moves);
-      SafeDropMajorPiece<WHITE>::generate<>(state, store);
+      {
+	Store store(moves);
+	SafeDropMajorPiece<WHITE>::generate<>(state, store);
+      }
       CPPUNIT_ASSERT(18u == moves.size());
       for (size_t i = 0; i < moves.size(); i++)
       {
@@ -107,8 +111,10 @@ public:
     NumEffectState state(sstate);
     {
       MoveVector moves;
-      Store store(moves);
-      SafeDropMajorPiece<BLACK>::generate<>(state, store);
+      {
+	Store store(moves);
+	SafeDropMajorPiece<BLACK>::generate<>(state, store);
+      }
       CPPUNIT_ASSERT(23u == moves.size());
       for (size_t i = 0; i < moves.size(); i++)
       {
@@ -139,8 +145,10 @@ public:
     NumEffectState state(sstate);
     {
       MoveVector moves;
-      Store store(moves);
-      SafeDropMajorPiece<WHITE>::generate<>(state, store);
+      {
+	Store store(moves);
+	SafeDropMajorPiece<WHITE>::generate<>(state, store);
+      }
       CPPUNIT_ASSERT(18u == moves.size());
       for (size_t i = 0; i < moves.size(); i++)
       {

@@ -131,13 +131,15 @@ static void testMoveFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
-    Store store(allMoves);
     Player turn=state.getTurn();
     // 敵から王手がかかっている時は扱わない
     if(state.hasEffectBy(alt(turn),state.getKingPosition(turn)))
       continue;
-    AllMoves<Store>::
-      generateMoves(turn,state,store);
+    {
+      Store store(allMoves);
+      AllMoves<Store>::
+	generateMoves(turn,state,store);
+    }
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];
       // dropmoveは扱わない

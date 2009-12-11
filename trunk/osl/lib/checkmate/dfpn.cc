@@ -1341,9 +1341,11 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves)
   {
     using namespace osl::move_classifier;
     DfpnMoveVector escape;
-    move_action::Store store(escape);
-    move_generator::Escape<P,move_action::Store>::
-      generateKingEscape(state, store);
+    {
+      move_action::Store store(escape);
+      move_generator::Escape<P,move_action::Store>::
+	generateKingEscape(state, store);
+    }
     for (size_t i=0; i<escape.size(); ++i)
     {
       if (MoveAdaptor<Check<P> >::isMember(state, escape[i]))
@@ -1778,9 +1780,11 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
   if (delay_node)
   {
     DfpnMoveVector all;
-    move_action::Store store(all);
-    move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
-      generateKingEscape(state, store);
+    {
+      move_action::Store store(all);
+      move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
+	generateKingEscape(state, store);
+    }
     for (size_t i=0; i<all.size(); ++i) {
       if (all[i].to() == last_to) {
 	moves.push_back(all[i]);
@@ -1793,9 +1797,11 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
   else 
 #endif
   {
-    move_action::Store store(moves);
-    move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
-      generateKingEscape(state, store);
+    {
+      move_action::Store store(moves);
+      move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
+	generateKingEscape(state, store);
+    }
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     sort<PlayerTraits<P>::opponent>(state, moves);
 #endif
@@ -1803,9 +1809,11 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
 
   if (need_full_width) {
     DfpnMoveVector others;
-    move_action::Store store(others);
-    move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,false>::
-      generateKingEscape(state, store);
+    {
+      move_action::Store store(others);
+      move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,false>::
+	generateKingEscape(state, store);
+    }
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     sort<PlayerTraits<P>::opponent>(state, others);
 #endif

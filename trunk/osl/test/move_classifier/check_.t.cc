@@ -94,10 +94,12 @@ static void testMoveFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
-    Store store(allMoves);
     Player turn=state.getTurn();
-    AllMoves<Store>::
-      generateMoves(turn,state,store);
+    {
+      Store store(allMoves);
+      AllMoves<Store>::
+	generateMoves(turn,state,store);
+    }
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];
       CPPUNIT_ASSERT(isCheckDoUndo(state,move) == isCheck(turn, state,move));

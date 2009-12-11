@@ -105,13 +105,13 @@ static void testFile(const std::string& fileName)
   for(size_t i=0;i<moves.size();i++)
   {
     MoveVector allMoves;
-    Store store(allMoves);
 
     const Player player = state.getTurn();
     const Piece kingPiece=state.getKingPiece(player);
     const Position kingPosition=kingPiece.position();
     if (state.hasEffectBy(alt(player), kingPosition))
     {
+      Store store(allMoves);
       if (player == BLACK)
 	move_generator::Escape<BLACK,Store>::
 	  generateMoves(state, kingPiece, store);
@@ -121,6 +121,7 @@ static void testFile(const std::string& fileName)
     }
     else
     {
+      Store store(allMoves);
       AllMoves<Store>::
 	generateMoves(state.getTurn(),state,store);
     }
