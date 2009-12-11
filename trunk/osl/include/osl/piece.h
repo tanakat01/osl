@@ -76,8 +76,13 @@ namespace osl
     bool isOnBoardByOwner(Int2Type<BLACK>) const {
       return static_cast<int>(static_cast<unsigned int>(piece)&0x800000ff)>0;
     }
+    /**
+     * opteronでは，
+     *  return static_cast<int>((piece+0x80000000)&0x800000ff)>0;
+     * の方が速かった．
+     */
     bool isOnBoardByOwner(Int2Type<WHITE>) const {
-      return static_cast<int>((piece+0x80000000)&0x800000ff)>0;
+      return static_cast<int>((-piece)&0x800000ff)>0;
     }
   public:
     /**
@@ -97,9 +102,6 @@ namespace osl
 	return isOnBoardByOwner<BLACK>();
       else
 	return isOnBoardByOwner<WHITE>();
-#if 0
-      return static_cast<int>((piece+(owner&0x80000000))&0x800000ff)>0;
-#endif
     }
 
     /* 成る.  PROMOTE不可なpieceに適用不可 */
