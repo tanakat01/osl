@@ -5,6 +5,7 @@
 #include "osl/player.h"
 #include "osl/piece.h"
 #include "osl/ptype.h"
+#include "osl/move.h"
 #include <boost/concept_check.hpp>
 
 namespace osl
@@ -19,13 +20,13 @@ namespace osl
     public:
       /** コマをとらないMove */
       void simpleMove(Position from,Position to,Ptype ptype, 
-			     bool isPromote,Player p);
+		      bool isPromote,Player p,Move move);
 
       /** コマを取るかもしれない Move */
       void unknownMove(Position from,Position to,Piece captured,
-			      Ptype ptype,bool isPromote,Player p);
+		       Ptype ptype,bool isPromote,Player p,Move move);
       /** コマを打つMove */
-      void dropMove(Position to,Ptype ptype,Player p);
+      void dropMove(Position to,Ptype ptype,Player p,Move move);
     };
 
     /**
@@ -47,9 +48,9 @@ namespace osl
 	unknown = &T::unknownMove;
 	drop    = &T::dropMove;
       }
-      void (T::*simple)(Position, Position, Ptype, bool, Player);
-      void (T::*unknown)(Position, Position, Piece, Ptype, bool, Player);
-      void (T::*drop)(Position, Ptype, Player);
+      void (T::*simple)(Position, Position, Ptype, bool, Player,Move);
+      void (T::*unknown)(Position, Position, Piece, Ptype, bool, Player,Move);
+      void (T::*drop)(Position, Ptype, Player,Move);
     };
   } // namespace move_action
 } // namespace osl
