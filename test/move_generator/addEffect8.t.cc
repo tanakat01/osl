@@ -69,8 +69,10 @@ void AddEffect8Test::testDropShort()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),PAWN,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),KNIGHT,BLACK)));
@@ -103,8 +105,10 @@ void AddEffect8Test::testDropLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,6),BISHOP,WHITE)) ||
 		   (std::cerr << moves << std::endl,0)
 		   );
@@ -128,8 +132,10 @@ void AddEffect8Test::testDropLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),LANCE,BLACK)));
 
@@ -223,8 +229,10 @@ void AddEffect8Test::testShort()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     // 
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,2),Position(6,1),PSILVER,KNIGHT,true,BLACK)));
   }
@@ -247,8 +255,10 @@ void AddEffect8Test::testShort()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(8,4),Position(5,4),ROOK,PAWN,false,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,8),Position(4,5),BISHOP,PAWN,false,BLACK)));
   }
@@ -271,8 +281,10 @@ void AddEffect8Test::testShort()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
@@ -301,8 +313,10 @@ void AddEffect8Test::testShort()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     // 二段目に香車が成らない手はだめ
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,5),Position(4,2),LANCE,SILVER,false,BLACK)));
     // 歩は常に成る
@@ -336,8 +350,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     // 2重の追加利き
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),Position(9,2),ROOK,PTYPE_EMPTY,false,WHITE)));
   }
@@ -359,8 +375,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     // openだが，直接利きを減らしている．生成しない
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(9,5),Position(8,6),GOLD,PTYPE_EMPTY,false,WHITE)));
   }
@@ -382,8 +400,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     // open
     CPPUNIT_ASSERT(moves.isMember(Move(Position(9,5),Position(8,6),SILVER,PTYPE_EMPTY,false,WHITE)));
   }
@@ -405,8 +425,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     // 実はopenだったのか
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,9),Position(3,8),BISHOP,PTYPE_EMPTY,false,WHITE)));
   }
@@ -428,8 +450,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     // 飛車角の追加利きは取られるところには移動しても良い
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,9),Position(6,8),BISHOP,PTYPE_EMPTY,false,BLACK)));
   }
@@ -451,8 +475,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,9),Position(2,7),PROOK,PTYPE_EMPTY,false,WHITE)));
   }
   {
@@ -473,8 +499,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),Position(7,7),LANCE,BISHOP,false,WHITE)));
   }
   {
@@ -495,8 +523,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(6,4),BISHOP,PTYPE_EMPTY,false,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(4,4),BISHOP,PTYPE_EMPTY,false,BLACK)));
     // 飛車角は利きのあるところには移動しても良い
@@ -522,8 +552,10 @@ void AddEffect8Test::testLong()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(5,2),PBISHOP,PTYPE_EMPTY,false,BLACK))||
 		   (std::cerr << moves << std::endl,0)
 		   );
@@ -561,8 +593,10 @@ void AddEffect8Test::testLong()
 		"+\n").getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,5),Position(8,2),PBISHOP,PTYPE_EMPTY,true,BLACK)) ||
 		   (std::cerr << moves << std::endl,0)
 		   );
@@ -588,8 +622,10 @@ void AddEffect8Test::testAdditional()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(8,5),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(8,6),LANCE,BLACK)));
   }
@@ -611,8 +647,10 @@ void AddEffect8Test::testAdditional()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,4),LANCE,WHITE)));
   }
   {
@@ -633,8 +671,10 @@ void AddEffect8Test::testAdditional()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAddEffect8::generate(WHITE,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(WHITE,eState,store);
+    }
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,4),LANCE,WHITE)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),LANCE,WHITE)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(9,4),LANCE,WHITE)));
@@ -868,15 +908,19 @@ static void testDropFile(const std::string& fileName){
     if (! state.inCheck())
     {				// 王手以外の状況でテスト
       MoveVector allMoves;
-      Store store(allMoves);
-      AllMoves<Store>::
-	generateMoves(state.getTurn(),state,store);
+      {
+	Store store(allMoves);
+	AllMoves<Store>::
+	  generateMoves(state.getTurn(),state,store);
+      }
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
       MoveVector effectMoves;
-      Store storeEffect(effectMoves);
-      GenerateAddEffect8::
-	generate(state.getTurn(),state,storeEffect);
+      {
+	Store storeEffect(effectMoves);
+	GenerateAddEffect8::
+	  generate(state.getTurn(),state,storeEffect);
+      }
       
       size_t count1=0;
       for(size_t j=0;j<effectMoves.size();j++){
@@ -936,15 +980,19 @@ static void testMoveFile(const std::string& fileName){
     if (! state.inCheck())
     {				// 王手以外の状況でテスト
       MoveVector allMoves;
-      Store store(allMoves);
-      AllMoves<Store>::
-	generateMoves(state.getTurn(),state,store);
+      {
+	Store store(allMoves);
+	AllMoves<Store>::
+	  generateMoves(state.getTurn(),state,store);
+      }
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
       MoveVector effectMoves;
-      Store storeEffect(effectMoves);
-      GenerateAddEffect8::
-	generate(state.getTurn(),state,storeEffect);
+      {
+	Store storeEffect(effectMoves);
+	GenerateAddEffect8::
+	  generate(state.getTurn(),state,storeEffect);
+      }
       
       for(size_t j=0;j<effectMoves.size();j++){
 	CPPUNIT_ASSERT((state.isValidMove(effectMoves[j],true)  
@@ -1002,8 +1050,10 @@ void AddEffect8Test::testBug_r3527()
 			 "P-00GI00FU00FU\n"
 			 "-\n").getInitialState());
   MoveVector moves;
-  Store store(moves);
-  move_generator::AddEffect8<WHITE>::generate(state, store); // assersion failure here with r3527
+  {
+    Store store(moves);
+    move_generator::AddEffect8<WHITE>::generate(state, store); // assersion failure here with r3527
+  }
   CPPUNIT_ASSERT(! moves.empty());
 }
 

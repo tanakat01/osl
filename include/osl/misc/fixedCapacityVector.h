@@ -21,19 +21,33 @@ namespace osl
   template <typename T>
   class FixedCapacityVectorPushBack
   {
-    T *array;
-    size_t *index;
-    const size_t capacity;
+    T *ptr;
+    T **vPtr;
+#ifndef NDEBUG
+    T *limit;
+#endif
   public:
-    FixedCapacityVectorPushBack(T *a, size_t *i, size_t c)
-      : array(a), index(i), capacity(c)
+    FixedCapacityVectorPushBack(T** vPtr_, T* limit_)
+      : ptr(*vPtr_), vPtr(vPtr_)
+#ifndef NDEBUG
+      ,limit(limit_)
+#endif
     {
+    }
+    ~FixedCapacityVectorPushBack()
+    {
+      assert( *vPtr == ptr );
+      *vPtr = ptr;
     }
     void push_back(const T& e) 
     {
-      assert(*index < capacity);
-      construct(array+(*index),e);
-      ++(*index);
+      assert(ptr < limit);
+      assert( *vPtr == ptr );
+      construct(ptr,e);
+      ++ptr;
+#ifndef NDEBUG
+      (*vPtr)++;
+#endif
     }
   };
   template <typename T, size_t Capacity>
@@ -46,8 +60,8 @@ namespace osl
 #endif
       ;
     typedef Array array_t;
+    T* ptr;
     CArray<int64_t, (sizeof(T[Capacity])+sizeof(int64_t)-1)/sizeof(int64_t)> relements;
-    size_t index;
   private:
     const array_t &elements() const{
       return *reinterpret_cast<const array_t*>(&relements);
@@ -59,13 +73,13 @@ namespace osl
     typedef typename array_t::iterator iterator;
     typedef typename array_t::const_iterator const_iterator;
     
-    FixedCapacityVector() : index(0) {}
+    FixedCapacityVector() : ptr(&(elements()[0])) {}
     ~FixedCapacityVector() 
     {
       destroy(begin(),end());
     }
     FixedCapacityVector(FixedCapacityVector const& rhs){
-      index=rhs.size();
+      ptr= &*begin()+rhs.size();
       std::uninitialized_copy(rhs.begin(),rhs.end(),begin());
     }
     FixedCapacityVector& operator=(FixedCapacityVector const& rhs){
@@ -82,54 +96,54 @@ namespace osl
 	std::uninitialized_copy(&(rhs.elements()[size()]),
 				&(rhs.elements()[rhs.size()]),it);
       }
-      index=rhs.size();
+      ptr= &*begin()+rhs.size();
       return *this;
     }
 
     T& operator[] (size_t i)
     {
-      assert(i < size());
+      assert(i <= size());
       return elements()[i];
     }
 
     iterator begin() {  return &elements()[0]; }
-    iterator end() { return &elements()[0]+index; }
+    iterator end() { return static_cast<iterator>(ptr); }
 
     T& front() { return *begin(); }
     T& back() { return *(end() - 1); }
 
     void push_back(const T& e)
     {
-      assert(index < Capacity);
-      construct(&elements()[index],e);
-      ++index;
+      assert(size() < Capacity);
+      construct(ptr,e);
+      ++ptr;
     }
     template <class RangeIterator>
     void push_back(const RangeIterator& first, const RangeIterator& last);
     void pop_back() { 
-      --index; 
-      destroy(&elements().elements[index+1]);
+      --ptr;
+      destroy(ptr+1);
     }
     void clear() { 
-      int old_size = index;
-      index = 0; 
+      size_t s=size();
+      ptr= &(elements()[0]);
       // 該当する部分のdestructorを呼ぶ
-      destroy(begin(), begin()+old_size);
+      destroy(begin(),begin()+(int)s);
     }
     void resize(size_t new_length)
     {
-      while (index < new_length)
+      while (size() < new_length)
 	push_back(T());
-      if (new_length < index) {
+      if (new_length < size()) {
 	destroy(begin()+(int)new_length,end());
-	index = new_length;
+	ptr= &(elements()[new_length]);
       }
     }
 
     void erase(const T& e)
     {
       const iterator new_end = std::remove(begin(), end(), e);
-      index -= (end() - new_end);
+      ptr= &*new_end;
       destroy(new_end,end());
     }
 
@@ -138,12 +152,12 @@ namespace osl
     {
       std::sort(begin(),end());
       iterator last = std::unique(begin(), end());
-      index = (last - begin());
+      ptr = &*last;
       destroy(last,end());
     }
 
-    size_t size() const { return index; }
-    bool empty() const { return size() == 0; }
+    size_t size() const { return ptr-&*begin(); }
+    bool empty() const { return ptr==&*begin(); }
     size_t capacity() const { return Capacity; }
 
     T const& operator[] (size_t i) const
@@ -152,7 +166,7 @@ namespace osl
       return elements()[i];
     }
     const_iterator begin() const { return &elements()[0]; }
-    const_iterator end()   const { return &elements()[0]+index; }
+    const_iterator end()   const { return ptr; }
 
     const T& front() const { return *begin(); }
     const T& back() const { return *(end() - 1); }
@@ -168,7 +182,7 @@ namespace osl
     FixedCapacityVectorPushBack<T> pushBackHelper() 
     {
       return FixedCapacityVectorPushBack<T>
-	(&*elements().begin(), &index, Capacity);
+	(&ptr, &*begin()+Capacity);
     }
   };
     template <typename T, size_t C> inline
@@ -192,8 +206,8 @@ void osl::misc::FixedCapacityVector<T,Capacity>::push_back(const RangeIterator& 
 {
   iterator insert_point = end();
   std::uninitialized_copy(first, last, insert_point);
-  index += (last - first);
-  assert(index <= Capacity);
+  ptr += last-first;
+  assert(size() <= Capacity);
 }
 
 

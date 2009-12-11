@@ -67,8 +67,10 @@ void MoveLogProbVectorTest::testSortByProbability()
 			  "+\n").getInitialState()));
 
   MoveVector moves;
-  Store store(moves);
-  AllMoves<Store>::generateMoves(BLACK, state, store);
+  {
+    Store store(moves);
+    AllMoves<Store>::generateMoves(BLACK, state, store);
+  }
 
   MoveLogProbVector v;
   MoveLogProbVector v2;

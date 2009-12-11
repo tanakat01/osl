@@ -40,15 +40,19 @@ testSimple0()
     "-\n").getInitialState());
   {
     MoveVector moves;
-    Store store(moves);
-    OpenKingRoad<BLACK>::generate(state, store);
+    {
+      Store store(moves);
+      OpenKingRoad<BLACK>::generate(state, store);
+    }
     CPPUNIT_ASSERT_EQUAL((size_t)11u, moves.size());
   }
 
   {
     MoveVector moves;
-    Store store(moves);
-    OpenKingRoad<WHITE>::generate(state, store);
+    {
+      Store store(moves);
+      OpenKingRoad<WHITE>::generate(state, store);
+    }
     CPPUNIT_ASSERT_EQUAL((size_t)5u, moves.size());
   }
   

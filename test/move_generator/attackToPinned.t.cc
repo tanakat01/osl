@@ -48,8 +48,10 @@ void AttackToPinnedTest::testSimple()
 		).getInitialState();
     NumEffectState eState(state);
     MoveVector moves;
-    move_action::Store store(moves);
-    GenerateAttackToPinned::generate(BLACK,eState,store);
+    {
+      move_action::Store store(moves);
+      GenerateAttackToPinned::generate(BLACK,eState,store);
+    }
     // 歩を攻める手も生成する
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),PAWN,BLACK)));
