@@ -40,19 +40,37 @@ namespace osl
 	: state(s), action(action)
       {
       }
-      void simpleMove(Position from,Position to,Ptype ptype, bool is_promote,Player /* p */)
+      void simpleMove(Position from,Position to,Ptype ptype, bool is_promote,Player /* p */, Move m)
       {
 	if(! this->ignore(from, to, ptype, is_promote))
-	  action.simpleMove(from,to,ptype,is_promote,P);
+	  action.simpleMove(from,to,ptype,is_promote,P,m);
       }
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool is_promote,Player /* p */)
+      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool is_promote,Player /* p */,Move m)
       {
 	if(! this->ignore(from, to, ptype, is_promote))
-	  action.unknownMove(from,to,p1,ptype,is_promote,P);
+	  action.unknownMove(from,to,p1,ptype,is_promote,P,m);
       }
-      void dropMove(Position to,Ptype ptype,Player /* p */)
+      void dropMove(Position to,Ptype ptype,Player /* p */,Move m)
       {
-	action.dropMove(to,ptype,P);
+	action.dropMove(to,ptype,P,m);
+      }
+      // old interfaces
+      void simpleMove(Position from,Position to,Ptype ptype, 
+		      bool isPromote,Player p)
+      {
+	simpleMove(from,to,ptype,isPromote,p,
+		   Move(from,to,ptype,PTYPE_EMPTY,isPromote,p));
+      }
+      void unknownMove(Position from,Position to,Piece captured,
+		       Ptype ptype,bool isPromote,Player p)
+      {
+	unknownMove(from,to,captured,ptype,isPromote,p,
+		    Move(from,to,ptype,captured.ptype(),isPromote,p));
+      }
+      void dropMove(Position to,Ptype ptype,Player p)
+      {
+	dropMove(to,ptype,p,
+		 Move(to,ptype,p));
       }
     };
   } // namespace move_action
