@@ -199,21 +199,15 @@ attackMajorPiece(const NumEffectState& state, PieceMask pins,
       work.clear();
       if (state.hasEffectBy(alt(P), target) && (! unstable_rook))
       {
-	{
-	  Store store(work);
-	  move_generator::GenerateAddEffect<false>::generate
-	    (P, state, target, store);
-	}
+	move_generator::GenerateAddEffect<false>::generate
+	  (P, state, target, work);
 	attackMajorPieceZerothSelection(state, work, target, moves, supported);	
       }
       else if (unstable_rook || (! state.hasEffectBy(P, target)))
       {
 	// ただで取れる時には利きをつけない
-	{
-	  Store store(work);
-	  move_generator::GenerateAddEffect<false>::generate
-	    (P, state, target, store);
-	}
+	move_generator::GenerateAddEffect<false>::generate
+	  (P, state, target, work);
 	attackMajorPieceZerothSelection(state, work, target, moves, unsupported);
       }
     }
@@ -249,10 +243,7 @@ escapeNormalPiece(const NumEffectState& state,
   const Position escape_from = escape.position();
   if (! add_support_only)
   {
-    {
-      Store store(all_moves);
-      GenerateEscape<P>::generateCheap(state, escape, store);
-    }
+    GenerateEscape<P>::generateCheap(state, escape, all_moves);
     for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
 	 ++p)
     {
@@ -301,11 +292,8 @@ escapeNormalPiece(const NumEffectState& state,
       || (state.countEffect(alt(P), escape_from) != 1))
     return;
   all_moves.clear();
-  {
-    Store store(all_moves);
-    move_generator::GenerateAddEffect<>::generate
-      (P, state, escape_from, store);
-  }
+  move_generator::GenerateAddEffect<>::generate
+    (P, state, escape_from, all_moves);
   const size_t escape_moves = moves.size();
   MoveVector not_drop;
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
@@ -481,10 +469,7 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
 
   using namespace move_action;
   MoveVector all_moves;
-  {
-    Store store(all_moves);
-    move_generator::PieceOnBoard<P>::generate(state, piece, store);
-  }
+  move_generator::PieceOnBoard<P>::generate(state, piece, all_moves);
 
   const Player Opponent = PlayerTraits<P>::opponent;
   const Position from = piece.position();
@@ -543,11 +528,9 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
   using namespace move_action;
   MoveVector all_moves;
   const Position king_position = state.getKingPosition(alt(P));
-  {
-    Store store(all_moves);
-    move_generator::GenerateAddEffect<true>::generate
-      (P, state, king_position, store);
-  }
+  move_generator::GenerateAddEffect<true>::generate
+    (P, state, king_position, all_moves);
+
   MoveVector merginal_moves;
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
@@ -639,10 +622,7 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 {
   using namespace move_action;
   MoveVector all_moves;
-  {
-    Store store(all_moves);
-    move_generator::Promote<P,Store>::generateMoves(state, store);
-  }
+  move_generator::Promote<P>::generate(state, all_moves);
 
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
@@ -701,10 +681,8 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   MoveVector not8;
   MoveVector not_drop;
   MoveVector major_drop;
-  {
-    Store store(all_moves);
-    move_generator::AddEffect8<P>::generate(state, store);
-  }
+  move_generator::AddEffect8<P>::generate(state, all_moves);
+
   const Position king_position = state.getKingPosition(alt(P));
   const int king_x = king_position.x();
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
@@ -803,10 +781,7 @@ attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 {
   using namespace move_action;
   MoveVector all_moves;
-  {
-    Store store(all_moves);
-    move_generator::AttackToPinned<P>::generate(state, store);
-  }
+  move_generator::AttackToPinned<P>::generate(state, all_moves);
   
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
@@ -865,10 +840,7 @@ utilizePromoted(const NumEffectState& state, Piece target,
     return;
 
   MoveVector all_moves;
-  {
-    move_action::Store store(all_moves);
-    move_generator::PieceOnBoard<P>::generate(state, target, store);
-  }
+  move_generator::PieceOnBoard<P>::generate(state, target, all_moves);
 
   MoveVector others;
   const Player Opponent = PlayerTraits<P>::opponent;
@@ -914,12 +886,10 @@ breakThreatmate(const NumEffectState& state,
   assert(threatmate.isNormal());
   const Position target = threatmate.to();
 
-  {
-    move_action::Store store(all_moves);
-    // defense by add effect
-    move_generator::GenerateAddEffect<false>::generate
-      (P, state, target, store);
-  }
+  // defense by add effect
+  move_generator::GenerateAddEffect<false>::generate
+    (P, state, target, all_moves);
+
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
     const Ptype ptype = p->ptype();
@@ -1010,10 +980,7 @@ breakThreatmate(const NumEffectState& state,
 	continue;
       if (state.hasEffectBy(alt(P), p.position()))
 	continue;
-      {
-	move_action::Store store(all_moves);
-	move_generator::PieceOnBoard<P>::generate(state, p, store);
-      }
+      move_generator::PieceOnBoard<P>::generate(state, p, all_moves);
     }
     for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
     {
@@ -1328,10 +1295,8 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 	  < state.countEffect(alt(P), side[i]))
 	continue;
       MoveVector candidate;
-      {
-	move_action::Store store(candidate);
-	move_generator::Capture<P>::generateShouldPromote(state, side[i], store);
-      }
+      move_generator::Capture<P>::generateShouldPromote(state, side[i], candidate);
+
       for (MoveVector::const_iterator q=candidate.begin(); q!=candidate.end();
 	   ++q) {
 	if (q->isPromote() 
@@ -1351,10 +1316,8 @@ kingWalk(const NumEffectState& state, MoveVector& moves)
 {
   const Piece my_king = state.getKingPiece<P>();
   MoveVector all_moves;
-  {
-    move_action::Store store(all_moves);
-    move_generator::PieceOnBoard<P>::generate(state, my_king, store);
-  }
+  move_generator::PieceOnBoard<P>::generate(state, my_king, all_moves);
+
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
     if (state.hasEffectBy(alt(P), p->to()))
@@ -1368,10 +1331,8 @@ void osl::search::QuiescenceGenerator<P>::
 escapeKing(const NumEffectState& state, MoveVector& moves) 
 {
   MoveVector all_moves;
-  {
-    move_action::Store store(all_moves);
-    GenerateEscape<P>::generateCheap(state, state.template getKingPiece<P>(), store);
-  }
+  GenerateEscape<P>::generateCheap(state, state.template getKingPiece<P>(), all_moves);
+
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
@@ -1411,10 +1372,8 @@ escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
   bool has_safe_move = false;
   assert(moves.empty());
   MoveVector all_moves;
-  {
-    move_action::Store store(all_moves);
-    GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);
-  }
+  GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), all_moves);
+
   Position last_drop_to = Position::STAND();
   MoveVector drops;
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
@@ -1519,10 +1478,8 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
 
   using namespace move_action;
   MoveVector all_moves;
-  {
-    Store store(all_moves);
-    GenerateEscape<P>::generate(state, target, store);
-  }
+  GenerateEscape<P>::generate(state, target, all_moves);
+
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
 	 ++p)
   {
@@ -1561,9 +1518,7 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 dropMajorPiece(const NumEffectState& state, MoveVector& moves) 
 {
-  using namespace move_action;
-  Store store(moves);
-  move_generator::SafeDropMajorPiece<P>::generate(state, store);
+  move_generator::SafeDropMajorPiece<P>::generate(state, moves);
 }
 
 #endif /* QUIESCENCEGENERATOR_TCC */

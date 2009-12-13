@@ -100,11 +100,9 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   MoveVector all_moves;
   assert(threatmate_move.isNormal());
   const Position target = threatmate_move.to();
-  {
-    move_action::Store store(all_moves);
-    move_generator::GenerateAddEffect<false>::generate
-      (Turn, state, target, store);
-  }
+  move_generator::GenerateAddEffect<false>::generate
+      (Turn, state, target, all_moves);
+
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
     const Ptype ptype = p->ptype();
@@ -164,11 +162,8 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 	if (move_prob > limit)
 	  continue;
 	all_moves.clear();
-	{
-	  move_action::Store store(all_moves);
-	  move_generator::GenerateCapture::generate
-	    (Turn, state, to, store);
-	}
+	move_generator::GenerateCapture::generate
+	    (Turn, state, to, all_moves);
 	for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
 	     ++p)
 	{

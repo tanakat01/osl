@@ -138,10 +138,8 @@ CheckmateIfCapture::cannotCapture(NumEffectState& state,
   using namespace move_generator;
   using namespace move_action;
   MoveVector moves;		// may contain unsafe move
-  {
-    Store store(moves);
-    GenerateCapture::generate(state.getTurn(), state, last_to, store);
-  }
+  GenerateCapture::generate(state.getTurn(), state, last_to, moves);
+
   if (moves.empty())
     return false;
 

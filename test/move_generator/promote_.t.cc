@@ -38,14 +38,6 @@ using namespace osl;
 using namespace osl::move_generator;
 using namespace osl::move_action;
 
-namespace osl{
-  namespace move_generator{
-    template struct Promote<BLACK, move_action::Store,false>;
-    template struct Promote<WHITE, move_action::Store,false>;
-  }
-}
-
-
 void generatePromoteTest::testMove()
 {
   typedef test_state_t State;
@@ -68,10 +60,8 @@ void generatePromoteTest::testMove()
     State eState(state);
 
     MoveVector moves;
-    {
-      Store store(moves);
-      Promote<BLACK,Store,true>::generateMoves(eState,store);
-    }
+    Promote<BLACK,true>::generate(eState,moves);
+
     // 銀
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
@@ -120,10 +110,8 @@ void generatePromoteTest::testMove()
     State eState(state);
 
     MoveVector moves;
-    {
-      Store store(moves);
-      Promote<BLACK,Store,false>::generateMoves(eState,store);
-    }
+    Promote<BLACK,false>::generate(eState,moves);
+
     // 銀
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
@@ -171,13 +159,10 @@ static void testFile(const std::string& fileName)
     }
     { // check nocapture
       MoveVector promoteMoves;
-      {
-	Store storePromote(promoteMoves);
-	if(eState.getTurn()==BLACK)
-	  Promote<BLACK,Store,true>::generateMoves(eState,storePromote);
-	else
-	  Promote<WHITE,Store,true>::generateMoves(eState,storePromote);
-      }
+      if(eState.getTurn()==BLACK)
+	Promote<BLACK,true>::generate(eState,promoteMoves);
+      else
+	Promote<WHITE,true>::generate(eState,promoteMoves);
       {
 	// uniqueなmove
 	size_t origSize=promoteMoves.size();
@@ -201,13 +186,10 @@ static void testFile(const std::string& fileName)
     }
     { // check capture
       MoveVector promoteMoves;
-      {
-	Store storePromote(promoteMoves);
-	if(eState.getTurn()==BLACK)
-	  Promote<BLACK,Store,false>::generateMoves(eState,storePromote);
-	else
-	  Promote<WHITE,Store,false>::generateMoves(eState,storePromote);
-      }
+      if(eState.getTurn()==BLACK)
+	Promote<BLACK,false>::generate(eState,promoteMoves);
+      else
+	Promote<WHITE,false>::generate(eState,promoteMoves);
       {
 	// uniqueなmove
 	size_t origSize=promoteMoves.size();
