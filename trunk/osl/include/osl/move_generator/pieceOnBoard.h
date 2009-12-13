@@ -1,9 +1,9 @@
-#ifndef _GENERATE_PIECE_MOVES_H
-#define _GENERATE_PIECE_MOVES_H
+#ifndef OSL_PIECE_ON_BOARD_H
+#define OSL_PIECE_ON_BOARD_H
 #include "osl/move_generator/promoteType.h"
 #include "osl/move_action/concept.h"
-#include "osl/misc/loki.h"
-#include "osl/container/bitXmask.h"
+#include "osl/move_action/store.h"
+#include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
 #include <boost/static_assert.hpp>
 
@@ -226,6 +226,11 @@ namespace osl
        */
       template <class Action>
       static void generate(const NumEffectState& state,Piece p, Action& action);
+      static void generate(const NumEffectState& state,Piece p, MoveVector&out)
+      {
+	move_action::Store store(out);
+	generate(state, p, store);
+      }
 
     };
 
@@ -238,7 +243,7 @@ namespace osl
   using move_generator::GeneratePieceOnBoard;
 } // namespace osl
 
-#endif /* _GENERATE_PIECE_MOVES_H */
+#endif /* OSL_PIECE_ON_BOARD_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

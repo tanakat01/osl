@@ -675,9 +675,8 @@ osl::Move osl::search::AlphaBeta3::nextMove()
     node.move_index = 0;
     node.moves.clear();
     if (node.in_check) {
-      move_action::Store store(node.moves);
-      move_generator::Escape<P,move_action::Store>::
-	generateMoves(state,state.getKingPiece<P>(),store);
+      move_generator::GenerateEscape<P>::
+	generate(state,state.getKingPiece<P>(),node.moves);
       node.move_type = KingEscape; // fall through
     } // fall through
   case KingEscape:
@@ -694,8 +693,7 @@ osl::Move osl::search::AlphaBeta3::nextMove()
     node.move_type = TakeBack; // fall through
     node.move_index = 0;
     if (node.moved.isNormal()) {
-      move_action::Store store(node.moves);
-      move_generator::Capture<P>::generate(state, node.moved.to(), store);
+      move_generator::Capture<P>::generate(state, node.moved.to(), node.moves);
       // move_order::MoveSorter::sort(node.moves, move_order::CheapPtype());
     }
   case TakeBack:
@@ -796,11 +794,7 @@ generateCapture(const NumEffectState& state, SearchInfo& node)
   }
   // promote
   all.clear();
-  {
-    move_action::Store store(all);
-    move_generator::Promote<P,move_action::Store>::
-      generateMoves(state, store);
-  }
+  move_generator::Promote<P>::generate(state, all);
   for (size_t i=0; i<all.size(); ++i) {
     if (See::see(state, all[i]) > 0) {
       node.moves.push_back(all[i]);
@@ -855,8 +849,7 @@ generateCaptureAll(const NumEffectState& state, SearchInfo& node)
 	move_generator::Capture<P>::generate(state, p.position(), store);
       }
     }
-    move_generator::Promote<P,move_action::Store>::
-      generateMoves(state, store);
+    move_generator::Promote<P>::generateMoves(state, store);
     for (int j=PtypeTraits<PAWN>::indexMin; j<PtypeTraits<PAWN>::indexLimit; ++j) {
       const Piece p = state.getPieceOf(j);
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
@@ -883,11 +876,8 @@ quiesceRoot()
   int best_value = static_value;
   if (node.in_check) {
     node.moves.clear();
-    {
-      move_action::Store store(node.moves);
-      move_generator::Escape<P,move_action::Store>::
-	generateMoves(state,state.getKingPiece<P>(),store);
-    }
+    move_generator::GenerateEscape<P>::
+      generate(state,state.getKingPiece<P>(),node.moves);
     best_value = threatmatePenalty(P)+depth*EvalTraits<P>::delta*2;
     
     for (size_t k=0; k<node.moves.size(); ++k) {
@@ -922,10 +912,7 @@ quiesceRoot()
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
       node.moves.clear();
-      {
-	move_action::Store store(node.moves);
-	move_generator::Capture<P>::generate(state, p.position(), store);
-      }
+      move_generator::Capture<P>::generate(state, p.position(), node.moves);
       for (size_t k=0; k<node.moves.size(); ++k) {
 	const Move move = node.moves[k];
 	if (See::see(state, move) < 0)
@@ -989,11 +976,9 @@ quiesce()
 
   if (node.in_check) {
     node.moves.clear();
-    {
-      move_action::Store store(node.moves);
-      move_generator::Escape<P,move_action::Store>::
-	generateMoves(state,state.getKingPiece<P>(),store);
-    }
+    move_generator::GenerateEscape<P>::
+      generate(state,state.getKingPiece<P>(),node.moves);
+
     best_value = threatmatePenalty(P)+depth*EvalTraits<P>::delta*2;
     
     for (size_t k=0; k<node.moves.size(); ++k) {
@@ -1028,10 +1013,8 @@ quiesce()
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
       node.moves.clear();
-      {
-	move_action::Store store(node.moves);
-	move_generator::Capture<P>::generate(state, p.position(), store);
-      }
+      move_generator::Capture<P>::generate(state, p.position(), node.moves);
+
       for (size_t k=0; k<std::min((size_t)1, node.moves.size()); ++k) {
 	const Move move = node.moves[k];
 	const int see = See::see(state, move);

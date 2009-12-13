@@ -1,15 +1,13 @@
-#ifndef _MOVE_GENERATOR_ADD_EFFECT_H
-#define _MOVE_GENERATOR_ADD_EFFECT_H
+#ifndef OSL_MOVE_GENERATOR_ADD_EFFECT_H
+#define OSL_MOVE_GENERATOR_ADD_EFFECT_H
 #include "osl/move_generator/drop.h"
 #include "osl/move_generator/addEffectTable.h"
+#include "osl/move_action/store.h"
+#include "osl/container/moveVector.h"
 #include <boost/static_assert.hpp>
 
 namespace osl
 {
-  namespace move_action
-  {
-    class Store;
-  }
   namespace move_generator
   {
     /**
@@ -86,6 +84,11 @@ namespace osl
        */
       template<class Action>
       static void generate(const NumEffectState& state,Position target,Action& action);
+      static void generate(const NumEffectState& state,Position target,MoveVector& out)
+      {
+	move_action::Store store(out);
+	generate(state, target, store);
+      }
     };
 
     template<bool isAttackToKing=false>
@@ -98,10 +101,16 @@ namespace osl
        */
       static void generate(Player player, const NumEffectState& state, Position target, 
 			   move_action::Store& store);
+      static void generate(Player player, const NumEffectState& state, Position target, 
+			   MoveVector& out)
+      {
+	move_action::Store store(out);
+	generate(player, state, target, store);
+      }
     };
   } // namespace move_generator
 } // namespace osl
-#endif /* _MOVE_GENERATOR_ADD_EFFECT_H */
+#endif /* OSL_MOVE_GENERATOR_ADD_EFFECT_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

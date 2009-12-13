@@ -1,6 +1,8 @@
-#ifndef _GENERATE_SAFE_DROP_MAJOR_PIECE_H
-#define _GENERATE_SAFE_DROP_MAJOR_PIECE_H
+#ifndef OSL_SAFE_DROP_MAJOR_PIECE_H
+#define OSL_SAFE_DROP_MAJOR_PIECE_H
 #include "osl/state/numEffectState.h"
+#include "osl/move_action/store.h"
+#include "osl/container/moveVector.h"
 
 namespace osl
 {
@@ -8,7 +10,7 @@ namespace osl
   {
     template <Player P>
     struct SafeDropMajorPiece
-    {
+    {      
       template <class Action>
       static void generate(const NumEffectState& state, Action& action)
       {
@@ -42,6 +44,11 @@ namespace osl
 	    }
 	  }
 	}
+      }
+      static void generate(const NumEffectState& state, MoveVector& out)
+      {
+	move_action::Store store(out);
+	generate(state, store);
       }
     };
   }

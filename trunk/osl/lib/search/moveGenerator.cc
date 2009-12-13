@@ -251,18 +251,13 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
   env.history = sstate.history();
   if (! record->inCheck()) 
     return;
-  using namespace move_action;
 
   const NumEffectState& state = sstate.state();
   const Piece king = state.getKingPiece<P>();
   assert(state.hasEffectBy(alt(P), king.position()));
 
   MoveVector src;
-  {
-    Store store(src);
-    move_generator::Escape<P,Store>::
-      generateMoves(state,king,store);
-  }
+  move_generator::GenerateEscape<P>::generate(state,king,src);
 
   if (src.size() == 1) {
     moves.push_back(MoveLogProb(src[0], 20));
@@ -307,10 +302,8 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
     return quiesceCapture<P>(state, last_to);
 #endif
   MoveVector src;
-  {
-    Store store(src);
-    move_generator::Capture<P>::generateShouldPromote(state, last_to, store);
-  }
+  move_generator::Capture<P>::generateShouldPromote(state, last_to, src);
+
   assert(moves.empty());
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     assert(! ShouldPromoteCut::canIgnoreMove<P>(*p));
@@ -413,11 +406,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
   const NumEffectState& state = sstate.state();
   if (in_quiesce) {
     MoveVector src;
-    {
-      move_action::Store store(src);
-      move_generator::Promote<P,move_action::Store>::
-	generateMoves(state, store);
-    }
+    move_generator::Promote<P>::generate(state, src);
     makeCapture<P,PAWN>(state, src);
     addCapture<P>(state, env, src);
   }
@@ -430,10 +419,8 @@ void osl::search::
 MoveGenerator::quiesceCapture(const NumEffectState& state, Position to)
 {
   MoveVector moves;
-  {
-    move_action::Store store(moves);
-    move_generator::Capture<P>::generate(state, to, store);
-  }
+  move_generator::Capture<P>::generate(state, to, moves);
+
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p) {
     if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;

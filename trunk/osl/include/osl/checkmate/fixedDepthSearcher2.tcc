@@ -89,11 +89,8 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   const Position targetKing
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
   MoveVector moves;
-  {
-    move_action::Store store(moves);
-    move_generator::AddEffect<P,true>::generate
-      (*state,targetKing,store);
-  }
+  move_generator::AddEffect<P,true>::generate(*state,targetKing,moves);
+
   if (moves.size()==0)
     return ProofDisproof::NoCheckmate();
   for(size_t i=0;i<moves.size();i++) {

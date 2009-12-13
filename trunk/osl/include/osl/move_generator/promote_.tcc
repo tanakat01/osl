@@ -186,31 +186,32 @@ namespace osl
       };
     }
 
-    template<Player P,class Action,bool noCapture>
-    template<Ptype T>
-    void Promote<P,Action,noCapture>::
+    template<Player P, bool noCapture>
+    template <class Action, Ptype T>
+    void Promote<P,noCapture>::
     generateMovesPtype(const NumEffectState& state, Action& action){
       typedef promote::EachOnBoard<Action,P,T,noCapture> each_t;
       each_t eachOnBoard(state,action);
       state.template forEachOnBoardPtypeStrict<P,T,each_t>(eachOnBoard);
     }
 
-    template<Player P,class Action,bool noCapture>
-    void Promote<P,Action,noCapture>::
+    template<Player P,bool noCapture>
+    template <class Action>
+    void Promote<P,noCapture>::
     generateMoves(const NumEffectState& state, Action& action){
       // promoteの価値の高い順に生成してみる
       // PAWNは600-100=500
-      generateMovesPtype<PAWN>(state,action);
+      generateMovesPtype<Action,PAWN>(state,action);
       // ROOKは1300-950=350
-      generateMovesPtype<ROOK>(state,action);
+      generateMovesPtype<Action,ROOK>(state,action);
       // BISHOPは1150-800=350
-      generateMovesPtype<BISHOP>(state,action);
+      generateMovesPtype<Action,BISHOP>(state,action);
       // LANCEは600-400=200
-      generateMovesPtype<LANCE>(state,action);
+      generateMovesPtype<Action,LANCE>(state,action);
       // KNIGHTは600-400=200
-      generateMovesPtype<KNIGHT>(state,action);
+      generateMovesPtype<Action,KNIGHT>(state,action);
       // SILVERは600-550=50
-      generateMovesPtype<SILVER>(state,action);
+      generateMovesPtype<Action,SILVER>(state,action);
       // GOLD,KINGはpromoteしないので除く
     }
   }
