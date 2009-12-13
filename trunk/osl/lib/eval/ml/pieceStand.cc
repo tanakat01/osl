@@ -1,5 +1,6 @@
 #include "osl/pieceStand.h"
 #include "osl/eval/ml/pieceStand.h"
+#include <boost/foreach.hpp>
 
 osl::misc::CArray<osl::MultiInt, osl::Piece::SIZE>
 osl::eval::ml::PieceStand::table;
@@ -16,14 +17,13 @@ PieceStand::setUp(const Weights &weights,int stage)
 osl::MultiInt osl::eval::ml::PieceStand::eval(
   const osl::state::NumEffectState &state)
 {
-  osl::MultiInt result;
-  for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
+  MultiInt result;
+  BOOST_FOREACH(Ptype ptype, osl::PieceStand::order)
   {
-    const Ptype ptype = osl::PieceStand::order[i];
     const int black_count =
-      state.countPiecesOnStand(osl::BLACK, osl::PieceStand::order[i]);
+      state.countPiecesOnStand(BLACK, ptype);
     const int white_count =
-      state.countPiecesOnStand(osl::WHITE, osl::PieceStand::order[i]);
+      state.countPiecesOnStand(WHITE, ptype);
     for (int j = 0; j < black_count; ++j)
     {
       result += table[Ptype_Table.getIndexMin(ptype) + j];
@@ -234,15 +234,12 @@ void osl::eval::ml::
 NonPawnPieceStandTurn::eval(const NumEffectState &state, MultiIntPair& result)
 {
   result = MultiIntPair();
-  for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
+  BOOST_FOREACH(Ptype ptype, osl::PieceStand::order)
   {
-    const Ptype ptype = osl::PieceStand::order[i];
     if (ptype == PAWN)
       continue;
-    const int black_count =
-      state.countPiecesOnStand(osl::BLACK, osl::PieceStand::order[i]);
-    const int white_count =
-      state.countPiecesOnStand(osl::WHITE, osl::PieceStand::order[i]);
+    const int black_count = state.countPiecesOnStand(BLACK, ptype);
+    const int white_count = state.countPiecesOnStand(WHITE, ptype);
     for (int j = 0; j < black_count; ++j)
     {
       const int index_black = index(BLACK, BLACK, ptype, j);

@@ -9,6 +9,7 @@
 #include "osl/move_action/store.h"
 #include "osl/boardTable.h"
 #include "osl/ptypeTable.h"
+#include <boost/foreach.hpp>
 
 void osl::search::
 BreakThreatmate::generateBreakDrop(int limit,
@@ -103,22 +104,22 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   move_generator::GenerateAddEffect<false>::generate
       (Turn, state, target, all_moves);
 
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  BOOST_FOREACH(Move move, all_moves)
   {
-    const Ptype ptype = p->ptype();
+    const Ptype ptype = move.ptype();
     if (ptype == KING)
       continue;			// KING_WALK will generate
-    if (! p->isDrop())
+    if (! move.isDrop())
     {
       if (isMajor(ptype)
-	  && state.hasEffectByPiece(state.getPieceOnBoard(p->from()), target))
+	  && state.hasEffectByPiece(state.getPieceOnBoard(move.from()), target))
 	continue;			// already have effect
     }
-    const Position to = p->to();
-    const int me = state.countEffect(Turn, to) + (p->isDrop() ? 1 : 0);
+    const Position to = move.to();
+    const int me = state.countEffect(Turn, to) + (move.isDrop() ? 1 : 0);
     const int op = state.countEffect(alt(Turn), to);
-    int prob = (p->isDrop() ? 100 : 100); // delay drop
-    if (p->capturePtype() != PTYPE_EMPTY)
+    int prob = (move.isDrop() ? 100 : 100); // delay drop
+    if (move.capturePtype() != PTYPE_EMPTY)
     {
       prob -= 50;
     }
@@ -136,7 +137,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
       }
     }
     if (prob <= limit)
-      out.push_back(MoveLogProb(*p, prob));
+      out.push_back(MoveLogProb(move, prob));
   }
   if (threatmate_move.isDrop())
   {
@@ -164,10 +165,9 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 	all_moves.clear();
 	move_generator::GenerateCapture::generate
 	    (Turn, state, to, all_moves);
-	for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-	     ++p)
+ 	BOOST_FOREACH(Move move, all_moves)
 	{
-	  out.push_back(MoveLogProb(*p, move_prob));
+	  out.push_back(MoveLogProb(move, move_prob));
 	}
       }
     }
@@ -182,11 +182,11 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
     {
       GeneratePieceOnBoard::generate(Turn, state, my_king, all_moves);
     }
-    for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+    BOOST_FOREACH(Move move, all_moves)
     {
-      if (state.hasEffectBy(alt(Turn), p->to()))
+      if (state.hasEffectBy(alt(Turn), move.to()))
 	continue;
-      out.push_back(MoveLogProb(*p, king_prob));
+      out.push_back(MoveLogProb(move, king_prob));
     }
   }
   
@@ -211,8 +211,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
     else if (state.hasPieceOnStand<KNIGHT>(Turn)) cheapest = KNIGHT;
     int added = 0;
     MoveVector reserved;
-    for (size_t i=0; i<all_moves.size(); ++i) {
-      const Move m = all_moves[i];
+    BOOST_FOREACH(Move m, all_moves) {
       const int d = state.countEffect(Turn, m.to()) + m.isDrop();
       const int a = state.countEffect(alt(Turn), m.to());
       if (d == 1
@@ -253,14 +252,14 @@ generateOpenRoad(int limit, const NumEffectState& state,
   MoveVector moves;
   GeneratePieceOnBoard::generate(Turn, state, target, moves);
 
-  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  BOOST_FOREACH(Move move, moves)
   {
-    const bool capture = (p->capturePtype() != PTYPE_EMPTY);
-    const bool sacrifice = state.hasEffectBy(alt(Turn), p->to());
+    const bool capture = (move.capturePtype() != PTYPE_EMPTY);
+    const bool sacrifice = state.hasEffectBy(alt(Turn), move.to());
     const int prob = capture ? capture_prob
       : (sacrifice ? sacrifice_prob : default_prob);
     if (prob <= limit)
-      out.push_back(MoveLogProb(*p, prob));
+      out.push_back(MoveLogProb(move, prob));
   }
 }
 

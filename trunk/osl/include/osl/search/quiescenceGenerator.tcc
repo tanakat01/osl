@@ -65,16 +65,15 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 			       MoveVector& moves,
 			       MoveVector& expensive_drops)
 {
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    const Position to = p->to();
+    const Position to = m.to();
     {
       const int defense = state.countEffect(alt(P),to, pins);
-      int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+      int offense = state.countEffect(P,to) + (m.isDrop() ? 1 : 0);
       if (defense >= offense)
 	offense += AdditionalEffect::count2(state, to, P);
-      if (p->ptype() != PAWN)
+      if (m.ptype() != PAWN)
       {
 	if (defense > offense)
 	  continue;
@@ -88,7 +87,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	    continue;
 	}
       }
-      const Ptype ptype = p->ptype();
+      const Ptype ptype = m.ptype();
       if ((defense >= offense)
 	  && (unpromote(ptype) != PAWN))
 	continue;
@@ -100,7 +99,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	  continue;
       }
-      if (p->isDrop() && (p->ptype() == PAWN)
+      if (m.isDrop() && (m.ptype() == PAWN)
 	  && to.canPromote<P>())
       {
 	// 垂れ歩
@@ -112,12 +111,12 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
       const int ptype_value = eval::Ptype_Eval_Table.value(ptype);
       const bool is_large_piece
 	= (ptype_value > eval::PtypeEvalTraits<BISHOP>::val);
-      if ((p->isDrop() 
+      if ((m.isDrop() 
 	   && (ptype_value > eval::PtypeEvalTraits<KNIGHT>::val))
 	  || (is_large_piece && defense))
-	expensive_drops.push_back(*p);
+	expensive_drops.push_back(m);
       else
-	moves.push_back(*p);
+	moves.push_back(m);
     }
   }
 }
@@ -128,15 +127,15 @@ attackMajorPieceSecondSelection(bool target_has_support,
 				const MoveVector& src,
 				MoveVector& out)
 {
-  for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p)
+  BOOST_FOREACH(Move m, src)
   {
-    const Ptype ptype = p->ptype();
+    const Ptype ptype = m.ptype();
     if (target_has_support
 	&& (eval::Ptype_Eval_Table.value(ptype) 
 	    >= eval::PtypeEvalTraits<GOLD>::val))
       continue;
 
-    out.push_back(*p);
+    out.push_back(m);
   }
 }
 
@@ -148,30 +147,30 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
 				MoveVector& open_out,
 				MoveVector& out)
 {
-  for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p)
+  BOOST_FOREACH(Move m, src)
   {
-    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
       continue;
     const bool is_open
-      = (! p->isDrop())
-      && state.hasEffectBy<P>(p->from())
-      && (state.hasEffectByPtype<LANCE>(P, p->from())
-	  || state.hasEffectByPtype<BISHOP>(P, p->from())
-	  || state.hasEffectByPtype<ROOK>(P, p->from()))
-      && ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
+      = (! m.isDrop())
+      && state.hasEffectBy<P>(m.from())
+      && (state.hasEffectByPtype<LANCE>(P, m.from())
+	  || state.hasEffectByPtype<BISHOP>(P, m.from())
+	  || state.hasEffectByPtype<ROOK>(P, m.from()))
+      && ! state.hasEffectFromTo(m.ptypeO(), m.to(), target);
     // 取る手は重複
-    const bool may_overlap = (p->capturePtype() != PTYPE_EMPTY
-			      || p->isPromote());
+    const bool may_overlap = (m.capturePtype() != PTYPE_EMPTY
+			      || m.isPromote());
     if (is_open) 
     {
       if (! may_overlap		// 取り返される場合はたぶん重複しない
-	  || state.hasEffectBy<PlayerTraits<P>::opponent>(p->to()))
-	open_out.push_back(*p);
+	  || state.hasEffectBy<PlayerTraits<P>::opponent>(m.to()))
+	open_out.push_back(m);
     }
     else 
     {
       if (! may_overlap)
-	out.push_back(*p);
+	out.push_back(m);
     }
   }
 }
@@ -244,40 +243,39 @@ escapeNormalPiece(const NumEffectState& state,
   if (! add_support_only)
   {
     GenerateEscape<P>::generateCheap(state, escape, all_moves);
-    for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-	 ++p)
+    BOOST_FOREACH(Move m, all_moves)
     {
-      const Position to = p->to();
-      if (p->isDrop())
+      const Position to = m.to();
+      if (m.isDrop())
       {
 	if (! state.hasEffectBy<P>(to))
 	  continue;	// 中合
 #ifdef QSEARCH_EXPENSIVE_BLOCK
-	if (eval::Ptype_Eval_Table.value(p->ptype()) > attack_ptype_value)
+	if (eval::Ptype_Eval_Table.value(m.ptype()) > attack_ptype_value)
 	  continue;
 #else
-	if (p->ptype() != PAWN)
+	if (m.ptype() != PAWN)
 	  continue;
 #endif
-	moves.push_back(*p);
+	moves.push_back(m);
       }
       else
       {
-	if (p->from() != escape_from)
+	if (m.from() != escape_from)
 	{
 	  // 移動合
 	  if (! state.hasMultipleEffectBy(P, to))
 	    continue;
-	  if (eval::Ptype_Eval_Table.value(p->ptype()) > attack_ptype_value)
+	  if (eval::Ptype_Eval_Table.value(m.ptype()) > attack_ptype_value)
 	    continue;
 	}
 	// 取る手は重複
 	// TODO: KnightCaptureDepth
-	if ((p->capturePtype() == PTYPE_EMPTY)
-	    && !p->isPromote()
-	    && (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
+	if ((m.capturePtype() == PTYPE_EMPTY)
+	    && !m.isPromote()
+	    && (! ShouldPromoteCut::canIgnoreMove<P>(m)))
 	{
-	  moves.push_back(*p);
+	  moves.push_back(m);
 	}
       }
     }
@@ -296,19 +294,18 @@ escapeNormalPiece(const NumEffectState& state,
     (P, state, escape_from, all_moves);
   const size_t escape_moves = moves.size();
   MoveVector not_drop;
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    const Position to = p->to();
-    if (p->isDrop())
+    const Position to = m.to();
+    if (m.isDrop())
     {
       if (state.hasEffectBy<PlayerTraits<P>::opponent>(to)
 	  && (! state.hasEffectBy<P>(to)))
 	continue;
       // 打つ手は歩か香車だけ
-      if ((p->ptype() != PAWN) && (p->ptype() != LANCE))
+      if ((m.ptype() != PAWN) && (m.ptype() != LANCE))
 	continue;
-      moves.push_back(*p);
+      moves.push_back(m);
     }
     else
     {
@@ -319,11 +316,11 @@ escapeNormalPiece(const NumEffectState& state,
 	continue;
       // 取る手は重複
       // TODO: KnightCaptureDepth
-      if ((p->capturePtype() == PTYPE_EMPTY)
-	  && !p->isPromote()
-	  && (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
+      if ((m.capturePtype() == PTYPE_EMPTY)
+	  && !m.isPromote()
+	  && (! ShouldPromoteCut::canIgnoreMove<P>(m)))
       {
-	moves.push_back(*p);
+	moves.push_back(m);
       }
     }
   }
@@ -483,13 +480,12 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
     = (! state.hasEffectBy(P, from)
        && (state.hasMultipleEffectBy(alt(P), from)
 	   || AdditionalEffect::hasEffect(state, from, alt(P))));
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    assert(p->from() == piece.position());
-    if (p->capturePtype() != PTYPE_EMPTY)
+    assert(m.from() == piece.position());
+    if (m.capturePtype() != PTYPE_EMPTY)
       continue;
-    const Position to = p->to();
+    const Position to = m.to();
     const bool safe_position
       = (consider_shadowing
 	 ? (! state.hasEffectByWithRemove<Opponent>(to, from))
@@ -503,7 +499,7 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
       if ((to - from) != Board_Table.getShortOffset(Offset32(to, from)))
 	return true;		// 二歩以上逃げられれば良し
     }
-    moves.push_back(*p);
+    moves.push_back(m);
   }
   return false;
 }
@@ -532,29 +528,28 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
     (P, state, king_position, all_moves);
 
   MoveVector merginal_moves;
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
     // 取る手，成る手は重複
-    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+    if (m.isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
       continue;
-    const Position to = p->to();
-    const Ptype captured = p->capturePtype();
+    const Position to = m.to();
+    const Ptype captured = m.capturePtype();
     
     if ((captured != PTYPE_EMPTY)
 	&& (eval::Ptype_Eval_Table.value(captured)
 	    >= eval::PtypeEvalTraits<KNIGHT>::val))
       continue;
     const bool is_open
-      = (! p->isDrop())
-      && state.hasEffectBy<P>(p->from())
-      && (state.hasEffectByPtype<LANCE>(P, p->from())
-	  || state.hasEffectByPtype<BISHOP>(P, p->from())
-	  || state.hasEffectByPtype<ROOK>(P, p->from()))
-      && ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
+      = (! m.isDrop())
+      && state.hasEffectBy<P>(m.from())
+      && (state.hasEffectByPtype<LANCE>(P, m.from())
+	  || state.hasEffectByPtype<BISHOP>(P, m.from())
+	  || state.hasEffectByPtype<ROOK>(P, m.from()))
+      && ! state.hasEffectFromTo(m.ptypeO(), m.to(), king_position);
     if (! is_open)
     {
-      if ((p->ptype() != PAWN) && (p->ptype() != KNIGHT))
+      if ((m.ptype() != PAWN) && (m.ptype() != KNIGHT))
       {
 	// 歩の前は読まない
 	const Position front_position
@@ -568,13 +563,13 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
 	const int defense = state.countEffect(alt(P),to, pins);
 	int offense = state.countEffect(P,to) + no_liberty;
 	const bool may_effective = offense && (! sendoffs.empty());
-	if (p->isDrop())
+	if (m.isDrop())
 	  ++offense;
 	if (defense >= offense)
 	  offense += AdditionalEffect::count2(state, to, P);
 	if (defense >= offense)
 	  offense += ShadowEffect::count2(state, to, P);
-	if (p->ptype() == KNIGHT)
+	if (m.ptype() == KNIGHT)
 	{
 	  const Position front_position
 	    = to + DirectionPlayerTraits<U,P>::offset();
@@ -585,23 +580,23 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
 	{
 	  const bool side_attack
 	    = (king_position.x() == 1 || king_position.x() == 9)
-	    && p->ptype() == PAWN;
+	    && m.ptype() == PAWN;
 	  if (! side_attack)
 	    continue;		// 乱暴な王手は指さない
 	}
 	else if (defense == offense)
 	{
-	  if ((unpromote(p->ptype()) == PAWN)
+	  if ((unpromote(m.ptype()) == PAWN)
 	      || state.hasEffectByPtype<PAWN>(P, to)
 	      || state.hasEffectByPtype<LANCE>(P, to))
-	    moves.push_back(*p);
+	    moves.push_back(m);
 	  else if (may_effective)
-	    merginal_moves.push_back(*p);
+	    merginal_moves.push_back(m);
 	  continue;
 	}
       }
     }
-    if (p->isDrop() && (p->ptype() == PAWN)
+    if (m.isDrop() && (m.ptype() == PAWN)
 	&& to.canPromote<P>())
     {
       // 垂れ歩
@@ -610,7 +605,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
       if (state.getPieceOnBoard(back_position).isEmpty())
 	moves.push_back(Move(back_position, PAWN, P));
     }
-    moves.push_back(*p);
+    moves.push_back(m);
   }
   if (moves.size() < 3)
     moves.push_back(merginal_moves.begin(), merginal_moves.end());
@@ -624,18 +619,18 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   MoveVector all_moves;
   move_generator::Promote<P>::generate(state, all_moves);
 
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    const Position to = p->to();
+    const Position to = m.to();
     const int defense = state.countEffect(alt(P),to, pins);
     int offense = state.countEffect(P,to);
     if (defense >= offense)
       offense += AdditionalEffect::count2(state, to, P);
-    if (p->ptype() == PPAWN
+    if (m.ptype() == PPAWN
 	&& defense && offense + 1 >= defense)
     {
       // 歩が成れる時は追加利きをつけてみる?
-      if (p->ptype() == PPAWN)
+      if (m.ptype() == PPAWN)
       {
 	// 飛車が横に動く
 	for (int i = PtypeTraits<ROOK>::indexMin;
@@ -645,9 +640,9 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 	  if (! rook.isOnBoardByOwner<P>() || rook.ptype() == PROOK
 	      || rook.position().template canPromote<P>())
 	    continue;
-	  const Position mid(p->from().x(), rook.position().y());
+	  const Position mid(m.from().x(), rook.position().y());
 	  if (state.getPieceOnBoard(mid).isEmpty()
-	      && state.isEmptyBetween(p->from(), mid)
+	      && state.isEmptyBetween(m.from(), mid)
 	      && state.isEmptyBetween(rook.position(), mid))
 	  {
 	    const Move m(rook.position(), mid, ROOK, PTYPE_EMPTY, false, P);
@@ -655,7 +650,7 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 	  }
 	}
 	if (state.hasPieceOnStand<LANCE>(P))
-	  move_generator::AdditionalLance<P>::generate(state, p->from(), moves);
+	  move_generator::AdditionalLance<P>::generate(state, m.from(), moves);
 	// あとは桂馬くらい?
       }
     }
@@ -664,10 +659,10 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
       continue;     // 成りではあまり乱暴な手は指さない
     }
     if ((defense == offense)
-	&& (p->ptype() != PPAWN))
+	&& (m.ptype() != PPAWN))
       continue;
 
-    moves.push_back(*p);
+    moves.push_back(m);
   }
 }
 
@@ -685,22 +680,21 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 
   const Position king_position = state.getKingPosition(alt(P));
   const int king_x = king_position.x();
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
     // 取る手，成る手は重複
-    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+    if (m.isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
       continue;
-    const Position to = p->to();
-    const Ptype captured = p->capturePtype();
+    const Position to = m.to();
+    const Ptype captured = m.capturePtype();
     
     if (captured != PTYPE_EMPTY)
       continue;
 
-    const Ptype ptype = p->ptype();
+    const Ptype ptype = m.ptype();
 
     const int defense = state.countEffect(alt(P),to,pins);
-    int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+    int offense = state.countEffect(P,to) + (m.isDrop() ? 1 : 0);
     if (defense >= offense)
       offense += AdditionalEffect::count2(state, to, P);
     if (ptype == PAWN)
@@ -723,15 +717,15 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 	// 大駒は利きのあるところにはいかない TODO: kingのみ許可?
 	if (isPromoted(ptype) && to.x() == king_x 
 	    && abs(to.y() - king_position.y()) <= 2)
-	  moves.push_back(*p);
-	else if (p->isDrop())
-	  major_drop.push_back(*p);
+	  moves.push_back(m);
+	else if (m.isDrop())
+	  major_drop.push_back(m);
 	else
-	  not_drop.push_back(*p);
+	  not_drop.push_back(m);
       }
       continue;
     } 
-    if (Ptype_Table.getMoveMask(p->ptype()) == PtypeTraits<GOLD>::moveMask)
+    if (Ptype_Table.getMoveMask(m.ptype()) == PtypeTraits<GOLD>::moveMask)
     {
       const int y = to.y();
       if (((P == BLACK) && (y == 1))
@@ -745,16 +739,16 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 	continue;
       if (state.hasEffectByPtype<LANCE>(alt(P), to))
       {
-	not_drop.push_back(*p);
+	not_drop.push_back(m);
 	continue;
       }
     }
     if (! Neighboring8::isNeighboring8(king_position, to))
-      not8.push_back(*p);
-    else if (! p->isDrop())
-      not_drop.push_back(*p);
+      not8.push_back(m);
+    else if (! m.isDrop())
+      not_drop.push_back(m);
     else
-      moves.push_back(*p);
+      moves.push_back(m);
   }
   const size_t minimum_moves
     = (king_position.positionForBlack<P>().y() == 1) ? 3 : 2;
@@ -783,22 +777,21 @@ attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   MoveVector all_moves;
   move_generator::AttackToPinned<P>::generate(state, all_moves);
   
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
     // 取る手，成る手は重複
-    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+    if (m.isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
       continue;
-    const Position to = p->to();
-    const Ptype captured = p->capturePtype();
+    const Position to = m.to();
+    const Ptype captured = m.capturePtype();
     
     if (captured != PTYPE_EMPTY)
       continue;
 
-    const Ptype ptype = p->ptype();
+    const Ptype ptype = m.ptype();
 
     const int defense = state.countEffect(alt(P),to,pins);
-    int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+    int offense = state.countEffect(P,to) + (m.isDrop() ? 1 : 0);
     if (defense >= offense)
       offense += AdditionalEffect::count2(state, to, P);
     if (ptype == PAWN)
@@ -823,7 +816,7 @@ attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
       if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	continue;
     }
-    moves.push_back(*p);
+    moves.push_back(m);
   }
 }
 
@@ -846,18 +839,17 @@ utilizePromoted(const NumEffectState& state, Piece target,
   const Player Opponent = PlayerTraits<P>::opponent;
   bool has_good_capture = false;
   bool may_have_additional = false; // 飛車の前とか
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    assert(p->from() == target.position());
-    if (p->capturePtype() != PTYPE_EMPTY)
+    assert(m.from() == target.position());
+    if (m.capturePtype() != PTYPE_EMPTY)
     {
-      if (p->capturePtype() != PAWN)
+      if (m.capturePtype() != PAWN)
 	has_good_capture =true;
       continue;
     }
     
-    const Position to = p->to();
+    const Position to = m.to();
     int offense = state.countEffect(P, to);
     const int defense = state.countEffect(Opponent, to);
     const int additional = AdditionalEffect::count2(state, to, P);
@@ -868,10 +860,10 @@ utilizePromoted(const NumEffectState& state, Piece target,
     }
     if (defense >= offense)
     {
-      others.push_back(*p);
+      others.push_back(m);
       continue;
     }
-    moves.push_back(*p);
+    moves.push_back(m);
   }
   if ((! has_good_capture) && may_have_additional)
     moves.push_back(others.begin(), others.end());
@@ -890,39 +882,39 @@ breakThreatmate(const NumEffectState& state,
   move_generator::GenerateAddEffect<false>::generate
     (P, state, target, all_moves);
 
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    const Ptype ptype = p->ptype();
+    const Ptype ptype = m.ptype();
     if (ptype == KING)
       continue;			// KING_WALK will generate
-    if (! p->isDrop())
+    if (! m.isDrop())
     {
-      if (p->isPromote() 
-	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+      if (m.isPromote() 
+	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
 	continue;
       if (isMajor(ptype)
-	  && state.hasEffectByPiece(state.getPieceOnBoard(p->from()), target))
+	  && state.hasEffectByPiece(state.getPieceOnBoard(m.from()), target))
 	continue;			// already have effect
     }
-    const Position to = p->to();
-    const int me = state.countEffect(P, to) + (p->isDrop() ? 1 : 0);
+    const Position to = m.to();
+    const int me = state.countEffect(P, to) + (m.isDrop() ? 1 : 0);
     const int op = state.countEffect(alt(P), to, pins);
     if ((me >= 2) || (op == 0))
     {
       if (isMajor(ptype))
       {
 	if (op)
-	  major_sacrifice.push_back(*p);
+	  major_sacrifice.push_back(m);
 	else 
-	  major_piece.push_back(*p);
+	  major_piece.push_back(m);
       }
       else			// ! major
       {
-	if (p->isDrop() && (ptype == GOLD || ptype == SILVER)
+	if (m.isDrop() && (ptype == GOLD || ptype == SILVER)
 	    && (to.x() == 1 || to.x() == 9))
-	  major_piece.push_back(*p);
+	  major_piece.push_back(m);
 	else
-	  moves.push_back(*p);
+	  moves.push_back(m);
       }
     }
   }
@@ -954,8 +946,7 @@ breakThreatmate(const NumEffectState& state,
     if (state.hasPieceOnStand<PAWN>(P)) cheapest = PAWN;
     else if (state.hasPieceOnStand<LANCE>(P)) cheapest = LANCE;
     else if (state.hasPieceOnStand<KNIGHT>(P)) cheapest = KNIGHT;
-    for (size_t i=0; i<all_moves.size(); ++i) {
-      const Move m = all_moves[i];
+    BOOST_FOREACH(Move m, all_moves) {
       const int d = state.countEffect(P, m.to()) + m.isDrop();
       const int a = state.countEffect(alt(P), m.to());
       if (a >= d && ! (d >= 2 && m.ptype() == PAWN))
@@ -982,18 +973,18 @@ breakThreatmate(const NumEffectState& state,
 	continue;
       move_generator::PieceOnBoard<P>::generate(state, p, all_moves);
     }
-    for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+    BOOST_FOREACH(Move m, all_moves)
     {
-      assert(! p->isDrop());
-      if (p->isPromote() 
-	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+      assert(! m.isDrop());
+      if (m.isPromote() 
+	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
 	continue;
-      const Ptype captured = p->capturePtype();
+      const Ptype captured = m.capturePtype();
       if ((captured != PTYPE_EMPTY)
 	  && (eval::Ptype_Eval_Table.value(captured)
 	      >= eval::PtypeEvalTraits<KNIGHT>::val))
 	continue;
-      moves.push_back(*p);
+      moves.push_back(m);
     }
   }
   // defence by add effect: unusual moves
@@ -1288,23 +1279,22 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
       p.position() + DirectionTraits<L>::blackOffset(),
       p.position() + DirectionTraits<R>::blackOffset(),
     }};
-    for (size_t i=0; i<side.size(); ++i) {
-      if (! state.getPieceAt(side[i]).isEmpty())
+    BOOST_FOREACH(Position s, side) {
+      if (! state.getPieceAt(s).isEmpty())
 	continue;
-      if (state.countEffect(P, side[i]) 
-	  < state.countEffect(alt(P), side[i]))
+      if (state.countEffect(P, s) 
+	  < state.countEffect(alt(P), s))
 	continue;
       MoveVector candidate;
-      move_generator::Capture<P>::generateShouldPromote(state, side[i], candidate);
+      move_generator::Capture<P>::generateShouldPromote(state, s, candidate);
 
-      for (MoveVector::const_iterator q=candidate.begin(); q!=candidate.end();
-	   ++q) {
-	if (q->isPromote() 
-	    || state.hasEffectByPiece(state.getPieceOnBoard(q->from()),
+      BOOST_FOREACH(Move m, candidate) {
+	if (m.isPromote() 
+	    || state.hasEffectByPiece(state.getPieceOnBoard(m.from()),
 				      p.position()))
 	  continue;
-	assert(! ShouldPromoteCut::canIgnoreMove<P>(*q));
-	moves.push_back(*q);
+	assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
+	moves.push_back(m);
       }
     }
   }
@@ -1318,11 +1308,11 @@ kingWalk(const NumEffectState& state, MoveVector& moves)
   MoveVector all_moves;
   move_generator::PieceOnBoard<P>::generate(state, my_king, all_moves);
 
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    if (state.hasEffectBy(alt(P), p->to()))
+    if (state.hasEffectBy(alt(P), m.to()))
       continue;
-    moves.push_back(*p);
+    moves.push_back(m);
   }
 }
 
@@ -1333,34 +1323,33 @@ escapeKing(const NumEffectState& state, MoveVector& moves)
   MoveVector all_moves;
   GenerateEscape<P>::generateCheap(state, state.template getKingPiece<P>(), all_moves);
 
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    const Position to = p->to();
-    if (p->isDrop())
+    const Position to = m.to();
+    if (m.isDrop())
     {
       // 焦点以外の中合は読まない
       if (! state.hasEffectBy<P>(to))
       {
-	if (! ((p->ptype() == PAWN)
+	if (! ((m.ptype() == PAWN)
 	       && state.hasMultipleEffectBy(alt(P), to)))
 	  continue;
       }
     }
-    else if (p->ptype() != KING)
+    else if (m.ptype() != KING)
     {
       // 焦点以外の中合は読まない
-      if (p->capturePtype() == PTYPE_EMPTY)
+      if (m.capturePtype() == PTYPE_EMPTY)
       {
 	if (! state.hasMultipleEffectBy(P, to))
 	{
-	  if (! ((p->ptype() == PAWN)
+	  if (! ((m.ptype() == PAWN)
 		 && state.hasMultipleEffectBy(alt(P), to)))
 	    continue;
 	}
       }
     }
-    moves.push_back(*p);
+    moves.push_back(m);
   }
 }
 
@@ -1376,25 +1365,24 @@ escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
 
   Position last_drop_to = Position::STAND();
   MoveVector drops;
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    const Position to = p->to();
-    if (p->ptype() == KING)
+    const Position to = m.to();
+    if (m.ptype() == KING)
     {
       // TODO: 何か犠牲があるはず
       has_safe_move = true; // KFEND 流: 逃げる場所があれば良しとする
       continue;
     }
-    if (p->capturePtype() != PTYPE_EMPTY)
+    if (m.capturePtype() != PTYPE_EMPTY)
     {
-      moves.push_back(*p);
+      moves.push_back(m);
       continue;
     }
     // 無駄合は読まない
     const int attack_count = state.countEffect(alt(P),to);
     const int defense_count 
-      = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+      = state.countEffect(P,to) + (m.isDrop() ? 1 : 0);
     if (defense_count <= attack_count)
       continue;
     if ((attack_count == 1) && (! check_by_lance))
@@ -1409,7 +1397,7 @@ escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
     if (to != last_drop_to)
     {
       last_drop_to = to;
-      drops.push_back(*p);
+      drops.push_back(m);
     }
   }
   if (! has_safe_move)
@@ -1480,11 +1468,10 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
   MoveVector all_moves;
   GenerateEscape<P>::generate(state, target, all_moves);
 
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-	 ++p)
+  BOOST_FOREACH(Move m, all_moves)
   {
-    assert(! p->isDrop());
-    const Position to = p->to();
+    assert(! m.isDrop());
+    const Position to = m.to();
     // 逃げる時には利きの充分なところへ
     const int defense = state.countEffect(P, to);
     const int offense = state.countEffect(alt(P), to);
@@ -1495,21 +1482,21 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
       // 取る手は重複だけど歩の場合は深さによるので入れておく
       if (offense == defense)
 	continue;
-      assert(p->capturePtype() == PAWN);
-      if (! ShouldPromoteCut::canIgnoreMove<P>(*p))
-	moves.push_back(*p);
+      assert(m.capturePtype() == PAWN);
+      if (! ShouldPromoteCut::canIgnoreMove<P>(m))
+	moves.push_back(m);
       continue;
     }
-    assert(p->from() == attack_to);
+    assert(m.from() == attack_to);
     if ((offense == defense)
-	&& (p->capturePtype() == PTYPE_EMPTY))
+	&& (m.capturePtype() == PTYPE_EMPTY))
       continue;
 
     // TODO: KnightCaptureDepth
-    if ((! p->isPromote())
-	&& (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
+    if ((! m.isPromote())
+	&& (! ShouldPromoteCut::canIgnoreMove<P>(m)))
     {
-      moves.push_back(*p);
+      moves.push_back(m);
     }
   }
 }

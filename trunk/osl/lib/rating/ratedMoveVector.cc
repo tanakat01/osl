@@ -1,6 +1,7 @@
 /* ratedMoveVector.cc
  */
 #include "osl/rating/ratedMoveVector.h"
+#include <boost/foreach.hpp>
 #include <algorithm>
 #include <iostream>
 
@@ -8,8 +9,8 @@
 std::ostream& osl::rating::operator<<(std::ostream& os, RatedMoveVector const& mv)
 {
   os<< "RatedMoves" << std::endl;
-  for (RatedMoveVector::const_iterator p=mv.begin(); p!=mv.end(); ++p) {
-    os << *p << std::endl;
+  BOOST_FOREACH(const RatedMove& move, mv) {
+    os << move << std::endl;
   }
   return os << std::endl;
 }

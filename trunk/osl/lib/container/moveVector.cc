@@ -1,12 +1,13 @@
 #include "osl/container/moveVector.h"
+#include <boost/foreach.hpp>
 #include <algorithm>
 #include <iostream>
 
 std::ostream& osl::container::operator<<(std::ostream& os,MoveVector const& mv)
 {
   os<< "MoveVector" << std::endl;
-  for(size_t i=0; i<mv.size(); i++){
-    os << mv[i] << std::endl;
+  BOOST_FOREACH(Move m, mv) {
+    os << m << std::endl;
   }
   return os<<std::endl;
 }

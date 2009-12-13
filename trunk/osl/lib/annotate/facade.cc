@@ -3,6 +3,7 @@
 #include "osl/progress/ml/newProgress.h"
 #include "osl/eval/ml/openMidEndingEval.h"
 #include <boost/ptr_container/ptr_vector.hpp>
+#include <boost/foreach.hpp>
 
 void osl::annotate::
 analyze(const NumEffectState& src, const vector<Move>& moves,
@@ -26,9 +27,9 @@ analyze(const NumEffectState& src, const vector<Move>& moves,
     initialized = true;
   }
   result = AnalysesResult();
-  for (size_t i=0; i<analyzers.size(); ++i)
+  BOOST_FOREACH(Analyzer& a, analyzers)
   {
-    analyzers[i].match(result, src, moves, last_move);
+    a.match(result, src, moves, last_move);
     if (result.checkmate == True)
       break;
   }

@@ -11,6 +11,7 @@
 #include "osl/container/moveStack.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 
 const int osl::game_playing::HistoryToTable::LIMIT
@@ -24,9 +25,8 @@ HistoryToTable::adjustDominance(const HashKey& key,
 {
   const PieceStand black_stand = key.pieceStand();
   const Player turn = key.turn();
-  for (size_t i=0; i<PieceStand::order.size(); ++i)
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
-    const Ptype ptype = PieceStand::order[i];
     if (black_stand.get(ptype))
     {
       // white win dominance
@@ -136,8 +136,8 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
     if (pv.root == key && state.getTurn() == Turn && !pv.moves.empty()) {
       if (table.isVerbose()) {
 	std::cerr << "setPV " << record::csa::show(m) << " ";
-	for (size_t i=0; i<pv.moves.size(); ++i)
-	  std::cerr << record::csa::show(pv.moves[i]);
+	BOOST_FOREACH(Move p, pv.moves)
+	  std::cerr << record::csa::show(p);
 	std::cerr << "\n";
       }
       if (! pv.move.isNormal() || ! state.isValidMove(pv.move)) 
@@ -149,21 +149,20 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
 	NumEffectState state_copy = state;
 	ApplyMoveOfTurn::doMove(state_copy, pv.move);
 	HashKey cur = key.newHashWithMove(pv.move);
-	const vector<Move>& moves = pv.moves;
-	for (size_t i=0; i<moves.size(); ++i)  {
+	BOOST_FOREACH(Move move, pv.moves) {
 	  SimpleHashRecord *record = table.allocate(cur, 1000);
 	  if (record) {
-	    if (moves[i] == Move::PASS(state_copy.getTurn()) // pass is allowed here
-		|| state_copy.isValidMove(moves[i])) {
-	      record->setBestMove(moves[i]);
+	    if (move == Move::PASS(state_copy.getTurn()) // pass is allowed here
+		|| state_copy.isValidMove(move)) {
+	      record->setBestMove(move);
 	    }
 	    else {
-	      std::cerr << "setPV failed (corrupt pv) " << i << " " << moves[i] << "\n";
+	      std::cerr << "setPV failed (corrupt pv) " << i << " " << move << "\n";
 	      break;
 	    }
 	  }
-	  ApplyMoveOfTurn::doMove(state_copy, moves[i]);
-	  cur = cur.newHashWithMove(moves[i]);
+	  ApplyMoveOfTurn::doMove(state_copy, move);
+	  cur = cur.newHashWithMove(move);
 	}
       }
     }

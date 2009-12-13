@@ -14,6 +14,7 @@
 #include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/game_playing/alphaBetaPlayer.h"
 #include "osl/game_playing/gameState.h"
+#include <boost/foreach.hpp>
 
 const int checkmate_limit = 1000000/2;
 
@@ -149,29 +150,29 @@ CheckmateForCapture::match(AnalysesResult& shared,
     return;
   MoveVector all, moves;
   LegalMoves::generate(src, all);
-  for (size_t i=0; i<all.size(); ++i)
-    if (all[i].to() == last_to)
-      moves.push_back(all[i]);
+  BOOST_FOREACH(Move m, all)
+    if (m.to() == last_to)
+      moves.push_back(m);
   if (moves.empty())
     return;
-  for (size_t i=0; i<moves.size(); ++i) 
+  BOOST_FOREACH(Move move, moves)
   {
     DualDfpn dfpn;
     NumEffectState s(src);
-    ApplyMoveOfTurn::doMove(s, moves[i]);
+    ApplyMoveOfTurn::doMove(s, move);
     Move checkmate_move;
     const bool checkmate
 #ifdef OSL_DFPN_SMP
       = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
-				    checkmate_move, moves[i]);
+				    checkmate_move, move);
 #else
       = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
-			    checkmate_move, moves[i]);
+			    checkmate_move, move);
 #endif
     if (checkmate) 
     { 
       ++shared.checkmate_for_capture.checkmate_count;
-      if (See::see(src, moves[i]) > 0)
+      if (See::see(src, move) > 0)
 	++shared.checkmate_for_capture.see_plus_checkmate_count;
     }
     else
@@ -194,13 +195,13 @@ CheckmateForEscape::match(AnalysesResult& shared,
   LegalMoves::generate(src, moves);
   if (moves.empty())
     return;
-  for (size_t i=0; i<moves.size(); ++i) 
+  BOOST_FOREACH (Move move, moves) 
   {
     // treat chuai as safe
-    const Position to = moves[i].to();
+    const Position to = move.to();
     if (src.hasEffectBy(alt(src.getTurn()), to)
 	&& (src.countEffect(src.getTurn(), to)
-	    - (moves[i].isDrop() ? 0 : 1) == 0))
+	    - (move.isDrop() ? 0 : 1) == 0))
     {
       ++shared.checkmate_for_escape.safe_count;
       continue;
@@ -208,15 +209,15 @@ CheckmateForEscape::match(AnalysesResult& shared,
 
     DualDfpn dfpn;
     NumEffectState s(src);
-    ApplyMoveOfTurn::doMove(s, moves[i]);
+    ApplyMoveOfTurn::doMove(s, move);
     Move checkmate_move;
     const bool checkmate
 #ifdef OSL_DFPN_SMP
       = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
-				    checkmate_move, moves[i]);
+				    checkmate_move, move);
 #else
       = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
-			    checkmate_move, moves[i]);
+			    checkmate_move, move);
 #endif
     if (checkmate)
       ++shared.checkmate_for_escape.checkmate_count;
@@ -253,9 +254,8 @@ ThreatmateIfMorePieces::match(AnalysesResult& shared,
     return;
 
   const PieceMask effected_pieces = src.effectedMask(alt(src.getTurn())) & src.getOnBoardMask(src.getTurn());
-  for (size_t i=0; i<PieceStand::order.size(); ++i) 
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
-    const Ptype ptype = PieceStand::order[i];
     DualDfpn dfpn;
     if (src.hasPieceOnStand(src.getTurn(), ptype))
     {
@@ -367,8 +367,8 @@ Vision3::match(AnalysesResult& shared,
     return;
   shared.vision.eval = pv.value;
   shared.vision.pv.push_back(pv.move);
-  for (size_t i=0; i<pv.moves.size(); ++i)
-    shared.vision.pv.push_back(pv.moves[i]);
+  BOOST_FOREACH(Move m, pv.moves)
+    shared.vision.pv.push_back(m);
 }
 
 // ;;; Local Variables:

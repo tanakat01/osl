@@ -1,7 +1,7 @@
 /* pieceEval.tcc
  */
-#ifndef _PIECEEVAL_TCC
-#define _PIECEEVAL_TCC
+#ifndef OSL_PIECEEVAL_TCC
+#define OSL_PIECEEVAL_TCC
 #include "osl/effect_action/storePtypeOPosition.h"
 #include "osl/move_classifier/kingOpenMove.h"
 #include "osl/eval/pieceEval.h"
@@ -260,7 +260,7 @@ computeDiffAfterMove(const NumEffectState& state, Move move)
     computeValue<P>(to, move.ptypeO(), my_safe_pieces, op_safe_pieces);
 }
 
-#endif /* _PIECEEVAL_TCC */
+#endif /* OSL_PIECEEVAL_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
