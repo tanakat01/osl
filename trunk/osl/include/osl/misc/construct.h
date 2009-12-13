@@ -5,6 +5,7 @@
 
 #include <boost/type_traits/has_trivial_destructor.hpp>
 #include <boost/type_traits/is_pod.hpp>
+#include <boost/utility/enable_if.hpp>
 #include <iterator>
 #include <memory>
 #include <cassert>
@@ -32,39 +33,24 @@ namespace osl
       template <> struct BitCopyTraits<Piece> { static const bool value=true; };
       template <> struct BitCopyTraits<Position> { static const bool value=true; };
       template <> struct BitCopyTraits<rating::RatedMove> { static const bool value=true; };
-    
-      template <bool> struct Construct;
-      template <> struct Construct<true>
-      {
-	template<typename T1, typename T2>
-	static void construct(T1 *ptr, const T2& value)
-	{
-	  *ptr = T1(value);
-	}
-      };
-      template <> struct Construct<false>
-      {
-	template<typename T1, typename T2>
-	static void construct(T1 *ptr, const T2& value)
-	{
-	  ::new(ptr) T1(value);
-	}
-      };
     }
 
     template <typename T1, typename T2>
-    void construct(T1* ptr, const T2& value)
-#ifdef __GNUC__
-      __attribute__((nonnull (1)))
-#endif
-      ;
-    template <typename T1, typename T2>
     inline
-    void construct(T1* ptr, const T2& value)
+    void construct(T1* ptr, const T2& value, 
+		   typename boost::enable_if<detail::BitCopyTraits<T1> >::type *dummy=0)
     {
       assert(ptr);
-      detail::Construct<detail::BitCopyTraits<T1>::value>
-	::construct(ptr,value);
+      *ptr = T1(value);
+    }
+
+    template <typename T1, typename T2>
+    inline
+    void construct(T1* ptr, const T2& value, 
+		   typename boost::disable_if<detail::BitCopyTraits<T1> >::type *dummy=0)
+    {
+      assert(ptr);
+      ::new(ptr) T1(value);
     }
 
     template <typename T>
