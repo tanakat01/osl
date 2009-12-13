@@ -1,7 +1,7 @@
 /* sendOffPosition.h
  */
-#ifndef _SENDOFFPOSITION_H
-#define _SENDOFFPOSITION_H
+#ifndef OSL_SENDOFFPOSITION_H
+#define OSL_SENDOFFPOSITION_H
 
 #include "osl/state/numEffectState.h"
 #include "osl/container/position8.h"
@@ -56,7 +56,7 @@ namespace osl
   using effect_util::SendOffPosition;
 } // namespace osl
 
-#endif /* _SENDOFFPOSITION_H */
+#endif /* OSL_SENDOFFPOSITION_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

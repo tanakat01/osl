@@ -2,6 +2,7 @@
  */
 #include "osl/record/myshogi.h"
 #include "osl/pieceStand.h"
+#include <boost/foreach.hpp>
 #include <sstream>
 
 std::string osl::record::
@@ -10,11 +11,11 @@ myshogi::show(const NumEffectState& state)
   std::ostringstream os;
   os << "\\begin{myshogi} \\banmen \n";
   os << "\\mochigoma{\\sente}";
-  for (size_t i=0; i<PieceStand::order.size(); ++i)
-    os << "{" << state.countPiecesOnStand(BLACK, PieceStand::order[i]) << "}";
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
+    os << "{" << state.countPiecesOnStand(BLACK, ptype) << "}";
   os << "\n\\mochigoma{\\gote}";
-  for (size_t i=0; i<PieceStand::order.size(); ++i)
-    os << "{" << state.countPiecesOnStand(WHITE, PieceStand::order[i]) << "}";
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
+    os << "{" << state.countPiecesOnStand(WHITE, ptype) << "}";
   os << "\n";
   for (int i=0; i<Piece::SIZE; ++i)
   {

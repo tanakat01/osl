@@ -7,6 +7,7 @@
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
 #include "osl/misc/ctime.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 #include <sys/time.h>
 #include <time.h>
@@ -45,11 +46,10 @@ CsaLogger::pushMove(const MoveWithComment& move, int seconds)
   if (! move.moves.empty()) 
   {
     output << "'** " << move.value;
-    for (vector<Move>::const_iterator p=move.moves.begin(); p!=move.moves.end();
-	 ++p)
+    BOOST_FOREACH(Move m, move.moves)
     {
       output << " ";
-      csaShow(output, *p);
+      csaShow(output, m);
     }
     output << std::endl << std::flush;
   }

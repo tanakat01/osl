@@ -974,12 +974,11 @@ searchMain(QuiescenceRecord *record,
     assert(moves.empty());
     MoveVector record_moves;
     record->loadMoves(record_moves);
-    for (MoveVector::const_iterator p=killer_moves.begin(); 
-	 p!=killer_moves.end(); ++p)
+    BOOST_FOREACH(Move move, killer_moves)
     {
-      if (std::find(record_moves.begin(), record_moves.end(), *p)
+      if (std::find(record_moves.begin(), record_moves.end(), move)
 	  == record_moves.end())
-	moves.push_back(*p);
+	moves.push_back(move);
     }
     record->addKillerMoves(moves);
     
@@ -1396,21 +1395,21 @@ examineTakeBack(const MoveVector& moves,
   const Position my_king = state.state().template getKingPosition<P>();
   const Position op_king = state.state().template getKingPosition<PlayerTraits<P>::opponent>();
   
-  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  BOOST_FOREACH(Move move, moves)
   {
 #ifdef QSEARCH_DEBUG
-    QuiescenceLog::pushMove(depth(), *p, 0);
+    QuiescenceLog::pushMove(depth(), move, 0);
 #endif
-    const int see = See::see(state.state(), *p, ev.pins(P), ev.pins(alt(P)));
+    const int see = See::see(state.state(), move, ev.pins(P), ev.pins(alt(P)));
     int result;
-    if (see > 0 && importantMove(state.state(), *p, my_king, op_king)) 
+    if (see > 0 && importantMove(state.state(), move, my_king, op_king)) 
     {
       eval_t new_ev = ev;
       // TODO: futility pruning here
       typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
-      helper_t helper(result, this, alpha, beta, new_ev, *p);
+      helper_t helper(result, this, alpha, beta, new_ev, move);
       // 表を使わないのでcast
-      state.doUndoMoveLight<P,helper_t>(*p, helper);
+      state.doUndoMoveLight<P,helper_t>(move, helper);
     }
     else 
     {
@@ -1451,27 +1450,27 @@ examineTakeBack2(const MoveVector& moves,
   const Position op_king = state.state().template getKingPosition<PlayerTraits<P>::opponent>();
 
   int best_value = threat2.value;
-  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  BOOST_FOREACH(Move move, moves)
   {
-    const Position to = p->to();
-    assert(! ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p));
+    const Position to = move.to();
+    assert(! ShouldPromoteCut::canIgnoreAndNotDrop<P>(move));
     if (calm_move_only 
 	&& (state.state().countEffect(alt(P),to) > state.state().countEffect(P,to)))
       continue;
 #ifdef QSEARCH_DEBUG
-    QuiescenceLog::pushMove(depth(), *p, 0);
+    QuiescenceLog::pushMove(depth(), move, 0);
 #endif
     int result;
-    const int see = See::see(state.state(), *p, ev.pins(P), ev.pins(alt(P)));
-    if (see > 0 && importantMove(state.state(), *p, my_king, op_king)) 
+    const int see = See::see(state.state(), move, ev.pins(P), ev.pins(alt(P)));
+    if (see > 0 && importantMove(state.state(), move, my_king, op_king)) 
     {
       eval_t new_ev = ev;
       // TODO: futility pruning here
       const int beta = EvalTraits<P>::notLessThan(threat1.value, beta2) ? beta2 : beta1;
       typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
       helper_t helper(result, this, 
-		      threat2.value+EvalTraits<P>::delta, beta, new_ev, *p);
-      state.doUndoMoveLight<P,helper_t>(*p, helper);
+		      threat2.value+EvalTraits<P>::delta, beta, new_ev, move);
+      state.doUndoMoveLight<P,helper_t>(move, helper);
     }
     else
     {
@@ -1488,7 +1487,7 @@ examineTakeBack2(const MoveVector& moves,
       if (EvalTraits<P>::notLessThan(best_value, threat1.value))
       {
 	threat2 = threat1;
-	threat1 = QuiescenceThreat(best_value, *p);
+	threat1 = QuiescenceThreat(best_value, move);
 	if (EvalTraits<P>::betterThan(threat1.value, beta1)
 	    || EvalTraits<P>::betterThan(threat2.value, beta2))
 	  return true;
@@ -1496,7 +1495,7 @@ examineTakeBack2(const MoveVector& moves,
       else 
       {
 	assert(EvalTraits<P>::notLessThan(best_value, threat2.value));
-	threat2 = QuiescenceThreat(best_value, *p);
+	threat2 = QuiescenceThreat(best_value, move);
 	if (EvalTraits<P>::betterThan(threat2.value, beta2))
 	  return true;
       }
@@ -1561,23 +1560,23 @@ examineTakeBack2(const MoveVector& moves,
 							  target, escape);
       if (safe_escape)
 	goto finish;
-      for (MoveVector::const_iterator p=escape.begin(); p!=escape.end(); ++p)
+      BOOST_FOREACH(Move move, escape)
       {
 	eval_t new_ev = ev;
 	int result;
-	if (isMajor(p->ptype()))
+	if (isMajor(move.ptype()))
 	{
 	  typedef QSearch2TakeBackOrChase<QuiescenceSearch2,Opponent> helper_t;
 	  helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
-			  threat2.value+EvalTraits<P>::delta, new_ev, *p);
-	  state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+			  threat2.value+EvalTraits<P>::delta, new_ev, move);
+	  state.doUndoMoveLight<Opponent,helper_t>(move, helper);
 	}
 	else
 	{
 	  typedef QSearch2NextTakeBack<QuiescenceSearch2,Opponent> helper_t;
 	  helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
-			  threat2.value+EvalTraits<P>::delta, new_ev, *p);
-	  state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+			  threat2.value+EvalTraits<P>::delta, new_ev, move);
+	  state.doUndoMoveLight<Opponent,helper_t>(move, helper);
 	}
 	if (EvalTraits<Opponent>::betterThan(result, best_value))
 	{
@@ -1618,22 +1617,22 @@ takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move)
   if (moves.empty())
     return best_value;
   SortCaptureMoves::sortByMovingPiece(moves);
-  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  BOOST_FOREACH(Move move, moves)
   {
     eval_t new_ev = ev;
 
     typedef QSearch2SafeEscape<eval_t, P> helper_t;
     helper_t helper(&state.state(), 
 		    state.state().getPieceOnBoard(last_move.to()),
-		    new_ev, *p);
-    state.doUndoMoveLight<P,helper_t>(*p, helper);    
+		    new_ev, move);
+    state.doUndoMoveLight<P,helper_t>(move, helper);    
     if (helper.is_invalid)
       continue;
 
     int result = new_ev.value();
     if (! helper.has_safe_escape)
       result += new_ev.captureValue(last_move.ptypeO());
-    if (state.state().template hasEffectByPtype<ROOK>(P, p->from()))
+    if (state.state().template hasEffectByPtype<ROOK>(P, move.from()))
       result += (new_ev.captureValue(newPtypeO(alt(P),PROOK))
 		 - new_ev.captureValue(newPtypeO(alt(P),ROOK)));
     best_value = EvalTraits<P>::max(result, best_value);

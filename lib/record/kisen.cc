@@ -4,6 +4,7 @@
 #include "osl/pieceStand.h"
 #include "osl/misc/iconvConvert.h"
 #include <boost/filesystem/convenience.hpp>
+#include <boost/foreach.hpp>
 #include <iostream>
 
 namespace osl
@@ -291,13 +292,13 @@ OKisenStream::save(SimpleState state, const vector<Move> &moves)
     {
       int to = KisenUtils::convertPosition(move.to());
       int count = 1;
-      for (size_t i = 0; i < PieceStand::order.size(); ++i)
+      BOOST_FOREACH(Ptype ptype, PieceStand::order)
       {
-	if (PieceStand::order[i] == move.ptype())
+	if (ptype == move.ptype())
 	{
 	  break;
 	}
-	count += state.countPiecesOnStand(move.player(), PieceStand::order[i]);
+	count += state.countPiecesOnStand(move.player(), ptype);
       }
       count += 100;
       os << static_cast<char>(to) << static_cast<char>(count);

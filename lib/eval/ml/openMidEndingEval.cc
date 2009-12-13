@@ -14,6 +14,7 @@
 #include "osl/oslConfig.h"
 #include "osl/pieceStand.h"
 
+#include <boost/foreach.hpp>
 #include <fstream>
 
 bool osl::eval::ml::OpenMidEndingEval::initialized_flag = false;
@@ -392,9 +393,8 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
       ++ptype_board_count[piece.owner()][piece.ptype()];
   }
   non_pawn_stand_count.fill(0);
-  for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
+  BOOST_FOREACH(Ptype ptype, osl::PieceStand::order)
   {
-    const Ptype ptype = osl::PieceStand::order[i];
     if (ptype == PAWN)
       continue;
     non_pawn_stand_count[BLACK] +=

@@ -3,6 +3,7 @@
 #include "osl/eval/ml/midgame.h"
 #include "osl/pieceStand.h"
 #include "osl/oslConfig.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 #include <fstream>
 
@@ -379,13 +380,12 @@ osl::progress::ml::NewProgress::NewProgress(
   attack5x5_progresses[PlayerTraits<WHITE>::index] =
     attack5x5Value<WHITE>(state);
   stand_progresses.fill(0);
-  for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
-    const Ptype ptype = osl::PieceStand::order[i];
     const int black_count =
-      state.countPiecesOnStand(osl::BLACK, osl::PieceStand::order[i]);
+      state.countPiecesOnStand(BLACK, ptype);
     const int white_count =
-      state.countPiecesOnStand(osl::WHITE, osl::PieceStand::order[i]);
+      state.countPiecesOnStand(WHITE, ptype);
     for (int j = 0; j < black_count; ++j)
     {
       stand_progresses[PlayerTraits<WHITE>::index] +=

@@ -2,6 +2,7 @@
 #include "osl/record/compactBoard.h"
 #include "osl/misc/base64.h"
 #include <boost/dynamic_bitset.hpp>
+#include <boost/foreach.hpp>
 #include <iostream>
 #include <algorithm>
 #include <sstream>
@@ -83,9 +84,7 @@ CompactBoard::getState() const
   SimpleState state;
   state.init();
 
-  for (unsigned int i = 0; i < pieces.size(); i++)
-  {
-    const OPiece& p = pieces[i];
+  BOOST_FOREACH(const OPiece& p, pieces) {
     state.setPiece(p.getOwner(), p.getPosition(), p.getPtype());
   }
   state.setTurn(turn);

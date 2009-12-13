@@ -19,6 +19,7 @@
 #include "osl/effect/liberty8.h"
 #include "osl/neighboring8.h"
 #include "osl/stat/ratio.h"
+#include <boost/foreach.hpp>
 
 template <osl::Player P, bool SetPieces, bool HasGuide>
 const osl::checkmate::ProofDisproof 
@@ -93,16 +94,16 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
 
   if (moves.size()==0)
     return ProofDisproof::NoCheckmate();
-  for(size_t i=0;i<moves.size();i++) {
-    if (HasGuide && moves[i] == best_move)
+  BOOST_FOREACH(Move move, moves) {
+    if (HasGuide && move == best_move)
       continue;
     copyState(&states[depth-1],&states[depth]);
-    ApplyMoveOfTurn::doMove(states[depth-1],moves[i]);
-    pdp=defense<P,SetPieces>(moves[i],depth-1,proof_pieces);
+    ApplyMoveOfTurn::doMove(states[depth-1],move);
+    pdp=defense<P,SetPieces>(move,depth-1,proof_pieces);
     int proof=pdp.proof();
     if (proof<minProof){
       if (proof==0){
-	best_move=moves[i];
+	best_move=move;
 	if (SetPieces)
 	{
 	  proof_pieces = ProofPieces::attack(proof_pieces, best_move, PieceStand(P,*state));
@@ -178,24 +179,23 @@ generateBlockingWhenLiberty0(int depth,Piece defense_king, Position attack_from,
     Escape<Defense,Store>::
       generateBlockingKing(*state, defense_king, attack_from,store,safe_filter);
   }
-
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  BOOST_FOREACH(Move move, all_moves)
   {
-    if (p->isDrop())
+    if (move.isDrop())
     {
-      if (! state->hasEffectBy<Defense>(p->to()))
+      if (! state->hasEffectBy<Defense>(move.to()))
 	continue;
     }
     else
     {
       // move
-      if (! Neighboring8::isNeighboring8(p->from(), defense_king.position()))
+      if (! Neighboring8::isNeighboring8(move.from(), defense_king.position()))
       {
-	if (! state->hasMultipleEffectBy(Defense, p->to()))
+	if (! state->hasMultipleEffectBy(Defense, move.to()))
 	  continue;
       }
     }
-    moves.push_back(*p);
+    moves.push_back(move);
   }
 }
 

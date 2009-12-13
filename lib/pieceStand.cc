@@ -6,6 +6,7 @@
 #include "osl/ptypeTable.h"
 #include "osl/state/simpleState.h"
 #include <boost/static_assert.hpp>
+#include <boost/foreach.hpp>
 #include <iostream>
 
 namespace osl
@@ -35,11 +36,8 @@ osl::PieceStand::
 PieceStand(Player pl, const SimpleState& state)
   : flags(0)
 {
-  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
-  {
-    const Ptype ptype = PieceStand::order[i];
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
     add(ptype, state.countPiecesOnStand(pl, ptype));
-  }
 }
 
 bool osl::PieceStand::canAdd(Ptype type) const
@@ -83,9 +81,8 @@ carryUnchangedAfterSub(const PieceStand& original, const PieceStand& other) cons
 std::ostream& osl::operator<<(std::ostream& os, osl::PieceStand stand)
 {
   os << "(stand";
-  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
-    const Ptype ptype = PieceStand::order[i];
     os << ' ' << stand.get(ptype);
   }
   return os << ")";

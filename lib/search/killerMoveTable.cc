@@ -1,6 +1,7 @@
 /* killerMoveTable.cc
  */
 #include "osl/search/killerMoveTable.h"
+#include <boost/foreach.hpp>
 
 osl::search::
 KillerMoveTable::KillerMoveTable()
@@ -16,8 +17,8 @@ KillerMoveTable::~KillerMoveTable()
 void osl::search::
 KillerMoveTable::clear()
 {
-  for (size_t i=0; i<killer_moves.size(); ++i)
-    killer_moves[i].clear();
+  BOOST_FOREACH(LRUMoves& l, killer_moves)
+    l.clear();
 }
 
 /* ------------------------------------------------------------------------- */

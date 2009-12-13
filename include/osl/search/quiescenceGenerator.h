@@ -15,6 +15,7 @@
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/position8.h"
+#include <boost/foreach.hpp>
 
 namespace osl
 {
@@ -135,8 +136,8 @@ capture(const NumEffectState& state, Position target, MoveVector& moves)
 {
   move_generator::Capture<P>::generateShouldPromote(state, target, moves);
 #ifndef NDEBUG
-  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
-    assert(! ShouldPromoteCut::canIgnoreMove<P>(*p));
+  BOOST_FOREACH(Move m, moves)
+    assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
 #endif
 }
 

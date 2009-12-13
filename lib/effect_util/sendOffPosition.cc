@@ -3,6 +3,7 @@
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptypeTable.h"
 #include "osl/misc/bitOp.h"
+#include <boost/foreach.hpp>
 
 osl::effect_util::SendOffPosition::
 Table::Table()
@@ -44,11 +45,10 @@ Table::Table()
     {
       const int j = misc::BitOp::takeOneBit(val);
 
-      const Offset8& offsets = reverse[j];
-      for (Offset8::const_iterator p=offsets.begin(); p!=offsets.end(); ++p)
+      BOOST_FOREACH(int p, reverse[j])
       {
-	if (! reverse_all[i].isMember(*p))
-	  reverse_all[i].push_back(*p);
+	if (! reverse_all[i].isMember(p))
+	  reverse_all[i].push_back(p);
       }
     }
   }
@@ -69,15 +69,14 @@ SendOffPosition::find(const NumEffectState& state, Position king_position,
   {
     testPosition<Attack>(state, king_position+table.normal[i], i, flags);
   }
-  const Offset8& offsets = table.reverse_all[flags];
   SendOff8 data = 0;
-  for (size_t i=0; i<offsets.size(); ++i)
+  BOOST_FOREACH(int i, table.reverse_all[flags])
   {
-    const Position candidate = king_position + table.normal[offsets[i]];
+    const Position candidate = king_position + table.normal[i];
     if (! state.getPieceAt(candidate).isEdge()
 	&& state.countEffect(alt(Attack), candidate) == 1) {
       out.push_back(candidate);
-      data |= (1<<offsets[i]);
+      data |= (1<<i);
     }
   }
   return data;

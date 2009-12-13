@@ -9,7 +9,7 @@
 #include "osl/stl/hash_map.h"
 #include "osl/stl/slist.h"
 #include "osl/apply_move/applyMove.h"
-
+#include <boost/foreach.hpp>
 /**
  * 深さを記憶するテーブル.
  * -1 は探索中
@@ -47,23 +47,22 @@ struct osl::checkmate::ProofTreeDepthDfpn::Table
     index_t::const_iterator p=depth_index.find(key.boardKey());
     if (p == depth_index.end())
       return true;
-    const list_t& l = p->second;
-    for (list_t::const_iterator q=l.begin(); q!=l.end(); ++q) {
-      assert((*q)->first.boardKey() == key.boardKey());
+    BOOST_FOREACH(const entry_t *q, p->second) {
+      assert(q->first.boardKey() == key.boardKey());
       if (attack == BLACK) {
-	if ((*q)->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
-	  if ((*q)->second.first >= depth)
+	if (q->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
+	  if (q->second.first >= depth)
 	    return true;
-	} else if ((*q)->second.first < depth)
+	} else if (q->second.first < depth)
 	  return false;
       }
       else {
-	if ((*q)->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
-	  if ((*q)->second.first < depth)
+	if (q->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
+	  if (q->second.first < depth)
 	    return false;
-	} else if ((*q)->second.first >= depth)
+	} else if (q->second.first >= depth)
 	  return true;
-      }	
+      }
     }
     return true;
   }

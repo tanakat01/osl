@@ -111,14 +111,13 @@ namespace osl
       {
 	vector<std::pair<int,int> > all; 
 	all.reserve(size());
-	for (const_iterator p=begin(); p!=end(); ++p)
-	  all.push_back(std::make_pair(-p->second.first, p->first));
+	BOOST_FOREACH(const value_type& v, *this)
+	  all.push_back(std::make_pair(-v.second.first, v.first));
 	std::sort(all.begin(), all.end());
 	for (size_t i=0; i<std::min((size_t)10, size()); ++i){
 	  std::cerr << -all[i].first << ' ' << std::setw(5) << all[i].second << ' ';
-	  const vector<Move>& moves = (*this)[all[i].second].second;
-	  for (size_t j=0; j<moves.size(); ++j)
-	    std::cerr << record::csa::show(moves[j]);
+	  BOOST_FOREACH(Move m, (*this)[all[i].second].second)
+	    std::cerr << record::csa::show(m);
 	  std::cerr << "\n";
 	}
       }
@@ -205,9 +204,9 @@ namespace osl
       }
       const DfpnPathRecord *probe(PieceStand black) const
       {
-	for (const_iterator p=begin(); p!=end(); ++p) {
-	  if (p->first == black)
-	    return &(p->second);
+	BOOST_FOREACH(const value_type& v, *this) {
+	  if (v.first == black)
+	    return &(v.second);
 	}
 	return 0;
       }
@@ -459,9 +458,8 @@ struct osl::checkmate::Dfpn::Tree
     std::cerr << node.record.proof_disproof << " " << node.record.best_move << "\n";
     std::cerr << "path " << node.path << " twins ";
     if (node.path_record) {
-      const SimpleTwinList& l = node.path_record->twin_list;
-      for (SimpleTwinList::const_iterator p=l.begin(); p!=l.end(); ++p)
-	std::cerr << *p << " ";
+      BOOST_FOREACH(const PathEncoding& path, node.path_record->twin_list)
+	std::cerr << path << " ";
     }
     std::cerr << "\n";
 #endif
@@ -532,28 +530,29 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);
 #endif
-    for (list_t::iterator p=begin(); p!=end(); ++p) {
-      if (p->stands[BLACK] == value.stands[BLACK]) {
+    BOOST_FOREACH(DfpnRecord& record, *this) {
+      if (record.stands[BLACK] == value.stands[BLACK]) {
 #ifdef OSL_DFPN_SMP
-	if (p->proof_disproof.isFinal()) {
+	if (record.proof_disproof.isFinal()) {
 	  value = *p;
-	  p->working_threads &= ~(1u << leaving_thread_id);
+	  record.working_threads &= ~(1u << leaving_thread_id);
 	  return false;
 	}
 	if (! value.proof_disproof.isFinal()) {
-	  value.min_pdp = std::min(value.min_pdp, p->min_pdp);
-	  value.proof_pieces_candidate = value.proof_pieces_candidate.max(p->proof_pieces_candidate);
-	  value.dag_moves |= p->dag_moves;
-	  value.solved |= p->solved;
-	  value.false_branch |= p->false_branch;
+	  value.min_pdp = std::min(value.min_pdp, record.min_pdp);
+	  value.proof_pieces_candidate 
+	    = value.proof_pieces_candidate.max(record.proof_pieces_candidate);
+	  value.dag_moves |= record.dag_moves;
+	  value.solved |= record.solved;
+	  value.false_branch |= record.false_branch;
 	}
-	value.working_threads = p->working_threads;
+	value.working_threads = record.working_threads;
 	if (leaving_thread_id >= 0) {
 	  assert(value.working_threads & (1u << leaving_thread_id));
 	  value.working_threads &= ~(1u << leaving_thread_id);
 	}
 #endif
-	*p = value;
+	record = value;
 	return false;
       }
     }
@@ -566,17 +565,18 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);
 #endif
-    for (list_t::iterator p=begin(); p!=end(); ++p) {
-      if (p->stands[BLACK] == value.stands[BLACK]) {
+    BOOST_FOREACH(DfpnRecord& record, *this) {
+      if (record.stands[BLACK] == value.stands[BLACK]) {
 #ifdef OSL_DFPN_SMP
-	value.min_pdp = std::min(value.min_pdp, p->min_pdp);
-	value.proof_pieces_candidate = value.proof_pieces_candidate.max(p->proof_pieces_candidate);
-	value.dag_moves |= p->dag_moves;
-	value.solved |= p->solved;
-	value.false_branch |= p->false_branch;
-	value.working_threads = p->working_threads;
+	value.min_pdp = std::min(value.min_pdp, recocrd.min_pdp);
+	value.proof_pieces_candidate
+	  = value.proof_pieces_candidate.max(record.proof_pieces_candidate);
+	value.dag_moves |= record.dag_moves;
+	value.solved |= record.solved;
+	value.false_branch |= record.false_branch;
+	value.working_threads = record.working_threads;
 #endif
-	p->dag_moves = value.dag_moves;
+	record.dag_moves = value.dag_moves;
 	return;
       }
     }
@@ -586,10 +586,10 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);
 #endif
-    for (list_t::iterator p=begin(); p!=end(); ++p) {
-      if (p->stands[BLACK] == value.stands[BLACK]) {
+    BOOST_FOREACH(DfpnRecord& record, *this) {
+      if (record.stands[BLACK] == value.stands[BLACK]) {
 	assert(! (value.working_threads & (1u << thread_id)));
-	p->working_threads |= 1u << thread_id;
+	record.working_threads |= 1u << thread_id;
 	return false;
       }
     }
@@ -602,10 +602,10 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);
 #endif
-    for (list_t::iterator p=begin(); p!=end(); ++p) {
-      if (p->stands[BLACK] == black) {
+    BOOST_FOREACH(DfpnRecord& record, *this) {
+      if (record.stands[BLACK] == black) {
 	// assert(p->working_threads & (1u << thread_id)); // fail when stop_all
-	p->working_threads &= ~(1u << thread_id);
+	record.working_threads &= ~(1u << thread_id);
 	return;
       }
     }
@@ -616,10 +616,10 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);
 #endif
-    for (list_t::const_iterator p=begin(); p!=end(); ++p) {
-      if (p->working_threads)
-	std::cerr << std::bitset<16>(p->working_threads) << "\n";
-      assert(p->working_threads == 0);
+    BOOST_FOREACH(const DfpnRecord& record, *this) {
+      if (record.working_threads)
+	std::cerr << std::bitset<16>(record.working_threads) << "\n";
+      assert(record.working_threads == 0);
     }
   }
   size_t smallTreeGC(size_t threshold)
@@ -661,32 +661,32 @@ List::probe(const HashKey& key, PieceStand white_stand) const
 #ifdef INITIAL_DOMINANCE
   unsigned int proof_ll = 1, disproof_ll = 1;
 #endif
-  for (list_t::const_iterator p=begin(); p!=end(); ++p) {
-    if (p->stands[BLACK] == key.blackStand()) {
-      result = *p;
+  BOOST_FOREACH(const DfpnRecord& record, *this) {
+    if (record.stands[BLACK] == key.blackStand()) {
+      result = record;
       if (result.proof_disproof.isFinal())
 	break;
       continue;
     }
-    if (p->proof_disproof.isCheckmateSuccess()) {
-      if (attack_stand.isSuperiorOrEqualTo(p->proofPieces())) {
-	result.setFrom(*p);
+    if (record.proof_disproof.isCheckmateSuccess()) {
+      if (attack_stand.isSuperiorOrEqualTo(record.proofPieces())) {
+	result.setFrom(record);
 	break;
       }
     }
-    else if (p->proof_disproof.isCheckmateFail()) {
-      if (defense_stand.isSuperiorOrEqualTo(p->disproofPieces())) {
-	result.setFrom(*p);
+    else if (record.proof_disproof.isCheckmateFail()) {
+      if (defense_stand.isSuperiorOrEqualTo(record.disproofPieces())) {
+	result.setFrom(record);
 	break;
       }
     }
 #ifdef INITIAL_DOMINANCE
     else {
-      if (p->stands[A].isSuperiorOrEqualTo(attack_stand)) {
-	proof_ll = std::max(proof_ll, p->proof());
+      if (record.stands[A].isSuperiorOrEqualTo(attack_stand)) {
+	proof_ll = std::max(proof_ll, record.proof());
       }
-      else if (attack_stand.isSuperiorOrEqualTo(p->stands[A])) {
-	disproof_ll = std::max(disproof_ll, p->disproof());
+      else if (attack_stand.isSuperiorOrEqualTo(record.stands[A])) {
+	disproof_ll = std::max(disproof_ll, record.disproof());
       }
     }
 #endif
@@ -709,12 +709,12 @@ List::findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move
 #endif
   const PieceStand attack_stand = (A == BLACK) ? key.blackStand() : white_stand;
   DfpnRecord result(key.blackStand(), white_stand);
-  for (list_t::const_iterator p=begin(); p!=end(); ++p) {
-    if (! p->proof_disproof.isCheckmateSuccess()) 
+  BOOST_FOREACH(const DfpnRecord& record, *this) {
+    if (! record.proof_disproof.isCheckmateSuccess()) 
       continue;
-    if (attack_stand.isSuperiorOrEqualTo(p->proofPieces())) {
-      result.setFrom(*p);
-      if (p->last_move == last_move)
+    if (attack_stand.isSuperiorOrEqualTo(record.proofPieces())) {
+      result.setFrom(record);
+      if (record.last_move == last_move)
 	break;
     }
   }
@@ -731,12 +731,12 @@ List::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_mov
   SCOPED_LOCK(lk,mutex);
 #endif
   const PieceStand attack_stand = (A == BLACK) ? key.blackStand() : white_stand;
-  for (list_t::const_iterator p=begin(); p!=end(); ++p) {
-    if (! p->proof_disproof.isCheckmateSuccess()) 
+  BOOST_FOREACH(const DfpnRecord& record, *this) {
+    if (! record.proof_disproof.isCheckmateSuccess()) 
       continue;
-    if (attack_stand.isSuperiorOrEqualTo(p->proofPieces())) {
-      std::cerr << p->last_move << " " << p->best_move << " " << p->node_count << " " << p->proofPieces()
-		<< " " << p->stands[BLACK] << " " << p->stands[WHITE] << "\n";
+    if (attack_stand.isSuperiorOrEqualTo(record.proofPieces())) {
+      std::cerr << record.last_move << " " << record.best_move << " " << record.node_count << " " << record.proofPieces()
+		<< " " << record.stands[BLACK] << " " << record.stands[WHITE] << "\n";
     }
   }
 }
@@ -995,8 +995,8 @@ DfpnTable::testTable()
 #if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
     SCOPED_LOCK(lk,mutex[i]);
 #endif
-    for (Table::iterator p=table[i].begin(); p!=table[i].end(); ++p)
-      p->second.testTable();
+    BOOST_FOREACH(Table::value_type& v, table[i])
+      v.second.testTable();
   }
 }
 
@@ -1342,10 +1342,10 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves)
     using namespace osl::move_classifier;
     DfpnMoveVector escape;
     move_generator::GenerateEscape<P>::generateKingEscape(state, escape);
-    for (size_t i=0; i<escape.size(); ++i)
+    BOOST_FOREACH(Move move, escape)
     {
-      if (MoveAdaptor<Check<P> >::isMember(state, escape[i]))
-	moves.push_back(escape[i]);
+      if (MoveAdaptor<Check<P> >::isMember(state, move))
+	moves.push_back(move);
     }
   }
   else
@@ -1779,9 +1779,9 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     move_generator::GenerateEscape<PlayerTraits<P>::opponent>::
 	generateCheapKingEscape(state, all);
 
-    for (size_t i=0; i<all.size(); ++i) {
-      if (all[i].to() == last_to) {
-	moves.push_back(all[i]);
+    BOOST_FOREACH(Move move, all) {
+      if (move.to() == last_to) {
+	moves.push_back(move);
       }
     }
 #ifdef MEMORIZE_SOLVED_IN_BITSET
@@ -1806,9 +1806,9 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     sort<PlayerTraits<P>::opponent>(state, others);
 #endif
     const int org_size = moves.size();
-    for (size_t i=0; i<others.size(); ++i) {
-      if (std::find(moves.begin(), moves.begin()+org_size, others[i]) == moves.begin()+org_size)
-	moves.push_back(others[i]);
+    BOOST_FOREACH(Move move, others) {
+      if (std::find(moves.begin(), moves.begin()+org_size, move) == moves.begin()+org_size)
+	moves.push_back(move);
     }
   }
   // TODO: 受け方の打歩詰め王手
@@ -2298,17 +2298,16 @@ Dfpn::analyze(const PathEncoding& path_src,
       else
 	generateEscape<BLACK>(state, true, grand_parent_delay_last_to, moves);
     }
-    for (size_t j=0; j<moves.size(); ++j) {
-      std::cerr << "    " << moves[j];
-      DfpnRecord child = table->probe(key.newMakeMove(moves[j]), 
-				      PieceStand(WHITE, state).nextStand(WHITE, moves[j]));
+    BOOST_FOREACH(Move m, moves) {
+      std::cerr << "    " << m;
+      DfpnRecord child = table->probe(key.newMakeMove(m), 
+				      PieceStand(WHITE, state).nextStand(WHITE, m));
       std::cerr << ' ' << child.proof_disproof << ' ' << child.node_count;
-      const DfpnPathRecord *child_path_record = path_table->probe(key.newMakeMove(moves[j]));
+      const DfpnPathRecord *child_path_record = path_table->probe(key.newMakeMove(m));
       if (child_path_record) {
 	std::cerr << " d " << child_path_record->distance << " twins";
-	for (SimpleTwinList::const_iterator p=child_path_record->twin_list.begin();
-	     p!=child_path_record->twin_list.end(); ++p) {
-	  std::cerr << ' ' << *p;
+	BOOST_FOREACH(const PathEncoding& path, child_path_record->twin_list) {
+	  std::cerr << ' ' << path;
 	}
       }
       std::cerr << "\n";

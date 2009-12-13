@@ -32,6 +32,7 @@
 #include "osl/stat/histogram.h"
 #include "osl/repetitionCounter.h"
 #include <boost/scoped_array.hpp>
+#include <boost/foreach.hpp>
 #include <algorithm>
 #include <iostream>
 #include <cstdio>
@@ -285,8 +286,8 @@ searchRoot(int limit)
     RatingEnv env;
     env.make(state);
     features.generateRating(state, env, 2000, moves);
-    for (size_t i=0; i<moves.size(); ++i)
-      root.moves.push_back(moves[i].move());
+    BOOST_FOREACH(const RatedMove& move, moves)
+      root.moves.push_back(move.move());
   }
 #else
   LegalMoves::generate(state, root.moves);
@@ -307,8 +308,7 @@ searchRoot(int limit)
       std::swap(*root.moves.begin(), *p);
   }
 
-  for (size_t i=0; i<root.moves.size(); ++i) {
-    const Move move = root.moves[i];
+  BOOST_FOREACH(Move move, root.moves) {
     if (best_move.isNormal())
       root.node_type = AllNode;
     if (best_move.isNormal() && ShouldPromoteCut::canIgnoreAndNotDrop(move))
@@ -753,9 +753,9 @@ generateAllMoves(const NumEffectState& state, const SearchInfo& parent, SearchIn
     RatingEnv env;
     env.make(state);
     features.generateRating(state, env, 2000, moves);
-    for (size_t i=0; i<moves.size(); ++i)
-      if (moves[i].move().isDrop() || ! seePlusLight<P>(state, moves[i].move()))
-	node.moves.push_back(moves[i].move());
+    BOOST_FOREACH(const RatedMove& move, moves)
+      if (move.move().isDrop() || ! seePlusLight<P>(state, move.move()))
+	node.moves.push_back(move.move());
     return;
   }
 #  endif
@@ -784,9 +784,9 @@ generateCapture(const NumEffectState& state, SearchInfo& node)
 	continue;
       move_generator::Capture<P>::generate(state, p.position(), store);
     }
-    for (size_t i=0; i<all.size(); ++i) {
-      if (See::see(state, all[i]) > 0) {
-	node.moves.push_back(all[i]);
+    BOOST_FOREACH(Move move, all) {
+      if (See::see(state, move) > 0) {
+	node.moves.push_back(move);
       }
     }
     if (! node.moves.empty())
@@ -795,9 +795,9 @@ generateCapture(const NumEffectState& state, SearchInfo& node)
   // promote
   all.clear();
   move_generator::Promote<P>::generate(state, all);
-  for (size_t i=0; i<all.size(); ++i) {
-    if (See::see(state, all[i]) > 0) {
-      node.moves.push_back(all[i]);
+  BOOST_FOREACH(Move move, all) {
+    if (See::see(state, move) > 0) {
+      node.moves.push_back(move);
     }
   }
   if (! node.moves.empty())
@@ -813,9 +813,9 @@ generateCapture(const NumEffectState& state, SearchInfo& node)
       move_generator::Capture<P>::generate(state, p.position(), store);
     }
   }
-  for (size_t i=0; i<all.size(); ++i) {
-    if (See::see(state, all[i]) > 0) {
-      node.moves.push_back(all[i]);
+  BOOST_FOREACH(Move move, all) {
+    if (See::see(state, move) > 0) {
+      node.moves.push_back(move);
     }
   }
 }
@@ -857,9 +857,9 @@ generateCaptureAll(const NumEffectState& state, SearchInfo& node)
       move_generator::Capture<P>::generate(state, p.position(), store);
     }
   }
-  for (size_t i=0; i<all.size(); ++i)
-    if (seePlusLight<P>(state, all[i]))
-      node.moves.push_back(all[i]);
+  BOOST_FOREACH(Move move, all)
+    if (seePlusLight<P>(state, move))
+      node.moves.push_back(move);
   std::sort(node.moves.begin(), node.moves.end(), move_order::CaptureEstimation(state));
 }
 
@@ -880,8 +880,7 @@ quiesceRoot()
       generate(state,state.getKingPiece<P>(),node.moves);
     best_value = threatmatePenalty(P)+depth*EvalTraits<P>::delta*2;
     
-    for (size_t k=0; k<node.moves.size(); ++k) {
-      const Move move = node.moves[k];
+    BOOST_FOREACH(Move move, node.moves) {
       int value = makeMoveAndQuiesce<P>(move);
       if (EvalTraits<P>::betterThan(value, best_value)) {
 	best_value = value;
@@ -902,8 +901,7 @@ quiesceRoot()
     node.search_value = winByCheckmate(P);
     return;
   }
-  for (size_t i=0; i<PieceStand::order.size(); ++i) {
-    const Ptype ptype = PieceStand::order[i];
+  BOOST_FOREACH(Ptype ptype, PieceStand::order) {
     const int expected = static_value + node.eval.captureValue(newPtypeO(alt(P), promoteIf(ptype)));
     if (EvalTraits<P>::betterThan(node.alpha, expected))
       break;
@@ -913,8 +911,7 @@ quiesceRoot()
 	continue;
       node.moves.clear();
       move_generator::Capture<P>::generate(state, p.position(), node.moves);
-      for (size_t k=0; k<node.moves.size(); ++k) {
-	const Move move = node.moves[k];
+      BOOST_FOREACH(Move move, node.moves) {
 	if (See::see(state, move) < 0)
 	  continue;
 	int value = makeMoveAndQuiesce<P>(move);
@@ -981,8 +978,7 @@ quiesce()
 
     best_value = threatmatePenalty(P)+depth*EvalTraits<P>::delta*2;
     
-    for (size_t k=0; k<node.moves.size(); ++k) {
-      const Move move = node.moves[k];
+    BOOST_FOREACH(Move move, node.moves) {
       int value = makeMoveAndQuiesce<P>(move);
       if (EvalTraits<P>::betterThan(value, best_value)) {
 	best_value = value;

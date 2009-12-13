@@ -1,9 +1,9 @@
-#include <iostream>
-#include <algorithm>
 #include "osl/record/record.h"
 #include "osl/record/miniBoard.h"
 #include "osl/misc/base64.h"
 #include <boost/dynamic_bitset.hpp>
+#include <iostream>
+#include <algorithm>
 #include <sstream>
 
 namespace osl
