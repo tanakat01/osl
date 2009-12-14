@@ -534,7 +534,7 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
       if (record.stands[BLACK] == value.stands[BLACK]) {
 #ifdef OSL_DFPN_SMP
 	if (record.proof_disproof.isFinal()) {
-	  value = *p;
+	  value = record;
 	  record.working_threads &= ~(1u << leaving_thread_id);
 	  return false;
 	}
@@ -568,7 +568,7 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
     BOOST_FOREACH(DfpnRecord& record, *this) {
       if (record.stands[BLACK] == value.stands[BLACK]) {
 #ifdef OSL_DFPN_SMP
-	value.min_pdp = std::min(value.min_pdp, recocrd.min_pdp);
+	value.min_pdp = std::min(value.min_pdp, record.min_pdp);
 	value.proof_pieces_candidate
 	  = value.proof_pieces_candidate.max(record.proof_pieces_candidate);
 	value.dag_moves |= record.dag_moves;
