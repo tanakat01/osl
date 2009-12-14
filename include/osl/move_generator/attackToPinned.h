@@ -1,8 +1,9 @@
-#ifndef _MOVE_GENERATOR_ATTACK_TO_PINNED_H
-#define _MOVE_GENERATOR_ATTACK_TO_PINNED_H
+#ifndef OSL_MOVE_GENERATOR_ATTACK_TO_PINNED_H
+#define OSL_MOVE_GENERATOR_ATTACK_TO_PINNED_H
 #include "osl/player.h"
 #include "osl/state/numEffectState.h"
 #include "osl/move_action/store.h"
+#include "osl/container/moveVector.h"
 
 namespace osl
 {
@@ -27,6 +28,11 @@ namespace osl
        */
       template<class Action>
       static void generate(const NumEffectState& state,Action& action);
+      static void generate(const NumEffectState& state,MoveVector& out)
+      {
+	move_action::Store store(out);
+	generate(state, store);
+      }
     };
     struct GenerateAttackToPinned
     {
@@ -36,7 +42,7 @@ namespace osl
   }
 }
 
-#endif /* _MOVE_GENERATOR_ATTACK_TO_PINNED_H */
+#endif /* OSL_MOVE_GENERATOR_ATTACK_TO_PINNED_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

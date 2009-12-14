@@ -19,6 +19,7 @@
 #  include "osl/stat/ratio.h"
 #endif
 #include "osl/misc/milliSeconds.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 #include <iomanip>
 
@@ -175,9 +176,9 @@ struct osl::checkmate::DualDfpn::Shared
     if (main_node_count || simulation_count) {
 #ifdef DFPN_DEBUG
       std::cerr << "shared " << main_node_count << " " << simulation_count << "\n";
-      for (size_t i=0; i<proof_by_oracle.size(); ++i)
-	std::cerr << proof_by_oracle[i].getAverage() 
-		  << " " << (int)(proof_by_oracle[i].getAverage()*proof_by_oracle[i].numElements()) << "\n";
+      BOOST_FOREACH(stat::Average& a, proof_by_oracle)
+	std::cerr << a.getAverage() 
+		  << " " << (int)(a.getAverage()*a.numElements()) << "\n";
       std::cerr << "oracles " << pool[BLACK].table.size() << " " << pool[WHITE].table.size() << "\n";
       std::cerr << "table " << table[0].totalSize() << " " << table[1].totalSize() << "\n";
       table[0].showStats();
@@ -359,8 +360,8 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
 #endif
     Shared::disproof_table_t::const_iterator p = shared->disproof_table.find(key);
     if (p != shared->disproof_table.end()) {
-      for (Shared::disproof_list_t::const_iterator q=p->second.begin(); q!=p->second.end(); ++q)
-	if (*q == path)
+      BOOST_FOREACH(const PathEncoding& ppath, p->second)
+	if (ppath == path)
 	  return false;
     }
   }

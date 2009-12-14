@@ -4,6 +4,7 @@
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 #include "osl/misc/carray.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 #include <string>
 #include <algorithm>
@@ -52,9 +53,8 @@ Color::colorFor(const std::string& str)
     osl::record::Color::LightBlue, osl::record::Color::LightPurple, 
     osl::record::Color::LightCyan, osl::record::Color::White}};
 
-  for (size_t i=0; i<colors.size(); i++)
+  BOOST_FOREACH(const record::Color& c, colors)
   {
-    const osl::record::Color& c = colors[i];
     if (caseInsentiveCompare(str, c.getName()))
       return c;
   }
@@ -153,9 +153,8 @@ print(const osl::state::SimpleState& state,
       const osl::Move *last_move) const
 {
   os << K_WHITE_STAND << " ";
-  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
-    const Ptype ptype = PieceStand::order[i];
     const int count = state.countPiecesOnStand(WHITE, ptype);
     if (count)
       os << pieces->stand_kanji(newPtypeO(BLACK, ptype))
@@ -219,9 +218,8 @@ print(const osl::state::SimpleState& state,
 
   // 持ち駒の表示
   os << K_BLACK_STAND << " ";
-  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
+  BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
-    const Ptype ptype = PieceStand::order[i];
     const int count = state.countPiecesOnStand(BLACK, ptype);
     if (count)
       os << pieces->stand_kanji(newPtypeO(BLACK, ptype))

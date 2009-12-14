@@ -4,6 +4,7 @@
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
 #include "osl/stl/hash_map.h"
+#include <boost/foreach.hpp>
 
 struct osl::search::HashRejections::Table
 {
@@ -57,10 +58,10 @@ HashRejections::addRejectionRoot(const NumEffectState& parent, const HashKey& ke
   LegalMoves::generate(parent, moves);
 
   assert(HashKey(parent) == key);
-  for (size_t i=0; i<moves.size(); ++i) {
-    if (moves[i] == move)
+  BOOST_FOREACH(Move m, moves) {
+    if (m == move)
       continue;
-    const HashKey new_key = key.newHashWithMove(moves[i]);
+    const HashKey new_key = key.newHashWithMove(m);
     RootTable::Entry& e = root_table->table[new_key.boardKey()];
     e.parent = key;
     e.black_stand = new_key.blackStand();
@@ -73,10 +74,10 @@ HashRejections::clearRejectionRoot(const NumEffectState& parent, const HashKey& 
   MoveVector moves;
   LegalMoves::generate(parent, moves);
 
-  for (size_t i=0; i<moves.size(); ++i) {
-    if (moves[i] == move)
+  BOOST_FOREACH(Move m, moves) {
+    if (m == move)
       continue;
-    const HashKey new_key = key.newHashWithMove(moves[i]);
+    const HashKey new_key = key.newHashWithMove(m);
     root_table->table.erase(new_key.boardKey());
   }
 }
@@ -87,10 +88,10 @@ HashRejections::addRejection(const NumEffectState& parent, const HashKey& key, M
   MoveVector moves;
   LegalMoves::generate(parent, moves);
 
-  for (size_t i=0; i<moves.size(); ++i) {
-    if (moves[i] == move)
+  BOOST_FOREACH(Move m, moves) {
+    if (m == move)
       continue;
-    const HashKey new_key = key.newHashWithMove(moves[i]);
+    const HashKey new_key = key.newHashWithMove(m);
     Table::Entry& e = table->table[new_key.boardKey()];
     e.black_stand = new_key.blackStand();
   }
@@ -102,10 +103,10 @@ HashRejections::clearRejection(const NumEffectState& parent, const HashKey& key,
   MoveVector moves;
   LegalMoves::generate(parent, moves);
 
-  for (size_t i=0; i<moves.size(); ++i) {
-    if (moves[i] == move)
+  BOOST_FOREACH(Move m, moves) {
+    if (m == move)
       continue;
-    const HashKey new_key = key.newHashWithMove(moves[i]);
+    const HashKey new_key = key.newHashWithMove(m);
     table->table.erase(new_key.boardKey());
   }
 }

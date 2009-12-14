@@ -2,6 +2,7 @@
 #include "osl/effect_util/additionalOrShadow.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/effectUtil.tcc"
+#include <boost/foreach.hpp>
 
 bool osl::effect_util::
 AdditionalEffect::hasEffect(const NumEffectState& state, Position target, 
@@ -53,10 +54,9 @@ AdditionalEffect::find(const NumEffectState& state, Position target,
 		       const PieceVector& direct_effects,
 		       PieceVector& black, PieceVector& white)
 {
-  for (PieceVector::const_iterator p=direct_effects.begin();
-       p!=direct_effects.end(); ++p)
+  BOOST_FOREACH(Piece p, direct_effects)
   {
-    const Position from = p->position();
+    const Position from = p.position();
     const Offset32 diff32 = Offset32(from, target);
     const Offset step = Board_Table.getShortOffsetNotKnight(diff32);
     if (step.zero())

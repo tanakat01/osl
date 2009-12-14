@@ -3,10 +3,8 @@
 #include "osl/move_action/concept.h"
 #include "osl/state/numEffectState.h"
 #include "osl/move_action/store.h"
+#include "osl/container/moveVector.h"
 #include <boost/static_assert.hpp>
-
-// AddEffectWithEffect<NumEffectState, StoreMoveAction> 以外の組み合わせで使うときは
-// generateAddEffectWithEffectMoves.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)
 
 namespace osl
 {
@@ -32,6 +30,10 @@ namespace osl
       static void generate(const NumEffectState& state,Position target,Action& action){
 	bool dummy;
 	generate(state,target,action,dummy);
+      }
+      static void generate(const NumEffectState& state,Position target,MoveVector& out, bool& has_pawn_checkmate) {
+	move_action::Store store(out);
+	generate(state,target,store,has_pawn_checkmate);
       }
     };
     template<bool isAttackToKing=false>

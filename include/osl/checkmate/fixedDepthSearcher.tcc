@@ -1,7 +1,7 @@
 /* fixedDepthSearcher.tcc
  */
-#ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
-#define _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
+#ifndef OSL_CHECKMATE_FIXED_DEPTH_SERCHER_TCC
+#define OSL_CHECKMATE_FIXED_DEPTH_SERCHER_TCC
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/proofPieces.h"
@@ -18,6 +18,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/neighboring8.h"
 #include "osl/stat/ratio.h"
+#include <boost/foreach.hpp>
 
 namespace osl
 {
@@ -137,29 +138,27 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   const Position targetKing
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
   MoveVector moves;
-  bool hasPawnCheckmate=false;
-  {
-    move_action::Store store(moves);
-    move_generator::AddEffectWithEffect<P,true>::generate
-      (*state,targetKing,store,hasPawnCheckmate);
-  }
+  bool has_pawn_checkmate=false;
+  move_generator::AddEffectWithEffect<P,true>::generate
+    (*state,targetKing,moves,has_pawn_checkmate);
+
   if (moves.size()==0){
-    if(hasPawnCheckmate)
+    if(has_pawn_checkmate)
       return ProofDisproof::PawnCheckmate();
     else
       return ProofDisproof::NoCheckmate();
   }
-  if(hasPawnCheckmate)
+  if(has_pawn_checkmate)
     minProof=std::min(minProof,(int)ProofDisproof::PAWN_CHECK_MATE_PROOF);
-  for(size_t i=0;i<moves.size();i++) {
-    if (HasGuide && moves[i] == best_move)
+  BOOST_FOREACH(Move move, moves) {
+    if (HasGuide && move == best_move)
       continue;
-    helper.move=moves[i];
-    ApplyMove<P>::doUndoMove(*state,moves[i],helper);
+    helper.move=move;
+    ApplyMove<P>::doUndoMove(*state,move,helper);
     int proof=pdp.proof();
     if (proof<minProof){
       if (proof==0){
-	best_move=moves[i];
+	best_move=move;
 	if (SetPieces)
 	{
 	  proof_pieces = ProofPieces::attack(proof_pieces, best_move, stand(P));
@@ -233,23 +232,23 @@ generateBlockingWhenLiberty0(Piece defense_king, Position attack_from,
       generateBlockingKing(*state, defense_king, attack_from,store,safe_filter);
   }
 
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  BOOST_FOREACH(Move move, all_moves)
   {
-    if (p->isDrop())
+    if (move.isDrop())
     {
-      if (! state->hasEffectBy<Defense>(p->to()))
+      if (! state->hasEffectBy<Defense>(move.to()))
 	continue;
     }
     else
     {
       // move
-      if (! Neighboring8::isNeighboring8(p->from(), defense_king.position()))
+      if (! Neighboring8::isNeighboring8(move.from(), defense_king.position()))
       {
-	if (! state->hasMultipleEffectBy(Defense, p->to()))
+	if (! state->hasMultipleEffectBy(Defense, move.to()))
 	  continue;
       }
     }
-    moves.push_back(*p);
+    moves.push_back(move);
   }
 }
 
@@ -454,7 +453,7 @@ hasCheckmateWithGuide(int depth, Move& guide, PieceStand& proof_pieces)
   {
     const Piece p=state->getPieceOnBoard(guide.to());
     if (!p.isPtype<KING>())
-      guide=setCapture(guide,p);
+      guide=guide.newCapture(p);
   }
   if (state->template isAlmostValidMove<false>(guide)
       && move_classifier::Check<P>
@@ -463,7 +462,7 @@ hasCheckmateWithGuide(int depth, Move& guide, PieceStand& proof_pieces)
   return attack<P,true,false>(depth, guide, proof_pieces);
 }
 
-#endif /* _CHECKMATE_FIXED_DEPTH_SERCHER_TCC */
+#endif /* OSL_CHECKMATE_FIXED_DEPTH_SERCHER_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

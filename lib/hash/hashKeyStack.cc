@@ -1,6 +1,7 @@
 /* hashKeyStack.cc
  */
 #include "osl/hash/hashKeyStack.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 
 osl::hash::
@@ -24,8 +25,8 @@ void osl::hash::
 HashKeyStack::dump() const
 {
 #ifndef MINIMAL
-  for (vector_t::const_iterator p=data.begin(); p!=data.end(); ++p) {
-    std::cerr << *p << std::endl;
+  BOOST_FOREACH(const HashKey& key, data) {
+    std::cerr << key << std::endl;
   }
 #endif
 }

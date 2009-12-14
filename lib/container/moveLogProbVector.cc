@@ -1,4 +1,5 @@
 #include "osl/container/moveLogProbVector.h"
+#include <boost/foreach.hpp>
 #include <algorithm>
 #include <iostream>
 
@@ -9,9 +10,9 @@
 std::ostream& osl::container::operator<<(std::ostream& os,MoveLogProbVector const& mv)
 {
   os<< "LogProbVector" << std::endl;
-  for(MoveLogProbVector::const_iterator p=mv.begin(); p!=mv.end(); ++p)
+  BOOST_FOREACH(const MoveLogProb& move, mv)
   {
-    os << *p << std::endl;
+    os << move << std::endl;
   }
   return os << std::endl;
 }

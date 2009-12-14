@@ -2,14 +2,13 @@
  */
 #include "osl/pieceStandIO.h"
 #include "osl/pieceStand.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 
 std::ostream& osl::
 PieceStandIO::writeNumbers(std::ostream& os, const PieceStand& stand)
 {
-  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
-  {
-    const Ptype ptype = PieceStand::order[i];
+  BOOST_FOREACH(Ptype ptype, PieceStand::order) {
     os << stand.get(ptype) << " ";
   }
   return os;
@@ -18,9 +17,7 @@ std::istream& osl::
 PieceStandIO::readNumbers(std::istream& is, PieceStand& stand)
 {
   stand  = PieceStand();
-  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
-  {
-    const Ptype ptype = PieceStand::order[i];
+  BOOST_FOREACH(Ptype ptype, PieceStand::order) {
     int val;
     if (is >> val) 
       stand.add(ptype, val);

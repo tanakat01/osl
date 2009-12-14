@@ -7,23 +7,26 @@ namespace osl
 {
   namespace move_generator
   {
+    typedef move_action::Store store_t;
     // explicit template instantiation
-    template struct Promote<BLACK, move_action::Store,true>;
-    template struct Promote<WHITE, move_action::Store,true>;
+    template void Promote<BLACK, true>::generateMoves(const NumEffectState&, store_t&);
+    template void Promote<WHITE, true>::generateMoves(const NumEffectState&, store_t&);
+    template void Promote<BLACK, false>::generateMoves(const NumEffectState&, store_t&);
+    template void Promote<WHITE, false>::generateMoves(const NumEffectState&, store_t&);
 
-    template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)10>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)11>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)12>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)13>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)14>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)15>(NumEffectState const&, osl::move_action::Store&);
+    template void Promote<BLACK, true>::generateMovesPtype<store_t,(Ptype)10>(NumEffectState const&, store_t&);
+    template void Promote<BLACK, true>::generateMovesPtype<store_t,(Ptype)11>(NumEffectState const&, store_t&);
+    template void Promote<BLACK, true>::generateMovesPtype<store_t,(Ptype)12>(NumEffectState const&, store_t&);
+    template void Promote<BLACK, true>::generateMovesPtype<store_t,(Ptype)13>(NumEffectState const&, store_t&);
+    template void Promote<BLACK, true>::generateMovesPtype<store_t,(Ptype)14>(NumEffectState const&, store_t&);
+    template void Promote<BLACK, true>::generateMovesPtype<store_t,(Ptype)15>(NumEffectState const&, store_t&);
 
-    template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)10>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)11>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)12>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)13>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)14>(NumEffectState const&, osl::move_action::Store&);
-    template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)15>(NumEffectState const&, osl::move_action::Store&);
+    template void Promote<WHITE, true>::generateMovesPtype<store_t,(Ptype)10>(NumEffectState const&, store_t&);
+    template void Promote<WHITE, true>::generateMovesPtype<store_t,(Ptype)11>(NumEffectState const&, store_t&);
+    template void Promote<WHITE, true>::generateMovesPtype<store_t,(Ptype)12>(NumEffectState const&, store_t&);
+    template void Promote<WHITE, true>::generateMovesPtype<store_t,(Ptype)13>(NumEffectState const&, store_t&);
+    template void Promote<WHITE, true>::generateMovesPtype<store_t,(Ptype)14>(NumEffectState const&, store_t&);
+    template void Promote<WHITE, true>::generateMovesPtype<store_t,(Ptype)15>(NumEffectState const&, store_t&);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

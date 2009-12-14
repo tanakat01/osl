@@ -109,6 +109,7 @@ namespace osl
     T elements[Capacity];
     typedef typename boost::remove_cv<T>::type T_simple;
   public:
+    typedef T value_type;
     typedef CArrayIterator<T> iterator;
     iterator begin() { return &elements[0]; }
     iterator end() { return &elements[Capacity]; }

@@ -70,6 +70,7 @@ namespace osl
       return *reinterpret_cast<array_t*>(&relements);
     }
   public:
+    typedef typename array_t::value_type value_type;
     typedef typename array_t::iterator iterator;
     typedef typename array_t::const_iterator const_iterator;
     

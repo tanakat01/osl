@@ -8,6 +8,7 @@
 #include "osl/move_generator/escape_.h"
 #include "osl/container/moveVector.h"
 #include "osl/effect_util/effectUtil.h"
+#include <boost/foreach.hpp>
 
 void osl::move_generator::
 LegalMoves::generate(const NumEffectState& state, MoveVector& moves)
@@ -25,9 +26,8 @@ LegalMoves::generate(const NumEffectState& state, MoveVector& moves)
     // この指手は，玉の素抜きがあったり，打歩詰の可能性があるので
     // 確認が必要
     using namespace osl::move_classifier;
-    for (unsigned int i=0; i<all_moves.size(); ++i)
+    BOOST_FOREACH(Move m, all_moves)
     {
-      const Move m = all_moves[i];
       if (m.isDrop()
 	  || PlayerMoveAdaptor<SafeMove>::isMember(state, m))
       {

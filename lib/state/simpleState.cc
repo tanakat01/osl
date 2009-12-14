@@ -8,6 +8,7 @@
 #include "osl/record/csaIOError.h"
 #include "osl/pieceTable.h"
 #include "osl/pieceStand.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 #include <stdexcept>
 
@@ -20,9 +21,7 @@ osl::SimpleState::SimpleState(Handicap h) {
 }
 
 void osl::SimpleState::initPawnMask(){
-  for (size_t i = 0; i < PieceStand::order.size(); ++i)
-  {
-    const Ptype ptype = PieceStand::order[i];
+  BOOST_FOREACH(Ptype ptype, PieceStand::order) {
     stand_count[BLACK][ptype - PTYPE_BASIC_MIN] = countPiecesOnStandBit(BLACK, ptype);
     stand_count[WHITE][ptype - PTYPE_BASIC_MIN] = countPiecesOnStandBit(WHITE, ptype);
   }
@@ -243,9 +242,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
     }
   }
   // mask
-  for (size_t i = 0; i < PieceStand::order.size(); ++i)
-  {
-    const Ptype ptype = PieceStand::order[i];
+  BOOST_FOREACH(Ptype ptype, PieceStand::order) {
     if (countPiecesOnStand(BLACK, ptype) 
 	!= countPiecesOnStandBit(BLACK, ptype)) {
       if (show_error) std::cerr << "count stand BLACK " << ptype << " inconsistent\n"
@@ -644,9 +641,7 @@ namespace osl
 	return;
       
       os << "P" << csa::show(player);
-      for (unsigned int i=0; i<PieceStand::order.size(); ++i)
-      {
-	const Ptype ptype = PieceStand::order[i];
+      BOOST_FOREACH(Ptype ptype, PieceStand::order) {
 	for (unsigned int j=0; j<stand.get(ptype); ++j)
 	{
 	  os << "00" << csa::show(ptype);
