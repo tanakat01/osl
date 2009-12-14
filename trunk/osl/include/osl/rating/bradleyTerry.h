@@ -42,8 +42,6 @@ namespace osl
       class Thread;
       friend class Thread;
       size_t accumulate(size_t g, size_t first, size_t last, valarray_t& wins, std::valarray<long double>& denominator) const;
-    public:
-      static std::string makeIpx(const std::string& kisen_filename);
     };
   }
 }

@@ -120,12 +120,11 @@ namespace record
     return moves;
   }
 #ifndef MINIMAL
-  std::string KisenFile::getIpxFileName() const
+  const std::string KisenFile::ipxFileName(const std::string& filename) 
   {
     namespace bf = boost::filesystem;
-    const bf::path ipxfilename = bf::change_extension(bf::path(fileName), ".ipx");
+    const bf::path ipxfilename = bf::change_extension(bf::path(filename), ".ipx");
     return ipxfilename.file_string();
- 
   }
 
   KisenIpxFile::KisenIpxFile(const std::string& fileName) 
