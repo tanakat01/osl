@@ -447,7 +447,7 @@ hasCheckmateWithGuide(int depth, Move& guide, PieceStand& proof_pieces)
   {
     const Piece p=state->getPieceOnBoard(guide.to());
     if (!p.isPtype<KING>())
-      guide=setCapture(guide,p);
+      guide=guide.newCapture(p);
   }
   if (state->template isAlmostValidMove<false>(guide)
       && move_classifier::Check<P>

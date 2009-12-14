@@ -191,53 +191,52 @@ namespace osl
       return static_cast<unsigned int>(move-1) < DECLARE_WIN; 
     }
     bool isValidOrPass() const { return isPass() || isValid(); }
+
+    Move newFrom(Position new_from) const
+    {
+      assert(isNormal());
+      int result = static_cast<int>(intValue());
+      result &= ~(0xff00);
+      result += (new_from.uintValue()<<8);
+      return makeDirect(result);
+    }
+    /**
+     * no capture moveからcapture moveを作る
+     */
+    const Move newAddCapture(Piece capture) const
+    {
+      assert(capturePtype()==PTYPE_EMPTY);
+      return makeDirect(intValue()+(capture.intValue()&0xf0000));
+    }
+    const Move newCapture(Piece capture) const
+    {
+      return makeDirect((intValue()&0xfff0ffff)+(capture.intValue()&0xf0000));
+    }
+    /**
+     * promote moveからunpromote moveを作る
+     */
+    const Move unpromote() const {
+      assert(isNormal());
+      move_assert(isPromote() && isPromoted(ptype()));
+      return makeDirect(intValue()^((1<<bitOffsetPromote)^(1<<27)));
+    }
+    /**
+     * unpromote moveからpromote moveを作る
+     */
+    const Move promote() const {
+      assert(isNormal());
+      move_assert(!isPromote() && canPromote(ptype()));
+      return makeDirect(intValue()^((1<<bitOffsetPromote)^(1<<27)));
+    }
+    /**
+     * moveのtoをoffsetだけ変える．
+     */
+    inline Move newAddTo(Offset o){
+      assert((intValue()&0xff)==0);
+      return makeDirect(intValue()+o.intValue());
+    }
   };
 
-  /**
-   * promote moveからunpromote moveを作る
-   * @param m - promote move
-   */
-  inline Move unpromote(Move m){
-    assert(m.isNormal());
-    move_assert(m.isPromote() && isPromoted(m.ptype()));
-    return Move::makeDirect(m.intValue()^((1<<Move::bitOffsetPromote)^(1<<27)));
-  }
-  /**
-   * unpromote moveからpromote moveを作る
-   * @param m - unpromote move
-   */
-  inline Move promote(Move m){
-    assert(m.isNormal());
-    move_assert(!m.isPromote() && canPromote(m.ptype()));
-    return Move::makeDirect(m.intValue()^((1<<Move::bitOffsetPromote)^(1<<27)));
-  }
-  /**
-   * moveのtoをoffsetだけ変える．
-   */
-  inline Move addTo(Move m,Offset o){
-    assert((m.intValue()&0xff)==0);
-    return Move::makeDirect(m.intValue()+o.intValue());
-  }
-  inline Move setFrom(Move m,Position new_from)
-  {
-    assert(m.isNormal());
-    int result = static_cast<int>(m.intValue());
-    result &= ~(0xff00);
-    result += (new_from.uintValue()<<8);
-    return Move::makeDirect(result);
-  }
-  /**
-   * no capture moveからcapture moveを作る
-   */
-  inline Move addCapture(Move m,Piece capture)
-  {
-    assert(m.capturePtype()==PTYPE_EMPTY);
-    return Move::makeDirect(m.intValue()+(capture.intValue()&0xf0000));
-  }
-  inline Move setCapture(Move m,Piece capture)
-  {
-    return Move::makeDirect((m.intValue()&0xfff0ffff)+(capture.intValue()&0xf0000));
-  }
   inline bool operator<(Move lhs, Move rhs)
   {
 #ifdef PRESERVE_MOVE_ORDER
