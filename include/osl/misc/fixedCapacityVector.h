@@ -23,13 +23,13 @@ namespace osl
   {
     T *ptr;
     T **vPtr;
-#ifndef NDEBUG
+#if ! (defined NDEBUG && defined MINIMAL)
     T *limit;
 #endif
   public:
     FixedCapacityVectorPushBack(T** vPtr_, T* limit_)
       : ptr(*vPtr_), vPtr(vPtr_)
-#ifndef NDEBUG
+#if ! (defined NDEBUG && defined MINIMAL)
       ,limit(limit_)
 #endif
     {
