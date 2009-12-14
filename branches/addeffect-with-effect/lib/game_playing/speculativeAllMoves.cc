@@ -16,6 +16,7 @@
 #include "osl/misc/lightMutex.h"
 #include "osl/misc/nonBlockDelete.h"
 #include "osl/misc/ctime.h"
+#include <boost/foreach.hpp>
 #include <boost/thread.hpp>
 #include <boost/thread/xtime.hpp>
 #include <exception>
@@ -43,9 +44,9 @@ const osl::search::MoveWithComment* osl::game_playing::SpeculativeAllMoves::Resu
 find(Move prediction) const
 {
   SCOPED_LOCK(lk,mutex);
-  for (vector_t::const_iterator p=data.begin(); p!=data.end(); ++p) {
-    if (p->first == prediction)
-      return &p->second;
+  BOOST_FOREACH(const vector_t::value_type& v, data) {
+    if (v.first == prediction)
+      return &v.second;
   }
   return 0;
 }

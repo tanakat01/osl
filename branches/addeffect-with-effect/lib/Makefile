@@ -145,10 +145,7 @@ RATING_OBJS = feature.o group.o featureSet.o \
 	feature/countEffect2.o feature/bigramAttack.o feature/king8.o \
 	group/bigramGroup.o group/captureGroup.o group/positionGroup.o \
 	group/patternGroup.o group/escape.o group/king8Group.o bradleyTerry.o 
-STAT_OBJS = twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
-	diagonalPreconditioner.o  iterativeLinearSolver.o \
-	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
-	instanceMultiplier.o sparseInstance.o
+STAT_OBJS = twoDimensionalStatistics.o histogram.o ratio.o 
 EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o shadowEffect.o \
 	neighboring8Direct.o neighboring25Direct.o sendOffPosition.o \
 	neighboring8Effect.o pin.o virtualPin.o

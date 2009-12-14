@@ -1,6 +1,7 @@
 // pieceValues.cc
 #include "osl/container/pieceValues.h"
 #include "osl/state/simpleState.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 #include <iomanip>
 
@@ -18,9 +19,9 @@ int osl::container::
 PieceValues::sum() const
 {
   int result = 0;
-  for (unsigned int i=0; i<size(); ++i)
+  BOOST_FOREACH(int v, *this)
   {
-    result += operator[](i);
+    result += v;
   }
   return result;
 }

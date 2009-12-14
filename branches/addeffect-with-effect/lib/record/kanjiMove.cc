@@ -4,6 +4,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/stl/copy_if.h"
+#include <boost/foreach.hpp>
 #include <boost/mem_fn.hpp>
 #include <boost/lambda/lambda.hpp>
 #include <boost/lambda/bind.hpp>
@@ -365,7 +366,7 @@ KanjiMove::strToMove(const std::string& orig,
   assert(player == state.getTurn());
   str.erase(0,2);
 
-  osl::Position to_pos;
+  Position to_pos;
   if (str.substr(0,2) == K_ONAZI)
   {
     to_pos = last_move.to();
@@ -379,7 +380,7 @@ KanjiMove::strToMove(const std::string& orig,
     str.erase(0,4);
   }
 
-  osl::Ptype ptype;
+  Ptype ptype;
   if (str.substr(0,2) == K_NARU) // PLANCE, PKIGHT, PSILVER
   {
     ptype = toPtype(str.substr(0,4));
@@ -408,17 +409,16 @@ KanjiMove::strToMove(const std::string& orig,
     str.erase(str.size()-2,2);
   }
 
-  osl::MoveVector moves;
-  osl::LegalMoves::generate(state, moves);
+  MoveVector moves;
+  LegalMoves::generate(state, moves);
   found_moves_t found;
-  for (osl::MoveVector::const_iterator each = moves.begin();
-       each != moves.end(); ++each)
+  BOOST_FOREACH(Move move, moves)
   {
-    if (each->oldPtype()  == ptype  &&
-        each->to()        == to_pos &&
-        each->isPromote() == is_promote)
+    if (move.oldPtype()  == ptype  &&
+        move.to()        == to_pos &&
+        move.isPromote() == is_promote)
     {
-      found.push_back(*each);
+      found.push_back(move);
     }
   }
   if (verbose)
@@ -432,7 +432,7 @@ KanjiMove::strToMove(const std::string& orig,
   }
   if (found.empty()) {
     // there is no leagal move
-    return osl::Move::INVALID();
+    return Move::INVALID();
   }
   assert(!found.empty());
 
@@ -448,7 +448,7 @@ KanjiMove::strToMove(const std::string& orig,
   {
     found_moves_t::iterator it = 
       std::find_if(found.begin(), found.end(),
-        bind(boost::mem_fn(&osl::Move::isDrop), _1)
+        bind(boost::mem_fn(&Move::isDrop), _1)
       );
     str.erase(0,2);
     assert(str.empty());
@@ -458,7 +458,7 @@ KanjiMove::strToMove(const std::string& orig,
   else
   {
     found.remove_if(
-      bind(boost::mem_fn(&osl::Move::isDrop), _1)
+      bind(boost::mem_fn(&Move::isDrop), _1)
     ); // list really removes
     if (found.size() == 1)
       return found.front();

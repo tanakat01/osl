@@ -30,6 +30,7 @@
 #include "osl/misc/iconvConvert.h"
 #include "osl/stat/ratio.h"
 #include "osl/enter_king/enterKing.h"
+#include <boost/foreach.hpp>
 #include <stdexcept>
 #include <iostream>
 #include <iomanip>
@@ -102,16 +103,16 @@ AlphaBeta2Tree(const AlphaBeta2Tree<EvalT>& src, AlphaBeta2Parallel<EvalT> *)
     SearchState2(src), SearchTimer(src), AlphaBeta2Common<EvalT>(src), 
     node_count(0), shared(src.shared), shared_root(src.shared_root)
 {
-  for (size_t i=0; i<pv.size(); ++i)
-    pv[i].clear();
+  BOOST_FOREACH(PVVector& p, pv)
+    p.clear();
 }
 
 template <class EvalT>
 osl::search::AlphaBeta2Tree<EvalT>::
 ~AlphaBeta2Tree()
 {
-  for (size_t i=0; i<generators.size(); ++i)
-    dealloc(generators[i]);
+  BOOST_FOREACH(MoveGenerator *p, generators)
+    dealloc(p);
 #ifdef OSL_SMP
   if (shared && shared.use_count() == 1)
     NonBlockDelete::reset(shared);
@@ -509,10 +510,9 @@ AlphaBeta2Tree<EvalT>::nextMove()
 	&& (curLimit() >= 300)) {
       MoveVector killer_moves;	// TODO: 効率化
       getKillerMoves(killer_moves);
-      for (MoveVector::const_iterator p=killer_moves.begin(); 
-	   p!=killer_moves.end(); ++p) {
+      BOOST_FOREACH(Move move, killer_moves) {
 	assert(this->killers[this->curDepth()].size() < this->killers[this->curDepth()].capacity());
-	this->killers[this->curDepth()].push_back(*p);
+	this->killers[this->curDepth()].push_back(move);
       }
       std::reverse(this->killers[this->curDepth()].begin(), this->killers[this->curDepth()].end());
     }
@@ -1306,8 +1306,8 @@ showPV(std::ostream& os, int result, Move m, char stable_char) const
   os << stable_char;
   os << " " << std::setfill(' ') << std::setw(5) 
      << static_cast<int>(result*200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN))) << " ";
-  for (size_t i=0; i<pv[0].size(); ++i) {
-    os << record::csa::show(pv[0][i]);
+  BOOST_FOREACH(Move m, pv[0]) {
+    os << record::csa::show(m);
   }
   os << std::endl;
 #ifndef MINIMAL
@@ -1635,12 +1635,12 @@ computeBestMoveIteratively(int limit, const int step,
     {
       MoveVector moves;
       move_generator::LegalMoves::generate(this->state(), moves);
-      for (size_t i=0; i<moves.size(); ++i) {
-	HashKey key = this->currentHash().newHashWithMove(moves[i]);
+      BOOST_FOREACH(Move move, moves) {
+	HashKey key = this->currentHash().newHashWithMove(move);
 	const SimpleHashRecord *record = this->table->find(key);
 	if (! record || record->lowerLimit() < SearchTable::HistorySpecialDepth)
 	  continue;
-	std::cerr << "prebound value " << record::csa::show(moves[i])
+	std::cerr << "prebound value " << record::csa::show(move)
 		  << " " << record->lowerBound() << " " << record->upperBound() << "\n";
       }
     }
@@ -2038,10 +2038,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	if (this->table->verboseLevel() > 1)
 	  std::cerr << "  root threatmate " << threatmate_move << "\n";
       }
-      for (size_t i=0; i<PieceStand::order.size(); ++i) 
+      BOOST_FOREACH(Ptype ptype, PieceStand::order)
       {
 	this->testStop();
-	const Ptype ptype = PieceStand::order[i];
 	if (! this->state().hasPieceOnStand(P, ptype))
 	  continue;
 	NumEffectState state(this->state().emulateHandPiece(P, alt(P), ptype));

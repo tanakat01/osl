@@ -7,6 +7,7 @@
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/stl/hash_map.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 
 #if (__GNUC__ < 3 || (__GNUC__ ==3 && __GNUC_MINOR__ < 4) ) && defined(USE_GPL_POOL_ALLOCATOR)
@@ -219,10 +220,9 @@ printMatches(const HashKey& key) const
   Table::const_iterator p=table->find(key);
   if (p == table->end())
     return;
-  const list_t& l = p->second;
-  for (list_t::const_iterator q=l.begin(); q!=l.end(); ++q)
+  BOOST_FOREACH(int q, p->second)
   {
-    std::cerr << *q << " ";
+    std::cerr << q << " ";
   }
   std::cerr << "\n";
 }

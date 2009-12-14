@@ -7,17 +7,13 @@
 #include "osl/move_action/noEffectFilter.h"
 #include "osl/move_action/notKingOpenFilter.h"
 #include "osl/move_action/concept.h"
+#include "osl/move_action/store.h"
+#include "osl/container/moveVector.h"
 #include "osl/effect/liberty8.h"
 #include "osl/move.h"
-// EscapeMoves<NumEffectState, StoreMoveAction> 以外の組み合わせで使うときは
-// generateEscapeMoves.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)
 
 namespace osl
 {
-  namespace container
-  {    
-    class MoveVector;
-  }
   namespace move_generator
   {
     /**
@@ -159,14 +155,14 @@ namespace osl
        * @param piece 逃げる駒
        * @param last_move - 前の手
        */
-      static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,Move last_move,Action& action);
+      static void generateMoves(const NumEffectState& state,Piece piece,Move last_move,Action& action);
       /**
        */
-      static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,const Piece attackerPiece,Action& action);
+      static void generateMoves(const NumEffectState& state,Piece piece,const Piece attackerPiece,Action& action);
       /**
        * last_move以前からで利きを逃れる
        */
-      static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,Action& action);
+      static void generateMoves(const NumEffectState& state,Piece piece,Action& action);
     };
 
     template <Player P>
@@ -177,10 +173,33 @@ namespace osl
       {
 	Escape<P,Action>::generateMoves(state, piece, a);
       }
+      static void generate(const NumEffectState& state, Piece piece, MoveVector& out)
+      {
+	move_action::Store store(out);
+	Escape<P,move_action::Store>::generateMoves(state, piece, store);
+      }
       template <class Action>
       static void generateCheap(const NumEffectState& state, Piece piece, Action& a)
       {
 	Escape<P,Action,true>::generateMoves(state, piece, a);
+      }
+      static void generateCheap(const NumEffectState& state, Piece piece, MoveVector& out)
+      {
+	move_action::Store store(out);
+	Escape<P,move_action::Store,true>::generateMoves(state, piece, store);
+      }
+
+      template <size_t Capacity>
+      static void generateKingEscape(const NumEffectState& state, FixedCapacityVector<Move,Capacity>& out)
+      {
+	move_action::Store store(out);
+	Escape<P,move_action::Store>::generateKingEscape(state, store);
+      }
+      template <size_t Capacity>
+      static void generateCheapKingEscape(const NumEffectState& state, FixedCapacityVector<Move,Capacity>& out)
+      {
+	move_action::Store store(out);
+	Escape<P,move_action::Store,true>::generateKingEscape(state, store);
       }
     };
     struct GenerateEscapeOfTurn

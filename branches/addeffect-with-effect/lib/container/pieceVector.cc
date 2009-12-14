@@ -1,5 +1,6 @@
 #include "osl/container/pieceVector.h"
 #include "osl/eval/pieceEval.h"
+#include <boost/foreach.hpp>
 #include <algorithm>
 #include <iostream>
 
@@ -39,8 +40,8 @@ void osl::container::PieceVector::sortByPtype()
 std::ostream& osl::container::operator<<(std::ostream& os,PieceVector const& pv)
 {
   os << "PieceVector";
-  for(size_t i=0; i<pv.size(); i++) {
-    os << " " << pv[i];
+  BOOST_FOREACH(Piece p, pv) {
+    os << " " << p;
   }
   return os << std::endl;
 }

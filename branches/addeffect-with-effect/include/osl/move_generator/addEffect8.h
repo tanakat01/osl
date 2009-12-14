@@ -1,9 +1,10 @@
-#ifndef _MOVE_GENERATOR_ADD_EFFECT8_H
-#define _MOVE_GENERATOR_ADD_EFFECT8_H
+#ifndef OSL_MOVE_GENERATOR_ADD_EFFECT8_H
+#define OSL_MOVE_GENERATOR_ADD_EFFECT8_H
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/state/numEffectState.h"
 #include "osl/move_action/store.h"
+#include "osl/container/moveVector.h"
 #include "osl/misc/loki.h"
 
 namespace osl
@@ -56,6 +57,11 @@ namespace osl
        */
       template<class Action>
       static void generate(const NumEffectState& state,Action& action);
+      static void generate(const NumEffectState& state, MoveVector& out)
+      {
+	move_action::Store store(out);
+	generate(state, store);
+      }
       /**
        * 大駒のdrop以外
        */
@@ -84,7 +90,7 @@ namespace osl
     };
   }
 }
-#endif /* _MOVE_GENERATOR_ADD_EFFECT8_H */
+#endif /* OSL_MOVE_GENERATOR_ADD_EFFECT8_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

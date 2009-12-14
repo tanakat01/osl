@@ -27,6 +27,9 @@
 #include <boost/shared_ptr.hpp>
 
 using namespace boost::lambda;
+namespace bp = boost::program_options;
+bp::variables_map vm;
+
 typedef std::vector<osl::record::opening::WMove> WMoveContainer;
 
 osl::Player the_player = osl::BLACK;
@@ -117,7 +120,12 @@ void doMain(const std::string& file_name)
                                   boost::shared_ptr<osl::record::Characters>(
                                             new osl::record::KIFCharacters())
                                   );
+  if (vm.count("verbose"))
+    std::cout << boost::format("Opening... %s\n ") % file_name;
   osl::record::opening::WeightedBook book(file_name.c_str());
+
+  if (vm.count("verbose"))
+    std::cout << boost::format("Total states: %d\n") % book.getTotalState();
   bool states[book.getTotalState()]; // mark states that have been visited.
   memset(states, 0, sizeof(bool) * book.getTotalState());
   boost::progress_display progress(book.getTotalState());
@@ -128,6 +136,9 @@ void doMain(const std::string& file_name)
 
   typedef std::pair<int, int> state_depth_t;
   osl::stl::vector<state_depth_t> stateToVisit;
+
+  if (vm.count("verbose"))
+    std::cout << boost::format("Start index: %d\n)") % book.getStartState();
   stateToVisit.push_back(state_depth_t(book.getStartState(), 1)); // root is 1
   // depth-1手目からdepth手目のstate。depth手目はまだ指されていない（これか
   // らdepth手目）
@@ -139,6 +150,8 @@ void doMain(const std::string& file_name)
   while (!stateToVisit.empty())
   {
     const state_depth_t state_depth = stateToVisit.back();
+    if (vm.count("verbose"))
+      std::cout << boost::format("Visiting... %d\n") % state_depth.first;
     const int stateIndex = state_depth.first;
     const int depth      = state_depth.second;
     stateToVisit.pop_back();
@@ -152,6 +165,8 @@ void doMain(const std::string& file_name)
       ++state_count;
 
     WMoveContainer moves = book.getMoves(stateIndex);
+    if (vm.count("verbose"))
+      std::cout << boost::format("  #moves... %d\n") % moves.size();
     
     // 自分（the_player）の手番では、良い手のみ指す
     // 相手はどんな手を指してくるか分からない
@@ -284,8 +299,6 @@ int main(int argc, char **argv)
   size_t csa_move_index;
   std::string csa_file_name;
 
-  namespace bp = boost::program_options;
-  bp::variables_map vm;
   bp::options_description command_line_options;
   command_line_options.add_options()
     ("player,p", bp::value<std::string>(&player_str)->default_value("black"),
@@ -311,6 +324,7 @@ int main(int argc, char **argv)
      "a csa file name. See if a state in the game exists in the book or not.")
     ("quick", bp::value<bool>(&is_quick)->default_value(false),
      "skip quiescence search.")
+    ("verbose,v", "output verbose messages.")
     ("help,h", "show this help message.");
   bp::positional_options_description p;
   p.add("input-file", 1);

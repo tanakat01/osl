@@ -1,7 +1,7 @@
 /* quiescenceGenerator.h
  */
-#ifndef QUIESCENCEGENERATOR_H
-#define QUIESCENCEGENERATOR_H
+#ifndef OSL_QUIESCENCEGENERATOR_H
+#define OSL_QUIESCENCEGENERATOR_H
 
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/move_generator/addEffect_.h"
@@ -15,6 +15,7 @@
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/position8.h"
+#include <boost/foreach.hpp>
 
 namespace osl
 {
@@ -133,12 +134,10 @@ inline
 void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, Position target, MoveVector& moves)
 {
-  using namespace move_action;
-  Store store(moves);
-  move_generator::Capture<P>::generateShouldPromote(state, target, store);
+  move_generator::Capture<P>::generateShouldPromote(state, target, moves);
 #ifndef NDEBUG
-  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
-    assert(! ShouldPromoteCut::canIgnoreMove<P>(*p));
+  BOOST_FOREACH(Move m, moves)
+    assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
 #endif
 }
 
@@ -149,14 +148,11 @@ void osl::search::QuiescenceGenerator<P>::
 promote(const NumEffectState& state, MoveVector& moves)
 {
   assert(moves.empty());
-  using namespace move_action;
-  Store store(moves);
-  move_generator::Promote<P,Store>
-    ::template generateMovesPtype<PTYPE>(state, store);
+  move_generator::Promote<P>::template generatePtype<PTYPE>(state, moves);
   return;
 }
 
-#endif /* QUIESCENCEGENERATOR_H */
+#endif /* OSL_QUIESCENCEGENERATOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

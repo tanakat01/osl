@@ -143,17 +143,17 @@ void osl::search::SearchState2Core::makePV(PVVector& parent, Move m, PVVector& p
   parent.push_back(pv.begin(), pv.end());
 #ifdef DEBUG_PV
   NumEffectState s = state();
-  for (size_t i=0; i<parent.size(); ++i) {
-    if (! parent[i].isPass() && ! s.isValidMove(parent[i])) {
-      std::cerr << "best move error " << parent[i] << " " << i << "\n";
+  BOOST_FOREACH(Move p, parent) {
+    if (! p.isPass() && ! s.isValidMove(p)) {
+      std::cerr << "best move error " << p << " " << i << "\n";
       std::cerr << state();
-      for (size_t j=0; j<parent.size(); ++j)
-	std::cerr << parent[j] << " ";
+      BOOST_FOREACH(Move q, parent)
+	std::cerr << q << " ";
       std::cerr << "\n";
       ::abort();
       break;
     }
-    ApplyMoveOfTurn::doMove(s, parent[i]);
+    ApplyMoveOfTurn::doMove(s, p);
   }
 #endif
 }

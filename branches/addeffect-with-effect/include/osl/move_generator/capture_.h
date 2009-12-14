@@ -1,12 +1,12 @@
-/* generateCaptureMoves.h
+/* capture_.h
  */
-#ifndef _GENERATECAPTUREMOVES_H
-#define _GENERATECAPTUREMOVES_H
+#ifndef OSL_MOVE_GENERATOR_CAPTURE_H
+#define OSL_MOVE_GENERATOR_CAPTURE_H
 
 #include "osl/state/numEffectState.h"
 #include "osl/move_action/concept.h"
-// CaptureMoves<NumEffectState, StoreMoveAction> 以外の組み合わせで使うときは
-// generateCaptureMoves.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)
+#include "osl/move_action/store.h"
+#include "osl/container/moveVector.h"
 
 namespace osl
 {
@@ -26,9 +26,21 @@ namespace osl
       template<class Action>
       static void generate(const NumEffectState& state,Position target,
 			   Action& action);
+      static void generate(const NumEffectState& state,Position target,
+			   MoveVector& out)
+      {
+	move_action::Store store(out);
+	generate(state, target, store);
+      }
       template<class Action>
       static void generateShouldPromote(const NumEffectState& state,Position target,
 					Action& action);
+      static void generateShouldPromote(const NumEffectState& state,Position target,
+					MoveVector& out)
+      {
+	move_action::Store store(out);
+	generateShouldPromote(state, target, store);
+      }
       /**
        * @param target 取る駒の位置 (can be empty)
        * @param piece  この駒以外で取る
@@ -53,6 +65,12 @@ namespace osl
 	else
 	  Capture<WHITE>::generate(state,target,action);
       }
+      static void generate(Player p, const NumEffectState& state,Position target,
+			   MoveVector& out)
+      {
+	move_action::Store store(out);
+	generate(p, state, target, store);
+      }
       template<class Action>
       static void escapeByCapture(Player p, const NumEffectState& state,Position target,
 				  Piece piece,Action& action)
@@ -68,7 +86,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _GENERATECAPTUREMOVES_H */
+#endif /* OSL_MOVE_GENERATOR_CAPTURE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

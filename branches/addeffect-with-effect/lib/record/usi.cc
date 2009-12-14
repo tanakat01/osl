@@ -4,7 +4,8 @@
 #include "osl/record/psn.h"
 #include "osl/state/simpleState.h"
 #include "osl/apply_move/applyMove.h"
-#include "boost/algorithm/string/replace.hpp"
+#include <boost/algorithm/string/replace.hpp>
+#include <boost/foreach.hpp>
 #include <iostream>
 #include <sstream>
 #include <cctype>
@@ -83,8 +84,8 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state)
 {
   vector<Move> moves;
   parse(line, state, moves);
-  for (size_t i=0; i<moves.size(); ++i) {
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+  BOOST_FOREACH(Move move, moves) {
+    ApplyMoveOfTurn::doMove(state, move);
   }
 }
 
@@ -108,17 +109,17 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
     is >> word;
     if (word != "-") {
       int prefix = 0;
-      for (size_t i=0; i<word.size(); ++i) {
-	if (isalpha(word[i])) {
-	  PtypeO ptypeo = charToPtypeO(word[i]);
+      BOOST_FOREACH(char c, word) {
+	if (isalpha(c)) {
+	  PtypeO ptypeo = charToPtypeO(c);
 	  for (int j=0; j<std::max(1, prefix); ++j)
 	    state.setPiece(getOwner(ptypeo), Position::STAND(), getPtype(ptypeo));
 	  prefix = 0;
 	}
 	else {
-	  if (!isdigit(word[i]))
+	  if (!isdigit(c))
             throw ParseError(word);
-	  prefix = (word[i] - '0') + prefix*10;
+	  prefix = (c - '0') + prefix*10;
           if (prefix == 0)
             throw ParseError(word);
 	}

@@ -1,5 +1,6 @@
 #include "osl/misc/base64.h"
-#include <vector>
+#include "osl/stl/vector.h"
+#include <boost/foreach.hpp>
 
 std::string osl::misc::
 base64Encode(boost::dynamic_bitset<> src)
@@ -19,7 +20,7 @@ base64Encode(boost::dynamic_bitset<> src)
   assert(src.size()%6 == 0);
   assert(src.size()/6 > 0);
 
-  std::vector<char> dst(src.size()/6, 0);
+  vector<char> dst(src.size()/6, 0);
   const boost::dynamic_bitset<> mask(src.size(), 63ul);
   for (size_t i=0; i<dst.size(); ++i)
   {
@@ -72,19 +73,18 @@ base64Decode(std::string src)
   const size_t dst_size = src.size()*6;
   const size_t redundant = dst_size%8;
   boost::dynamic_bitset<> dst(dst_size, 0ul);
-  for (std::string::const_iterator c=src.begin();
-       c != src.end(); ++c)
+  BOOST_FOREACH(char c, src)
   {
     unsigned long tmp = 0;
-    if (48 <= *c && *c <= 48+9)       // 0..9
-      tmp = *c -48+52;
-    else if (65 <= *c && *c <= 65+25) // A..Z
-      tmp = *c - 65;
-    else if (97 <= *c && *c <= 97+25) // a..z
-      tmp = *c -97+26;
-    else if (*c == '-')
+    if (48 <= c && c <= 48+9)       // 0..9
+      tmp = c -48+52;
+    else if (65 <= c && c <= 65+25) // A..Z
+      tmp = c - 65;
+    else if (97 <= c && c <= 97+25) // a..z
+      tmp = c -97+26;
+    else if (c == '-')
       tmp = 62;
-    else if (*c == '_')
+    else if (c == '_')
       tmp = 63;
     else
     {

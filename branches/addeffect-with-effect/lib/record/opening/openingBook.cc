@@ -4,6 +4,7 @@
 #include "osl/apply_move/applyMove.h"
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_int.hpp>
+#include <boost/foreach.hpp>
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>
@@ -204,11 +205,11 @@ WeightedBook::validate()
     stateToCheck.pop_back();
     osl::SimpleState state = getBoard(index);
     osl::vector<osl::record::opening::WMove> moves = getMoves(index);
-    for (size_t i = 0; i < moves.size(); i++)
+    BOOST_FOREACH(WMove move, moves)
     {
       osl::SimpleState newState(state);
-      osl::ApplyMoveOfTurn::doMove(newState, moves[i].getMove());
-      const int nextIndex = moves[i].getStateIndex();
+      osl::ApplyMoveOfTurn::doMove(newState, move.getMove());
+      const int nextIndex = move.getStateIndex();
 
       osl::SimpleState stateInFile = getBoard(nextIndex);
       assert(newState == stateInFile);
@@ -257,11 +258,9 @@ WeightedBook::getStateIndex(const SimpleState& state_to_look_for,
       const bool zero_include = turn == player ? false : true;
       moves = getMoves(stateIndex, zero_include);
     }
-
-    for (WMoveContainer::const_iterator each = moves.begin();
-         each != moves.end(); ++each)
+    BOOST_FOREACH(WMove move, moves)
     {
-      const int nextIndex = each->getStateIndex();
+      const int nextIndex = move.getStateIndex();
       if (! states[nextIndex])
       {
         const CompactBoard state = getCompactBoard(nextIndex);
@@ -283,13 +282,12 @@ int osl::record::opening::
 WeightedBook::getStateIndex(const osl::vector<osl::Move>& moves)
 {
   int state_index = getStartState();
-  osl::vector<osl::Move>::const_iterator each = moves.begin();
-  for (; each != moves.end(); ++each)
+  BOOST_FOREACH(Move move, moves)
   {
     const WMoveContainer wmoves = getMoves(state_index);
     WMoveContainer::const_iterator it = wmoves.begin();
     for (; it != wmoves.end(); ++it)
-      if (it->getMove() == *each) break;
+      if (it->getMove() == move) break;
     if (it != wmoves.end())
     {
       state_index = it->getStateIndex(); // next state to visit
@@ -321,10 +319,9 @@ WeightedBook::getParents(const int target_state_index)
     states[stateIndex] = true;
 
     const WMoveContainer moves = getMoves(stateIndex);
-    for (WMoveContainer::const_iterator each = moves.begin();
-         each != moves.end(); ++each)
+    BOOST_FOREACH(WMove move, moves)
     {
-      const int nextIndex = each->getStateIndex();
+      const int nextIndex = move.getStateIndex();
 
       if (nextIndex == target_state_index)
         ret.push_back(stateIndex);

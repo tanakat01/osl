@@ -6,7 +6,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/boardTable.h"
 #include "osl/container/pieceVector.h"
-
+#include <boost/foreach.hpp>
 namespace osl
 {
   namespace effect_util
@@ -19,11 +19,10 @@ namespace osl
 		       Position target, Player attack)
       {
 	int result=0;
-	for (PieceVector::const_iterator p=direct_pieces.begin();
-	     p!=direct_pieces.end(); ++p)
+	BOOST_FOREACH(Piece p, direct_pieces)
 	{
-	  const Position from = p->position();
-	  int num = p->number();
+	  const Position from = p.position();
+	  int num = p.number();
 	  const Direction long_d=Board_Table.getLongDirection<BLACK>(Offset32(target,from));
 	  if(!isLong(long_d)) continue; // unpromoted Knightを除いておくのとどちらが得か?
 	  Direction d=longToShort(long_d);

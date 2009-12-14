@@ -11,7 +11,7 @@
 #include "osl/container/moveStack.h"
 #include "osl/sennichite.h"
 #include "osl/misc/ctime.h"
-
+#include <boost/foreach.hpp>
 #include <iostream>
 
 osl::game_playing::
@@ -159,11 +159,10 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
   if (show_move_with_comment && ! selected.moves.empty())
   {
     os << ",'* " << selected.value;
-    for (vector<Move>::const_iterator p=selected.moves.begin(); 
-	 p!=selected.moves.end(); ++p)
+    BOOST_FOREACH(Move move, selected.moves)
     {
       os << " ";
-      os << record::csa::show(*p, reserved);
+      os << record::csa::show(move, reserved);
     }    
   }
   os << std::endl << std::flush;

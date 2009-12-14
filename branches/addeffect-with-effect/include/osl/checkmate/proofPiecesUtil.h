@@ -1,10 +1,11 @@
 /* proofPiecesUtil.h
  */
-#ifndef _PROOFPIECESUTIL_H
-#define _PROOFPIECESUTIL_H
+#ifndef OSL_PROOFPIECESUTIL_H
+#define OSL_PROOFPIECESUTIL_H
 
 #include "osl/pieceStand.h"
 #include "osl/state/simpleState.h"
+#include <boost/foreach.hpp>
 
 namespace osl
 {
@@ -25,9 +26,8 @@ namespace osl
 				const PieceStand max, PieceStand& out)
       {
 	const Player opponent = alt(player);
-	for (unsigned int i=0; i<PieceStand::order.size(); ++i)
+	BOOST_FOREACH(Ptype ptype, PieceStand::order)
 	{
-	  const Ptype ptype = PieceStand::order[i];
 	  if (! state.hasPieceOnStand(opponent, ptype))
 	  {
 	    const int diff = max.get(ptype) - out.get(ptype);
@@ -41,7 +41,7 @@ namespace osl
   } // namespace checkmate
 } // osl
 
-#endif /* _PROOFPIECESUTIL_H */
+#endif /* OSL_PROOFPIECESUTIL_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

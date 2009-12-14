@@ -2,6 +2,7 @@
  */
 #include "osl/annotate/analysesResult.h"
 #include "osl/misc/carray.h"
+#include <boost/foreach.hpp>
 
 bool osl::annotate::operator==(const AnalysesResult& l, const AnalysesResult& r)
 {
@@ -50,15 +51,15 @@ std::ostream& osl::annotate::operator<<(std::ostream& os, const AnalysesResult& 
   if (! shared.threatmate_if_more_pieces.hand_ptype.empty()) 
   {
     os << "hand ";
-    for (size_t i=0; i<shared.threatmate_if_more_pieces.hand_ptype.size(); ++i)
-      os << shared.threatmate_if_more_pieces.hand_ptype[i] << " ";
+    BOOST_FOREACH(Ptype ptype, shared.threatmate_if_more_pieces.hand_ptype)
+      os << ptype << " ";
     os << " ";
   }
   if (! shared.threatmate_if_more_pieces.board_ptype.empty()) 
   {
     os << "board ";
-    for (size_t i=0; i<shared.threatmate_if_more_pieces.board_ptype.size(); ++i)
-      os << shared.threatmate_if_more_pieces.board_ptype[i] << " ";
+    BOOST_FOREACH(Piece piece, shared.threatmate_if_more_pieces.board_ptype)
+      os << piece << " ";
     os << " ";
   }
   return os;
