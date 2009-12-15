@@ -204,7 +204,8 @@ struct osl::checkmate::DualDfpn::Shared
 
 struct osl::checkmate::DualDfpn::Local
 {
-  CArray<Dfpn,2> dfpn, dfpn_small;
+  CArray<Dfpn,2> dfpn;
+  CArray<DfpnSmall,2> dfpn_small;
 #ifndef DFPN_SHARE_TABLE
   CArray<DfpnTable,2> table;
 #endif

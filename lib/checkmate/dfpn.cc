@@ -392,12 +392,15 @@ struct osl::checkmate::Dfpn::Tree
   : public misc::Align16New
 #endif
 {
-  Node node[MaxDepth];
   NumEffectState state;
-  int depth;
+  Node *node;
+  int depth, max_depth;
+protected:
   Tree() : state(SimpleState(HIRATE))
   {
   }
+public:
+  virtual ~Tree();
   bool inCheck(Player P) const
   {
     return state.inCheck(P);
@@ -507,6 +510,35 @@ struct osl::checkmate::Dfpn::Tree
   };
 #endif
 };
+
+osl::checkmate::Dfpn::Tree::~Tree()
+{
+}
+
+namespace osl
+{
+  namespace checkmate
+  {
+    struct DfpnTreeLarge : public Dfpn::Tree
+    {
+      Dfpn::Node array[Dfpn::MaxDepth];
+      DfpnTreeLarge()
+      {
+	node = array;
+	max_depth = Dfpn::MaxDepth;
+      }
+    };
+    struct DfpnTreeSmall : public Dfpn::Tree
+    {
+      Dfpn::Node array[Dfpn::MaxDepth/4];
+      DfpnTreeSmall()
+      {
+	node = array;
+	max_depth = Dfpn::MaxDepth/4;
+      }
+    };
+  }
+}
 
 /* ------------------------------------------------------------------------- */
 
@@ -1063,8 +1095,9 @@ struct osl::checkmate::Dfpn::CallDefense
 /* ------------------------------------------------------------------------- */
 
 
-osl::checkmate::Dfpn::Dfpn()
-  : table(0), tree(new Tree), path_table(new DfpnPathTable), parallel_shared(0),
+osl::checkmate::Dfpn::Dfpn(bool small)
+  : table(0), tree(small ? (Tree*)new DfpnTreeSmall : (Tree*)new DfpnTreeLarge), 
+    path_table(new DfpnPathTable), parallel_shared(0),
     thread_id(-1), blocking_verify(true)
 {
 }
@@ -1436,11 +1469,11 @@ Dfpn::attack()
     return;
   }
 #endif
-  if (tree->depth + 2 >= MaxDepth) {
+  if (tree->depth + 2 >= tree->max_depth) {
     std::cerr << "throw " << thread_id << "\n";
     throw DepthLimitReached();
   }
-  assert(tree->depth + 2 < MaxDepth);
+  assert(tree->depth + 2 < tree->max_depth);
   record = table->probe<P>(node.hash_key, node.white_stand);
   assert(record.stands[BLACK] == node.hash_key.blackStand());
   assert(record.stands[WHITE] == node.white_stand);
@@ -2363,8 +2396,7 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   const size_t node_count_org = node_count++;
 
-  assert(tree->depth + 2 < MaxDepth);
-  if (tree->depth + 2 >= MaxDepth) {
+  if (tree->depth + 2 >= tree->max_depth) {
     std::cerr << "throw " << thread_id << "\n";
     throw DepthLimitReached();
   }
