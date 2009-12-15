@@ -95,7 +95,9 @@ namespace osl
     class Dfpn : boost::noncopyable
     {
     public:
-#ifdef MINIMAL
+#if (OSL_WORDSIZE == 32)
+      enum { MaxDepth = 256 };
+#elif defined MINIMAL
       enum { MaxDepth = 256 };
 #else
       enum { MaxDepth = 512 };
@@ -105,9 +107,11 @@ namespace osl
       typedef DfpnTable table_t;
     private:
       DfpnTable *table;
+    public:
       struct NodeBase;
       struct Node;
       struct Tree;
+    private:
       boost::scoped_ptr<Tree> tree;
       boost::scoped_ptr<DfpnPathTable> path_table;
       size_t node_count;
@@ -116,7 +120,7 @@ namespace osl
       int thread_id;
       bool blocking_verify;
     public:
-      Dfpn();
+      explicit Dfpn(bool small=false);
       ~Dfpn();
       void setTable(DfpnTable *new_table) { table = new_table; }
       void setIllegal(const HashKey& key, PieceStand white);
@@ -195,6 +199,13 @@ namespace osl
       void findDagSource();
     };
 
+    class DfpnSmall : public Dfpn
+    {
+    public:
+      DfpnSmall() : Dfpn(true)
+      {
+      }
+    };
   }
 }
 

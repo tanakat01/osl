@@ -105,7 +105,7 @@ void KisenTest::testResult(){
 
 void KisenTest::testGetIpxFileName() {
   KisenFile kisenFile(filename);
-  CPPUNIT_ASSERT_EQUAL(std::string(ipxFilename), kisenFile.getIpxFileName());
+  CPPUNIT_ASSERT_EQUAL(std::string(ipxFilename), kisenFile.ipxFileName());
 }
 
 
