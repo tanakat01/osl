@@ -97,22 +97,12 @@ struct osl::rating::
   }
 };
 
-std::string osl::rating::
-BradleyTerry::makeIpx(const std::string& kisen_filename) 
-{
-  std::string result = kisen_filename;
-  size_t p = result.find(".kif");
-  assert(p != result.npos);
-  result.replace(p, 4, ".ipx");
-  return result;
-}
-
 size_t osl::rating::
 BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, std::valarray<long double>& denominator) const
 {
   assert(wins.size() == features.featureSize());
   KisenFile kisen_file(kisen_filename.c_str());
-  KisenIpxFile ipx(makeIpx(kisen_filename));
+  KisenIpxFile ipx(KisenFile::ipxFileName(kisen_filename));
   size_t skip = 0;
   for (size_t i=first; i<last; i++) {
     if ((i % 4000) == 0)

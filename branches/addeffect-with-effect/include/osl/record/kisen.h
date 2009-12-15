@@ -50,7 +50,8 @@ namespace osl
       const NumEffectState getInitialState() const{ return NumEffectState(initialState); }
       const vector<Move> getMoves(size_t index);
       const std::string& getFileName() const { return fileName; }
-      std::string getIpxFileName() const;
+      const std::string ipxFileName() const { return ipxFileName(fileName); }
+      static const std::string ipxFileName(const std::string&);
     };
     /**
      * 「.ipx」という拡張子を持つ棋泉形式ファイル.

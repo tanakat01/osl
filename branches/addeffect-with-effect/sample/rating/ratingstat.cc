@@ -457,7 +457,7 @@ int main(int argc, char **argv)
 
   if (kisen_filename) {
     KisenFile kisen_file(kisen_filename);
-    KisenIpxFile ipx(osl::rating::BradleyTerry::makeIpx(kisen_filename));
+    KisenIpxFile ipx(kisen_file.ipxFileName());
     size_t skip = 0;
     for (size_t i=0; i<num_kisen; i++) {
       if (ipx.getRating(i, BLACK) < min_rating 
