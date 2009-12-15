@@ -153,7 +153,7 @@ struct osl::checkmate::DualDfpn::Shared
   CArray<LightMutex,max_oracle_list_size> proof_by_oracle_mutex;
 #endif
 #ifdef OSL_DFPN_SMP
-  CArray<boost::scoped_ptr<DfpnParallel>,2> parallel_search;
+  boost::scoped_ptr<DfpnParallel> parallel_search;
 #endif
   typedef slist<PathEncoding> disproof_list_t;
   typedef hash_map<HashKey, disproof_list_t> disproof_table_t;
@@ -204,8 +204,8 @@ struct osl::checkmate::DualDfpn::Shared
 
 struct osl::checkmate::DualDfpn::Local
 {
-  CArray<Dfpn,2> dfpn;
-  CArray<DfpnSmall,2> dfpn_small;
+  Dfpn dfpn;
+  DfpnSmall dfpn_small;
 #ifndef DFPN_SHARE_TABLE
   CArray<DfpnTable,2> table;
 #endif
@@ -235,48 +235,37 @@ osl::checkmate::
 DualDfpn::DualDfpn(uint64_t /*limit*/)
   : shared(new Shared), local(new Local)
 {
-#ifdef DFPN_SHARE_TABLE
-  local->dfpn[BLACK].setTable(&(shared->table[BLACK]));
-  local->dfpn[WHITE].setTable(&(shared->table[WHITE]));
-#else
-  local->dfpn[BLACK].setTable(&(local->table[BLACK]));
-  local->dfpn[WHITE].setTable(&(local->table[WHITE]));
-#endif
-  local->dfpn_small[BLACK].setTable(&(local->table_small[BLACK]));
-  local->dfpn_small[WHITE].setTable(&(local->table_small[WHITE]));
-
-  updateBlockingVerify();
 }
 
 osl::checkmate::
 DualDfpn::DualDfpn(const DualDfpn& src)
   : shared(src.shared), local(new Local)
 {
-#ifdef DFPN_SHARE_TABLE
-  local->dfpn[BLACK].setTable(&(shared->table[BLACK]));
-  local->dfpn[WHITE].setTable(&(shared->table[WHITE]));
-#else
-  local->dfpn[BLACK].setTable(&(local->table[BLACK]));
-  local->dfpn[WHITE].setTable(&(local->table[WHITE]));
-#endif
-  local->dfpn_small[BLACK].setTable(&(local->table_small[BLACK]));
-  local->dfpn_small[WHITE].setTable(&(local->table_small[WHITE]));
-
-  updateBlockingVerify();
-}
-
-void osl::checkmate::
-DualDfpn::updateBlockingVerify()
-{
-  local->dfpn[BLACK].setBlockingVerify(shared->blocking_verify[BLACK]);
-  local->dfpn[WHITE].setBlockingVerify(shared->blocking_verify[WHITE]);
-  local->dfpn_small[BLACK].setBlockingVerify(shared->blocking_verify[BLACK]);
-  local->dfpn_small[WHITE].setBlockingVerify(shared->blocking_verify[WHITE]);
 }
 
 osl::checkmate::
 DualDfpn::~DualDfpn()
 {
+}
+
+osl::checkmate::Dfpn& osl::checkmate::
+DualDfpn::prepareDfpn(Player attack)
+{
+#ifdef DFPN_SHARE_TABLE
+  local->dfpn.setTable(&(shared->table[attack]));
+#else
+  local->dfpn.setTable(&(local->table[attack]));
+#endif
+  local->dfpn.setBlockingVerify(shared->blocking_verify[attack]);
+  return local->dfpn;
+}
+
+osl::checkmate::Dfpn& osl::checkmate::
+DualDfpn::prepareDfpnSmall(Player attack)
+{
+  local->dfpn_small.setTable(&(local->table_small[attack]));
+  local->dfpn_small.setBlockingVerify(shared->blocking_verify[attack]);
+  return local->dfpn_small;
 }
 
 void osl::checkmate::
@@ -323,7 +312,7 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
 {
   assert(state.getTurn() == P);
   // oracle
-  Dfpn& dfpn = local->dfpn[P];
+  Dfpn& dfpn = prepareDfpn(P);
   const OraclePool::List l = shared->pool[P].probe(state);
   const PieceStand attack_stand = (P==BLACK) ? key.blackStand() : PieceStand(WHITE, state);
   int num_tried = 0;
@@ -375,7 +364,7 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
     if (local->table_small[P].totalSize() >= local_table_growth_limit) {
       local->table_small[P].clear();
     }
-    Dfpn& dfpn_small = local->dfpn_small[P];
+    Dfpn& dfpn_small = prepareDfpnSmall(P);
     const ProofDisproof pdp = dfpn_small.hasCheckmateMove(state, key, path, node_limit, best_move, last_move);
     const size_t count = dfpn_small.nodeCount();
     local->local_node_count += count;
@@ -446,17 +435,17 @@ DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state,
 #ifdef OSL_SMP
     SCOPED_LOCK(lk,shared->mutex);
 #endif
-    if (! shared->parallel_search[P]) {
-      shared->parallel_search[P].reset(new DfpnParallel(std::min(OslConfig::numCPUs(), 8)));
+    if (! shared->parallel_search)
+      shared->parallel_search.reset(new DfpnParallel(std::min(OslConfig::numCPUs(), 8)));
 #ifdef DFPN_SHARE_TABLE
-      shared->parallel_search[P]->setTable(&(shared->table[P]));
+    shared->parallel_search->setTable(&(shared->table[P]));
 #else
-      shared->parallel_search[P]->setTable(&(local->table[P]));
+    shared->parallel_search->setTable(&(local->table[P]));
 #endif
-    }
-    pdp = shared->parallel_search[P]->hasCheckmateMove
+
+    pdp = shared->parallel_search->hasCheckmateMove
       (state, key, path, node_limit, best_move, proof_pieces, last_move);
-    count = shared->parallel_search[P]->nodeCount();
+    count = shared->parallel_search->nodeCount();
   }
   shared->addMainNodeCount(count);
   if (pdp.isCheckmateSuccess())
@@ -492,7 +481,7 @@ DualDfpn::isLosingState(int node_limit, NumEffectState& state,
 			Move last_move)
 {
   assert(state.getTurn() == P);
-  Dfpn& dfpn = local->dfpn[alt(P)];
+  Dfpn& dfpn = prepareDfpn(alt(P));
   const ProofDisproof pdp = dfpn.hasEscapeMove(state, key, path, node_limit, last_move);
   const size_t count = dfpn.nodeCount();
   local->local_node_count += count;
@@ -517,7 +506,7 @@ DualDfpn::writeRootHistory(const RepetitionCounter& counter,
 			   const SimpleState& state, Player attack)
 {
   // TODO: 局面表をクリアしてしまうと忘れられる => DualDfpn 内で記憶した方が良い
-  Dfpn& dfpn = local->dfpn[attack];
+  Dfpn& dfpn = prepareDfpn(attack);
   PieceStand white_stand(WHITE, state);
   for (int i=0; i<counter.checkCount(attack); ++i)
   {
@@ -540,8 +529,6 @@ DualDfpn::setRootPlayer(Player root)
 {
   shared->blocking_verify[root] = true;
   shared->blocking_verify[alt(root)] = true; // TODO: set false when issues around proof pieces are corrected
-
-  updateBlockingVerify();
 }
 
 void osl::checkmate::
@@ -550,9 +537,9 @@ DualDfpn::setVerbose(int /*level*/)
 }
 
 int osl::checkmate::
-DualDfpn::distance(Player attack, const HashKey& key) const
+DualDfpn::distance(Player attack, const HashKey& key)
 {
-  return local->dfpn[attack].distance(key);
+  return prepareDfpn(attack).distance(key);
 }
 
 size_t osl::checkmate::

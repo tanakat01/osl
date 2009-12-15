@@ -23,6 +23,7 @@ namespace osl
   class RepetitionCounter;
   namespace checkmate
   {
+    class Dfpn;
     class DfpnTable;
     /** 一般用詰み探索: 先手後手の詰みを別々に管理 */
     class DualDfpn
@@ -75,7 +76,7 @@ namespace osl
 
       // debug
       void setVerbose(int level=1);
-      int distance(Player attack, const HashKey& key) const;
+      int distance(Player attack, const HashKey& key);
       size_t mainNodeCount() const;
       size_t totalNodeCount() const;
       void writeRootHistory(const RepetitionCounter& counter,
@@ -83,7 +84,8 @@ namespace osl
 			    const SimpleState& state, Player attack);
       const DfpnTable& table(Player) const;
     private:
-      void updateBlockingVerify();
+      Dfpn& prepareDfpn(Player attack);
+      Dfpn& prepareDfpnSmall(Player attack);
     };
   }
   using checkmate::DualDfpn;

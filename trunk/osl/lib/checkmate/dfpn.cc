@@ -130,11 +130,12 @@ namespace osl
 
     struct DfpnPathRecord
     {
+      static const int MaxDistance = 1024*128;
       bool visiting;
       /** distance from root */
       int distance;
       SimpleTwinList twin_list;
-      DfpnPathRecord() : visiting(false), distance(Dfpn::MaxDepth)
+      DfpnPathRecord() : visiting(false), distance(MaxDistance)
       {
       }
     };
@@ -166,7 +167,7 @@ namespace osl
 	iterator ret = end();
 	for (iterator p=begin(); p!=end(); ++p) {
 	  if (p->first == black) {
-	    assert(p->second.distance != Dfpn::MaxDepth);
+	    assert(p->second.distance != DfpnPathRecord::MaxDistance);
 	    ret = p;
 	    if (loop || p->second.visiting) break;
 	  } 
@@ -198,7 +199,7 @@ namespace osl
 	}
 	push_front(std::make_pair(black, DfpnPathRecord()));
 	DfpnPathRecord *record = &(begin()->second);
-	assert(record->distance == Dfpn::MaxDepth);
+	assert(record->distance == DfpnPathRecord::MaxDistance);
 	record->distance = depth;
 	return record;
       }

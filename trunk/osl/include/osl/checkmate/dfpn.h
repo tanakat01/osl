@@ -95,7 +95,9 @@ namespace osl
     class Dfpn : boost::noncopyable
     {
     public:
-#ifdef MINIMAL
+#if (OSL_WORDSIZE == 32)
+      enum { MaxDepth = 256 };
+#elif defined MINIMAL
       enum { MaxDepth = 256 };
 #else
       enum { MaxDepth = 512 };
