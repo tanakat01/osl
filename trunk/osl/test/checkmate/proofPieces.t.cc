@@ -112,7 +112,7 @@ void ProofPiecesTest::testAttack()
   Move check_move = Move::INVALID();
   const PathEncoding path(BLACK);
   const bool win = checker.isWinningState<BLACK>
-    (10, state, HashKey(state), path, check_move);
+    (100, state, HashKey(state), path, check_move);
   CPPUNIT_ASSERT_EQUAL(true, win);
   // +23{TO,NK} -21OU +22KI
   const DfpnTable& table = checker.table(BLACK);

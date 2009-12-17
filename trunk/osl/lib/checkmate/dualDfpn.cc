@@ -205,7 +205,6 @@ struct osl::checkmate::DualDfpn::Shared
 struct osl::checkmate::DualDfpn::Local
 {
   Dfpn dfpn;
-  DfpnSmall dfpn_small;
 #ifndef DFPN_SHARE_TABLE
   CArray<DfpnTable,2> table;
 #endif
@@ -263,9 +262,9 @@ DualDfpn::prepareDfpn(Player attack)
 osl::checkmate::Dfpn& osl::checkmate::
 DualDfpn::prepareDfpnSmall(Player attack)
 {
-  local->dfpn_small.setTable(&(local->table_small[attack]));
-  local->dfpn_small.setBlockingVerify(shared->blocking_verify[attack]);
-  return local->dfpn_small;
+  local->dfpn.setTable(&(local->table_small[attack]));
+  local->dfpn.setBlockingVerify(shared->blocking_verify[attack]);
+  return local->dfpn;
 }
 
 void osl::checkmate::
