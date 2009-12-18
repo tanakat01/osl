@@ -19,6 +19,9 @@
 typedef osl::NumEffectState state_t;
 
 class EffectTest : public CppUnit::TestFixture 
+#if OSL_WORDSIZE == 32
+		 , public osl::misc::Align16New
+#endif
 {
   CPPUNIT_TEST_SUITE( EffectTest );
   CPPUNIT_TEST(testMove);
