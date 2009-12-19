@@ -1942,7 +1942,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       if (! m.isDrop() && m.ptype() != KING
 	  && move_classifier::KingOpenMove<P>::isMember(this->state(), m.ptype(), m.from(), m.to()))
 	continue;
-
+      if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	  ::isMember(this->state(), m))
+        continue;
       raw_moves[i].setLogProbAtMost(limit);
       moves.push_back(raw_moves[i]);
     }
