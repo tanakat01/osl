@@ -1,0 +1,90 @@
+/* oslConfig.h
+ */
+#ifndef OSL_OSLCONFIG_H
+#define OSL_OSLCONFIG_H
+
+#include <stdexcept>
+#include <string>
+
+// for helgrind or drd
+// #define OSL_USE_RACE_DETECTOR
+
+#ifdef OSL_USE_RACE_DETECTOR
+#  ifndef OSL_NO_SSE
+#    define OSL_NO_SSE 1
+#  endif
+#endif
+
+namespace osl
+{
+  /** osl の実行環境に関する指定 */
+  struct OslConfig
+  {
+    static const int MaxThreads=16;
+    /** compile時に指定されたディレクトリを返す. 実行時の指定は環境変数で */
+    static const std::string& home();
+    static const char * home_c_str();
+    static const std::string gpsusiConf();
+
+    /** テストケースのデータ */
+    static const std::string test();
+    static const char *testFile(const std::string& filename);
+    static const char *testCsaFile(const std::string& filename);
+
+    /** 標準の定跡ファイルを返す
+     * @param filename specify to use non-standard file
+     * (absolute path, or home()/data/filename otherwise)
+     */
+    static const char *openingBook(const std::string& filenamme="");
+
+    static void setVerbose(bool verbose);
+    static bool verbose();
+
+    static void showOslHome();
+    static void setNumCPUs(int ncpu);
+    static int numCPUs();
+
+    static bool usiMode();
+    static void setUsiMode(bool enable=true);
+    static bool usiModeInSilent();
+    static void setUsiSilent(bool silent=true);
+
+    static size_t residentMemoryUse();
+    static size_t memoryUseLimit() { return memory_use_limit; }
+    static void setMemoryUseLimit(size_t limit) { memory_use_limit = limit; }
+    static double memoryUseRatio() 
+    {
+      return residentMemoryUse() * 1.0 / memoryUseLimit();
+    }
+    static bool isMemoryLimitEffective() 
+    {
+      return memory_use_limit != memory_use_limit_system_max
+	&& residentMemoryUse() > 0;
+    }
+    /** @return standard deviation of normal distribution */
+    static unsigned int evalRandom() { return eval_random; }
+    static void setEvalRandom(unsigned int sigma) { eval_random = sigma; }
+  private:
+    static const std::string makeHome();
+    static const std::string makeTest();
+    static bool isGoodDir(const std::string&);
+    static void trySetDir(std::string&, const std::string&);
+    static void showOslHome(const std::string&);
+    static size_t memory_use_limit;
+    static const size_t memory_use_limit_system_max;
+    static unsigned int eval_random;
+  };
+
+  struct NoMoreMemory : std::runtime_error
+  {
+    NoMoreMemory() : std::runtime_error("memory exhausted")
+    {
+    }
+  };
+}
+
+#endif /* OSL_OSLCONFIG_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
