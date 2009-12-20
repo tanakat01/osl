@@ -17,9 +17,9 @@ namespace osl
     class CheckHashRecord;
     class DfpnTable;
     /**
-     * �ͤޤǤμ���������.
-     * �;����롼������ǡ�̵�̹�ʤɤ�ޤޤ�뤿��
-     * �ʹ֤δ��ФȰ��פ���Ȥϸ¤�ʤ���
+     * 詰までの手数を数える.
+     * 詰将棋ルーチン次第で，無駄合なども含まれるため
+     * 人間の感覚と一致するとは限らない．
      */
     class ProofTreeDepthDfpn
     {

@@ -2,8 +2,7 @@
  */
 #ifndef GAME_PLAYING_CSASTOPWATCH_H
 #define GAME_PLAYING_CSASTOPWATCH_H
-
-#include <sys/time.h>
+#include "osl/misc/milliSeconds.h"
 
 namespace osl
 {
@@ -11,21 +10,15 @@ namespace osl
   {
     class CsaStopwatch
     {
-      timeval start;
+      MilliSeconds start;
     public:
-      CsaStopwatch()
+      CsaStopwatch() : start(MilliSeconds::now())
       {
-	gettimeofday(&start, 0);
       }
       int read() {
-	timeval current;
-	gettimeofday(&current, 0);
-	int ret = current.tv_sec - start.tv_sec;
-	if (current.tv_usec < start.tv_usec) 
-	  --ret;
-	if (ret == 0) 
-	  ret = 1;
-	return ret;
+	double elapsed = start.elapsedSeconds();
+	int ret = (int)floor(elapsed);
+	return std::max(1, ret);
       }
     };
   } // namespace game_playing

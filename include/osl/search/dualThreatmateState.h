@@ -20,7 +20,7 @@ namespace osl
 	return king_status[king];
       }
     public:
-      /** XXX: QuiescenceRecord �ؤεͤ���ߤΤ��� */
+      /** XXX: QuiescenceRecord への詰め込みのため */
       mutable SendOffPosition::SendOff8 sendoffs;
       struct Flags {
 	bool is_king_in_check:4;

@@ -1,8 +1,11 @@
 #ifndef _OSL_CONFIG_H
 #define _OSL_CONFIG_H
 
-#include <stdint.h>
+#include "osl/misc/cstdint.h"
 #include <boost/static_assert.hpp>
+#ifndef _WIN32
+#  include <stdint.h>
+#endif
 
 #if ((defined __FreeBSD__) || (defined __CYGWIN32__) || (defined _WIN32))
 #  define __WORDSIZE 32
@@ -34,6 +37,17 @@ BOOST_STATIC_ASSERT(__WORDSIZE);
 #  define USE_TBB_ATOMIC 1
 #endif
 
-// #define OSL_NO_SSE 1
+#ifdef _MSC_VER
+#pragma warning( disable : 4099 )
+#pragma warning( disable : 4146 )
+#pragma warning( disable : 4244 )
+#pragma warning( disable : 4267 )
+#pragma warning( disable : 4661 )
+#pragma warning( disable : 4800 )
+#pragma warning( disable : 4805 )
+#pragma warning( disable : 4906 )
+#pragma warning( disable : 4996 )
+#define OSL_NO_SSE 1
+#endif
 
 #endif /* _OSL_CONFIG_H */

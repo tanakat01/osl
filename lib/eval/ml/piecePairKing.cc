@@ -3,8 +3,9 @@
 #include "osl/eval/ml/piecePairKing.h"
 #include "osl/eval/ml/weights.h"
 #include "osl/misc/fixedCapacityVector.h"
+#include "osl/misc/cstdint.h"
 
-osl::CArray<int16_t, 1488375> osl::eval::ml::PiecePairKing::table;
+osl::CArray<osl::int16_t, 1488375> osl::eval::ml::PiecePairKing::table;
 
 void osl::eval::ml::
 PiecePairKing::setUp(const Weights &weights)

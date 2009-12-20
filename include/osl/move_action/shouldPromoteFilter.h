@@ -9,7 +9,7 @@
 namespace osl
 {
   /**
-   * Èô¼Ö³ÑÊâ¤ÎÉÔÀ®¤òÀ¸À®¤·¤Ê¤¤
+   * é£›è»Šè§’æ­©ã®ä¸æˆã‚’ç”Ÿæˆã—ãªã„
    * @see osl::search::ShouldPromoteCut
    */
   namespace move_action

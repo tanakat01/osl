@@ -43,3 +43,9 @@ lib/third_party/$(GTEST)/Makefile: lib/third_party/$(GTEST)/configure
 	cd lib/third_party/$(GTEST); env CXX=$(CXX) ./configure 
 lib/third_party/$(PROTOBUF)/Makefile: lib/third_party/$(PROTOBUF)/configure
 	cd lib/third_party/$(PROTOBUF); env CXX=$(CXX) ./configure 
+
+add-utf-8-bom:
+	find . \( -name "*.h" -o -name "*.tcc" -o -name "*.cc" \) -exec nkf -w8 --overwrite {} \;
+
+remove-utf-8-bom:
+	find . \( -name "*.h" -o -name "*.tcc" -o -name "*.cc" \) -exec nkf -w --overwrite {} \;

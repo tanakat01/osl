@@ -123,7 +123,7 @@ void run(const std::string& filename)
       ApplyMoveOfTurn::doMove(state, moves[i]);	
 
       if (search_info.size() > i && ! search_info[i].moves.empty()) {
-	ss << "*ÆÉ¶Ú " << search_info[i].value << " ";
+	ss << "*èª­ç­‹ " << search_info[i].value << " ";
 	NumEffectState copy(state);
 	for (size_t j=0; j<search_info[i].moves.size(); ++j) {
 	  const Move move = search_info[i].moves[j];

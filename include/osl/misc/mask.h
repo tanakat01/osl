@@ -1,8 +1,8 @@
 #ifndef _MASK_H
 #define _MASK_H
 #include "osl/misc/bitOp.h"
+#include "osl/misc/cstdint.h"
 #include "osl/config.h"
-#include <stdint.h>
 #include <cassert>
 #include <iosfwd>
 

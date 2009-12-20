@@ -1,6 +1,7 @@
 #ifndef MISC_BITOP_H
 #define MISC_BITOP_H
 
+#include "osl/config.h"
 #include <cassert>
 namespace osl
 {
@@ -26,10 +27,16 @@ namespace osl
       int ret;
       __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
       return ret;
-#  else
+#  elif defined __GNUC__
       return __builtin_ctzl(mask);
+#  else
+      for (int i=0;i<32;i++)
+	if (mask & (1<<i))
+	  return i;
 #  endif
 #endif
+      assert(0);
+      return -1;
     }
   };
   
@@ -70,10 +77,16 @@ namespace osl
       int ret;
       __asm__("bsrl %1,%0" : "=r"(ret) : "r"(mask));
       return ret;
-#  else
+#  elif __GNUC__
       return __builtin_clzl(mask);
+#  else
+      for (int i=31; i>=0; --i)
+	if (mask & (1<<i))
+	  return i;
 #  endif
 #endif
+      assert(0);
+      return -1;
     }
   };
   

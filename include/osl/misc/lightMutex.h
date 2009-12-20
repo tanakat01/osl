@@ -14,7 +14,7 @@ namespace osl
 {
   namespace misc
   {
-#ifdef OSL_USE_RACE_DETECTOR
+#if defined OSL_USE_RACE_DETECTOR || defined _MSC_VER
     typedef boost::mutex LightMutex;
     typedef boost::mutex LightMutexChar;
 #else
@@ -60,16 +60,22 @@ namespace osl
       bool tryLock(){
 	if(lock!=0) return false;
 	int dummy;
+#ifdef __GNUC__
 	asm __volatile__(" movl $1,%0" "\n\t"
 			 " xchgl (%1),%0" "\n\t"
 			 : "=&q"(dummy)
 			 : "q"(&lock)
 			 : "cc");
+#else
+#  error "not supported"
+#endif
 	return dummy==0;
       }
       bool waitLock(int counter){
 	for(int i=0;i<counter;i++){
+#ifdef __GNUC__
 	  asm __volatile__(" pause" "\n\t");
+#endif
 	  if(lock==0)
 	    return true;
 	}
@@ -105,8 +111,6 @@ namespace osl
 	}
       }
     };
-#endif
-
 
     class LightMutexChar : boost::noncopyable {
       volatile char lock;
@@ -116,16 +120,22 @@ namespace osl
       bool tryLock(){
 	if(lock!=0) return false;
 	char dummy;
+#ifdef __GNUC__
 	asm __volatile__(" movb $1,%0" "\n\t"
 			 " xchgb (%1),%0" "\n\t"
 			 : "=&q"(dummy)
 			 : "q"(&lock)
 			 : "cc");
+#else
+#  error "not supported"
+#endif
 	return dummy==0;
       }
       bool waitLock(int counter){
 	for(int i=0;i<counter;i++){
+#ifdef __GNUC__
 	  asm __volatile__(" pause" "\n\t");
+#endif
 	  if(lock==0)
 	    return true;
 	}
@@ -135,6 +145,7 @@ namespace osl
 	lock=0;
       }
     };
+#endif
 
 #ifdef PROFILE_MUTEX
 #  define SCOPED_LOCK(lock,m) \

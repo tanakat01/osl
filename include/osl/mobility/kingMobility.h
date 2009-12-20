@@ -8,8 +8,8 @@
 #include "osl/oslConfig.h"
 #include <cassert>
 
-#ifndef OSL_NO_SSE
 #ifndef OSL_USE_SSE
+#if !(defined _MSC_VER) && ! defined OSL_NO_SSE
 #define OSL_USE_SSE 1
 #endif
 #endif
@@ -28,7 +28,11 @@ namespace osl
 #if OSL_USE_SSE
 	v2di v2;
 #endif
-      } v __attribute__((aligned(16)));
+      } v
+#ifdef __GNUC__
+      __attribute__((aligned(16)))
+#endif
+	;
     public:
       KingMobility() {
 	assert(reinterpret_cast<size_t>(this) % 16 == 0);
