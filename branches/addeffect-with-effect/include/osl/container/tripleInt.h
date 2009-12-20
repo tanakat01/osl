@@ -4,6 +4,7 @@
 #define EVAL_CONTAINER_TRIPLE_INT_H
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
+#include "osl/misc/cstdint.h"
 #include "osl/oslConfig.h"
 #include <iosfwd>
 
@@ -13,6 +14,7 @@
 #  define __builtin_ia32_psubd128 _mm_sub_epi32
 #  define __builtin_ia32_paddd128 _mm_add_epi32
 #endif
+
 #ifndef OSL_NO_SSE
 #if (defined __x86_64) || (defined i386)
 #  ifndef OSL_USE_SSE
@@ -27,7 +29,10 @@ namespace osl
 {
   namespace container
   {
-#ifdef __INTEL_COMPILER
+#ifndef OSL_USE_SSE
+    typedef CArray<int32_t,4> v4si;
+    typedef CArray<int64_t,2> v2di;
+#elif defined __INTEL_COMPILER
     typedef __v4si v4si;
     typedef __v2di v2di;
 #else
@@ -40,7 +45,11 @@ namespace osl
 	CArray<int,4> iv;
 	v4si v4;
 	v2di v2;
-      } v __attribute__((aligned(16)));
+      } v
+#ifdef __GNUC__
+      __attribute__((aligned(16)))
+#endif
+	;
       TripleInt(){
 #if OSL_USE_SSE
 	assert(reinterpret_cast<size_t>(this) % 16 == 0);
@@ -59,8 +68,10 @@ namespace osl
 #if OSL_USE_SSE
 	assert(reinterpret_cast<size_t>(this) % 16 == 0);
 	v.v4 = (v4si){a, b, c, 0};	
-#else
+#elif __GNUC__
 	v.iv = (CArray<int,4>){{a, b, c, 0}};
+#else
+	v.iv[0] = a, v.iv[1] = b, v.iv[2] = c;
 #endif
       }
       void clear()

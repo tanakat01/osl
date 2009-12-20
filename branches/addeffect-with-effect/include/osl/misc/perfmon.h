@@ -1,11 +1,13 @@
 #ifndef MISC_PERFMON_H
 #define MISC_PERFMON_H
-#if defined(i386) || defined(__x86_64)
+#if defined(i386) || defined(__x86_64) || defined(_MSC_VER)
 #  define HAVE_TSC 1
 #endif
-#include <sys/time.h>
-#ifndef HAVE_TSC
+#ifndef _MSC_VER
+# include <sys/time.h>
+# ifndef HAVE_TSC
 #  include <sys/resource.h>
+# endif
 #endif
 #include <iosfwd>
 #include <string>
@@ -25,11 +27,15 @@ namespace osl
       void restart()
       {
 #ifdef HAVE_TSC
+#  ifndef _MSC_VER
 	unsigned int ax,dx;
 	asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx): :"eax","edx");
 	start_time =
 	  (static_cast<unsigned long long>(dx)<<32)
 	  + static_cast<unsigned long long>(ax);
+#  else
+	start_time = 0;
+#  endif
 #else
 #ifdef NDEBUG
 	getrusage(RUSAGE_SELF, &start_time);
@@ -44,12 +50,16 @@ namespace osl
       }
       unsigned long long stop(){
 #ifdef HAVE_TSC
+#  ifndef _MSC_VER
 	unsigned int ax,dx;
 	asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx): :"eax","edx");
 	const unsigned long long end_time
 	  = ((static_cast<unsigned long long>(dx)<<32)
 	     + static_cast<unsigned long long>(ax));
 	return (end_time - PerfMon::start_time);
+#  else
+	return 0;
+#  endif
 #else
 	rusage end_time;
 #ifdef NDEBUG
@@ -81,22 +91,30 @@ namespace osl
       void start()
       {
 #ifdef HAVE_TSC
+#  ifndef _MSC_VER
 	unsigned int ax,dx;
 	asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx): :"eax","edx");
 	start_time =
 	  (static_cast<unsigned long long>(dx)<<32)
 	  + static_cast<unsigned long long>(ax);
+#  else
+	start_time = 0;
+#  endif
 #endif
 	counter++;
       }
       void stop(){
 #ifdef HAVE_TSC
+#  ifndef _MSC_VER
 	unsigned int ax,dx;
 	asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx): :"eax","edx");
 	const unsigned long long end_time
 	  = ((static_cast<unsigned long long>(dx)<<32)
 	     + static_cast<unsigned long long>(ax));
 	sum_time+=end_time - start_time;
+#  else
+	sum_time = 0;
+#  endif
 #endif
       }
       ~TSC()
@@ -138,6 +156,7 @@ namespace osl
       }
       ~CounterPair();
     };
+#ifndef _MSC_VER
     class MeasureTimeLock
     {
       timeval start;
@@ -156,6 +175,7 @@ namespace osl
 
       ~MeasureTimeLock();
     };
+#endif
   } // namespace misc
 } // namespace osl
 

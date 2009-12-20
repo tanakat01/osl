@@ -1,6 +1,7 @@
 #include "osl/misc/ncores.h"
 #include "osl/oslConfig.h"
 #include <cassert>
+#include <algorithm>
 #include <iostream>
 
 #if defined(__linux)

@@ -45,11 +45,19 @@ namespace osl
     public:
       static const bool hasPawnMask=true;
     protected:
-      CArray<Piece,Position::SIZE> board __attribute__((aligned(16)));
+      CArray<Piece,Position::SIZE> board
+#ifdef __GNUC__
+      __attribute__((aligned(16)))
+#endif
+	;
       /**
        * 全てのpieceが登録されている
        */
-      CArray<Piece,Piece::SIZE> pieces __attribute__((aligned(16)));
+      CArray<Piece,Piece::SIZE> pieces
+#ifdef __GNUC__
+      __attribute__((aligned(16)))
+#endif
+	;
       CArray<PieceMask,2> stand_mask;
       CArray<BitXmask,2> pawnMask;
       CArray<CArray<char,PTYPE_SIZE-PTYPE_BASIC_MIN>,2> stand_count;

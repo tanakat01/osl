@@ -142,7 +142,7 @@ namespace osl
 #ifdef OSL_USE_RACE_DETECTOR
 	SCOPED_LOCK(lk,shared_timer->mutex);
 #endif
-	const int nps = shared_timer->nps;
+	const double nps = shared_timer->nps;
 	const double left 
 	  = (shared_timer->start_time + shared_timer->assigned.max - now).toSeconds();
 	return std::max(0, static_cast<int>(nps * left));
