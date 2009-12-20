@@ -1,3 +1,4 @@
+#if 0
 #ifndef _MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H
 #define _MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H
 #include "osl/misc/loki.h"
@@ -185,3 +186,4 @@ namespace osl
 // ;;; mode:c++
 // ;;; c-basic-offset:2
 // ;;; End:
+#endif

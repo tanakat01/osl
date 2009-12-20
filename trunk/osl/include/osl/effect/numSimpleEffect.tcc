@@ -3,8 +3,6 @@
 
 #include "osl/effect/numSimpleEffect.h"
 #include "osl/effect_util/pin.h"
-#include "osl/effect_action/checkMultiple.h"
-#include "osl/effect_action/getPiece.h"
 #include "osl/checkmate/king8Info.h"
 #include "osl/pieceTable.h"
 #include "osl/record/csa.h"
