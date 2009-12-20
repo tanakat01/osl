@@ -1,7 +1,8 @@
-#ifndef _CSA_TIME_H
-#define _CSA_TIME_H
+#ifndef OSL_CSA_TIME_H
+#define OSL_CSA_TIME_H
 #include "osl/misc/milliSeconds.h"
 #include <string>
+#include <cmath>
 
 namespace osl
 {
@@ -43,7 +44,7 @@ namespace osl
   };
 } // namespace game_playing
 } // namespace osl
-#endif //_CSA_TIME
+#endif // OSL_CSA_TIME
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
