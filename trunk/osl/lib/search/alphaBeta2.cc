@@ -1259,8 +1259,8 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 #ifndef GPSONE
   const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
   if (OslConfig::usiMode() && !this->root_ignore_moves)
-    UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
-			static_cast<int>(result*scale), 
+    UsiReporter::showPV(root_limit/200, this->recorder.allNodeCount(),
+			this->elapsed(), static_cast<int>(result*scale), 
 			m, &*pv[0].begin(), &*pv[0].end());
 #endif
   if (this->table->isVerbose()) {
