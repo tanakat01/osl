@@ -2,8 +2,8 @@
 USE_TCMALLOC = 0
 # intel threading building blocks の scalable_allocatorを使う場合 (別途libtbbmalloc.soのインストールが必要)
 USE_TBB_SCALABLE_ALLOCATOR = 1
-# (obsolete) GPL_POOL_ALLOCATOR を使う場合
-USE_GPL_POOL_ALLOCATOR = 1
+# use boost::fast_pool_allocator
+USE_BOOST_POOL_ALLOCATOR = 1
 
 # (allocate 以外の) TBBのコンテナ等を利用する
 USE_TBB = 0
