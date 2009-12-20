@@ -11,8 +11,8 @@
 #include "osl/apply_move/applyMove.h"
 #include <boost/foreach.hpp>
 /**
- * ¿¼¤µ¤òµ­²±¤¹¤ë¥Æ¡¼¥Ö¥ë.
- * -1 ¤ÏÃµº÷Ãæ
+ * æ·±ã•ã‚’è¨˜æ†¶ã™ã‚‹ãƒ†ãƒ¼ãƒ–ãƒ«.
+ * -1 ã¯æ¢ç´¢ä¸­
  */
 struct osl::checkmate::ProofTreeDepthDfpn::Table
 {
@@ -187,7 +187,7 @@ ProofTreeDepthDfpn::andNode(const HashKey& key, Move& best_move, int height) con
   }
   table->store(key, -1, Move());
 
-  int result = 0;	// and node ¤Ç»Ø¼ê¤¬¤Ê¤¯¤ÆµÍ => Æ¨¤²¤é¤ì¤Ê¤¤
+  int result = 0;	// and node ã§æŒ‡æ‰‹ãŒãªãã¦è©° => é€ƒã’ã‚‰ã‚Œãªã„
   boost::scoped_ptr<Dfpn::DfpnMoveVector> moves(new Dfpn::DfpnMoveVector);
   if (table->state[height].getTurn() == BLACK)
     Dfpn::generateEscape<WHITE>(table->state[height], true, Position(), *moves);

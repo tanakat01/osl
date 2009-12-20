@@ -21,8 +21,11 @@
 #include <boost/thread/xtime.hpp>
 #include <exception>
 #include <iostream>
-#include <unistd.h>
 #include <cmath>
+#ifndef _MSC_VER
+#  include <unistd.h>
+#endif
+
 
 osl::game_playing::SpeculativeAllMoves::
 ResultVector::ResultVector()

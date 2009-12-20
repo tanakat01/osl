@@ -114,7 +114,7 @@ namespace osl
 
       void recordInvalidMoveInTable(const state::SimpleState&, 
 				    const MoveLogProb&, int limit) const;
-      void newCategory(const char */*name*/, int /*limit*/) const {}
+      void newCategory(const char * /*name*/, int /*limit*/) const {}
 
       /** 詰将棋無限ループ発見用 */
       void gotoCheckmateSearch(const state::SimpleState&, int) const {}

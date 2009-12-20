@@ -3,6 +3,7 @@
 #include "osl/rating/ratedMoveVector.h"
 #include <boost/foreach.hpp>
 #include <algorithm>
+#include <functional>
 #include <iostream>
 
 #ifndef MINIMAL

@@ -9,8 +9,6 @@
 #include "osl/misc/ctime.h"
 #include <boost/foreach.hpp>
 #include <iostream>
-#include <sys/time.h>
-#include <time.h>
 
 osl::game_playing::
 CsaLogger::CsaLogger(std::ostream& os)

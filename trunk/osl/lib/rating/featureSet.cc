@@ -1,6 +1,7 @@
 /* featureSet.cc
  */
 #include "osl/rating/featureSet.h"
+#include "osl/config.h"
 #include "osl/rating/group.h"
 #include "osl/rating/group/captureGroup.h"
 #include "osl/rating/group/escape.h"

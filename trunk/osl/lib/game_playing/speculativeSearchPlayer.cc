@@ -11,7 +11,9 @@
 #include "osl/misc/ctime.h"
 #include <iostream>
 #include <ctime>
-#include <unistd.h>
+#ifndef _MSC_VER
+# include <unistd.h>
+#endif
 
 
 osl::game_playing::SpeculativeSearchPlayer::

@@ -1,7 +1,7 @@
 #ifndef _CSA_TIME_H
 #define _CSA_TIME_H
+#include "osl/misc/milliSeconds.h"
 #include <string>
-#include <sys/time.h>
 
 namespace osl
 {
@@ -9,33 +9,29 @@ namespace osl
   {
   class CsaTime
   {
-    timeval start, opmove, mymove;
+    MilliSeconds start, opmove, mymove;
     long mytimeleft, optimeleft;
   public:
     explicit CsaTime(long timeleft) 
       : mytimeleft(timeleft), optimeleft(timeleft)
     {
-      gettimeofday(&start, 0);
-      mymove=opmove=start;
+      mymove = opmove = start = MilliSeconds::now();
     }
     CsaTime(long myTimeLeft, long opTimeLeft) 
       : mytimeleft(myTimeLeft), optimeleft(opTimeLeft)
     {
-      gettimeofday(&start, 0);
-      mymove=opmove=start;
+      mymove = opmove = start = MilliSeconds::now();
     }
     long makeOpMove() {
-      gettimeofday(&opmove, 0);
-      long ret = opmove.tv_sec - mymove.tv_sec;
-      if (opmove.tv_usec < mymove.tv_usec) { ret--; }
+      opmove = MilliSeconds::now();
+      long ret = (long)floor((opmove - mymove).toSeconds());
       if (ret == 0) { ret = 1; }
       optimeleft -= ret;
       return ret;
     }
     long makeMyMove() {
-      gettimeofday(&mymove, 0);
-      long ret = mymove.tv_sec - opmove.tv_sec;
-      if(mymove.tv_usec < opmove.tv_usec) { ret--; }
+      mymove = MilliSeconds::now();
+      long ret = (long)floor((mymove - opmove).toSeconds());
       if(ret == 0) { ret = 1; }
       mytimeleft -= ret;
       return ret;

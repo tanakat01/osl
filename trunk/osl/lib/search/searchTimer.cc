@@ -16,7 +16,7 @@ void osl::search::SearchTimer::throwStop()
   throw misc::NoMoreTime();
 }
 
-static uint64_t maximum_node_count = 0;
+static osl::uint64_t maximum_node_count = 0;
 static double maximum_memory_use_ratio = 0.0;
 void osl::search::
 SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)

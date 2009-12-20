@@ -5,6 +5,7 @@
 #include <iostream>
 #include <iomanip>
 
+#ifndef _MSC_VER
 void osl::misc::PerfMon::message(unsigned long long cycles,
 				 const char *message,long long int loop)
 {
@@ -54,7 +55,7 @@ osl::misc::MeasureTimeLock::~MeasureTimeLock ()
      << end.tv_sec << ":" << end.tv_usec
      << std::endl;
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
