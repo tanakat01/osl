@@ -26,7 +26,8 @@ UsiReporter::showPV(int depth, size_t node_count, double elapsed, int value, Mov
   if (ignore_silent)
     std::cerr << "info depth " << depth << " seldepth " << seldepth
 	      << " time " << static_cast<int>(elapsed*1000) << " score cp " << value
-	      << " nodes " << node_count << " nps " << node_count/elapsed 
+	      << " nodes " << node_count
+	      << " nps " << static_cast<int>(node_count/elapsed)
 	      << " pv " << record::usi::show(cur) << "\n";
   std::ostream& os = std::cout;
   os << "info depth " << depth << " seldepth " << seldepth
