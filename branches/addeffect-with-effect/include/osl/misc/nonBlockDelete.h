@@ -1,10 +1,14 @@
 /* nonBlockDelete.h
  */
-#ifndef _NONBLOCKDELETE_H
-#define _NONBLOCKDELETE_H
+#ifndef OSL_NONBLOCKDELETE_H
+#define OSL_NONBLOCKDELETE_H
 
 #include <boost/shared_ptr.hpp>
 #include <boost/utility.hpp>
+
+#ifdef USE_BOOST_POOL_ALLOCATOR
+#  define DISABLE_NON_BLOCK_DELETE
+#endif
 
 namespace osl
 {
@@ -62,7 +66,7 @@ namespace osl
   using misc::NonBlockDelete;
 }
 
-#endif /* _NONBLOCKDELETE_H */
+#endif /* OSL_NONBLOCKDELETE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -7,8 +7,7 @@ all : third-party
 	$(MAKE) -C test
 	$(MAKE) -C sample
 third-party: lib/third_party/$(GTEST)/Makefile lib/third_party/$(PROTOBUF)/Makefile
-ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
-else
+ifeq ($(USE_TCMALLOC),1)
 	$(MAKE) -C lib/third_party/$(TCMALLOC)
 endif
 	$(MAKE) -C lib/third_party/$(GTEST)
