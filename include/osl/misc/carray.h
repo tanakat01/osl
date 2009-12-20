@@ -3,6 +3,7 @@
 #ifndef _CARRAY_H
 #define _CARRAY_H
 #include "osl/player.h"
+#include "osl/config.h"
 #include <cstddef>
 #include <cassert>
 #include <algorithm>
@@ -58,7 +59,9 @@ namespace osl
       return result;
     }
   private:
+#ifndef _MSC_VER
     operator bool();		// not implemented
+#endif
   };
   template <class T> inline
   const CArrayIterator<T> operator+(const CArrayIterator<T>& iter, int diff) 

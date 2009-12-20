@@ -5,6 +5,7 @@
 #include "osl/state/simpleState.h"
 #include "osl/record/compactBoard.h"
 #include <fstream>
+#include <functional>
 
 namespace osl
 {

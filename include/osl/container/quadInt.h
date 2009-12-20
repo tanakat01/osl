@@ -14,6 +14,7 @@
 #  define __builtin_ia32_psubd128 _mm_sub_epi32
 #  define __builtin_ia32_paddd128 _mm_add_epi32
 #endif
+
 #ifndef OSL_NO_SSE
 #if (defined __x86_64) || (defined i386)
 #  ifndef OSL_USE_SSE

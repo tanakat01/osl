@@ -26,7 +26,11 @@ namespace osl
 	  restart = false;
 	  restart_key = HashKey();
 	}
-      } __attribute__ ((aligned (64)));
+      }
+#ifdef __GNUC__
+      __attribute__ ((aligned (64)))
+#endif
+	;
       volatile bool stop_all;
       CArray<ThreadData, 32> data;
       DfpnShared() : stop_all(false)

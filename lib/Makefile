@@ -67,7 +67,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	effect/numSimpleEffect.o \
 	effect/effectedNumTable.o \
 	effect/signatureEffect.o \
-	mobility/allMobility.o mobility/mobilityTable.o \
+	mobility/mobilityTable.o \
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
 	container/pieceVector.o container/ptypeOPositionVector.o \

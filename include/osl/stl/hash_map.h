@@ -7,8 +7,10 @@
 #include "osl/stl/pool_allocator.h"
 #if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
 #  include <tr1/unordered_map>
-#else
+#elif __GNUC__
 #  include <ext/hash_map>
+#else
+#  include <boost/unordered_map.hpp>
 #endif
 
 namespace osl
@@ -42,7 +44,7 @@ namespace osl
     struct hash : public std::tr1::hash<T>
     {
     };
-#else
+#elif defined __GNUC__
     template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
 	     class EqualKey=std::equal_to<Key> >
     struct hash_map
@@ -55,6 +57,30 @@ namespace osl
       hash_map(size_t s) : base_t(s)
       {
       }
+    };
+#else
+    template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
+	     class EqualKey=std::equal_to<Key> >
+    struct hash_map
+      : public boost::unordered_map<Key, Value, HashFun, EqualKey,
+				    pool_allocator<std::pair<const Key, Value> > >
+    {
+      typedef boost::unordered_map<Key, Value, HashFun, EqualKey,
+				   pool_allocator<std::pair<const Key, Value> > > base_t;
+      hash_map() {}
+      hash_map(size_t s) : base_t(s)
+      {
+      }
+      ~hash_map();
+    };
+    template<class Key, class Value, class HashFun, class EqualKey>
+    hash_map<Key,Value,HashFun,EqualKey>::~hash_map()
+    {
+    }
+
+    template <class T>
+    struct hash : public boost::hash<T>
+    {
     };
 #endif
   } // namespace stl

@@ -237,9 +237,8 @@ WeightedBook::getStateIndex(const SimpleState& state_to_look_for,
     return ret;
   }
 
-  bool states[getTotalState()]; // mark states that have been visited.
-  memset(states, 0, sizeof(bool) * getTotalState());
-  osl::stl::vector<int> stateToVisit;
+  vector<char> states(getTotalState(), false); // mark states that have been visited.
+  vector<int> stateToVisit;
   stateToVisit.push_back(getStartState());
 
   while (!stateToVisit.empty())
@@ -307,9 +306,8 @@ WeightedBook::getParents(const int target_state_index)
   if (getStartState() == target_state_index)
     return ret;
   
-  bool states[getTotalState()]; // mark states that have been visited.
-  memset(states, 0, sizeof(bool) * getTotalState());
-  osl::stl::vector<int> stateToVisit;
+  vector<char> states(getTotalState(), false); // mark states that have been visited.
+  vector<int> stateToVisit;
   stateToVisit.push_back(getStartState());
 
   while (!stateToVisit.empty())

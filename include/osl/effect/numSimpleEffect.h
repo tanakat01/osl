@@ -32,7 +32,11 @@ namespace osl
     class NumSimpleEffectTable
     {
     protected:
-      CArray<NumBitmapEffect, Position::SIZE> effects __attribute__((aligned(16)));
+      CArray<NumBitmapEffect, Position::SIZE> effects
+#ifdef __GNUC__
+      __attribute__((aligned(16)))
+#endif
+	;
       CArray<BoardMask,2> changed_effects; // each player
       /** set of pieces whose effect changed by previous move */
       NumBitmapEffect changed_effect_pieces; 

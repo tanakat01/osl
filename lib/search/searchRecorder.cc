@@ -9,7 +9,9 @@
 #include <fstream>
 #include <iostream>
 #include <cassert>
-#include <unistd.h>
+#ifndef _MSC_VER
+#  include <unistd.h>
+#endif
 
 #ifndef MINIMAL
 const char *checkmateFileName = "currentCheck.csa";

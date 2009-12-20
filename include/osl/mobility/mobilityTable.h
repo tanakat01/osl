@@ -15,7 +15,11 @@ namespace osl
     union V4 {
       unsigned int lv;
       CArray<unsigned char,4> uc;
-    }  __attribute__((aligned(4)));
+    }
+#ifdef __GNUC__
+  __attribute__((aligned(4)))
+#endif
+    ;
     /**
      * 駒毎に指定の方向の利きを持つ最後のPosition.
      * 自分の駒への利きも含む
@@ -47,7 +51,11 @@ namespace osl
      */
     class MobilityTable
     {
-      CArray<MobilityContent,8> table __attribute__((aligned(16)));
+      CArray<MobilityContent,8> table
+#ifdef __GNUC__
+      __attribute__((aligned(16)))
+#endif
+	;
     public:
       MobilityTable(){}
       MobilityTable(SimpleState const& state);

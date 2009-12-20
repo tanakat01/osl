@@ -1,6 +1,7 @@
 /* hashRandom.cc
  */
 #include "osl/hash/hashRandom.h"
+#include "osl/misc/milliSeconds.h"
 // #include <boost/random/normal_distribution.hpp>
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_01.hpp>
@@ -74,7 +75,7 @@ private:
 
 void osl::hash::HashRandom::setUp(double sigma)
 {
-  static boost::mt11213b mt_random(time(0));
+  static boost::mt11213b mt_random(MilliSeconds::now().value());
   static boost::uniform_01<boost::mt11213b> u0(mt_random);
   // boost::normal_distribution<> n(0, sigma);
   normal_distribution n(0, sigma);

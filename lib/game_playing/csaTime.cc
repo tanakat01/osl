@@ -7,20 +7,25 @@ const std::string osl::game_playing::CsaTime::
 getStart() const
 {
   std::string result(128,'\0');
-  int sec = start.tv_sec;
+  int sec = start.value()/1000;
+#ifdef _MSC_VER
+  _snprintf(&result[0], result.size(), "%d", sec);
+#else
   snprintf(&result[0], result.size(), "%d", sec);
+#endif
   return result;
 }
 
 const std::string osl::
 game_playing::CsaTime::curruntTime()
 {
-  timeval current;
-  gettimeofday(&current, 0);
-  
   std::string result(128,'\0');
-  int sec = current.tv_sec;
+  int sec = MilliSeconds::now().value()/1000;
+#ifdef _MSC_VER
+  _snprintf(&result[0], result.size(), "%d", sec);
+#else
   snprintf(&result[0], result.size(), "%d", sec);
+#endif
   return result;
 }
 

@@ -9,7 +9,11 @@ namespace osl
     union Byte8 {
       unsigned long long lv;
       CArray<unsigned char,8> uc;
-    }  __attribute__((aligned(8)));
+    }
+#ifdef __GNUC__
+    __attribute__((aligned(8)))
+#endif
+      ;
     /**
      * 盤面上の駒が「黒から見た」方向に長い利きをつけられている時に，
      * 利きをつけている駒の番号を得る
@@ -38,7 +42,11 @@ namespace osl
     };
     class EffectedNumTable
     {
-      CArray<EffectedNum,40> contents  __attribute__((aligned(16)));
+      CArray<EffectedNum,40> contents
+#ifdef __GNUC__
+      __attribute__((aligned(16)))
+#endif
+	;
     public:
       EffectedNumTable() { clear(); }
       EffectedNumTable(SimpleState const&);

@@ -1069,7 +1069,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   ++node_count;
 
   SimpleHashRecord record;
-  record.inCheck() = state().inCheck();
+  record.setInCheck(state().inCheck());
 
   DualThreatmateState threatmate;
   threatmate.updateInLock(P, &parent_threatmate, record.inCheck());
@@ -1601,7 +1601,7 @@ computeBestMoveIteratively(int limit, const int step,
 {
   this->setStartTime(MilliSeconds::now());
   this->setTimeAssign(assign);
-  if (this->table->isVerbose() > 2)
+  if (this->table->verboseLevel() > 2)
   {
     const time_t now = time(0);
     char ctime_buf[64];
@@ -1942,7 +1942,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       if (! m.isDrop() && m.ptype() != KING
 	  && move_classifier::KingOpenMove<P>::isMember(this->state(), m.ptype(), m.from(), m.to()))
 	continue;
-
+      if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	  ::isMember(this->state(), m))
+        continue;
       raw_moves[i].setLogProbAtMost(limit);
       moves.push_back(raw_moves[i]);
     }

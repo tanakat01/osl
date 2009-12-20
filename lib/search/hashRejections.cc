@@ -39,8 +39,8 @@ osl::search::
 HashRejections::~HashRejections()
 {
 }
+osl::search::HashRejections&
 osl::search::HashRejections::
-HashRejections& osl::search::HashRejections::
 operator=(const HashRejections& src)
 {
   if (this != &src) {
