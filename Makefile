@@ -2,7 +2,7 @@
 include makefile.conf
 ETAGS ?= etags
 
-all : third-party
+all : # third-party
 	$(MAKE) -C lib
 	$(MAKE) -C test
 	$(MAKE) -C sample
