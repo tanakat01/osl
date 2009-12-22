@@ -168,9 +168,9 @@ namespace osl
 			      king_relative_attack[1] +
 			      king_relative_defense[0] +
 			      king_relative_defense[1],
-			      max_progress-16), 0) / 16;
+			      max_progress-16), 0);
 	}
-	static int maxProgress() { return max_progress / 16; }
+	static int maxProgress() { return max_progress; }
 	template<Player P>
 	void updateSub(const NumEffectState &new_state, Move last_move);
 	void update(const NumEffectState &new_state, Move last_move){
@@ -200,7 +200,7 @@ namespace osl
 		       king_relative_attack[playerToIndex(alt(p))] +
 		       king_relative_defense[playerToIndex(p)],
 		       max_progress-16), 0)
-	    / 16 / maxProgress());
+	    / maxProgress());
 	}
 	// p == attack player, alt(p) == king owner
 	const Progress16 progressAttack(Player p) const
