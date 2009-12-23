@@ -38,7 +38,7 @@ namespace osl
     template <typename T1, typename T2>
     inline
     void construct(T1* ptr, const T2& value, 
-		   typename boost::enable_if<detail::BitCopyTraits<T1> >::type *dummy=0)
+		   typename boost::enable_if<detail::BitCopyTraits<T1> >::type * =0)
     {
       assert(ptr);
       *ptr = T1(value);
@@ -47,7 +47,7 @@ namespace osl
     template <typename T1, typename T2>
     inline
     void construct(T1* ptr, const T2& value, 
-		   typename boost::disable_if<detail::BitCopyTraits<T1> >::type *dummy=0)
+		   typename boost::disable_if<detail::BitCopyTraits<T1> >::type * =0)
     {
       assert(ptr);
       ::new(ptr) T1(value);
