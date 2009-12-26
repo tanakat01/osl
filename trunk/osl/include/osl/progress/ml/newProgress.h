@@ -22,6 +22,7 @@ namespace osl
       class NewProgress : private NewProgressData
       {
       private:
+	enum { ProgressScale = 2 };
 	static bool initialized_flag;
 	static CArray<int, Piece::SIZE> stand_weight;
 	static CArray<int, 1125> attack5x5_weight;
@@ -168,9 +169,9 @@ namespace osl
 			      king_relative_attack[1] +
 			      king_relative_defense[0] +
 			      king_relative_defense[1],
-			      max_progress-16), 0);
+			      max_progress-ProgressScale), 0) / ProgressScale;
 	}
-	static int maxProgress() { return max_progress; }
+	static int maxProgress() { return max_progress / ProgressScale; }
 	template<Player P>
 	void updateSub(const NumEffectState &new_state, Move last_move);
 	void update(const NumEffectState &new_state, Move last_move){
@@ -199,8 +200,8 @@ namespace osl
 		       defenses[playerToIndex(alt(p))] +
 		       king_relative_attack[playerToIndex(alt(p))] +
 		       king_relative_defense[playerToIndex(p)],
-		       max_progress-16), 0)
-	    / maxProgress());
+		       max_progress-ProgressScale), 0)
+	    / ProgressScale / maxProgress());
 	}
 	// p == attack player, alt(p) == king owner
 	const Progress16 progressAttack(Player p) const
@@ -213,8 +214,8 @@ namespace osl
 		       stand_progresses[alt(p)] +
 		       effect_progresses[alt(p)] +
 		       king_relative_attack[alt(p)],
-		       max_progress-16), -max_progress+16)
-	    / 16 / maxProgress() + 8);
+		       max_progress-ProgressScale), -max_progress+ProgressScale)
+	    / ProgressScale / maxProgress() + 8);
 	}
 	// p == king owner (defense player)
 	const Progress16 progressDefense(Player p) const
@@ -223,9 +224,9 @@ namespace osl
 	  return Progress16(
 	    8 * std::max(
 	      std::min(defenses[alt(p)] +
-		       king_relative_defense[p], max_progress-16),
-	      -max_progress + 16)
-	    / 16 / maxProgress() + 8);
+		       king_relative_defense[p], max_progress-ProgressScale),
+	      -max_progress + ProgressScale)
+	    / ProgressScale / maxProgress() + 8);
 	}
 	static bool initialized()
 	{
