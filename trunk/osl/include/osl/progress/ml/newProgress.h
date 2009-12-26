@@ -21,8 +21,9 @@ namespace osl
       };
       class NewProgress : private NewProgressData
       {
-      private:
+      public:
 	enum { ProgressScale = 2 };
+      private:
 	static bool initialized_flag;
 	static CArray<int, Piece::SIZE> stand_weight;
 	static CArray<int, 1125> attack5x5_weight;
