@@ -64,7 +64,8 @@ SEARCH_SRCS = 	dfpnstat.cc fixed-checkmate.cc sort.cc \
 	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS)) \
 	$(patsubst %.cc,rating/%.cc,$(RATING_SRCS)) \
 	annotate/annotate.cc \
-	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS))
+	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
+	record/checkmate-kisen.cc
 
 BOARD_PROGRAMS = $(BOARD_SRCS:.cc=) 
 SEARCH_PROGRAMS = $(SEARCH_SRCS:.cc=) 
