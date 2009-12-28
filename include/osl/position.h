@@ -5,6 +5,7 @@
 
 #include "osl/misc/loki.h"
 #include "osl/offset.h"
+#include <boost/utility/enable_if.hpp>
 
 namespace osl 
 {
@@ -73,6 +74,10 @@ namespace osl
      * 将棋としてのY座標を返す. Positionの内部表現に依存しない．
      */
     int y() const { return (position&0xf)-1; }
+    /**
+     * y+1を返す
+     */
+    int y1() const { return position&0xf; }
     unsigned int index() const { return position - MIN; }
     static unsigned int indexMax() { return SIZE - MIN; }
     int indexForOffset32() const { return position + (position&0xf0); }
@@ -178,11 +183,19 @@ namespace osl
     {
       return y >= 7;
     }
+    bool canPromote(Int2Type<BLACK>) const{
+      return (uintValue()&0xf)<=4;
+    }
+    bool canPromote(Int2Type<WHITE>) const{
+      return (uintValue()&0x8)!=0;
+    }
   public:
     template <Player P>
     static bool canPromoteY(int y) { return canPromoteY(y,Int2Type<P>()); }
     template <Player P>
-    bool canPromote() const { return canPromoteY(y(),Int2Type<P>()); }
+    bool canPromote() const{
+      return canPromote(Int2Type<P>());
+    }
     bool canPromote(Player player) const 
     {
       if (player==BLACK) 
@@ -245,6 +258,26 @@ namespace osl
     }
     const Offset operator-(Position other) const {
       return Offset::makeDirect(position - other.position);
+    }
+    template<int Y>
+    bool yEq() {
+      return (uintValue()&0xf)==(Y+1);
+    }
+    template<int Y>
+    bool yLe(typename boost::enable_if_c<Y != 2>::type *dummy=0) {
+      return (uintValue()&0xf)<=(Y+1);
+    }
+    template<int Y>
+    bool yLe(typename boost::enable_if_c<Y == 2>::type *dummy=0) {
+      return (uintValue()&0xc)==0;
+    }
+    template<int Y>
+    bool yGe(typename boost::enable_if_c<Y!=7>::type *dummy=0) {
+      return (uintValue()&0xf)>=(Y+1);
+    }
+    template<int Y>
+    bool yGe(typename boost::enable_if_c<Y==7>::type *dummy=0) {
+      return (uintValue()&0x8)!=0;
     }
   };
 

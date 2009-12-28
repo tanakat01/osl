@@ -94,7 +94,7 @@ namespace osl
 
       void operator()(Piece p)
       {
-        move_generator::Capture<P>::generate(state, p.position(), action);
+        move_generator::GenerateCapture::generate(P,state, p.position(), action);
       }
     private:
       const NumEffectState& state;

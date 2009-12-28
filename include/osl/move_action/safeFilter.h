@@ -1,3 +1,5 @@
+/** obsolete */
+#if 0
 /* safeFilter.h
  */
 #ifndef _MOVE_ACTION_SAFE_FILTER_H
@@ -93,3 +95,4 @@ namespace osl
 // ;;; mode:c++
 // ;;; c-basic-offset:2
 // ;;; End:
+#endif

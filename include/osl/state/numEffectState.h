@@ -326,8 +326,15 @@ namespace osl
 	mask&=NumBitmapEffect::playerEffectMask(player);
 	return !mask.none();
       }
-
-
+      /**
+       * pinされている駒以外からの利きがない
+       */
+      template<Player P>
+      bool hasEffectByNotPinned(Position target) const{
+	assert(target.isOnBoard());
+	PieceMask m=getOnBoardMask(P)& ~pinOrOpen(alt(P)) & getEffect(target);
+	return m.any();
+      }
       /** 
        * 対象とするマスにあるプレイヤーの(ただしある駒以外)利きがあるかどうか.
        * 指定した駒の利きがあることが前提.
@@ -755,6 +762,29 @@ namespace osl
 	changeTurn();
 	effects.clearChangedEffects();
 	effects.clearEffectedChanged();
+      }
+      /**
+       * pinされた駒がPのKingから見てどの方向か?
+       * Pから見たdirectionを返す
+       */
+      template<Player P>
+      Direction pinnedDir(Piece p) const
+      {
+	assert(pinOrOpen(P).test(p.number()));
+	Position king=getKingPosition<P>();
+	return Board_Table.getShort8<P>(p.position(),king);
+      }
+      /**
+       * pinされた駒pがtoに動けるか?
+       * pinに関係がなければtoへ動けるという前提
+       */
+      template<Player P>
+      bool pinnedCanMoveTo(Piece p,Position to) const
+      {
+	Direction d=pinnedDir<P>(p);
+	Position from=p.position();
+	assert(hasEffectFromTo(p.ptypeO(),from,to));
+	return primDir(d)==primDirUnsafe(Board_Table.getShort8Unsafe<P>(from,to));
       }
     };
 

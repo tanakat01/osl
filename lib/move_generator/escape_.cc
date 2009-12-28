@@ -1,9 +1,6 @@
 #include "osl/move_generator/escape_.h"
 #include "osl/move_generator/escape_.tcc"
 #include "osl/move_generator/pieceOnBoard.tcc"
-#if 0
-#  include "osl/move_action/checkFilter.h"
-#endif
 #ifdef NDEBUG
 # include "osl/move_generator/capture_.tcc"
 #endif
@@ -22,10 +19,17 @@ namespace osl
   // explicit template instantiation
   namespace move_generator
   {
-    template struct Escape<BLACK, move_action::Store,false>;
-    template struct Escape<WHITE, move_action::Store,false>;
-    template struct Escape<BLACK, move_action::Store,true>;
-    template struct Escape<WHITE, move_action::Store,true>;
+    template struct Escape<move_action::Store>;
+    template void Escape<move_action::Store>::generate<BLACK,true,false>(const NumEffectState& state,Piece piece,move_action::Store& action);
+    template void Escape<move_action::Store>::generate<WHITE,true,false>(const NumEffectState& state,Piece piece,move_action::Store& action);
+    template void Escape<move_action::Store>::generateMoves<BLACK,true>(osl::state::NumEffectState const&, osl::Piece, osl::Piece, osl::move_action::Store&);
+    template void Escape<move_action::Store>::generateMoves<WHITE,true>(osl::state::NumEffectState const&, osl::Piece, osl::Piece, osl::move_action::Store&);
+    template void Escape<move_action::Store>::generateKingEscape<BLACK, false>(osl::state::NumEffectState const&, osl::move_action::Store&);
+    template void Escape<move_action::Store>::generateKingEscape<WHITE, false>(osl::state::NumEffectState const&, osl::move_action::Store&);
+    template void Escape<move_action::Store>::generateKingEscape<BLACK, true>(osl::state::NumEffectState const&, osl::move_action::Store&);
+    template void Escape<move_action::Store>::generateKingEscape<WHITE, true>(osl::state::NumEffectState const&, osl::move_action::Store&);
+    template void Escape<move_action::Store>::generateBlockingKing<BLACK,false>(const NumEffectState& state,Piece p,Position from,move_action::Store &action);
+    template void Escape<move_action::Store>::generateBlockingKing<WHITE,false>(const NumEffectState& state,Piece p,Position from,move_action::Store &action);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

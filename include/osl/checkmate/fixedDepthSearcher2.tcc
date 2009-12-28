@@ -10,7 +10,6 @@
 #include "osl/container/moveVector.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/count.h"
-#include "osl/move_action/safeFilter.h"
 #include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/move_generator/addEffectWithEffect.tcc"
 #include "osl/move_generator/escape_.h"
@@ -91,8 +90,8 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
   MoveVector moves;
   bool has_pawn_checkmate=false;
-  move_generator::AddEffectWithEffect<P,true>::generate
-    (*state,targetKing,moves,has_pawn_checkmate);
+  move_generator::GenerateAddEffectWithEffect::generate<true>
+    (P,*state,targetKing,moves,has_pawn_checkmate);
 
   if (moves.size()==0){
     if(has_pawn_checkmate)
@@ -182,9 +181,8 @@ generateBlockingWhenLiberty0(int depth,Piece defense_king, Position attack_from,
   MoveVector all_moves;
   {
     Store store(all_moves);
-    NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
-    Escape<Defense,Store>::
-      generateBlockingKing(*state, defense_king, attack_from,store,safe_filter);
+    Escape<Store>::
+      generateBlockingKing<Defense,false>(*state, defense_king, attack_from,store);
   }
   BOOST_FOREACH(Move move, all_moves)
   {
@@ -252,8 +250,8 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
     if (attacker_piece.isEmpty()) {
       {
 	move_action::Store store(moves);
-	Escape<Defense,Store>::template
-	  generateEscape<KING>(*state,target_king,store);
+	Escape<Store>::template
+	  generateEscape<Defense,KING>(*state,target_king,store);
       }
       nonblock_moves = moves.size();
     }
@@ -261,15 +259,14 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
       const Position attack_from=attacker_piece.position();
       {
 	move_action::Store store(moves);
-	NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
-	Escape<Defense,Store>::
-	  generateCaptureKing(*state, target_king, attack_from, safe_filter);
+	Escape<Store>::
+	  generateCaptureKing<Defense>(*state, target_king, attack_from,store);
       }
       const int num_captures = moves.size();
       {
 	move_action::Store store(moves);
-	Escape<Defense,Store>::template
-	  generateEscape<KING>(*state, target_king, store);
+	Escape<Store>::template
+	  generateEscape<Defense,KING>(*state, target_king, store);
       }
       nonblock_moves = moves.size();
       blockable_check =
@@ -351,9 +348,8 @@ start_examine:
     const Position attack_from=attacker_piece.position();
     {
       move_action::Store store(moves);
-      NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
-      Escape<Defense,Store>::
-	generateBlockingKing(*state, target_king, attack_from,store,safe_filter);
+      Escape<Store>::
+	generateBlockingKing<Defense,false>(*state, target_king, attack_from,store);
     }
     if ((int)moves.size() > nonblock_moves)
       goto start_examine;

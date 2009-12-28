@@ -101,7 +101,7 @@ static void testMoveFile(const std::string& fileName){
     {
       Store store(allMoves);
       AllMoves<Store>::
-	generateMoves(turn,state,store);
+	generate(turn,state,store);
     }
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];

@@ -6,202 +6,337 @@ namespace osl
 {
   namespace move_generator
   {
-    inline
-    bool isPawnMaskSet(NumEffectState const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<BLACK>){
-      return state.isPawnMaskSet<BLACK>(x);
-    }
-    inline
-    bool isPawnMaskSet(NumEffectState const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<WHITE>){
-      return state.isPawnMaskSet<WHITE>(x);
-    }
-
-
-    template<class Action>
-    template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop,bool hasRook>
-    void Drop<Action>::
-    generateDropMoves(const NumEffectState& state,Action& action,PawnMaskT pawnMask)
+    namespace drop
     {
-      if(hasPawn || hasLance || hasKnight || hasSilver || hasGold || hasBishop || hasRook){
-	if(hasPawn){
-	  if(hasLance || hasKnight || hasSilver || hasGold || hasBishop || hasRook){
+      /**
+       * Nは有効なptypeの数
+       * http://d.hatena.ne.jp/LS3600/200911 2009-11-10 参照
+       */
+      template<Player P,class Action,bool hasPawn,bool hasLance,bool hasKnight,int N>
+      void 
+      generateX(const NumEffectState& state,Action& action,int x,Move m1,Move m2,Move m3,Ptype t1,Ptype t2,Ptype t3)
+      {
+	assert(hasPawn || hasLance || hasKnight || N>0);
+	if(P==BLACK){
+	  if(N>0){
+	    Position pos(x,1);
+	    Piece p=state.getPieceAt(pos);
+	    if(p.isEmpty()){
+	      if(N==4){
+		action.dropMove(pos,ROOK,P);
+		action.dropMove(pos,BISHOP,P);
+		action.dropMove(pos,GOLD,P);
+		action.dropMove(pos,SILVER,P);
+	      }
+	      else{
+		if(N>=1) action.dropMove(pos,t1,P,m1.newAddTo(pos));
+		if(N>=2) action.dropMove(pos,t2,P,m2.newAddTo(pos));
+		if(N>=3) action.dropMove(pos,t3,P,m3.newAddTo(pos));
+	      }
+	    }
+	  }
+	  if(hasPawn || hasLance || N>0){
+	    Position pos(x,2);
+	    Piece p=state.getPieceAt(pos);
+	    if(p.isEmpty()){
+	      if(N==4){
+		action.dropMove(pos,ROOK,P);
+		action.dropMove(pos,BISHOP,P);
+		action.dropMove(pos,GOLD,P);
+		action.dropMove(pos,SILVER,P);
+	      }
+	      else{
+		if(N>=1) action.dropMove(pos,t1,P,m1.newAddTo(pos));
+		if(N>=2) action.dropMove(pos,t2,P,m2.newAddTo(pos));
+		if(N>=3) action.dropMove(pos,t3,P,m3.newAddTo(pos));
+	      }
+	      if(hasLance)
+		action.dropMove(pos,LANCE,P);
+	      if(hasPawn)
+		action.dropMove(pos,PAWN,P);
+	    }
+	  }
+	  for(int y=3;y<=9;y++){
+	    Position pos(x,y);
+	    Piece p=state.getPieceAt(pos);
+	    if(p.isEmpty()){
+	      if(N==4){
+		action.dropMove(pos,ROOK,P);
+		action.dropMove(pos,BISHOP,P);
+		action.dropMove(pos,GOLD,P);
+		action.dropMove(pos,SILVER,P);
+	      }
+	      else{
+		if(N>=1) action.dropMove(pos,t1,P,m1.newAddTo(pos));
+		if(N>=2) action.dropMove(pos,t2,P,m2.newAddTo(pos));
+		if(N>=3) action.dropMove(pos,t3,P,m3.newAddTo(pos));
+	      }
+	      if(hasKnight)
+		action.dropMove(pos,KNIGHT,P);
+	      if(hasLance)
+		action.dropMove(pos,LANCE,P);
+	      if(hasPawn)
+		action.dropMove(pos,PAWN,P);
+	    }
+	  }
+	}
+	else{
+	  if(N>0){
+	    Position pos(x,9);
+	    Piece p=state.getPieceAt(pos);
+	    if(p.isEmpty()){
+	      if(N==4){
+		action.dropMove(pos,ROOK,P);
+		action.dropMove(pos,BISHOP,P);
+		action.dropMove(pos,GOLD,P);
+		action.dropMove(pos,SILVER,P);
+	      }
+	      else{
+		if(N>=1) action.dropMove(pos,t1,P,m1.newAddTo(pos));
+		if(N>=2) action.dropMove(pos,t2,P,m2.newAddTo(pos));
+		if(N>=3) action.dropMove(pos,t3,P,m3.newAddTo(pos));
+	      }
+	    }
+	  }
+	  if(hasPawn || hasLance || N>0){
+	    Position pos(x,8);
+	    Piece p=state.getPieceAt(pos);
+	    if(p.isEmpty()){
+	      if(N==4){
+		action.dropMove(pos,ROOK,P);
+		action.dropMove(pos,BISHOP,P);
+		action.dropMove(pos,GOLD,P);
+		action.dropMove(pos,SILVER,P);
+	      }
+	      else{
+		if(N>=1) action.dropMove(pos,t1,P,m1.newAddTo(pos));
+		if(N>=2) action.dropMove(pos,t2,P,m2.newAddTo(pos));
+		if(N>=3) action.dropMove(pos,t3,P,m3.newAddTo(pos));
+	      }
+	      if(hasLance)
+		action.dropMove(pos,LANCE,P);
+	      if(hasPawn)
+		action.dropMove(pos,PAWN,P);
+	    }
+	  }
+	  for(int y=7;y>=1;y--){
+	    Position pos(x,y);
+	    Piece p=state.getPieceAt(pos);
+	    if(p.isEmpty()){
+	      if(N==4){
+		action.dropMove(pos,ROOK,P);
+		action.dropMove(pos,BISHOP,P);
+		action.dropMove(pos,GOLD,P);
+		action.dropMove(pos,SILVER,P);
+	      }
+	      else{
+		if(N>=1) action.dropMove(pos,t1,P,m1.newAddTo(pos));
+		if(N>=2) action.dropMove(pos,t2,P,m2.newAddTo(pos));
+		if(N>=3) action.dropMove(pos,t3,P,m3.newAddTo(pos));
+	      }
+	      if(hasKnight)
+		action.dropMove(pos,KNIGHT,P);
+	      if(hasLance)
+		action.dropMove(pos,LANCE,P);
+	      if(hasPawn)
+		action.dropMove(pos,PAWN,P);
+	    }
+	  }
+	}
+      }
+
+      template<Player P,class Action,bool hasPawn,bool hasLance,bool hasKnight,int N>
+      void 
+      generate(const NumEffectState& state,Action& action,Move m1,Move m2,Move m3,Ptype t1,Ptype t2,Ptype t3)
+      {
+	if(hasPawn || hasLance || hasKnight || N>0){
+	  if(hasPawn){
+	    if(hasLance || hasKnight || N>0){
+	      for(int x=9;x>0;x--){
+		if(state.isPawnMaskSet<P>(x))
+		  generateX<P,Action,false,hasLance,hasKnight,N>(state,action,x,m1,m2,m3,t1,t2,t3);
+		else
+		  generateX<P,Action,true,hasLance,hasKnight,N>(state,action,x,m1,m2,m3,t1,t2,t3);
+	      }
+	    }
+	    else{
+	      for(int x=9;x>0;x--){
+		if(!state.isPawnMaskSet<P>(x))
+		  generateX<P,Action,true,hasLance,hasKnight,N>(state,action,x,m1,m2,m3,t1,t2,t3);
+	      }
+	    }
+	  }
+	  else{ // pawnなし
 	    for(int x=9;x>0;x--){
-	      if(isPawnMaskSet(state,x,pawnMask,Int2Type<P>()))
-		generateDropMovesX<P,false,hasLance,hasKnight,hasSilver,hasGold,hasBishop,hasRook>(state,action,x);
+	      generateX<P,Action,false,hasLance,hasKnight,N>(state,action,x,m1,m2,m3,t1,t2,t3);
+	    }
+	  }
+	}
+      }
+
+
+      template<Player P,class Action,bool hasPawn,bool hasLance,bool hasKnight>
+      static void checkSilver(const NumEffectState& state,Action& action)
+      {
+	if(state.template hasPieceOnStand<SILVER>(P)){
+	  if(state.template hasPieceOnStand<GOLD>(P)){
+	    if(state.template hasPieceOnStand<BISHOP>(P)){
+	      if(state.template hasPieceOnStand<ROOK>(P))
+		generate<P,Action,hasPawn,hasLance,hasKnight,4>(
+		  state,action,
+		  Move::makeDirect(0),Move::makeDirect(0),Move::makeDirect(0),
+		  PTYPE_EMPTY,PTYPE_EMPTY,PTYPE_EMPTY);
 	      else
-		generateDropMovesX<P,true,hasLance,hasKnight,hasSilver,hasGold,hasBishop,hasRook>(state,action,x);
+		generate<P,Action,hasPawn,hasLance,hasKnight,3>(
+		  state,action,
+		  Move(Position::STAND(),BISHOP,P),
+		  Move(Position::STAND(),GOLD,P),
+		  Move(Position::STAND(),SILVER,P),
+		  BISHOP,GOLD,SILVER);
 	    }
-	  }
-	  else{
-	    for(int x=9;x>0;x--){
-	      if(!isPawnMaskSet(state,x,pawnMask,Int2Type<P>()))
-		generateDropMovesX<P,true,hasLance,hasKnight,hasSilver,hasGold,hasBishop,hasRook>(state,action,x);
+	    else if(state.template hasPieceOnStand<ROOK>(P))
+	      generate<P,Action,hasPawn,hasLance,hasKnight,3>(
+		state,action,
+		Move(Position::STAND(),ROOK,P),
+		Move(Position::STAND(),GOLD,P),
+		Move(Position::STAND(),SILVER,P),
+		ROOK,GOLD,SILVER);
+	    else
+	      generate<P,Action,hasPawn,hasLance,hasKnight,2>(
+		state,action,
+		Move(Position::STAND(),GOLD,P),
+		Move(Position::STAND(),SILVER,P),
+		Move::makeDirect(0),
+		GOLD,SILVER,PTYPE_EMPTY);
+	  } 
+	  else if(state.template hasPieceOnStand<BISHOP>(P)){
+	    if(state.template hasPieceOnStand<ROOK>(P))
+	      generate<P,Action,hasPawn,hasLance,hasKnight,3>(
+		state,action,
+		Move(Position::STAND(),ROOK,P),
+		Move(Position::STAND(),BISHOP,P),
+		Move(Position::STAND(),SILVER,P),
+		ROOK,BISHOP,SILVER);
+	    else
+	      generate<P,Action,hasPawn,hasLance,hasKnight,2>(
+		state,action,
+		Move(Position::STAND(),BISHOP,P),
+		Move(Position::STAND(),SILVER,P),
+		Move::makeDirect(0),
+		BISHOP,SILVER,PTYPE_EMPTY);
 	    }
-	  }
+	  else if(state.template hasPieceOnStand<ROOK>(P))
+	    generate<P,Action,hasPawn,hasLance,hasKnight,2>(
+	      state,action,
+	      Move(Position::STAND(),ROOK,P),
+	      Move(Position::STAND(),SILVER,P),
+	      Move::makeDirect(0),
+	      ROOK,SILVER,PTYPE_EMPTY);
+	  else
+	    generate<P,Action,hasPawn,hasLance,hasKnight,1>(
+	      state,action,
+	      Move(Position::STAND(),SILVER,P),
+	      Move::makeDirect(0),
+	      Move::makeDirect(0),
+	      SILVER,PTYPE_EMPTY,PTYPE_EMPTY);
 	}
-	else{ // pawnなし
-	  for(int x=9;x>0;x--){
-	    generateDropMovesX<P,false,hasLance,hasKnight,hasSilver,hasGold,hasBishop,hasRook>(state,action,x);
+	else if(state.template hasPieceOnStand<GOLD>(P)){
+	  if(state.template hasPieceOnStand<BISHOP>(P)){
+	    if(state.template hasPieceOnStand<ROOK>(P))
+	      generate<P,Action,hasPawn,hasLance,hasKnight,3>(
+		state,action,
+		Move(Position::STAND(),ROOK,P),
+		Move(Position::STAND(),BISHOP,P),
+		Move(Position::STAND(),GOLD,P),
+		ROOK,BISHOP,GOLD);
+	    else
+	      generate<P,Action,hasPawn,hasLance,hasKnight,2>(
+		state,action,
+		Move(Position::STAND(),BISHOP,P),
+		Move(Position::STAND(),GOLD,P),
+		Move::makeDirect(0),
+		BISHOP,GOLD,PTYPE_EMPTY);
 	  }
+	  else if(state.template hasPieceOnStand<ROOK>(P))
+	    generate<P,Action,hasPawn,hasLance,hasKnight,2>(
+	      state,action,
+	      Move(Position::STAND(),ROOK,P),
+	      Move(Position::STAND(),GOLD,P),
+	      Move::makeDirect(0),
+	      ROOK,GOLD,PTYPE_EMPTY);
+	  else
+	    generate<P,Action,hasPawn,hasLance,hasKnight,1>(
+	      state,action,
+	      Move(Position::STAND(),GOLD,P),
+	      Move::makeDirect(0),
+	      Move::makeDirect(0),
+	      GOLD,PTYPE_EMPTY,PTYPE_EMPTY);
+	} 
+	else if(state.template hasPieceOnStand<BISHOP>(P)){
+	  if(state.template hasPieceOnStand<ROOK>(P))
+	    generate<P,Action,hasPawn,hasLance,hasKnight,2>(
+	      state,action,
+	      Move(Position::STAND(),ROOK,P),
+	      Move(Position::STAND(),BISHOP,P),
+	      Move::makeDirect(0),
+	      ROOK,BISHOP,PTYPE_EMPTY);
+	  else
+	    generate<P,Action,hasPawn,hasLance,hasKnight,1>(
+	      state,action,
+	      Move(Position::STAND(),BISHOP,P),
+	      Move::makeDirect(0),
+	      Move::makeDirect(0),
+	      BISHOP,PTYPE_EMPTY,PTYPE_EMPTY);
 	}
+	else if(state.template hasPieceOnStand<ROOK>(P))
+	  generate<P,Action,hasPawn,hasLance,hasKnight,1>(
+	    state,action,
+	    Move(Position::STAND(),ROOK,P),
+	    Move::makeDirect(0),
+	    Move::makeDirect(0),
+	    ROOK,PTYPE_EMPTY,PTYPE_EMPTY);
+	else
+	  generate<P,Action,hasPawn,hasLance,hasKnight,0>(
+	    state,action,
+	    Move::makeDirect(0),
+	    Move::makeDirect(0),
+	    Move::makeDirect(0),
+	    PTYPE_EMPTY,PTYPE_EMPTY,PTYPE_EMPTY);
       }
-    }
 
-    /**
-     * 行どころの無い駒を打てない反則を，効率的に処理しようとしているようだ．
-     */
+      template<Player P,class Action,bool hasPawn,bool hasLance>
+      static void checkKnight(const NumEffectState& state,Action& action)
+      {
+	if(state.template hasPieceOnStand<KNIGHT>(P))
+	  checkSilver<P,Action,hasPawn,hasLance,true>(state,action);
+	else
+	  checkSilver<P,Action,hasPawn,hasLance,false>(state,action);
+      }
+
+      template<Player P,class Action,bool hasPawn>
+      static void checkLance(const NumEffectState& state,Action& action)
+      {
+	if(state.template hasPieceOnStand<LANCE>(P))
+	  checkKnight<P,Action,hasPawn,true>(state,action);
+	else
+	  checkKnight<P,Action,hasPawn,false>(state,action);
+      }
+
+    } // namespace drop
+    using drop::checkLance;
+
     template<class Action>
-    template<Player P,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop,bool hasRook>
-    void Drop<Action>::
-    generateDropMovesX(const NumEffectState& state,Action& action,int x)
+    template<osl::Player P>
+    void osl::move_generator::Drop<Action>::
+    generate(const NumEffectState& state,Action& action)
     {
-      assert(hasPawn || hasLance || hasKnight || hasSilver || hasGold || hasBishop || hasRook);
-      if(P==BLACK){
-	if(hasSilver || hasGold || hasBishop || hasRook){
-	  Position pos(x,1);
-	  Piece p=state.getPieceAt(pos);
-	  if(p==Piece::EMPTY()){
-	    if(hasRook)
-	      action.dropMove(pos,ROOK,P);
-	    if(hasBishop)
-	      action.dropMove(pos,BISHOP,P);
-	    if(hasGold)
-	      action.dropMove(pos,GOLD,P);
-	    if(hasSilver)
-	      action.dropMove(pos,SILVER,P);
-	  }
-	}
-	if(hasPawn || hasLance || hasSilver || hasGold || hasBishop || hasRook){
-	  Position pos(x,2);
-	  Piece p=state.getPieceAt(pos);
-	  if(p==Piece::EMPTY()){
-	    if(hasRook)
-	      action.dropMove(pos,ROOK,P);
-	    if(hasBishop)
-	      action.dropMove(pos,BISHOP,P);
-	    if(hasGold)
-	      action.dropMove(pos,GOLD,P);
-	    if(hasSilver)
-	      action.dropMove(pos,SILVER,P);
-	    if(hasLance)
-	      action.dropMove(pos,LANCE,P);
-	    if(hasPawn)
-	      action.dropMove(pos,PAWN,P);
-	  }
-	}
-	for(int y=3;y<=9;y++){
-	  Position pos(x,y);
-	  Piece p=state.getPieceAt(pos);
-	  if(p==Piece::EMPTY()){
-	    if(hasRook)
-	      action.dropMove(pos,ROOK,P);
-	    if(hasBishop)
-	      action.dropMove(pos,BISHOP,P);
-	    if(hasGold)
-	      action.dropMove(pos,GOLD,P);
-	    if(hasSilver)
-	      action.dropMove(pos,SILVER,P);
-	    if(hasKnight)
-	      action.dropMove(pos,KNIGHT,P);
-	    if(hasLance)
-	      action.dropMove(pos,LANCE,P);
-	    if(hasPawn)
-	      action.dropMove(pos,PAWN,P);
-	  }
-	}
-      }
-      else{
-	if(hasSilver || hasGold  || hasBishop || hasRook){
-	  Position pos(x,9);
-	  Piece p=state.getPieceAt(pos);
-	  if(p==Piece::EMPTY()){
-	    if(hasRook)
-	      action.dropMove(pos,ROOK,P);
-	    if(hasBishop)
-	      action.dropMove(pos,BISHOP,P);
-	    if(hasGold)
-	      action.dropMove(pos,GOLD,P);
-	    if(hasSilver)
-	      action.dropMove(pos,SILVER,P);
-	  }
-	}
-	if(hasPawn || hasLance || hasSilver || hasGold|| hasBishop || hasRook){
-	  Position pos(x,8);
-	  Piece p=state.getPieceAt(pos);
-	  if(p==Piece::EMPTY()){
-	    if(hasRook)
-	      action.dropMove(pos,ROOK,P);
-	    if(hasBishop)
-	      action.dropMove(pos,BISHOP,P);
-	    if(hasGold)
-	      action.dropMove(pos,GOLD,P);
-	    if(hasSilver)
-	      action.dropMove(pos,SILVER,P);
-	    if(hasLance)
-	      action.dropMove(pos,LANCE,P);
-	    if(hasPawn)
-	      action.dropMove(pos,PAWN,P);
-	  }
-	}
-	for(int y=7;y>=1;y--){
-	  Position pos(x,y);
-	  Piece p=state.getPieceAt(pos);
-	  if(p==Piece::EMPTY()){
-	    if(hasRook)
-	      action.dropMove(pos,ROOK,P);
-	    if(hasBishop)
-	      action.dropMove(pos,BISHOP,P);
-	    if(hasGold)
-	      action.dropMove(pos,GOLD,P);
-	    if(hasSilver)
-	      action.dropMove(pos,SILVER,P);
-	    if(hasKnight)
-	      action.dropMove(pos,KNIGHT,P);
-	    if(hasLance)
-	      action.dropMove(pos,LANCE,P);
-	    if(hasPawn)
-	      action.dropMove(pos,PAWN,P);
-	  }
-	}
-      }
+      if(state.template hasPieceOnStand<PAWN>(P))
+	checkLance<P,Action,true>(state,action);
+      else
+	checkLance<P,Action,false>(state,action);
     }
-
   } // namespace move_generator
 } // namespace osl
-
-template<class Action>
-template<osl::Player P>
-void osl::move_generator::Drop<Action>::
-generateMoves(const NumEffectState& state,Action& action)
-{
-  if(state.template hasPieceOnStand<PAWN>(P))
-    generateDropMovesPawn<P,misc::EmptyType,true>(state,action,misc::EmptyType());
-  else
-    generateDropMovesPawn<P,misc::EmptyType,false>(state,action,misc::EmptyType());
-}
-
-template<class Action>
-template<osl::Player P,typename PawnMaskT,
-	 bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold>
-void osl::move_generator::Drop<Action>::
-generateDropMovesGold(const NumEffectState& state,Action& action,PawnMaskT pawnMask)
-{
-  if(state.template hasPieceOnStand<BISHOP>(P))
-    generateDropMovesBishop<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,true>(state,action,pawnMask);
-  else
-    generateDropMovesBishop<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,false>(state,action,pawnMask);
-}
-
-
-template<class Action>
-template<osl::Player P>
-void osl::move_generator::Drop<Action>::
-generateMovesWithPawnMask(const NumEffectState& state,Action& action,BitXmask pawnMask)
-{
-  if(state.template hasPieceOnStand<PAWN>(P))
-    generateDropMovesPawn<P,BitXmask,true>(state,action,pawnMask);
-  else
-    generateDropMovesPawn<P,BitXmask,false>(state,action,pawnMask);
-}
 
 #endif /* _GENERATE_DROP_MOVES_TCC */
 // ;;; Local Variables:

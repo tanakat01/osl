@@ -150,8 +150,7 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
 {
   BOOST_FOREACH(Move m, src)
   {
-    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
-      continue;
+    assert(!ShouldPromoteCut::canIgnoreAndNotDrop<P>(m));
     const bool is_open
       = (! m.isDrop())
       && state.hasEffectBy<P>(m.from())
@@ -199,14 +198,14 @@ attackMajorPiece(const NumEffectState& state, PieceMask pins,
       work.clear();
       if (state.hasEffectBy(alt(P), target) && (! unstable_rook))
       {
-	move_generator::GenerateAddEffect<false>::generate
+	move_generator::GenerateAddEffectWithEffect::generate<false>
 	  (P, state, target, work);
 	attackMajorPieceZerothSelection(state, work, target, moves, supported);	
       }
       else if (unstable_rook || (! state.hasEffectBy(P, target)))
       {
 	// ただで取れる時には利きをつけない
-	move_generator::GenerateAddEffect<false>::generate
+	move_generator::GenerateAddEffectWithEffect::generate<false>
 	  (P, state, target, work);
 	attackMajorPieceZerothSelection(state, work, target, moves, unsupported);
       }
@@ -272,9 +271,9 @@ escapeNormalPiece(const NumEffectState& state,
 	}
 	// 取る手は重複
 	// TODO: KnightCaptureDepth
+	assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
 	if ((m.capturePtype() == PTYPE_EMPTY)
-	    && !m.isPromote()
-	    && (! ShouldPromoteCut::canIgnoreMove<P>(m)))
+	    && !m.isPromote())
 	{
 	  moves.push_back(m);
 	}
@@ -291,7 +290,7 @@ escapeNormalPiece(const NumEffectState& state,
       || (state.countEffect(alt(P), escape_from) != 1))
     return;
   all_moves.clear();
-  move_generator::GenerateAddEffect<>::generate
+  move_generator::GenerateAddEffectWithEffect::generate<false>
     (P, state, escape_from, all_moves);
   const size_t escape_moves = moves.size();
   MoveVector not_drop;
@@ -317,9 +316,8 @@ escapeNormalPiece(const NumEffectState& state,
 	continue;
       // 取る手は重複
       // TODO: KnightCaptureDepth
-      if ((m.capturePtype() == PTYPE_EMPTY)
-	  && !m.isPromote()
-	  && (! ShouldPromoteCut::canIgnoreMove<P>(m)))
+      assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
+      if ((m.capturePtype() == PTYPE_EMPTY) && !m.isPromote())
       {
 	moves.push_back(m);
       }
@@ -465,10 +463,9 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
 {
   assert(piece.isOnBoardByOwner<P>());
 
-  using namespace move_action;
   MoveVector all_moves;
-  move_generator::PieceOnBoard<P>::generate(state, piece, all_moves);
-
+  GeneratePieceOnBoard::generate(state.getTurn(),state,piece,all_moves);
+   
   const Player Opponent = PlayerTraits<P>::opponent;
   const Position from = piece.position();
   
@@ -525,14 +522,15 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
   using namespace move_action;
   MoveVector all_moves;
   const Position king_position = state.getKingPosition(alt(P));
-  move_generator::GenerateAddEffect<true>::generate
+  move_generator::GenerateAddEffectWithEffect::generate<true>
     (P, state, king_position, all_moves);
 
   MoveVector merginal_moves;
   BOOST_FOREACH(Move m, all_moves)
   {
     // 取る手，成る手は重複
-    if (m.isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
+    assert(! ShouldPromoteCut::canIgnoreAndNotDrop<P>(m));
+    if (m.isPromote())
       continue;
     const Position to = m.to();
     const Ptype captured = m.capturePtype();
@@ -684,13 +682,13 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   BOOST_FOREACH(Move m, all_moves)
   {
     // 取る手，成る手は重複
-    if (m.isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
-      continue;
+    assert(! ShouldPromoteCut::canIgnoreAndNotDrop<P>(m));
+    assert(! m.isPromote());
     const Position to = m.to();
+#ifndef NDEBUG
     const Ptype captured = m.capturePtype();
-    
-    if (captured != PTYPE_EMPTY)
-      continue;
+    assert(captured==PTYPE_EMPTY);
+#endif    
 
     const Ptype ptype = m.ptype();
 
@@ -781,7 +779,8 @@ attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   BOOST_FOREACH(Move m, all_moves)
   {
     // 取る手，成る手は重複
-    if (m.isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
+    assert(!ShouldPromoteCut::canIgnoreAndNotDrop<P>(m));
+    if (m.isPromote())
       continue;
     const Position to = m.to();
     const Ptype captured = m.capturePtype();
@@ -834,7 +833,7 @@ utilizePromoted(const NumEffectState& state, Piece target,
     return;
 
   MoveVector all_moves;
-  move_generator::PieceOnBoard<P>::generate(state, target, all_moves);
+  move_generator::GeneratePieceOnBoard::generate(P,state, target, all_moves);
 
   MoveVector others;
   const Player Opponent = PlayerTraits<P>::opponent;
@@ -880,7 +879,7 @@ breakThreatmate(const NumEffectState& state,
   const Position target = threatmate.to();
 
   // defense by add effect
-  move_generator::GenerateAddEffect<false>::generate
+  move_generator::GenerateAddEffectWithEffect::generate<false>
     (P, state, target, all_moves);
 
   BOOST_FOREACH(Move m, all_moves)
@@ -890,8 +889,8 @@ breakThreatmate(const NumEffectState& state,
       continue;			// KING_WALK will generate
     if (! m.isDrop())
     {
-      if (m.isPromote() 
-	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
+      assert(!ShouldPromoteCut::canIgnoreAndNotDrop<P>(m));
+      if (m.isPromote()) 
 	continue;
       if (isMajor(ptype)
 	  && state.hasEffectByPiece(state.getPieceOnBoard(m.from()), target))
@@ -972,13 +971,13 @@ breakThreatmate(const NumEffectState& state,
 	continue;
       if (state.hasEffectBy(alt(P), p.position()))
 	continue;
-      move_generator::PieceOnBoard<P>::generate(state, p, all_moves);
+      move_generator::GeneratePieceOnBoard::generate(P,state, p, all_moves);
     }
     BOOST_FOREACH(Move m, all_moves)
     {
       assert(! m.isDrop());
-      if (m.isPromote() 
-	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
+      assert(!ShouldPromoteCut::canIgnoreAndNotDrop<P>(m));
+      if (m.isPromote())
 	continue;
       const Ptype captured = m.capturePtype();
       if ((captured != PTYPE_EMPTY)
@@ -1287,7 +1286,10 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 	  < state.countEffect(alt(P), s))
 	continue;
       MoveVector candidate;
-      move_generator::Capture<P>::generateShouldPromote(state, s, candidate);
+      {
+	Store store(candidate);
+	move_generator::GenerateCapture::generate(P,state, s, store);
+      }
 
       BOOST_FOREACH(Move m, candidate) {
 	if (m.isPromote() 
@@ -1307,7 +1309,7 @@ kingWalk(const NumEffectState& state, MoveVector& moves)
 {
   const Piece my_king = state.getKingPiece<P>();
   MoveVector all_moves;
-  move_generator::PieceOnBoard<P>::generate(state, my_king, all_moves);
+  move_generator::GeneratePieceOnBoard::generate(P,state, my_king, all_moves);
 
   BOOST_FOREACH(Move m, all_moves)
   {
@@ -1484,8 +1486,8 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
       if (offense == defense)
 	continue;
       assert(m.capturePtype() == PAWN);
-      if (! ShouldPromoteCut::canIgnoreMove<P>(m))
-	moves.push_back(m);
+      assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
+      moves.push_back(m);
       continue;
     }
     assert(m.from() == attack_to);
@@ -1494,8 +1496,8 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
       continue;
 
     // TODO: KnightCaptureDepth
-    if ((! m.isPromote())
-	&& (! ShouldPromoteCut::canIgnoreMove<P>(m)))
+      assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
+    if (! m.isPromote())
     {
       moves.push_back(m);
     }

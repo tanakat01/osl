@@ -764,7 +764,7 @@ static bool noEscape(const NumEffectState &state)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(state.getTurn(),state,action);
+    DoAll::generate(state.getTurn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState next_state = state;
@@ -794,7 +794,7 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(state.getTurn(),state,action);
+    DoAll::generate(state.getTurn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     if(isImmediateCheck<onlyDrop>(state,moves[i])) {
@@ -1272,7 +1272,7 @@ static void level1(const NumEffectState &state_org)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(state_org.getTurn(),state_org,action);
+    DoAll::generate(state_org.getTurn(),state_org,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState state = state_org;
@@ -1356,7 +1356,7 @@ static void testFile(std::string filename)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(state.getTurn(),state,action);
+    DoAll::generate(state.getTurn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState new_state = state;

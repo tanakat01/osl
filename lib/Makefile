@@ -108,10 +108,11 @@ EXCEPTIONAL_SEARCH_OBJS = \
 	checkmate/immediateCheckmateTable.o checkmate/proofNumberTable.o  \
 	checkmate/king8Info.o
 
-MOVE_GENERATOR_OBJS = open.o addEffect_.o drop.o allMoves.o escape_.o \
-	pieceOnBoard.o capture_.o promote_.o addEffectTable.o legalMoves.o \
+MOVE_GENERATOR_OBJS = open.o drop.o allMoves.o escape_.o \
+	pieceOnBoard.o capture_.o promote_.o legalMoves.o \
 	addEffect8.o addEffect8Table.o attackToPinned.o additionalLance.o \
-	addEffectWithEffect.o
+	addEffectWithEffect.o 
+# addEffect_.o addEffectTable.o 
 MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o \
 	blockLongEffect.o trapRook.o canAttackInNMoves.o 
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \

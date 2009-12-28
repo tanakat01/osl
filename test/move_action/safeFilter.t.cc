@@ -42,22 +42,6 @@ bool isSuicide(const NumEffectState& state_org, Move move)
   return state.hasEffectBy(alt(turn), king);
 }
 
-template <class State>
-bool isSafeMove(State& state, Move move)
-{
-  const Position from = move.from();
-  if (from.isPieceStand())
-    return true;
-  const Player turn = move.player();
-  const Ptype ptype = move.ptype();
-  const Position to = move.to();
-  
-  if (turn == BLACK)
-    return move_classifier::SafeMove<BLACK>::isMember(state, ptype, from, to);
-  else
-    return move_classifier::SafeMove<WHITE>::isMember(state, ptype, from, to);
-}
-
 
 void SafeFilterTest::testSuicide()
 {
@@ -113,17 +97,17 @@ static void testFile(const std::string& fileName)
     {
       Store store(allMoves);
       if (player == BLACK)
-	move_generator::Escape<BLACK,Store>::
-	  generateMoves(state, kingPiece, store);
+	move_generator::Escape<Store>::
+	  generate<BLACK,true,false>(state, kingPiece, store);
       else
-	move_generator::Escape<WHITE,Store>::
-	  generateMoves(state, kingPiece, store);
+	move_generator::Escape<Store>::
+	  generate<WHITE,true,false>(state, kingPiece, store);
     }
     else
     {
       Store store(allMoves);
       AllMoves<Store>::
-	generateMoves(state.getTurn(),state,store);
+	generate(state.getTurn(),state,store);
     }
     
     for (size_t j=0; j<allMoves.size(); ++j)

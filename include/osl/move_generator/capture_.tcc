@@ -4,6 +4,7 @@
 #define _GENERATECAPTUREMOVES_TCC
 
 #include "osl/move_generator/capture_.h"
+#include "osl/move_generator/pieceOnBoard.h"
 #include "osl/effect_action/alwaysMove.h"
 #include "osl/effect_action/betterToPromote.h"
 #include "osl/player.h"
@@ -13,35 +14,40 @@ namespace osl
   namespace move_generator
   {
     using namespace effect_action;
+    namespace capture
+    {
+      template<Player P,class Action>
+      void generate(const NumEffectState& state,Position target,Action& action,PieceMask pieces)
+      {
+	Piece p1=state.getPieceAt(target);
+	while(pieces.any()){
+	  int num=pieces.takeOneBit();
+	  Piece p=state.getPieceOf(num);
+	  if(state.pinOrOpen(P).test(num) && !state.pinnedCanMoveTo<P>(p,target))
+	    continue;
+	  PieceOnBoard<Action>::template generatePiece<P>(state,p,target,p1,action);
+	}
+      }
+    }
 
-    template<Player P>
     template<class Action>
-    void Capture<P>::
+    template<Player P>
+    void Capture<Action>::
     generate(const NumEffectState& state,Position target,Action& action)
     {
       assert(target.isOnBoard());
-      AlwaysMove<Action> captureAction(state, action);
-      state.template forEachEffect<P,AlwaysMove<Action> >(target,captureAction);
+      PieceMask pieces=state.getOnBoardMask(P)&state.getEffect(target);
+      capture::generate<P,Action>(state,target,action,pieces);
     }
 
-    template<Player P>
     template<class Action>
-    void Capture<P>::
-    generateShouldPromote(const NumEffectState& state,Position target,Action& base)
-    {
-      assert(target.isOnBoard());
-      typedef BetterToPromote<Action> filter_t;
-      filter_t filter(state, base);
-      state.template forEachEffect<P, filter_t>(target, filter);
-    }
-
     template<Player P>
-    template<class Action>
-    void Capture<P>::
+    void Capture<Action>::
     escapeByCapture(const NumEffectState& state,Position target,Piece piece,Action& action)
     {
-      AlwaysMove<Action> captureAction(state, action);
-      state.template forEachEffectNotBy<P,AlwaysMove<Action> >(target,piece,captureAction);
+      PieceMask pieces=state.getOnBoardMask(P)&state.getEffect(target);
+      pieces.reset(piece.number());
+      capture::generate<P,Action>(state,target,action,pieces);
     }
 
   } // namespace move_generator

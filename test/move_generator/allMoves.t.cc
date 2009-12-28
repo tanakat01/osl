@@ -1,6 +1,7 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/voidAction.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/state/simpleState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
@@ -18,6 +19,7 @@
 
 class generateAllMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( generateAllMovesTest );
+  CPPUNIT_TEST( testOne );
   CPPUNIT_TEST( testMoveGen );
   CPPUNIT_TEST( testMoveMember );
   CPPUNIT_TEST_SUITE_END();
@@ -25,6 +27,7 @@ class generateAllMovesTest : public CppUnit::TestFixture {
   osl::SimpleState state;
  public:
   generateAllMovesTest();
+  void testOne();
   void testMoveGen();
   void testMoveMember();
 };
@@ -53,6 +56,66 @@ generateAllMovesTest::generateAllMovesTest()
 "+\n").getInitialState();
 }
 
+void generateAllMovesTest::testOne(){
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI-OU * -GI+RY-KY\n"
+			   "P2 *  *  *  *  *  * -KI *  * \n"
+			   "P3-FU * -GI-FU-FU-FU *  * -FU\n"
+			   "P4 *  * -FU *  *  *  *  *  * \n"
+			   "P5 *  *  *  * +KA *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+			   "P8 * +GI+KI *  *  *  *  *  * \n"
+			   "P9+KY+KE *  * +OU+KI+GI * +KY\n"
+			   "P+00KE00FU00FU\n"
+			   "P-00HI00KA00KE00FU00FU00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    MoveVector moves;
+    GenerateAllMoves::generate(WHITE,state,moves);
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,1),Position(2,2),SILVER,PTYPE_EMPTY,false,WHITE)));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY * +TO *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  * -GI * \n"
+			   "P3 *  *  *  *  *  * -KE-FU * \n"
+			   "P4-FU *  * +UM-FU-FU *  * +FU\n"
+			   "P5 *  *  *  *  *  *  *  * -OU\n"
+			   "P6 *  *  *  * +FU * -FU+KE+KE\n"
+			   "P7+FU *  *  *  * +FU+FU+FU+KY\n"
+			   "P8 *  *  *  *  *  * +KI *  * \n"
+			   "P9+KY-RY *  *  *  * +KI+OU * \n"
+			   "P+00HI00GI00KE00FU00FU00FU00FU00FU\n"
+			   "P-00KA00KI00KI00GI00GI00KY00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    GenerateAllMoves::generate(BLACK,state,moves);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,6),Position(2,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  * -KA * -OU-KE-KY\n"
+			   "P2-KY * -KI * -HI *  *  *  * \n"
+			   "P3 *  * -KE-GI-KI *  * -FU-FU\n"
+			   "P4-FU *  *  *  * -FU-FU *  * \n"
+			   "P5 * -FU+KA-FU *  * -GI+FU+KY\n"
+			   "P6+FU * +FU * +FU+FU *  * +HI\n"
+			   "P7 * +FU * +FU * +GI *  *  * \n"
+			   "P8 * +OU+KI+GI+KI *  *  *  * \n"
+			   "P9+KY+KE *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    MoveVector moves;
+    GenerateAllMoves::generate(WHITE,state,moves);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(6,4),GOLD,PTYPE_EMPTY,false,WHITE)));
+  }
+}
+
 template<class State>
 static void myStateTest(State& state0){
   typedef AllMoves<Store> DoAll;
@@ -60,18 +123,21 @@ static void myStateTest(State& state0){
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(BLACK,state0,action);
+    DoAll::generate<BLACK>(state0,action);
   }
   //  std::cout << state0 << std::endl;
   for(size_t i=0;i<moves.size();i++){
-    CPPUNIT_ASSERT(state0.isValidMove(moves[i]));
+    const Move move=moves[i];
+    CPPUNIT_ASSERT(state0.isValidMove(move));
+    CPPUNIT_ASSERT(isSafeMove(state0,move));
+    CPPUNIT_ASSERT(!move.shouldPromote(move.player()));
   }
   Move tmpMove=moves[0];
   ApplyMoveOfTurn::doMove(state0, tmpMove);
   moves.clear();
   {
     Store action(moves);
-    DoAll::generateMoves(WHITE,state0,action);
+    DoAll::generate<WHITE>(state0,action);
   }
   for(size_t i=0;i<moves.size();i++){
     CPPUNIT_ASSERT(state0.isValidMove(moves[i]));
@@ -92,28 +158,45 @@ static void testMoveFile(const std::string& fileName){
     MoveVector curMoves;
     {
       Store action(curMoves);
-      AllMoves<Store>::generateMoves(state.getTurn(),state,action);
+      AllMoves<Store>::generate(state.getTurn(),state,action);
     }
-    curMoves.unique();
-#if 1
-    // 動いた結果王が取られる手も生成してしまう．
-    for(size_t j=0;j<curMoves.size();j++)
-      CPPUNIT_ASSERT(state.isValidMove(curMoves[j]));
-#endif
+    // 動いた結果王が取られる手は生成しない
+    for(size_t j=0;j<curMoves.size();j++){
+      CPPUNIT_ASSERT(isSafeMove(state,curMoves[j]) ||
+		     (std::cerr << "\n" << state << "\n" << curMoves[j] << std::endl,0)
+	);
+      if(!state.isValidMove(curMoves[j])){
+	for(size_t k=0;k<curMoves.size();k++){
+	  std::cerr << "curMoves[" << k << "]=" << curMoves[k] << std::endl;
+	}
+      }
+      CPPUNIT_ASSERT(state.isValidMove(curMoves[j]) ||
+		     (std::cerr << "------\n" << state << "\n" << curMoves[j] << std::endl,0)
+	);
+    }
     const Move move=moves[i];
-    CPPUNIT_ASSERT(curMoves.isMember(move));
+    if(move.shouldPromote(move.player()))
+      CPPUNIT_ASSERT(curMoves.isMember(move.promote()));
+    else
+      CPPUNIT_ASSERT(curMoves.isMember(move));
     ApplyMoveOfTurn::doMove(state, move);
   }
 }
 
 void generateAllMovesTest::testMoveMember(){
+  extern bool isShortTest;
   // std::cerr << std::endl << " generateAllMovesTest::testMoveMember" << std::endl;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
+  int count=1000;
+  if (isShortTest) 
+    count=10;
   std::string fileName;
-  while((ifs >> fileName) && ++i<100){
+  while((ifs >> fileName) && ++i<count){
     if(fileName == "") break;
+    if (! isShortTest)
+      std::cerr << fileName << " ";
     testMoveFile(OslConfig::testCsaFile(fileName));
   }
 }
