@@ -66,6 +66,14 @@ namespace osl
     if(d<4) return d;
     else return inverse(d);
   }
+  /**
+   * 8方向について，primitiveな4方向を求める
+   * dとしてknight, INVALIDなども来る
+   */
+  inline Direction primDirUnsafe(Direction d){
+    if(d<4) return d;
+    else return inverseUnsafe(d);
+  }
 
   bool isValid(Direction d);
   

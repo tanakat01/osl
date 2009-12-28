@@ -3,7 +3,6 @@
 #include "osl/move_generator/capture_.h"
 #include "osl/move_generator/capture_.tcc"
 #include "osl/move_action/store.h"
-#include "osl/move_action/notKingOpenFilter.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
 
@@ -15,26 +14,14 @@ namespace osl
     // explicit template instantiation
     template void GenerateCapture::generate(Player,const NumEffectState&, 
 					    Position, Store&);
+    template void Capture<Store>::escapeByCapture<BLACK>
+    (const NumEffectState&, Position, Piece, Store&);
+    template void Capture<Store>::escapeByCapture<WHITE>
+    (const NumEffectState&, Position, Piece, Store&);
 
-    // escape
-    template void GenerateCapture::escapeByCapture
-    (Player,const NumEffectState&, Position, Piece, Store&);
-    typedef NotKingOpenFilter<BLACK,Store> not_open_black_t;
-    typedef NotKingOpenFilter<WHITE,Store> not_open_white_t;
-    template void Capture<BLACK>::escapeByCapture
-    (const NumEffectState&, Position, Piece, not_open_black_t&);
-    template void Capture<WHITE>::escapeByCapture
-    (const NumEffectState&, Position, Piece, not_open_white_t&);
+    template void Capture<Store>::generate<BLACK>(NumEffectState const&, Position, Store&);
+    template void Capture<Store>::generate<WHITE>(NumEffectState const&, Position, Store&);
 
-    template void Capture<BLACK>::
-    escapeByCapture<Store>(NumEffectState const&, Position, Piece, Store&);
-    template void Capture<WHITE>::
-    escapeByCapture<Store>(NumEffectState const&, Position, Piece, Store&);
-    template void Capture<BLACK>::generate<Store>(NumEffectState const&, Position, Store&);
-    template void Capture<WHITE>::generate<Store>(NumEffectState const&, Position, Store&);
-
-    template void Capture<BLACK>::generateShouldPromote<Store>(NumEffectState const&, Position, Store&);
-    template void Capture<WHITE>::generateShouldPromote<Store>(NumEffectState const&, Position, Store&);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

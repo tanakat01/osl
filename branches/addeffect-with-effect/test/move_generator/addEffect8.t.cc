@@ -1,5 +1,6 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/move_generator/addEffect8.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
@@ -20,6 +21,7 @@
 class AddEffect8Test : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(AddEffect8Test);
+  CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testAdditional);
   CPPUNIT_TEST(testIsAddEffect8);
   CPPUNIT_TEST(testLong);
@@ -31,6 +33,7 @@ class AddEffect8Test : public CppUnit::TestFixture
   CPPUNIT_TEST(testBug_r3527);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testOne();
   void testIsAddEffect8();
   void testDropShort();
   void testDropLong();
@@ -48,6 +51,80 @@ using namespace osl::state;
 using namespace osl::move_generator;
 using namespace osl::move_action;
 
+static bool isAddEffect8Move(const NumEffectState& state_org,Move move);
+static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move);
+void AddEffect8Test::testOne()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-OU-KI *  *  *  * +RY\n"
+			   "P2 *  *  * -KI *  *  *  *  * \n"
+			   "P3 * +GI-FU-FU * -FU * -FU * \n"
+			   "P4-FU *  *  * -FU+FU *  * +FU\n"
+			   "P5 * +KE+KE-KA *  * -FU+FU * \n"
+			   "P6+FU * -KY * +FU *  *  *  * \n"
+			   "P7 *  *  * +FU+KA * +FU *  * \n"
+			   "P8 *  *  * +GI *  *  *  *  * \n"
+			   "P9+KY+OU *  * +KI *  *  * -RY\n"
+			   "P+00KI00GI00KY\n"
+			   "P-00GI00KE00FU00FU00FU00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    CPPUNIT_ASSERT(mayNotGeneratedMove(state,Move(Position(7,6),Position(7,8),LANCE,PTYPE_EMPTY,false,WHITE)));
+    MoveVector moves;
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(state.getTurn(),state,store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,6),Position(7,8),LANCE,PTYPE_EMPTY,false,WHITE)) ||
+		   (std::cerr << moves << std::endl,0));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  *  *  * -KE-KY\n"
+			   "P2-HI *  *  *  *  * -KI-OU * \n"
+			   "P3 *  * +UM-FU *  * -KI-FU * \n"
+			   "P4-FU * -FU *  * -GI-FU * -FU\n"
+			   "P5 *  *  *  * -FU-FU * +FU * \n"
+			   "P6+FU * +FU+FU *  * +FU * +FU\n"
+			   "P7 * +FU+KE+GI+GI+FU * -UM * \n"
+			   "P8 *  * +KI * +OU * -KI *  * \n"
+			   "P9+KY+HI *  *  *  *  *  * +KY\n"
+			   "P+00GI00KE00KE00FU00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    CPPUNIT_ASSERT(mayNotGeneratedMove(state,Move(Position(3,8),Position(3,9),GOLD,PTYPE_EMPTY,false,WHITE)));
+    MoveVector moves;
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(state.getTurn(),state,store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,8),Position(3,9),GOLD,PTYPE_EMPTY,false,WHITE)) ||
+		   (std::cerr << moves << std::endl,0));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI * -KA-FU * +RY\n"
+			   "P2 * +GI-GI * -FU *  *  *  * \n"
+			   "P3 * -OU * -FU * -FU *  * -FU\n"
+			   "P4-FU-RY+KE-KY *  *  *  *  * \n"
+			   "P5 *  * +KI * +UM *  *  *  * \n"
+			   "P6+FU * +FU *  *  *  *  *  * \n"
+			   "P7 *  *  *  * +OU+FU+FU * +FU\n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9+KY *  *  *  * +KI+GI+KE+KY\n"
+			   "P+00KI00GI00FU00FU00FU00FU\n"
+			   "P-00KE00FU00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(state.getTurn(),state,store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,4),Position(6,7),LANCE,PTYPE_EMPTY,false,WHITE)) ||
+		   (std::cerr << moves << std::endl,0));
+  }
+}
 void AddEffect8Test::testDropShort()
 {
   {
@@ -214,57 +291,6 @@ void AddEffect8Test::testShort()
   {
     SimpleState state=
       CsaString(
-"P1 *  * +RY-KE *  *  * -KE-KY\n"
-"P2 *  *  * +GI * -OU-KI *  * \n"
-"P3-FU * -FU-FU * -KI *  *  * \n"
-"P4 *  *  * -UM * -FU+FU * -FU\n"
-"P5+OU *  *  *  *  *  *  *  * \n"
-"P6 *  * +FU-KI *  * +KY *  * \n"
-"P7+FU+FU *  * +FU+FU *  * +FU\n"
-"P8 * +KI *  *  *  *  *  *  * \n"
-"P9+KY+KE *  * -RY *  *  * +KY\n"
-"P+00GI00KE00FU\n"
-"P-00KA00GI00GI00FU00FU00FU00FU00FU\n"
-"+\n"
-		).getInitialState();
-    NumEffectState eState(state);
-    MoveVector moves;
-    {
-      move_action::Store store(moves);
-      GenerateAddEffect8::generate(BLACK,eState,store);
-    }
-    // 
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,2),Position(6,1),PSILVER,KNIGHT,true,BLACK)));
-  }
-  {
-    SimpleState state=
-      CsaString(
-		"P1 *  *  *  *  *  *  *  *  *\n"
-		"P2 *  *  *  *  *  *  *  *  * \n"
-		"P3+NY *  *  *  *  * -OU-KE-KY\n"
-		"P4 * +HI *  * -FU-GI-KI-FU *\n"
-		"P5 * +RY *  * +UM-FU-KI * -FU\n"
-		"P6 *  * +FU-FU *  *  * +FU *\n"
-		"P7 *  * -KE * +FU+KY *  *  *\n"
-		"P8+KE * +KA+FU+GI *  *  * +FU\n"
-		"P9 *  * +OU-GI *  *  *  * -NG\n"
-		"P+00KI00KE00FU00FU00FU00FU00FU00FU\n"
-		"P-00KI00KY00FU\n"
-		"P-00AL\n"
-		"+\n"
-		).getInitialState();
-    NumEffectState eState(state);
-    MoveVector moves;
-    {
-      move_action::Store store(moves);
-      GenerateAddEffect8::generate(BLACK,eState,store);
-    }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,4),Position(5,4),ROOK,PAWN,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,8),Position(4,5),BISHOP,PAWN,false,BLACK)));
-  }
-  {
-    SimpleState state=
-      CsaString(
 		"P1+NY+TO *  *  *  * -OU-KE-KY\n"
 		"P2 *  *  *  *  * -GI-KI *  *\n"
 		"P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -317,17 +343,7 @@ void AddEffect8Test::testShort()
       move_action::Store store(moves);
       GenerateAddEffect8::generate(BLACK,eState,store);
     }
-    // 二段目に香車が成らない手はだめ
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,5),Position(4,2),LANCE,SILVER,false,BLACK)));
-    // 歩は常に成る
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),Position(2,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,4),Position(2,3),PAWN,PTYPE_EMPTY,false,BLACK)));
-    // 飛車も常に成る
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,2),Position(5,2),PROOK,PAWN,true,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,2),Position(5,2),ROOK,PAWN,false,BLACK)));
-    // 角も常に成る
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),Position(4,3),PBISHOP,PAWN,true,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,6),Position(4,3),BISHOP,PAWN,false,BLACK)));
   }
 }
 void AddEffect8Test::testLong()
@@ -410,31 +426,6 @@ void AddEffect8Test::testLong()
   {
     SimpleState state=
       CsaString(
-"P1 *  *  *  * -FU-OU * -KE-KY\n"
-"P2 *  *  *  *  * -GI-KI *  * \n"
-"P3-FU * -FU-FU * -KI *  *  * \n"
-"P4 * +RY *  *  * -FU+FU * -FU\n"
-"P5 *  *  *  *  *  *  *  *  * \n"
-"P6 *  * +FU+FU *  * +KY *  * \n"
-"P7+FU+FU *  *  * +FU+GI * +FU\n"
-"P8 *  * +KI+GI+KI *  *  *  * \n"
-"P9+KY+KE * +OU+KE-KA * -RY+KY\n"
-"P+00GI00FU\n"
-"P-00KA00KE00FU00FU00FU00FU\n"
-"-\n"
-		).getInitialState();
-    NumEffectState eState(state);
-    MoveVector moves;
-    {
-      move_action::Store store(moves);
-      GenerateAddEffect8::generate(WHITE,eState,store);
-    }
-    // 実はopenだったのか
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,9),Position(3,8),BISHOP,PTYPE_EMPTY,false,WHITE)));
-  }
-  {
-    SimpleState state=
-      CsaString(
 "P1-KY-KE *  *  *  *  *  * -KY\n"
 "P2 *  *  *  *  *  * -KI-OU * \n"
 "P3 *  * -FU *  * -KI *  *  * \n"
@@ -484,30 +475,6 @@ void AddEffect8Test::testLong()
   {
     SimpleState state=
       CsaString(
-		"P1-KY-KE * -KI *  *  *  * +RY\n"
-		"P2 * -OU-GI * -KI *  *  *  * \n"
-		"P3 * -FU-FU-FU-FU-FU * -FU * \n"
-		"P4-FU *  *  * +KE-GI *  * +FU\n"
-		"P5 * +FU *  *  *  * -FU+FU * \n"
-		"P6+FU * -KY * +FU+FU *  *  * \n"
-		"P7 * +GI+KA+FU *  * +FU *  * \n"
-		"P8 * +OU+KI+GI *  *  *  *  * \n"
-		"P9+KY+KE *  * +KI *  *  * -RY\n"
-		"P+00KA00KY\n"
-		"P-00KE00FU00FU\n"
-		"-\n"
-		).getInitialState();
-    NumEffectState eState(state);
-    MoveVector moves;
-    {
-      move_action::Store store(moves);
-      GenerateAddEffect8::generate(WHITE,eState,store);
-    }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),Position(7,7),LANCE,BISHOP,false,WHITE)));
-  }
-  {
-    SimpleState state=
-      CsaString(
 		"P1-KY-KE * -KI *  * -GI+RY-KY\n"
 		"P2 *  *  * -OU *  * -KI *  * \n"
 		"P3-FU * -GI-FU-FU-FU *  * -FU\n"
@@ -530,7 +497,6 @@ void AddEffect8Test::testLong()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(6,4),BISHOP,PTYPE_EMPTY,false,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(4,4),BISHOP,PTYPE_EMPTY,false,BLACK)));
     // 飛車角は利きのあるところには移動しても良い
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(3,3),PBISHOP,PTYPE_EMPTY,true,BLACK)));
   }
 
   {
@@ -575,31 +541,6 @@ void AddEffect8Test::testLong()
     // 利きがblockされていることはチェックする
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(4,4),PBISHOP,PTYPE_EMPTY,false,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),LANCE,BLACK)));
-  }
-  {
-    SimpleState state=
-      CsaString(
-		"P1-KY-KE+GI *  *  * +RY * -KY\n"
-		"P2 *  * -OU * -KI * +NK *  * \n"
-		"P3-FU * -GI-FU-FU-FU *  * -FU\n"
-		"P4 *  * -FU *  *  *  *  *  * \n"
-		"P5 *  *  *  * +KA *  *  *  * \n"
-		"P6 *  *  *  *  *  *  *  *  * \n"
-		"P7+FU * +FU+FU+FU+FU+FU * +FU\n"
-		"P8 *  * -NK * +OU *  *  *  * \n"
-		"P9+KY+KE * -HI * +KI+GI * +KY\n"
-		"P+00KA00FU00FU00FU\n"
-		"P-00KI00KI00GI00FU00FU\n"
-		"+\n").getInitialState();
-    NumEffectState eState(state);
-    MoveVector moves;
-    {
-      move_action::Store store(moves);
-      GenerateAddEffect8::generate(BLACK,eState,store);
-    }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,5),Position(8,2),PBISHOP,PTYPE_EMPTY,true,BLACK)) ||
-		   (std::cerr << moves << std::endl,0)
-		   );
   }
 }
 void AddEffect8Test::testAdditional()
@@ -699,6 +640,9 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   Ptype ptype=move.ptype();
+  // 
+  if(move.isPromote()) return true;
+  if(move.capturePtype()!=PTYPE_EMPTY) return true;
   // 王が動いた時は生成しないことがある．
   if(ptype==KING) return true;
   // 飛車角のdropは2つしか生成しないので
@@ -720,7 +664,8 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
     Direction d=static_cast<Direction>(i);
     Position pos=kingPosition+Board_Table.getOffsetForBlack(d);
     if(!pos.isOnBoard()) continue;
-    if(effect_util::AdditionalEffect::count2(savedState,pos,pl)<
+    if(savedState.countEffect(pl,pos)>state.countEffect(pl,pos)) continue;
+    if(effect_util::AdditionalEffect::count2(savedState,pos,pl)>
        effect_util::AdditionalEffect::count2(state,pos,pl)){
       // 元々の駒が利きのあったところに動いても利きを持つが，追加が変わる例
       // 元々の駒が直接利きを持っていたのを間接利きに変わる例も
@@ -729,23 +674,13 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
 	 savedState.hasEffectByPiece(savedState.getPieceAt(move.from()),pos)){
 	return true;
       }
+      continue;
     }
-    for(int num=0;num<40;num++){
-      Piece p=state.getPieceOf(num);
-      if(p.ptype()==KING) continue;
-      if(p.isOnBoardByOwner(pl) &&
-	 state.hasEffectByPiece(p,pos)){
-	if(!savedState.hasEffectByPiece(savedState.getPieceOf(num),pos)){
-	  // 動いた駒の利きがなくなった時には，
-	  if(move.from().isOnBoard() &&
-	     savedState.hasEffectByPiece(savedState.getPieceAt(move.from()),pos) &&
-	     !state.hasEffectByPiece(state.getPieceAt(move.to()),pos))
-	    return true;
-	}
-      }
-    }
+    else if(effect_util::AdditionalEffect::count2(savedState,pos,pl)==
+	    effect_util::AdditionalEffect::count2(state,pos,pl)) continue;
+    else return false;
   }
-  return false;
+  return true;
 }
 /**
  * 相手の8近傍に利きをつける手かどうかのチェック.
@@ -764,6 +699,9 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
   Position kingPosition=state.getKingPosition(alt(pl));
   NumEffectState savedState(state);
   Ptype ptype=move.ptype();
+  if(move.isPromote()) return false;
+  if(move.capturePtype()!=PTYPE_EMPTY) return false;
+  if(isCheckMove(state,move)) return false;
   // 飛車角は相手の利きのあるところにはdropしない
   if(!move.from().isOnBoard() && (ptype==ROOK || ptype==BISHOP) &&
      state.hasEffectBy(alt(pl),move.to())) return false;
@@ -785,7 +723,6 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
 	 Ptype_Table.getEffect(ptypeO,Offset32(pos,move.to())).hasUnblockableEffect() &&
 	 (!(ptype==ROOK || ptype==BISHOP || ptype==PAWN) ||
 	  !(move.from().canPromote(pl) || move.to().canPromote(pl)))){
-	//	std::cerr << "returning true,d=" << d << ",ptype=" << ptype << ",move=" << move << std::endl;
 	return true;
       }
       continue;
@@ -805,8 +742,6 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
 	    !move.from().isOnBoard() ||
 	    !(ptype==ROOK || ptype==BISHOP || ptype==PAWN) ||
 	    !(move.from().canPromote(pl) || move.to().canPromote(pl)))){
-	  //	  std::cerr << "returning true,d=" << d << ",ptype=" << ptype << ",move=" << move << std::endl;
-	  //	  std::cerr << "p=" << p << std::endl;
 	  // ただ捨ての飛車，角のdropは生成しない
 	  return true;
 	}
@@ -911,7 +846,7 @@ static void testDropFile(const std::string& fileName){
       {
 	Store store(allMoves);
 	AllMoves<Store>::
-	  generateMoves(state.getTurn(),state,store);
+	  generate(state.getTurn(),state,store);
       }
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
@@ -983,7 +918,7 @@ static void testMoveFile(const std::string& fileName){
       {
 	Store store(allMoves);
 	AllMoves<Store>::
-	  generateMoves(state.getTurn(),state,store);
+	  generate(state.getTurn(),state,store);
       }
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
@@ -995,12 +930,14 @@ static void testMoveFile(const std::string& fileName){
       }
       
       for(size_t j=0;j<effectMoves.size();j++){
-	CPPUNIT_ASSERT((state.isValidMove(effectMoves[j],true)  
-			&& (isAddEffect8Move(state,effectMoves[j]) ||
-			    isCheckMove(state,effectMoves[j]))
-			) ||
-		       (std::cerr << std::endl << state << std::endl << effectMoves[j] << std::endl,0)
-		       );
+	CPPUNIT_ASSERT(state.isValidMove(effectMoves[j],true) ||
+		       (std::cerr << std::endl << state << std::endl << effectMoves[j] << std::endl,0));
+	CPPUNIT_ASSERT(isSafeMove(state,effectMoves[j]) ||
+		       (std::cerr << std::endl << state << std::endl << effectMoves[j] << std::endl,0));
+	if(!isAddEffect8Move(state,effectMoves[j]) &&
+	   !isCheckMove(state,effectMoves[j])){
+	  std::cerr << std::endl << state << std::endl << effectMoves[j] << std::endl;
+	}
       }
       // 
       for(size_t j=0;j<allMoves.size();j++){
@@ -1021,7 +958,7 @@ void AddEffect8Test::testMoveMember(){
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=20;
+  int count=200;
   if (isShortTest) 
     count=2;
   std::string fileName;

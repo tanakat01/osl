@@ -43,8 +43,10 @@ namespace osl
     {
       assert(ptr < limit);
       assert( *vPtr == ptr );
-      construct(ptr,e);
-      ++ptr;
+      if(misc::detail::BitCopyTraits<T>::value)
+	*ptr++ = e;
+      else
+	construct(ptr++,e);
 #ifndef NDEBUG
       (*vPtr)++;
 #endif

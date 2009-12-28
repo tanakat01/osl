@@ -84,7 +84,7 @@ int main(int argc, char **argv)
     if (generate_check)
     {
       move_action::Store store(legal_moves);
-      move_generator::GenerateAddEffectWithEffect<true>::generate
+      move_generator::GenerateAddEffectWithEffect::generate<true>
 	(state.getTurn(), state, state.getKingPiece(alt(state.getTurn())).position(), store);
     }
     else if (generate_old_check)

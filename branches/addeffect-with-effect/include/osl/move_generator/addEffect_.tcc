@@ -163,7 +163,7 @@ namespace osl
 	  }
 	  if (p.isOnBoardByOwner<P>())
 	  { 
-	    Open<P>::generate
+	    Open<Action>::template generate<P>
 	      (state,p,action,target,
 	       longToShort(Board_Table.getLongDirection<BLACK>(Offset32(target,from).blackOffset32<P>())));
 	    /** open attack */

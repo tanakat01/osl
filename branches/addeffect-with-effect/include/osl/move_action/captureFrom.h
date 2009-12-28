@@ -33,8 +33,8 @@ namespace osl
       template <Player PP>
       void doAction (Piece const& p, Position const& /*to*/)
       {
-	move_generator::Capture<PlayerTraits<PP>::opponent>::
-	  generate(state, p.position(), action);
+	move_generator::Capture<OrigAction>::
+	  template generate<PlayerTraits<PP>::opponent>(state, p.position(), action);
       
       }
 
@@ -42,16 +42,16 @@ namespace osl
 		      bool isPromote,Player p,Move move)
       {
 	assert(p == P);
-	move_generator::Capture<PlayerTraits<P>::opponent >::
-	  generate(state, from, action);
+	move_generator::Capture<OrigAction>::
+	  generate<PlayerTraits<P>::opponent >(state, from, action);
       
       }
       void unknownMove(Position from,Position to,Piece p1,Ptype ptype,
 		       bool isPromote,Player p,Move move)
       {
 	assert(p == P);
-	move_generator::Capture<PlayerTraits<P>::opponent >::
-	  generate(state, from, action);
+	move_generator::Capture<OrigAction>::
+	  generate<PlayerTraits<P>::opponent >(state, from, action);
       }
       /**
        * dropMove では取れない

@@ -53,6 +53,30 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
 {
   {
     SimpleState sstate=CsaString(
+      "P1 *  *  *  *  *  * +KI * -KY\n"
+      "P2 *  *  *  *  *  * +GI * -OU\n"
+      "P3 *  *  *  *  *  * +RY *  * \n"
+      "P4 *  *  *  *  *  *  * +KE * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7 *  *  *  *  *  *  * -HI * \n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 *  * +OU *  *  *  *  *  * \n"
+      "P+00FU\n"
+      "P-00AL\n"
+      "-\n").getInitialState();
+    state_t state(sstate);
+    table_t table(BLACK);
+    Dfpn searcher;
+    searcher.setTable(&table);
+    const PathEncoding path(WHITE);
+    const Move lastMove = Move(Position(2,4),KNIGHT,BLACK);;
+    ProofDisproof proofDisproof
+      =searcher.hasEscapeMove(state,HashKey(state),path,1500,lastMove);
+    CPPUNIT_ASSERT(!proofDisproof.isCheckmateSuccess());
+  }
+  {
+    SimpleState sstate=CsaString(
       "P1 *  *  *  *  *  *  * -KE-OU\n"
       "P2 *  *  *  *  *  *  *  * +FU\n"
       "P3 *  *  *  *  *  *  * +TO-FU\n"
@@ -176,6 +200,31 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     ProofDisproof pdp
       =searcher.hasCheckmateMove(state,HashKey(state),path,1000,checkMove);
     CPPUNIT_ASSERT(pdp.isCheckmateFail());
+  }
+  {
+    NumEffectState state(CsaString(
+      "P1 *  *  *  *  *  *  *  *  * \n"
+      "P2 *  *  *  *  *  *  *  *  * \n"
+      "P3 *  *  *  *  *  *  *  * -KY\n"
+      "P4 *  *  *  *  *  * +KA * -OU \n"
+      "P5 *  *  *  *  * +KI * +KY-FU\n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7 *  *  *  *  *  *  * +GI * \n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 *  * +OU *  *  *  *  *  * \n"
+      "P+00FU\n"
+      "P-00AL\n"
+      "+\n").getInitialState());
+    const PathEncoding path(BLACK);
+    table_t table(BLACK);
+    Dfpn searcher; searcher.setTable(&table);
+    Move checkMove=Move::INVALID();
+    ProofDisproof pdp
+      =searcher.hasCheckmateMove(state,HashKey(state),path,1000,checkMove);
+    CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
+    const Move bestMove=Move(Position(3,4),Position(2,3),BISHOP,PTYPE_EMPTY,false,BLACK);
+    CPPUNIT_ASSERT_EQUAL(bestMove, checkMove);
+
   }
 }
 

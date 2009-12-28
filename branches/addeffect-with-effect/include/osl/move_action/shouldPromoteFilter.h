@@ -1,3 +1,5 @@
+/** obsolete */
+#if 0
 /* shouldPromoteFilter.h
  */
 #ifndef OSL_SHOULDPROMOTEFILTER_H
@@ -82,3 +84,4 @@ namespace osl
 // ;;; mode:c++
 // ;;; c-basic-offset:2
 // ;;; End:
+#endif

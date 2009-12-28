@@ -3,7 +3,7 @@
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/ptypeTable.h"
 #include "osl/effectContent.h"
-#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/misc/loki.h"
 using namespace osl;
 
@@ -29,7 +29,7 @@ namespace osl
 	      for(;(p1=state.getPieceAt(pos)).isEmpty();pos-=offset) ;
 	      if(p1.canMoveOn<P>() &&
 		 state.hasEffectByPiece(p,pos)){
-		AddEffect<P,false>::generate(state,pos,action);
+		AddEffectWithEffect<Action>::template generate<P,false>(state,pos,action);
 	      }
 	    }
 	  }

@@ -51,7 +51,8 @@ public:
 	Store store(moves);
 	KingWalk<WHITE>::generate<>(state, store);
       }
-      CPPUNIT_ASSERT(5u == moves.size());
+      // 現在は自殺手は生成しない
+      CPPUNIT_ASSERT(4u == moves.size());
     }
   }
 };

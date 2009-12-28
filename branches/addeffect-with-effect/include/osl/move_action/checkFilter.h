@@ -1,3 +1,5 @@
+/** obsolete */
+#if 0
 /* checkFilter.h
  */
 #ifndef _MOVE_ACTION_CHECK_FILTER_H
@@ -71,3 +73,4 @@ namespace osl
 // ;;; mode:c++
 // ;;; c-basic-offset:2
 // ;;; End:
+#endif

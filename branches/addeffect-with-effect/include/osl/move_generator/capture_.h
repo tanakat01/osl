@@ -15,7 +15,7 @@ namespace osl
     /**
      * 駒を取る手を生成
      */
-    template<Player P>
+    template<class Action>
     class Capture
     {
       // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
@@ -23,29 +23,15 @@ namespace osl
       /**
        * @param target 取る駒の位置 (can be empty)
        */
-      template<class Action>
+      template<Player P>
       static void generate(const NumEffectState& state,Position target,
 			   Action& action);
-      static void generate(const NumEffectState& state,Position target,
-			   MoveVector& out)
-      {
-	move_action::Store store(out);
-	generate(state, target, store);
-      }
-      template<class Action>
-      static void generateShouldPromote(const NumEffectState& state,Position target,
-					Action& action);
-      static void generateShouldPromote(const NumEffectState& state,Position target,
-					MoveVector& out)
-      {
-	move_action::Store store(out);
-	generateShouldPromote(state, target, store);
-      }
       /**
        * @param target 取る駒の位置 (can be empty)
        * @param piece  この駒以外で取る
+       * before 2009/12/20 pinを考慮していなかった
        */
-      template<class Action>
+      template<Player P>
       static void escapeByCapture(const NumEffectState& state,Position target,
 				  Piece piece,Action& action);
     };
@@ -61,24 +47,26 @@ namespace osl
 			   Action& action)
       {
 	if (p == BLACK)
-	  Capture<BLACK>::generate(state,target,action);
+	  Capture<Action>::template generate<BLACK>(state,target,action);
 	else
-	  Capture<WHITE>::generate(state,target,action);
+	  Capture<Action>::template generate<WHITE>(state,target,action);
       }
-      static void generate(Player p, const NumEffectState& state,Position target,
+      static void generate(const NumEffectState& state,Position target,
 			   MoveVector& out)
       {
-	move_action::Store store(out);
-	generate(p, state, target, store);
+	using move_action::Store;
+	Store store(out);
+	generate(state.getTurn(), state, target, store);
       }
+
       template<class Action>
       static void escapeByCapture(Player p, const NumEffectState& state,Position target,
 				  Piece piece,Action& action)
       {
 	if (p == BLACK)
-	  Capture<BLACK>::escapeByCapture(state,target,piece,action);
+	  Capture<Action>::template escapeByCapture<BLACK>(state,target,piece,action);
 	else
-	  Capture<WHITE>::escapeByCapture(state,target,piece,action);
+	  Capture<Action>::template escapeByCapture<WHITE>(state,target,piece,action);
       }
     };
     

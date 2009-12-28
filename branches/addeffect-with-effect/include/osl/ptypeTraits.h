@@ -406,6 +406,75 @@ namespace osl
       return mayPromote(pos,Int2Type<PtypeTraits<T>::isBasic &&
 			PtypeTraits<T>::canPromote>());
     }
+    /**
+     * posにあるTの駒がpromoteする手しかない
+     */
+    static bool mustPromote(Position pos)
+    {
+      if(P==BLACK){
+	if(T==PAWN || T==LANCE) return pos.yEq<2>();
+	else if(T==KNIGHT) return pos.yLe<4>();
+	else return false;
+      }
+      else{
+	if(T==PAWN || T==LANCE) return pos.yEq<8>();
+	else if(T==KNIGHT) return pos.yGe<6>();
+	else return false;
+      }
+    }
+    /**
+     * posにあるTの駒がどの方向に動いてもpromote可能
+     */
+    static bool canPromote(Position pos)
+    {
+      if(P==BLACK){
+	if(T==PAWN || T==LANCE) return pos.yLe<4>();
+	else if(T==KNIGHT) return pos.yLe<5>();
+	else return pos.yLe<3>();
+      }
+      else{
+	if(T==PAWN || T==LANCE) return pos.yGe<6>();
+	else if(T==KNIGHT) return pos.yGe<5>();
+	else return pos.yGe<7>();
+      }
+    }
+    /**
+     * posにあるTの駒がpromote可能なdirectionに動く時だけpromote可能
+     * shortの時はその時のみYES
+     */
+    static bool checkPromote(Position pos)
+    {
+      if(P==BLACK){
+	if(T==SILVER) return pos.yEq<4>();
+	else if(T==LANCE || T==ROOK || T==BISHOP)
+	  return true;
+	else return false;
+      }
+      else{
+	if(T==SILVER) return pos.yEq<6>();
+	else if(T==LANCE || T==ROOK || T==BISHOP)
+	  return true;
+	else return false;
+      }
+    }
+    /**
+     * posにあるTの駒は次に絶対にpromoteできない
+     */
+    static bool noPromote(Position pos)
+    {
+      if(P==BLACK){
+	if(T==PAWN || T==SILVER) return pos.yGe<5>();
+	else if(T==KNIGHT) return pos.yGe<6>();
+	else if(T==LANCE || T==ROOK || T==BISHOP) return false;
+	else return true;
+      }
+      else{
+	if(T==PAWN || T==SILVER) return pos.yLe<5>();
+	else if(T==KNIGHT) return pos.yLe<4>();
+	else if(T==LANCE || T==ROOK || T==BISHOP) return false;
+	else return true;
+      }
+    }
   };
   
   

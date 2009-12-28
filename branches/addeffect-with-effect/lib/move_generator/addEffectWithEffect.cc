@@ -11,17 +11,16 @@ namespace osl{
   namespace move_generator
   {
     typedef move_action::Store store_t;
-    template void GenerateAddEffectWithEffect<true>::generate
+    template void GenerateAddEffectWithEffect::generate<true>
     (Player, const NumEffectState&, Position, store_t&);
-    template void GenerateAddEffectWithEffect<false>::generate
+    template void GenerateAddEffectWithEffect::generate<false>
     (Player, const NumEffectState&, Position, store_t&);
     // for fixed depth search
-    template void AddEffectWithEffect<BLACK, true>::generate(const NumEffectState&, Position, store_t&,bool&);
-    template void AddEffectWithEffect<WHITE, true>::generate(const NumEffectState&, Position, store_t&,bool&);
+    template void AddEffectWithEffect<store_t>::generate<BLACK, true>(const NumEffectState&, Position, store_t&,bool&);
+    template void AddEffectWithEffect<store_t>::generate<WHITE, true>(const NumEffectState&, Position, store_t&,bool&);
     //
-    template void AddEffectWithEffect<BLACK, false>::generate(const NumEffectState&, Position, store_t&,bool&);
-    template void AddEffectWithEffect<WHITE, false>::generate(const NumEffectState&, Position, store_t&,bool&);
-
+    template void AddEffectWithEffect<store_t>::generate<BLACK, false>(const NumEffectState&, Position, store_t&,bool&);
+    template void AddEffectWithEffect<store_t>::generate<WHITE, false>(const NumEffectState&, Position, store_t&,bool&);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

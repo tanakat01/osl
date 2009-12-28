@@ -15,6 +15,7 @@ namespace osl
      * 敵の8近傍に利きを付ける．
      * 王手の手は重複を避けるために，なるべく生成しない
      * (意図せずに王手になるのは仕方がない)
+     * promote, captureは生成しない．
      * @param P(template) - 手番の側のプレイヤー
      */
     template<Player P>
@@ -78,7 +79,6 @@ namespace osl
     {
       /**
        * 対象とするマスに利きを付ける手を生成する.
-       * 内部でSafeFilter をかける．
        * Note: Action がPlayerで型付けされていると，無駄があるのでStore限定に
        */
       static void generate(Player player, const NumEffectState& state,

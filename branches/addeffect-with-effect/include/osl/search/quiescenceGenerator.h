@@ -4,7 +4,6 @@
 #define OSL_QUIESCENCEGENERATOR_H
 
 #include "osl/search/shouldPromoteCut.h"
-#include "osl/move_generator/addEffect_.h"
 #include "osl/move_generator/capture_.h"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_generator/promote_.h"
@@ -134,7 +133,10 @@ inline
 void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, Position target, MoveVector& moves)
 {
-  move_generator::Capture<P>::generateShouldPromote(state, target, moves);
+  {
+    move_action::Store store(moves);
+    move_generator::GenerateCapture::generate(P,state, target, store);
+  }
 #ifndef NDEBUG
   BOOST_FOREACH(Move m, moves)
     assert(! ShouldPromoteCut::canIgnoreMove<P>(m));

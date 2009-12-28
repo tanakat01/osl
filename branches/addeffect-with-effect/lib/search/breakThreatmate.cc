@@ -2,7 +2,7 @@
  */
 #include "osl/search/breakThreatmate.h"
 #include "osl/container/moveLogProbVector.h"
-#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/move_generator/capture_.h"
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_generator/escape_.h"
@@ -66,10 +66,10 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
     if (piece.isPiece() && piece.owner() == alt(Turn)
 	&& state.hasEffectByPiece(piece, threatmate_move.from())) {
       if (Turn == BLACK)
-	move_generator::Escape<BLACK,move_action::Store,true>::generateBlocking
+	move_generator::Escape<move_action::Store>::generateBlocking<BLACK,true>
 	  (state, my_king, threatmate_move.from(), piece.position(), store);
       else
-	move_generator::Escape<WHITE,move_action::Store,true>::generateBlocking
+	move_generator::Escape<move_action::Store>::generateBlocking<WHITE,true>
 	  (state, my_king, threatmate_move.from(), piece.position(), store);
     }
   }
@@ -81,10 +81,10 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
       BOOST_STATIC_ASSERT(PtypeFuns<LANCE>::indexNum == PtypeFuns<ROOK>::indexNum);
       const int num = (attack.takeOneBit()+((PtypeFuns<LANCE>::indexNum)<<5));
       if (Turn == BLACK)
-	move_generator::Escape<BLACK,move_action::Store,true>::generateBlocking
+	move_generator::Escape<move_action::Store>::generateBlocking<BLACK,true>
 	  (state, my_king, target, state.getPieceOf(num).position(), store);
       else
-	move_generator::Escape<WHITE,move_action::Store,true>::generateBlocking
+	move_generator::Escape<move_action::Store>::generateBlocking<WHITE,true>
 	  (state, my_king, target, state.getPieceOf(num).position(), store);
     }
   }
@@ -101,7 +101,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   MoveVector all_moves;
   assert(threatmate_move.isNormal());
   const Position target = threatmate_move.to();
-  move_generator::GenerateAddEffect<false>::generate
+  move_generator::GenerateAddEffectWithEffect::generate<false>
       (Turn, state, target, all_moves);
 
   BOOST_FOREACH(Move move, all_moves)
@@ -163,8 +163,11 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 	if (move_prob > limit)
 	  continue;
 	all_moves.clear();
-	move_generator::GenerateCapture::generate
-	    (Turn, state, to, all_moves);
+	{
+	  move_action::Store store(all_moves);
+	  move_generator::GenerateCapture::generate
+	    (Turn, state, to, store);
+	}
  	BOOST_FOREACH(Move move, all_moves)
 	{
 	  out.push_back(MoveLogProb(move, move_prob));
