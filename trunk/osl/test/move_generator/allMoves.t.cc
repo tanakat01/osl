@@ -130,7 +130,7 @@ static void myStateTest(State& state0){
     const Move move=moves[i];
     CPPUNIT_ASSERT(state0.isValidMove(move));
     CPPUNIT_ASSERT(isSafeMove(state0,move));
-    CPPUNIT_ASSERT(!move.shouldPromote(move.player()));
+    CPPUNIT_ASSERT(!move.ignoreUnpromote(move.player()));
   }
   Move tmpMove=moves[0];
   ApplyMoveOfTurn::doMove(state0, tmpMove);
@@ -175,7 +175,7 @@ static void testMoveFile(const std::string& fileName){
 	);
     }
     const Move move=moves[i];
-    if(move.shouldPromote(move.player()))
+    if(move.ignoreUnpromote(move.player()))
       CPPUNIT_ASSERT(curMoves.isMember(move.promote()));
     else
       CPPUNIT_ASSERT(curMoves.isMember(move));

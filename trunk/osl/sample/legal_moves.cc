@@ -22,7 +22,7 @@ using namespace osl;
 
 int main(int argc, char **argv)
 {
-  bool csa, generate_check, quiesce_check, generate_old_check;
+  bool csa, generate_check, quiesce_check;
   boost::program_options::options_description command_line_options;
   command_line_options.add_options()
     ("csa",
@@ -33,9 +33,6 @@ int main(int argc, char **argv)
     ("generate-check", 
      boost::program_options::value<bool>(&generate_check)->default_value(false),
      "generate only check moves instead of all legal moves")
-    ("generate-old-check", 
-     boost::program_options::value<bool>(&generate_old_check)->default_value(false),
-     "generate only check moves by old generator, instead of all legal moves")
     ("generate-quiesce-check", 
      boost::program_options::value<bool>(&quiesce_check)->default_value(false),
      "generate only check moves used in quiescence search")
@@ -85,12 +82,6 @@ int main(int argc, char **argv)
     {
       move_action::Store store(legal_moves);
       move_generator::GenerateAddEffectWithEffect::generate<true>
-	(state.getTurn(), state, state.getKingPiece(alt(state.getTurn())).position(), store);
-    }
-    else if (generate_old_check)
-    {
-      move_action::Store store(legal_moves);
-      move_generator::GenerateAddEffect<true>::generate
 	(state.getTurn(), state, state.getKingPiece(alt(state.getTurn())).position(), store);
     }
     else if (quiesce_check) 

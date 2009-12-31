@@ -38,7 +38,7 @@ namespace osl
 	  Ptype pptype=osl::promote(ptype);
 	  if(((1<<pptype)&ptypeMask)!=0)
 	    action.unknownMove(from,to,toP,pptype,true,P);
-	  if(Move::shouldPromote<P>(ptype,from,to)) return;
+	  if(Move::ignoreUnpromote<P>(ptype,from,to)) return;
 	}
 	// 
 	if(((1<<ptype)&ptypeMask)!=0)

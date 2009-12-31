@@ -18,7 +18,7 @@ namespace osl
     template<class Action>
     class Capture
     {
-      // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
+      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     public:
       /**
        * @param target 取る駒の位置 (can be empty)
@@ -38,7 +38,6 @@ namespace osl
 
     /**
      * Capture の Player で特殊化できないバージョン．
-     * Player で特殊化した Action でinstantiate すると無駄なので注意．
      */
     struct GenerateCapture
     {
@@ -51,12 +50,17 @@ namespace osl
 	else
 	  Capture<Action>::template generate<WHITE>(state,target,action);
       }
-      static void generate(const NumEffectState& state,Position target,
+      static void generate(Player P, const NumEffectState& state,Position target,
 			   MoveVector& out)
       {
 	using move_action::Store;
 	Store store(out);
-	generate(state.getTurn(), state, target, store);
+	generate(P, state, target, store);
+      }
+      static void generate(const NumEffectState& state,Position target,
+			   MoveVector& out)
+      {
+	generate(state.getTurn(), state, target, out);
       }
 
       template<class Action>

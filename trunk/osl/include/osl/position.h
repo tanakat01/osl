@@ -264,19 +264,19 @@ namespace osl
       return (uintValue()&0xf)==(Y+1);
     }
     template<int Y>
-    bool yLe(typename boost::enable_if_c<Y != 2>::type *dummy=0) {
+    bool yLe(typename boost::enable_if_c<Y != 2>::type * =0) {
       return (uintValue()&0xf)<=(Y+1);
     }
     template<int Y>
-    bool yLe(typename boost::enable_if_c<Y == 2>::type *dummy=0) {
+    bool yLe(typename boost::enable_if_c<Y == 2>::type * =0) {
       return (uintValue()&0xc)==0;
     }
     template<int Y>
-    bool yGe(typename boost::enable_if_c<Y!=7>::type *dummy=0) {
+    bool yGe(typename boost::enable_if_c<Y!=7>::type * =0) {
       return (uintValue()&0xf)>=(Y+1);
     }
     template<int Y>
-    bool yGe(typename boost::enable_if_c<Y==7>::type *dummy=0) {
+    bool yGe(typename boost::enable_if_c<Y==7>::type * =0) {
       return (uintValue()&0x8)!=0;
     }
   };

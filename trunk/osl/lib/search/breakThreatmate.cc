@@ -163,11 +163,8 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 	if (move_prob > limit)
 	  continue;
 	all_moves.clear();
-	{
-	  move_action::Store store(all_moves);
-	  move_generator::GenerateCapture::generate
-	    (Turn, state, to, store);
-	}
+	move_generator::GenerateCapture::generate
+	  (Turn, state, to, all_moves);
  	BOOST_FOREACH(Move move, all_moves)
 	{
 	  out.push_back(MoveLogProb(move, move_prob));

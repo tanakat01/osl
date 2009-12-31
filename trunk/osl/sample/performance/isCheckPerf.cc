@@ -41,11 +41,7 @@ int main(int argc,char **argv)
 		    "-\n").getInitialState()));
 
   MoveVector moves;
-  {
-    move_action::Store store(moves);
-    move_generator::AllMoves<move_action::Store>::
-      generateMoves(state.getTurn(),state,store);
-  }
+  GenerateAllMoves::generate(state.getTurn(),state,moves);
 
   int count = 0;
   misc::PerfMon clock;

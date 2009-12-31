@@ -694,10 +694,7 @@ osl::Move osl::search::AlphaBeta3::nextMove()
     node.move_type = TakeBack; // fall through
     node.move_index = 0;
     if (node.moved.isNormal()) {
-      {
-	move_action::Store store(node.moves);
-	move_generator::GenerateCapture::generate(P,state, node.moved.to(), store);
-      }
+      move_generator::GenerateCapture::generate(P,state, node.moved.to(), node.moves);
       // move_order::MoveSorter::sort(node.moves, move_order::CheapPtype());
     }
   case TakeBack:
@@ -745,8 +742,7 @@ generateAllMoves(const NumEffectState& state, const SearchInfo& parent, SearchIn
 	|| (extended_futility_pruning_enabled && node.height < 200
 	    && EvalTraits<P>::betterThan(node.alpha, node.eval.value() + extended_futility_margin*EvalTraits<P>::delta))) {
       // generation considering futility pruning
-      move_action::Store store(node.moves);
-      move_generator::AllMoves<move_action::Store>::generateOnBoard<P>(state, store);
+      GenerateAllMoves::generateOnBoard<P>(state, node.moves);
     }
   }
 #if 1
@@ -763,10 +759,8 @@ generateAllMoves(const NumEffectState& state, const SearchInfo& parent, SearchIn
     return;
   }
 #  endif
-  {
-    move_action::Store store(node.moves);
-    move_generator::AllMoves<move_action::Store>::generate<P>(state, store);
-  }
+  GenerateAllMoves::generate<P>(state, node.moves);
+
   if (node.alpha != node.beta || node.height > 300)
     std::sort(node.moves.begin(), node.moves.end(), move_order::CaptureEstimation(state));
 #endif
@@ -914,10 +908,7 @@ quiesceRoot()
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
       node.moves.clear();
-      {
-	move_action::Store store(node.moves);
-	move_generator::GenerateCapture::generate(P,state, p.position(), store);
-      }
+      move_generator::GenerateCapture::generate(P,state, p.position(), node.moves);
       BOOST_FOREACH(Move move, node.moves) {
 	if (See::see(state, move) < 0)
 	  continue;
@@ -1016,10 +1007,7 @@ quiesce()
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
       node.moves.clear();
-      {
-	move_action::Store store(node.moves);
-	move_generator::GenerateCapture::generate(P,state, p.position(), store);
-      }
+      move_generator::GenerateCapture::generate(P,state, p.position(), node.moves);
 
       for (size_t k=0; k<std::min((size_t)1, node.moves.size()); ++k) {
 	const Move move = node.moves[k];

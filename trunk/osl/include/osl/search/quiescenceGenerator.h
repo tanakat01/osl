@@ -133,10 +133,7 @@ inline
 void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, Position target, MoveVector& moves)
 {
-  {
-    move_action::Store store(moves);
-    move_generator::GenerateCapture::generate(P,state, target, store);
-  }
+  move_generator::GenerateCapture::generate(P,state, target, moves);
 #ifndef NDEBUG
   BOOST_FOREACH(Move m, moves)
     assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
