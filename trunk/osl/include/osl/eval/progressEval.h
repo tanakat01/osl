@@ -63,7 +63,7 @@ namespace osl
       // Records pinned pieces of a player, not the opponent's
       // (owner of pieces == player)
       mutable CArray<PieceMask, 2> pin_mask;
-      CArray2d<int, 2, DR+1> can_check_pieces;
+      CArray2d<int, 2, SHORT8_DIRECTION_MAX+1> can_check_pieces;
       int progress_independent_bonus;
       int progress_dependent_bonus;
       int major_pieces;

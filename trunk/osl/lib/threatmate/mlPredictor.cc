@@ -30,7 +30,7 @@ double osl::threatmate::MlPredictor::predict(const NumEffectState& state,
 					     const Move move, size_t index){
   const Player turn = alt(state.getTurn());
   const Position oking = state.getKingPosition(alt(turn));
-  King8Info K = state.king8Info(alt(turn));
+  King8Info K(state.Iking8Info(alt(turn)));
   osl::progress::ml::NewProgress tprogress(state);
 
   const double* coef = predictor_coef[index];
@@ -45,11 +45,15 @@ double osl::threatmate::MlPredictor::predict(const NumEffectState& state,
       sum += coef[4];
   }
 
+  int moveCandidate;
+  if(turn==BLACK) moveCandidate=K.countMoveCandidate<BLACK>(state);
+  else moveCandidate=K.countMoveCandidate<WHITE>(state);
   sum += coef[5] * ( Neighboring8Direct::hasEffect(state, newPtypeO(turn, move.ptype()), 
 						   move.to(), oking) ) + 
-    coef[6] * ( misc::BitOp::countBit(K.moveCandidate()) ) + 
+    coef[6] * moveCandidate + 
     coef[7] * ( misc::BitOp::countBit(K.dropCandidate()) )+
     coef[8] * ( tprogress.progressAttack(alt(turn)).value() );
+  
   return sum;
 }
 double osl::threatmate::MlPredictor::probability(const NumEffectState& state, 

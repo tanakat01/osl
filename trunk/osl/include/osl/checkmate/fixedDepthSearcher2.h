@@ -24,7 +24,7 @@ namespace osl
      * 深さ0で詰み状態かどうか(攻め手の手番の場合)，王手をかける手がないかを判定可能
      * 深さ1で通常の一手詰みを判定(攻め手の手番の場合)
      * 使うのは深さ3位まで?
-     * 攻撃側の自殺手はmove generationはしてしまう(safeFilterはかけない）．一手先でチェック
+     * 攻撃側の自殺手はmove generationはしない．
      * NumEffectState専用
      */
     class FixedDepthSearcher2

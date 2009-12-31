@@ -14,6 +14,8 @@ class MoveTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testNormal);
   CPPUNIT_TEST(testSetFrom);
   CPPUNIT_TEST(testCapturePtpeO);
+  CPPUNIT_TEST(testShouldPromote);
+  CPPUNIT_TEST(testCanMakeCutted);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testValid() {
@@ -91,6 +93,99 @@ public:
     const Move drop_w(Position(5,5), KNIGHT, WHITE);
     CPPUNIT_ASSERT_EQUAL(PTYPEO_EMPTY, drop_w.capturePtypeOSafe());
     CPPUNIT_ASSERT_EQUAL(PTYPEO_EMPTY, drop_b.capturePtypeOSafe());
+  }
+  void testShouldPromote()
+  {
+    // pawn
+    CPPUNIT_ASSERT(Move(Position(4,4),Position(4,3),PAWN,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,4),Position(4,3),PPAWN,PTYPE_EMPTY,true,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,3),PAWN,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,5),Position(4,4),PAWN,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(Move(Position(4,6),Position(4,7),PAWN,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,6),Position(4,7),PPAWN,PTYPE_EMPTY,true,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,7),PAWN,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,5),Position(4,6),PAWN,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    // lance
+    CPPUNIT_ASSERT(!Move(Position(4,4),Position(4,3),LANCE,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(Move(Position(4,4),Position(4,2),LANCE,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,4),Position(4,3),PLANCE,PTYPE_EMPTY,true,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,3),LANCE,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,5),Position(4,4),LANCE,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,6),Position(4,7),LANCE,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(Move(Position(4,6),Position(4,8),LANCE,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,6),Position(4,7),PLANCE,PTYPE_EMPTY,true,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,7),LANCE,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,5),Position(4,6),LANCE,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    // bishop
+    CPPUNIT_ASSERT(Move(Position(4,4),Position(2,2),BISHOP,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(Move(Position(4,2),Position(8,6),BISHOP,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,4),Position(2,2),PBISHOP,PTYPE_EMPTY,true,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,2),Position(8,6),PBISHOP,PTYPE_EMPTY,true,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,3),BISHOP,BLACK).shouldPromote(BLACK));
+
+    CPPUNIT_ASSERT(Move(Position(6,6),Position(8,8),BISHOP,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(Move(Position(6,8),Position(2,4),BISHOP,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,6),Position(8,8),PBISHOP,PTYPE_EMPTY,true,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,8),Position(2,4),PBISHOP,PTYPE_EMPTY,true,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,7),BISHOP,WHITE).shouldPromote(WHITE));
+    // ROOK
+    CPPUNIT_ASSERT(Move(Position(4,4),Position(4,2),ROOK,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(Move(Position(4,2),Position(4,6),ROOK,PTYPE_EMPTY,false,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,4),Position(4,2),PROOK,PTYPE_EMPTY,true,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,2),Position(4,6),PROOK,PTYPE_EMPTY,true,BLACK).shouldPromote(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,3),ROOK,BLACK).shouldPromote(BLACK));
+
+    CPPUNIT_ASSERT(Move(Position(6,6),Position(6,8),ROOK,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(Move(Position(6,8),Position(6,4),ROOK,PTYPE_EMPTY,false,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,6),Position(6,8),PROOK,PTYPE_EMPTY,true,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,8),Position(6,4),PROOK,PTYPE_EMPTY,true,WHITE).shouldPromote(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,7),ROOK,WHITE).shouldPromote(WHITE));
+  }
+  void testCanMakeCutted()
+  {
+    // pawn
+    CPPUNIT_ASSERT(Move(Position(4,4),Position(4,3),PPAWN,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(Move(Position(4,3),Position(4,2),PPAWN,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,2),Position(4,1),PPAWN,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,3),PAWN,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,5),Position(4,4),PAWN,PTYPE_EMPTY,false,BLACK).canMakeCutted(BLACK));
+
+    CPPUNIT_ASSERT(Move(Position(4,6),Position(4,7),PPAWN,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(Move(Position(4,7),Position(4,8),PPAWN,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,8),Position(4,9),PPAWN,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,7),PAWN,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,5),Position(4,6),PAWN,PTYPE_EMPTY,false,WHITE).canMakeCutted(WHITE));
+    // lance
+    CPPUNIT_ASSERT(Move(Position(4,4),Position(4,2),PLANCE,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,4),Position(4,3),PLANCE,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,4),Position(4,1),PLANCE,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,3),LANCE,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,5),Position(4,4),LANCE,PTYPE_EMPTY,false,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(Move(Position(4,6),Position(4,8),PLANCE,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,6),Position(4,7),PLANCE,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,6),Position(4,9),PLANCE,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,7),LANCE,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(4,5),Position(4,6),LANCE,PTYPE_EMPTY,false,WHITE).canMakeCutted(WHITE));
+    // bishop
+    CPPUNIT_ASSERT(Move(Position(4,4),Position(2,2),PBISHOP,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(Move(Position(4,2),Position(8,6),PBISHOP,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,4),Position(2,2),PBISHOP,PTYPE_EMPTY,false,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,3),BISHOP,BLACK).canMakeCutted(BLACK));
+
+    CPPUNIT_ASSERT(Move(Position(6,6),Position(8,8),PBISHOP,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(Move(Position(6,8),Position(2,4),PBISHOP,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,6),Position(8,8),PBISHOP,PTYPE_EMPTY,false,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,7),BISHOP,WHITE).canMakeCutted(WHITE));
+    // ROOK
+    CPPUNIT_ASSERT(Move(Position(4,4),Position(4,2),PROOK,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(Move(Position(4,2),Position(4,6),PROOK,PTYPE_EMPTY,true,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,2),Position(4,6),PROOK,PTYPE_EMPTY,false,BLACK).canMakeCutted(BLACK));
+    CPPUNIT_ASSERT(!Move(Position(4,3),ROOK,BLACK).canMakeCutted(BLACK));
+
+    CPPUNIT_ASSERT(Move(Position(6,6),Position(6,8),PROOK,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(Move(Position(6,8),Position(6,4),PROOK,PTYPE_EMPTY,true,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,8),Position(6,4),PROOK,PTYPE_EMPTY,false,WHITE).canMakeCutted(WHITE));
+    CPPUNIT_ASSERT(!Move(Position(6,7),ROOK,WHITE).canMakeCutted(WHITE));
   }
 };
 

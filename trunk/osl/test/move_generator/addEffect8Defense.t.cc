@@ -52,8 +52,8 @@ testSimple0()
     AddEffect8Defense<WHITE>::generate(state, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)
 			 (7 + 4	/*Drop GOLD*/
-			 + 2	/*KING*/
-			 + 4	/*GOLD*/
+			 + 1	/*KING*/
+			 + 3	/*GOLD*/
 			 + 4	/*ROOK*/),
 			 moves.size());
   }
@@ -78,7 +78,7 @@ testSuicide0()
   {
     MoveVector moves;
     AddEffect8Defense<WHITE>::generate(state, moves);
-    CPPUNIT_ASSERT_EQUAL((size_t)5u, moves.size());
+    CPPUNIT_ASSERT_EQUAL((size_t)3u, moves.size());
   }
 }
 

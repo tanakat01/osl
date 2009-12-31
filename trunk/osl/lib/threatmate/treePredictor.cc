@@ -9,13 +9,12 @@ bool osl::threatmate::TreePredictor::predict(const NumEffectState& state,
   const int progress = (tprogress.progressAttack(alt(turn)).value());
 
   if (Neighboring8Direct::hasEffect(state, newPtypeO(turn, move.ptype()), move.to(), state.getKingPosition(alt(turn)))){
-    King8Info K = state.king8Info(alt(turn));
-    if ((progress < 5) &&
-	(! misc::BitOp::countBit(K.moveCandidate()) )&&
-	(! misc::BitOp::countBit(K.dropCandidate()) ))
-      return false;
+    King8Info K(state.Iking8Info(alt(turn)));
+    if(progress>=5 || K.dropCandidate()) return true;
+    if(turn==BLACK)
+      return K.hasMoveCandidate<BLACK>(state);
     else
-      return true;
+      return K.hasMoveCandidate<WHITE>(state);
   }
   if (progress > 5 ) {
     if (! isPiece( move.capturePtype() ) )
@@ -39,11 +38,15 @@ double osl::threatmate::TreePredictor::probability(const NumEffectState& state,
 	return 0.87601;
       return 0.69349;
     }
-    King8Info K = state.king8Info(alt(turn));
-    if (misc::BitOp::countBit(K.moveCandidate()))
-      return 0.89933;
-    if (misc::BitOp::countBit(K.dropCandidate()) )
+    King8Info K(state.Iking8Info(alt(turn)));
+    if (K.dropCandidate() )
       return 0.5637;
+    if(turn==BLACK){
+      if(K.hasMoveCandidate<BLACK>(state))
+	return 0.89933;
+    }
+    else if(K.hasMoveCandidate<WHITE>(state))
+      return 0.89933;
     return 0.22403;
   }
   if (progress < 5 )

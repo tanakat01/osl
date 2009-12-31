@@ -12,6 +12,7 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
+#include "osl/search/shouldPromoteCut.h"
 #include "osl/oslConfig.h"
 
 typedef osl::NumEffectState test_state_t;
@@ -25,6 +26,7 @@ typedef osl::NumEffectState test_state_t;
 class AddEffectTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(AddEffectTest);
+  CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testShort);
   CPPUNIT_TEST(testNear);
   CPPUNIT_TEST(testLong);
@@ -40,6 +42,7 @@ private:
   osl::SimpleState state;
 public:
   AddEffectTest();
+  void testOne();
   void testShort();
   void testNear();
   void testLong();
@@ -75,6 +78,34 @@ AddEffectTest::AddEffectTest()
 "P-00AL\n"
 "+\n"
 ).getInitialState();
+}
+
+void AddEffectTest::testOne()
+{
+  {
+    NumEffectState state(CsaString(
+"P1 *  *  *  * -KA * -OU-KE-KY\n"
+"P2-KY * -KI * -HI *  *  *  * \n"
+"P3 *  * -KE-GI-KI *  * -FU-FU\n"
+"P4-FU *  *  *  * -FU-FU *  * \n"
+"P5 * -FU+KA-FU *  * -GI+FU+KY\n"
+"P6+FU * +FU * +FU+FU *  * +HI\n"
+"P7 * +FU * +FU * +GI *  *  * \n"
+"P8 * +OU+KI+GI+KI *  *  *  * \n"
+"P9+KY+KE *  *  *  *  *  *  * \n"
+"P+00FU00FU\n"
+"P-00KE00FU00FU\n"
+"-\n"
+				   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffect<false>::
+	generate(WHITE,state,Position(5,6),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(6,4),GOLD,PTYPE_EMPTY,false,WHITE)) ||
+		   (std::cerr << moves << std::endl,0));
+  }
 }
 
 void AddEffectTest::testNear()
@@ -176,26 +207,6 @@ static void testDrop(SimpleState& state){
   MoveVector moves;
   {
     move_action::Store store(moves);
-    GenerateAddEffect<true>::
-      generate(BLACK,eState,Position(3,1),store);
-  }
-    {
-      size_t origSize=moves.size();
-      moves.unique();
-      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
-    }
-  
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),KNIGHT,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),ROOK,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,1),ROOK,BLACK)));
-  CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,4),ROOK,BLACK)));
-  for(size_t i=0;i<moves.size();i++)
-    CPPUNIT_ASSERT(eState.isValidMove(moves[i]));
-  {
-    moves.clear();
-    move_action::Store store(moves);
     GenerateAddEffect<false>::
       generate(BLACK,eState,Position(5,3),store);
   }
@@ -262,9 +273,9 @@ static void testMove(SimpleState& state){
 "+\n").getInitialState();
     State eState(state1);
     MoveVector moves;
-  // 龍
     {
       Store store(moves);
+  // 龍
       GenerateAddEffect<false>::
 	generate(BLACK,eState,Position(4,1),store);
     }
@@ -273,9 +284,9 @@ static void testMove(SimpleState& state){
   }
   State eState(state);
   MoveVector moves;
-  // ケイマ
   {
     Store store(moves);
+  // ケイマ
     GenerateAddEffect<false>::
       generate(BLACK,eState,Position(9,2),store);
   }
@@ -290,16 +301,6 @@ static void testMove(SimpleState& state){
   }
   CPPUNIT_ASSERT(moves.isMember(Move(Position(7,4),Position(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
 
-  // 銀を取って王手
-  moves.clear();
-  {
-    Store store(moves);
-    GenerateAddEffect<true>::
-      generate(BLACK,eState,Position(3,1),store);
-  }
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(4,2),PBISHOP,SILVER,false,BLACK)) ||
-		 (std::cerr << moves << std::endl,0)
-		 );
 }
 
 void AddEffectTest::testMove(){
@@ -591,6 +592,7 @@ static bool isAddEffectMove(const State& state_org,Position pos,Move move){
 
 template<typename State>
 static void testMoveFile(const std::string& fileName){
+  using osl::search::ShouldPromoteCut;
   Record rec=CsaFile(fileName).getRecord();
   State state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
@@ -601,7 +603,7 @@ static void testMoveFile(const std::string& fileName){
       {
 	Store store(allMoves);
 	AllMoves<Store>::
-	  generateMoves(state.getTurn(),state,store);
+	  generate(state.getTurn(),state,store);
       }
       for(int y=1;y<=9;y++)
 	for(int x=9;x>0;x--){
@@ -610,21 +612,23 @@ static void testMoveFile(const std::string& fileName){
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  MoveVector effectMoves;
 	  {
-	    Store storeEffect(effectMoves);
-	    if(pos==state.getKingPosition(alt(state.getTurn())))
-	      GenerateAddEffect<true>::
-		generate(state.getTurn(),state,pos,storeEffect);
-	    else
-	      GenerateAddEffect<false>::
-		generate(state.getTurn(),state,pos,storeEffect);
+	  Store storeEffect(effectMoves);
+	  if(pos==state.getKingPosition(alt(state.getTurn()))){
+	    continue;
+	  }
+	  else
+	    GenerateAddEffect<false>::
+	      generate(state.getTurn(),state,pos,storeEffect);
 	  }
 	  effectMoves.unique();
 	
+	  size_t count1=0;
 	  for(size_t j=0;j<effectMoves.size();j++){
 	    CPPUNIT_ASSERT((state.isValidMove(effectMoves[j],true)  
 			    && isAddEffectMove<State>(state,pos,effectMoves[j]))
 			   || (std::cerr << effectMoves[j] << std::endl << state << std::endl << "pos=" << pos << std::endl,0)
 			    );
+	    if(!ShouldPromoteCut::canIgnoreAndNotDrop(effectMoves[j])) count1++;
 	  }
 	  if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  // 
@@ -632,15 +636,18 @@ static void testMoveFile(const std::string& fileName){
 	  MoveVector tmpMoves;
 	  for(size_t j=0;j<allMoves.size();j++){
 	    if(isAddEffectMove<State>(state,pos,allMoves[j])){
+	      if(ShouldPromoteCut::canIgnoreAndNotDrop(allMoves[j])) continue;
 	      tmpMoves.push_back(allMoves[j]);
 	      count++;
 	      CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j]) ||
 			     (std::cerr << state << std::endl << pos << "," <<
-			      allMoves[j] << std::endl,0)
+			      allMoves[j] << std::endl,1)
 			     );
 	    }
 	  }
-	  CPPUNIT_ASSERT(count == effectMoves.size());
+	  CPPUNIT_ASSERT(count == count1 ||
+			 (std::cerr << state << std::endl << "count=" << count << ",count1=" << count1 << std::endl,0)
+	    );
 	}
     }
     Move move=moves[i];

@@ -1,3 +1,7 @@
+exe checkHashPerf
+    : checkHashPerf.cc
+    ;
+
 exe isCheckPerf
     : isCheckPerf.cc
     ;

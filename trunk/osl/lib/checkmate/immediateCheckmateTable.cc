@@ -45,9 +45,9 @@ osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable()
       ptypeDropMasks(i,ptype)=mask;
     }
   }
-  // dropMaskの初期化
+  // dropPtypeMaskの初期化
   for(int i=0;i<0x10000;i++){
-    PieceMask mask;
+    unsigned char ptypeMask=0;
     for(int k=PTYPE_BASIC_MIN;k<=PTYPE_MAX;k++){
       Ptype ptype=static_cast<Ptype>(k);
       for(int j=0;j<8;j++){
@@ -57,15 +57,13 @@ osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable()
 	if((i&(0x100<<j))!=0)continue;
 	Direction dir=static_cast<Direction>(j);
 	if(canCheckmate(ptype,dir,(i>>8)&0xff)){
-	  for(int num=Ptype_Table.getIndexMin(ptype);
-	      num<Ptype_Table.getIndexLimit(ptype);num++)
-	    mask.set(num);
+	  ptypeMask|=1u<<(k-PTYPE_BASIC_MIN);
 	  goto nextPtype;
 	}
       }
     nextPtype:;
     }
-    dropMasks[i]=mask;
+    dropPtypeMasks[i]=ptypeMask;
   }
   // blockingMaskの初期化
   for(int k=PTYPE_BASIC_MIN;k<=PTYPE_MAX;k++){

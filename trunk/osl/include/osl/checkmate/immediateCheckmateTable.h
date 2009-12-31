@@ -16,16 +16,16 @@ namespace osl
     class ImmediateCheckmateTable
     {
     private:
-      CArray<PieceMask,0x10000u> dropMasks;
+      CArray<unsigned char,0x10000u> dropPtypeMasks;
       CArray2d<unsigned char,0x100u,PTYPE_SIZE> ptypeDropMasks;
       CArray2d<unsigned char,PTYPE_SIZE,8> blockingMasks;
       CArray2d<unsigned short,PTYPE_SIZE,8> noEffectMasks;
     public:
       ImmediateCheckmateTable();
 
-      const PieceMask dropMask(King8Info canMoveMask) const
+      unsigned char dropPtypeMask(King8Info canMoveMask) const
       {
-	return dropMasks[canMoveMask.libertyDropMask()];
+	return dropPtypeMasks[canMoveMask.libertyDropMask()];
       }
       unsigned int ptypeDropMask(Ptype ptype,King8Info canMoveMask) const
       {

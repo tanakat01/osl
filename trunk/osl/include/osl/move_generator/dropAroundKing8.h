@@ -20,7 +20,7 @@ namespace osl
 	typedef move_action::ToAroundKing8Filter<P, Action> action_t;
 	//
 	action_t action_filtered(state, action);
-	Drop<action_t>::template generateMoves <P>(state, action_filtered);
+	Drop<action_t>::template generate <P>(state, action_filtered);
       }
     };
   }

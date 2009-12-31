@@ -5,6 +5,7 @@
 
 #include "osl/state/numEffectState.h"
 #include "osl/effect/numSimpleEffect.tcc"
+#include "osl/checkmate/king8Info.h"
 
 template <osl::Player P>
 bool osl::NumEffectState::

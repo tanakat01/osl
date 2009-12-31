@@ -43,7 +43,7 @@ int osl::eval::ml::King8Effect::eval(
   int result = 0;
   const Piece black_king = state.getKingPiece<BLACK>();
   const Piece white_king = state.getKingPiece<WHITE>();
-  for (int i = UL; i <= DR; ++i)
+  for (int i = SHORT8_DIRECTION_MIN; i <= SHORT8_DIRECTION_MAX; ++i)
   {
     const Direction dir = static_cast<Direction>(i);
     {
@@ -213,7 +213,7 @@ King8EffectBase::evalCommon(const osl::state::NumEffectState &state, const table
 {
   MakeEffectState f;
   CArray<int,2> result = {{0, 0}};
-  for (int i = UL; i <= DR; ++i)
+  for (int i = SHORT8_DIRECTION_MIN; i <= SHORT8_DIRECTION_MAX; ++i)
   {
     const Direction dir = static_cast<Direction>(i);
     const EffectState black_effect_state = f(state, BLACK, dir);
@@ -252,7 +252,7 @@ King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_stat
     if (! update) 
       continue;
     result[z] = 0;
-    for (int i = UL; i <= DR; ++i)
+    for (int i = SHORT8_DIRECTION_MIN; i <= SHORT8_DIRECTION_MAX; ++i)
     {
       const Direction dir = static_cast<Direction>(i);
       const EffectState effect_state = f(new_state, pl, dir);
@@ -286,7 +286,7 @@ King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_stat
     if (! update) 
       continue;
     result_o[z] = result_e[z] = 0;
-    for (int i = UL; i <= DR; ++i)
+    for (int i = SHORT8_DIRECTION_MIN; i <= SHORT8_DIRECTION_MAX; ++i)
     {
       const Direction dir = static_cast<Direction>(i);
       const EffectState effect_state = f(new_state, pl, dir);
@@ -488,7 +488,7 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 		     PieceMask /*black_mask*/, PieceMask /*white_mask*/)
 {
   int result = 0;
-  osl::checkmate::King8Info black_king = state.king8Info(BLACK);
+  osl::checkmate::King8Info black_king(state.Iking8Info(BLACK));
   const int black_liberty = black_king.liberty();
   const bool black_u_blocked =
     (black_liberty & ((DirectionTraits<UL>::mask |
@@ -506,7 +506,7 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
     (black_liberty & ((DirectionTraits<UR>::mask |
 		       DirectionTraits<R>::mask |
 		       DirectionTraits<DR>::mask))) == 0;
-  osl::checkmate::King8Info white_king = state.king8Info(WHITE);
+  osl::checkmate::King8Info white_king(state.Iking8Info(WHITE));
   const int white_liberty = white_king.liberty();
   const bool white_u_blocked =
     (white_liberty & ((DirectionTraits<UL>::mask |
@@ -525,7 +525,7 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 		       DirectionTraits<R>::mask |
 		       DirectionTraits<DR>::mask))) == 0;
 
-  for (int i = UL; i <= DR; ++i)
+  for (int i = SHORT8_DIRECTION_MIN; i <= SHORT8_DIRECTION_MAX; ++i)
   {
     const Direction dir = static_cast<Direction>(i);
     EffectState black_empty_effect_state,
@@ -634,7 +634,7 @@ MultiIntPair osl::eval::ml::
 KingXBothBlocked::eval(const NumEffectState &state)
 {
   MultiIntPair result;
-  King8Info black = state.king8Info(BLACK);
+  King8Info black(state.Iking8Info(BLACK));
   if ((black.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
 			  DirectionTraits<DL>::mask |
@@ -648,7 +648,7 @@ KingXBothBlocked::eval(const NumEffectState &state)
 	      result[BLACK]);
   }
 
-  King8Info white = state.king8Info(WHITE);
+  King8Info white(state.Iking8Info(WHITE));
   if ((white.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
 			  DirectionTraits<DL>::mask |
@@ -693,6 +693,17 @@ bool osl::eval::ml::KingXBlockedBase::isBlocked(
   const NumEffectState &state,
   int diff)
 {
+#if 1
+  const King8Info info(state.Iking8Info(P));
+  if ((diff == 1) ^ (P == BLACK))
+    return (info.liberty() & (DirectionTraits<UR>::mask 
+			      | DirectionTraits<R>::mask 
+			      | DirectionTraits<DR>::mask)) == 0;
+  assert((diff == 1 && P == BLACK) || (diff == -1 && P == WHITE));
+  return (info.liberty() & (DirectionTraits<UL>::mask 
+			    | DirectionTraits<L>::mask 
+			    | DirectionTraits<DL>::mask)) == 0;
+#else
   const Position pos = state.getKingPosition<P>();
   const int target_x = pos.x() + diff;
   for (int y = pos.y() - 1; y <= pos.y() + 1; ++y)
@@ -706,6 +717,7 @@ bool osl::eval::ml::KingXBlockedBase::isBlocked(
     }
   }
   return true;
+#endif
 }
 
 const MultiIntPair osl::eval::ml::
@@ -953,7 +965,7 @@ MultiInt osl::eval::ml::
 KingXBlocked3::eval(const NumEffectState &state)
 {
   MultiInt result;
-  King8Info black = state.king8Info(BLACK);
+  King8Info black(state.Iking8Info(BLACK));
   if ((black.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
 			  DirectionTraits<DL>::mask)) == 0) 
@@ -988,7 +1000,7 @@ KingXBlocked3::eval(const NumEffectState &state)
 		    (black.liberty() & DirectionTraits<L>::mask) == 0),
       result);
   }
-  King8Info white = state.king8Info(WHITE);
+  King8Info white(state.Iking8Info(WHITE));
   if ((white.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
 			  DirectionTraits<DL>::mask)) == 0)

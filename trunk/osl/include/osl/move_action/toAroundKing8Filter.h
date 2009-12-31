@@ -20,7 +20,7 @@ namespace osl
      * - if the king is on the edge, the area is centered.
      */
     template<Player P,class OrigAction>
-    struct ToAroundKing8Filter
+    struct ToAroundKing8Filter : public MoveAction
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
       const NumEffectState& state;
@@ -47,24 +47,42 @@ namespace osl
 	  to + Board_Table.getOffsetForBlack(D)== position_king ||
 	  to + Board_Table.getOffsetForBlack(DR)== position_king;
       }
-      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
+      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p,Move m){
 	assert(p == P);
 	if(isToAroundKing8Move(to))
-	  action.simpleMove(from,to,ptype,isPromote,P);
+	  action.simpleMove(from,to,ptype,isPromote,P,m);
       
       }
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
+      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p,Move m){
 	assert(p == P);
 	if(isToAroundKing8Move(to))
-	  action.unknownMove(from,to,p1,ptype,isPromote,P);
+	  action.unknownMove(from,to,p1,ptype,isPromote,P,m);
       }
       /**
        * dropMoveが自殺手になることはない
        */
-      void dropMove(Position to,Ptype ptype,Player p){
+      void dropMove(Position to,Ptype ptype,Player p,Move m){
 	assert(p == P);
 	if(isToAroundKing8Move(to))
-	  action.dropMove(to,ptype,P);
+	  action.dropMove(to,ptype,P,m);
+      }
+      // old interfaces
+      void simpleMove(Position from,Position to,Ptype ptype, 
+		      bool isPromote,Player p)
+      {
+	simpleMove(from,to,ptype,isPromote,p,
+		   Move(from,to,ptype,PTYPE_EMPTY,isPromote,p));
+      }
+      void unknownMove(Position from,Position to,Piece captured,
+		       Ptype ptype,bool isPromote,Player p)
+      {
+	unknownMove(from,to,captured,ptype,isPromote,p,
+		    Move(from,to,ptype,captured.ptype(),isPromote,p));
+      }
+      void dropMove(Position to,Ptype ptype,Player p)
+      {
+	dropMove(to,ptype,p,
+		 Move(to,ptype,p));
       }
     };
   } // namespace move_action

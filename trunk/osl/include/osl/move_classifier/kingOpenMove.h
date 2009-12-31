@@ -22,18 +22,24 @@ namespace osl
     template <Player P>
     struct KingOpenMove
     {
+      /**
+       * king が59
+       * rookが51->61の時，差は
+       * OFFSET -8 -> U
+       * OFFSET +8 -> D
+       * とはなるので，一直線のような気がする．ただし，そもとも，
+       * 59 - 51はpinにはならないし，今は U -> DはopenではないとしているのでOK
+       */
       static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to)
       {
-	if (! state.selectLong(from, alt(P)).any())
-	  return false;
 	int num=state.getPieceAt(from).number();
 	assert(Piece::isPieceNum(num));
 	if(!state.pinOrOpen(P).test(num)) return false;
 	// from to kingが一直線に並べば false
 	Position king=state.getKingPosition<P>();
-	return Board_Table.getShortOffsetNotKnight(Offset32(king,to))
-	  != Board_Table.getShortOffsetNotKnight(Offset32(king,from));
+	return Board_Table.getShort8Unsafe<P>(king,to)
+	  != Board_Table.getShort8<P>(king,from);
       }
       /**
        * @param exceptFor ここからの利きは除外

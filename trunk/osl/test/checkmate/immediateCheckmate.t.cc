@@ -21,6 +21,8 @@
 class ImmediateCheckmateTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(ImmediateCheckmateTest);
+  CPPUNIT_TEST(testOne);
+  CPPUNIT_TEST(testKing8Info);
   CPPUNIT_TEST(testMoveShort);
   CPPUNIT_TEST(testChallenge);
   CPPUNIT_TEST(testCheckmate);
@@ -30,6 +32,8 @@ class ImmediateCheckmateTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE_END();
 public:
   void setUp();
+  void testOne();
+  void testKing8Info();
   void testCheckmate();
   void testPawnDropFoul();
   void testDropShort();
@@ -49,6 +53,142 @@ extern bool isShortTest;
 
 typedef AllMoves<Store> DoAll;
 
+void ImmediateCheckmateTest::testOne()
+{
+}
+void ImmediateCheckmateTest::testKing8Info()
+{
+  {
+    SimpleState sstate=CsaString(
+      "P1-KY-KE+GI+KA *  * +RY * -KY\n"
+      "P2 *  * -OU * -KI * +NK *  * \n"
+      "P3-FU * -GI-FU-FU-FU *  * -FU\n"
+      "P4 *  * -FU *  *  *  *  *  * \n"
+      "P5 *  *  *  * +KA *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+      "P8 *  * -NK * +OU *  *  *  * \n"
+      "P9+KY+KE * -HI * +KI+GI * +KY\n"
+      "P+00FU00FU00FU\n"
+      "P-00KI00KI00GI00FU00FU\n"
+      "-\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // +0027KE or +5528UM
+    King8Info king8=King8Info::make(BLACK,state);
+    CPPUNIT_ASSERT_EQUAL((1u<<D),king8.liberty());
+    CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
+  }
+  {
+    SimpleState sstate=CsaString(
+      "P1-KY * -GI-KI * +HI * -KE-KY\n"
+      "P2 *  *  *  * -OU * +NK *  * \n"
+      "P3-FU * -FU-FU-FU-FU-FU * -FU\n"
+      "P4 *  *  *  *  *  *  *  *  * \n"
+      "P5 *  *  *  * -KA *  *  *  * \n"
+      "P6 *  *  *  *  *  * +FU *  * \n"
+      "P7+FU *  * +FU+FU+FU+GI * +FU\n"
+      "P8 *  * -NK * +KI * +OU *  * \n"
+      "P9+KY * -RY *  * -KA-GI+KE+KY\n"
+      "P+00KI00KI00GI00FU00FU\n"
+      "P-00FU00FU00FU\n"
+      "+\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // +0027KE or +5528UM
+    King8Info king8=King8Info::make(WHITE,state);
+    CPPUNIT_ASSERT_EQUAL((1u<<D),king8.liberty());
+    CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
+  }
+  {
+    SimpleState sstate=CsaString(
+      "P1 *  *  * -KI *  *  *  * -KY\n"
+      "P2 * +KI-GI *  *  *  *  *  * \n"
+      "P3+GI-FU-FU *  *  *  *  * -FU\n"
+      "P4-FU * -KE *  * -FU-FU-FU * \n"
+      "P5 *  * +KA *  *  *  *  *  * \n"
+      "P6 *  *  *  * -FU *  * +HI * \n"
+      "P7 * +FU+KE+FU * +KA-OU * +FU\n"
+      "P8 *  * +OU+GI *  *  *  *  * \n"
+      "P9 *  * +KI * -NG+KY *  * +KY\n"
+      "P+00KE00FU\n"
+      "P-00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+      "+\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // +0027KE or +5528UM
+    King8Info king8=King8Info::make(BLACK,state);
+    CPPUNIT_ASSERT_EQUAL((1u<<DL),king8.liberty());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U)|(1u<<UR),
+			  king8.dropCandidate());
+    CPPUNIT_ASSERT_EQUAL(255u,king8.libertyCandidate());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U)|(1u<<UR),
+			 king8.moveCandidate2());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U)|(1u<<UR),
+			 king8.spaces());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U)|(1u<<UR),
+			 king8.moves());
+    CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
+  }
+  {
+    SimpleState sstate=CsaString(
+      "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+      "P2 *  *  *  *  * -GI-KI *  *\n"
+      "P3 * +RY *  * +UM * -KI-FU-FU\n"
+      "P4 *  * +FU-FU *  *  *  *  *\n"
+      "P5 *  * -KE * +FU *  * +FU *\n"
+      "P6+KE *  * +FU+GI-FU *  * +FU\n"
+      "P7 *  * -UM *  *  *  *  *  *\n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 * +OU * -GI *  *  *  * -NG\n"
+      "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+      "P-00KI00KY00FU00FU\n"
+      "P-00AL\n"
+      "+\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    King8Info king8=King8Info::make(BLACK,state);
+    CPPUNIT_ASSERT_EQUAL((1u<<UL)|(1u<<R),
+			 king8.liberty());
+    CPPUNIT_ASSERT_EQUAL(0x00u,king8.dropCandidate());
+    CPPUNIT_ASSERT_EQUAL((1u<<UL)|(1u<<R),
+			 king8.libertyCandidate());
+    CPPUNIT_ASSERT_EQUAL(0x00u,king8.moveCandidate2());
+    CPPUNIT_ASSERT_EQUAL((1u<<UL)|(1u<<R),king8.spaces());
+    CPPUNIT_ASSERT_EQUAL((1u<<UR),king8.moves());
+    CPPUNIT_ASSERT_EQUAL((1u<<U),king8.libertyCount());
+  }
+  {
+    SimpleState sstate=CsaString(
+      "P1 *  *  * -KI *  *  *  * -KY\n"
+      "P2 * +KI-GI *  *  *  *  *  * \n"
+      "P3+GI-FU-FU *  *  *  *  * -FU\n"
+      "P4-FU * -KE *  * -FU-FU-FU * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  * -FU *  * +HI * \n"
+      "P7 * +FU+KE+FU * +KA-OU * +FU\n"
+      "P8 *  * +OU+GI * +KA *  *  * \n"
+      "P9 *  * +KI * -NG+KY *  * +KY\n"
+      "P+00KE00FU\n"
+      "P-00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+      "-\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // +0027KE or +5528UM
+    King8Info king8=King8Info::make(BLACK,state);
+    CPPUNIT_ASSERT_EQUAL((1u<<R),king8.liberty());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U),
+			 king8.dropCandidate());
+    CPPUNIT_ASSERT_EQUAL(255u,king8.libertyCandidate());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U),
+			 king8.moveCandidate2());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U),
+			 king8.spaces());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U),
+			 king8.moves());
+    CPPUNIT_ASSERT_EQUAL((1u<<UL),king8.libertyCount());
+  }
+}
 void ImmediateCheckmateTest::testPawnDropFoul()
 {
   {
@@ -624,7 +764,7 @@ static bool noEscape(const NumEffectState &state)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(state.getTurn(),state,action);
+    DoAll::generate(state.getTurn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState next_state = state;
@@ -654,7 +794,7 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(state.getTurn(),state,action);
+    DoAll::generate(state.getTurn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     if(isImmediateCheck<onlyDrop>(state,moves[i])) {
@@ -669,6 +809,69 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
  */
 void ImmediateCheckmateTest::testDropShort()
 {
+  {
+    SimpleState sstate=CsaString(
+      "P1 *  *  * -KI *  *  *  * -KY\n"
+      "P2 * +KI-GI *  *  *  *  *  * \n"
+      "P3+GI-FU-FU *  *  *  *  * -FU\n"
+      "P4-FU * -KE *  * -FU-FU-FU * \n"
+      "P5 *  * +KA *  *  *  * +HI * \n"
+      "P6 *  *  *  * -FU-KY *  *  * \n"
+      "P7 * +FU+KE+FU * +KA-OU * +FU\n"
+      "P8 *  * +OU+GI-NG *  *  *  * \n"
+      "P9 *  * +KI *  * +KY *  * +KY\n"
+      "P+00KE00FU\n"
+      "P-00HI00KI00KE00FU00FU00FU00FU00FU00FU\n"
+      "+\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove==Move(Position(2,9),KNIGHT,BLACK));
+  }
+  {
+    NumEffectState state(CsaString(
+				 "P1-KY-KE * +GI *  *  *  * -KY\n"
+				 "P2 *  * +RY *  *  *  *  *  * \n"
+				 "P3-OU * -FU *  *  *  *  *  * \n"
+				 "P4-FU-KE * -FU *  *  * -KA-FU\n"
+				 "P5 *  *  *  * +FU * +KI-FU * \n"
+				 "P6+FU * +KE * -GI+OU *  *  * \n"
+				 "P7 * +HI * +GI *  * -TO * +FU\n"
+				 "P8 *  *  *  *  * -GI+FU * +KY\n"
+				 "P9+KY *  *  *  *  *  *  *  * \n"
+				 "P+00KA00KE00FU00FU00FU\n"
+				 "P-00KI00KI00KI00FU00FU00FU00FU00FU\n"
+				 "+\n"
+			 ).getInitialState());
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(8,5),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove==Move(Position(8,5),KNIGHT,BLACK));
+  }
+  {
+    NumEffectState state(CsaString(
+				 "P1-KY-KE * +GI *  *  *  * -KY\n"
+				 "P2 *  * +RY *  *  *  *  *  * \n"
+				 "P3-OU * -FU * -KI *  *  *  * \n"
+				 "P4-FU-FU * -FU *  *  * -KA-FU\n"
+				 "P5 *  * +KA * +FU * +KI-FU * \n"
+				 "P6+FU+FU *  * -GI+OU *  *  * \n"
+				 "P7 *  * -RY+GI *  * -TO * +FU\n"
+				 "P8 *  *  *  *  * -GI+FU * +KY\n"
+				 "P9+KY *  *  *  *  *  *  *  * \n"
+				 "P+00KE00FU\n"
+				 "P-00KI00KI00KE00KE00FU00FU00FU00FU00FU\n"
+				 "+\n"
+			 ).getInitialState());
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(8,5),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove==Move(Position(8,5),KNIGHT,BLACK));
+  }
   {
     NumEffectState state(CsaString(
 				 "P1-KY-KE * +GI *  *  *  * -KY\n"
@@ -1069,7 +1272,7 @@ static void level1(const NumEffectState &state_org)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(state_org.getTurn(),state_org,action);
+    DoAll::generate(state_org.getTurn(),state_org,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState state = state_org;
@@ -1153,7 +1356,7 @@ static void testFile(std::string filename)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generateMoves(state.getTurn(),state,action);
+    DoAll::generate(state.getTurn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState new_state = state;

@@ -303,7 +303,7 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
     return quiesceCapture<P>(state, last_to);
 #endif
   MoveVector src;
-  move_generator::Capture<P>::generateShouldPromote(state, last_to, src);
+  move_generator::GenerateCapture::generate(state, last_to, src);
 
   assert(moves.empty());
   BOOST_FOREACH(Move move, src) {
@@ -335,7 +335,7 @@ namespace osl
     {
       const Piece p = state.getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       assert(p.isOnBoardByOwner<PlayerTraits<P>::opponent>());
-      move_generator::Capture<P>::generateShouldPromote(state, p.position(), store);
+      move_generator::GenerateCapture::generate(P,state, p.position(), store);
     }
   }
 }
@@ -347,8 +347,7 @@ MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, con
 #ifndef MINIMAL
   if (in_quiesce) {
     BOOST_FOREACH(Move move, src) {
-      if (ShouldPromoteCut::canIgnoreMove<P>(move))
-	continue;
+      assert(!ShouldPromoteCut::canIgnoreMove<P>(move));
       const int see = PieceEval::computeDiffAfterMoveForRP(state, move);
       if (see < 0)
 	continue;
@@ -419,11 +418,10 @@ void osl::search::
 MoveGenerator::quiesceCapture(const NumEffectState& state, Position to)
 {
   MoveVector moves;
-  move_generator::Capture<P>::generate(state, to, moves);
+  move_generator::GenerateCapture::generate(state, to, moves);
 
   BOOST_FOREACH(Move move, moves) {
-    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(move))
-      continue;
+    assert(!ShouldPromoteCut::canIgnoreAndNotDrop<P>(move));
     int see = PieceEval::computeDiffAfterMoveForRP(state, move);
     if (see < 0)
       continue;
@@ -448,8 +446,7 @@ MoveGenerator::generateAll(const SearchState2& sstate)
   const size_t moves_size_before = moves.size();
 #endif
   BOOST_FOREACH(const MoveLogProb& move, all) {
-    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(move.getMove()))
-      continue;
+    assert(!ShouldPromoteCut::canIgnoreAndNotDrop<P>(move.getMove()));
     const Move m = move.getMove();
     int limit = move.getLogProb();
     if (this->limit >= 400) {

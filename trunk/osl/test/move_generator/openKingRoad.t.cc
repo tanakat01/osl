@@ -44,7 +44,8 @@ testSimple0()
       Store store(moves);
       OpenKingRoad<BLACK>::generate(state, store);
     }
-    CPPUNIT_ASSERT_EQUAL((size_t)11u, moves.size());
+    // shouldPromoteなので 「72香不成」は生成しない
+    CPPUNIT_ASSERT_EQUAL((size_t)10u, moves.size());
   }
 
   {

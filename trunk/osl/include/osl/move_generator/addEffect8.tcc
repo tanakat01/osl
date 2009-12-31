@@ -1,7 +1,7 @@
 #ifndef _MOVE_GENERATOR_ADD_EFFECT8_TCC
 #define _MOVE_GENERATOR_ADD_EFFECT8_TCC
 #include "osl/move_generator/addEffect8.h"
-#include "osl/move_generator/open.h"
+#include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_generator/addEffect8Table.h"
 #include "osl/misc/loki.h"
 
@@ -15,7 +15,9 @@ namespace osl
   {
     namespace addeffect8{
       /**
-       * 短い利きを持つ駒のdropによる手生成.
+       * 5x5領域への駒のdropによる手生成.
+       * BISHOPやROOKは敵の利きのない場合のみ生成
+       * -> pinned以外の利きに変更(2009/12/24)
        * @param P(template) - 手番のプレイヤー
        * @param T(template) - 置こうとする駒の種類(当然basic)
        * @param state - 盤面
@@ -33,7 +35,7 @@ namespace osl
 	  if(state.getPieceAt(pos).isEmpty() &&
 	     (T!=PAWN || !state.isPawnMaskSet<P>(pos.x()))){
 	    if((T==BISHOP || T==ROOK) && 
-	       state.hasEffectBy<PlayerTraits<P>::opponent>(pos)) continue;
+	       state.hasEffectByNotPinned<PlayerTraits<P>::opponent>(pos)) continue;
 	    action.dropMove(pos,T,P);
 	  }
 	}
@@ -147,36 +149,31 @@ namespace osl
        * unblockableな動きでunblockableな利きをつける手生成.
        * @param P(template) - 攻撃側のプレイヤー
        * @param T(template) - 攻撃側の駒の種類
-       * @param isPromote(template) - 成っての攻撃(成れるかは内部でチェック)
        * @param state - 局面
        * @param from - 攻撃しようとする駒の位置
        * @param target - 攻撃しようとするマス
        */
-      template <Player P,Ptype T,class Action,bool isPromote>
+      template <Player P,Ptype T,class Action>
       void generateShortMove(NumEffectState const& state,Piece attacker,
 			     Position target, Action& action)
       {
 	Position from=attacker.position();
 	Offset32 o32=Offset32(from,target).blackOffset32<P>();
 	for(int i=0;;i++){
-	  Offset o=Add_Effect8_Table.getShortMoveOffset(isPromote,T,o32,i);
+	  Offset o=Add_Effect8_Table.getShortMoveOffset(false,T,o32,i);
 	  if(o.zero()) break;
 	  Position pos=target+o.blackOffset<P>();
 	  if((T!=KNIGHT && pos.isEdge()) ||
 	     (T==KNIGHT && !pos.isOnBoard())) continue;
-	  if(isPromote &&
-	     !from.canPromote<P>() &&
-	     !pos.canPromote<P>()) continue;
-	  if(!isPromote && 
-	     (T==PAWN ? pos.canPromote<P>() :
+	  if((T==PAWN ? pos.canPromote<P>() :
 	      (PtypeTraits<T>::isBasic 
 	       && !PtypePlayerTraits<T,P>::canDropTo(pos))))
 	    continue;
 	  Piece p=state.getPieceAt(pos);
-	  if(p.template canMoveOn<P>()){
-	    action.unknownMove(from,pos,p,
-			       (isPromote ? PtypeFuns<T>::promotePtype : T),
-			       isPromote,P);
+	  if(p.isEmpty()){
+	    if(!state.pinOrOpen(P).test(attacker.number()) ||
+	       state.pinnedCanMoveTo<P>(attacker,pos))
+	    action.simpleMove(from,pos,T,false,P);
 	  }
 	}
       }
@@ -237,13 +234,16 @@ namespace osl
        * @param from - 攻撃しようとする駒の位置
        * @param target - 攻撃しようとするマス
        */
-      template <Player P,Ptype T,class Action,bool canPromote>
+      template <Player P,Ptype T,class Action>
       void generateLongMove(NumEffectState const& state,Piece attacker,
 			    Position target, Action& action)
       {
 	Position from=attacker.position();
+	// 飛車，角はpromoteできる時はpromoteする手を生成済み
+	if((T==ROOK || T==BISHOP) && from.canPromote<P>())
+	  return;
 	Offset32 o32=Offset32(from,target).blackOffset32<P>();
-	// 間の敵の駒を取る
+	// 間の味方の駒のopen
 	OffsetPair op=Add_Effect8_Table.getBetweenOffset(T,o32);
 	if(!op.first.zero()){
 	  Position pos=target+op.first.blackOffset<P>();
@@ -255,74 +255,45 @@ namespace osl
 	      assert(!blocker.isEmpty() && !blocker.isEdge());
 	      Position pos1=blocker.position();
 	      if(blocker.isOnBoardByOwner<P>()){
-		// open
-		Open<P>::generate
-		  (state,blocker,action,pos,
-		   longToShort(Board_Table.getLongDirection<BLACK>(Offset32(pos,from).blackOffset32<P>())));
-	      }
-	      else{
-		if(canPromote && T!=LANCE && 
-		   (from.canPromote<P>() || pos1.canPromote<P>())){
-		  action.unknownMove(from,pos1,state.getPieceAt(pos1),
-				     PtypeFuns<T>::promotePtype,true,P);
-		}
-		else if (T!=LANCE || PtypePlayerTraits<KNIGHT,P>::canDropTo(pos1))
-		  action.unknownMove(from,pos1,state.getPieceAt(pos1),T,false,P);
+		Direction d=longToShort(Board_Table.getLongDirection<BLACK>(Offset32(pos,from).blackOffset32<P>()));
+//		std::cerr << "blocker=" << blocker << ",d=" << d << std::endl;
+		PieceOnBoard<Action,true>::template generate<P,true>(
+		  state,blocker,action,1<<primDir(d));
 	      }
 	    }
 	  }
 	}
+	if(T==LANCE) return;
 	// 移動後に短い利きで迫る
 	// promoteなし
 	for(int i=0;;i++){
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(false,T,o32,i);
 	  if(o.zero()) break;
 	  Position pos=target+o.blackOffset<P>();
-	  if(pos.isOnBoard() && 
-	     (T==LANCE || !canPromote || 
-	      (!from.canPromote<P>() && (!pos.canPromote<P>()))) &&
-	     state.getPieceAt(pos).template canMoveOn<P>() &&
-	     state.hasEffectByPiece(attacker,pos) &&
-	     // 2段目に成らずに香車が動くことはない
-	     (T!=LANCE || PtypePlayerTraits<KNIGHT,P>::canDropTo(pos))
-	     ){
-	    action.unknownMove(from,pos,state.getPieceAt(pos),
-			       T,false,P);
-	  }
-	}
-	// promoteの可能性
-	for(int i=0;;i++){
-	  Offset o=Add_Effect8_Table.getShortMoveOffset(true,T,o32,i);
-	  if(o.zero()) break;
-	  Position pos=target+o.blackOffset<P>();
-	  if(pos.isOnBoard() && 
-	     state.getPieceAt(pos).template canMoveOn<P>() &&
-	     (from.canPromote<P>() || pos.canPromote<P>()) &&
-	     state.hasEffectByPiece(attacker,pos)
-	     ){
-	    action.unknownMove(from,pos,state.getPieceAt(pos),
-			       PtypeFuns<T>::promotePtype,true,P);
+	  if(!pos.isOnBoard()) continue;
+	  if ((!canPromote(T) || !pos.canPromote<P>()) &&
+	      state.hasEffectByPiece(attacker,pos) &&
+	      state.getPieceAt(pos).isEmpty()){
+	    if(!state.pinOrOpen(P).test(attacker.number()) ||
+	       state.pinnedCanMoveTo<P>(attacker,pos))
+	    action.simpleMove(from,pos,T,false,P);
 	  }
 	}
 	// 移動後に長い利きで迫る
-	if(T!=LANCE){
-	  for(int i=0;;i++){
-	    OffsetPair op=Add_Effect8_Table.getLongMoveOffset(T,o32,i);
-	    if(op.first.zero()) break;
-	    Position pos1=target+op.first.blackOffset<P>();
-	    Position pos2=target+op.second.blackOffset<P>();
-	    Piece blocker=Piece::EMPTY();
-	    if(pos1.isOnBoard() && pos2.isOnBoard() &&
-	       state.getPieceAt(pos1).template canMoveOn<P>() &&
-	       state.hasEffectByPiece(attacker,pos1) &&
-	       canAddLongEffect<P,T>(state,pos1,pos2,blocker)){
-	      if(canPromote && 
-		 (from.canPromote<P>() || pos1.canPromote<P>())){
-		action.unknownMove(from,pos1,state.getPieceAt(pos1),
-				   PtypeFuns<T>::promotePtype,true,P);
-	      }
-	      else action.unknownMove(from,pos1,state.getPieceAt(pos1),T,false,P);
-	    }
+	for(int i=0;;i++){
+	  OffsetPair op=Add_Effect8_Table.getLongMoveOffset(T,o32,i);
+	  if(op.first.zero()) break;
+	  Position pos1=target+op.first.blackOffset<P>();
+	  Position pos2=target+op.second.blackOffset<P>();
+	  Piece blocker=Piece::EMPTY();
+	  if(pos1.isOnBoard() && pos2.isOnBoard() &&
+	     state.getPieceAt(pos1).isEmpty() &&
+	     (!canPromote(T) || !pos1.canPromote<P>()) &&
+	     state.hasEffectByPiece(attacker,pos1) &&
+	     canAddLongEffect<P,T>(state,pos1,pos2,blocker)){
+	    if(!state.pinOrOpen(P).test(attacker.number()) ||
+	       state.pinnedCanMoveTo<P>(attacker,pos1))
+	      action.simpleMove(from,pos1,T,false,P);
 	  }
 	}
       }
@@ -346,14 +317,13 @@ namespace osl
 	void operator()(Piece p)
 	{
 	  if (p.isPromotedNotKingGold())
-	    {
-	      generateShortMove<P,PtypeFuns<T>::promotePtype,Action,false>(state,p,target,action);
-	    }
+	  {
+	    generateShortMove<P,PtypeFuns<T>::promotePtype,Action>(state,p,target,action);
+	  }
 	  else
-	    {
-	      generateShortMove<P,T,Action,true>(state,p,target,action);
-	      generateShortMove<P,T,Action,false>(state,p,target,action);
-	    }  
+	  {
+	    generateShortMove<P,T,Action>(state,p,target,action);
+	  }  
 	}
       };
 
@@ -375,7 +345,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
 	{
-	  generateShortMove<P,GOLD,Action,false>(state,p,target,action);
+	  generateShortMove<P,GOLD,Action>(state,p,target,action);
 	}
       };
 
@@ -399,16 +369,16 @@ namespace osl
 	{
 	  Position from=p.position();
 	  if (p.isPromotedNotKingGold())
-	    {
-	      if (T==LANCE)
-		generateShortMove<P,PtypeFuns<T>::promotePtype,Action,false>(state,p,target,action);
-	      else
-		generateLongMove<P,PtypeFuns<T>::promotePtype,Action,false>(state,p,target,action);
-	    }
+	  {
+	    if (T==LANCE)
+	      generateShortMove<P,PtypeFuns<T>::promotePtype,Action>(state,p,target,action);
+	    else
+	      generateLongMove<P,PtypeFuns<T>::promotePtype,Action>(state,p,target,action);
+	  }
 	  else
-	    {
-	      generateLongMove<P,T,Action,true>(state,p,target,action);
-	    }  
+	  {
+	    generateLongMove<P,T,Action>(state,p,target,action);
+	  }  
 	}
       };
 

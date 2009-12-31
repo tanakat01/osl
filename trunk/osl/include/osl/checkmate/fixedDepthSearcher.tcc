@@ -1,7 +1,7 @@
 /* fixedDepthSearcher.tcc
  */
-#ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
-#define _CHECKMATE_FIXED_DEPTH_SERCHER_TCC
+#ifndef OSL_CHECKMATE_FIXED_DEPTH_SERCHER_TCC
+#define OSL_CHECKMATE_FIXED_DEPTH_SERCHER_TCC
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/proofPieces.h"
@@ -10,16 +10,15 @@
 #include "osl/container/moveVector.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/count.h"
-#include "osl/move_action/safeFilter.h"
-#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
-#include "osl/effect/liberty8.h"
 #include "osl/neighboring8.h"
 #include "osl/stat/ratio.h"
 #include <boost/foreach.hpp>
+#include <iostream>
 
 namespace osl
 {
@@ -97,7 +96,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   const Position target_king
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
   assert(! state->hasEffectBy<P>(target_king));
-  const King8Info info = state->king8Info(alt(P));
+  const King8Info info(state->Iking8Info(alt(P)));
   if ((! state->inCheck())
       && ImmediateCheckmate::hasCheckmateMove<P>(*state, info, target_king,
 						 best_move))
@@ -139,10 +138,18 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   const Position targetKing
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
   MoveVector moves;
-  move_generator::AddEffect<P,true>::generate(*state,targetKing,moves);
+  bool has_pawn_checkmate=false;
+  move_generator::GenerateAddEffectWithEffect::generate<true>
+    (P,*state,targetKing,moves,has_pawn_checkmate);
 
-  if (moves.size()==0)
-    return ProofDisproof::NoCheckmate();
+  if (moves.size()==0){
+    if(has_pawn_checkmate)
+      return ProofDisproof::PawnCheckmate();
+    else
+      return ProofDisproof::NoCheckmate();
+  }
+  if(has_pawn_checkmate)
+    minProof=std::min(minProof,(int)ProofDisproof::PAWN_CHECK_MATE_PROOF);
   BOOST_FOREACH(Move move, moves) {
     if (HasGuide && move == best_move)
       continue;
@@ -174,8 +181,7 @@ defenseEstimation(Move last_move, PieceStand& proof_pieces,
 {
   assert(state->getTurn() == alt(P));
   const Player Opponent = PlayerTraits<P>::opponent;
-  effect::Liberty8<Opponent> libertyKing(*state,target_position);
-  int count=libertyKing.count();
+  int count=King8Info(state->Iking8Info(Opponent)).libertyCount();
   // multiple checkなので，pawn dropではない
   if (attacker_piece.isEmpty())
   {
@@ -221,9 +227,8 @@ generateBlockingWhenLiberty0(Piece defense_king, Position attack_from,
   MoveVector all_moves;
   {
     Store store(all_moves);
-    NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
-    Escape<Defense,Store>::
-      generateBlockingKing(*state, defense_king, attack_from,store,safe_filter);
+    Escape<Store>::
+      generateBlockingKing<Defense,false>(*state, defense_king, attack_from,store);
   }
 
   BOOST_FOREACH(Move move, all_moves)
@@ -272,7 +277,9 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   const Piece target_king
     = state->template getKingPiece<Defense>();
   const Position target_position = target_king.position();
-  assert(state->hasEffectBy<P>(target_position));
+  assert(state->hasEffectBy<P>(target_position) ||
+	 (std::cerr << "\n" << *state << "\n" << last_move << std::endl,0)
+    );
   Piece attacker_piece;
   state->template findCheckPiece<Defense>(attacker_piece);
   if (depth <= 0)
@@ -290,23 +297,22 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
     using namespace move_action;
     if (attacker_piece.isEmpty()) {
       move_action::Store store(moves);
-      Escape<Defense,Store>::template
-	generateEscape<KING>(*state,target_king,store);
+      Escape<Store>::template
+	generateEscape<Defense,KING>(*state,target_king,store);
       nonblock_moves = moves.size();
     }
     else {
       const Position attack_from=attacker_piece.position();
       {
 	move_action::Store store(moves);
-	NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
-	Escape<Defense,Store>::
-	  generateCaptureKing(*state, target_king, attack_from, safe_filter);
+	Escape<Store>::
+	  generateCaptureKing<Defense>(*state, target_king, attack_from, store);
       }
       const int num_captures = moves.size();
       {
 	move_action::Store store(moves);
-	Escape<Defense,Store>::template
-	  generateEscape<KING>(*state, target_king, store);
+	Escape<Store>::template
+	  generateEscape<Defense,KING>(*state, target_king, store);
       }
       nonblock_moves = moves.size();
       blockable_check =
@@ -388,9 +394,8 @@ start_examine:
     const Position attack_from=attacker_piece.position();
     {
       move_action::Store store(moves);
-      NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
-      Escape<Defense,Store>::
-	generateBlockingKing(*state, target_king, attack_from,store,safe_filter);
+      Escape<Store>::
+	generateBlockingKing<Defense,false>(*state, target_king, attack_from,store);
     }
     if ((int)moves.size() > nonblock_moves)
       goto start_examine;
@@ -456,7 +461,7 @@ hasCheckmateWithGuide(int depth, Move& guide, PieceStand& proof_pieces)
   return attack<P,true,false>(depth, guide, proof_pieces);
 }
 
-#endif /* _CHECKMATE_FIXED_DEPTH_SERCHER_TCC */
+#endif /* OSL_CHECKMATE_FIXED_DEPTH_SERCHER_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

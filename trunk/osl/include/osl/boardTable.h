@@ -12,6 +12,9 @@ namespace osl
   class BoardTable
   {
     CArray<Direction,Offset32::SIZE> directions;
+    // 上位はoffsetが，下位3bitはdirectionが入る．　
+    CArray<signed char,Offset::ONBOARD_OFFSET_SIZE> short8Offset;
+    CArray<unsigned char,Offset::ONBOARD_OFFSET_SIZE> short8Dir;
     CArray<Offset, Offset32::SIZE> short_offsets;
     CArray<Offset, Offset32::SIZE> short_offsets_not_knight;
 #ifndef MINIMAL
@@ -118,15 +121,54 @@ namespace osl
       return short_offsets_not_knight[offset32.index()];
     }
     /**
+     * 8方向にいない場合も適当なものを返す．
+     */
+    Offset getShort8OffsetUnsafe(Position from,Position to) const{
+      int i=(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN;
+      return Offset::makeDirect(short8Offset[i]);
+    }
+    /**
+     * 8方向にいない場合も適当なものを返す．
+     */
+    template<Player P>
+    Direction getShort8Unsafe(Position from,Position to) const{
+      if(P==BLACK)
+	return static_cast<Direction>(short8Dir[(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
+      else
+	return static_cast<Direction>(short8Dir[(int)(from.uintValue())-(int)(to.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
+    }
+    template<Player P>
+    Direction getShort8(Position from,Position to) const{
+      assert(from.isOnBoard() && to.isOnBoard());
+      assert(from.x()==to.x() || from.y()==to.y() || 
+	     abs(from.x()-to.x())==abs(from.y()-to.y()));
+      return getShort8Unsafe<P>(from,to);
+    }
+
+    template<Player P>
+    Direction getShort8(Position from,Position to,Offset& o) const{
+      assert(from.isOnBoard() && to.isOnBoard());
+      assert(from.x()==to.x() || from.y()==to.y() || 
+	     abs(from.x()-to.x())==abs(from.y()-to.y()));
+      int i=(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN;
+      o=Offset::makeDirect(short8Offset[i]);
+      Direction d=static_cast<Direction>(short8Dir[i]);
+      if(P==BLACK)
+	return d;
+      else
+	return inverse(d);
+    }
+    /**
      * p0, p1の間にtがあるかどうか.
      * (t,p0), (t,p1)のどちらかが8方向である時にのみ呼び出すこと
+     * 他方も8方向でないとしたらknightの関係
      */
     bool isBetween(Position t,Position p0,Position p1) const
     {
-      Offset offset0=getShortOffsetNotKnight(Offset32(p0,t));
-      Offset offset1=getShortOffsetNotKnight(Offset32(p1,t));
-      assert(!offset0.zero() || !offset1.zero());
-      return (-offset0)==offset1;
+      int i1=(int)(t.uintValue())-(int)(p0.uintValue())-Offset::ONBOARD_OFFSET_MIN;
+      int i2=(int)(p1.uintValue())-(int)(t.uintValue())-Offset::ONBOARD_OFFSET_MIN;
+      assert(short8Dir[i1]!=DIRECTION_INVALID_VALUE || short8Dir[i2]!=DIRECTION_INVALID_VALUE);
+      return short8Dir[i1]==short8Dir[i2];
     }
   };
 

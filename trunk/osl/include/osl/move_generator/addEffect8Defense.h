@@ -1,7 +1,7 @@
 #ifndef _GENERATE_ADD_EFFECT8_DEFENSE_H
 #define _GENERATE_ADD_EFFECT8_DEFENSE_H
 #include "osl/move_generator/pieceOnBoard.h"
-#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/centering3x3.h"
 #include "osl/state/numEffectState.h"
@@ -23,7 +23,7 @@ namespace osl
 			     move_action::Store& action)
       {
 	if (!p.isOnBoard()) return;
-	GenerateAddEffect<false>::generate(P, state, p, action);
+	GenerateAddEffectWithEffect::generate<false>(P, state, p, action);
       }
 
       static void generate(const NumEffectState& state, MoveVector& moves)

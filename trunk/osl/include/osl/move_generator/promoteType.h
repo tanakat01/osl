@@ -8,6 +8,7 @@ enum PromoteType{
   NoPromoteType=0,
   CanPromoteType=1,
   CheckPromoteType=2,
+  MustPromoteType=3,
 };
 
 }

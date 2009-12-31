@@ -20,6 +20,7 @@
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/effect_util/unblockableEffect.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/eval/see.h"
@@ -843,7 +844,7 @@ searchMain(QuiescenceRecord *record,
     return cur_val;
   }
   assert(! is_king_in_check);
-  King8Info king_info = state.state().king8Info(alt(P));
+  King8Info king_info(state.state().Iking8Info(alt(P)));
   PieceMask pins = ev.pins(alt(P));
   Move checkmate_move=Move::INVALID();
   Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
@@ -1518,7 +1519,7 @@ examineTakeBack2(const MoveVector& moves,
     // 成る手が防げるか? TODO: 長い利きを近くで止める
     const Player Opponent = PlayerTraits<P>::opponent;
     MoveVector moves;
-    move_generator::GenerateAddEffect<false>::generate
+    move_generator::GenerateAddEffectWithEffect::generate<false>
       (Opponent, state.state(), threat_move.to(), moves);
     if (moves.empty())
     {

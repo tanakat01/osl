@@ -78,9 +78,9 @@ namespace osl
 	assert(ptype != KNIGHT);
 	const unsigned int liberty_mask = info.liberty();
 	const Direction d = 
-	  longToShort((player == BLACK)
-		      ? Board_Table.getLongDirection<BLACK>(to, king)
-		      : Board_Table.getLongDirection<WHITE>(to, king));
+	  (player == BLACK)
+	  ? Board_Table.getShort8<BLACK>(to, king)
+	  : Board_Table.getShort8<WHITE>(to, king);
 	return countLiberty(ptype, d, liberty_mask);
       }
       const Liberty countLibertyLong(Player player, Position to, Ptype ptype, 

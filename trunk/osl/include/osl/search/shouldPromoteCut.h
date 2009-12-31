@@ -22,9 +22,9 @@ namespace osl
       static bool canIgnore(Ptype ptype, Position from, Position to)
       {
 	assert(! from.isPieceStand());
-	return isBasic(ptype)
-	  && Ptype_Table.isBetterToPromote(ptype)
-	  && (to.canPromote<P>() || from.canPromote<P>());
+	return (ptype==LANCE && (P==BLACK ? to.y()==2 : to.y()==8)) ||
+	  (isBasic(ptype) && Ptype_Table.isBetterToPromote(ptype)
+	   && (to.canPromote<P>() || from.canPromote<P>()));
       }
       /**
        * dropでないことが確定している場合

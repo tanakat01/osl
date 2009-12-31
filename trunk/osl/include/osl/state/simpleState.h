@@ -181,7 +181,7 @@ namespace osl
 	return countPiecesOnStand(pl, Type);
       }
       bool hasPieceOnStand(Player player,Ptype ptype) const{
-	return countPiecesOnStand(player, ptype);
+	return countPiecesOnStand(player, ptype)!=0;
       }
       template<Ptype T>
       bool hasPieceOnStand(Player P) const {

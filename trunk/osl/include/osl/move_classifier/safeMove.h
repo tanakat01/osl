@@ -34,12 +34,27 @@ namespace osl
       }
     };
 
+    static inline bool isSafeMove(NumEffectState& state, Move move)
+    {
+      const Position from = move.from();
+      if (from.isPieceStand())
+	return true;
+      const Player turn = move.player();
+      const Ptype ptype = move.ptype();
+      const Position to = move.to();
+      
+      if (turn == BLACK)
+	return SafeMove<BLACK>::isMember(state, ptype, from, to);
+      else
+	return SafeMove<WHITE>::isMember(state, ptype, from, to);
+    }
     template <Player P> struct ClassifierTraits<SafeMove<P> >
     {
       static const bool drop_suitable = false;
       static const bool result_if_drop = true;
     };
   }
+  using move_classifier::isSafeMove;
 }
 #endif /* _MOVE_CLASSIFIER_SAFE_MOVE_H */
 // ;;; Local Variables:

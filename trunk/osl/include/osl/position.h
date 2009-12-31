@@ -5,6 +5,7 @@
 
 #include "osl/misc/loki.h"
 #include "osl/offset.h"
+#include <boost/utility/enable_if.hpp>
 
 namespace osl 
 {
@@ -58,6 +59,12 @@ namespace osl
     {
       assert(position < SIZE);
     }
+    /**
+     * assertなしに作る
+     */
+    static const Position makeNoCheck(int x, int y) { 
+      return Position((x*Offset::BOARD_HEIGHT)+y+1); 
+    }
     static const Position nth(unsigned int i) { return Position(i+MIN); }
     /**
      * 将棋としてのX座標を返す. Positionの内部表現に依存しない．
@@ -67,6 +74,10 @@ namespace osl
      * 将棋としてのY座標を返す. Positionの内部表現に依存しない．
      */
     int y() const { return (position&0xf)-1; }
+    /**
+     * y+1を返す
+     */
+    int y1() const { return position&0xf; }
     unsigned int index() const { return position - MIN; }
     static unsigned int indexMax() { return SIZE - MIN; }
     int indexForOffset32() const { return position + (position&0xf0); }
@@ -162,19 +173,29 @@ namespace osl
     static int reverseX(int x) { return 10-x; }
     static int reverseY(int y) { return 10-y; }
   private:
-    bool canPromote(Int2Type<BLACK>) const
+    template<Player P>
+    static bool canPromoteY(int y,Int2Type<P>);
+    static bool canPromoteY(int y,Int2Type<BLACK>)
     {
-      assert(isOnBoard());
-      return y() <= 3;
+      return y <= 3;
     }
-    bool canPromote(Int2Type<WHITE>) const
+    static bool canPromoteY(int y,Int2Type<WHITE>)
     {
-      assert(isOnBoard());
-      return y() >= 7;
+      return y >= 7;
+    }
+    bool canPromote(Int2Type<BLACK>) const{
+      return (uintValue()&0xf)<=4;
+    }
+    bool canPromote(Int2Type<WHITE>) const{
+      return (uintValue()&0x8)!=0;
     }
   public:
     template <Player P>
-    bool canPromote() const { return canPromote(Int2Type<P>()); }
+    static bool canPromoteY(int y) { return canPromoteY(y,Int2Type<P>()); }
+    template <Player P>
+    bool canPromote() const{
+      return canPromote(Int2Type<P>());
+    }
     bool canPromote(Player player) const 
     {
       if (player==BLACK) 
@@ -182,7 +203,43 @@ namespace osl
       else 
 	return canPromote<WHITE>();
     }
-
+    /**
+     * 2つのPosition(onBoardであることが前提)が，
+     * xが等しいかyが等しい
+     */
+    bool isULRD(Position pos) const{
+      assert(isOnBoard() && pos.isOnBoard());
+      unsigned int v=uintValue() ^ pos.uintValue();
+      return (((v+0xefull)^v)&0x110ull)!=0x110ull;
+    }
+    /**
+     * 2つのPosition(onBoardであることが前提)のxが等しい
+     */
+    bool isUD(Position pos) const{
+      assert(isOnBoard() && pos.isOnBoard());
+      unsigned int v=uintValue() ^ pos.uintValue();
+      return (v&0xf0)==0;
+    }
+    /**
+     * posがPlayer Pにとって上
+     */
+    template<Player P>
+    bool isU(Position pos) const{
+      assert(isOnBoard() && pos.isOnBoard());
+      unsigned int v=uintValue() ^ pos.uintValue();
+      if(P==BLACK)
+	return ((v|(uintValue()-pos.uintValue()))&0xf0)==0;
+      else
+	return ((v|(pos.uintValue()-uintValue()))&0xf0)==0;
+    }
+    /**
+     * 2つのPosition(onBoardであることが前提)のyが等しい
+     */
+    bool isLR(Position pos) const{
+      assert(isOnBoard() && pos.isOnBoard());
+      unsigned int v=uintValue() ^ pos.uintValue();
+      return (v&0xf)==0;
+    }
     Position& operator+=(Offset offset) {
       position += offset.intValue();
       return *this;
@@ -201,6 +258,26 @@ namespace osl
     }
     const Offset operator-(Position other) const {
       return Offset::makeDirect(position - other.position);
+    }
+    template<int Y>
+    bool yEq() {
+      return (uintValue()&0xf)==(Y+1);
+    }
+    template<int Y>
+    bool yLe(typename boost::enable_if_c<Y != 2>::type *dummy=0) {
+      return (uintValue()&0xf)<=(Y+1);
+    }
+    template<int Y>
+    bool yLe(typename boost::enable_if_c<Y == 2>::type *dummy=0) {
+      return (uintValue()&0xc)==0;
+    }
+    template<int Y>
+    bool yGe(typename boost::enable_if_c<Y!=7>::type *dummy=0) {
+      return (uintValue()&0xf)>=(Y+1);
+    }
+    template<int Y>
+    bool yGe(typename boost::enable_if_c<Y==7>::type *dummy=0) {
+      return (uintValue()&0x8)!=0;
     }
   };
 

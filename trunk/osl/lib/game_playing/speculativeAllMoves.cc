@@ -6,7 +6,6 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/search/timeControl.h"
 #include "osl/search/searchRecorder.h"
-#include "osl/search/shouldPromoteCut.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/usiReporter.h"
 #include "osl/move_generator/legalMoves.h"

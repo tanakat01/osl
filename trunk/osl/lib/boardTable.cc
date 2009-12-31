@@ -18,6 +18,10 @@ void osl::BoardTable::setDirections(){
     directions[offset32.index()]=Dir;
     short_offsets[offset32.index()]=offset;
     short_offsets_not_knight[offset32.index()]=offset;
+    short8Dir[Offset(dx,dy).intValue()-Offset::ONBOARD_OFFSET_MIN]=
+      longToShort(Dir);
+    short8Offset[Offset(dx,dy).intValue()-Offset::ONBOARD_OFFSET_MIN]=
+      offset.intValue();
   }
 #ifndef MINIMAL
   for(int i=1;i<=10;i++){
@@ -39,6 +43,8 @@ void osl::BoardTable::setKnightDirections(){
 }
 
 void osl::BoardTable::init(){
+  short8Dir.fill(DIRECTION_INVALID_VALUE);
+  short8Offset.fill();
   directions.fill();
   short_offsets_not_knight.fill();
 #ifndef MINIMAL

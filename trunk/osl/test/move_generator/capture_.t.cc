@@ -7,6 +7,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/oslConfig.h"
 
 typedef osl::NumEffectState test_state_t;
@@ -24,7 +25,6 @@ class generateCaptureMovesTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE( generateCaptureMovesTest );
   CPPUNIT_TEST( testMove );
   CPPUNIT_TEST( testFile );
-  CPPUNIT_TEST( testCase1 );
   CPPUNIT_TEST_SUITE_END();
 private:
   SimpleState state;
@@ -34,7 +34,6 @@ public:
   void testMove(SimpleState& state);
   void testMove();
   void testFile();
-  void testCase1();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(generateCaptureMovesTest);
@@ -75,12 +74,12 @@ void generateCaptureMovesTest::testMove(SimpleState& state)
   moves.unique();
   CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,4),PROOK,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,4),ROOK,PAWN,false,BLACK)));
+  // the next move is not generated bacause the rook should promote
   CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,4),PSILVER,PAWN,true,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,4),SILVER,PAWN,false,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(Move(Position(6,5),Position(6,4),PAWN,PAWN,false,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK)));
-  CPPUNIT_ASSERT(moves.size()==6);
+  CPPUNIT_ASSERT(moves.size()==5);
 
   for(size_t i=0;i<moves.size();i++)
     CPPUNIT_ASSERT(eState.isValidMove(moves[i]));
@@ -105,8 +104,11 @@ static void testFile(const std::string& fileName)
     {
       Store store(allMoves);
       AllMoves<Store>::
-	generateMoves(eState.getTurn(),eState,store);
+	generate(eState.getTurn(),eState,store);
     }
+    // 王手がかかっているときはcaptureを呼ばない
+    if(eState.hasEffectBy(alt(eState.getTurn()),eState.getKingPosition(eState.getTurn())))
+      continue;
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--)
       {
@@ -126,11 +128,14 @@ static void testFile(const std::string& fileName)
 			     captureMoves[j].to()==pos ) ||
 			    (std::cerr << eState << captureMoves[j] << std::endl,0)
 	      );
+	    CPPUNIT_ASSERT( !captureMoves[j].shouldPromote(eState.getTurn()));
+	    CPPUNIT_ASSERT( isSafeMove(eState,captureMoves[j]));
 	  }
 	  for(size_t j=0;j<allMoves.size();j++)
 	  {
 	    if(allMoves[j].to()==pos)
 	    {
+	      if(!isSafeMove(eState,allMoves[j])) continue;
 	      CPPUNIT_ASSERT(captureMoves.isMember(allMoves[j])||
 			     (std::cerr << eState << pos << std::endl << allMoves[j] << std::endl << captureMoves << std::endl,0));
 	    }
@@ -148,7 +153,7 @@ void generateCaptureMovesTest::testFile()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=100;
+  int count=1000;
   if (isShortTest) 
     count=10;
   std::string fileName;
@@ -162,33 +167,6 @@ void generateCaptureMovesTest::testFile()
   }
 }
 
-void generateCaptureMovesTest::testCase1()
-{
-  SimpleState state = CsaString(
-    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
-    "P2 * -HI *  *  *  *  *  *  * \n"
-    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
-    "P4 *  *  *  *  *  *  *  *  * \n"
-    "P5 *  *  *  *  *  *  *  * -KA\n"
-    "P6 *  * +FU *  *  * -FU *  * \n"
-    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
-    "P8 * +GI *  *  *  *  * +HI * \n"
-    "P9+KY+KE * +KI+OU+KI+GI+KE+KY\n"
-    "P+00KA\n"
-    "+\n").getInitialState();
-  test_state_t eState(state);
-
-  MoveVector moves;
-  {
-    Store store(moves);
-    GenerateCapture::generate(BLACK,eState,Position(3,6),store);
-  }
-  moves.unique();
-
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(3,7),Position(3,6),PAWN,PAWN,false,BLACK)) ||
-		 (std::cerr << eState << moves << std::endl,0));
-  
-}
 
 // ;;; Local Variables:
 // ;;; mode:c++
