@@ -18,7 +18,6 @@
 #include "osl/neighboring8.h"
 #include "osl/stat/ratio.h"
 #include <boost/foreach.hpp>
-#include <iostream>
 
 namespace osl
 {
@@ -277,9 +276,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   const Piece target_king
     = state->template getKingPiece<Defense>();
   const Position target_position = target_king.position();
-  assert(state->hasEffectBy<P>(target_position) ||
-	 (std::cerr << "\n" << *state << "\n" << last_move << std::endl,0)
-    );
+  assert(state->hasEffectBy<P>(target_position));
   Piece attacker_piece;
   state->template findCheckPiece<Defense>(attacker_piece);
   if (depth <= 0)

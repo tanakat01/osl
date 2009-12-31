@@ -260,7 +260,7 @@ namespace osl
 			      + (static_cast<unsigned int>(newPtype)<<24));
     }
     template<Player P>
-    static bool shouldPromote(Ptype ptype,Position from,Position to){
+    static bool ignoreUnpromote(Ptype ptype,Position from,Position to){
       switch(ptype){
       case PAWN: 
 	return to.canPromote<P>();
@@ -272,24 +272,24 @@ namespace osl
       }
     }
     /**
-     * 合法手ではあるが，打歩詰め絡み以外では有利にはならない手
+     * 合法手ではあるが，打歩詰め絡み以外では有利にはならない手.  
      * TODO 遅い
      */
     template<Player P>
-    bool shouldPromote() const{
+    bool ignoreUnpromote() const{
       assert(player()==P);
       if(isDrop()) return false;
-      return shouldPromote<P>(ptype(),from(),to());
+      return ignoreUnpromote<P>(ptype(),from(),to());
     }
-    bool shouldPromote(Player pl) const{
-      if(pl==BLACK) return shouldPromote<BLACK>();
-      else return shouldPromote<WHITE>();
+    bool ignoreUnpromote(Player pl) const{
+      if(pl==BLACK) return ignoreUnpromote<BLACK>();
+      else return ignoreUnpromote<WHITE>();
     }
     /**
-     * shouldPromoteでcutされた手をunpromoteして作れる
+     * MoveをunpromoteするとcutUnpromoteなMoveになる
      */
     template<Player P>
-    bool canMakeCutted() const{
+    bool hasIgnoredUnpromote() const{
       assert(player()==P);
       if(!isPromote()) return false;
       switch(ptype()){
@@ -302,9 +302,9 @@ namespace osl
       default: return false;
       }
     }
-    bool canMakeCutted(Player pl) const{
-      if(pl==BLACK) return canMakeCutted<BLACK>();
-      else return canMakeCutted<WHITE>();
+    bool hasIgnoredUnpromote(Player pl) const{
+      if(pl==BLACK) return hasIgnoredUnpromote<BLACK>();
+      else return hasIgnoredUnpromote<WHITE>();
     }
   };
   inline bool operator<(Move lhs, Move rhs)

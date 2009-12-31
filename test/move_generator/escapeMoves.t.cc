@@ -433,7 +433,7 @@ static void testMoveFile(const std::string& fileName){
 	  if(p.ptype()==KING){
 	    for (size_t i=0;i<escapeMoves.size();i++){
 	      assert(neState.isConsistent(true));
-	      CPPUNIT_ASSERT(!escapeMoves[i].shouldPromote(neState.getTurn()));
+	      CPPUNIT_ASSERT(!escapeMoves[i].ignoreUnpromote(neState.getTurn()));
 	      
 	      NumEffectState next_state = neState;
 	      ApplyMoveOfTurn::doMove(next_state, escapeMoves[i]);

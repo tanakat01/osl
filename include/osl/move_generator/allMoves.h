@@ -1,8 +1,10 @@
-#ifndef _GENERATE_ALL_MOVES_H
-#define _GENERATE_ALL_MOVES_H
+#ifndef OSL_GENERATE_ALL_MOVES_H
+#define OSL_GENERATE_ALL_MOVES_H
 #include "osl/state/numEffectState.h"
 #include "osl/misc/loki.h"
+#include "osl/move_action/store.h"
 #include "osl/move_action/concept.h"
+#include "osl/container/moveVector.h"
 #include <boost/static_assert.hpp>
 
 namespace osl
@@ -14,7 +16,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * Move::shouldPromote() でないすべての手を生成
+     * Move::ignoreUnpromote() でないすべての手を生成
      * @param Action move_action
      */
     template<class Action>
@@ -52,10 +54,24 @@ namespace osl
   struct GenerateAllMoves
   {
     static void generate(Player p, const NumEffectState& state, container::MoveVector&);
+    template <Player P>
+    static void generate(const NumEffectState& state, MoveVector& out)
+    {
+      typedef move_action::Store store_t;
+      store_t store(out);
+      move_generator::AllMoves<store_t>::generate<P>(state, store);
+    }
+    template <Player P>
+    static void generateOnBoard(const NumEffectState& state, MoveVector& out)
+    {
+      typedef move_action::Store store_t;
+      store_t store(out);
+      move_generator::AllMoves<store_t>::generateOnBoard<P>(state, store);
+    }
   };
 } // namespace osl
 
-#endif /* _GENERATE_ALL_MOVES_H */
+#endif /* OSL_GENERATE_ALL_MOVES_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -1,5 +1,5 @@
-#ifndef _GENERATE_ALL_MOVES_TCC
-#define _GENERATE_ALL_MOVES_TCC
+#ifndef OSL_GENERATE_ALL_MOVES_TCC
+#define OSL_GENERATE_ALL_MOVES_TCC
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_generator/pieceOnBoard.tcc"
@@ -67,7 +67,7 @@ namespace osl
   } // namespace move_generator
 } // namespace osl
 
-#endif /* _GENERATE_ALL_MOVES_TCC */
+#endif /* OSL_GENERATE_ALL_MOVES_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

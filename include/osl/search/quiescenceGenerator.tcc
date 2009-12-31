@@ -1286,10 +1286,7 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 	  < state.countEffect(alt(P), s))
 	continue;
       MoveVector candidate;
-      {
-	Store store(candidate);
-	move_generator::GenerateCapture::generate(P,state, s, store);
-      }
+      move_generator::GenerateCapture::generate(P,state, s, candidate);
 
       BOOST_FOREACH(Move m, candidate) {
 	if (m.isPromote() 

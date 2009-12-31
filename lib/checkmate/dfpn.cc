@@ -1356,7 +1356,7 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves, bool &ha
     }
     BOOST_FOREACH(Move move, moves)
     {
-      if(move.canMakeCutted<P>()){
+      if(move.hasIgnoredUnpromote<P>()){
 	if(Ptype_Table.getEffect(unpromote(move.ptypeO()),move.to(),state.getKingPosition(alt(P))).hasEffect() ||
 	   !Ptype_Table.getEffect(move.ptypeO(),move.to(),state.getKingPosition(alt(P))).hasEffect())
 	  moves.push_back(move.unpromote());
@@ -1780,7 +1780,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
 		     Position last_to, DfpnMoveVector& moves)
 {
   assert(moves.empty());
-  const Player altP=PlayerTraits<P>::opponent;
+  const Player AltP=PlayerTraits<P>::opponent;
 #ifdef GRAND_PARENT_DELAY
   const bool delay_node = last_to != Position() 
       && state.hasEffectBy(alt(P), last_to)
@@ -1789,7 +1789,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
   if (delay_node)
   {
     DfpnMoveVector all;
-    move_generator::GenerateEscape<altP>::
+    move_generator::GenerateEscape<AltP>::
 	generateCheapKingEscape(state, all);
 
     BOOST_FOREACH(Move move, all) {
@@ -1798,25 +1798,25 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
       }
     }
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort<altP>(state, moves);
+    sort<AltP>(state, moves);
 #endif
   }
   else 
 #endif
   {
-    move_generator::GenerateEscape<altP>::
+    move_generator::GenerateEscape<AltP>::
 	generateCheapKingEscape(state, moves);
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort<altP>(state, moves);
+    sort<AltP>(state, moves);
 #endif
   }
 
   if (need_full_width) {
     DfpnMoveVector others;
-    move_generator::GenerateEscape<altP>::
+    move_generator::GenerateEscape<AltP>::
       generateKingEscape(state, others);
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort<altP>(state, others);
+    sort<AltP>(state, others);
 #endif
     const int org_size = moves.size();
     BOOST_FOREACH(Move move, others) {
@@ -1825,7 +1825,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     }
     BOOST_FOREACH(Move move, moves)
     {
-      if(move.canMakeCutted<altP>())
+      if(move.hasIgnoredUnpromote<AltP>())
 	moves.push_back(move.unpromote());
     }
   }
