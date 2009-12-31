@@ -87,6 +87,13 @@ namespace osl
       mask_t& mask = mutableMask(PtypeFuns<PTYPE>::indexNum);
       mask &= ~mask_t::makeDirect(PtypeFuns<PtypeFuns<PTYPE>::basicType>::indexMask);
     }
+    /** unpromote(PTYPE) の駒のbit を立てる */
+    template <Ptype PTYPE>
+    void setBit()
+    {
+      mask_t& mask = mutableMask(PtypeFuns<PTYPE>::indexNum);
+      mask |= mask_t::makeDirect(PtypeFuns<PtypeFuns<PTYPE>::basicType>::indexMask);
+    }
   };
 
   // TODO: PieceMask32 と PieceMask64 に分離
