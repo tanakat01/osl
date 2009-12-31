@@ -56,7 +56,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
       Board_Table.nextPosition(defender, king, UUL)
     }};
   if (state.inCheck()
-      && (info.dropCandidate() || info.moveCandidate()
+      && (info.dropCandidate() || info.moveCandidate2()
 	  || /* only when has knight or knight effect */info.liberty() == 0))
     return true;
   if (move.capturePtype() != PTYPE_EMPTY) {
@@ -138,7 +138,7 @@ CheckmateIfCapture::cannotCapture(NumEffectState& state,
   using namespace move_generator;
   using namespace move_action;
   MoveVector moves;		// may contain unsafe move
-  GenerateCapture::generate(state.getTurn(), state, last_to, moves);
+  GenerateCapture::generate(state, last_to, moves);
 
   if (moves.empty())
     return false;

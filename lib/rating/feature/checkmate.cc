@@ -73,13 +73,13 @@ bool osl::rating::Threatmate::isCandidate(const NumEffectState& state, Move move
       && Neighboring8Direct::hasEffectOrAdditional(state, move.capturePtypeO(), move.to(), king))
     return true;
 
-  const King8Info info = state.king8Info(defender);
+  const King8Info info(state.king8Info(defender));
   if (move.capturePtype() != PTYPE_EMPTY
       && (info.dropCandidate()
 	  || (info.liberty() == 0 && captureForKnightCheck(state, move, king))))
     return true;
   if (state.inCheck()
-      && (info.dropCandidate() || info.moveCandidate() 
+      && (info.dropCandidate() || info.moveCandidate2() 
 	  || /* only when hand knight or knight effect */info.liberty() == 0))
     return true;
   if (info.liberty() == 0

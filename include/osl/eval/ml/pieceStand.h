@@ -151,9 +151,10 @@ namespace osl
 	template <Player Defense>
 	static bool canCheck(const NumEffectState &state)
 	{
-	  const King8Info king = state.king8Info(Defense);
+	  const Player Attack=PlayerTraits<Defense>::opponent;
+	  const King8Info king(state.Iking8Info(Defense));
 	  return (king.dropCandidate() != 0 ||
-		  king.moveCandidate() != 0 ||
+		  king.hasMoveCandidate<Attack>(state) ||
 		  KnightCheck::canCheck<Defense>(state));
 	}
       };

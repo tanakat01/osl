@@ -200,6 +200,14 @@ namespace osl
       result += (new_from.uintValue()<<8);
       return makeDirect(result);
     }
+    Move newAddFrom(Position new_from) const
+    {
+      assert(isNormal());
+      assert(from().uintValue()==0);
+      int result = static_cast<int>(intValue());
+      result += (new_from.uintValue()<<8);
+      return makeDirect(result);
+    }
     /**
      * no capture moveからcapture moveを作る
      */
@@ -230,13 +238,75 @@ namespace osl
     }
     /**
      * moveのtoをoffsetだけ変える．
+     * 元のtoが0以外でも使える
      */
-    inline Move newAddTo(Offset o){
-      assert((intValue()&0xff)==0);
+    inline Move newAddTo(Offset o) const{
       return makeDirect(intValue()+o.intValue());
     }
+    /**
+     * つくってあったmoveの雛形のpositionをsetする．
+     * mのtoは0
+     */
+    inline Move newAddTo(Position pos) const{
+      assert((intValue()&0xff)==0);
+      return Move::makeDirect(intValue()+pos.uintValue());
+    }
+    /**
+     * 作ってあったPTYPE_EMPTYのひな形のPTYPEをsetする 
+     */
+    inline Move newAddPtype(Ptype newPtype) const{
+      assert(ptype()==PTYPE_EMPTY);
+      return Move::makeDirect(intValue()
+			      + (static_cast<unsigned int>(newPtype)<<24));
+    }
+    template<Player P>
+    static bool shouldPromote(Ptype ptype,Position from,Position to){
+      switch(ptype){
+      case PAWN: 
+	return to.canPromote<P>();
+      case BISHOP: case ROOK: 
+	return to.canPromote<P>() || from.canPromote<P>();
+      case LANCE:
+	return (P==BLACK ? to.y()==2 : to.y()==8);
+      default: return false;
+      }
+    }
+    /**
+     * 合法手ではあるが，打歩詰め絡み以外では有利にはならない手
+     * TODO 遅い
+     */
+    template<Player P>
+    bool shouldPromote() const{
+      assert(player()==P);
+      if(isDrop()) return false;
+      return shouldPromote<P>(ptype(),from(),to());
+    }
+    bool shouldPromote(Player pl) const{
+      if(pl==BLACK) return shouldPromote<BLACK>();
+      else return shouldPromote<WHITE>();
+    }
+    /**
+     * shouldPromoteでcutされた手をunpromoteして作れる
+     */
+    template<Player P>
+    bool canMakeCutted() const{
+      assert(player()==P);
+      if(!isPromote()) return false;
+      switch(ptype()){
+      case PPAWN: 
+	return (P==BLACK ? to().y()!=1 : to().y()!=9);
+      case PLANCE:
+	return (P==BLACK ? to().y()==2 : to().y()==8);
+      case PBISHOP: case PROOK: 
+	return true;
+      default: return false;
+      }
+    }
+    bool canMakeCutted(Player pl) const{
+      if(pl==BLACK) return canMakeCutted<BLACK>();
+      else return canMakeCutted<WHITE>();
+    }
   };
-
   inline bool operator<(Move lhs, Move rhs)
   {
 #ifdef PRESERVE_MOVE_ORDER

@@ -23,7 +23,7 @@ namespace osl
 	Piece piece = state.getPieceOnBoard(pos);
 	if (piece != Piece::EMPTY() && piece.owner() == P)
 	{
-	  PieceOnBoard<P>::generate(state, piece, action);
+	  PieceOnBoard<Action>::template generate<P,false>(state, piece, action);
 	}
       }
       

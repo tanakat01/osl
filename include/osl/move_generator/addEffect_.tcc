@@ -163,7 +163,7 @@ namespace osl
 	  }
 	  if (p.isOnBoardByOwner<P>())
 	  { 
-	    Open<P>::generate
+	    Open<Action>::template generate<P>
 	      (state,p,action,target,
 	       longToShort(Board_Table.getLongDirection<BLACK>(Offset32(target,from).blackOffset32<P>())));
 	    /** open attack */
@@ -478,6 +478,7 @@ template <class Action>
 void osl::move_generator::AddEffect<P,isAttackToKing>::
 generate(const NumEffectState& state,Position target,Action& action)
 {
+//  BOOST_STATIC_ASSERT(!isAttackToKing);
   NearMask nearMask=NearMask::make<P>(state,target);
   /* 各種類によるmove */
   AddEffectShort<P,PAWN,isAttackToKing>::generate(state,target,action,nearMask);

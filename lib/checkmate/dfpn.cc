@@ -13,10 +13,8 @@
 #include "osl/checkmate/pawnCheckmateMoves.h"
 #include "osl/checkmate/proofTreeDepthDfpn.h"
 #include "osl/move_generator/escape_.h"
-#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/move_action/store.h"
-#include "osl/move_action/safeFilter.h"
-#include "osl/move_action/checkFilter.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
@@ -1335,7 +1333,7 @@ Dfpn::sort(const NumEffectState& state, DfpnMoveVector& moves)
 
 template <osl::Player P> 
 void osl::checkmate::
-Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves)
+Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves, bool &has_pawn_checkmate)
 {
   assert(moves.empty());
   if (state.inCheck(P))
@@ -1351,11 +1349,20 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves)
   }
   else
   {
-    move_action::Store store(moves);
-    typedef move_action::SafeFilter<P,move_action::Store> safe_filter_t;
-    safe_filter_t safe_filter(state,store);
-    move_generator::AddEffect<P,true>::generate
-      (state,state.getKingPiece(alt(P)).position(),safe_filter);
+    {
+      move_action::Store store(moves);
+      move_generator::AddEffectWithEffect<move_action::Store>::template generate<P,true>
+	(state,state.getKingPiece(alt(P)).position(),store,has_pawn_checkmate);
+    }
+    BOOST_FOREACH(Move move, moves)
+    {
+      if(move.canMakeCutted<P>()){
+	if(Ptype_Table.getEffect(unpromote(move.ptypeO()),move.to(),state.getKingPosition(alt(P))).hasEffect() ||
+	   !Ptype_Table.getEffect(move.ptypeO(),move.to(),state.getKingPosition(alt(P))).hasEffect())
+	  moves.push_back(move.unpromote());
+      }
+    }
+    
   }
   sort<P>(state, moves);
 }
@@ -1498,11 +1505,15 @@ Dfpn::attack()
   }
 
   // move generation
-  generateCheck<P>(tree->state, node.moves);
+  bool has_pawn_checkmate=false;
+  generateCheck<P>(tree->state, node.moves,has_pawn_checkmate);
   if (node.moves.empty()) {
     record.setDisproofPieces(DisproofPieces::leaf(tree->state, alt(P), 
 						  record.stands[alt(P)]));
-    record.proof_disproof = ProofDisproof::NoCheckmate();
+    if(has_pawn_checkmate)
+      record.proof_disproof = ProofDisproof::PawnCheckmate();
+    else
+      record.proof_disproof = ProofDisproof::NoCheckmate();
     return;
   }
   // probe all
@@ -1513,7 +1524,7 @@ Dfpn::attack()
   {
     node.allocate(node.moves.size());
     const King8Info info_modified 
-      = Edge_Table.resetEdgeFromLiberty(alt(P), tree->king(alt(P)).position(), tree->state.king8Info(alt(P)));
+      = Edge_Table.resetEdgeFromLiberty(alt(P), tree->king(alt(P)).position(), King8Info(tree->state.Iking8Info(alt(P))));
     for (size_t i=0; i<node.moves.size(); ++i) {
 #ifdef MEMORIZE_SOLVED_IN_BITSET
       if (record.solved & (1ull << i))
@@ -1769,6 +1780,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
 		     Position last_to, DfpnMoveVector& moves)
 {
   assert(moves.empty());
+  const Player altP=PlayerTraits<P>::opponent;
 #ifdef GRAND_PARENT_DELAY
   const bool delay_node = last_to != Position() 
       && state.hasEffectBy(alt(P), last_to)
@@ -1777,7 +1789,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
   if (delay_node)
   {
     DfpnMoveVector all;
-    move_generator::GenerateEscape<PlayerTraits<P>::opponent>::
+    move_generator::GenerateEscape<altP>::
 	generateCheapKingEscape(state, all);
 
     BOOST_FOREACH(Move move, all) {
@@ -1786,30 +1798,35 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
       }
     }
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort<PlayerTraits<P>::opponent>(state, moves);
+    sort<altP>(state, moves);
 #endif
   }
   else 
 #endif
   {
-    move_generator::GenerateEscape<PlayerTraits<P>::opponent>::
+    move_generator::GenerateEscape<altP>::
 	generateCheapKingEscape(state, moves);
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort<PlayerTraits<P>::opponent>(state, moves);
+    sort<altP>(state, moves);
 #endif
   }
 
   if (need_full_width) {
     DfpnMoveVector others;
-    move_generator::GenerateEscape<PlayerTraits<P>::opponent>::
+    move_generator::GenerateEscape<altP>::
       generateKingEscape(state, others);
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort<PlayerTraits<P>::opponent>(state, others);
+    sort<altP>(state, others);
 #endif
     const int org_size = moves.size();
     BOOST_FOREACH(Move move, others) {
       if (std::find(moves.begin(), moves.begin()+org_size, move) == moves.begin()+org_size)
 	moves.push_back(move);
+    }
+    BOOST_FOREACH(Move move, moves)
+    {
+      if(move.canMakeCutted<altP>())
+	moves.push_back(move.unpromote());
     }
   }
   // TODO: 受け方の打歩詰め王手
@@ -2286,10 +2303,11 @@ Dfpn::analyze(const PathEncoding& path_src,
     std::cerr << "\n";
     DfpnMoveVector moves;
     if (state.getTurn() == table->attack()) {
+      bool has_pawn_checkmate=false;
       if (state.getTurn() == BLACK)
-	generateCheck<BLACK>(state, moves);
+	generateCheck<BLACK>(state, moves, has_pawn_checkmate);
       else
-	generateCheck<WHITE>(state, moves);
+	generateCheck<WHITE>(state, moves, has_pawn_checkmate);
     }    
     else {
       const Position grand_parent_delay_last_to

@@ -4,7 +4,6 @@
 #include "osl/pieceTable.h"
 #include "osl/hash/hashKey.h"
 
-#include "osl/move_generator/addEffectTable.h"
 #include "osl/move_generator/addEffect8Table.h"
 #include "osl/progress/ptypeProgress.h"
 #include "osl/progress/effect5x3Table.h"
@@ -112,7 +111,6 @@ namespace osl
   const eval::PtypeEvalTable eval::Ptype_Eval_Table;
   const hash::HashGenTable hash::Hash_Gen_Table;
   // PtypeTable, BoardTable -> AddEffectTable
-  const move_generator::AddEffectTable move_generator::Add_Effect_Table;
   // PtypeTable, BoardTable -> AddEffect8Table
   const move_generator::addeffect8::AddEffect8Table move_generator::Add_Effect8_Table;
 

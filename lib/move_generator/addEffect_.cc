@@ -11,9 +11,9 @@ namespace osl{
   namespace move_generator
   {
     typedef move_action::Store store_t;
-    template void GenerateAddEffect<true>::generate
-    (Player, const NumEffectState&, Position, store_t&);
     template void GenerateAddEffect<false>::generate
+    (Player, const NumEffectState&, Position, store_t&);
+    template void GenerateAddEffect<true>::generate
     (Player, const NumEffectState&, Position, store_t&);
 
     typedef move_action::SafeFilter<BLACK,store_t> safe_black_t;
@@ -24,12 +24,6 @@ namespace osl{
 						   store_t&);
     template void AddEffect<WHITE,false>::generate(const NumEffectState&, Position, 
 						   store_t&);
-    // for fixed depth search
-    template void AddEffect<BLACK, true>::generate(const NumEffectState&, Position, store_t&);
-    template void AddEffect<WHITE, true>::generate(const NumEffectState&, Position, store_t&);
-
-    template void AddEffect<BLACK, true>::generate<move_action::SafeFilter<BLACK, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<BLACK, move_action::Store>&);
-    template void AddEffect<WHITE, true>::generate<move_action::SafeFilter<WHITE, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<WHITE, move_action::Store>&);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

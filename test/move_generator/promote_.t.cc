@@ -155,7 +155,7 @@ static void testFile(const std::string& fileName)
     {
       Store store(allMoves);
       AllMoves<Store>::
-	generateMoves(eState.getTurn(),eState,store);
+	generate(eState.getTurn(),eState,store);
     }
     { // check nocapture
       MoveVector promoteMoves;

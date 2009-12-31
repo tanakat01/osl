@@ -33,32 +33,47 @@ namespace osl
       template <Player PP>
       void doAction (Piece const& p, Position const& /*to*/)
       {
-	move_generator::Capture<PlayerTraits<PP>::opponent>::
-	  generate(state, p.position(), action);
+	move_generator::Capture<OrigAction>::
+	  template generate<PlayerTraits<PP>::opponent>(state, p.position(), action);
       
       }
 
       void simpleMove(Position from,Position to,Ptype ptype,
-		      bool isPromote,Player p)
+		      bool isPromote,Player p,Move move)
       {
 	assert(p == P);
-	move_generator::Capture<PlayerTraits<P>::opponent >::
-	  generate(state, from, action);
+	move_generator::Capture<OrigAction>::
+	  generate<PlayerTraits<P>::opponent >(state, from, action);
       
       }
       void unknownMove(Position from,Position to,Piece p1,Ptype ptype,
-		       bool isPromote,Player p)
+		       bool isPromote,Player p,Move move)
       {
 	assert(p == P);
-	move_generator::Capture<PlayerTraits<P>::opponent >::
-	  generate(state, from, action);
+	move_generator::Capture<OrigAction>::
+	  generate<PlayerTraits<P>::opponent >(state, from, action);
       }
       /**
        * dropMove では取れない
        */
-      void dropMove(Position to,Ptype ptype,Player p){
+      void dropMove(Position to,Ptype ptype,Player p,Move move){
 	assert(p == P);
 	return;
+      }
+      // old interfaces
+      void simpleMove(Position from,Position to,Ptype ptype, 
+		      bool isPromote,Player p)
+      {
+	simpleMove(from,to,ptype,isPromote,p,Move());
+      }
+      void unknownMove(Position from,Position to,Piece captured,
+		       Ptype ptype,bool isPromote,Player p)
+      {
+	unknownMove(from,to,captured,ptype,isPromote,p,Move());
+      }
+      void dropMove(Position to,Ptype ptype,Player p)
+      {
+	dropMove(to,ptype,p,Move());
       }
     };
   } // namespace move_action

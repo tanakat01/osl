@@ -12,7 +12,7 @@ osl::mobility::MobilityTable::MobilityTable(osl::state::SimpleState const& state
     int moveMask=Ptype_Table.getMoveMask(p.ptype());
     for(int i=0;i<8;i++){
       Direction d=static_cast<Direction>(i);
-      if(p.owner()==WHITE) d=static_cast<Direction>(7-i);
+      if(p.owner()==WHITE) d=inverse(d);
       d=shortToLong(d);
       if((moveMask&dirToMask(d))==0) continue;
       Offset o=Board_Table.getOffsetForBlack(static_cast<Direction>(i));

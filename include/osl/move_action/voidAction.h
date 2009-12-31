@@ -12,6 +12,12 @@ namespace osl
      */
     class VoidAction {
     public:
+      void simpleMove(Position, Position, Ptype, bool, Player,Move){
+      }
+      void unknownMove(Position, Position, Piece, Ptype, bool, Player,Move){
+      }
+      void dropMove(Position, Ptype, Player,Move){
+      }
       void simpleMove(Position, Position, Ptype, bool, Player){
       }
       void unknownMove(Position, Position, Piece, Ptype, bool, Player){

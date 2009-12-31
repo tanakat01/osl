@@ -57,7 +57,7 @@ namespace osl
    *  に決めうちした方が良い?
    *
    * カテゴリ+駒+位置の指定
-   *  - Open<Player P>
+   *  - Open<Action>
    *  - GenerateOpen
    *  primary methodを
    *   template<Player P> 

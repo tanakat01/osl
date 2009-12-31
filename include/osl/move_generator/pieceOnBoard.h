@@ -1,8 +1,6 @@
 #ifndef OSL_PIECE_ON_BOARD_H
 #define OSL_PIECE_ON_BOARD_H
-#include "osl/move_generator/promoteType.h"
 #include "osl/move_action/concept.h"
-#include "osl/move_action/store.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
 #include <boost/static_assert.hpp>
@@ -15,223 +13,137 @@ namespace osl
   }
   namespace move_generator
   {
-    namespace bits
-    {
-      /**
-       * PieceOnBoard で一部で長い動きを扱う
-       */
-      template <Player P,Ptype Type,PromoteType CanP,Direction Dir>
-      struct PieceOnBoardLong
-      {
-	BOOST_STATIC_ASSERT(DirectionTraits<Dir>::isLong);
-	template <class Action>
-	static void generate(const NumEffectState& state,
-			     Position pos, Action& action);
-      };
-    
-      /**
-       * PieceOnBoard の一部で短い動きを扱う
-       */
-      template <Player P,Ptype T,PromoteType CanP,Direction Dir>
-      struct PieceOnBoardShort
-      {
-	BOOST_STATIC_ASSERT(! DirectionTraits<Dir>::isLong);
-	template <class Action>
-	static void generate(const NumEffectState& state,
-			     Position pos, Action& action)
-	{
-	  // BOOST_FUNCTION_REQUIRE(Action,osl::move_action,Concept);
-	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	  Position toPos=pos+offset;
-	  Piece p1=state.getPieceAt(toPos);
-	  if (p1.canMoveOn<P>())
-	  {
-	    if (CanP==CanPromoteType 
-		|| (CanP==CheckPromoteType
-		    && DirectionTraits<Dir>::canPromoteTo 
-		    && toPos.canPromote<P>()))
-	    {
-	      action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
-	      if (PtypePlayerTraits<T,P>::canDropTo(toPos))
-		action.unknownMove(pos,toPos,p1,T,false,P);
-	    }
-	    else
-	    {
-	      action.unknownMove(pos,toPos,p1,T,false,P);
-	    }
-	  }
-	}
-      };
-
-      /**
-       * PieceOnBoard の一部で Dir 専用の動き.
-       * Dir 方向に合法的に動けることが確認済
-       */
-      template <Player P,Ptype T,PromoteType CanP,Direction Dir>
-      struct PieceOnBoardDirUnsafe
-      {
-	// BOOST_STATIC_ASSERT((PtypeTraits<MoveT>::moveMask & DirectionTraits<Dir>::mask));
-	template <class Action>
-	static void generate(const NumEffectState& state,
-			     Position pos, Action& action,Int2Type<true>)
-	{
-	  PieceOnBoardLong<P,T,CanP,Dir>::generate(state,pos,action);
-	}
-
-	template <class Action>
-	static void generate(const NumEffectState& state,
-			     Position pos, Action& action,Int2Type<false>)
-	{
-	  PieceOnBoardShort<P,T,CanP,Dir>::generate(state,pos,action);
-	}
-
-	template <class Action>
-	static void generate(const NumEffectState& state,
-			     Position pos, Action& action)
-	{
-	  generate(state,pos,action,
-		   Int2Type<DirectionTraits<Dir>::isLong>());
-	}
-      };
-    } // bits
-
-    template <Player P,Ptype T,Ptype MoveT,PromoteType CanP,Direction Dir>
-    struct PieceOnBoardDir
-    {
-    private:
-      template <class Action>
-      static void generate(const NumEffectState& state,
-			   Position pos, Action& action,Int2Type<true>)
-      {
-	bits::PieceOnBoardDirUnsafe<P,T,NoPromoteType,Dir>::
-	  generate(state,pos,action);
-      }
-
-      template <class Action>
-      static void generate(const NumEffectState& state,Position pos, Action& action,Int2Type<false>)
-      {
-	bits::PieceOnBoardDirUnsafe<P,T,CanP,Dir>::
-	  generate(state,pos,action);
-      }
-
-      template <class Action>
-      static void generateIfValid(const NumEffectState& state,
-				  Position pos, Action& action, Int2Type<true>)
-      {
-	generate(state,pos,action,
-		 Int2Type<(CanP == CheckPromoteType 
-			   && !DirectionTraits<Dir>::canPromoteTo)>());
-      }
-      template <class Action>
-      static void generateIfValid(const NumEffectState&,
-				  Position, Action&, Int2Type<false>)
-      {
-      }
-    public:
-      template <class Action>
-      static void generate(const NumEffectState& state,
-			   Position pos, Action& action)
-      {
-	generateIfValid(state,pos,action,
-			Int2Type<(PtypeTraits<MoveT>::moveMask 
-				  & DirectionTraits<Dir>::mask) !=0>());
-      }
-    };
-    
-    /**
-     * PieceOnBoard の一部．Ptype の他色々固定固定
-     */
-    template <Player P,Ptype Type,Ptype MoveType,PromoteType CanP>
-    struct PieceOnBoardTypePromotion
-    {
-      template <class Action>
-      static void generate(const NumEffectState& state,
-			   Position pos, Action& action);
-    };
-
-
-    /**
-     * PieceOnBoard の一部．Ptype 固定
-     */
-    template <Player P, Ptype T>
-    struct PieceOnBoardType
-    {
-      // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      template <class Action>
-      static void generate(const NumEffectState& state,Piece p, Action& action,
-			   Int2Type<true>)
-      {
-	const Position pos=p.position();
-	if (p.isPromotedNotKingGold())
-	{
-	  PieceOnBoardTypePromotion<P,PtypeFuns<T>::promotePtype,PtypeTraits<PtypeFuns<T>::promotePtype>::moveType,NoPromoteType>::
-	    generate(state,pos,action);
-	}
-	else
-	{
-	  if (pos.canPromote<P>())
-	    PieceOnBoardTypePromotion<P,T,T,CanPromoteType>::
-	      generate(state,pos,action);
-	  else
-	    PieceOnBoardTypePromotion<P,T,T,CheckPromoteType>::
-	      generate(state,pos,action);
-	}
-      }
-      template <class Action>
-      static void generate(const NumEffectState& state,Piece p, Action& action,
-			   Int2Type<false>)
-      {
-	const Position pos=p.position();
-	PieceOnBoardTypePromotion<P,T,T,NoPromoteType>
-	  ::generate(state,pos,action);
-      }
-
-      template <class Action>
-      static void generate(const NumEffectState& state,Piece p, Action& action)
-      {
-	generate(state,p,action,Int2Type<PtypeTraits<T>::canPromote>());
-      }
-    };
-    
     /**
      * 特定のpieceを動かす手を生成
      */
-    template <Player P>
+    template<class Action,bool noCapturePromote=false>
     struct PieceOnBoard
     {
-      //BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      template <class Action>
-      static void generateMovesPawn(const NumEffectState& state,Piece p, Action& action,BitXmask& pawnMask)
+      /**
+       * 駒pがマスtargetに利きをもっているとして，手を生成する．
+       */
+      template<Player P>
+      static void generatePieceUnsafe(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
       {
-	Position pos=p.position();
-	if (p.isPromotedNotKingGold())
-	{
-	  PieceOnBoardTypePromotion<P,PPAWN,GOLD,NoPromoteType>::
-	    generate(state,pos,action);
-	}
-	else
-	{
-	  pawnMask.set(pos.x());
-	  if (pos.canPromote<P>())
-	    PieceOnBoardTypePromotion<P,PAWN,PAWN,CanPromoteType>::
-	      generate(state,pos,action);
+	Ptype ptype=p.ptype();
+	Position from=p.position();
+	if(canPromote(ptype)){
+	  if(target.canPromote<P>()){
+	    action.unknownMove(from,target,p1,promote(ptype),true,P);
+	    int y=(P==BLACK ? target.y() : 10-target.y());
+	    if(!Ptype_Table.isBetterToPromote(ptype) && 
+	       (((ptype==LANCE || ptype==PAWN) ? y==3 : true )) &&
+	       Ptype_Table.canDropTo(P,ptype,target))
+	      action.unknownMove(from,target,p1,ptype,false,P);
+	  }
+	  else if(from.canPromote<P>()){
+	    action.unknownMove(from,target,p1,promote(ptype),true,P);
+	    if(!Ptype_Table.isBetterToPromote(ptype))
+	      action.unknownMove(from,target,p1,ptype,false,P);
+	  }
 	  else
-	    PieceOnBoardTypePromotion<P,PAWN,PAWN,CheckPromoteType>::
-	      generate(state,pos,action);
+	    action.unknownMove(from,target,p1,ptype,false,P);
 	}
+	else{
+	  action.unknownMove(from,target,p1,ptype,false,P);
+	}
+      }
+      template<Player P>
+      static void generatePiece(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
+      {
+	if(p.ptype()==KING){
+	  // 王手がかかっているときには自分の影になっている手も生成してしまう
+	  const Player altP=PlayerTraits<P>::opponent;
+//	  assert(!state.hasEffectBy<altP>(p.position()));
+	  // 自殺手
+	  if(state.hasEffectBy<altP>(target)) return;
+	}
+	if(state.pinOrOpen(P).test(p.number())){
+	  Direction d=state.pinnedDir<P>(p);
+	  Direction d1=Board_Table.getShort8Unsafe<P>(p.position(),target);
+	  if(primDir(d)!=primDirUnsafe(d1)) return;
+	}
+	generatePieceUnsafe<P>(state,p,target,p1,action);
+      }
+      /**
+       * PtypeがTの駒pがマスtargetに利きをもっているとして，手を生成する．
+       * p1 - targetにある駒
+       */
+      template<Player P,Ptype T>
+      static void generatePiecePtypeUnsafe(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
+      {
+	assert(p.ptype()==T);
+//	Ptype ptype=p.ptype();
+	Position from=p.position();
+	if(canPromote(T) & (target.canPromote<P>() || from.canPromote<P>())){
+	  action.unknownMove(from,target,p1,promote(T),true,P);
+	  if(((T==PAWN || T==LANCE) && 
+	      (P==BLACK ? target.y()==1 : target.y()==9))||
+	     (T==KNIGHT && (P==BLACK ? target.y()<=2 : target.y()>=8)))
+	    return;
+	  if((T==ROOK || T==BISHOP || T==PAWN ||
+	      (T==LANCE && (P==BLACK ? target.y()==2 : target.y()==8)))) 
+	    return;
+	}
+	action.unknownMove(from,target,p1,T,false,P);
+      }
+      template<Player P,Ptype T>
+      static void generatePiecePtype(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
+      {
+	if(T==KING){
+	  assert(!state.hasEffectBy(alt(P),p.position()));
+	  if(state.hasEffectBy(alt(P),target)) return;
+	}
+	else if(state.pin(P).test(p.number())){
+	  Direction d=state.pinnedDir<P>(p);
+	  Direction d1=Board_Table.getShort8Unsafe<P>(p.position(),target);
+	  if(primDir(d)!=primDirUnsafe(d1)) return;
+	}
+	generatePiecePtypeUnsafe<P,T>(state,p,target,p1,action);
+      }
+      /**
+       * Generate moves without stating the Ptype as template param.
+       * pinの場合はそれに応じた手を生成する
+       * @param T - moveTypeがTの駒
+       * @param state - 手を作成する局面，手番はPと一致
+       * @param p - 盤面上に存在するPの駒
+       * @param action - 手生成用のAction
+       */
+      template <Player P,Ptype T,bool useDirMask>
+      static void generatePtype(const NumEffectState& state,Piece p, Action& action,int dirMask);
+
+      template <Player P,Ptype T>
+      static void generatePtype(const NumEffectState& state,Piece p, Action& action)
+      {
+	int dummy=0;
+	generatePtype<P,T,false>(state,p,action,dummy);
+      }
+      /**
+       * Generate moves without stating the Ptype as template param.
+       * pinでないことが判明している時に呼び出す
+       * @param T - moveTypeがTの駒
+       * @param state - 手を作成する局面，手番はPと一致
+       * @param p - 盤面上に存在するPの駒
+       * @param action - 手生成用のAction
+       */
+      template <Player P,Ptype T,bool useDirMask>
+      static void generatePtypeUnsafe(const NumEffectState& state,Piece p, Action& action,int dirMask);
+      template <Player P,Ptype T>
+      static void generatePtypeUnsafe(const NumEffectState& state,Piece p, Action& action)
+      {
+	int dummy=0;
+	generatePtypeUnsafe<P,T,false>(state,p,action,dummy);
       }
 
       /**
        * Generate moves without stating the Ptype as template param.
+       * 自玉に王手がかかっていない時に呼ぶ．
+       * @param state - 手を作成する局面，手番はPと一致
+       * @param p - 盤面上に存在するPの駒
+       * @param action - 手生成用のAction
        */
-      template <class Action>
-      static void generate(const NumEffectState& state,Piece p, Action& action);
-      static void generate(const NumEffectState& state,Piece p, MoveVector&out)
-      {
-	move_action::Store store(out);
-	generate(state, p, store);
-      }
-
+      template <Player P,bool useDirMask>
+      static void generate(const NumEffectState& state,Piece p, Action& action,int dirMask=0);
     };
 
     struct GeneratePieceOnBoard
