@@ -13,7 +13,7 @@ void usage (const char *program_name)
   exit(1);
 }
 
-void convert(const char*kisen_filename, const char *csa_filename, int i)
+void convert(const char*kisen_filename, const char *csa_filename, size_t i)
 {
   osl::record::KisenFile kisen(kisen_filename);
   std::ofstream ofs(csa_filename);
