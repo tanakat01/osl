@@ -35,6 +35,10 @@ template<osl::Player P>
 void osl::state::NumEffectState::makeKing8Info()
 {
   const Player altP=PlayerTraits<P>::opponent;
+#ifndef MINIMAL
+  if (getKingPosition<P>().isPieceStand())
+    return;
+#endif
   king8infos[P]=King8Info::make<altP>(*this,getKingPosition<P>()).value;
 }
 
