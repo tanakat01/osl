@@ -18,6 +18,7 @@ class DualDfpnTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testInfty);
   CPPUNIT_TEST(testInfty2);
   CPPUNIT_TEST(testNoCheckmate);
+  CPPUNIT_TEST(testNoPromote);
   CPPUNIT_TEST(testPawnCheckmate);
   CPPUNIT_TEST(testPawnCheckmateDefense);
   CPPUNIT_TEST(testCopy);
@@ -28,6 +29,7 @@ public:
   void testInfty();
   void testInfty2();
   void testNoCheckmate();
+  void testNoPromote();
   void testPawnCheckmate();
   void testPawnCheckmateDefense();
   void testCopy();
@@ -120,6 +122,35 @@ void DualDfpnTest::testPawnCheckmate()
 		       checker.isLosingState<WHITE>(500, hStateNoEscape, HashKey(hStateNoEscape),
 						    path, last_move));
 }
+
+void DualDfpnTest::testNoPromote()
+{
+  NumEffectState state(CsaString(
+			 "P1 * -GI *  * -KI *  *  *  * \n"
+			 "P2+FU * -OU * -FU *  *  *  * \n"
+			 "P3-KE+FU-FU * -KE *  *  *  * \n"
+			 "P4+KA *  * -GI *  *  *  *  * \n"
+			 "P5 *  * +FU * +FU-GI *  *  * \n"
+			 "P6 * -KI *  * +KA-HI *  *  * \n"
+			 "P7+KI *  *  *  *  *  *  *  * \n"
+			 "P8 *  * +KE *  *  *  *  *  * \n"
+			 "P9 * +KY *  *  *  *  *  *  * \n"
+			 "P+00FU00FU00FU\n"
+			 "P-00HI00KI00GI00KE00KY00KY00KY00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
+			 "+\n").getInitialState());
+  // +8382FU
+  DualDfpn checker(limit);
+  Move checkmate_move;
+  checker.setVerbose(!isShortTest);
+  const PathEncoding path(BLACK);
+  CPPUNIT_ASSERT_EQUAL(true, 
+		       checker.isWinningState(8000, state, HashKey(state),
+					      path, checkmate_move));
+  CPPUNIT_ASSERT_EQUAL(Move(Position(8,3),Position(8,2),PAWN,PTYPE_EMPTY,false,
+			    BLACK),
+		       checkmate_move);
+}
+
 
 void DualDfpnTest::testPawnCheckmateDefense()
 {
