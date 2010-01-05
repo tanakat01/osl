@@ -121,6 +121,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
     }
     sumDisproof+=pdp.disproof();
   }
+  // depth >= 3 では PawnCheckmateの際にunpromoteを試す必要あり
   return ProofDisproof(minProof,sumDisproof);
 }
 
@@ -359,6 +360,7 @@ start_examine:
   {
     ProofPiecesUtil::addMonopolizedPieces(*state, P, PieceStand(P,*state), proof_pieces);
   }
+  // depth >= 2 では unprmote も試す必要あり
   return ProofDisproof(sumProof,minDisproof);
 }
 
