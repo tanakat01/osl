@@ -1357,9 +1357,10 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves, bool &ha
     BOOST_FOREACH(Move move, moves)
     {
       if(move.hasIgnoredUnpromote<P>()){
-	if(Ptype_Table.getEffect(unpromote(move.ptypeO()),move.to(),state.getKingPosition(alt(P))).hasEffect() 
-	   || (move_classifier::OpenCheck<P>::isMember
-	       (state, move.ptype(), move.from(), move.to())))
+	if(Ptype_Table.getEffect(unpromote(move.ptypeO()),move.to(),
+				 state.getKingPosition(alt(P))).hasEffect()
+	   || (state.pinOrOpen(alt(P)).test
+	       (state.getPieceAt(move.from()).number())))
 	  moves.push_back(move.unpromote());
       }
     }
