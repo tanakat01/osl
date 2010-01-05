@@ -1,7 +1,7 @@
 /* dfpn.h
  */
-#ifndef _DFPN_H
-#define _DFPN_H
+#ifndef OSL_DFPN_H
+#define OSL_DFPN_H
 #include "osl/checkmate/proofDisproof.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
@@ -22,6 +22,16 @@
 #ifdef OSL_DFPN_SMP
 #  include "osl/misc/lightMutex.h"
 #  include <boost/thread/mutex.hpp>
+#endif
+
+#ifndef OSL_DFPN_MAX_DEPTH
+#  if (OSL_WORDSIZE == 32)
+#    define OSL_DFPN_MAX_DEPTH 256
+#  elif defined MINIMAL
+#    define OSL_DFPN_MAX_DEPTH 256
+#  else
+#    define OSL_DFPN_MAX_DEPTH 512
+#  endif
 #endif
 
 namespace osl
@@ -95,13 +105,7 @@ namespace osl
     class Dfpn : boost::noncopyable
     {
     public:
-#if (OSL_WORDSIZE == 32)
-      enum { MaxDepth = 256 };
-#elif defined MINIMAL
-      enum { MaxDepth = 256 };
-#else
-      enum { MaxDepth = 512 };
-#endif
+      enum { MaxDepth = OSL_DFPN_MAX_DEPTH };
       enum { DfpnMaxUniqMoves = Move::MaxUniqMoves/4 }; // 150
       typedef FixedCapacityVector<Move,DfpnMaxUniqMoves> DfpnMoveVector;
       typedef DfpnTable table_t;
@@ -230,7 +234,7 @@ struct osl::checkmate::Dfpn::ProofOracle
   }
 };
 
-#endif /* _DFPN_H */
+#endif /* OSL_DFPN_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
