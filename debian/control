@@ -2,15 +2,63 @@ Source: libosl
 Section: libs
 Priority: optional
 Maintainer: Daigo Moriwaki <beatles@sgtpepper.net>
-Build-Depends: debhelper (>= 4.9.13), libstdc++6-dev (>= 3.4.4), libcppunit-dev (>= 1.10.2-5), libboost-thread-dev (>= 1.33.0-5), libboost-filesystem-dev (>= 1.33.0-5), doxygen, graphviz, nkf
-Standards-Version: 3.6.2
+Build-Depends: debhelper (>= 7), libcppunit-dev (>= 1.10.2-5), libboost1.40-dev, doxygen, graphviz, nkf
+Standards-Version: 3.8.1
+Homepage: http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/pukiwiki.php?OpenShogiLib
+
+Package: libosl1
+Architecture: i386 amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: library for Shogi playing programs
+ OpenShogiLib (OSL) provides following features of Shogi playing programs,
+ especially for Shogi programming study. Shogi is a Japanese two-player board
+ game like Chess. 
+ 1. Board: reading/writing records, generating legal moves etc.
+ 2. Evaluation function: piece values and a lot of features
+ 3. Hash table: hashing boards etc. 
+ 4. Checkmate search: concurrent df-pn+ etc.
+ 5. Search framework: full-depth search, realization probability etc. 
+ 6. Move category: mate, illegal moves etc.
+ 7. Opening book
+ 8. Gaming: search time control etc. 
 
 Package: libosl-dev
-Architecture: i386
-Depends: ${shlibs:Depends}, libstdc++6 (>= 3.4.4), libcppunit-1.10-2c2a, libboost-thread1.33.0c2a, libboost-filesystem1.33.0c2a
+Section: libdevel
+Architecture: i386 amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, libosl1 (= ${binary:Version})
 Description: library for Shogi playing programs
- OpenShogiLib provides an open source library for Shogi playing programs. Shogi
- is a Japanese board game like Chess. You can create your own Shogi program
- based on this library.
+ OpenShogiLib (OSL) provides following features of Shogi playing programs,
+ especially for Shogi programming study. Shogi is a Japanese two-player board
+ game like Chess. 
+ 1. Board: reading/writing records, generating legal moves etc.
+ 2. Evaluation function: piece values and a lot of features
+ 3. Hash table: hashing boards etc. 
+ 4. Checkmate search: concurrent df-pn+ etc.
+ 5. Search framework: full-depth search, realization probability etc. 
+ 6. Move category: mate, illegal moves etc.
+ 7. Opening book
+ 8. Gaming: search time control etc. 
  .
- Homepage http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/pukiwiki.php?OpenShogiLib
+ This package contains header files and static libraries for developers.
+
+Package: libosl1-dbg
+Priority: extra
+Section: debug
+Architecture: i386 amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, libosl1 (= ${binary:Version})
+Description: library for Shogi playing programs
+ OpenShogiLib (OSL) provides following features of Shogi playing programs,
+ especially for Shogi programming study. Shogi is a Japanese two-player board
+ game like Chess. 
+ 1. Board: reading/writing records, generating legal moves etc.
+ 2. Evaluation function: piece values and a lot of features
+ 3. Hash table: hashing boards etc. 
+ 4. Checkmate search: concurrent df-pn+ etc.
+ 5. Search framework: full-depth search, realization probability etc. 
+ 6. Move category: mate, illegal moves etc.
+ 7. Opening book
+ 8. Gaming: search time control etc. 
+ .
+ This package is provided primarily to provide a backtrace with names in a
+ debugger and makes it easier to interpret core dumps. Most users will not
+ need this package.
