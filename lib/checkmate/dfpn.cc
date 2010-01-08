@@ -48,7 +48,9 @@
 /** root で打切る反証数の閾値 */
 #define ROOT_DISPROOF_TOL 65536ul*1024
 // #define DELAY_UPWARD
+// #define NO_IMMEDIATE_CHECKMATE
 #define CHECKMATE_D2
+// #define CHECKMATE_A3
 #define PROOF_AVERAGE
 #define DISPROOF_AVERAGE
 
@@ -56,7 +58,7 @@
 #define IGNORE_MONSTER_CHILD
 #define KISHIMOTO_WIDEN_THRESHOLD
 #define CHECKMATE_A3_GOLD
-#define CEHCKMATE_A3_SIMULLATION
+#define CHECKMATE_A3_SIMULLATION
 
 // 何番目に生成された指手が解決済みかを記録。生成順序は駒番号に依存するので注意。
 #define MEMORIZE_SOLVED_IN_BITSET
@@ -80,6 +82,7 @@ static const unsigned int InitialDominanceDisproofMax = 110;
 
 #ifndef NDEBUG
 static size_t timer = 0;
+const size_t debug_time_start = 3851080;
 #endif
 /* ------------------------------------------------------------------------- */
 
@@ -102,18 +105,20 @@ namespace osl
     } node_id_table;
     CArray<int,3> debug_node = {{
       }};
+    /** id => frequency */
     struct NodeCountTable : public hash_map<int, std::pair<int,vector<Move> > >
     {
       typedef std::pair<int,vector<Move> > pair_t;
       ~NodeCountTable()
       {
+	std::cerr << "timer " << timer << "\n";
 	vector<std::pair<int,int> > all; 
 	all.reserve(size());
 	BOOST_FOREACH(const value_type& v, *this)
 	  all.push_back(std::make_pair(-v.second.first, v.first));
 	std::sort(all.begin(), all.end());
 	for (size_t i=0; i<std::min((size_t)10, size()); ++i){
-	  std::cerr << -all[i].first << ' ' << std::setw(5) << all[i].second << ' ';
+	  std::cerr << "freq " << -all[i].first << " id " << std::setw(5) << all[i].second << ' ';
 	  BOOST_FOREACH(Move m, (*this)[all[i].second].second)
 	    std::cerr << record::csa::show(m);
 	  std::cerr << "\n";
@@ -448,7 +453,7 @@ struct osl::checkmate::Dfpn::Tree
     for (size_t i=0; i<node.moves.size(); ++i) {
       std::cerr << "  " << i << " " << node.moves[i]
 		<< " " << node.children[i].proof_disproof
-		<< " " << node.proof_cost[i]
+		<< " " << (int)node.proof_cost[i]
 		<< " " << node.children[i].best_move
 		<< " depth " << (node.children_path[i] ? node.children_path[i]->distance : -1)
 		<< " count " << node.children[i].node_count
@@ -466,7 +471,7 @@ struct osl::checkmate::Dfpn::Tree
 #ifdef DFPN_DEBUG
   void showPath(const char *message, size_t table_size) const
   {
-    std::cerr << message << " node " << node_id_table.id(node[depth].hash_key)
+    std::cerr << message << " depth " << depth << " node " << node_id_table.id(node[depth].hash_key)
 	      << " time " << timer << " table " << table_size << ' ';
     for (int i=0; i<=depth; ++i)
       std::cerr << record::csa::show(node[i].moved);
@@ -480,16 +485,20 @@ struct osl::checkmate::Dfpn::Tree
     Logging(Tree *tr, DfpnTable *tb, const char *message)
       : tree(tr), table(tb), old_table_size(table->size())
     {
+      if (timer < debug_time_start)
+	return;
       tree->showPath(message, old_table_size);
     }
     ~Logging()
     {
+      if (timer < debug_time_start)
+	return;
       const Node& node = tree->node[tree->depth];
       const int id = node_id_table.id(node.hash_key);
       std::cerr << " node " << id << " " << node.threshold
 		<< " " << node.record.proof_disproof << "\n";
       if (std::find(debug_node.begin(), debug_node.end(), id)
-	  != debug_node.end())
+	  != debug_node.end() && timer > debug_time_start)
 	tree->dump(__LINE__);
       if (table->size() == old_table_size)
 	countImmediateReturns(id);
@@ -1435,7 +1444,7 @@ Dfpn::attack()
   }
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   const size_t node_count_org = node_count++;
-#ifndef CHECKMATE_D2
+#if (! defined CHECKMATE_D2) && (! defined NO_IMMEDIATE_CHECKMATE)
   if (! tree->inCheck(P)
       && ImmediateCheckmate::hasCheckmateMove<P>(tree->state, record.best_move)) {
     PieceStand proof_pieces;	// Note: ImmediateCheckmate が合駒が必要な王手を使わないことに依存
@@ -1459,6 +1468,9 @@ Dfpn::attack()
   if (tree->depth == 0 && node_count_limit <= 50 && record.node_count >= node_count_limit)
     return;
   if (tree->depth == 0
+#ifdef CHECKMATE_A3
+      || true
+#endif
 #ifdef CHECKMATE_A3_GOLD
       || (record.proof_disproof == ProofDisproof(1,1) && tree->state.hasPieceOnStand<GOLD>(P)
 	  && (tree->king(alt(P)).position().x() <= 3 || tree->king(alt(P)).position().x() >= 7
@@ -1586,7 +1598,7 @@ Dfpn::attack()
   // main loop
 #ifdef DFPN_DEBUG
   if (std::find(debug_node.begin(), debug_node.end(), node_id_table.id(node.hash_key))
-      != debug_node.end())
+      != debug_node.end() && timer > debug_time_start)
     tree->dump(__LINE__);
 #endif
   for (int loop=0; true; ++loop) {
@@ -2039,7 +2051,7 @@ Dfpn::defense()
   // main loop
 #ifdef DFPN_DEBUG
   if (std::find(debug_node.begin(), debug_node.end(), node_id_table.id(node.hash_key))
-      != debug_node.end())
+      != debug_node.end() && timer > debug_time_start)
     tree->dump(__LINE__);
 #endif
   CArray<char,DfpnMaxUniqMoves> target;
@@ -2370,6 +2382,9 @@ template <osl::Player P, bool UseTable>
 void osl::checkmate::
 Dfpn::proofOracleAttack(const ProofOracle& key)
 {
+#ifdef DFPN_DEBUG
+  Tree::Logging logging(tree.get(), table, UseTable ? "tpatta" : "pattac");
+#endif
   assert(! tree->inCheck(alt(P)));
   const int my_distance = (UseTable && tree->depth) ? (tree->node[tree->depth-1].path_record->distance+1) : 0;
   Node& node = tree->node[tree->depth];
@@ -2392,7 +2407,7 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
   record = table->probe<P>(node.hash_key, node.white_stand);
   if (record.proof_disproof.isFinal())
     return;
-#ifdef CEHCKMATE_A3_SIMULLATION  
+#if (defined CHECKMATE_A3_SIMULLATION) || (defined CHECKMATE_A3)
   if (record.node_count == 0)
   {
 #ifdef DFPN_STAT
@@ -2411,6 +2426,16 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
       record.node_count++;
       return;
     }
+  }
+#elif (!defined CHECKMATE_D2) && (!defined NO_IMMEDIATE_CHECKMATE)
+  if (! tree->inCheck(P)
+      && ImmediateCheckmate::hasCheckmateMove<P>(tree->state, record.best_move)) {
+    PieceStand proof_pieces;	// Note: ImmediateCheckmate が合駒が必要な王手を使わないことに依存
+    if (record.best_move.isDrop())
+      proof_pieces.add(record.best_move.ptype());
+    record.setProofPieces(proof_pieces);
+    record.proof_disproof = ProofDisproof::Checkmate();
+    return;
   }
 #endif
 #ifndef NDEBUG
@@ -2471,6 +2496,9 @@ template <osl::Player P, bool UseTable>
 void osl::checkmate::
 Dfpn::proofOracleDefense(const ProofOracle& key)
 {
+#ifdef DFPN_DEBUG
+  Tree::Logging logging(tree.get(), table, UseTable ? "tpdefe" : "pdefen");
+#endif
   const int my_distance = (UseTable && tree->depth) ? (tree->node[tree->depth-1].path_record->distance+1) : 0;
   Node& node = tree->node[tree->depth];
   LoopToDominance loop;
@@ -2587,6 +2615,12 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 	break;
       continue;
     }
+    const Position next_to = node.moves[next_i].to();
+    if (sum_proof && tree->state.hasEffectBy(P, next_to)
+	&& (! tree->state.hasEffectBy(alt(P), next_to)
+	    || (tree->state.countEffect(alt(P), next_to) == 1
+		&& ! node.moves[next_i].isDrop())))
+      continue;
     assert(! node.isLoop(next_i));
     Node& next = tree->node[tree->depth+1];
 #ifdef MEMORIZE_SOLVED_IN_BITSET
@@ -2630,6 +2664,9 @@ template <osl::Player P>
 void osl::checkmate::
 Dfpn::blockingSimulation(int oracle_i, const ProofOracle& oracle)
 {
+#ifdef DFPN_DEBUG
+  Tree::Logging logging(tree.get(), table, "blocks");
+#endif
 #ifdef DFPN_STAT
   static stat::Ratio oracle_success("blocking proof");
 #endif
@@ -2676,6 +2713,9 @@ template <osl::Player P>
 void osl::checkmate::
 Dfpn::grandParentSimulation(int cur_i, const Node& gparent, int gp_i)
 {
+#ifdef DFPN_DEBUG
+  Tree::Logging logging(tree.get(), table, "grands");
+#endif
 #ifdef DFPN_STAT
   static stat::Ratio oracle_success("grandparent proof", true);
 #endif
