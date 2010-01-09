@@ -17,8 +17,5 @@ libosl.so.1.0: $(OBJS)
 	ln -sf $@ libosl.so.1
 	ln -sf $@ libosl.so
 
-clean:
-	-rm libosl.so*
-
 make-directories:
 	find ../lib -type d | sed "s/\.\.\/lib\///" | xargs mkdir -p
