@@ -134,6 +134,19 @@ show(Move move)
 }
 
 const std::string osl::record::csa::
+fancyShow(Move move)
+{
+  std::string ret = show(move);
+  if (move.isNormal()) {
+    if (move.capturePtype() != PTYPE_EMPTY)
+      ret += "x" + show(move.capturePtype());
+    if (move.isPromote())
+      ret += '+';
+  }
+  return ret;
+}
+
+const std::string osl::record::csa::
 show(Player player)
 {
   std::string buf("+");
