@@ -27,6 +27,7 @@ namespace osl
       Ptype strToPtype(const std::string& s);
 
       const std::string show(Move);
+      const std::string fancyShow(Move);
       const std::string show(Position);
       const std::string show(Ptype);
       const std::string show(Piece);
