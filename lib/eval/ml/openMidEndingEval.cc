@@ -226,7 +226,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<PawnDropY>(is,EndgameIndex);
   read_count += setUpOne<KnightCheck>(is,EndgameIndex);
 
-  // both
+  // triple
   read_count += setUpOne<KingPieceRelative>(is,0);
   read_count += setUpOne<KingPieceRelative>(is,1);
 #ifdef EVAL_QUAD
@@ -318,6 +318,8 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<BishopHeadX>(is);
   read_count += setUpOne<PawnDropNonDrop>(is);
   read_count += setUpOne<PawnStateKingRelative>(is);
+  read_count += setUpOne<SilverFork>(is);
+  read_count += setUpOne<BishopRookFork>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -589,6 +591,8 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   recalculated_stage_value += RookRook::eval(state);
   recalculated_stage_value += RookRookPiece::eval(state);
   recalculated_stage_value += King25EffectCountCombination::eval(state, effect25);
+  recalculated_stage_value += SilverFork::eval(state);
+  recalculated_stage_value += BishopRookFork::eval(state);
   invalidateCache();
 }
 
@@ -980,6 +984,8 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += RookRook::eval(new_state);
   recalculated_stage_value += RookRookPiece::eval(new_state);
   recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
+  recalculated_stage_value += SilverFork::eval(new_state);
+  recalculated_stage_value += BishopRookFork::eval(new_state);
   invalidateCache();
 }
 

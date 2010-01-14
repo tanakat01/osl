@@ -10,6 +10,7 @@
 #include "osl/misc/carray.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/tripleInt.h"
+#include "osl/container/pieceVector.h"
 
 namespace osl
 {
@@ -1633,6 +1634,41 @@ namespace osl
 	    return -table[index];
 	}
 	static CArray<MultiInt, 8192> table;
+      };
+      class SilverFork
+      {
+	static std::pair<int,int> matchRook(const NumEffectState& state, Piece rook,
+			     const CArray<bool,2>& has_silver);
+	static std::pair<int,int> matchGold(const NumEffectState& state, Piece gold, 
+			     const CArray<bool,2>& has_silver);
+      public:
+	enum { ONE_DIM = 5, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState& state);
+	static CArray<MultiInt, ONE_DIM> table;
+      };
+      class BishopRookFork
+      {
+      public:
+	enum { 
+	  DROP_DIM = PTYPE_SIZE*PTYPE_SIZE, 
+	  ONE_DIM = 2*DROP_DIM, DIM = ONE_DIM * EvalStages 
+	};
+	static bool isBishopForkPosition(const NumEffectState& state, Player defense, const Position a, const Position b);
+	static bool isRookForkPosition(const NumEffectState& state, Player defense, const Position a, const Position b);
+	static int bishopIndex(Ptype a, Ptype b) { return a * PTYPE_SIZE + b; }
+	static int rookIndex(Ptype a, Ptype b) { return bishopIndex(a,b) + DROP_DIM; }
+	static void setUp(const Weights &weights);
+	template <Player Defense>
+	static MultiInt evalOne(const NumEffectState& state, const PieceVector& target);
+	static MultiInt eval(const NumEffectState& state);
+	static CArray<MultiInt, ONE_DIM> table;
+      private:
+	static bool findDropInLine(const NumEffectState& state, Player defense, 
+				   const Position a, const Position b, Piece king);
+	static bool testCenter(const NumEffectState& state, Player defense, 
+			       const Position a, const Position b, Piece king,
+			       Position center);
       };
     }
   }
