@@ -517,6 +517,9 @@ struct osl::checkmate::Dfpn::Tree
 };
 
 /* ------------------------------------------------------------------------- */
+#ifdef DFPN_STAT
+osl::CArray<osl::CArray<int,64>,2> count2proof, count2disproof, count2unknown;
+#endif
 
 struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord> 
 {
@@ -619,7 +622,7 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
     }
     // assert(0); // fail when stop_all
   }
-  void testTable() const
+  void testTable(const BoardKey& key) const
   {
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);
@@ -628,6 +631,15 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
       if (record.working_threads)
 	std::cerr << std::bitset<16>(record.working_threads) << "\n";
       assert(record.working_threads == 0);
+#ifdef DFPN_STAT
+      const int count = misc::BitOp::countBit(record.solved);
+      if (record.proof_disproof.isCheckmateSuccess())
+	count2proof[key.turn()][count]++;
+      else if (record.proof_disproof.isCheckmateFail())
+	count2disproof[key.turn()][count]++;
+      else
+	count2unknown[key.turn()][count]++;
+#endif
     }
   }
   size_t smallTreeGC(size_t threshold)
@@ -1004,8 +1016,18 @@ DfpnTable::testTable()
     SCOPED_LOCK(lk,mutex[i]);
 #endif
     BOOST_FOREACH(Table::value_type& v, table[i])
-      v.second.testTable();
+      v.second.testTable(v.first);
   }
+#ifdef DFPN_STAT
+  for (int i=0; i<16; ++i) {
+    for (int j=0; j<2; ++j)
+      std::cout << std::setw(9) << count2proof[j][i]
+		<< std::setw(9) << count2disproof[j][i]
+		<< std::setw(9) << count2unknown[j][i]
+		<< "   ";
+    std::cout << "\n";
+  }
+#endif
 }
 
 size_t osl::checkmate::
@@ -2047,6 +2069,9 @@ Dfpn::defense()
 #endif
   CArray<char,DfpnMaxUniqMoves> target;
   for (int loop=0; true; ++loop) {
+#ifdef OSL_DFPN_SMP
+    const int solved_count = misc::BitOp::countBit(record.solved);
+#endif
     std::fill(target.begin(), target.begin()+(int)node.moves.size(), false);
     unsigned int min_disproof=record.min_pdp, min_disproof2=record.min_pdp;
     size_t sum_proof = 0, max_upward_proof = 0, max_drop_proof = 0, next_i=node.children.size();
@@ -2088,6 +2113,8 @@ Dfpn::defense()
       if (node.children_path[i]) {
 	if (node.isLoop(i)) {
 	  node.setLoopDetection();
+	  if (parallel_shared)
+	    table->leaveWorking(node.hash_key, thread_id);
 	  return;
 	}
 	if (! node.children[i].proof_disproof.isFinal()) {
