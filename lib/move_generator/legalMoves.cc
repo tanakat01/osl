@@ -40,3 +40,19 @@ LegalMoves::generate(const NumEffectState& state, MoveVector& moves)
   }
 }
 
+void osl::move_generator::
+LegalMoves::generateWithFullUnpromotions(const NumEffectState& state, 
+                                         MoveVector& moves)
+{
+  generate(state, moves);
+  for (int i=0, iend=moves.size(); i<iend; ++i) {
+    const osl::Move move = moves[i];
+    if (move.hasIgnoredUnpromote(move.player()))
+      moves.push_back(move.unpromote());
+  }
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
