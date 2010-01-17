@@ -1724,15 +1724,6 @@ Dfpn::attack()
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (record.solved & (1ull << next_i)));
 #endif
-    if (parallel_shared && std::max((size_t)min_proof, sum_disproof) > 100) {
-      record.proof_disproof = ProofDisproof(min_proof, sum_disproof);
-      table->store(node.hash_key, record, -2);
-      if (record.proof_disproof.isFinal()) {
-	table->leaveWorking(node.hash_key, thread_id);	
-	return;
-      }
-    }
-
     record.best_move = node.moves[next_i];
     tree->newVisit(P, node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
@@ -2097,8 +2088,6 @@ Dfpn::defense()
       if (node.children_path[i]) {
 	if (node.isLoop(i)) {
 	  node.setLoopDetection();
-	  if (parallel_shared)
-	    table->store(node.hash_key, record, thread_id);
 	  return;
 	}
 	if (! node.children[i].proof_disproof.isFinal()) {
@@ -2225,15 +2214,6 @@ Dfpn::defense()
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (record.solved & (1ull << next_i)));
 #endif
-    if (parallel_shared && std::max(sum_proof, (size_t)min_disproof) > 100) {
-      record.proof_disproof = ProofDisproof(sum_proof, min_disproof);
-      table->store(node.hash_key, record, -2);
-      if (record.proof_disproof.isFinal()) {
-	table->leaveWorking(node.hash_key, thread_id);	
-	return;
-      }
-    }
-
     record.best_move = node.moves[next_i];
     tree->newVisit(alt(P), node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
