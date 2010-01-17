@@ -2069,9 +2069,6 @@ Dfpn::defense()
 #endif
   CArray<char,DfpnMaxUniqMoves> target;
   for (int loop=0; true; ++loop) {
-#ifdef OSL_DFPN_SMP
-    const int solved_count = misc::BitOp::countBit(record.solved);
-#endif
     std::fill(target.begin(), target.begin()+(int)node.moves.size(), false);
     unsigned int min_disproof=record.min_pdp, min_disproof2=record.min_pdp;
     size_t sum_proof = 0, max_upward_proof = 0, max_drop_proof = 0, next_i=node.children.size();
