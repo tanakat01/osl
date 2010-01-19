@@ -78,6 +78,7 @@ namespace hash
     {
       return playerBit() == playerToIndex(p);
     }
+    Player turn() const { return isPlayerOfTurn(BLACK) ? BLACK : WHITE; }
     /**
      * elements[0]の最下位ビットは0にする
      */
