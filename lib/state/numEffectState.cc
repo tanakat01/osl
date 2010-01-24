@@ -35,7 +35,7 @@ template<osl::Player P>
 void osl::state::NumEffectState::makeKing8Info()
 {
   const Player altP=PlayerTraits<P>::opponent;
-#ifndef MINIMAL
+#ifdef ALLOW_KING_ABSENCE
   if (getKingPosition<P>().isPieceStand())
     return;
 #endif
