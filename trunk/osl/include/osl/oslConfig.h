@@ -3,17 +3,9 @@
 #ifndef OSL_OSLCONFIG_H
 #define OSL_OSLCONFIG_H
 
+#include "osl/config.h"
 #include <stdexcept>
 #include <string>
-
-// for helgrind or drd
-// #define OSL_USE_RACE_DETECTOR
-
-#ifdef OSL_USE_RACE_DETECTOR
-#  ifndef OSL_NO_SSE
-#    define OSL_NO_SSE 1
-#  endif
-#endif
 
 namespace osl
 {

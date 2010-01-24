@@ -37,6 +37,15 @@ BOOST_STATIC_ASSERT(__WORDSIZE);
 #  define USE_TBB_ATOMIC 1
 #endif
 
+// for helgrind or drd
+// #define OSL_USE_RACE_DETECTOR
+
+#ifdef OSL_USE_RACE_DETECTOR
+#  ifndef OSL_NO_SSE
+#    define OSL_NO_SSE 1
+#  endif
+#endif
+
 #ifdef _MSC_VER
 #pragma warning( disable : 4099 )
 #pragma warning( disable : 4146 )

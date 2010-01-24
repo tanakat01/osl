@@ -5,7 +5,7 @@
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
 #include "osl/misc/cstdint.h"
-#include "osl/oslConfig.h"
+#include "osl/config.h"
 #include <iosfwd>
 
 #ifdef __INTEL_COMPILER
