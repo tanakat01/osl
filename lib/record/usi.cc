@@ -13,6 +13,8 @@
 const std::string osl::record::usi::
 show(Move m)
 {
+  if (m.isPass())
+    return "pass";
   if (! m.isNormal())
     return "resign";
   if (m == Move::DeclareWin())
