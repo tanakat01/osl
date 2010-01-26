@@ -597,12 +597,14 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
     assert(w.isConsistent());
   }
   assert(P == m.getMove().player());
+#ifndef GPSONE
   if (this->multi_pv) {
     int width = this->multi_pv*this->eval.captureValue(newPtypeO(P, PAWN))/200;
     if (width % 2 == 0) 
       width -= EvalTraits<P>::delta;
     w.alpha(P) = parent->search_value + width;
   }
+#endif
   const int result = alphaBetaSearch<P>(m, w, false);
 
   if (eval::betterThan(P, result, parent->search_value)) {
@@ -634,9 +636,11 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
       shared->tree[shared->parentID(tree_id)]->pv[0] = pv[0];
     }
   }  
+#ifndef GPSONE
   else if (this->multi_pv && !stopping() 
 	   && eval::betterThan(P, result, w.alpha(P)))
     addMultiPV(P, result, m.getMove());
+#endif
 }
 
 template <class EvalT>
