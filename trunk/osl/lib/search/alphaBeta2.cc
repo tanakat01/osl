@@ -1257,11 +1257,12 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
   this->setStable(new_stable);
 #ifndef GPSONE
-  const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
-  if (OslConfig::usiMode() && !this->root_ignore_moves)
+  if (OslConfig::usiMode() && !this->root_ignore_moves) {
+    const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
     UsiReporter::showPV(root_limit/200, this->recorder.allNodeCount(),
 			this->elapsed(), static_cast<int>(result*scale), 
 			m, &*pv[0].begin(), &*pv[0].end());
+  }
 #endif
   if (this->table->isVerbose()) {
     showPV(std::cerr, result, m, new_stable ? ' ' : '*');
@@ -1280,6 +1281,14 @@ addMultiPV(Player P, int result, Move m)
   this->makePV(m);
   this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
   std::swap(*this->shared_root->last_pv.rbegin(), *(this->shared_root->last_pv.rbegin()+1));
+
+  if (OslConfig::usiMode() && !this->root_ignore_moves) {
+    const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
+    UsiReporter::showPV(root_limit/200, this->recorder.allNodeCount(),
+			this->elapsed(), static_cast<int>(result*scale), 
+			m, &*pv[0].begin(), &*pv[0].end());
+  }
+
   if (this->table->isVerbose()) {
     showPV(std::cerr, result, m, '&');
   }
@@ -1477,13 +1486,13 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 #ifndef GPSONE
     if (OslConfig::usiMode())
       UsiReporter::rootMove(m.getMove());
-#endif
     if (this->multi_pv) {
       int width = this->multi_pv*this->eval.captureValue(newPtypeO(P, PAWN))/200;
       if (width % 2 == 0) 
 	width -= EvalTraits<P>::delta;
       window.alpha(P) = best_value + width;
     }
+#endif
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) 
     {
@@ -1496,10 +1505,12 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 	break;
       }
     } 
+#ifndef GPSONE
     else if (this->multi_pv && eval::betterThan(P, result, window.alpha(P)))
     {
       addMultiPV(P, result, m.getMove());
     }
+#endif
   }
 }
 
