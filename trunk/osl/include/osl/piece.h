@@ -31,13 +31,13 @@ namespace osl
     int intValue() const { return piece; }
     static const Piece EMPTY()  { return Piece(BLACK,PTYPE_EMPTY,EMPTY_NUM,Position::STAND()); }
     static const Piece EDGE() { return Piece(WHITE,PTYPE_EDGE,EDGE_NUM,Position::STAND()); }
-    static const int bitOffsetPtype=16;
-    static const int bitOffsetPromote=bitOffsetPtype+3;
-    static const int bitOffsetMovePromote=bitOffsetPromote+4;
+    static const int BitOffsetPtype=16;
+    static const int BitOffsetPromote=BitOffsetPtype+3;
+    static const int BitOffsetMovePromote=BitOffsetPromote+4;
     
     Piece(Player owner, Ptype ptype, int num, Position position)
       : piece((static_cast<int>(owner)<<20)
-	      +(static_cast<int>(ptype)<<bitOffsetPtype)
+	      +(static_cast<int>(ptype)<<BitOffsetPtype)
 	      +((num)<<8)+ position.uintValue())
     {
     }
@@ -50,10 +50,10 @@ namespace osl
     static const Piece makeKing(Player owner, Position position);
 
     Ptype ptype() const {
-      return static_cast<Ptype>((piece>>bitOffsetPtype)&0xf);
+      return static_cast<Ptype>((piece>>BitOffsetPtype)&0xf);
     }
     PtypeO ptypeO() const {
-      return static_cast<PtypeO>(piece>>bitOffsetPtype);
+      return static_cast<PtypeO>(piece>>BitOffsetPtype);
     }
 
     int number() const {
@@ -128,7 +128,7 @@ namespace osl
     const Piece promoteWithMask(int promote_mask) const {
       assert(! (isPromoted() && promote_mask));
       assert(promote_mask==0 || promote_mask==(1<<23));
-      return Piece(piece - (promote_mask>>(bitOffsetMovePromote-bitOffsetPromote)));
+      return Piece(piece - (promote_mask>>(BitOffsetMovePromote-BitOffsetPromote)));
     }
 
     const Piece checkPromote(bool promotep) const {
@@ -171,7 +171,7 @@ namespace osl
     }
     template<Ptype T>
     bool isPtype() const{
-      return (piece&0xf0000)==((T)<<bitOffsetPtype);
+      return (piece&0xf0000)==((T)<<BitOffsetPtype);
     }
     bool isPiece() const {
       return (piece&0xc000)==0;
