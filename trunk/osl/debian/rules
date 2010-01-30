@@ -23,14 +23,14 @@ pre-build::
 
 build/libosl$(so_ver)::
 	$(MAKE) -C release-so make-directories
-	$(MAKE) -C release-so OSL_HOME_FLAGS=-DOSL_HOME=\\\"/usr/share/gpsshogi-data\\\" libosl.so.$(so_ver).0
+	$(MAKE) -C release-so PROF=-g OSL_HOME_FLAGS=-DOSL_HOME=\\\"/usr/share/gpsshogi-data\\\" libosl.so.$(so_ver).0
 
 binary-install/libosl$(so_ver)::
 	dh_install -p$(cdbs_curpkg) --sourcedir=release-so libosl.so.* usr/lib
 
 build/libosl-dev::
 	$(MAKE) -C release make-directories
-	$(MAKE) -C release OSL_HOME_FLAGS=-DOSL_HOME=\\\"/usr/share/gpsshogi-data\\\" all
+	$(MAKE) -C release PROF=-g OSL_HOME_FLAGS=-DOSL_HOME=\\\"/usr/share/gpsshogi-data\\\" all
 
 binary-install/libosl-dev::
 	dh_install -p$(cdbs_curpkg) --sourcedir=release lib*.a usr/lib
@@ -39,7 +39,11 @@ binary-install/libosl-dev::
 	dh_install -p$(cdbs_curpkg) --sourcedir=$(CURDIR) makefile.conf makefile.local \
 	  usr/share/$(cdbs_curpkg)
 
+build/libosl-doc::
+	$(MAKE) -C doc 
+
 clean::
 	-$(MAKE) -C release clean
 	-$(MAKE) -C release-so clean
+	-$(MAKE) -C doc clean
 	-rm -f $(CURDIR)/makefile.local
