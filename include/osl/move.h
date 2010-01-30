@@ -48,7 +48,7 @@ namespace osl
   class Move
   {
   public:
-    static const int bitOffsetPromote=Piece::bitOffsetMovePromote;  // 23
+    static const int BitOffsetPromote=Piece::BitOffsetMovePromote;  // 23
   private:
     int move;
     explicit Move(int value) : move(value)
@@ -71,7 +71,7 @@ namespace osl
       move =  (to.uintValue()
  	       + (from.uintValue()<<8)
 	       + (static_cast<unsigned int>(capture_ptype)<<16)
-	       + (static_cast<unsigned int>(is_promote)<<bitOffsetPromote)
+	       + (static_cast<unsigned int>(is_promote)<<BitOffsetPromote)
 	       + (static_cast<unsigned int>(ptype)<<24)
 	       + (static_cast<int>(player)<<28));
     }
@@ -135,9 +135,9 @@ namespace osl
      */
     int promoteMask() const {
       assert(isNormal());
-      return (static_cast<int>(move)&(1<<bitOffsetPromote));
+      return (static_cast<int>(move)&(1<<BitOffsetPromote));
     }
-    bool isPromote() const { assert(isNormal()); return (move & (1<<bitOffsetPromote))!=0; }
+    bool isPromote() const { assert(isNormal()); return (move & (1<<BitOffsetPromote))!=0; }
     bool isDrop() const { assert(isNormal()); return from().isPieceStand(); }
       
     Ptype ptype() const {
@@ -155,14 +155,14 @@ namespace osl
     /** 移動前のPtypeO, i.e., 成る手だった場合成る前 */
     PtypeO oldPtypeO() const {
       assert(! isInvalid());
-      const PtypeO result = static_cast<PtypeO>((move>>24)+((move >> (bitOffsetPromote-3))&8));
+      const PtypeO result = static_cast<PtypeO>((move>>24)+((move >> (BitOffsetPromote-3))&8));
       return result;
     }
     /** 移動前のPtype, i.e., 成る手だった場合成る前 */
     Ptype oldPtype() const { 
       assert(! isInvalid());
       move_assert(isValidOrPass());
-      const PtypeO old_ptypeo = static_cast<PtypeO>((move>>24)+((move >> (bitOffsetPromote-3))&8));
+      const PtypeO old_ptypeo = static_cast<PtypeO>((move>>24)+((move >> (BitOffsetPromote-3))&8));
       return getPtype(old_ptypeo); 
     }
     Ptype capturePtype() const {
@@ -220,13 +220,18 @@ namespace osl
     {
       return makeDirect((intValue()&0xfff0ffff)+(capture.intValue()&0xf0000));
     }
+    const Move newCapture(Ptype capture) const
+    {
+      return makeDirect((intValue()&0xfff0ffff)
+			+(static_cast<int>(capture)<<Piece::BitOffsetPtype));
+    }
     /**
      * promote moveからunpromote moveを作る
      */
     const Move unpromote() const {
       assert(isNormal());
       move_assert(isPromote() && isPromoted(ptype()));
-      return makeDirect(intValue()^((1<<bitOffsetPromote)^(1<<27)));
+      return makeDirect(intValue()^((1<<BitOffsetPromote)^(1<<27)));
     }
     /**
      * unpromote moveからpromote moveを作る
@@ -234,7 +239,7 @@ namespace osl
     const Move promote() const {
       assert(isNormal());
       move_assert(!isPromote() && canPromote(ptype()));
-      return makeDirect(intValue()^((1<<bitOffsetPromote)^(1<<27)));
+      return makeDirect(intValue()^((1<<BitOffsetPromote)^(1<<27)));
     }
     /**
      * moveのtoをoffsetだけ変える．
