@@ -2543,9 +2543,6 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
     record.proof_disproof = ProofDisproof::NoEscape();
     return;
   }
-  DfpnRecord oracle = table->findProofOracle<P>(key.key, key.white_stand);
-  if (! oracle.proof_disproof.isCheckmateSuccess())
-    return;
 
   // probe all
   assert(node.children.empty());
