@@ -111,9 +111,6 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
 
   read_count += setUpOne<King25EffectAttack>(is);
   read_count += setUpOne<King25EffectYAttack>(is);
-  read_count += setUpOne<ProgressBonus>(is);
-  read_count += setUpOne<ProgressAttackDefense>(is);
-  read_count += setUpOne<ProgressAttackDefenseAll>(is);
   read_count += setUpOne<PiecePairKing>(is);
 
   // opening
@@ -260,8 +257,6 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<PawnDropPawnStand>(is);
   read_count += setUpOne<PawnDropPawnStandX>(is);
   read_count += setUpOne<PawnDropPawnStandY>(is);
-  read_count += setUpOne<King25Effect2>(is);
-  read_count += setUpOne<King25EffectY2>(is);
   read_count += setUpOne<KnightHeadOppPiecePawnOnStand>(is);
   read_count += setUpOne<KingXBothBlocked>(is);
   read_count += setUpOne<KingXBothBlockedY>(is);
@@ -413,15 +408,6 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   RookMobilityAll::eval(state, rook_mobility);
   BishopMobilityAll::eval(state, bishop_mobility);
   LanceMobilityAll::eval(state, lance_mobility);
-  recalculated_value = ProgressBonus::eval(progress.progress16(BLACK),
-					   progress.progress16(WHITE));
-  recalculated_value += ProgressAttackDefense::eval(
-    progress.progressAttack(BLACK), progress.progressDefense(WHITE),
-    progress.progressAttack(WHITE), progress.progressDefense(BLACK)) +
-    ProgressAttackDefenseAll::eval(
-      progress.progressAttack(BLACK), progress.progressDefense(WHITE),
-      progress.progressAttack(WHITE), progress.progressDefense(BLACK));
-
   knight_advance = KnightAdvance::eval(state);
 
   rook_effect = RookEffectBase::eval(state);
@@ -443,7 +429,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 						    white_attack_supported_piece,
 						    black_vertical,
 						    black_king_vertical);
-  recalculated_value +=
+  recalculated_value =
     King25EffectAttack::eval(state,
 			     black_attack_effect,
 			     black_attack_piece,
@@ -455,30 +441,6 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 			      white_attack_effect, white_attack_piece);
   kingx_blocked = KingXBothBlocked::eval(state);
   {
-    int black_attack_effect2 = std::min(black_attack_effect, 63);
-    int white_attack_effect2 = std::min(white_attack_effect, 63);
-    int black_stand_count = state.countPiecesOnStand<ROOK>(BLACK) +
-      state.countPiecesOnStand<BISHOP>(BLACK) +
-      state.countPiecesOnStand<GOLD>(BLACK) +
-      state.countPiecesOnStand<SILVER>(BLACK);
-    int white_stand_count = state.countPiecesOnStand<ROOK>(WHITE) +
-      state.countPiecesOnStand<BISHOP>(WHITE) +
-      state.countPiecesOnStand<GOLD>(WHITE) +
-      state.countPiecesOnStand<SILVER>(WHITE);
-    MultiInt result = King25Effect2::eval(state,
-							black_attack_effect2,
-							black_attack_piece,
-							white_attack_effect2,
-							white_attack_piece,
-							black_stand_count,
-							white_stand_count);
-    MultiInt result_y = King25EffectY2::eval(state,
-					      black_attack_effect2,
-					      black_attack_piece,
-					      white_attack_effect2,
-					      white_attack_piece,
-					      black_stand_count,
-					      white_stand_count);
     MultiInt result_supported =
       King25EffectSupported::eval(black_attack_piece,
 				  white_attack_piece,
@@ -492,8 +454,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 				   state.getKingPosition<BLACK>().y(),
 				   state.getKingPosition<WHITE>().y());
 
-    recalculated_stage_value = result;
-    recalculated_stage_value += result_y + result_supported + result_supported_y;
+    recalculated_stage_value = result_supported + result_supported_y;
     king_rook_bishop[BLACK]=KingRookBishop::evalOne<BLACK>(state);
     king_rook_bishop[WHITE]=KingRookBishop::evalOne<WHITE>(state);
     recalculated_stage_value+=king_rook_bishop[BLACK]-king_rook_bishop[WHITE];
@@ -802,18 +763,10 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += AllGold::eval(black_gold_count);
   recalculated_stage_value += AllMajor::eval(black_major_count);
   
-  recalculated_value = ProgressBonus::eval(progress.progress16(BLACK),
-					    progress.progress16(WHITE));
-  recalculated_value += ProgressAttackDefense::eval(
-    progress.progressAttack(BLACK), progress.progressDefense(WHITE),
-    progress.progressAttack(WHITE), progress.progressDefense(BLACK)) +
-    ProgressAttackDefenseAll::eval(
-      progress.progressAttack(BLACK), progress.progressDefense(WHITE),
-      progress.progressAttack(WHITE), progress.progressDefense(BLACK));
   King25EffectEachBoth::evalWithUpdate(new_state, last_move,
 				       king25_effect_each);
   
-  recalculated_value +=
+  recalculated_value =
     King25EffectAttack::eval(new_state,
 			     black_attack_effect,
 			     black_attack_piece,
@@ -844,30 +797,6 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += PieceStandCombinationBoth::eval(new_state);
   
   {
-    int black_attack_effect2 = std::min(black_attack_effect, 63);
-    int white_attack_effect2 = std::min(white_attack_effect, 63);
-    int black_stand_count = new_state.countPiecesOnStand<ROOK>(BLACK) +
-      new_state.countPiecesOnStand<BISHOP>(BLACK) +
-      new_state.countPiecesOnStand<GOLD>(BLACK) +
-      new_state.countPiecesOnStand<SILVER>(BLACK);
-    int white_stand_count = new_state.countPiecesOnStand<ROOK>(WHITE) +
-      new_state.countPiecesOnStand<BISHOP>(WHITE) +
-      new_state.countPiecesOnStand<GOLD>(WHITE) +
-      new_state.countPiecesOnStand<SILVER>(WHITE);
-    MultiInt result = King25Effect2::eval(new_state,
-							 black_attack_effect2,
-							 black_attack_piece,
-							 white_attack_effect2,
-							 white_attack_piece,
-							 black_stand_count,
-							 white_stand_count);
-    MultiInt result_y = King25EffectY2::eval(new_state,
-							    black_attack_effect2,
-							    black_attack_piece,
-							    white_attack_effect2,
-							    white_attack_piece,
-							    black_stand_count,
-							    white_stand_count);
     MultiInt result_supported =
       King25EffectSupported::eval(black_attack_piece,
 				  white_attack_piece,
@@ -880,8 +809,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
 				   white_attack_supported_piece,
 				   new_state.getKingPosition<BLACK>().y(),
 				   new_state.getKingPosition<WHITE>().y());
-    recalculated_stage_value += result;
-    recalculated_stage_value += result_y + result_supported + result_supported_y;
+    recalculated_stage_value += result_supported + result_supported_y;
     if(isMajorNonPieceOK(last_move.ptype()) || 
        isMajorNonPieceOK(last_move.capturePtype())){ // rook or bishop
       king_rook_bishop[BLACK]=KingRookBishop::evalOne<BLACK>(new_state);
@@ -1133,9 +1061,6 @@ setRandom()
 {
   setRandomOne<King25EffectAttack>();
   setRandomOne<King25EffectYAttack>();
-  // setRandomOne<ProgressBonus>(); // not suitable for random test
-  setRandomOne<ProgressAttackDefense>();
-  // setRandomOne<ProgressAttackDefenseAll>(); // not suitable for random test
 
   // opening
   setRandomOne<PieceStand>(0);
