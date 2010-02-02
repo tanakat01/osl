@@ -1,67 +1,19 @@
 /* nonBlockDelete.cc
  */
 #include "osl/misc/nonBlockDelete.h"
+#include "osl/misc/pointerQueue.h"
 #include <boost/thread.hpp>
-#include <boost/thread/condition.hpp>
-#include <deque>
 #include <iostream>
 
 static volatile bool finish = false;
 
-class osl::misc::NonBlockDelete::Queue
+class osl::misc::NonBlockDelete::Queue : public PointerQueue<void>
 {
-  typedef std::deque<boost::shared_ptr<void> > queue_t;
-  queue_t data;
 public:
   Queue() : thread(0)
   {
   }
-  boost::condition condition;
-  typedef boost::mutex Mutex;
-  mutable Mutex mutex;
   boost::thread *thread;
-
-  size_t size() const
-  {
-    Mutex::scoped_lock lk(mutex);
-    return data.size();
-  }
-  void push_back(boost::shared_ptr<void>& ptr)
-  {
-    Mutex::scoped_lock lk(mutex);
-    data.push_back(boost::shared_ptr<void>());
-    data.back().swap(ptr);
-    condition.notify_one();
-  }
-private:
-  boost::shared_ptr<void> pop_front_in_lock()
-  {
-    if (! data.empty())
-    {
-      boost::shared_ptr<void> result = data.front();
-      data.pop_front();
-      return result;
-    }
-    return boost::shared_ptr<void>();
-  }
-public:
-  boost::shared_ptr<void> pop_front_non_block()
-  {
-    Mutex::scoped_lock lk(mutex);
-    return pop_front_in_lock();
-  }
-  boost::shared_ptr<void> pop_front()
-  {
-    while (! finish) 
-    {
-      Mutex::scoped_lock lk(mutex);
-      boost::shared_ptr<void> result = pop_front_in_lock();
-      if (result.get() || finish)
-	return result;
-      condition.wait(lk);
-    }
-    return boost::shared_ptr<void>();
-  }
 };
 
 struct osl::misc::NonBlockDelete::Runner
@@ -104,12 +56,7 @@ osl::misc::
 NonBlockDelete::~NonBlockDelete()
 {
   finish = true;
-#ifdef _WIN32
-  boost::this_thread::sleep(boost::posix_time::seconds(1));
-#else
-  sleep(1); // sec
-#endif
-  queue->condition.notify_one();
+  queue->quit(1);
   queue->thread->join();
   delete queue->thread;
 }
