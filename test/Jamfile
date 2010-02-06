@@ -18,7 +18,6 @@ build-project game_playing ;
 build-project hash ;
 build-project misc ;
 build-project mobility ;
-build-project move_action ;
 build-project move_classifier ;
 build-project move_generator ;
 build-project move_order ;

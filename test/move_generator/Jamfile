@@ -1,4 +1,4 @@
-run-tests [ glob *.t.cc ]
+run-tests [ glob *.t.cc : addEffect_.t.cc ]
          : $(TOP)/test/testOne.cc
          ; 
 
