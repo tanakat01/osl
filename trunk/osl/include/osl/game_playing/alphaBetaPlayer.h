@@ -27,7 +27,6 @@ namespace osl
 
     class AlphaBeta2OpenMidEndingEvalPlayer : public SearchPlayer
     {
-      int multi_pv_width;
     public:
       AlphaBeta2OpenMidEndingEvalPlayer();
       ~AlphaBeta2OpenMidEndingEvalPlayer();
@@ -37,8 +36,7 @@ namespace osl
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
 
       const MoveWithComment analyzeWithSeconds(const GameState& gs, const search::TimeAssigned& org,
-					       search::AlphaBeta2SharedRoot& out, int multi_pv_width);
-      void enableMultiPV(int width) { multi_pv_width = width; }
+					       search::AlphaBeta2SharedRoot& out);
     };
 
     class AlphaBeta3OpenMidEndingEvalPlayer : public SearchPlayer

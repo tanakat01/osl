@@ -86,6 +86,48 @@ UsiReporter::hashInfo(double ratio)
   os << std::flush;
 }
 
+
+
+osl::search::
+UsiMonitor::~UsiMonitor()
+{
+}
+
+void osl::search::
+UsiMonitor::newDepth(int depth)
+{
+  UsiReporter::newDepth(depth);
+}
+
+void osl::search::
+UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last)
+{
+  UsiReporter::showPV(depth, node_count, elapsed, value, cur, first, last);
+}
+
+void osl::search::
+UsiMonitor::rootMove(Move cur)
+{
+  UsiReporter::rootMove(cur);
+}
+
+void osl::search::
+UsiMonitor::rootLowFailMove(Move cur)
+{
+  UsiReporter::rootMove(cur, true);
+}
+
+void osl::search::
+UsiMonitor::timeInfo(size_t node_count, double elapsed)
+{
+  UsiReporter::timeInfo(node_count, elapsed);
+}
+
+void osl::search::
+UsiMonitor::hashInfo(double ratio)
+{
+  UsiReporter::hashInfo(ratio);
+}
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

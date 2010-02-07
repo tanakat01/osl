@@ -4,6 +4,7 @@
 #define OSL_SEARCHTIMER_H
 #include "osl/misc/milliSeconds.h"
 #include "osl/misc/lightMutex.h"
+#include "osl/stl/vector.h"
 #include "osl/oslConfig.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/cstdint.hpp>
@@ -30,6 +31,7 @@ namespace osl
       {
       }
     };
+    class SearchMonitor;
     struct SearchTimerCommon
     {
       enum StopReason { NotStopped, NoMoreTime, NoMoreMemory, StopByOutside };
@@ -48,6 +50,7 @@ namespace osl
       uint64_t next_node_count;
       double nps;
       volatile bool stable;
+      vector<boost::shared_ptr<SearchMonitor> > monitors;
       typedef LightMutex Mutex;
       mutable Mutex mutex;
 
@@ -149,6 +152,15 @@ namespace osl
       }
       /** メモリとノード数の関係を調整.　探索中は利用不可．*/
       static void adjustMemoryUseLimit(double scale=0.9);
+      void addMonitor(const boost::shared_ptr<SearchMonitor>&);
+      bool hasMonitor() const 
+      { 
+	return ! shared_timer->monitors.empty();
+      }
+      const vector<boost::shared_ptr<SearchMonitor> >& monitors() const
+      {
+	return shared_timer->monitors;
+      }
     private:
       void testAndUpdateNextTimeTest(uint64_t node_count);
       void throwStop();

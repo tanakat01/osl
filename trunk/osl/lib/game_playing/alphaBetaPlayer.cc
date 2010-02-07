@@ -60,7 +60,6 @@ AlphaBeta2ProgressEvalPlayer::isReasonableMove(const GameState& gs,
 
 osl::game_playing::
 AlphaBeta2OpenMidEndingEvalPlayer::AlphaBeta2OpenMidEndingEvalPlayer()
-  : multi_pv_width(0)
 {
 }
 
@@ -85,7 +84,6 @@ AlphaBeta2OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState&
   {
     searcher.reset(new AlphaBeta2OpenMidEndingEval(gs.state(), *checkmate_ptr, table_ptr.get(),
 					  *recorder_ptr));
-    dynamic_cast<AlphaBeta2OpenMidEndingEval&>(*searcher).enableMultiPV(multi_pv_width);
   }
   catch (std::bad_alloc&)
   {
@@ -96,9 +94,8 @@ AlphaBeta2OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState&
 
 const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta2OpenMidEndingEvalPlayer::analyzeWithSeconds(const GameState& gs, const search::TimeAssigned& org,
-						      search::AlphaBeta2SharedRoot& out, int multi_pv_width)
+						      search::AlphaBeta2SharedRoot& out)
 {
-  enableMultiPV(multi_pv_width);
   const search::MoveWithComment
     result = searchWithSecondsForThisMove(gs, org);
   out = dynamic_cast<AlphaBeta2OpenMidEndingEval&>(*searcher).sharedRootInfo();

@@ -27,7 +27,8 @@ Config::Config()
   : limit(1200), node_limit(800000), table_size(10000),
     table_record_limit(0), initial_limit(600), deepening_step(200),
     verbose(0), next_iteration_coefficient(4), draw_coef(-1),
-    save_pv(true), node_count_hard_limit(std::numeric_limits<uint64_t>::max())
+    save_pv(true), node_count_hard_limit(std::numeric_limits<uint64_t>::max()),
+    multi_pv_width(0)
 {
 }
 
@@ -225,6 +226,13 @@ SearchPlayer::setNextIterationCoefficient(double new_value)
   if (searcher)
     searcher->setNextIterationCoefficient(new_value);
 }
+
+void osl::game_playing::
+SearchPlayer::addMonitor(const boost::shared_ptr<search::SearchMonitor>& m)
+{
+  config.monitors.push_back(m);
+}
+
 
 void osl::game_playing::
 SearchPlayer::pushMove(Move move)

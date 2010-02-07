@@ -20,6 +20,7 @@ namespace osl
     class SimpleHashTable;
     class BigramKillerMove;
     class TimeAssigned;
+    class SearchMonitor;
   }
   namespace game_playing
   {
@@ -50,6 +51,10 @@ namespace osl
 	int draw_coef;
 	bool save_pv;
 	uint64_t node_count_hard_limit;
+	/** 最善手以外も探索する幅 */
+	int multi_pv_width;
+	vector<boost::shared_ptr<search::SearchMonitor> > monitors;
+
 	Config();
 	friend bool operator==(const Config& l, const Config& r);
       };
@@ -78,6 +83,8 @@ namespace osl
       void setDrawCoef(int new_value) { config.draw_coef = new_value; }
       void setNextIterationCoefficient(double new_value);
       void enableSavePV(bool enable=true) { config.save_pv = enable; }
+      void enableMultiPV(int width) { config.multi_pv_width = width; }
+      void addMonitor(const boost::shared_ptr<search::SearchMonitor>&);
 
       /** 所有権移転 */
       void resetRecorder(search::CountRecorder *new_recorder);
