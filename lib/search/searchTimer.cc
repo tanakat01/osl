@@ -2,6 +2,7 @@
  */
 #include "osl/search/searchTimer.h"
 #include "osl/search/usiReporter.h"
+#include <boost/foreach.hpp>
 #include <iostream>
 
 osl::search::SearchTimer::~SearchTimer()
@@ -68,9 +69,11 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
       maximum_memory_use_ratio = 0.82;
     }
 #ifndef GPSONE
-    if (OslConfig::usiMode()) {
-      UsiReporter::timeInfo(node_count, elapsed);
-      UsiReporter::hashInfo(memory_use_ratio);
+    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		  this->monitors())
+    {
+      monitor->timeInfo(node_count, elapsed);
+      monitor->hashInfo(memory_use_ratio);
     }
 #endif
   }
@@ -79,6 +82,12 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
 void osl::search::SearchTimer::adjustMemoryUseLimit(double scale)
 {
   maximum_node_count *= scale;
+}
+
+void osl::search::SearchTimer::
+addMonitor(const boost::shared_ptr<SearchMonitor>& monitor)
+{
+  shared_timer->monitors.push_back(monitor);
 }
 
 

@@ -18,6 +18,7 @@
 #endif
 
 #include <boost/scoped_ptr.hpp>
+#include <boost/foreach.hpp>
 
 struct osl::game_playing::SearchPlayer::CheckmateSearcher
   : public osl::search::SearchState2::checkmate_t
@@ -96,6 +97,10 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   searcher.setBigramKillerMove(*bigram_ptr);
 #endif
+  searcher.enableMultiPV(config.multi_pv_width);
+  BOOST_FOREACH(const boost::shared_ptr<search::SearchMonitor>& m,
+		config.monitors)
+    searcher.addMonitor(m);
   int deepening_step_for_this_move = config.deepening_step;
   if (! msec.standard.isInfinity())
   {

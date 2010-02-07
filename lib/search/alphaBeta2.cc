@@ -11,9 +11,10 @@
 #include "osl/search/realizationProbability.h"
 #include "osl/search/quiescenceSearch2.h"
 #include "osl/search/realizationProbability.h"
-#include "osl/search/usiReporter.h"
 #include "osl/search/moveWithComment.h"
 #include "osl/search/moveStackRejections.h"
+#include "osl/search/searchMonitor.h"
+#include "osl/search/usiReporter.h"
 #include "osl/checkmate/limitToCheckCount.h"
 #include "osl/eval/see.h"
 #include "osl/eval/pieceEval.h"
@@ -1257,11 +1258,13 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
   this->setStable(new_stable);
 #ifndef GPSONE
-  if (OslConfig::usiMode() && !this->root_ignore_moves) {
+  if (this->hasMonitor() && !this->root_ignore_moves) {
     const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
-    UsiReporter::showPV(root_limit/200, this->recorder.allNodeCount(),
-			this->elapsed(), static_cast<int>(result*scale), 
-			m, &*pv[0].begin(), &*pv[0].end());
+    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		  this->monitors())
+      monitor->showPV(root_limit/200, this->recorder.allNodeCount(),
+		     this->elapsed(), static_cast<int>(result*scale), 
+		     m, &*pv[0].begin(), &*pv[0].end());
   }
 #endif
   if (this->table->isVerbose()) {
@@ -1282,11 +1285,13 @@ addMultiPV(Player P, int result, Move m)
   this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
   std::swap(*this->shared_root->last_pv.rbegin(), *(this->shared_root->last_pv.rbegin()+1));
 
-  if (OslConfig::usiMode() && !this->root_ignore_moves) {
+  if (this->hasMonitor() && !this->root_ignore_moves) {
     const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
-    UsiReporter::showPV(root_limit/200, this->recorder.allNodeCount(),
-			this->elapsed(), static_cast<int>(result*scale), 
-			m, &*pv[0].begin(), &*pv[0].end());
+    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		  this->monitors())
+      monitor->showPV(root_limit/200, this->recorder.allNodeCount(),
+		     this->elapsed(), static_cast<int>(result*scale), 
+		     m, &*pv[0].begin(), &*pv[0].end());
   }
 
   if (this->table->isVerbose()) {
@@ -1484,8 +1489,9 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 
     const MoveLogProb& m = moves[i];
 #ifndef GPSONE
-    if (OslConfig::usiMode())
-      UsiReporter::rootMove(m.getMove());
+    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		  this->monitors())
+      monitor->rootMove(m.getMove());
     if (this->multi_pv) {
       int width = this->multi_pv*this->eval.captureValue(newPtypeO(P, PAWN))/200;
       if (width % 2 == 0) 
@@ -1523,6 +1529,10 @@ AlphaBeta2(const NumEffectState& s, checkmate_t& c,
   : AlphaBeta2Tree<EvalT>(s, c, t, r)
 {
   MoveGenerator::initOnce();
+  if (OslConfig::usiMode()) {
+    boost::shared_ptr<SearchMonitor> monitor(new UsiMonitor);
+    this->addMonitor(monitor);
+  }
 }
 
 template <class EvalT>
@@ -1864,8 +1874,9 @@ int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 {
 #ifndef GPSONE
-  if (OslConfig::usiMode())
-    UsiReporter::newDepth(limit/200);
+  BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		this->monitors())
+    monitor->newDepth(limit/200);
 #endif
   assert(P == this->state().getTurn());
   assert(window.alpha(P) % 2);
@@ -2083,8 +2094,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	const Window window_copy = window;
 	window.alpha(P) = root_alpha;
 #ifndef GPSONE
-	if (OslConfig::usiMode())
-	  UsiReporter::rootMove(moves[0].getMove(), true);
+	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		      this->monitors())
+	  monitor->rootLowFailMove(moves[0].getMove());
 #endif
 	const int result = this->template alphaBetaSearch<P>(moves[0], window, true);
 	if (EvalTraits<P>::betterThan(result, root_alpha))
@@ -2107,8 +2119,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
 #ifndef GPSONE
-      if (OslConfig::usiMode())
-	UsiReporter::rootMove(m.getMove());
+      BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		    this->monitors())
+	monitor->rootMove(m.getMove());
 #endif
       const int result = this->template alphaBetaSearch<P>(m, window, true);
       if (eval::betterThan(P, result, best_value)) {

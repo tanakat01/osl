@@ -1,8 +1,8 @@
 /* usiReporter.h
  */
-#ifndef _USIREPORTER_H
-#define _USIREPORTER_H
-#include "osl/move.h"
+#ifndef OSL_USIREPORTER_H
+#define OSL_USIREPORTER_H
+#include "osl/search/searchMonitor.h"
 namespace osl
 {
   namespace search
@@ -15,11 +15,23 @@ namespace osl
       static void timeInfo(size_t node_count, double elapsed);
       static void hashInfo(double ratio);
     };
+
+    class UsiMonitor : public SearchMonitor
+    {
+    public:
+      ~UsiMonitor();
+      void newDepth(int depth);
+      void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last);
+      void rootMove(Move cur);
+      void rootLowFailMove(Move cur);
+      void timeInfo(size_t node_count, double elapsed);
+      void hashInfo(double ratio);
+    };
   }
 }
 
 
-#endif /* _USIREPORTER_H */
+#endif /* OSL_USIREPORTER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
