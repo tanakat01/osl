@@ -18,6 +18,7 @@ namespace osl
 
     class UsiMonitor : public SearchMonitor
     {
+      Move last_root_move;
     public:
       ~UsiMonitor();
       void newDepth(int depth);

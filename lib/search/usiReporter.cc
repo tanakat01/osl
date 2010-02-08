@@ -97,6 +97,7 @@ void osl::search::
 UsiMonitor::newDepth(int depth)
 {
   UsiReporter::newDepth(depth);
+  last_root_move = Move();
 }
 
 void osl::search::
@@ -108,12 +109,13 @@ UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move
 void osl::search::
 UsiMonitor::rootMove(Move cur)
 {
-  UsiReporter::rootMove(cur);
+  last_root_move = cur;
 }
 
 void osl::search::
 UsiMonitor::rootLowFailMove(Move cur)
 {
+  last_root_move = cur;
   UsiReporter::rootMove(cur, true);
 }
 
@@ -121,6 +123,7 @@ void osl::search::
 UsiMonitor::timeInfo(size_t node_count, double elapsed)
 {
   UsiReporter::timeInfo(node_count, elapsed);
+  UsiReporter::rootMove(last_root_move);
 }
 
 void osl::search::
