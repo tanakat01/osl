@@ -327,7 +327,12 @@ namespace osl
       static bool isWinningState(checkmate_t& search, NumEffectState& state,
 				 const HashKey& key, PathEncoding path,
 				 int node_limit, Move& checkmate_move, 
-				 Move last_move, bool parallel=false)
+				 Move last_move, bool
+#ifdef OSL_DFPN_SMP_SEARCH
+ parallel
+#endif
+				 =false
+	)
       {
 	assert(P == path.turn());
 #ifdef OSL_DFPN_SMP_SEARCH

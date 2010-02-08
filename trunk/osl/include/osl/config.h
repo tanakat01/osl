@@ -33,6 +33,9 @@ BOOST_STATIC_ASSERT(__WORDSIZE);
 #endif
 
 #ifdef OSL_USE_TBB
+#  if (!defined OSL_SMP) and (! defined OSL_DFPN_SMP)
+#    error "OSL_USE_TBB is for OSL_SMP"
+#  endif
 #  define USE_TBB_HASH 1
 #  define USE_TBB_ATOMIC 1
 #endif
