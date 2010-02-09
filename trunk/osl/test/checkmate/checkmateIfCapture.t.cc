@@ -7,6 +7,7 @@
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
