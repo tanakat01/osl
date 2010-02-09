@@ -6,7 +6,6 @@
 #include "osl/config.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
-#include "osl/config.h"
 
 #ifdef __INTEL_COMPILER
 #  include <emmintrin.h>
