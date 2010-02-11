@@ -123,7 +123,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	searchRecorder.o sortCaptureMoves.o \
 	simpleHashTable.o quiescenceGenerator.o timeControl.o \
 	threatmateState.o dualThreatmateState.o \
-	searchState2.o searchTimer.o \
+	searchState2.o searchTimer.o historyTable.o \
 	breakThreatmate.o usiReporter.o searchMonitor.o \
 	simpleHashRecord.o quiescenceRecord.o \
 	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \

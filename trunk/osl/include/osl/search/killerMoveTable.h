@@ -1,7 +1,7 @@
 /* killerMoveTable.h
  */
-#ifndef _KILLERMOVETABLE_H
-#define _KILLERMOVETABLE_H
+#ifndef OSL_KILLERMOVETABLE_H
+#define OSL_KILLERMOVETABLE_H
 
 #include "osl/search/lRUMoves.h"
 #include "osl/container/moveVector.h"
@@ -54,7 +54,7 @@ namespace osl
   } // namespace search
 } // namespace osl
 
-#endif /* _KILLERMOVETABLE_H */
+#endif /* OSL_KILLERMOVETABLE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
