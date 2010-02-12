@@ -621,6 +621,16 @@ namespace osl
 	}
 	static CArray<MultiInt, 128> table;
       };
+
+      class BishopStandFile5
+      {
+      public:
+	enum { ONE_DIM = 32, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static CArray<MultiInt, 32> table;
+      };
     }
   }
 }

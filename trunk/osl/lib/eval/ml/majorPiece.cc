@@ -1170,6 +1170,40 @@ RookRookPiece::eval(const NumEffectState &state)
 }
 
 
+osl::misc::CArray<MultiInt, 32>
+osl::eval::ml::BishopStandFile5::table;
+
+void osl::eval::ml::
+BishopStandFile5::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+osl::MultiInt osl::eval::ml::
+BishopStandFile5::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  if (state.hasPieceOnStand<BISHOP>(BLACK))
+  {
+    result += table[ptypeOIndex(state.getPieceAt(Position(5, 3)).ptypeO())];
+  }
+  if (state.hasPieceOnStand<BISHOP>(WHITE))
+  {
+    PtypeO ptypeO = state.getPieceAt(Position(5, 7)).ptypeO();
+    if (isPiece(ptypeO))
+    {
+      ptypeO = NEW_PTYPEO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+    }
+    result -= table[ptypeOIndex(ptypeO)];
+  }
+  return result;
+}
+
+
 namespace osl
 {
   namespace eval
