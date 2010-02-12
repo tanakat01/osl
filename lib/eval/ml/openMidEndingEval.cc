@@ -315,6 +315,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<PawnStateKingRelative>(is);
   read_count += setUpOne<SilverFork>(is);
   read_count += setUpOne<BishopRookFork>(is);
+  read_count += setUpOne<BishopStandFile5>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -493,6 +494,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   recalculated_stage_value += King25Mobility::eval(state,
 						   black_king_vertical,
 						   white_king_vertical);
+  recalculated_stage_value += BishopStandFile5::eval(state);
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -914,6 +916,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
   recalculated_stage_value += SilverFork::eval(new_state);
   recalculated_stage_value += BishopRookFork::eval(new_state);
+  recalculated_stage_value += BishopStandFile5::eval(new_state);
   invalidateCache();
 }
 
