@@ -193,6 +193,13 @@ namespace osl
     return static_cast<PtypeO>((static_cast<int>(ptypeO)|8)^(~15));
   }
   
+  /** owner を反転する */
+  inline PtypeO alt(PtypeO ptypeO)
+  {
+    assert(isPiece(ptypeO));
+    return static_cast<PtypeO>(static_cast<int>(ptypeO)^(~15));
+  }
+
   inline bool canPromote(PtypeO ptypeO)
   {
     return canPromote(getPtype(ptypeO));

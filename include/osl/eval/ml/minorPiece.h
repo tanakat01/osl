@@ -871,11 +871,11 @@ namespace osl
 	  {
 	    if (isPiece(up))
 	    {
-	      up = newPtypeO(alt(getOwner(up)), getPtype(up));
+	      up = alt(up);
 	    }
 	    if (isPiece(up_up))
 	    {
-	      up_up = newPtypeO(alt(getOwner(up_up)), getPtype(up_up));
+	      up_up = alt(up_up);
 	    }
 	  }
 	  return (up - PTYPEO_MIN) * 32 + (up_up - PTYPEO_MIN);
@@ -1542,7 +1542,7 @@ namespace osl
 	  const int x_diff = std::abs(king.x() - pos.x());
 	  if (p == WHITE)
 	  {
-	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	    ptypeO = alt(ptypeO);
 	  }
 	  return y_diff + 8 + x_diff * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
 	    (attack ? 0 : 4896);

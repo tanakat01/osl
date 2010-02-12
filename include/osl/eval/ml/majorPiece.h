@@ -455,7 +455,7 @@ namespace osl
 	  }
 	  if (P == WHITE && isPiece(ptypeO))
 	  {
-	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	    ptypeO = alt(ptypeO);
 	  }
 	  return x - 1 + 5 * ptypeOIndex(ptypeO);
 	}

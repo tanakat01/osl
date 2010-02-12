@@ -121,8 +121,7 @@ namespace osl
 	  const int piece_y = (KingPlayer == BLACK ? position.y() :
 			       10 - position.y());
 	  return (king_y - 1) * 9 * 32 + (piece_y - 1) * 32 +
-	    (KingPlayer == BLACK ? ptypeO :
-	     newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO))) - PTYPEO_MIN;
+	    (KingPlayer == BLACK ? ptypeO : alt(ptypeO)) - PTYPEO_MIN;
 	}
       };
 
@@ -650,9 +649,9 @@ namespace osl
 	  if (King == WHITE)
 	  {
 	    if (isPiece(p1))
-	      p1 = newPtypeO(alt(getOwner(p1)), getPtype(p1));
+	      p1 = alt(p1);
 	    if (isPiece(p2))
-	      p2 = newPtypeO(alt(getOwner(p2)), getPtype(p2));
+	      p2 = alt(p2);
 	  }
 	  return ptypeOIndex(p1) * 32 + ptypeOIndex(p2) + 1024 * Dir;
 	}
@@ -663,9 +662,9 @@ namespace osl
 	  if (King == WHITE)
 	  {
 	    if (isPiece(p1))
-	      p1 = newPtypeO(alt(getOwner(p1)), getPtype(p1));
+	      p1 = alt(p1);
 	    if (isPiece(p2))
-	      p2 = newPtypeO(alt(getOwner(p2)), getPtype(p2));
+	      p2 = alt(p2);
 	  }
 	  const int king_y = (King == BLACK ? king_position.y() :
 			      10 - king_position.y());
@@ -679,9 +678,9 @@ namespace osl
 	  if (King == WHITE)
 	  {
 	    if (isPiece(p1))
-	      p1 = newPtypeO(alt(getOwner(p1)), getPtype(p1));
+	      p1 = alt(p1);
 	    if (isPiece(p2))
-	      p2 = newPtypeO(alt(getOwner(p2)), getPtype(p2));
+	      p2 = alt(p2);
 	  }
 	  const int king_x = (king_position.x() > 5 ? 10 - king_position.x() :
 			      king_position.x());
