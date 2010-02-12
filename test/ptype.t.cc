@@ -16,6 +16,7 @@ class PtypeTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testPromote );
   CPPUNIT_TEST( testUnpromote );
   CPPUNIT_TEST( testAlt );
+  CPPUNIT_TEST( testAltIfPiece );
   CPPUNIT_TEST( testPromoteUnpromote );
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testTable );
@@ -30,6 +31,7 @@ class PtypeTest : public CppUnit::TestFixture
   void testPromote();
   void testUnpromote();
   void testAlt();
+  void testAltIfPiece();
   void testPromoteUnpromote();
   void testShow();
   void testTable();
@@ -157,6 +159,19 @@ void PtypeTest::testAlt(){
       CPPUNIT_ASSERT_EQUAL(altPtypeO,alt(ptypeO));
     }
   }
+}
+void PtypeTest::testAltIfPiece(){
+  for(int i=0;i<2;i++){
+    Player pl=static_cast<Player>(-i);
+    for(int k=PPAWN;k<=PTYPE_MAX;k++){
+      Ptype ptype=static_cast<Ptype>(k);
+      PtypeO ptypeO=newPtypeO(pl,ptype);
+      PtypeO altPtypeO=newPtypeO(alt(pl),ptype);
+      CPPUNIT_ASSERT_EQUAL(altPtypeO,altIfPiece(ptypeO));
+    }
+  }
+  CPPUNIT_ASSERT_EQUAL(PTYPEO_EMPTY,altIfPiece(PTYPEO_EMPTY));
+  CPPUNIT_ASSERT_EQUAL(PTYPEO_EDGE,altIfPiece(PTYPEO_EDGE));
 }
 // promote可能なら
 static void checkPromoteUnpromote(Ptype ptype){

@@ -648,10 +648,8 @@ namespace osl
 	{
 	  if (King == WHITE)
 	  {
-	    if (isPiece(p1))
-	      p1 = alt(p1);
-	    if (isPiece(p2))
-	      p2 = alt(p2);
+	    p1 = altIfPiece(p1);
+	    p2 = altIfPiece(p2);
 	  }
 	  return ptypeOIndex(p1) * 32 + ptypeOIndex(p2) + 1024 * Dir;
 	}
@@ -661,10 +659,8 @@ namespace osl
 	{
 	  if (King == WHITE)
 	  {
-	    if (isPiece(p1))
-	      p1 = alt(p1);
-	    if (isPiece(p2))
-	      p2 = alt(p2);
+	    p1 = altIfPiece(p1);
+	    p2 = altIfPiece(p2);
 	  }
 	  const int king_y = (King == BLACK ? king_position.y() :
 			      10 - king_position.y());
@@ -677,10 +673,8 @@ namespace osl
 	{
 	  if (King == WHITE)
 	  {
-	    if (isPiece(p1))
-	      p1 = alt(p1);
-	    if (isPiece(p2))
-	      p2 = alt(p2);
+	    p1 = altIfPiece(p1);
+	    p2 = altIfPiece(p2);
 	  }
 	  const int king_x = (king_position.x() > 5 ? 10 - king_position.x() :
 			      king_position.x());
