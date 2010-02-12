@@ -869,14 +869,8 @@ namespace osl
 	{
 	  if (P == WHITE)
 	  {
-	    if (isPiece(up))
-	    {
-	      up = alt(up);
-	    }
-	    if (isPiece(up_up))
-	    {
-	      up_up = alt(up_up);
-	    }
+	    up = altIfPiece(up);
+	    up_up = altIfPiece(up_up);
 	  }
 	  return (up - PTYPEO_MIN) * 32 + (up_up - PTYPEO_MIN);
 	}

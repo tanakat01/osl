@@ -453,9 +453,9 @@ namespace osl
 	  {
 	    x = 10 - x;
 	  }
-	  if (P == WHITE && isPiece(ptypeO))
+	  if (P == WHITE)
 	  {
-	    ptypeO = alt(ptypeO);
+	    ptypeO = altIfPiece(ptypeO);
 	  }
 	  return x - 1 + 5 * ptypeOIndex(ptypeO);
 	}
