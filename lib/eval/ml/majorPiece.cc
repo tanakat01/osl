@@ -1196,7 +1196,7 @@ BishopStandFile5::eval(const NumEffectState &state)
     PtypeO ptypeO = state.getPieceAt(Position(5, 7)).ptypeO();
     if (isPiece(ptypeO))
     {
-      ptypeO = NEW_PTYPEO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+      ptypeO = alt(ptypeO);
     }
     result -= table[ptypeOIndex(ptypeO)];
   }
