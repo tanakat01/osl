@@ -1529,10 +1529,12 @@ AlphaBeta2(const NumEffectState& s, checkmate_t& c,
   : AlphaBeta2Tree<EvalT>(s, c, t, r)
 {
   MoveGenerator::initOnce();
+#ifndef GPSONE
   if (OslConfig::usiMode()) {
     boost::shared_ptr<SearchMonitor> monitor(new UsiMonitor);
     this->addMonitor(monitor);
   }
+#endif
 }
 
 template <class EvalT>
