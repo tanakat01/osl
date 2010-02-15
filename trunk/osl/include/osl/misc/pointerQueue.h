@@ -4,6 +4,7 @@
 #define OSL_POINTERQUEUE_H
 
 #include <deque>
+#include <boost/thread.hpp>
 #include <boost/thread/condition.hpp>
 
 namespace osl
