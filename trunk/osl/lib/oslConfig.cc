@@ -221,6 +221,8 @@ const std::string osl::OslConfig::gpsusiConf()
   // for personal users
   if (const char *env = getenv("HOME"))
     return std::string(env) + "/gpsusi.conf";
+  if (const char *env = getenv("USERPROFILE"))
+    return std::string(env) + "/gpsusi.conf";
 #endif
   // for developpers
   static const std::string home_directory = makeHome();
