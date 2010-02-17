@@ -38,6 +38,7 @@ namespace osl
       boost::shared_ptr<SearchAllMoves> searcher;
       boost::scoped_ptr<boost::thread> thread;
       boost::scoped_ptr<ResultVector> results;
+      boost::mutex mutex;
       int last_search_seconds;
       bool has_byoyomi;
       bool allowed;
@@ -53,6 +54,7 @@ namespace osl
 
       void setMaxThreads(int new_max_threads)
       {
+	boost::mutex::scoped_lock lk(mutex);
 	allowed = (new_max_threads > 0);
       }
 

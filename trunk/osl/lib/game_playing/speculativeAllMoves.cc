@@ -385,6 +385,7 @@ void osl::game_playing::SpeculativeAllMoves::
 startSpeculative(const boost::shared_ptr<GameState> state,
 		 const SearchPlayer& main_player)
 {
+  boost::mutex::scoped_lock lk(mutex);
   if (! allowed)
     return;
   
@@ -406,6 +407,7 @@ startSpeculative(const boost::shared_ptr<GameState> state,
 void osl::game_playing::SpeculativeAllMoves::
 clearResource()
 {
+  boost::mutex::scoped_lock lk(mutex);
   assert(! thread);
   searcher.reset();
 }
@@ -413,6 +415,7 @@ clearResource()
 void osl::game_playing::SpeculativeAllMoves::
 stopOtherThan(Move the_move)
 {
+  boost::mutex::scoped_lock lk(mutex);
   if (searcher)
     searcher->stopOtherThan(the_move);
 }
@@ -420,6 +423,7 @@ stopOtherThan(Move the_move)
 void osl::game_playing::SpeculativeAllMoves::
 stopAll()
 {
+  boost::mutex::scoped_lock lk(mutex);
   if (searcher)
     searcher->stopNow();
 }
@@ -429,9 +433,11 @@ osl::game_playing::SpeculativeAllMoves::
 waitResult(Move last_move, search::TimeAssigned wait_for,
 	   SearchPlayer& main_player, int byoyomi)
 {
-  if (! allowed || ! searcher)
-    return MoveWithComment(Move::INVALID());
-
+  {
+    boost::mutex::scoped_lock lk(mutex);
+    if (! allowed || ! searcher)
+      return MoveWithComment(Move::INVALID());
+  }
   last_search_seconds = (int)ceil(wait_for.standard.toSeconds());
   has_byoyomi = (byoyomi > 0);
   
@@ -524,9 +530,12 @@ selectBestMoveCleanUp()
 {
   if (! thread)
     return;
-    
-  if (searcher && ! searcher->isFinished())
-    searcher->stopNow();
+  
+  {
+    boost::mutex::scoped_lock lk(mutex);
+    if (searcher && ! searcher->isFinished())
+      searcher->stopNow();
+  }
   thread->join();
   thread.reset();
   if (searcher)
