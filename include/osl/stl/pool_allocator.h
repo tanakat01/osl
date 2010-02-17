@@ -8,6 +8,7 @@
 #endif
 #ifdef USE_BOOST_POOL_ALLOCATOR
 #  include <boost/pool/pool_alloc.hpp>
+#  include <boost/mpl/if.hpp>
 #else
 #  include <memory>
 #endif
@@ -41,11 +42,14 @@ namespace osl
 #elif USE_BOOST_POOL_ALLOCATOR
     static ConsistencyCheck consistency_check(2);
     template <class T>
-    struct pool_allocator : boost::fast_pool_allocator<T>
+    struct pool_allocator 
+      : boost::mpl::if_c<sizeof(T) <= 256, boost::fast_pool_allocator<T>, std::allocator<T> >::type
     {
       pool_allocator() {}
       template <class T2>
-      pool_allocator(const boost::fast_pool_allocator<T2>& src) : boost::fast_pool_allocator<T>(src) {}
+      pool_allocator(const boost::fast_pool_allocator<T2>& src) {}
+      template <class T2>
+      pool_allocator(const std::allocator<T2>& src) {}
     };
 #else
     static ConsistencyCheck consistency_check(0);

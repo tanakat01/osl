@@ -7,7 +7,7 @@
 #ifdef USE_TBB_SCALABLE_ALLOCATOR
 const int osl::stl::pool_allocator_type=-1;
 #elif defined USE_GPL_POOL_ALLOCATOR
-// obsolete but placed here to record old data
+// obsolete but placed here to identify old binary
 const int osl::stl::pool_allocator_type=1;
 #elif defined USE_BOOST_POOL_ALLOCATOR
 const int osl::stl::pool_allocator_type=2;
