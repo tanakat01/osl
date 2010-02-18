@@ -113,7 +113,7 @@ UsiMonitor::rootMove(Move cur)
 }
 
 void osl::search::
-UsiMonitor::rootLowFailMove(Move cur)
+UsiMonitor::rootFirstMove(Move cur)
 {
   last_root_move = cur;
   UsiReporter::rootMove(cur, true);

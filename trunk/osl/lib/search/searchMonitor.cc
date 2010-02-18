@@ -19,7 +19,7 @@ void osl::search::SearchMonitor::rootMove(Move cur)
 {
 }
 
-void osl::search::SearchMonitor::rootLowFailMove(Move cur)
+void osl::search::SearchMonitor::rootFirstMove(Move cur)
 {
   rootMove(cur);
 }

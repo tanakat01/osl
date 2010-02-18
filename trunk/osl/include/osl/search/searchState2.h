@@ -92,7 +92,7 @@ namespace osl
       enum { MaxDepth = 64 };
       typedef DualDfpn checkmate_t;
     protected:
-      NumEffectState current_state;
+      NumEffectState current_state, root_state;
       checkmate_t* checkmate_searcher;
 #ifdef OSL_SMP
     public:
@@ -293,6 +293,8 @@ namespace osl
       const RecordStack2& recordHistory() const { return record_stack; }
       const PathEncoding& path() const { return current_path; }
       const NumEffectState& state() const { return current_state; }
+      const NumEffectState& rootState() const { return root_state; }
+      void restoreRootState();
       const checkmate_t& checkmateSearcher() const { return *checkmate_searcher; }
       const RepetitionCounter& repetitionCounter() const { 
 	return repetition_counter;

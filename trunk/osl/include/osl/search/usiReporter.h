@@ -24,7 +24,7 @@ namespace osl
       void newDepth(int depth);
       void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last);
       void rootMove(Move cur);
-      void rootLowFailMove(Move cur);
+      void rootFirstMove(Move cur);
       void timeInfo(size_t node_count, double elapsed);
       void hashInfo(double ratio);
     };
