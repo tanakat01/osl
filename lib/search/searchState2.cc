@@ -67,9 +67,9 @@ SearchState2Core::~SearchState2Core()
 void osl::search::
 SearchState2Core::setState(const NumEffectState& s)
 {
-  if (&current_state != &s)
-    current_state = s;
-  current_path = PathEncoding(s.getTurn(), move_history.size());
+  if (&root_state != &s)
+    root_state = s;
+  restoreRootState();
   try 
   {
     shared.reset();
@@ -79,9 +79,16 @@ SearchState2Core::setState(const NumEffectState& s)
   {
     std::cerr << "panic. allocation of SearchState2Shared failed\n";
   }
+}
+
+void osl::search::
+SearchState2Core::restoreRootState()
+{
+  current_state = root_state;
+  current_path = PathEncoding(current_state.getTurn(), move_history.size());
   repetition_counter.clear();
-  const HashKey key(s);
-  repetition_counter.push(key, s);
+  const HashKey key(current_state);
+  repetition_counter.push(key, current_state);
   move_history.clear();
   record_stack.clear();
   root_depth = 0;

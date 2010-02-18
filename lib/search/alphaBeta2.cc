@@ -2098,7 +2098,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef GPSONE
 	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		      this->monitors())
-	  monitor->rootLowFailMove(moves[0].getMove());
+	  monitor->rootFirstMove(moves[0].getMove());
 #endif
 	const int result = this->template alphaBetaSearch<P>(moves[0], window, true);
 	if (EvalTraits<P>::betterThan(result, root_alpha))
@@ -2146,8 +2146,12 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	assert(best_move.getMove() == this->shared_root->last_pv.back().pv[0]);
       }
     }
-  } catch (std::runtime_error&) {
+  } catch (std::runtime_error& e) {
+    if (this->table->isVerbose())
+      std::cerr << e.what() << "\n";
     assert(best_value % 2 == 0);
+    this->stopNow();
+    this->restoreRootState();
     if (best_value != ValueNone)
       record->setLowerBound(P, this->curLimit(), best_move, best_value);
     if (best_move.validMove()
