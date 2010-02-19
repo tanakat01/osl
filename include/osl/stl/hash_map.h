@@ -22,21 +22,22 @@ namespace osl
   
 #if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
     template<class Key, class Value, class HashFun=hash<Key>,
-	     class EqualKey=std::equal_to<Key> >
+	     class EqualKey=std::equal_to<Key>,
+	     class Alloc=pool_allocator<std::pair<const Key, Value> > >
     struct hash_map
       : public std::tr1::unordered_map<Key, Value, HashFun, EqualKey,
-				  pool_allocator<std::pair<const Key, Value> > >
+				       Alloc>
     {
       typedef std::tr1::unordered_map<Key, Value, HashFun, EqualKey,
-				      pool_allocator<std::pair<const Key, Value> > > base_t;
+				      Alloc> base_t;
       hash_map() {}
       hash_map(size_t s) : base_t(s)
       {
       }
       ~hash_map();
     };
-    template<class Key, class Value, class HashFun, class EqualKey>
-    hash_map<Key,Value,HashFun,EqualKey>::~hash_map()
+    template<class Key, class Value, class HashFun, class EqualKey, class Alloc>
+    hash_map<Key,Value,HashFun,EqualKey,Alloc>::~hash_map()
     {
     }
 
@@ -46,13 +47,12 @@ namespace osl
     };
 #elif defined __GNUC__
     template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
-	     class EqualKey=std::equal_to<Key> >
+	     class EqualKey=std::equal_to<Key>,class Alloc=pool_allocator<Value> >
     struct hash_map
-      : public __gnu_cxx::hash_map<Key, Value, HashFun, EqualKey,
-				   pool_allocator<Value> >
+      : public __gnu_cxx::hash_map<Key, Value, HashFun, EqualKey, Alloc>
     {
       typedef __gnu_cxx::hash_map<Key, Value, HashFun, EqualKey,
-				  pool_allocator<Value> > base_t;
+				  Alloc> base_t;
       hash_map() {}
       hash_map(size_t s) : base_t(s)
       {
@@ -60,21 +60,20 @@ namespace osl
     };
 #else
     template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
-	     class EqualKey=std::equal_to<Key> >
+	     class EqualKey=std::equal_to<Key>, class Alloc=pool_allocator<std::pair<const Key, Value> > >
     struct hash_map
-      : public boost::unordered_map<Key, Value, HashFun, EqualKey,
-				    pool_allocator<std::pair<const Key, Value> > >
+      : public boost::unordered_map<Key, Value, HashFun, EqualKey, Alloc>
     {
       typedef boost::unordered_map<Key, Value, HashFun, EqualKey,
-				   pool_allocator<std::pair<const Key, Value> > > base_t;
+				   Alloc> base_t;
       hash_map() {}
       hash_map(size_t s) : base_t(s)
       {
       }
       ~hash_map();
     };
-    template<class Key, class Value, class HashFun, class EqualKey>
-    hash_map<Key,Value,HashFun,EqualKey>::~hash_map()
+    template<class Key, class Value, class HashFun, class EqualKey, class Alloc>
+    hash_map<Key,Value,HashFun,EqualKey,Alloc>::~hash_map()
     {
     }
 
