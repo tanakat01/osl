@@ -53,7 +53,7 @@ namespace osl
       std::allocator<T> >::type
     {
       pool_allocator() {}
-      template <class T2, class T3, class T4, size_t U>
+      template <class T2, class T3, class T4, unsigned int U>
       pool_allocator(const boost::fast_pool_allocator<T2,T3,T4,U>& src) {}
       template <class T2>
       pool_allocator(const std::allocator<T2>& src) {}
