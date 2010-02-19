@@ -17,12 +17,12 @@ namespace osl
     /**
      * pool_allocator を使う slist のラッパ
      */
-    template <class T>
+    template <class T, class Alloc=pool_allocator<T> >
     struct slist :
 #ifdef __GNUC__
-      __gnu_cxx::slist<T,pool_allocator<T> >
+      __gnu_cxx::slist<T,Alloc>
 #else
-    std::list<T,pool_allocator<T> >
+    std::list<T,Alloc>
 #endif
     {
       slist() {}
@@ -33,17 +33,17 @@ namespace osl
       void erase_after(iterator p) { erase(++p); }
 #endif
     };
-    template <class T>
-    slist<T>::slist(const slist& src) :
+    template <class T,class Alloc>
+    slist<T,Alloc>::slist(const slist& src) :
 #ifdef __GNUC__
-      __gnu_cxx::slist<T,pool_allocator<T> >(src)
+      __gnu_cxx::slist<T,Alloc>(src)
 #else
-      std::list<T,pool_allocator<T> >(src)
+      std::list<T,Alloc>(src)
 #endif
     {
     }
-    template <class T>
-    slist<T>::~slist()
+    template <class T,class Alloc>
+    slist<T,Alloc>::~slist()
     {
     }
   } // namespace stl
