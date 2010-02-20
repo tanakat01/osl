@@ -284,28 +284,28 @@ KanjiMove::selectCandidates(found_moves_t& found,
   if ( (str.substr(0,2) == K_MIGI && player == osl::BLACK) ||
        (str.substr(0,2) == K_HIDARI && player == osl::WHITE) )
   {
-    found.sort( bind(moveFromX, _1) < bind(moveFromX, _2) );
+    found.sort( bind(moveFromX, boost::lambda::_1) < bind(moveFromX, boost::lambda::_2) );
     const osl::Move min = found.front();
     found.remove_if( RemoveMoveFromXOver(min.from().x()) ); // list really removes
   } 
   else if ( (str.substr(0,2) == K_HIDARI && player == osl::BLACK) || 
             (str.substr(0,2) == K_MIGI   && player == osl::WHITE) )
   {
-    found.sort( bind(moveFromX, _1) < bind(moveFromX, _2) );
+    found.sort( bind(moveFromX, boost::lambda::_1) < bind(moveFromX, boost::lambda::_2) );
     const osl::Move max = found.back();
     found.remove_if( RemoveMoveFromXUnder(max.from().x()) ); // list really removes
   }
   else if ( (str.substr(0,2) == K_SHITA && player == osl::BLACK) || 
             (str.substr(0,2) == K_UE    && player == osl::WHITE) )
   {
-    found.sort( bind(moveFromY, _1) < bind(moveFromY, _2) );
+    found.sort( bind(moveFromY, boost::lambda::_1) < bind(moveFromY, boost::lambda::_2) );
     const osl::Move min = found.front();
     found.remove_if( RemoveMoveFromYOver(min.from().y()) ); // list really removes
   }
   else if ( (str.substr(0,2) == K_UE    && player == osl::BLACK) || 
             (str.substr(0,2) == K_SHITA && player == osl::WHITE) )
   {
-    found.sort( bind(moveFromY, _1) > bind(moveFromY, _2) );
+    found.sort( bind(moveFromY, boost::lambda::_1) > bind(moveFromY, boost::lambda::_2) );
     const osl::Move max = found.front();
     found.remove_if( RemoveMoveFromYUnder(max.from().y()) ); // list really removes
   }
@@ -448,7 +448,7 @@ KanjiMove::strToMove(const std::string& orig,
   {
     found_moves_t::iterator it = 
       std::find_if(found.begin(), found.end(),
-        bind(boost::mem_fn(&Move::isDrop), _1)
+        bind(boost::mem_fn(&Move::isDrop), boost::lambda::_1)
       );
     str.erase(0,2);
     assert(str.empty());
@@ -458,7 +458,7 @@ KanjiMove::strToMove(const std::string& orig,
   else
   {
     found.remove_if(
-      bind(boost::mem_fn(&Move::isDrop), _1)
+      bind(boost::mem_fn(&Move::isDrop), boost::lambda::_1)
     ); // list really removes
     if (found.size() == 1)
       return found.front();
