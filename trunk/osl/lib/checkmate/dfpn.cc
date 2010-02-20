@@ -127,7 +127,11 @@ namespace osl
     } node_count_table;
 #endif
 
-    struct SimpleTwinList : slist<PathEncoding>
+    struct SimpleTwinList : slist<PathEncoding
+#ifdef USE_BOOST_POOL_ALLOCATOR
+				  , osl::stl::fast_pool_allocator<PathEncoding>
+#endif
+				  >
     {
     };
 
@@ -160,7 +164,11 @@ namespace osl
       }
     };
     enum LoopToDominance { NoLoop=0, BadAttackLoop };
-    struct DfpnPathList : public slist<std::pair<PieceStand, DfpnPathRecord> >
+    struct DfpnPathList : public slist<std::pair<PieceStand, DfpnPathRecord>
+#ifdef USE_BOOST_POOL_ALLOCATOR
+                 , osl::stl::fast_pool_allocator<std::pair<PieceStand,DfpnPathRecord> >
+#endif
+				       >
     {
     private:
       template <Player Attack>
@@ -217,7 +225,13 @@ namespace osl
     };
     class DfpnPathTable 
     {
-      typedef hash_map<BoardKey, DfpnPathList> table_t;
+      typedef hash_map<BoardKey, DfpnPathList
+#  ifdef USE_BOOST_POOL_ALLOCATOR
+		   , osl::stl::hash<BoardKey>
+		   , std::equal_to<BoardKey>
+		   , osl::stl::fast_pool_allocator<std::pair<const BoardKey,DfpnPathList> >
+#  endif
+		       > table_t;
       table_t table;
     public:
       template <Player Attack>
@@ -521,15 +535,23 @@ struct osl::checkmate::Dfpn::Tree
 osl::CArray<osl::CArray<int,64>,2> count2proof, count2disproof, count2unknown;
 #endif
 
-struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord> 
+struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord
+#ifdef USE_BOOST_POOL_ALLOCATOR
+						      , osl::stl::fast_pool_allocator<DfpnRecord>
+#endif
+						      >
 {
+  typedef slist<DfpnRecord
+#ifdef USE_BOOST_POOL_ALLOCATOR
+		, osl::stl::fast_pool_allocator<DfpnRecord>
+#endif
+		> list_t;
 #ifdef OSL_DFPN_SMP
   mutable Mutex mutex;
 #endif
   List() {}
-  List(const List& src) : slist<DfpnRecord>(src) {}
+  List(const List& src) : list_t(src) {}
 
-  typedef slist<DfpnRecord> list_t;
   template <Player Attack>
   const DfpnRecord probe(const HashKey& key, PieceStand white_stand) const;
   template <Player Attack>
@@ -769,7 +791,14 @@ struct osl::checkmate::DfpnTable::Table : public tbb::concurrent_hash_map<BoardK
   explicit Table(Player a=BLACK) : attack(a) {}
 };
 #else
-struct osl::checkmate::DfpnTable::Table : public hash_map<BoardKey, List> 
+struct osl::checkmate::DfpnTable::Table : public hash_map
+<BoardKey, List
+#  ifdef USE_BOOST_POOL_ALLOCATOR
+ , osl::stl::hash<BoardKey>
+ , std::equal_to<BoardKey>
+ , osl::stl::fast_pool_allocator<std::pair<const BoardKey,List> >
+#  endif
+> 
 {
   Player attack;
   explicit Table(Player a=BLACK) : attack(a) {}

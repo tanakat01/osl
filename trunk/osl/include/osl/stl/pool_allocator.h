@@ -42,7 +42,7 @@ namespace osl
 #elif USE_BOOST_POOL_ALLOCATOR
     static ConsistencyCheck consistency_check(2);
     template <class T>
-    struct pool_allocator 
+    struct fast_pool_allocator 
       : boost::mpl::if_c<(sizeof(T) <= 128), 
       boost::fast_pool_allocator
       <T,
@@ -52,11 +52,18 @@ namespace osl
       >, 
       std::allocator<T> >::type
     {
-      pool_allocator() {}
+      fast_pool_allocator() {}
       template <class T2, class T3, class T4, unsigned int U>
-      pool_allocator(const boost::fast_pool_allocator<T2,T3,T4,U>& src) {}
+      fast_pool_allocator(const boost::fast_pool_allocator<T2,T3,T4,U>& src) {}
       template <class T2>
-      pool_allocator(const std::allocator<T2>& src) {}
+      fast_pool_allocator(const std::allocator<T2>& src) {}
+    };
+    template <class T>
+    struct pool_allocator : std::allocator<T>
+    {
+      pool_allocator() {}
+      template <class T2>
+      pool_allocator(const std::allocator<T2>&) {}
     };
 #else
     static ConsistencyCheck consistency_check(0);
