@@ -21,7 +21,13 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   typedef tbb::concurrent_hash_map<HashKey, Record, TBBHashCompare> table_t;
   typedef typename table_t::accessor accessor;
 #else
-  typedef hash_map<HashKey, Record> table_t;
+  typedef hash_map<HashKey, Record
+#  ifdef USE_BOOST_POOL_ALLOCATOR
+		   , osl::stl::hash<HashKey>
+		   , std::equal_to<HashKey>
+		   , osl::stl::fast_pool_allocator<std::pair<const HashKey,Record> >
+#  endif
+		   > table_t;
   typedef typename table_t::const_iterator const_iterator;
 #  ifdef OSL_SMP
   typedef osl::misc::LightMutex Mutex;
