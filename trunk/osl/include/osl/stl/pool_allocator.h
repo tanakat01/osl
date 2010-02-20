@@ -7,6 +7,7 @@
 #  include <tbb/scalable_allocator.h>
 #endif
 #ifdef USE_BOOST_POOL_ALLOCATOR
+#  include "osl/misc/lightMutex.h"
 #  include <boost/pool/pool_alloc.hpp>
 #  include <boost/mpl/if.hpp>
 #else
@@ -47,7 +48,7 @@ namespace osl
       boost::fast_pool_allocator
       <T,
        boost::default_user_allocator_new_delete,
-       boost::details::pool::default_mutex,
+       osl::LightMutex,
        128*65536/sizeof(T)+1
       >, 
       std::allocator<T> >::type
