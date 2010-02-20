@@ -585,6 +585,7 @@ void osl::eval::ml::
 OpenMidEndingEval::update(const NumEffectState &new_state, Move last_move)
 {
   turn = alt(turn);
+  assert(new_state.getTurn() == turn);
   if (last_move.isPass())
   {
     invalidateCache();

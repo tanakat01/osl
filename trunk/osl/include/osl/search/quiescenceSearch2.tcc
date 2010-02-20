@@ -1564,6 +1564,7 @@ examineTakeBack2(const MoveVector& moves,
       BOOST_FOREACH(Move move, escape)
       {
 	eval_t new_ev = ev;
+	new_ev.update(state.state(), Move::PASS(P));
 	int result;
 	if (isMajor(move.ptype()))
 	{
@@ -1740,36 +1741,39 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   assert(EvalTraits<O>::betterThan(o_beta1, threat1.value));
   assert(EvalTraits<O>::betterThan(o_beta2, threat1.value));
   assert(EvalTraits<O>::notLessThan(o_beta1, o_beta2));
+  EvalT ev2(ev);
+  ev2.update(state.state(), Move::PASS(P));
+
   MoveVector moves;
-  if (generateAndExamineTakeBack2<O,ROOK>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (generateAndExamineTakeBack2<O,ROOK>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
-  if (generateAndExamineTakeBack2<O,BISHOP>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (generateAndExamineTakeBack2<O,BISHOP>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
-  if (generateAndExamineTakeBack2<O,GOLD>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (generateAndExamineTakeBack2<O,GOLD>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
-  if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
-  if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
-  if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
   // 成る手は飛車と角と歩 (TODO: 玉の近傍)
   QuiescenceGenerator<O>::template promote<ROOK>(state.state(), moves);
-  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
   moves.clear();
   QuiescenceGenerator<O>::template promote<BISHOP>(state.state(), moves);
-  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
   moves.clear();
   QuiescenceGenerator<O>::template promote<PAWN>(state.state(), moves);
-  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
   moves.clear();
   if (depth() >= QSearch2PrivateTraits::PawnCaptureDepth 
       || max_depth <= 2)
   {
-    if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+    if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
       goto finish;
   }
 finish:
