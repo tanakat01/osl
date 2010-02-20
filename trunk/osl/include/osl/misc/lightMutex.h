@@ -36,35 +36,29 @@ namespace osl
       }
 #else
       LightScopedLock(Mutex& m) :m(m){
-	while(!m.tryLock()){
-	  for(int i=0;i<2;i++){
-	    if(!m.waitLock(100)) break;
-	    if(m.tryLock()) return;
-	  }
-	  boost::thread::yield();
-	}
+	m.lock();
       }
 #endif
       ~LightScopedLock(){
-	m.unLock();
+	m.unlock();
       }
     };
 
 
     class LightMutex : boost::noncopyable {
-      volatile int lock;
+      volatile int data;
     public:
       typedef LightScopedLock<LightMutex> scoped_lock;
       class unlockable_lock;
-      LightMutex() :lock(0) {}
+      LightMutex() :data(0) {}
       bool tryLock(){
-	if(lock!=0) return false;
+	if(data!=0) return false;
 	int dummy;
 #ifdef __GNUC__
 	asm __volatile__(" movl $1,%0" "\n\t"
 			 " xchgl (%1),%0" "\n\t"
 			 : "=&q"(dummy)
-			 : "q"(&lock)
+			 : "q"(&data)
 			 : "cc");
 #else
 #  error "not supported"
@@ -76,13 +70,22 @@ namespace osl
 #ifdef __GNUC__
 	  asm __volatile__(" pause" "\n\t");
 #endif
-	  if(lock==0)
+	  if(data==0)
 	    return true;
 	}
 	return false;
       }
-      void unLock(){
-	lock=0;
+      void lock(){
+	while(!tryLock()){
+	  for(int i=0;i<2;i++){
+	    if(!waitLock(100)) break;
+	    if(tryLock()) return;
+	  }
+	  boost::thread::yield();
+	}
+      }
+      void unlock(){
+	data=0;
       }
     };
     
@@ -92,13 +95,7 @@ namespace osl
       bool locked;
     public:
       unlockable_lock(LightMutex& m) :m(m), locked(true) {
-	while(!m.tryLock()){
-	  for(int i=0;i<2;i++){
-	    if(!m.waitLock(100)) break;
-	    if(m.tryLock()) return;
-	  }
-	  boost::thread::yield();
-	}
+	m.lock();
       }
       ~unlockable_lock(){
 	unlock();
@@ -107,24 +104,24 @@ namespace osl
       {
 	if (locked) {
 	  locked = false;
-	  m.unLock();
+	  m.unlock();
 	}
       }
     };
 
     class LightMutexChar : boost::noncopyable {
-      volatile char lock;
+      volatile char data;
     public:
       typedef LightScopedLock<LightMutexChar> scoped_lock;
-      LightMutexChar() :lock(0) {}
+      LightMutexChar() :data(0) {}
       bool tryLock(){
-	if(lock!=0) return false;
+	if(data!=0) return false;
 	char dummy;
 #ifdef __GNUC__
 	asm __volatile__(" movb $1,%0" "\n\t"
 			 " xchgb (%1),%0" "\n\t"
 			 : "=&q"(dummy)
-			 : "q"(&lock)
+			 : "q"(&data)
 			 : "cc");
 #else
 #  error "not supported"
@@ -136,13 +133,22 @@ namespace osl
 #ifdef __GNUC__
 	  asm __volatile__(" pause" "\n\t");
 #endif
-	  if(lock==0)
+	  if(data==0)
 	    return true;
 	}
 	return false;
       }
-      void unLock(){
-	lock=0;
+      void lock(){
+	while(!tryLock()){
+	  for(int i=0;i<2;i++){
+	    if(!waitLock(100)) break;
+	    if(tryLock()) return;
+	  }
+	  boost::thread::yield();
+	}
+      }
+      void unlock(){
+	data=0;
       }
     };
 #endif
