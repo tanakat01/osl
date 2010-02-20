@@ -1664,6 +1664,28 @@ namespace osl
 			       const Position a, const Position b, Piece king,
 			       Position center);
       };
+
+      class KnightFork
+      {
+      public:
+	enum { 
+	  DROP_DIM = PTYPE_SIZE*PTYPE_SIZE, ONE_DIM = DROP_DIM*2, 
+	  DIM = ONE_DIM * EvalStages
+	};
+	static void setUp(const Weights &weights);
+	template <Player Defense>
+	static MultiInt evalOne(const NumEffectState& state,
+				const CArray<PieceVector,10>& pieces, bool has_knight);
+	static MultiInt eval(const NumEffectState& state);
+	static CArray<MultiInt, ONE_DIM> table;
+
+	static bool isForkPosition(const NumEffectState& state, Player defense, 
+				   int y, int x0, int x1);
+	static int index(Ptype a, Ptype b)
+	{
+	  return a * PTYPE_SIZE + b;
+	}
+      };
     }
   }
 }

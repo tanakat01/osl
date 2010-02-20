@@ -2549,6 +2549,120 @@ BishopRookFork::eval(const NumEffectState &state)
 }
 
 
+
+osl::CArray<osl::MultiInt, 256*2>
+osl::eval::ml::KnightFork::table;
+void osl::eval::ml::KnightFork::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+  for (int i=0; i<PTYPE_SIZE; ++i)
+    for (int j=i+1; j<PTYPE_SIZE; ++j) {
+      table[index((Ptype)j,(Ptype)i)] = table[index((Ptype)i,(Ptype)j)];
+      table[index((Ptype)j,(Ptype)i)+DROP_DIM] = table[index((Ptype)i,(Ptype)j)+DROP_DIM];
+    }
+}
+
+template <osl::Player Defense>
+osl::MultiInt osl::eval::ml::
+KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& pieces,
+		    bool has_knight)
+{
+  MultiInt result;
+  const int z = playerToIndex(Defense);
+  for (int y=3-z*2; y<=9-z*2; ++y) {
+    const int y_drop = y - playerToMul(Defense)*2;
+    for (size_t i=0; i<pieces[y].size(); ++i) 
+    {
+      const Piece pi = pieces[y][i];
+      assert(pi.isOnBoardByOwner(Defense));
+      assert(pi.position().y() == y);
+      for (size_t j=i+1; j<pieces[y].size(); ++j) 
+      {
+	const Piece pj = pieces[y][j];
+	assert(pj.isOnBoardByOwner(Defense));
+	assert(pj.position().y() == y);
+	if (! isForkPosition(state, Defense, y_drop,
+			     pi.position().x(), pj.position().x()))
+	  continue;
+	int found = index(pi.ptype(), pj.ptype());
+	if (! has_knight)
+	  found += DROP_DIM;
+	if (Defense == BLACK)
+	  result += table[found];
+	else
+	  result -= table[found];
+      }
+    }
+  }
+  return result;
+}
+
+inline bool osl::eval::ml::
+KnightFork::isForkPosition(const NumEffectState& state, Player defense, 
+			   int y, int x0, int x1)
+{
+  if (abs(x0 -x1) != 2)
+    return false;
+  const Position drop = Position((x0+x1)/2, y);
+  return state.getPieceAt(drop).isEmpty() && ! state.hasEffectBy(defense, drop);
+}
+
+osl::MultiInt osl::eval::ml::
+KnightFork::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  const CArray<bool,2> has_knight = {{ 
+      state.hasPieceOnStand<KNIGHT>(BLACK), 
+      state.hasPieceOnStand<KNIGHT>(WHITE),
+    }};
+  
+  const CArray<bool,2> may_have_knight = {{ 
+      has_knight[BLACK] 
+      || (state.effectedMask(BLACK).selectBit<KNIGHT>() 
+	  & ~state.effectedMask(WHITE).selectBit<KNIGHT>() 
+	  & state.getOnBoardMask(WHITE).getMask(PtypeFuns<KNIGHT>::indexNum)).any(),
+      has_knight[WHITE]
+      || (state.effectedMask(WHITE).selectBit<KNIGHT>() 
+	  & ~state.effectedMask(BLACK).selectBit<KNIGHT>() 
+	  & state.getOnBoardMask(BLACK).getMask(PtypeFuns<KNIGHT>::indexNum)).any(),
+    }};
+  if (has_knight[BLACK] + has_knight[WHITE]
+      + may_have_knight[BLACK] + may_have_knight[WHITE] == 0)
+    return result;
+  CArray<CArray<PieceVector,10>,2> pieces;
+  {
+    PieceMask not_target;
+    not_target.setBit<PAWN>();
+    not_target.setBit<LANCE>();
+    not_target.setBit<KNIGHT>();
+    for (int z=0; z<2; ++z) 
+    {
+      PieceMask target = state.getOnBoardMask(indexToPlayer(z));
+      target &= ~not_target;
+      while (target.any()) {
+	const Piece p = state.getPieceOf(target.takeOneBit());
+	pieces[z][p.position().y()].push_back(p);
+      }
+    }
+  }
+  {
+    const Player Defense = BLACK;
+    if (has_knight[alt(Defense)] + may_have_knight[alt(Defense)] > 0)
+      result += evalOne<Defense>(state, pieces[Defense], has_knight[alt(Defense)]);
+  }
+  {
+    const Player Defense = WHITE;
+    if (has_knight[alt(Defense)] + may_have_knight[alt(Defense)] > 0)
+      result += evalOne<Defense>(state, pieces[Defense], has_knight[alt(Defense)]);
+  }
+  return result;
+}
+
+
 namespace osl
 {
   namespace eval
