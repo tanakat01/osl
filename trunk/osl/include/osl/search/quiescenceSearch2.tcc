@@ -63,6 +63,7 @@ namespace osl
       enum { 
 	KnightCaptureDepth = 1, 
 	PawnCaptureDepth = 3, 
+	FullPromoteDepth = 3,
 	UtilizePromotedDepth = 5, 
 	AttackPinnedDepth = 6,
       };
@@ -245,8 +246,7 @@ generateAndExamineTakeBack2(MoveVector& moves,
     const Piece target = state.state().getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
     assert(target.isOnBoardByOwner<PlayerTraits<P>::opponent>());
     assert(moves.empty());
-    QuiescenceGenerator<P>::capture(currentState(), target.position(), moves);
-    SortCaptureMoves::sortByMovingPiece(moves);
+    QuiescenceGenerator<P>::capture1(currentState(), target.position(), moves);
     const bool result
       = examineTakeBack2<P,false,true>(moves, threat2, threat1, 
 				       beta1, beta2, ev);
@@ -430,6 +430,11 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	if (EvalTraits<P>::notLessThan(result, beta))
 	{
 	  state.setKillerMove(move);
+	  if (move.capturePtype() == PTYPE_EMPTY) 
+	  {
+	    const int d = depth();
+	    state.historyTable().add(move, d*d);
+	  }
 	  return true;
 	}
       }
@@ -1058,7 +1063,20 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
       return cur_val;
   }
-
+  // suggested move by evaluation function
+  {
+    const Move suggested = ev.suggestMove(state.state());
+    if (suggested.isNormal()) {
+      assert(state.state().isAlmostValidMove(suggested));
+      moves.clear();
+      moves.push_back(suggested);
+      if (examineMoves<P,has_record,false,UNKNOWN>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+	   additional_depth)) {
+	return cur_val;
+      }
+    }
+  }
   // 王手
   const Move last2_move = state.lastMove(2);
   if ((depth() > 2
@@ -1112,7 +1130,7 @@ searchMain(QuiescenceRecord *record,
   {
     {
       moves.clear();
-      QuiescenceGenerator<P>::dropMajorPiece(state.state(), moves);
+      QuiescenceGenerator<P>::dropMajorPiece3(state.state(), moves, state.historyTable());
       if (last_move.isNormal() && isPiece(last_move.capturePtype())
 	  && unpromote(last_move.capturePtype())== BISHOP
 	  && last2_move.isNormal() && last2_move.capturePtype() == BISHOP
@@ -1140,9 +1158,27 @@ searchMain(QuiescenceRecord *record,
 	(record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
       return cur_val;
   }
+  if ((depth() >= QSearch2PrivateTraits::FullPromoteDepth)
+      || max_depth <= 2)
   {
     moves.clear();
     QuiescenceGenerator<P>::promote(state.state(), pins, moves);
+    if (examineMoves<P,has_record,false,PROMOTE>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
+      return cur_val;
+  }
+  else
+  {
+    moves.clear();
+    QuiescenceGenerator<P>::template promoteN<ROOK,2>(state.state(), moves, state.historyTable());
+    QuiescenceGenerator<P>::template promoteN<BISHOP,2>(state.state(), moves, state.historyTable());
+    if (examineMoves<P,has_record,false,PROMOTE>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
+      return cur_val;
+    moves.clear();
+    QuiescenceGenerator<P>::template promoteN<PAWN,2>(state.state(), moves, state.historyTable());
+    QuiescenceGenerator<P>::template promoteN<LANCE,1>(state.state(), moves, state.historyTable());
+    QuiescenceGenerator<P>::template promoteN<KNIGHT,1>(state.state(), moves, state.historyTable());
     if (examineMoves<P,has_record,false,PROMOTE>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
       return cur_val;
@@ -1504,6 +1540,8 @@ examineTakeBack2(const MoveVector& moves,
     if (first_normal_move_only)
       break;
   }
+  return false;
+  
   // 取り返す手でcutしなかった場合:
   // 逃げられない脅威の評価 (Opponent が逃げる)
   // 逃げられない場合はthreat1 だけでなくthreat2にもsetする
@@ -1615,10 +1653,9 @@ takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move)
     return best_value;
 
   MoveVector moves;
-  QuiescenceGenerator<P>::capture(state.state(), last_move.from(), moves);
+  QuiescenceGenerator<P>::capture1(state.state(), last_move.from(), moves);
   if (moves.empty())
     return best_value;
-  SortCaptureMoves::sortByMovingPiece(moves);
   BOOST_FOREACH(Move move, moves)
   {
     eval_t new_ev = ev;
@@ -1679,9 +1716,8 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
     assert(cur_val % 2 == 0);
     if (EvalTraits<P>::betterThan(cur_val, beta)) // generate の省略
       return cur_val;
-    QuiescenceGenerator<P>::capture(state.state(), 
-				    last_move_piece.position(), moves);
-    SortCaptureMoves::sortByMovingPiece(moves);
+    QuiescenceGenerator<P>::capture1(state.state(), 
+				     last_move_piece.position(), moves);
   }
   if (EvalTraits<P>::betterThan(cur_val, alpha))
   {
@@ -1758,15 +1794,15 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
   // 成る手は飛車と角と歩 (TODO: 玉の近傍)
-  QuiescenceGenerator<O>::template promote<ROOK>(state.state(), moves);
+  QuiescenceGenerator<O>::template promoteN<ROOK,1>(state.state(), moves, state.historyTable());
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
   moves.clear();
-  QuiescenceGenerator<O>::template promote<BISHOP>(state.state(), moves);
+  QuiescenceGenerator<O>::template promoteN<BISHOP,1>(state.state(), moves, state.historyTable());
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
   moves.clear();
-  QuiescenceGenerator<O>::template promote<PAWN>(state.state(), moves);
+  QuiescenceGenerator<O>::template promoteN<PAWN,1>(state.state(), moves, state.historyTable());
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev2))
     goto finish;
   moves.clear();

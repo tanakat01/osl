@@ -5,6 +5,7 @@
 
 #include "osl/search/killerMoveTable.h"
 #include "osl/search/bigramKillerMove.h"
+#include "osl/search/historyTable.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/checkmate/dualDfpn.h"
@@ -73,6 +74,7 @@ namespace osl
     {
       BigramKillerMove bigram_killers;
       KillerMoveTable killer_moves;
+      HistoryTable history_table;
 
       SearchState2Shared();
       ~SearchState2Shared();
@@ -189,7 +191,8 @@ namespace osl
 	return shared->bigram_killers;
       }
       void setBigramKillerMove(const BigramKillerMove& killers);
-      
+      HistoryTable& historyTable() { return shared->history_table; }
+      const HistoryTable& historyTable() const { return shared->history_table; }
       // doUndo
       void pushPass()
       {

@@ -44,11 +44,10 @@ typedef SearchState2::checkmate_t checkmate_t;
 void AlphaBeta2Test::
 testProblems(const Problem *problems, int numProblems, int depth)
 {
-  static bool loaded = eval::ProgressEval::setUp();
+  static bool loaded = eval::ProgressEval::setUp()
+    && osl::eval::ml::OpenMidEndingEval::setUp()
+    && osl::progress::ml::NewProgress::setUp();
   CPPUNIT_ASSERT(loaded);
-#ifdef USE_TEST_EVAL
-  CPPUNIT_ASSERT(osl::eval::experimental::OpenMidEndingEval::setUp());
-#endif
  
   CountRecorder recorder;
 
@@ -57,7 +56,7 @@ testProblems(const Problem *problems, int numProblems, int depth)
     NumEffectState state((CsaString(problems[i].state).getInitialState()));
     checkmate_t checkmate;
     SimpleHashTable table(80000, -1);
-    AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);
+    AlphaBeta2OpenMidEndingEval searcher(state, checkmate, &table, recorder);
 
     const Move best_move = searcher.computeBestMoveIteratively(depth, 200);
     CPPUNIT_ASSERT(problems[i].acceptable(best_move));
@@ -66,7 +65,7 @@ testProblems(const Problem *problems, int numProblems, int depth)
 
 void AlphaBeta2Test::testProblems1()
 {
-  testProblems(problems1, numProblems1, 500);
+  testProblems(problems1, numProblems1, 600);
 }
 void AlphaBeta2Test::testProblems2()
 {

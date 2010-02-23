@@ -682,8 +682,15 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	last_alpha_update = 1;
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  mpn_cut.add(tried_moves);
-	  if (this->move_type[this->curDepth()] >= common_t::ALL)
+	  if (this->move_type[this->curDepth()] >= common_t::ALL) {
 	    setKillerMove(best_move.getMove());
+	    if (best_move.getMove().isNormal()
+		&& best_move.getMove().capturePtype() == PTYPE_EMPTY)
+	    {
+	      const int d = (curLimit()+200)/100;
+	      this->historyTable().add(best_move.getMove(), d*d);
+	    }
+	  }
 	  assert(best_move.validMove());
 	  assert(! this->isWinValue(alt(P), best_value));
 	  goto register_table;
@@ -735,8 +742,15 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 				   alpha_update, last_alpha_update)) {
 	    assert(best_move.validMove());
 	    assert(best_move.getMove().player() == P);
-	    if (this->move_type[this->curDepth()] >= common_t::ALL)
+	    if (this->move_type[this->curDepth()] >= common_t::ALL) {
 	      setKillerMove(best_move.getMove());
+	      if (best_move.getMove().isNormal()
+		  && best_move.getMove().capturePtype() == PTYPE_EMPTY)
+	      {
+		const int d = (curLimit()+200)/100;
+		this->historyTable().add(move, d*d);
+	      }
+	    }
 	    mpn_cut.add(tried_moves);    
 	    goto register_table;
 	  }
@@ -766,8 +780,15 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	last_alpha_update = tried_moves;
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  assert(best_move.validMove());
-	  if (this->move_type[this->curDepth()] >= common_t::ALL)
+	  if (this->move_type[this->curDepth()] >= common_t::ALL) {
 	    setKillerMove(best_move.getMove());
+	    if (best_move.getMove().isNormal()
+		&& best_move.getMove().capturePtype() == PTYPE_EMPTY)
+	    {
+	      const int d = (curLimit()+200)/100;
+	      this->historyTable().add(best_move.getMove(), d*d);
+	    }
+	  }
 	  mpn_cut.add(tried_moves);
 	  goto register_table;
 	} else {

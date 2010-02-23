@@ -1111,34 +1111,7 @@ void QuiescenceSearchTest::testCompare()
     CPPUNIT_ASSERT(betterThan(l, r));
   }
   {
-    // 逃げられない脅威
-    const char *l = 
-      "P1-KY-KE *  * -OU-KI * -KE-KA\n"
-      "P2 *  *  * -GI-KI * -GI *  * \n"
-      "P3-FU * -FU-FU * -FU * -FU-FU\n"
-      "P4 *  *  *  * -FU * -FU *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 * -HI+FU+FU *  *  *  *  * \n"
-      "P7 * +KY * +KI+FU+FU+FU+FU+FU\n"
-      "P8+FU+GI+KI *  *  *  * +HI * \n"
-      "P9+KY+KE * +OU *  * +GI+KE+KY\n"
-      "P+00FU\n"
-      "P-00KA00FU\n"
-      "-\n";
-    const char *r = 
-      "P1-KY-KE *  * -OU-KI * -KE-KA\n"
-      "P2 *  *  * -GI-KI * -GI *  * \n"
-      "P3-FU * -FU-FU * -FU * -FU-FU\n"
-      "P4 *  *  *  * -FU * -FU *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 * -HI+FU+FU *  *  *  *  * \n"
-      "P7+FU+KY * +KI+FU+FU+FU+FU+FU\n"
-      "P8 * +GI+KI *  *  *  * +HI * \n"
-      "P9+KY+KE * +OU *  * +GI+KE+KY\n"
-      "P+00FU\n"
-      "P-00KA00FU\n"
-      "-\n";
-    CPPUNIT_ASSERT(betterThan(l, r)); // 注: 後手番
+    // 逃げられない脅威はr4103で廃止
   }
 }
 
