@@ -34,6 +34,13 @@ namespace osl
       template<Player P>
       static void escapeByCapture(const NumEffectState& state,Position target,
 				  Piece piece,Action& action);
+      /**
+       * 取る手を1手だけ作る
+       * @param target 取る駒の位置 (can be empty)
+       */
+      template<Player P>
+      static void generate1(const NumEffectState& state,Position target,
+			   Action& action);
     };
 
     /**
@@ -61,6 +68,22 @@ namespace osl
 			   MoveVector& out)
       {
 	generate(state.getTurn(), state, target, out);
+      }
+      template<class Action>
+      static void generate1(Player p, const NumEffectState& state,Position target,
+			    Action& action)
+      {
+	if (p == BLACK)
+	  Capture<Action>::template generate1<BLACK>(state,target,action);
+	else
+	  Capture<Action>::template generate1<WHITE>(state,target,action);
+      }
+      static void generate1(Player P, const NumEffectState& state,Position target,
+			   MoveVector& out)
+      {
+	using move_action::Store;
+	Store store(out);
+	generate1(P, state, target, store);
       }
 
       template<class Action>

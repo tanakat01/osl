@@ -45,7 +45,9 @@ namespace osl
 	  }
 	}
       }
-      static void generate(const NumEffectState& state, MoveVector& out)
+      template <size_t Capacity>
+      static void generateMoves(const NumEffectState& state, 
+				FixedCapacityVector<Move,Capacity>& out)
       {
 	move_action::Store store(out);
 	generate(state, store);

@@ -1,5 +1,5 @@
-#ifndef _MOVE_GENERATOR_PROMOTE_TCC
-#define _MOVE_GENERATOR_PROMOTE_TCC
+#ifndef OSL_MOVE_GENERATOR_PROMOTE_TCC
+#define OSL_MOVE_GENERATOR_PROMOTE_TCC
 
 #include "osl/move_generator/promote_.h"
 #include "osl/direction.h"
@@ -216,7 +216,7 @@ namespace osl
     }
   }
 }
-#endif /* _MOVE_GENERATOR_PROMOTE_TCC */
+#endif /* OSL_MOVE_GENERATOR_PROMOTE_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
