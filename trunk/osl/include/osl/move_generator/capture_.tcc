@@ -53,6 +53,21 @@ namespace osl
   } // namespace move_generator
 } // namespace osl
 
+template<class Action>
+template<osl::Player P>
+void osl::move_generator::Capture<Action>::
+generate1(const NumEffectState& state,Position target,
+	  Action& action)
+{
+  Piece move = state.findCheapThreatNotBy(P, target, state.pinOrOpen(P));
+  if (! move.isPiece())
+    move = state.findCheapThreat(P, target);
+  if (move.isPiece())
+    PieceOnBoard<Action>::template generatePiece<P>
+      (state,move,target,state.getPieceAt(target),action);
+}
+
+
 #endif /* _GENERATECAPTUREMOVES_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
