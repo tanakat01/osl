@@ -132,6 +132,10 @@ namespace osl
     private:
       void addVal(int d) { val+=d; }
     public:
+      const Move suggestMove(const NumEffectState&) const 
+      {
+	return Move();
+      }
       /** state でmoveを指した後の評価値を予測 */
       int expect(const NumEffectState& /*state*/, Move move) const
       {

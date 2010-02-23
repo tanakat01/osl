@@ -61,7 +61,8 @@ namespace osl
       {
       private:
 	enum { INVALID=EvalTraits<BLACK>::MAX_VALUE+1 };
-	static bool initialized_flag;
+	enum LoadStatus { Zero=0, Loaded, Random };
+	static volatile LoadStatus initialized_flag;
 	static Weights piece_pair_weights;
 	mutable int cache;
 #ifdef USE_TEST_PROGRESS
@@ -100,14 +101,15 @@ namespace osl
 	  ptype_y_pawn_y, bishop_and_king;
 	MultiIntPair piece_stand_turn, non_pawn_attacked,
 	  non_pawn_attacked_ptype;
-	CArray<bool, 2> can_check; // king is defense
-	CArray2d<int, 2, 9> pawns;
-	Player turn;
 	CArray<PieceMask, 2> effected_mask;
 	CArray<PieceMask, 2> effected_mask_for_attacked;
 	CArray<PieceMask, 40> attacked_mask;
 	CArray2d<int, 2, PTYPE_SIZE> ptype_count, ptype_board_count;
+	CArray<std::pair<Position,int>, 2> knight_drop, silver_drop, bishop_drop, rook_drop;
+	CArray2d<int, 2, 9> pawns;
+	Player turn;
 	unsigned int ptypeo_mask;
+	CArray<bool, 2> can_check; // king is defense
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
@@ -374,6 +376,37 @@ namespace osl
 #endif
 	  }
 	  return cache;
+	}
+	const Move suggestMove(const NumEffectState& state) const
+	{
+	  assert(turn == state.getTurn());
+	  Move suggest;
+	  int best_value = 0;
+	  if (! rook_drop[turn].first.isPieceStand()) {
+	    assert(state.hasPieceOnStand(turn, ROOK));
+	    suggest = Move(rook_drop[turn].first, ROOK, turn);
+	    best_value = rook_drop[turn].second;
+	  }
+	  assert(best_value >= 0);
+	  if (bishop_drop[turn].second > best_value) {
+	    assert(! bishop_drop[turn].first.isPieceStand());
+	    assert(state.hasPieceOnStand(turn, BISHOP));
+	    suggest = Move(bishop_drop[turn].first, BISHOP, turn);
+	    best_value = bishop_drop[turn].second;
+	  }
+	  if (silver_drop[turn].second > best_value) {
+	    assert(! silver_drop[turn].first.isPieceStand());
+	    assert(state.hasPieceOnStand(turn, SILVER));
+	    suggest = Move(silver_drop[turn].first, SILVER, turn);
+	    best_value = silver_drop[turn].second;
+	  }
+	  if (knight_drop[turn].second > best_value
+	      && state.hasPieceOnStand(turn, KNIGHT)) {
+	    assert(! knight_drop[turn].first.isPieceStand());
+	    suggest = Move(knight_drop[turn].first, KNIGHT, turn);
+	    best_value = knight_drop[turn].second;
+	  }
+	  return suggest;
 	}
 	int expect(const NumEffectState &state, Move move) const;
 	template<Player P>

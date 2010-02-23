@@ -15,9 +15,12 @@
 #include "osl/pieceStand.h"
 
 #include <boost/foreach.hpp>
+#include <boost/thread/mutex.hpp>
 #include <fstream>
 
-bool osl::eval::ml::OpenMidEndingEval::initialized_flag = false;
+volatile osl::eval::ml::OpenMidEndingEval::LoadStatus
+osl::eval::ml::OpenMidEndingEval::initialized_flag = osl::eval::ml::OpenMidEndingEval::Zero;
+static boost::mutex initialize_mutex;
 osl::eval::ml::Weights
 osl::eval::ml::OpenMidEndingEval::piece_pair_weights;
 namespace
@@ -80,9 +83,9 @@ namespace
 
 bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
 {
-  if (initialized_flag)
+  if (initialized_flag == Loaded)
     return true;
-
+  boost::mutex::scoped_lock lk(initialize_mutex);
   std::ifstream is(filename);
   Weights weights(PTYPE_SIZE);
   int read_count = 0;
@@ -318,12 +321,12 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<BishopStandFile5>(is);
   read_count += setUpOne<KnightFork>(is);
 
-  initialized_flag = is;
-  if (!initialized_flag)
+  initialized_flag = is ? Loaded : Zero;
+  if (initialized_flag != Loaded)
   {
     std::cerr << "Failed to load OpenMidEndingEval data " << read_count << std::endl;
   }
-  return initialized_flag;
+  return initialized_flag == Loaded;
 }
 
 bool osl::eval::ml::OpenMidEndingEval::setUp()
@@ -341,7 +344,7 @@ osl::eval::ml::
 OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   : progress(state)
 {
-  assert(initialized_flag);
+  assert(initialized_flag != Zero);
   
   pawns.fill(0);
   black_pawn_count = 0;
@@ -555,9 +558,9 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   recalculated_stage_value += RookRook::eval(state);
   recalculated_stage_value += RookRookPiece::eval(state);
   recalculated_stage_value += King25EffectCountCombination::eval(state, effect25);
-  recalculated_stage_value += SilverFork::eval(state);
-  recalculated_stage_value += BishopRookFork::eval(state);
-  recalculated_stage_value += KnightFork::eval(state);
+  recalculated_stage_value += SilverFork::eval(state, silver_drop);
+  recalculated_stage_value += BishopRookFork::eval(state, bishop_drop, rook_drop);
+  recalculated_stage_value += KnightFork::eval(state, knight_drop);
   invalidateCache();
 }
 
@@ -917,10 +920,10 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += RookRook::eval(new_state);
   recalculated_stage_value += RookRookPiece::eval(new_state);
   recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
-  recalculated_stage_value += SilverFork::eval(new_state);
-  recalculated_stage_value += BishopRookFork::eval(new_state);
+  recalculated_stage_value += SilverFork::eval(new_state, silver_drop);
+  recalculated_stage_value += BishopRookFork::eval(new_state, bishop_drop, rook_drop);
   recalculated_stage_value += BishopStandFile5::eval(new_state);
-  recalculated_stage_value += KnightFork::eval(new_state);
+  recalculated_stage_value += KnightFork::eval(new_state, knight_drop);
   invalidateCache();
 }
 
@@ -1066,6 +1069,9 @@ debug() const
 void osl::eval::ml::OpenMidEndingEval::
 setRandom()
 {
+  boost::mutex::scoped_lock lk(initialize_mutex);
+  initialized_flag = Random;
+  
   setRandomOne<King25EffectAttack>();
   setRandomOne<King25EffectYAttack>();
 
