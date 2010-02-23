@@ -2281,7 +2281,8 @@ osl::eval::ml::SilverFork::table;
 inline
 std::pair<int,int> osl::eval::ml::
 SilverFork::matchRook(const NumEffectState& state, Piece rook,
-		      const CArray<bool,2>& has_silver)
+		      const CArray<bool,2>& has_silver,
+		      Position& silver_drop)
 {
   const Position sq = rook.position();
   if (rook.isPromoted() || sq.isPieceStand())
@@ -2299,6 +2300,7 @@ SilverFork::matchRook(const NumEffectState& state, Piece rook,
     const Piece p = state.getPieceAt(next2);
     if (! p.isOnBoardByOwner(owner)) 
       continue;
+    silver_drop = next;
     if (p.ptype() == ROOK)
       return std::make_pair(playerToMul(owner), 0);
     if (p.ptype() == GOLD)
@@ -2309,7 +2311,7 @@ SilverFork::matchRook(const NumEffectState& state, Piece rook,
 inline
 std::pair<int,int> osl::eval::ml::
 SilverFork::matchGold(const NumEffectState& state, Piece gold,
-		      const CArray<bool,2>& has_silver)
+		      const CArray<bool,2>& has_silver, Position& silver_drop)
 {
   const Position sq = gold.position();
   if (sq.isPieceStand())
@@ -2333,6 +2335,7 @@ SilverFork::matchGold(const NumEffectState& state, Piece gold,
     if (! p.isOnBoardByOwner(owner))
       continue;
     if (p.ptype() == ROOK || p.ptype() == GOLD) {
+      silver_drop = next_down;
       const bool recaputure = guarded
 	|| (p.ptype() == GOLD && state.hasEffectBy(owner, next2))
 	|| (np.canMoveOn(owner) && ! state.hasEffectBy(alt(owner), next));
@@ -2343,8 +2346,9 @@ SilverFork::matchGold(const NumEffectState& state, Piece gold,
 }
 
 osl::MultiInt osl::eval::ml::
-SilverFork::eval(const NumEffectState& state)
+SilverFork::eval(const NumEffectState& state, CArray<std::pair<Position,int>,2>& silver_drop)
 {
+  silver_drop.fill(std::make_pair(Position(),0));
   MultiInt result;
   const CArray<bool,2> has_silver = {{ 
       state.hasPieceOnStand<SILVER>(BLACK), 
@@ -2352,26 +2356,43 @@ SilverFork::eval(const NumEffectState& state)
     }};
   if (! has_silver[BLACK] && ! has_silver[WHITE])
     return result;
+  Position drop;
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; ++i) 
   {
     const Piece rook = state.getPieceOf(i);
-    std::pair<int,int> match = matchRook(state, rook, has_silver);
+    std::pair<int,int> match = matchRook(state, rook, has_silver, drop);
+    const MultiInt value = table[match.second];
+    if (match.first) {
+      const Player attack = (match.first > 0) ? WHITE : BLACK;
+      if (-value[0] > silver_drop[attack].second) {
+	silver_drop[attack].second = -value[0];
+	silver_drop[attack].first = drop;
+      }
+    }
     if (match.first > 0)
-      result += table[match.second];
+      result += value;
     else if (match.first < 0)
-      result -= table[match.second];
+      result -= value;
   }
 
   for (int i = PtypeTraits<GOLD>::indexMin;
        i < PtypeTraits<GOLD>::indexLimit; ++i) 
   {
     const Piece gold = state.getPieceOf(i);
-    std::pair<int,int> match = matchGold(state, gold, has_silver);
+    std::pair<int,int> match = matchGold(state, gold, has_silver, drop);
+    const MultiInt value = table[match.second];
+    if (match.first) {
+      const Player attack = (match.first > 0) ? WHITE : BLACK;
+      if (-value[0] > silver_drop[attack].second) {
+	silver_drop[attack].second = -value[0];
+	silver_drop[attack].first = drop;
+      }
+    }
     if (match.first > 0)
-      result += table[match.second];
+      result += value;
     else if (match.first < 0)
-      result -= table[match.second];
+      result -= value;
   }
   return result;
 }
@@ -2402,20 +2423,23 @@ void osl::eval::ml::BishopRookFork::setUp(const Weights &weights)
     }
 }
 inline
-bool osl::eval::ml::BishopRookFork::
+const osl::Position osl::eval::ml::BishopRookFork::
 findDropInLine(const NumEffectState& state, Player defense, 
 	       const Position a, const Position b, Piece king)
 {
   Offset offset = Board_Table.getShortOffset(Offset32(b,a));
-  bool drop_position_found = false;
+  Position drop_position;
   Position sq=a+offset;
   for (Piece p=state.getPieceAt(sq); p.isEmpty(); sq+=offset, p=state.getPieceAt(sq))
   {
-    drop_position_found |= ! state.hasEffectBy(defense, sq)
-      || (state.hasEffectBy(alt(defense), sq)
-	  && ! state.hasEffectNotBy(defense, king, sq));
+    if (! drop_position.isPieceStand())
+      continue;
+    if (! state.hasEffectBy(defense, sq)
+	|| (state.hasEffectBy(alt(defense), sq)
+	    && ! state.hasEffectNotBy(defense, king, sq)))
+      drop_position = sq;
   }
-  return sq == b && drop_position_found;
+  return (sq == b) ? drop_position : Position();
 }
 inline
 bool osl::eval::ml::BishopRookFork::
@@ -2433,14 +2457,14 @@ testCenter(const NumEffectState& state, Player defense,
     && state.isEmptyBetween(center, b, true);
 }
 inline
-bool osl::eval::ml::
+const osl::Position osl::eval::ml::
 BishopRookFork::isBishopForkPosition(const NumEffectState& state, Player defense, 
 				     const Position a, const Position b)
 {
   const Piece king = state.getKingPiece(defense);
   const int cx = b.x() - a.x(), cy = b.y() - a.y();
   if ((cx + cy) % 2)
-    return false;
+    return Position();
   const int p = (cx+cy)/2, q = (cx-cy)/2;
   if (p == 0 || q == 0)
     return findDropInLine(state, defense, a, b, king);
@@ -2453,13 +2477,13 @@ BishopRookFork::isBishopForkPosition(const NumEffectState& state, Player defense
     if (! centers[i].isOnBoardRegion())
       continue;
     if (testCenter(state, defense, a, b, king, centers[i]))
-      return true;
+      return centers[i];
   }
-  return false;
+  return Position();
 }
 
 inline
-bool osl::eval::ml::
+const osl::Position osl::eval::ml::
 BishopRookFork::isRookForkPosition(const NumEffectState& state, Player defense, 
 				   const Position a, const Position b)
 {
@@ -2473,14 +2497,16 @@ BishopRookFork::isRookForkPosition(const NumEffectState& state, Player defense,
   {
     assert(centers[i].isOnBoardRegion());
     if (testCenter(state, defense, a, b, king, centers[i])) 
-      return true;
+      return centers[i];
   }
-  return false;
+  return Position();
 }
 
 template <osl::Player Defense>
 osl::MultiInt osl::eval::ml::
-BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target)
+BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
+			std::pair<Position,int>& bishop_drop,
+			std::pair<Position,int>& rook_drop)
 {
   MultiInt result;
   for (size_t i=0; i<target.size(); ++i) 
@@ -2491,30 +2517,51 @@ BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target)
     {
       const Piece pj = target[j];
       assert(pj.isOnBoardByOwner(Defense));
-      if (state.hasPieceOnStand<BISHOP>(alt(Defense))
-	  && isBishopForkPosition(state, Defense, pi.position(), pj.position()))
+      if (state.hasPieceOnStand<BISHOP>(alt(Defense)))
       {
-	if (Defense == BLACK)
-	  result += table[bishopIndex(pi.ptype(), pj.ptype())];
-	else
-	  result -= table[bishopIndex(pi.ptype(), pj.ptype())];
+	const Position center
+	  = isBishopForkPosition(state, Defense, pi.position(), pj.position());
+	if (! center.isPieceStand()) {
+	  MultiInt value = table[bishopIndex(pi.ptype(), pj.ptype())];
+	  if (-value[0] > bishop_drop.second) { // negative value is better for attacker
+	    bishop_drop.second = -value[0];
+	    bishop_drop.first  = center;
+	  }
+	  if (Defense == BLACK)
+	    result += value;
+	  else
+	    result -= value;
+	}
       }
-      if (state.hasPieceOnStand<ROOK>(alt(Defense))
-	  && isRookForkPosition(state, Defense, pi.position(), pj.position()))
+      if (state.hasPieceOnStand<ROOK>(alt(Defense)))
       {
-	if (Defense == BLACK)
-	  result += table[rookIndex(pi.ptype(), pj.ptype())];
-	else
-	  result -= table[rookIndex(pi.ptype(), pj.ptype())];
+	const Position center
+	  = isRookForkPosition(state, Defense, pi.position(), pj.position());
+	if (! center.isPieceStand()) {
+	  MultiInt value = table[rookIndex(pi.ptype(), pj.ptype())];
+	  if (-value[0] > rook_drop.second) { // negative value is better for attacker
+	    rook_drop.second = -value[0];
+	    rook_drop.first  = center;
+	  }	
+	  if (Defense == BLACK)
+	    result += value;
+	  else
+	    result -= value;
+	}
       }
     }
   }
+  assert(bishop_drop.second == 0 || ! bishop_drop.first.isPieceStand());
   return result;
 }
 
 osl::MultiInt osl::eval::ml::
-BishopRookFork::eval(const NumEffectState &state)
+BishopRookFork::eval(const NumEffectState &state, 
+		     CArray<std::pair<Position,int>,2>& bishop_drop,
+		     CArray<std::pair<Position,int>,2>& rook_drop)
 {
+  bishop_drop.fill(std::make_pair(Position(),0));
+  rook_drop.fill(std::make_pair(Position(),0));
   MultiInt result;
   const CArray<bool,2> has_bishop = {{ 
       state.hasPieceOnStand<BISHOP>(BLACK), 
@@ -2542,9 +2589,9 @@ BishopRookFork::eval(const NumEffectState &state)
     }
   }
   if (has_bishop[WHITE] + has_rook[WHITE])
-    result += evalOne<BLACK>(state, pieces[BLACK]);
+    result += evalOne<BLACK>(state, pieces[BLACK], bishop_drop[WHITE], rook_drop[WHITE]);
   if (has_bishop[BLACK] + has_rook[BLACK])
-    result += evalOne<WHITE>(state, pieces[WHITE]);
+    result += evalOne<WHITE>(state, pieces[WHITE], bishop_drop[BLACK], rook_drop[BLACK]);
   return result;
 }
 
@@ -2569,7 +2616,7 @@ void osl::eval::ml::KnightFork::setUp(const Weights &weights)
 template <osl::Player Defense>
 osl::MultiInt osl::eval::ml::
 KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& pieces,
-		    bool has_knight)
+		    bool has_knight, std::pair<Position,int>& knight_drop)
 {
   MultiInt result;
   const int z = playerToIndex(Defense);
@@ -2588,13 +2635,18 @@ KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& p
 	if (! isForkPosition(state, Defense, y_drop,
 			     pi.position().x(), pj.position().x()))
 	  continue;
-	int found = index(pi.ptype(), pj.ptype());
+ 	int found = index(pi.ptype(), pj.ptype());
 	if (! has_knight)
 	  found += DROP_DIM;
+	MultiInt value = table[found];
 	if (Defense == BLACK)
-	  result += table[found];
+	  result += value;
 	else
-	  result -= table[found];
+	  result -= value;
+	if (has_knight && -value[0] > knight_drop.second) {
+	  knight_drop.second = -value[0];
+	  knight_drop.first = Position((pi.position().x()+pj.position().x())/2, y_drop);
+	}
       }
     }
   }
@@ -2612,8 +2664,9 @@ KnightFork::isForkPosition(const NumEffectState& state, Player defense,
 }
 
 osl::MultiInt osl::eval::ml::
-KnightFork::eval(const NumEffectState &state)
+KnightFork::eval(const NumEffectState &state, CArray<std::pair<Position,int>,2>& knight_drop)
 {
+  knight_drop.fill(std::make_pair(Position(),0));
   MultiInt result;
   const CArray<bool,2> has_knight = {{ 
       state.hasPieceOnStand<KNIGHT>(BLACK), 
@@ -2652,12 +2705,14 @@ KnightFork::eval(const NumEffectState &state)
   {
     const Player Defense = BLACK;
     if (has_knight[alt(Defense)] + may_have_knight[alt(Defense)] > 0)
-      result += evalOne<Defense>(state, pieces[Defense], has_knight[alt(Defense)]);
+      result += evalOne<Defense>(state, pieces[Defense], has_knight[alt(Defense)],
+				 knight_drop[alt(Defense)]);
   }
   {
     const Player Defense = WHITE;
     if (has_knight[alt(Defense)] + may_have_knight[alt(Defense)] > 0)
-      result += evalOne<Defense>(state, pieces[Defense], has_knight[alt(Defense)]);
+      result += evalOne<Defense>(state, pieces[Defense], has_knight[alt(Defense)],
+				 knight_drop[alt(Defense)]);
   }
   return result;
 }

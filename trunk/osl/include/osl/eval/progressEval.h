@@ -182,6 +182,10 @@ namespace osl
       static void setValues(const SimpleState& s, container::PieceValues& o);
 
       int expect(const NumEffectState& state, Move move) const;
+      Move suggestMove(const NumEffectState& state) const 
+      {
+	return Move();
+      }
       void update(const NumEffectState& new_state, Move last_move);
       template <Player p>
       int calculateAttackBonusEach(const NumEffectState& state) const;
@@ -254,6 +258,7 @@ namespace osl
       {
 	return val * current_progress.progress16(alt(attack)).value() / 16 * 4;
       }
+      void debug() const {}
     };
 
     typedef PiecePairPieceEval progress_eval_opening_t;
