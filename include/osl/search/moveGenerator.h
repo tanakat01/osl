@@ -68,6 +68,7 @@ namespace osl
       MoveMarker marker;
       RatingEnv env;
       Progress32 progress;
+      Move eval_suggestion;
 #ifndef MINIMAL
       bool in_quiesce;
 #endif

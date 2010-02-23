@@ -177,6 +177,7 @@ MoveGenerator::init(int l, const SimpleHashRecord *r,
   moves.clear();
   cur_index = tried = 0;
   progress = eval.progress32();
+  eval_suggestion = eval.suggestMove(state);
 
   marker.clear();
   env.make(state, eval.pins(state.getTurn()), eval.pins(alt(state.getTurn())),
@@ -401,8 +402,13 @@ template <osl::Player P>
 void osl::search::
 MoveGenerator::generateTesuji(const SearchState2& sstate)
 {
-#ifndef MINIMAL
   const NumEffectState& state = sstate.state();
+  if (! state.inCheck() && eval_suggestion.isNormal()
+      && marker.registerIfNew(state, eval_suggestion)) {
+    assert(sstate.state().isValidMove(eval_suggestion));
+    moves.push_back(MoveLogProb(eval_suggestion, 250));
+  }
+#ifndef MINIMAL
   if (in_quiesce) {
     MoveVector src;
     move_generator::Promote<P>::generate(state, src);

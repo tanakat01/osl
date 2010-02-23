@@ -4,6 +4,7 @@
 #define OSL_QUIESCENCEGENERATOR_H
 
 #include "osl/search/shouldPromoteCut.h"
+#include "osl/search/historyTable.h"
 #include "osl/move_generator/capture_.h"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_generator/promote_.h"
@@ -38,10 +39,21 @@ namespace osl
        */
       static void capture(const NumEffectState&,
 			  Position target, MoveVector& moves);
+      /**
+       * P が敵の target を取る手を最大1手生成する．
+       */
+      static void capture1(const NumEffectState& state,
+			   Position target, MoveVector& moves)
+      {
+	move_generator::GenerateCapture::generate1(P, state, target, moves);
+      }
       static void promote(const NumEffectState&, PieceMask pins,
 			  MoveVector& moves);
       template <Ptype PTYPE>
       static void promote(const NumEffectState&, MoveVector& moves);
+      template <Ptype PTYPE, size_t N>
+      static void promoteN(const NumEffectState&, MoveVector& moves,
+			   const HistoryTable& table);
       static void check(const NumEffectState&, PieceMask pins,
 			MoveVector& moves, bool no_liberty=false);
       static void check(const NumEffectState&, PieceMask pins, bool no_liberty,
@@ -52,6 +64,8 @@ namespace osl
        */
       static bool escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves, bool check_by_lance); 
       static void dropMajorPiece(const NumEffectState& state, MoveVector& moves); 
+      static void dropMajorPiece3(const NumEffectState& state, MoveVector& moves,
+				  const HistoryTable& table); 
 
       static void attackMajorPiece(const NumEffectState& state, PieceMask pins,
 				   MoveVector& moves); 
@@ -146,9 +160,26 @@ inline
 void osl::search::QuiescenceGenerator<P>::
 promote(const NumEffectState& state, MoveVector& moves)
 {
-  assert(moves.empty());
   move_generator::Promote<P>::template generatePtype<PTYPE>(state, moves);
-  return;
+}
+
+template <osl::Player P> 
+template <osl::Ptype PTYPE, size_t N>
+inline
+void osl::search::QuiescenceGenerator<P>::
+promoteN(const NumEffectState& state, MoveVector& moves, const HistoryTable& table)
+{
+  MoveVector all;
+  move_generator::Promote<P>::template generatePtype<PTYPE>(state, all);
+  FixedCapacityVector<std::pair<int,Move>, 16*2> selected;
+  BOOST_FOREACH(Move m, all) {
+    if (state.hasEffectBy(alt(P), m.to()))
+      continue;
+    selected.push_back(std::make_pair(table.value(m), m));
+  }
+  std::sort(selected.begin(), selected.end());
+  for (size_t i=0; i<std::min(N, selected.size()); ++i)
+    moves.push_back(selected[selected.size()-1-i].second);
 }
 
 #endif /* OSL_QUIESCENCEGENERATOR_H */

@@ -1505,7 +1505,21 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 dropMajorPiece(const NumEffectState& state, MoveVector& moves) 
 {
-  move_generator::SafeDropMajorPiece<P>::generate(state, moves);
+  move_generator::SafeDropMajorPiece<P>::generateMoves(state, moves);
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+dropMajorPiece3(const NumEffectState& state, MoveVector& moves, const HistoryTable& table) 
+{
+  FixedCapacityVector<Move, 27*2> all;
+  move_generator::SafeDropMajorPiece<P>::generateMoves(state, all);
+  FixedCapacityVector<std::pair<int,Move>, 27*2> selected;
+  BOOST_FOREACH(Move m, all) 
+    selected.push_back(std::make_pair(table.value(m), m));
+  std::sort(selected.begin(), selected.end());
+  for (int i=0; i<std::min(3, (int)selected.size()); ++i)
+    moves.push_back(selected[selected.size()-1-i].second);
 }
 
 #endif /* QUIESCENCEGENERATOR_TCC */
