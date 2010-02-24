@@ -748,7 +748,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 		  && best_move.getMove().capturePtype() == PTYPE_EMPTY)
 	      {
 		const int d = (curLimit()+200)/100;
-		this->historyTable().add(move, d*d);
+		this->historyTable().add(best_move.getMove(), d*d);
 	      }
 	    }
 	    mpn_cut.add(tried_moves);    
