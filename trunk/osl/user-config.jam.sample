@@ -9,8 +9,8 @@ using gcc ;
 
 # Boost configuration
 using boost 
-      : 1.35
-      : <root>/usr/local/src/boost_1_35_0
+      : 1.40
+      : <root>/usr/local/src/boost_1_40_0
       ;
 
 #  QT configuration
