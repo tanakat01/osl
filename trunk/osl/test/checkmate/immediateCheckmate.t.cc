@@ -1279,9 +1279,11 @@ void ImmediateCheckmateTest::testCheckmate()
 		 "+\n"
 	).getInitialState());
     Move check_move;
+    const bool is_checkmate
+      = ImmediateCheckmate::hasCheckmateMove<BLACK>(state, check_move);
     // +6574TOは -5372OUで後1000手くらい詰まない
     CPPUNIT_ASSERT(check_move != Move(Position(6,5),Position(7,4),PPAWN,PTYPE_EMPTY,false,BLACK));
-    CPPUNIT_ASSERT(! ImmediateCheckmate::hasCheckmateMove<BLACK>(state, check_move));
+    CPPUNIT_ASSERT(! is_checkmate);
   }
 }
 
