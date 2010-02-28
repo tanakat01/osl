@@ -1999,6 +1999,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       || (moves.size() == 2 && moves[0].getMove() == moves[1].getMove()))
   {
     best_move = moves[0];
+#ifndef GPSONE
+    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		  this->monitors())
+      monitor->rootForcedMove(best_move.getMove());
+#endif
     return 0;	// XXX
   }
 
@@ -2032,6 +2037,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	this->shared_root->last_pv.clear();
 	this->shared_root->last_root_move = Move();
 	this->shared_root->last_root_value_update = this->winByCheckmate(alt(P));
+#ifndef GPSONE
+	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		      this->monitors())
+	  monitor->rootLossByCheckmate();
+#endif
 	return this->winByCheckmate(alt(P));
       }
     }

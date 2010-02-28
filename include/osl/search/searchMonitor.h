@@ -19,6 +19,8 @@ namespace osl
       virtual void rootFirstMove(Move cur);
       virtual void timeInfo(size_t node_count, double elapsed);
       virtual void hashInfo(double ratio);
+      virtual void rootForcedMove(Move the_move);
+      virtual void rootLossByCheckmate();
     };
 
   }

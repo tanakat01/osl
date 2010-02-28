@@ -131,6 +131,24 @@ UsiMonitor::hashInfo(double ratio)
 {
   UsiReporter::hashInfo(ratio);
 }
+
+void osl::search::
+UsiMonitor::rootForcedMove(Move the_move)
+{
+  std::ostream& os = std::cout;
+  os << "info string forced move at the root: "
+     << record::usi::show(the_move) << "\n";
+  os << std::flush;
+}
+
+void osl::search::
+UsiMonitor::rootLossByCheckmate()
+{
+  std::ostream& os = std::cout;
+  os << "info string loss by checkmate\n";
+  os << std::flush;
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

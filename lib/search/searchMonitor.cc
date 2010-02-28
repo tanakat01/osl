@@ -32,6 +32,14 @@ void osl::search::SearchMonitor::hashInfo(double ratio)
 {
 }
 
+void osl::search::SearchMonitor::rootForcedMove(Move)
+{
+}
+
+void osl::search::SearchMonitor::rootLossByCheckmate()
+{
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
