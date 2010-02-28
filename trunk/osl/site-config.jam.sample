@@ -1,6 +1,0 @@
-project site-config ;
-
-import feature : feature ;
-feature smp : off on : composite propagated optional ;
-feature.compose <smp>on  : <define>OSL_SMP ;
-feature.compose <smp>off : ;
