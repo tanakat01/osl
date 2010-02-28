@@ -53,15 +53,19 @@ struct osl::checkmate::ProofTreeDepthDfpn::Table
 	if (q->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
 	  if (q->second.first >= depth)
 	    return true;
-	} else if (q->second.first < depth)
-	  return false;
+	} else if (key.blackStand().isSuperiorOrEqualTo(q->first.blackStand())) {
+	  if (q->second.first < depth)
+	    return false;
+	}
       }
       else {
 	if (q->first.blackStand().isSuperiorOrEqualTo(key.blackStand())) {
 	  if (q->second.first < depth)
 	    return false;
-	} else if (q->second.first >= depth)
-	  return true;
+	} else if (key.blackStand().isSuperiorOrEqualTo(q->first.blackStand())) {
+	  if (q->second.first >= depth)
+	    return true;
+	}
       }
     }
     return true;
