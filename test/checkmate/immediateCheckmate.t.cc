@@ -1263,7 +1263,26 @@ void ImmediateCheckmateTest::testCheckmate()
     ProofDisproof pdp=wsearcher->hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
     CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
   }
-  
+  {
+    // no checkmate
+    NumEffectState state
+      (CsaString("P1-KI *  *  * +TO+TO+TO+TO+NY\n"
+		 "P2 * -FU+NK *  *  *  *  *  * \n"
+		 "P3+RY-TO * -OU-FU-FU * -FU-KY\n"
+		 "P4 *  *  * -GI-KI-TO *  * +RY\n"
+		 "P5-UM-NK+KY+TO * -TO *  *  * \n"
+		 "P6 * +FU *  *  * -GI-GI+FU * \n"
+		 "P7 *  * +FU * +TO-GI *  * +KE\n"
+		 "P8 *  *  *  * +TO * +FU * +KY\n"
+		 "P9+UM *  *  *  *  * +KI * -KI\n"
+		 "P-00KE\n"
+		 "+\n"
+	).getInitialState());
+    Move check_move;
+    // +6574TOは -5372OUで後1000手くらい詰まない
+    CPPUNIT_ASSERT(check_move != Move(Position(6,5),Position(7,4),PPAWN,PTYPE_EMPTY,false,BLACK));
+    CPPUNIT_ASSERT(! ImmediateCheckmate::hasCheckmateMove<BLACK>(state, check_move));
+  }
 }
 
 static void level1(const NumEffectState &state_org)
