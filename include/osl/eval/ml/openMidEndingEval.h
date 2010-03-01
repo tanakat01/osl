@@ -100,7 +100,7 @@ namespace osl
 	  knight_head, pawn_ptypeo, ptype_count_value, lance_effect_piece,
 	  ptype_y_pawn_y, bishop_and_king;
 	MultiIntPair piece_stand_turn, non_pawn_attacked,
-	  non_pawn_attacked_ptype;
+	  non_pawn_attacked_ptype, piece_fork_turn;
 	CArray<PieceMask, 2> effected_mask;
 	CArray<PieceMask, 2> effected_mask_for_attacked;
 	CArray<PieceMask, 40> attacked_mask;
@@ -201,6 +201,7 @@ namespace osl
 		  lance_effect_piece[0] +
 		  ptype_y_pawn_y[0] +
 		  bishop_and_king[0] +
+		  piece_fork_turn[turn][0] +
 		  recalculated_stage_value[0]);
 	}
 	int midgameValue() const 
@@ -236,6 +237,7 @@ namespace osl
 		  lance_effect_piece[1] +
 		  ptype_y_pawn_y[1] +
 		  bishop_and_king[1] +
+		  piece_fork_turn[turn][1] +
 		  recalculated_stage_value[1]);
 	}
 	int midgame2Value() const 
@@ -271,6 +273,7 @@ namespace osl
 		  lance_effect_piece[2] +
 		  ptype_y_pawn_y[2] +
 		  bishop_and_king[2] +
+		  piece_fork_turn[turn][2] +
 		  recalculated_stage_value[2]);
 	}
 	int endgameValue() const 
@@ -306,6 +309,7 @@ namespace osl
 		  lance_effect_piece[EndgameIndex] +
 		  ptype_y_pawn_y[EndgameIndex] +
 		  bishop_and_king[EndgameIndex] +
+		  piece_fork_turn[turn][EndgameIndex] +
 		  recalculated_stage_value[EndgameIndex]);
 	}
 	void invalidateCache() { cache=INVALID; }

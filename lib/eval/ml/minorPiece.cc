@@ -2276,7 +2276,7 @@ PtypeCombination::eval(unsigned int ptypeo_mask)
 }
 
 
-osl::CArray<osl::MultiInt, 5>
+osl::CArray<osl::MultiInt, 5*2>
 osl::eval::ml::SilverFork::table;
 inline
 std::pair<int,int> osl::eval::ml::
@@ -2345,11 +2345,11 @@ SilverFork::matchGold(const NumEffectState& state, Piece gold,
   return std::make_pair(0,0);
 }
 
-osl::MultiInt osl::eval::ml::
+osl::MultiIntPair osl::eval::ml::
 SilverFork::eval(const NumEffectState& state, CArray<std::pair<Position,int>,2>& silver_drop)
 {
   silver_drop.fill(std::make_pair(Position(),0));
-  MultiInt result;
+  MultiIntPair result;		// by turn
   const CArray<bool,2> has_silver = {{ 
       state.hasPieceOnStand<SILVER>(BLACK), 
       state.hasPieceOnStand<SILVER>(WHITE),
@@ -2362,18 +2362,24 @@ SilverFork::eval(const NumEffectState& state, CArray<std::pair<Position,int>,2>&
   {
     const Piece rook = state.getPieceOf(i);
     std::pair<int,int> match = matchRook(state, rook, has_silver, drop);
-    const MultiInt value = table[match.second];
     if (match.first) {
+      const MultiInt value_attack = table[match.second*2];
       const Player attack = (match.first > 0) ? WHITE : BLACK;
-      if (-value[0] > silver_drop[attack].second) {
-	silver_drop[attack].second = -value[0];
+      if (-value_attack[0] > silver_drop[attack].second) {
+	silver_drop[attack].second = -value_attack[0];
 	silver_drop[attack].first = drop;
       }
+      if (match.first > 0)	// owner is black
+      {
+	result[BLACK] += table[match.second*2+1];
+	result[WHITE] += value_attack;
+      }
+      else if (match.first < 0)	// owner is white
+      {
+	result[BLACK] -= value_attack;
+	result[WHITE] -= table[match.second*2+1];
+      }
     }
-    if (match.first > 0)
-      result += value;
-    else if (match.first < 0)
-      result -= value;
   }
 
   for (int i = PtypeTraits<GOLD>::indexMin;
@@ -2381,18 +2387,24 @@ SilverFork::eval(const NumEffectState& state, CArray<std::pair<Position,int>,2>&
   {
     const Piece gold = state.getPieceOf(i);
     std::pair<int,int> match = matchGold(state, gold, has_silver, drop);
-    const MultiInt value = table[match.second];
     if (match.first) {
+      const MultiInt value_attack = table[match.second*2];
       const Player attack = (match.first > 0) ? WHITE : BLACK;
-      if (-value[0] > silver_drop[attack].second) {
-	silver_drop[attack].second = -value[0];
+      if (-value_attack[0] > silver_drop[attack].second) {
+	silver_drop[attack].second = -value_attack[0];
 	silver_drop[attack].first = drop;
       }
+      if (match.first > 0)
+      {
+	result[BLACK] += table[match.second*2+1];
+	result[WHITE] += value_attack;
+      }
+      else if (match.first < 0)
+      {
+	result[BLACK] -= value_attack;
+	result[WHITE] -= table[match.second*2+1];
+      }
     }
-    if (match.first > 0)
-      result += value;
-    else if (match.first < 0)
-      result -= value;
   }
   return result;
 }
@@ -2406,7 +2418,7 @@ void osl::eval::ml::SilverFork::setUp(const Weights &weights)
   }
 }
 
-osl::CArray<osl::MultiInt, 256*2>
+osl::CArray<osl::MultiInt, 256*2*2>
 osl::eval::ml::BishopRookFork::table;
 void osl::eval::ml::BishopRookFork::setUp(const Weights &weights)
 {
@@ -2418,8 +2430,10 @@ void osl::eval::ml::BishopRookFork::setUp(const Weights &weights)
   for (int i=0; i<PTYPE_SIZE; ++i)
     for (int j=i+1; j<PTYPE_SIZE; ++j)
     {
-      table[bishopIndex((Ptype)j,(Ptype)i)] = table[bishopIndex((Ptype)i,(Ptype)j)];
-      table[rookIndex((Ptype)j,(Ptype)i)]   = table[rookIndex((Ptype)i,(Ptype)j)];
+      table[bishopIndex((Ptype)j,(Ptype)i)*2]   = table[bishopIndex((Ptype)i,(Ptype)j)*2];
+      table[bishopIndex((Ptype)j,(Ptype)i)*2+1] = table[bishopIndex((Ptype)i,(Ptype)j)*2+1];
+      table[rookIndex((Ptype)j,(Ptype)i)*2]     = table[rookIndex((Ptype)i,(Ptype)j)*2];
+      table[rookIndex((Ptype)j,(Ptype)i)*2+1]   = table[rookIndex((Ptype)i,(Ptype)j)*2+1];
     }
 }
 inline
@@ -2503,12 +2517,12 @@ BishopRookFork::isRookForkPosition(const NumEffectState& state, Player defense,
 }
 
 template <osl::Player Defense>
-osl::MultiInt osl::eval::ml::
+osl::MultiIntPair osl::eval::ml::
 BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
 			std::pair<Position,int>& bishop_drop,
 			std::pair<Position,int>& rook_drop)
 {
-  MultiInt result;
+  MultiIntPair result;
   for (size_t i=0; i<target.size(); ++i) 
   {
     const Piece pi = target[i];
@@ -2522,15 +2536,22 @@ BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
 	const Position center
 	  = isBishopForkPosition(state, Defense, pi.position(), pj.position());
 	if (! center.isPieceStand()) {
-	  MultiInt value = table[bishopIndex(pi.ptype(), pj.ptype())];
-	  if (-value[0] > bishop_drop.second) { // negative value is better for attacker
-	    bishop_drop.second = -value[0];
+	  const int index = bishopIndex(pi.ptype(), pj.ptype())*2;
+	  const MultiInt value_attack = table[index];
+	  if (-value_attack[0] > bishop_drop.second) { // negative value is better for attacker
+	    bishop_drop.second = -value_attack[0];
 	    bishop_drop.first  = center;
 	  }
 	  if (Defense == BLACK)
-	    result += value;
+	  {
+	    result[BLACK] += table[index+1];
+	    result[WHITE] += value_attack;
+	  }
 	  else
-	    result -= value;
+	  {
+	    result[BLACK] -= value_attack;
+	    result[WHITE] -= table[index+1];
+	  }
 	}
       }
       if (state.hasPieceOnStand<ROOK>(alt(Defense)))
@@ -2538,15 +2559,22 @@ BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
 	const Position center
 	  = isRookForkPosition(state, Defense, pi.position(), pj.position());
 	if (! center.isPieceStand()) {
-	  MultiInt value = table[rookIndex(pi.ptype(), pj.ptype())];
-	  if (-value[0] > rook_drop.second) { // negative value is better for attacker
-	    rook_drop.second = -value[0];
+	  const int index = rookIndex(pi.ptype(), pj.ptype())*2;
+	  const MultiInt value_attack = table[index];
+	  if (-value_attack[0] > rook_drop.second) { // negative value is better for attacker
+	    rook_drop.second = -value_attack[0];
 	    rook_drop.first  = center;
 	  }	
 	  if (Defense == BLACK)
-	    result += value;
+	  {
+	    result[BLACK] += table[index+1];
+	    result[WHITE] += value_attack;
+	  }
 	  else
-	    result -= value;
+	  {
+	    result[BLACK] -= value_attack;
+	    result[WHITE] -= table[index+1];
+	  }
 	}
       }
     }
@@ -2555,14 +2583,14 @@ BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
   return result;
 }
 
-osl::MultiInt osl::eval::ml::
+osl::MultiIntPair osl::eval::ml::
 BishopRookFork::eval(const NumEffectState &state, 
 		     CArray<std::pair<Position,int>,2>& bishop_drop,
 		     CArray<std::pair<Position,int>,2>& rook_drop)
 {
   bishop_drop.fill(std::make_pair(Position(),0));
   rook_drop.fill(std::make_pair(Position(),0));
-  MultiInt result;
+  MultiIntPair result;
   const CArray<bool,2> has_bishop = {{ 
       state.hasPieceOnStand<BISHOP>(BLACK), 
       state.hasPieceOnStand<BISHOP>(WHITE),
@@ -2574,11 +2602,10 @@ BishopRookFork::eval(const NumEffectState &state,
   if (has_bishop[BLACK] + has_bishop[WHITE]
       + has_rook[BLACK] + has_rook[WHITE] == 0)
     return result;
-  const Player turn = state.getTurn();
   CArray<PieceVector,2> pieces;
   {
-    PieceMask notcovered = ~state.effectedMask(alt(turn)); 
-    notcovered &= ~state.effectedMask(turn);
+    PieceMask notcovered = ~state.effectedMask(BLACK); 
+    notcovered &= ~state.effectedMask(WHITE);
     notcovered.clearBit<PAWN>();
     notcovered.setBit<KING>();
     for (int z=0; z<2; ++z) 
@@ -2597,7 +2624,7 @@ BishopRookFork::eval(const NumEffectState &state,
 
 
 
-osl::CArray<osl::MultiInt, 256*2>
+osl::CArray<osl::MultiInt, 256*2*2>
 osl::eval::ml::KnightFork::table;
 void osl::eval::ml::KnightFork::setUp(const Weights &weights)
 {
@@ -2608,17 +2635,19 @@ void osl::eval::ml::KnightFork::setUp(const Weights &weights)
   }
   for (int i=0; i<PTYPE_SIZE; ++i)
     for (int j=i+1; j<PTYPE_SIZE; ++j) {
-      table[index((Ptype)j,(Ptype)i)] = table[index((Ptype)i,(Ptype)j)];
-      table[index((Ptype)j,(Ptype)i)+DROP_DIM] = table[index((Ptype)i,(Ptype)j)+DROP_DIM];
+      table[index((Ptype)j,(Ptype)i)*2] = table[index((Ptype)i,(Ptype)j)*2];
+      table[index((Ptype)j,(Ptype)i)*2+1] = table[index((Ptype)i,(Ptype)j)*2+1];
+      table[(index((Ptype)j,(Ptype)i)+DROP_DIM)*2] = table[(index((Ptype)i,(Ptype)j)+DROP_DIM)*2];
+      table[(index((Ptype)j,(Ptype)i)+DROP_DIM)*2+1] = table[(index((Ptype)i,(Ptype)j)+DROP_DIM)*2+1];
     }
 }
 
 template <osl::Player Defense>
-osl::MultiInt osl::eval::ml::
+osl::MultiIntPair osl::eval::ml::
 KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& pieces,
 		    bool has_knight, std::pair<Position,int>& knight_drop)
 {
-  MultiInt result;
+  MultiIntPair result;
   const int z = playerToIndex(Defense);
   for (int y=3-z*2; y<=9-z*2; ++y) {
     const int y_drop = y - playerToMul(Defense)*2;
@@ -2638,13 +2667,20 @@ KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& p
  	int found = index(pi.ptype(), pj.ptype());
 	if (! has_knight)
 	  found += DROP_DIM;
-	MultiInt value = table[found];
+	found *= 2;
+	const MultiInt value_attack = table[found];
 	if (Defense == BLACK)
-	  result += value;
+	{
+	  result[BLACK] += table[found+1];
+	  result[WHITE] += value_attack;
+	}
 	else
-	  result -= value;
-	if (has_knight && -value[0] > knight_drop.second) {
-	  knight_drop.second = -value[0];
+	{
+	  result[BLACK] -= value_attack;
+	  result[WHITE] -= table[found+1];
+	}
+	if (has_knight && -value_attack[0] > knight_drop.second) {
+	  knight_drop.second = -value_attack[0];
 	  knight_drop.first = Position((pi.position().x()+pj.position().x())/2, y_drop);
 	}
       }
@@ -2663,11 +2699,11 @@ KnightFork::isForkPosition(const NumEffectState& state, Player defense,
   return state.getPieceAt(drop).isEmpty() && ! state.hasEffectBy(defense, drop);
 }
 
-osl::MultiInt osl::eval::ml::
+osl::MultiIntPair osl::eval::ml::
 KnightFork::eval(const NumEffectState &state, CArray<std::pair<Position,int>,2>& knight_drop)
 {
   knight_drop.fill(std::make_pair(Position(),0));
-  MultiInt result;
+  MultiIntPair result;
   const CArray<bool,2> has_knight = {{ 
       state.hasPieceOnStand<KNIGHT>(BLACK), 
       state.hasPieceOnStand<KNIGHT>(WHITE),

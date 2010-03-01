@@ -1638,10 +1638,10 @@ namespace osl
 					    const CArray<bool,2>& has_silver,
 					    Position& silver_drop);
       public:
-	enum { ONE_DIM = 5, DIM = ONE_DIM * EvalStages };
+	enum { ONE_DIM = 5*2, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static MultiInt eval(const NumEffectState& state,
-			     CArray<std::pair<Position,int>,2>& silver_drop);
+	static MultiIntPair eval(const NumEffectState& state,
+				 CArray<std::pair<Position,int>,2>& silver_drop);
 	static CArray<MultiInt, ONE_DIM> table;
       };
       class BishopRookFork
@@ -1649,7 +1649,7 @@ namespace osl
       public:
 	enum { 
 	  DROP_DIM = PTYPE_SIZE*PTYPE_SIZE, 
-	  ONE_DIM = 2*DROP_DIM, DIM = ONE_DIM * EvalStages 
+	  ONE_DIM = 2*DROP_DIM*2, DIM = ONE_DIM * EvalStages 
 	};
 	static const Position isBishopForkPosition(const NumEffectState& state, Player defense, const Position a, const Position b);
 	static const Position isRookForkPosition(const NumEffectState& state, Player defense, const Position a, const Position b);
@@ -1657,12 +1657,12 @@ namespace osl
 	static int rookIndex(Ptype a, Ptype b) { return bishopIndex(a,b) + DROP_DIM; }
 	static void setUp(const Weights &weights);
 	template <Player Defense>
-	static MultiInt evalOne(const NumEffectState& state, const PieceVector& target,
-				std::pair<Position,int>& bishop_drop,
-				std::pair<Position,int>& rook_drop);
-	static MultiInt eval(const NumEffectState& state,
-			     CArray<std::pair<Position,int>,2>& bishop_drop,
-			     CArray<std::pair<Position,int>,2>& rook_drop);
+	static MultiIntPair evalOne(const NumEffectState& state, const PieceVector& target,
+				    std::pair<Position,int>& bishop_drop,
+				    std::pair<Position,int>& rook_drop);
+	static MultiIntPair eval(const NumEffectState& state,
+				 CArray<std::pair<Position,int>,2>& bishop_drop,
+				 CArray<std::pair<Position,int>,2>& rook_drop);
 	static CArray<MultiInt, ONE_DIM> table;
       private:
 	static const Position findDropInLine
@@ -1677,16 +1677,16 @@ namespace osl
       {
       public:
 	enum { 
-	  DROP_DIM = PTYPE_SIZE*PTYPE_SIZE, ONE_DIM = DROP_DIM*2, 
+	  DROP_DIM = PTYPE_SIZE*PTYPE_SIZE, ONE_DIM = DROP_DIM*2*2, 
 	  DIM = ONE_DIM * EvalStages
 	};
 	static void setUp(const Weights &weights);
 	template <Player Defense>
-	static MultiInt evalOne(const NumEffectState& state,
-				const CArray<PieceVector,10>& pieces, bool has_knight,
-				std::pair<Position,int>& knight_drop);
-	static MultiInt eval(const NumEffectState& state, 
-			     CArray<std::pair<Position,int>,2>& knight_drop);
+	static MultiIntPair evalOne(const NumEffectState& state,
+				    const CArray<PieceVector,10>& pieces, bool has_knight,
+				    std::pair<Position,int>& knight_drop);
+	static MultiIntPair eval(const NumEffectState& state, 
+				 CArray<std::pair<Position,int>,2>& knight_drop);
 	static CArray<MultiInt, ONE_DIM> table;
 
 	static bool isForkPosition(const NumEffectState& state, Player defense, 

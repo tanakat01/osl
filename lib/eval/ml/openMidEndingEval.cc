@@ -558,9 +558,9 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   recalculated_stage_value += RookRook::eval(state);
   recalculated_stage_value += RookRookPiece::eval(state);
   recalculated_stage_value += King25EffectCountCombination::eval(state, effect25);
-  recalculated_stage_value += SilverFork::eval(state, silver_drop);
-  recalculated_stage_value += BishopRookFork::eval(state, bishop_drop, rook_drop);
-  recalculated_stage_value += KnightFork::eval(state, knight_drop);
+  piece_fork_turn = SilverFork::eval(state, silver_drop);
+  piece_fork_turn += BishopRookFork::eval(state, bishop_drop, rook_drop);
+  piece_fork_turn += KnightFork::eval(state, knight_drop);
   invalidateCache();
 }
 
@@ -920,10 +920,10 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += RookRook::eval(new_state);
   recalculated_stage_value += RookRookPiece::eval(new_state);
   recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
-  recalculated_stage_value += SilverFork::eval(new_state, silver_drop);
-  recalculated_stage_value += BishopRookFork::eval(new_state, bishop_drop, rook_drop);
   recalculated_stage_value += BishopStandFile5::eval(new_state);
-  recalculated_stage_value += KnightFork::eval(new_state, knight_drop);
+  piece_fork_turn = SilverFork::eval(new_state, silver_drop);
+  piece_fork_turn += BishopRookFork::eval(new_state, bishop_drop, rook_drop);
+  piece_fork_turn += KnightFork::eval(new_state, knight_drop);
   invalidateCache();
 }
 
