@@ -290,6 +290,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
   if(mask.any()){
     int num=p.number();
     NumBitmapEffect effect2=state.getEffect(pos);
+    effect2.reset(num+8);
     mask_t longEffect2=effect2.getMask(1)&NumBitmapEffect::longEffectMask();
     longEffect2&=(state.getOnBoardMask(P).getMask(1)<<8);
     do {
@@ -302,7 +303,6 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
       if(count==0) return false;
       // blockしている利きの除去
       mask_t longEffect1=effect1.getMask(1)&longEffect2;
-      longEffect1 &= ~NumBitmapEffect::makeLongMask(num);
       while(longEffect1.any()){
 	int num1=longEffect1.takeOneBit()+NumBitmapEffect::longToNumOffset;
 	if(Board_Table.isBetween(pos,state.getPieceOf(num1).position(),pos1))
