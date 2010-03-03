@@ -354,9 +354,9 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
       return false;
     // simulation only
   }
-  if (in_pv && root_limit >= 500) {
+  if (in_pv && root_limit >= 500+this->rootLimitBias()) {
     int depth = this->curDepth();
-    if (root_limit >= 700 && depth <= 3) {
+    if (root_limit >= 700+this->rootLimitBias() && depth <= 3) {
       if (/*record_memorize &&*/ (depth <= 1))
 	checkmate_limit = checkmate::limitToCheckCount(3500);
       else if (/* record_memorize &&*/ (depth == 2))
@@ -367,7 +367,7 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
     else if (((root_limit - curLimit()) <= 500) || (depth <= 5))
     {
       assert(static_cast<unsigned int>(curLimit()) < 4096);
-      checkmate_limit = checkmate::limitToCheckCount(std::max(0,curLimit()-200));
+      checkmate_limit = checkmate::limitToCheckCount(std::max(0,curLimit()-200-this->rootLimitBias()));
     }
     const SimpleHashRecord *parent = lastRecord(1);
     if (record->threatmate().mayHaveCheckmate(alt(P))
@@ -481,7 +481,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
   switch (this->move_type[this->curDepth()]) {
   case common_t::HASH:
   {
-    if (curLimit() < this->leaf_limit) {
+    if (curLimit() < this->leafLimit()) {
       this->move_type[this->curDepth()] = common_t::FINISH;
       break;
     }
@@ -717,12 +717,12 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   }
 #endif
   search_assert(w.isConsistent(), lastMove());
-  if (curLimit() < this->leaf_limit)
+  if (curLimit() < this->leafLimit())
     goto move_generation_failure;
   while (true) {
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
     const bool prefer_split = shared && curLimit() >= shared->split_min_limit
-      && (curLimit() >= 600
+      && (curLimit() >= 600+this->rootLimitBias()
 	  // || (curLimit() >= 400 && this->curDepth() < 2)
 	  || (first_move_node >= 30000));
     try {
@@ -1706,7 +1706,7 @@ computeBestMoveIteratively(int limit, const int step,
       try {
 	for (int i=0; i<8; ++i)
 	{
-	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
+	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative+this->rootLimitBias()));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
 	  bool need_more_verify = false;
@@ -1800,7 +1800,7 @@ computeBestMoveIteratively(int limit, const int step,
       try {
 	for (int i=0; i<8; ++i)
 	{
-	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
+	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit+this->rootLimitBias()));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
 	  bool need_more_verify = false;
