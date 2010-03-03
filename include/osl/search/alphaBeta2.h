@@ -1,7 +1,7 @@
 /* alphaBeta2.h
  */
-#ifndef _ALPHA_BETA2_H
-#define _ALPHA_BETA2_H
+#ifndef OSL_ALPHA_BETA2_H
+#define OSL_ALPHA_BETA2_H
 
 #include "osl/search/realizationProbability.h"
 #include "osl/search/searchBase.h"
@@ -65,7 +65,16 @@ namespace osl
       : public misc::Align16New
 #endif
     {
-      static const int leaf_limit = 300;
+      static int rootLimitBias() 
+      {
+	static int value = OslConfig::useLogLinearProbability() ? 200 : 0;
+	return value;
+      }
+      static int leafLimit() 
+      {
+	static int value = 300 + rootLimitBias();
+	return value;
+      }
 
       enum { MaxDepth = SearchState2Core::MaxDepth };
       EvalT eval;
@@ -324,7 +333,7 @@ namespace osl
   typedef search::AlphaBeta2<eval::ml::OpenMidEndingEval> AlphaBeta2OpenMidEndingEval;
 } // namespace osl
 
-#endif /* _ALPHA_BETA2_H */
+#endif /* OSL_ALPHA_BETA2_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

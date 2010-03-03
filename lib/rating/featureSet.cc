@@ -19,6 +19,7 @@
 #include "osl/stat/variance.h"
 #include "osl/oslConfig.h"
 #include <boost/format.hpp>
+#include <boost/foreach.hpp>
 #include <map>
 #include <iostream>
 #include <fstream>
@@ -201,6 +202,8 @@ void osl::rating::
 FeatureSet::generateRating(const NumEffectState& state, const RatingEnv& env,
 			   int limit, RatedMoveVector& out, bool in_pv_or_all) const
 {
+  static bool use_log_linear_probability = OslConfig::useLogLinearProbability();
+  in_pv_or_all |= use_log_linear_probability;
 #if (defined RATING_STAT) || (defined RATING_STAT2)
   in_pv_or_all = true;
 #endif
@@ -390,10 +393,33 @@ void osl::rating::
 FeatureSet::generateLogProb(const NumEffectState& state, const RatingEnv& env,
 			    int limit, MoveLogProbVector& out, bool in_pv_or_all) const
 {
+  static bool use_log_linear_probability = OslConfig::useLogLinearProbability();
+
   RatedMoveVector score;
   generateRating(state, env, limit, score, in_pv_or_all);
   if (score.empty())
     return;
+
+  if (use_log_linear_probability) {
+    static const double scale = 100.0 / log(0.5);
+    static const double scale_exp = 1.0/400.0*log(10.0);
+    double sum = 0.0;
+    FixedCapacityVector<double, Move::MaxUniqMoves> expscores;
+    BOOST_FOREACH(RatedMove m, score) {
+      double e = exp(m.rating()*scale_exp);
+      expscores.push_back(e);
+      sum += e;
+    }
+    for (size_t i=0; i<score.size(); ++i) {
+      double p = expscores[i]/sum;
+      if (isnan(p) || p <= 1.0/(1<<12)) p = 1.0/(1<<12);
+      int log_prob = std::max(10,(int)floor(log(p)*scale));
+      assert(log_prob >= 0);
+      out.push_back(MoveLogProb(score[i].move(), log_prob));
+    }
+    return;
+  }
+
   const int highest = score[0].rating();
   const int progress8 = env.progress.value()/2;
   for (size_t i=0; i<score.size(); ++i) {

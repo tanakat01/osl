@@ -45,7 +45,8 @@ BOOST_STATIC_ASSERT(OSL_NCPUS <= osl::OslConfig::MaxThreads);
 static const int default_ncpus = OSL_NCPUS;
 #endif
 static int num_cpu = default_ncpus;
-static volatile bool usi_mode = false, usi_mode_silent = false;
+static volatile bool usi_mode = false, usi_mode_silent = false, 
+  use_log_linear_probability = false;
 
 namespace
 {
@@ -148,6 +149,17 @@ bool osl::OslConfig::usiModeInSilent()
 void osl::OslConfig::setUsiSilent(bool enable)
 {
   usi_mode_silent = enable;
+}
+
+bool osl::OslConfig::useLogLinearProbability()
+{
+  static bool fixed_use_log_linear_probability
+    = use_log_linear_probability || getenv("OSL_USE_LOG_LINEAR_PROBABILITY");
+  return fixed_use_log_linear_probability;
+}
+void osl::OslConfig::enableLogLinearProbability(bool enabled)
+{
+  use_log_linear_probability = enabled;
 }
 
 void osl::OslConfig::showOslHome(const std::string& home)

@@ -56,6 +56,10 @@ namespace osl
     /** @return standard deviation of normal distribution */
     static unsigned int evalRandom() { return eval_random; }
     static void setEvalRandom(unsigned int sigma) { eval_random = sigma; }
+
+    static bool useLogLinearProbability();
+    /** only effective before the first call of useLogLinearProbability() */
+    static void enableLogLinearProbability(bool enabled);
   private:
     static const std::string makeHome();
     static const std::string makeTest();
