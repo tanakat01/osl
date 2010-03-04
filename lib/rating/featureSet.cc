@@ -412,7 +412,7 @@ FeatureSet::generateLogProb(const NumEffectState& state, const RatingEnv& env,
     }
     for (size_t i=0; i<score.size(); ++i) {
       double p = expscores[i]/sum;
-      if (isnan(p) || p <= 1.0/(1<<12)) p = 1.0/(1<<12);
+      if (std::isnan(p) || p <= 1.0/(1<<12)) p = 1.0/(1<<12);
       int log_prob = std::max(10,(int)floor(log(p)*scale));
       assert(log_prob >= 0);
       out.push_back(MoveLogProb(score[i].move(), log_prob));
