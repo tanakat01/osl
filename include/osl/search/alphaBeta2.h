@@ -325,7 +325,10 @@ namespace osl
       void setRoot(int limit);
       void makeMove(Move);
     private:
-      bool findCheckmateInPV(int verify_node);
+      enum PVCheckmateStatus {
+	PVStable, PVThreatmateNotRecord, PVThreatmate, PVCheckmate, 
+      };
+      PVCheckmateStatus findCheckmateInPV(int verify_node, CArray<bool,2>& king_in_threat);
     }; // class AlphaBeta2
 
   } // namespace search

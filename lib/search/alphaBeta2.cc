@@ -1565,15 +1565,16 @@ osl::search::AlphaBeta2<EvalT>::
 }
 
 template <class EvalT>
-bool osl::search::AlphaBeta2<EvalT>::
-findCheckmateInPV(int verify_node)
+typename osl::search::AlphaBeta2<EvalT>::PVCheckmateStatus osl::search::AlphaBeta2<EvalT>::
+findCheckmateInPV(int verify_node, CArray<bool,2>& king_in_threat)
 {
+  king_in_threat.fill(false);
   if (this->shared_root->last_pv.empty())
-    return false;
+    return PVStable;
   const SearchState2::PVVector& pv = this->shared_root->last_pv.back().pv;
   NumEffectState state = this->state();
   PathEncoding path = this->path();
-  bool found = false;
+  PVCheckmateStatus found = PVStable;
   SearchState2::checkmate_t *checkmate_searcher = this->checkmate_searcher;
   for (size_t i=0; i<pv.size(); ++i)
   {
@@ -1581,7 +1582,7 @@ findCheckmateInPV(int verify_node)
     if (! pv[i].isPass() && ! state.isValidMove(pv[i]))
     {
       std::cerr << "pv error " << pv[i] << "\n" << state;
-      return false;
+      return PVStable;
     }
     ApplyMoveOfTurn::doMove(state, pv[i]);
     path.pushMove(pv[i]);
@@ -1602,8 +1603,9 @@ findCheckmateInPV(int verify_node)
 	 verify_node, checkmate_move, pv[i], true);
       if (new_win)
       {
-	found = true;
+	found = PVCheckmate;
 	this->recordWinByCheckmate(state.getTurn(), record, checkmate_move);
+	king_in_threat[alt(state.getTurn())] = true;
 	if (this->table->isVerbose())
 	  std::cerr << "  pv checkmate " << record::csa::show(pv[i])
 		    << "(" << i << ")\n";
@@ -1611,19 +1613,23 @@ findCheckmateInPV(int verify_node)
     }
     state.changeTurn();
     const Player T = state.getTurn();
-    const bool old_threatmate = /*record->threatmate().isThreatmate(alt(T))
-				  ||*/ this->isWinningState
+    const bool old_threatmate_in_record = record->threatmate().isThreatmate(alt(T));
+    const bool old_threatmate = this->isWinningState
       (*checkmate_searcher, state, HashKey(state), PathEncoding(T), 
        1, threatmate_move, Move::PASS(alt(T)));
     if (! old_threatmate)
     {
       const bool new_threatmate = this->isWinningState
 	(*checkmate_searcher, state, HashKey(state), PathEncoding(T), 
-	 verify_node, threatmate_move, Move::PASS(alt(T)), true);
+	 verify_node, threatmate_move, Move::PASS(alt(T)), this->root_limit >= 1000 + this->rootLimitBias());
       if (new_threatmate)
       {
 	record->threatmate().setThreatmate(alt(T), threatmate_move);
-	found = true;
+	king_in_threat[alt(T)] = true;
+	if (! old_threatmate_in_record) 
+	  found = PVThreatmate;
+	else if (found == PVStable) 
+	  found = PVThreatmateNotRecord;
 	if (this->table->isVerbose())
 	  std::cerr << "  pv threatmate " << record::csa::show(pv[i])
 		    << "(" << i << ")\n";
@@ -1709,13 +1715,19 @@ computeBestMoveIteratively(int limit, const int step,
 	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative+this->rootLimitBias()));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
-	  bool need_more_verify = false;
 	  if (this->stopping())
 	    break;
-	  need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
-	  if (! need_more_verify)
+	  PVCheckmateStatus need_more_verify = PVStable;
+	  CArray<bool, 2> king_in_threat;
+	  int verify_node_limit = limit <= (1200 + this->rootLimitBias()) ? 10000 : 40000;
+	  if (this->timeAssigned().standard.toSeconds() < 20)
+	    verify_node_limit /= 4;
+	  need_more_verify = findCheckmateInPV(verify_node_limit, king_in_threat);
+	  if (need_more_verify == PVStable
+	      || (i > 0 && need_more_verify == PVThreatmateNotRecord))
 	    break;
-	  this->setStable(false);
+	  if (this->isStableNow())
+	    this->setStable(i > 0 && king_in_threat[this->state().getTurn()] == false);
 	} 
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
@@ -1803,13 +1815,19 @@ computeBestMoveIteratively(int limit, const int step,
 	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit+this->rootLimitBias()));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
-	  bool need_more_verify = false;
 	  if (this->stopping())
 	    break;
-	  need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
-	  if (! need_more_verify)
+	  PVCheckmateStatus need_more_verify = PVStable;
+	  CArray<bool, 2> king_in_threat;
+	  int verify_node_limit = limit <= (1200 + this->rootLimitBias()) ? 10000 : 40000;
+	  if (this->timeAssigned().standard.toSeconds() < 20)
+	    verify_node_limit /= 4;
+	  need_more_verify = findCheckmateInPV(verify_node_limit, king_in_threat);
+	  if (need_more_verify == PVStable
+	      || (i > 0 && need_more_verify == PVThreatmateNotRecord))
 	    break;
-	  this->setStable(false);
+	  if (this->isStableNow())
+	    this->setStable(i > 0 && king_in_threat[this->state().getTurn()] == false);
 	}
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
@@ -2011,9 +2029,14 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   int checkmate_node = 0;
   if (this->root_ignore_moves == 0) {
-    int checkmate_max = 30000*std::max(limit - 300, 0)/100;
-    if (limit >= 1000)
-      checkmate_max = std::min(400000, 60000*(limit - 800)/100);
+    int checkmate_max = 30000*std::max(limit - 300 - this->rootLimitBias(), 0)/100;
+    if (limit >= 1000 + this->rootLimitBias())
+      checkmate_max = std::min(400000, 60000*(limit - 800 - this->rootLimitBias())/100);
+    if (this->timeAssigned().standard.toSeconds() < 20) {
+      checkmate_node /= 4;
+      if (this->timeAssigned().standard.toSeconds() < 10)
+	checkmate_node /= 2;
+    }
     checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);
 #ifdef CHECKMATE_COUNT
     std::cerr << "limit " << limit << " checkmate " << checkmate_node << "\n";
@@ -2053,7 +2076,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #endif
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool win = this->template isWinningState<P>
-	(checkmate_node, checkmate_move, true);
+	(checkmate_node, checkmate_move, limit >= 1000 + this->rootLimitBias());
       this->recorder.backFromCheckmateSearch();
       this->updateCheckmateCount();
 #ifdef CHECKMATE_COUNT
@@ -2082,7 +2105,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool threatmate 
 	= this->template isThreatmateState<P>
-	(checkmate_node, threatmate_move, true);
+	(checkmate_node, threatmate_move, limit >= 1000 + this->rootLimitBias());
 #ifdef CHECKMATE_COUNT
       root_checkmate += this->checkmateSearcher().totalNodeCount() - count;
 #endif
@@ -2105,7 +2128,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	Move hand_move;
 	this->template isWinningState<PlayerTraits<P>::opponent>
 	  (*this->checkmate_searcher, state, HashKey(state), PathEncoding(alt(P)),
-	   checkmate_node, hand_move, Move::PASS(P), true);
+	   checkmate_node, hand_move, Move::PASS(P), limit >= 1000 + this->rootLimitBias());
       }
     }
     this->testStop();
