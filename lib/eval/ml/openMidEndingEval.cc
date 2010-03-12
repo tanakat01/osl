@@ -320,6 +320,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<BishopRookFork>(is);
   read_count += setUpOne<BishopStandFile5>(is);
   read_count += setUpOne<KnightFork>(is);
+  read_count += setUpOne<NonPawnAttackedPtypePair>(is);
 
   initialized_flag = is ? Loaded : Zero;
   if (initialized_flag != Loaded)
@@ -558,6 +559,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   recalculated_stage_value += RookRook::eval(state);
   recalculated_stage_value += RookRookPiece::eval(state);
   recalculated_stage_value += King25EffectCountCombination::eval(state, effect25);
+  recalculated_stage_value += NonPawnAttackedPtypePair::eval(state);
   piece_fork_turn = SilverFork::eval(state, silver_drop);
   piece_fork_turn += BishopRookFork::eval(state, bishop_drop, rook_drop);
   piece_fork_turn += KnightFork::eval(state, knight_drop);
@@ -921,6 +923,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += RookRookPiece::eval(new_state);
   recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
   recalculated_stage_value += BishopStandFile5::eval(new_state);
+  recalculated_stage_value += NonPawnAttackedPtypePair::eval(new_state);
   piece_fork_turn = SilverFork::eval(new_state, silver_drop);
   piece_fork_turn += BishopRookFork::eval(new_state, bishop_drop, rook_drop);
   piece_fork_turn += KnightFork::eval(new_state, knight_drop);
