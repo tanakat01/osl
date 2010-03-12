@@ -120,11 +120,11 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
       MoveWithComment result;
       {
 	StatusLock lk(&status, &mutex, PREDICTION2);
-	player.setRootIgnoreMoves(&tried_moves);
+	player.setRootIgnoreMoves(&tried_moves, true);
 	player.setVerbose(0);
 	const int sec = std::max(1, has_byoyomi ? seconds/10 : seconds/7);
 	result = player.selectBestMove(state, 0, 0, sec);
-	player.setRootIgnoreMoves(0);
+	player.setRootIgnoreMoves(0, false);
 	player.setVerbose(1);
       }
 #ifndef NDEBUG

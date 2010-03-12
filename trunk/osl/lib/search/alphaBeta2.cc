@@ -1279,7 +1279,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
   this->setStable(new_stable);
 #ifndef GPSONE
-  if (this->hasMonitor() && !this->root_ignore_moves) {
+  if (this->hasMonitor() && !this->prediction_for_speculative_search) {
     const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
@@ -1306,7 +1306,7 @@ addMultiPV(Player P, int result, Move m)
   this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
   std::swap(*this->shared_root->last_pv.rbegin(), *(this->shared_root->last_pv.rbegin()+1));
 
-  if (this->hasMonitor() && !this->root_ignore_moves) {
+  if (this->hasMonitor() && !this->prediction_for_speculative_search) {
     const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
@@ -2028,7 +2028,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   int checkmate_node = 0;
-  if (this->root_ignore_moves == 0) {
+  if (! this->prediction_for_speculative_search) {
     int checkmate_max = 30000*std::max(limit - 300 - this->rootLimitBias(), 0)/100;
     if (limit >= 1000 + this->rootLimitBias())
       checkmate_max = std::min(400000, 60000*(limit - 800 - this->rootLimitBias())/100);
