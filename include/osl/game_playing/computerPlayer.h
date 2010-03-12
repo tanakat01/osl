@@ -10,6 +10,10 @@
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
+  namespace container 
+  {
+    class MoveVector;
+  }
   namespace game_playing
   {
     class GameState;
@@ -43,6 +47,8 @@ namespace osl
       virtual void allowSpeculativeSearch(bool value);
       /** 探索をとめる */
       virtual bool stopSearchNow();
+
+      virtual void setRootIgnoreMoves(const container::MoveVector *rim, bool prediction);
     };
 
     /**

@@ -35,7 +35,7 @@ namespace osl
 				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)),
 				      MoveWithComment *additional_info=0);
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
-      void setRootIgnoreMoves(const MoveVector *rim);
+      void setRootIgnoreMoves(const MoveVector *rim, bool);
       void setHistory(const MoveStack& h);
       void enableMultiPV(unsigned int) {}
 

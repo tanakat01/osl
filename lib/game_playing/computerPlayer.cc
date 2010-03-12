@@ -35,6 +35,11 @@ ComputerPlayer::stopSearchNow()
   return true;
 }
 
+void osl::game_playing::
+ComputerPlayer::setRootIgnoreMoves(const container::MoveVector */*rim*/, bool) 
+{
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::

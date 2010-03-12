@@ -69,6 +69,7 @@ namespace osl
       /** 探索に入る前に止める */
       volatile bool plan_stop;
       const MoveVector *root_ignore_moves; // acquaintance
+      bool prediction_for_speculative_search;
       boost::scoped_ptr<PVHistory> pv_history;
     public:
       SearchPlayer();
@@ -125,7 +126,11 @@ namespace osl
       const search::TimeAssigned adjust(const search::TimeAssigned& org, const MilliSeconds::Interval& elapsed);
     public:
       virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&)=0;
-      void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }
+      void setRootIgnoreMoves(const MoveVector *rim, bool prediction) 
+      {
+	root_ignore_moves = rim; 
+	prediction_for_speculative_search = prediction;
+      }
 
       const Config& getConfig() const { return config; }
 

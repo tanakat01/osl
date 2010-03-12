@@ -246,7 +246,7 @@ isReasonableMove(Move /*move*/, int /*pawn_sacrifice*/)
 }
 
 void osl::search::AlphaBeta3::
-setRootIgnoreMoves(const MoveVector * /*rim*/)
+setRootIgnoreMoves(const MoveVector * /*rim*/, bool)
 {
 }
 void osl::search::AlphaBeta3::

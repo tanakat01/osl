@@ -50,7 +50,8 @@ SearchPlayer::SearchPlayer()
   : recorder_ptr(new CountRecorder()),
     bigram_ptr(new search::BigramKillerMove()),
     searching(0),
-    plan_stop(false), root_ignore_moves(0),
+    plan_stop(false), root_ignore_moves(0), 
+    prediction_for_speculative_search(0), 
     pv_history(new PVHistory)
 {
 }
@@ -61,7 +62,7 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     recorder_ptr(new CountRecorder()),
     bigram_ptr(new search::BigramKillerMove()),
     searching(0), plan_stop(false),
-    root_ignore_moves(0),
+    root_ignore_moves(0), prediction_for_speculative_search(0),
     pv_history(new PVHistory(*copy.pv_history))
 {
 }

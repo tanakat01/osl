@@ -86,11 +86,13 @@ namespace osl
       typedef FixedCapacityVector<Move,4> killer_t;
       CArray<killer_t, MaxDepth> killers;
       const MoveVector *root_ignore_moves; // acquaintance
+      bool prediction_for_speculative_search;
       /** experimental */
       int multi_pv;
       
       explicit AlphaBeta2Common(const NumEffectState& s) 
-	: eval(s), root_ignore_moves(0), multi_pv(0)
+	: eval(s), root_ignore_moves(0), prediction_for_speculative_search(false),
+	  multi_pv(0)
       {
       }
     };
@@ -315,7 +317,12 @@ namespace osl
 				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)),
 				      MoveWithComment *additional_info=0);
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
-      void setRootIgnoreMoves(const MoveVector *rim) { this->root_ignore_moves = rim; }
+      void setRootIgnoreMoves(const MoveVector *rim, bool prediction) 
+      {
+	assert(!prediction || rim);
+	this->root_ignore_moves = rim;
+	this->prediction_for_speculative_search = prediction;
+      }
 
       static void showNodeDepth(std::ostream&);
       static void clearNodeDepth();
