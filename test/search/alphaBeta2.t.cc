@@ -103,7 +103,7 @@ void AlphaBeta2Test::testRootIgnore()
   }
   
   MoveVector ignores;
-  searcher.setRootIgnoreMoves(&ignores);
+  searcher.setRootIgnoreMoves(&ignores, true);
 
   {
     const Move move = searcher.computeBestMoveIteratively(1000, 200);
@@ -152,7 +152,7 @@ void AlphaBeta2Test::testRootAllIgnore()
   MoveVector moves;
   LegalMoves::generate(state, moves);
   
-  searcher.setRootIgnoreMoves(&moves);
+  searcher.setRootIgnoreMoves(&moves, true);
 
   const Move move = searcher.computeBestMoveIteratively(1000, 200);
   std::cerr << move << "\n";
