@@ -1668,6 +1668,56 @@ NonPawnAttackedPtype::evalWithUpdateBang(
 		       effected_mask, new_mask, attacked_mask, result);
 }
 
+osl::CArray<osl::MultiInt, 512*512>
+osl::eval::ml::NonPawnAttackedPtypePair::table;
+void osl::eval::ml::NonPawnAttackedPtypePair::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+  for (int i=0; i<PTYPE_SIZE*2*PTYPE_SIZE; ++i)
+    for (int j=i+1; j<PTYPE_SIZE*2*PTYPE_SIZE; ++j) {
+      table[index2(j,i)] = table[index2(i,j)];
+    }
+}
+template <osl::Player Owner>
+osl::MultiInt osl::eval::ml::NonPawnAttackedPtypePair::
+evalOne(const NumEffectState &state)
+{
+  MultiInt result;
+  PieceMask attacked = state.effectedMask(alt(Owner)) & state.getOnBoardMask(Owner);
+  attacked.reset(state.getKingPiece<Owner>().number());
+  mask_t ppawn = state.promotedPieces().getMask<PAWN>() & attacked.selectBit<PAWN>();
+  attacked.clearBit<PAWN>();
+  attacked.orMask(PtypeFuns<PAWN>::indexNum, ppawn);
+  PieceVector pieces;
+  while (attacked.any())
+  {
+    const Piece piece = state.getPieceOf(attacked.takeOneBit());
+    pieces.push_back(piece);
+  }
+  for (size_t i=0; i+1<pieces.size(); ++i) {
+    const int i0 = index1(state, pieces[i]);
+    for (size_t j=i+1; j<pieces.size(); ++j) {
+      const int i1 = index1(state, pieces[j]);
+      if (Owner == BLACK)
+	result += table[index2(i0, i1)];
+      else
+	result -= table[index2(i0, i1)];
+    }
+  }
+  return result;
+}
+
+osl::MultiInt osl::eval::ml::NonPawnAttackedPtypePair::
+eval(const NumEffectState &state)
+{
+  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+}
+
+
 osl::misc::CArray<MultiInt, 160>
 osl::eval::ml::PtypeCount::table;
 osl::misc::CArray<MultiInt, 2240>

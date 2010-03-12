@@ -1380,6 +1380,33 @@ namespace osl
 	static CArray<MultiInt, 1024> table;
       };
 
+      class NonPawnAttackedPtypePair
+      {
+      public:
+	enum {
+	  ONE_DIM = (PTYPE_SIZE * 2 * PTYPE_SIZE)*(PTYPE_SIZE * 2 * PTYPE_SIZE),
+	  DIM = ONE_DIM * EvalStages,     
+	};
+	static void setUp(const Weights &weights);
+	template <Player Owner>
+	static MultiInt evalOne(const NumEffectState &state);	
+	static MultiInt eval(const NumEffectState &state);	
+	static int index1(const NumEffectState &state, Piece piece)
+	{
+	  const Ptype attack_ptype
+	    = state.findCheapThreat(alt(piece.owner()), piece.position()).ptype();
+	  const bool has_support = state.hasEffectBy(piece.owner(),
+						     piece.position());
+	  return (piece.ptype() + 
+		  (has_support ? 0 : PTYPE_SIZE)) * PTYPE_SIZE + attack_ptype;
+	}
+	static int index2(int i0, int i1) 
+	{
+	  return i0 * PTYPE_SIZE * 2 * PTYPE_SIZE + i1;
+	}	  
+	static CArray<MultiInt, ONE_DIM> table;
+      };      
+
       class PtypeCount
       {
 	friend class PtypeCountXY;
@@ -1696,6 +1723,7 @@ namespace osl
 	  return a * PTYPE_SIZE + b;
 	}
       };
+
     }
   }
 }
