@@ -18,11 +18,13 @@ namespace osl
       CPPUNIT_TEST(testGenerate);
       CPPUNIT_TEST(testBlock);
       CPPUNIT_TEST(testDropValidity);
+      CPPUNIT_TEST(testDropCandidate);
       CPPUNIT_TEST_SUITE_END();
     public:
       void testGenerate();
       void testBlock();
       void testDropValidity();
+      void testDropCandidate();
     };
   }
 }
@@ -68,6 +70,26 @@ void osl::search::BreakThreatmateTest::testBlock()
     BreakThreatmate::generate(500, state, Move(Position(2,8), GOLD, WHITE), moves);
     CPPUNIT_ASSERT(! moves.empty());    
     CPPUNIT_ASSERT(moves.find(Move(Position(2,7), KNIGHT, BLACK)));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-OU-KE *  *  * +HI *  * -KY\n"
+			   "P2-KY-GI+KI-FU *  * +FU *  * \n"
+			   "P3 *  *  *  *  * -FU *  * -FU\n"
+			   "P4-FU-FU * -KI-FU * -FU-FU * \n"
+			   "P5 *  *  * -GI *  *  *  * +FU\n"
+			   "P6+FU * -FU-KE+FU *  *  *  * \n"
+			   "P7 * +FU+KI *  * +FU *  *  * \n"
+			   "P8+KY+GI *  *  *  *  *  *  * \n"
+			   "P9+OU+KE+KI *  * -HI *  * +KY\n"
+			   "P+00FU00FU\n"
+			   "P-00KA00KA00GI00KE00FU\n"
+			   "-\n").getInitialState());
+    MoveLogProbVector moves;
+    const Move m81ki(Position(7,2), Position(8,1), GOLD, KNIGHT, false, BLACK);
+    BreakThreatmate::generate(500, state, m81ki, moves);
+    const Move m71gi(Position(7,1), SILVER, WHITE); // ·ËÇÏ¤ÏµÍ¤ß
+    CPPUNIT_ASSERT(moves.isMember(MoveLogProb(m71gi, 300)));
   }
 }
 
@@ -177,6 +199,30 @@ void osl::search::BreakThreatmateTest::testGenerate()
     BreakThreatmate::generate(500, state, m88ki, moves);
     const Move m96fu(Position(9,7), Position(9,6), PAWN, PTYPE_EMPTY, false, BLACK);
     CPPUNIT_ASSERT(moves.isMember(MoveLogProb(m96fu, 100)));
+  }
+}
+
+void osl::search::BreakThreatmateTest::testDropCandidate()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-OU-KE *  *  *  *  *  * -KY\n"
+			   "P2-KY * +KI-FU *  * +FU *  * \n"
+			   "P3 *  *  * -KI * -FU *  * -FU\n"
+			   "P4-FU-FU * -GI-FU * -FU-FU * \n"
+			   "P5 *  *  * -GI *  *  *  * +FU\n"
+			   "P6+FU * -FU-KE+FU+KA *  *  * \n"
+			   "P7 * +FU+KI *  * +FU *  *  * \n"
+			   "P8+KY+GI *  *  *  *  *  *  * \n"
+			   "P9+OU+KE+KI *  * -HI *  * +KY\n"
+			   "P+00HI00FU00FU\n"
+			   "P-00KA00GI00KE00FU\n"
+			   "-\n").getInitialState());
+    MoveLogProbVector moves;
+    const Move m64ka(Position(4,6), Position(6,4), BISHOP, SILVER, false, BLACK);
+    BreakThreatmate::generate(500, state, m64ka, moves);
+    const Move m71gi(Position(7,1), SILVER, WHITE);
+    CPPUNIT_ASSERT(moves.isMember(MoveLogProb(m71gi, 100)));
   }
 }
 
