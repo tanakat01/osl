@@ -157,7 +157,7 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
     max_progress = val;
     ++read_count;
 #ifdef EVAL_QUAD
-    while (((max_progress/4) % 3) && max_progress > 0)
+    while (((max_progress/ProgressScale) % 3) && max_progress > 0)
       --max_progress;
 #endif
   }
