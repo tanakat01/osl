@@ -7,8 +7,10 @@
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_action/store.h"
+#include "osl/checkmate/king8Info.h"
 #include "osl/boardTable.h"
 #include "osl/ptypeTable.h"
+#include "osl/neighboring8.h"
 #include <boost/foreach.hpp>
 
 void osl::search::
@@ -90,20 +92,12 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
   }
 }
 
-// yoshiki's suggestion 駒取り 50, 普通 100, 駒捨て 400 
 void osl::search::BreakThreatmate::
-generate(int limit, const NumEffectState& state, Move threatmate_move,
-	 MoveLogProbVector& out)
+generateAddEffect(int limit, const NumEffectState& state, Position target,
+		  const MoveVector& all_moves, MoveLogProbVector& out)
 {
-  assert(threatmate_move.isNormal());
   const Player Turn = state.getTurn();
-  
-  MoveVector all_moves;
-  assert(threatmate_move.isNormal());
-  const Position target = threatmate_move.to();
-  move_generator::GenerateAddEffectWithEffect::generate<false>
-      (Turn, state, target, all_moves);
-
+  const int max_prob = state.king8Info(state.getTurn()).liberty() ? limit : 100;
   BOOST_FOREACH(Move move, all_moves)
   {
     const Ptype ptype = move.ptype();
@@ -136,9 +130,27 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 	prob += 300;
       }
     }
+    prob = std::min(prob, max_prob);
     if (prob <= limit)
       out.push_back(MoveLogProb(move, prob));
   }
+}
+
+// yoshiki's suggestion 駒取り 50, 普通 100, 駒捨て 400 
+void osl::search::BreakThreatmate::
+generate(int limit, const NumEffectState& state, Move threatmate_move,
+	 MoveLogProbVector& out)
+{
+  assert(threatmate_move.isNormal());
+  const Player Turn = state.getTurn();
+  
+  MoveVector all_moves;
+  assert(threatmate_move.isNormal());
+  const Position target = threatmate_move.to();
+  move_generator::GenerateAddEffectWithEffect::generate<false>
+      (Turn, state, target, all_moves);
+  generateAddEffect(limit, state, target, all_moves, out);
+
   if (threatmate_move.isDrop())
   {
     const int drop_prob = (state.hasEffectBy(alt(Turn), target) ? 400 : 100);
@@ -172,9 +184,25 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
       }
     }
   }
-  
-  // king walk
   const Piece my_king = state.getKingPiece(Turn);
+  if (my_king.position()
+      != target+Board_Table.getShortOffset(Offset32(my_king.position(),target)))
+  {
+    const checkmate::King8Info king8info = state.king8Info(Turn);
+    unsigned int drop_candidate = king8info.dropCandidate();
+    if (drop_candidate) {
+      const int d = misc::BitOp::bsf(drop_candidate);
+      const Position to = my_king.position()
+	+ Board_Table.getOffset(Turn, static_cast<Direction>(d));
+      if (to != target) {
+	all_moves.clear();
+	move_generator::GenerateAddEffectWithEffect::generate<false>
+	  (Turn, state, to, all_moves);
+	generateAddEffect(limit, state, to, all_moves, out);
+      }
+    }
+  }
+  // king walk
   const int king_prob = 100;
   if (king_prob <= limit)
   {
@@ -210,16 +238,18 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
     else if (state.hasPieceOnStand<LANCE>(Turn)) cheapest = LANCE;
     else if (state.hasPieceOnStand<KNIGHT>(Turn)) cheapest = KNIGHT;
     int added = 0;
-    MoveVector reserved;
+    Move chuai_reserve;
     BOOST_FOREACH(Move m, all_moves) {
       const int d = state.countEffect(Turn, m.to()) + m.isDrop();
       const int a = state.countEffect(alt(Turn), m.to());
       if (d == 1
 	  || (m.ptype() != cheapest && cheapest != PTYPE_EMPTY
-	      && Ptype_Table.canDropTo(Turn, cheapest, m.to())))
+	      && Ptype_Table.canDropTo(Turn, cheapest, m.to())
+	      && (cheapest != PAWN || ! state.isPawnMaskSet(m.player(), m.to().x()))))
 	continue;
       if (a >= d) {
-	reserved.push_back(m);
+	if (! chuai_reserve.isNormal()) 
+	  chuai_reserve = m;
 	continue;
       }
       const int prob = 150+added*50;
@@ -227,8 +257,19 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 	break;
       out.push_back(MoveLogProb(m, prob));
     }
-    if (added == 0 && !reserved.empty() && limit >= 250)
-      out.push_back(MoveLogProb(reserved[0], 250));
+    if (added == 0 && chuai_reserve.isNormal() && limit >= 250) {
+      out.push_back(MoveLogProb(chuai_reserve, 250));
+      if (chuai_reserve.isDrop() && chuai_reserve.ptype() == KNIGHT && 300 <= limit) {
+	if (state.hasPieceOnStand<SILVER>(Turn))
+	  out.push_back(MoveLogProb(Move(chuai_reserve.to(),SILVER,Turn), 300));
+	else if (state.hasPieceOnStand<GOLD>(Turn))
+	  out.push_back(MoveLogProb(Move(chuai_reserve.to(),GOLD,Turn), 300));
+	else if (state.hasPieceOnStand<BISHOP>(Turn))
+	  out.push_back(MoveLogProb(Move(chuai_reserve.to(),BISHOP,Turn), 300));
+	else if (state.hasPieceOnStand<ROOK>(Turn))
+	  out.push_back(MoveLogProb(Move(chuai_reserve.to(),ROOK,Turn), 300));
+      }
+    }
   }
 }
 

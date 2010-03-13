@@ -12,6 +12,8 @@ namespace osl
   {
     struct BreakThreatmate
     {
+      static void generateAddEffect(int limit, const NumEffectState&, Position to,
+				    const MoveVector& src, MoveLogProbVector& out);
       static void generateBreakDrop(int limit, const NumEffectState&, Position to,
 				    int default_prob, MoveLogProbVector& out);
       static void generateOpenRoad(int limit, const NumEffectState&, Position target,
