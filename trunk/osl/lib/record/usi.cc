@@ -15,10 +15,10 @@ show(Move m)
 {
   if (m.isPass())
     return "pass";
-  if (! m.isNormal())
-    return "resign";
   if (m == Move::DeclareWin())
     return "win";
+  if (! m.isNormal())
+    return "resign";
   return psn::show(m);
 }
 
