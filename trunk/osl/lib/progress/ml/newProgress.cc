@@ -1,6 +1,7 @@
 #include "osl/progress/ml/newProgress.h"
 #include "osl/eval/ml/weights.h"
 #include "osl/eval/ml/midgame.h"
+#include "osl/eval/ml/minorPiece.h"
 #include "osl/pieceStand.h"
 #include "osl/oslConfig.h"
 #include <boost/foreach.hpp>
@@ -23,6 +24,8 @@ osl::misc::CArray<int, 75>
 osl::progress::ml::NewProgress::effectstate_weight;
 osl::misc::CArray<int, 4284>
 osl::progress::ml::NewProgress::king_relative_weight;
+osl::CArray<int, 262144> 
+osl::progress::ml::NewProgress::attacked_ptype_pair_weight;
 int osl::progress::ml::NewProgress::max_progress;
 bool osl::progress::ml::NewProgress::initialized_flag;
 
@@ -151,6 +154,14 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
     king_relative_weight[i] = val;
     ++read_count;
   }
+  weights.resetDimension(262144);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    attacked_ptype_pair_weight[i] = val;
+    ++read_count;
+  }
   {
     int val;
     is >> val;
@@ -205,6 +216,11 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
 	      int index1=king_x - 1 + 5 * (promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook))));
 	      attack5x5_x_weight[index1]+=attack5x5_weight[index0];
 	    }
+  for (int i=0; i<PTYPE_SIZE*2*PTYPE_SIZE; ++i)
+    for (int j=i+1; j<PTYPE_SIZE*2*PTYPE_SIZE; ++j) {
+      attacked_ptype_pair_weight[eval::ml::NonPawnAttackedPtypePair::index2(j,i)]
+	= attacked_ptype_pair_weight[eval::ml::NonPawnAttackedPtypePair::index2(i,j)];
+    }
 	      
 
   initialized_flag = is;
@@ -362,6 +378,46 @@ osl::progress::ml::NewProgress::updatePieceKingRelativeBonus(
   }
 }
 
+template <osl::Player Owner>
+void osl::progress::ml::NewProgress::
+updateNonPawnAttackedPtypePairOne(const NumEffectState& state)
+{
+  PieceMask attacked = state.effectedMask(alt(Owner)) & state.getOnBoardMask(Owner);
+  attacked.reset(state.getKingPiece<Owner>().number());
+  mask_t ppawn = state.promotedPieces().getMask<PAWN>() & attacked.selectBit<PAWN>();
+  attacked.clearBit<PAWN>();
+  attacked.orMask(PtypeFuns<PAWN>::indexNum, ppawn);
+  PieceVector pieces;
+  while (attacked.any())
+  {
+    const Piece piece = state.getPieceOf(attacked.takeOneBit());
+    pieces.push_back(piece);
+  }
+  typedef eval::ml::NonPawnAttackedPtypePair feature_t;
+  int result = 0;
+  MultiInt result_eval;
+  for (size_t i=0; i+1<pieces.size(); ++i) {
+    const int i0 = feature_t::index1(state, pieces[i]);
+    for (size_t j=i+1; j<pieces.size(); ++j) {
+      const int i1 = feature_t::index1(state, pieces[j]);
+      result += attacked_ptype_pair_weight[feature_t::index2(i0,i1)];
+      if (Owner == BLACK)
+	result_eval += feature_t::table[feature_t::index2(i0, i1)];
+      else
+	result_eval -= feature_t::table[feature_t::index2(i0, i1)];
+    }
+  }
+  non_pawn_ptype_attacked_pair[Owner] = result;
+  non_pawn_ptype_attacked_pair_eval[Owner] = result_eval;
+}
+
+void osl::progress::ml::NewProgress::
+updateNonPawnAttackedPtypePair(const NumEffectState& state)
+{
+  updateNonPawnAttackedPtypePairOne<BLACK>(state);
+  updateNonPawnAttackedPtypePairOne<WHITE>(state);
+}
+
 osl::progress::ml::NewProgress::NewProgress(
   const NumEffectState &state)
 {
@@ -398,6 +454,7 @@ osl::progress::ml::NewProgress::NewProgress(
     }
   }
   updatePieceKingRelativeBonus(state);
+  updateNonPawnAttackedPtypePair(state);
 }
 
 template<osl::Player P>
@@ -493,6 +550,7 @@ void osl::progress::ml::NewProgress::updateMain(
 	king_relative_weight[index_defense];
     }
   }
+  updateNonPawnAttackedPtypePair(new_state);
 }
 
 template<osl::Player P>

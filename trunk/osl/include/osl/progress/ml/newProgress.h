@@ -4,6 +4,7 @@
 
 #include "osl/state/numEffectState.h"
 #include "osl/progress/progress16.h"
+#include "osl/eval/ml/midgame.h"
 #include "osl/centering5x3.h"
 #include "osl/misc/carray.h"
 namespace osl
@@ -17,7 +18,8 @@ namespace osl
 	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
 	  effect_progresses, defenses;
 	CArray<int, 2> rook, bishop, gold, silver, promoted,
-	  king_relative_attack, king_relative_defense;
+	  king_relative_attack, king_relative_defense, non_pawn_ptype_attacked_pair;
+	CArray<MultiInt,2> non_pawn_ptype_attacked_pair_eval;
       };
       class NewProgress : private NewProgressData
       {
@@ -33,8 +35,12 @@ namespace osl
 	static CArray<int, 81*15*10> attack_relative;
 	static CArray<int, 81*15*10> defense_relative;
 	static CArray<int, 4284> king_relative_weight;
+	static CArray<int, 262144> attacked_ptype_pair_weight;
 	static int max_progress;
 	void updatePieceKingRelativeBonus(const NumEffectState &state);
+	void updateNonPawnAttackedPtypePair(const NumEffectState& state);
+	template <Player Owner>
+	void updateNonPawnAttackedPtypePairOne(const NumEffectState& state);
 	template <Player P>
 	static void progressOne(const NumEffectState &state,
 				int &attack, int &defense);
@@ -169,7 +175,9 @@ namespace osl
 			      king_relative_attack[0] +
 			      king_relative_attack[1] +
 			      king_relative_defense[0] +
-			      king_relative_defense[1],
+			      king_relative_defense[1] +
+			      non_pawn_ptype_attacked_pair[0] +
+			      non_pawn_ptype_attacked_pair[1],
 			      max_progress-ProgressScale), 0) / ProgressScale;
 	}
 	static int maxProgress() { return max_progress / ProgressScale; }
@@ -200,7 +208,8 @@ namespace osl
 		       effect_progresses[playerToIndex(alt(p))] +
 		       defenses[playerToIndex(alt(p))] +
 		       king_relative_attack[playerToIndex(alt(p))] +
-		       king_relative_defense[playerToIndex(p)],
+		       king_relative_defense[playerToIndex(p)] +
+		       non_pawn_ptype_attacked_pair[p],
 		       max_progress-ProgressScale), 0)
 	    / ProgressScale / maxProgress());
 	}
@@ -225,7 +234,9 @@ namespace osl
 	  return Progress16(
 	    8 * std::max(
 	      std::min(defenses[alt(p)] +
-		       king_relative_defense[p], max_progress-ProgressScale),
+		       king_relative_defense[p] +
+		       non_pawn_ptype_attacked_pair[p],
+		       max_progress-ProgressScale),
 	      -max_progress + ProgressScale)
 	    / ProgressScale / maxProgress() + 8);
 	}

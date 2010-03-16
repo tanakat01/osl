@@ -923,7 +923,12 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += RookRookPiece::eval(new_state);
   recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
   recalculated_stage_value += BishopStandFile5::eval(new_state);
+#ifdef USE_TEST_PROGRESS
+  recalculated_stage_value += progress.rawData().non_pawn_ptype_attacked_pair_eval[BLACK]
+    + progress.rawData().non_pawn_ptype_attacked_pair_eval[WHITE];
+#else
   recalculated_stage_value += NonPawnAttackedPtypePair::eval(new_state);
+#endif
   piece_fork_turn = SilverFork::eval(new_state, silver_drop);
   piece_fork_turn += BishopRookFork::eval(new_state, bishop_drop, rook_drop);
   piece_fork_turn += KnightFork::eval(new_state, knight_drop);
