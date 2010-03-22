@@ -5,7 +5,7 @@
 #include "osl/container/tripleInt.h"
 #include "osl/container/quadInt.h"
 
-// #define EVAL_QUAD
+#define EVAL_QUAD
 
 namespace osl
 {
