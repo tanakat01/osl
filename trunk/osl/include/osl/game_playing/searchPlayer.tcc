@@ -7,9 +7,6 @@
 #include "osl/game_playing/pvHistory.h"
 #include "osl/search/searchState2.h"
 #include "osl/eval/evalTraits.h"
-#ifdef MORE_BIGRAM
-#  include "osl/category/bigramPosition.h"
-#endif
 #include "osl/container/moveStack.h"
 
 #ifdef USE_NTESUKI
@@ -19,14 +16,6 @@
 
 #include <boost/scoped_ptr.hpp>
 #include <boost/foreach.hpp>
-
-struct osl::game_playing::SearchPlayer::CheckmateSearcher
-  : public osl::search::SearchState2::checkmate_t
-{
-  CheckmateSearcher() 
-  {
-  }
-};
 
 #ifdef USE_NTESUKI
 struct
@@ -89,14 +78,7 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
 		       &stop_ntesuki, state.state());
   boost::thread ntesuki_thread(thread);
 #endif
-#ifdef MORE_BIGRAM
-  category::BigramHistory::setupTable(state.getInitialState(),
-				      state.state(), history);
-#endif
   searcher.setHistory(history);
-#ifdef GLOBAL_BIGRAMKILLERMOVE
-  searcher.setBigramKillerMove(*bigram_ptr);
-#endif
   searcher.enableMultiPV(config.multi_pv_width);
   BOOST_FOREACH(const boost::shared_ptr<search::SearchMonitor>& m,
 		config.monitors)
@@ -125,9 +107,6 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
 					  &best_move);
   searching = false;
   
-#ifdef GLOBAL_BIGRAMKILLERMOVE
-  *bigram_ptr = searcher.bigramKillerMove();
-#endif
 #ifdef USE_NTESUKI
   if (ntesuki_thread_finished)
   {

@@ -18,9 +18,12 @@ namespace osl
   {
     class CountRecorder;
     class SimpleHashTable;
-    class BigramKillerMove;
     class TimeAssigned;
     class SearchMonitor;
+  }
+  namespace checkmate
+  {
+    class DualDfpn;
   }
   namespace game_playing
   {
@@ -33,7 +36,6 @@ namespace osl
     class SearchPlayer : public ComputerPlayer
     {
     public:
-      struct CheckmateSearcher;
       struct NtesukiThread;
       struct Config
       {
@@ -60,10 +62,9 @@ namespace osl
       };
     protected:
       Config config;
-      boost::scoped_ptr<search::SimpleHashTable> table_ptr;
-      boost::shared_ptr<CheckmateSearcher> checkmate_ptr;
+      boost::shared_ptr<search::SimpleHashTable> table_ptr;
+      boost::shared_ptr<checkmate::DualDfpn> checkmate_ptr;
       boost::scoped_ptr<search::CountRecorder> recorder_ptr;
-      boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       volatile bool searching;
       boost::scoped_ptr<search::SearchTimer> searcher;
       /** 探索に入る前に止める */

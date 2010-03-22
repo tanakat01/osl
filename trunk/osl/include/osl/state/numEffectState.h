@@ -590,12 +590,10 @@ namespace osl
 	  return false;
 #endif
       }
-    private:
       /**
        * 利きの中から安そうな駒を選ぶ
        */
       const Piece selectCheapPiece(PieceMask effect) const;
-    public:
       /**
        * @param P - 利きをつけている側のプレイヤ
        * @param square - 調査する場所
