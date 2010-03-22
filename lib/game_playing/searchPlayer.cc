@@ -48,7 +48,6 @@ bool osl::game_playing::operator==(const SearchPlayer::Config& l,
 osl::game_playing::
 SearchPlayer::SearchPlayer()
   : recorder_ptr(new CountRecorder()),
-    bigram_ptr(new search::BigramKillerMove()),
     searching(0),
     plan_stop(false), root_ignore_moves(0), 
     prediction_for_speculative_search(0), 
@@ -60,7 +59,6 @@ osl::game_playing::
 SearchPlayer::SearchPlayer(const SearchPlayer& copy)
   : ComputerPlayer(copy), config(copy.config),
     recorder_ptr(new CountRecorder()),
-    bigram_ptr(new search::BigramKillerMove()),
     searching(0), plan_stop(false),
     root_ignore_moves(0), prediction_for_speculative_search(0),
     pv_history(new PVHistory(*copy.pv_history))
@@ -152,19 +150,20 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     }
   }
   table_ptr->setVerbose(config.verbose);
+  NonBlockDelete::deleteAll();
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, config.draw_coef*pawn_value, white_win);
   if (config.save_pv)
     HistoryToTable::setPV(*pv_history, gs, *table_ptr);
   try 
   {
-    checkmate_ptr.reset(new CheckmateSearcher());
+    checkmate_ptr.reset(new DualDfpn());
   }
   catch (std::bad_alloc&)
   {
     NonBlockDelete::deleteAll();
     std::cerr << "\acheckmate allocation failed, try agaian" << std::endl;
-    checkmate_ptr.reset(new CheckmateSearcher());
+    checkmate_ptr.reset(new DualDfpn());
   }
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
 				  gs.state(), gs.state().getTurn());
@@ -239,11 +238,15 @@ void osl::game_playing::
 SearchPlayer::pushMove(Move move)
 {
   NonBlockDelete::reset(checkmate_ptr);
+  if (speculative_search_allowed)
+    NonBlockDelete::reset(table_ptr);
 }
 void osl::game_playing::
 SearchPlayer::popMove()
 {
   NonBlockDelete::reset(checkmate_ptr);
+  if (speculative_search_allowed)
+    NonBlockDelete::reset(table_ptr);
 }
 
 int osl::game_playing::
