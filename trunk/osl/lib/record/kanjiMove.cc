@@ -410,7 +410,7 @@ KanjiMove::strToMove(const std::string& orig,
   }
 
   MoveVector moves;
-  LegalMoves::generate(state, moves);
+  LegalMoves::generateWithFullUnpromotions(state, moves);
   found_moves_t found;
   BOOST_FOREACH(Move move, moves)
   {
