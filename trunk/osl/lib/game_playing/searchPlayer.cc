@@ -311,13 +311,20 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
   return std::max(byoyomi, seconds_for_this_move);
 }
 
-
 const osl::search::TimeAssigned osl::game_playing::
 SearchPlayer::assignTime(const GameState& state, int limit, int elapsed,
 			 int byoyomi) const
 {
+  return assignTime(state, limit, elapsed, byoyomi, 
+		    table_ptr.get() ? table_ptr->verboseLevel() : 0);
+}
+
+const osl::search::TimeAssigned osl::game_playing::
+SearchPlayer::assignTime(const GameState& state, int limit, int elapsed,
+			 int byoyomi, int verboseness)
+{
   const int seconds_for_this_move
-    = secondsForThisMove(state, limit, elapsed, byoyomi);
+    = secondsForThisMove(state, limit, elapsed, byoyomi, verboseness);
   const int seconds_max = (byoyomi && (limit - elapsed) < byoyomi)
     ? seconds_for_this_move
     : std::min(seconds_for_this_move*5, std::max(seconds_for_this_move, (limit-elapsed)/2));
