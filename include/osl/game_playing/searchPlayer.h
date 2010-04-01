@@ -108,6 +108,8 @@ namespace osl
        * searchWithSecondsForThisMove を呼び出す
        */
       const MoveWithComment selectBestMove(const GameState&, int, int, int);
+      static const search::TimeAssigned assignTime(const GameState& state, int limit, int elapsed,
+						   int byoyomi, int verbose);
       const search::TimeAssigned assignTime(const GameState& state, int limit, int elapsed,
 					    int byoyomi) const;
       void saveSearchResult(const GameState&, const MoveWithComment&);
