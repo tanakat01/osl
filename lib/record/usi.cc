@@ -101,12 +101,12 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
     state.init(HIRATE);
   else {
     if (word != "sfen")
-        throw ParseError(word);
+        throw ParseError("sfen not found "+word);
     is >> word;
     parseBoard(word, state);
     is >> word;
     if (word != "b" && word != "w")
-        throw ParseError(word);
+        throw ParseError(" turn error "+word);
     state.setTurn((word == "b") ? BLACK : WHITE);
     is >> word;
     if (word != "-") {
@@ -136,7 +136,7 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
   if (! (is >> word))
     return;
   if (word != "moves")
-    throw ParseError(word);
+    throw ParseError("moves not found "+word);
   SimpleState state_copy = state;
   while (is >> word) {
     Move m = strToMove(word, state_copy);
