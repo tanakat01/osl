@@ -14,6 +14,10 @@ namespace osl
   {
     class MoveVector;
   }
+  namespace search
+  {
+    class TimeAssigned;
+  }
   namespace game_playing
   {
     class GameState;
@@ -51,6 +55,12 @@ namespace osl
       virtual void setRootIgnoreMoves(const container::MoveVector *rim, bool prediction);
     };
 
+    class ComputerPlayerSelectBestMoveInTime
+    {
+    public:
+      virtual ~ComputerPlayerSelectBestMoveInTime();
+      virtual const MoveWithComment selectBestMoveInTime(const GameState&, const search::TimeAssigned&)=0;      
+    };
     /**
      * 常に投了する
      */

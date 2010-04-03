@@ -6,6 +6,7 @@
 #include "osl/record/compactBoard.h"
 #include "osl/container/moveStack.h"
 #include <iostream>
+#include <stdexcept>
 
 osl::game_playing::
 BookPlayer::
@@ -65,19 +66,38 @@ BookPlayer::bookAvailable() const
     && (book_limit < 0 || current_moves < book_limit);
 }
 
-const osl::search::MoveWithComment osl::game_playing::
-BookPlayer::selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
+const osl::Move osl::game_playing::
+BookPlayer::moveByBook(const GameState& state)
 {
   if (bookAvailable())
   {
     const Move best_move = book->selectMove();
     if (best_move.isNormal()
 	&& (! state.isIllegal(best_move)))
-    {
-      return MoveWithComment(best_move);
-    }
+      return best_move;
   }
+  return Move::INVALID();
+}
+
+const osl::search::MoveWithComment osl::game_playing::
+BookPlayer::selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
+{
+  const Move move = moveByBook(state);
+  if (move.isNormal())
+    return MoveWithComment(move);
   return searcher->selectBestMove(state, limit, elapsed, byoyomi);
+}
+
+const osl::search::MoveWithComment osl::game_playing::
+BookPlayer::selectBestMoveInTime(const GameState& state, const search::TimeAssigned& msec)
+{
+  const Move move = moveByBook(state);
+  if (move.isNormal())
+    return MoveWithComment(move);
+  if (ComputerPlayerSelectBestMoveInTime *p
+      = dynamic_cast<ComputerPlayerSelectBestMoveInTime *>(searcher.get()))
+    return p->selectBestMoveInTime(state, msec);
+  throw std::runtime_error("type error in BookPlayer::selectBestMoveInTime");
 }
 
 void osl::game_playing::
