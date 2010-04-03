@@ -99,6 +99,11 @@ namespace osl
       void analyze(const PathEncoding& path,
 		   const NumEffectState& state, const vector<Move>& moves) const;
 
+      void stopNow() 
+      {
+	shared.stop_all = true;
+      }
+
       class AttackWorker;
       class DefenseWorker;
       friend class AttackWorker;
