@@ -41,6 +41,12 @@ ComputerPlayer::setRootIgnoreMoves(const container::MoveVector */*rim*/, bool)
 }
 
 /* ------------------------------------------------------------------------- */
+osl::game_playing::
+ComputerPlayerSelectBestMoveInTime::~ComputerPlayerSelectBestMoveInTime()
+{
+}
+
+/* ------------------------------------------------------------------------- */
 
 osl::game_playing::
 ResignPlayer::~ResignPlayer()

@@ -13,7 +13,9 @@ namespace osl
     /**
      * 定跡がある間は定跡を使うComputerPlayer
      */
-    class BookPlayer : public ComputerPlayer
+    class BookPlayer 
+      : public ComputerPlayer,
+	public ComputerPlayerSelectBestMoveInTime
     {
       boost::scoped_ptr<OpeningBookTracer> book;
       boost::scoped_ptr<ComputerPlayer> searcher;
@@ -34,9 +36,12 @@ namespace osl
       void popMove();
       const MoveWithComment selectBestMove(const GameState&, int seconds, int elapsed,
 					int byoyomi);
+      const MoveWithComment selectBestMoveInTime(const GameState&, const search::TimeAssigned&);
 
       void allowSpeculativeSearch(bool value);
       bool bookAvailable() const;
+    private:
+      const Move moveByBook(const GameState& state);
     };
 
   } // namespace game_playing

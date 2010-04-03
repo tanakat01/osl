@@ -336,13 +336,18 @@ const osl::search::MoveWithComment osl::game_playing::
 SearchPlayer::selectBestMove(const GameState& state, int limit, int elapsed,
 			     int byoyomi)
 {
+  return selectBestMoveInTime(state, assignTime(state, limit, elapsed, byoyomi));
+}
+
+const osl::search::MoveWithComment osl::game_playing::
+SearchPlayer::selectBestMoveInTime(const GameState& state, const search::TimeAssigned& msec)
+{
   if (EnterKing::canDeclareWin(state.state()))
     return MoveWithComment(Move::DeclareWin());
-  if (byoyomi > 0 
-      && (limit - elapsed) < byoyomi 
+  if (msec.standard == msec.max
       && config.next_iteration_coefficient > 1.0)
     setNextIterationCoefficient(1.0);
-  return searchWithSecondsForThisMove(state, assignTime(state, limit, elapsed, byoyomi));
+  return searchWithSecondsForThisMove(state, msec);
 }
 
 void osl::game_playing::

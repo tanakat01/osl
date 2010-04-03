@@ -33,7 +33,9 @@ namespace osl
     /**
      * MtdfPlayer と AlphaBetaPlayer の共通部分
      */
-    class SearchPlayer : public ComputerPlayer
+    class SearchPlayer
+      : public ComputerPlayer,
+	public ComputerPlayerSelectBestMoveInTime
     {
     public:
       struct NtesukiThread;
@@ -108,6 +110,7 @@ namespace osl
        * searchWithSecondsForThisMove を呼び出す
        */
       const MoveWithComment selectBestMove(const GameState&, int, int, int);
+      const MoveWithComment selectBestMoveInTime(const GameState&, const search::TimeAssigned&);
       static const search::TimeAssigned assignTime(const GameState& state, int limit, int elapsed,
 						   int byoyomi, int verbose);
       const search::TimeAssigned assignTime(const GameState& state, int limit, int elapsed,
