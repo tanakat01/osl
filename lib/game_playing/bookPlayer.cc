@@ -107,6 +107,13 @@ BookPlayer::allowSpeculativeSearch(bool value)
   searcher->allowSpeculativeSearch(value);
 }
 
+void osl::game_playing::
+BookPlayer::setRootIgnoreMoves(const container::MoveVector *rim, bool prediction)
+{
+  ComputerPlayer::setRootIgnoreMoves(rim, prediction);
+  searcher->setRootIgnoreMoves(rim, prediction);
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
