@@ -162,6 +162,7 @@ namespace osl
   struct GenerateEscapeKing
   {
     static void generate(const NumEffectState& state, container::MoveVector& out);
+    static void generateCheap(const NumEffectState& state, container::MoveVector& out);
   };
   using move_generator::GenerateEscape;
 } // namespace osl

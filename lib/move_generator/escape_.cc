@@ -14,6 +14,14 @@ void osl::GenerateEscapeKing::generate(const NumEffectState& state, MoveVector& 
   move_generator::GenerateEscapeOfTurn::generate(state, king, store);
 }
 
+void osl::GenerateEscapeKing::generateCheap(const NumEffectState& state, MoveVector& out)
+{
+  if (state.getTurn() == BLACK)
+    move_generator::GenerateEscape<BLACK>::generateCheapKingEscape(state, out);
+  else
+    move_generator::GenerateEscape<WHITE>::generateCheapKingEscape(state, out);
+}
+
 namespace osl
 {
   // explicit template instantiation
