@@ -11,12 +11,14 @@ class FixedCapacityVectorTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testErase);
   CPPUNIT_TEST(testPushBack);
   CPPUNIT_TEST(testDestruct);
+  CPPUNIT_TEST(testCopy);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUniq();
   void testErase();
   void testPushBack();
   void testDestruct();
+  void testCopy();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(FixedCapacityVectorTest);
@@ -119,6 +121,16 @@ void FixedCapacityVectorTest::testDestruct()
     CPPUNIT_ASSERT_EQUAL(1, Counting::count);
   }
   CPPUNIT_ASSERT_EQUAL(0, Counting::count);
+}
+
+void FixedCapacityVectorTest::testCopy()
+{
+  FixedCapacityVector<int,2> v, v2;
+  v.push_back(100);
+  v.push_back(200);
+  CPPUNIT_ASSERT(! (v == v2));
+  v2 = v;
+  CPPUNIT_ASSERT(v == v2);
 }
 
 /* ------------------------------------------------------------------------- */

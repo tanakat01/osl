@@ -96,8 +96,8 @@ namespace osl
       else{
 	iterator it=std::copy(&(rhs.elements()[0]),
 			      &(rhs.elements()[size()]),begin());
-	std::uninitialized_copy(&(rhs.elements()[size()]),
-				&(rhs.elements()[rhs.size()]),it);
+	std::uninitialized_copy(&(rhs.elements()[0])+size(),
+				&(rhs.elements()[0])+rhs.size(),it);
       }
       ptr= &*begin()+rhs.size();
       return *this;
