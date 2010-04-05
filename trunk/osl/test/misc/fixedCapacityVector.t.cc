@@ -125,12 +125,24 @@ void FixedCapacityVectorTest::testDestruct()
 
 void FixedCapacityVectorTest::testCopy()
 {
-  FixedCapacityVector<int,2> v, v2;
-  v.push_back(100);
-  v.push_back(200);
-  CPPUNIT_ASSERT(! (v == v2));
-  v2 = v;
-  CPPUNIT_ASSERT(v == v2);
+  {
+    FixedCapacityVector<int,2> v, v2;
+    v.push_back(100);
+    v.push_back(200);
+    CPPUNIT_ASSERT(! (v == v2));
+    v2 = v;
+    CPPUNIT_ASSERT(v == v2);
+  }
+  {
+    FixedCapacityVector<int,2> v, v2;
+    v.push_back(100);
+    v.push_back(200);
+    v2.push_back(1);
+    v2.push_back(2);
+    CPPUNIT_ASSERT(! (v == v2));
+    v2 = v;
+    CPPUNIT_ASSERT(v == v2);
+  }
 }
 
 /* ------------------------------------------------------------------------- */
