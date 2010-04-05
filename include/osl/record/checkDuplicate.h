@@ -6,6 +6,7 @@
 #include "osl/hash/hashKey.h"
 #include "osl/stl/vector.h"
 #include "osl/stl/hash_map.h"
+#include "osl/pathEncoding.h"
 
 #include <deque>
 
@@ -18,8 +19,7 @@ namespace osl
      */
     class CheckDuplicate
     {
-      typedef std::deque<osl::vector<osl::Move> > moves_t;
-      typedef hash_map<osl::hash::HashKey, moves_t> keymap_t;
+      typedef hash_map<HashKey, vector<PathEncoding> > keymap_t;
       /** container of moves */
       keymap_t keys;
       /** couter for registing (trials) */
@@ -30,7 +30,7 @@ namespace osl
       size_t duplicated_moves_counter;
 
     public:
-      static osl::hash::HashKey getLastState(const osl::vector<osl::Move>& moves);
+      static std::pair<HashKey,PathEncoding> getLastState(const vector<Move>& moves);
 
       /**
        * Result type of checking duplicates.
@@ -60,7 +60,7 @@ namespace osl
        * different moves; true if the moves are exactly found in this
        * container. 
        */
-      DUPLICATE_RESULT regist(const osl::vector<osl::Move>& moves);
+      DUPLICATE_RESULT regist(const vector<Move>& moves);
       
       /**
        * Output the result
@@ -96,8 +96,8 @@ namespace osl
        * different moves; true if the moves are exactly found in this
        * container. 
        */
-      DUPLICATE_RESULT regist(const osl::hash::HashKey& key, 
-                              const osl::vector<osl::Move>& moves);
+      DUPLICATE_RESULT regist(const HashKey& key, 
+                              const PathEncoding& moves);
     };
 
   } // namespace record
@@ -109,3 +109,4 @@ namespace osl
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; End:

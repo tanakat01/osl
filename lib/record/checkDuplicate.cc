@@ -4,59 +4,49 @@
 #include <boost/format.hpp>
 #include <iostream>
 
-osl::hash::HashKey osl::record::
-CheckDuplicate::getLastState(const osl::vector<osl::Move>& moves)
+std::pair<osl::HashKey,osl::PathEncoding> osl::record::
+CheckDuplicate::getLastState(const vector<Move>& moves)
 {
-  osl::SimpleState state(osl::HIRATE);
-  osl::hash::HashKey hval(state);
-
-  BOOST_FOREACH(const osl::Move& move, moves)
+  SimpleState state(HIRATE);
+  PathEncoding path(BLACK);
+  
+  BOOST_FOREACH(Move move, moves)
   {
-    osl::ApplyMoveOfTurn::doMove(state, move);
-    hval = hval.newHashWithMove(move);
+    ApplyMoveOfTurn::doMove(state, move);
+    path.pushMove(move);
     assert(state.isConsistent(true));
   }
-
-  return hval;
+  return std::make_pair(HashKey(state), path);
 }
 
 osl::record::CheckDuplicate::DUPLICATE_RESULT osl::record::
-CheckDuplicate::regist(const osl::vector<osl::Move>& moves)
+CheckDuplicate::regist(const vector<Move>& moves)
 {
-  const osl::hash::HashKey hval = 
-    osl::record::CheckDuplicate::getLastState(moves);
-  return regist(hval, moves);
+  const std::pair<HashKey, PathEncoding> pair = getLastState(moves);
+  return regist(pair.first, pair.second);
 }
 
 osl::record::CheckDuplicate::DUPLICATE_RESULT osl::record::
-CheckDuplicate::regist(const osl::hash::HashKey& key, 
-                       const osl::vector<osl::Move>& moves)
+CheckDuplicate::regist(const HashKey& key, 
+                       const PathEncoding& moves)
 {
   ++regist_counter;
 
-  keymap_t::iterator rs = keys.find(key);
-  if (rs == keys.end())
+  vector<PathEncoding>& rs = keys[key];
+  if (rs.empty())
   {
     // not found. i.e. a new key
-    moves_t new_value;
-    new_value.push_back(moves);
-    keys.insert(std::make_pair(key, new_value));
+    rs.push_back(moves);
     return NO_DUPLICATE;
   }
   else
   {
-    moves_t& values = rs->second;
-    moves_t::iterator match = values.begin();
-    while (match != values.end())
-    {
-      if (*match++ == moves)
-        break;
-    } // while
-    if (match == values.end())
+    if (std::find(rs.begin(), rs.end(), moves)
+	== rs.end())
     {
       // new moves
       ++duplicated_hash_counter;
-      values.push_back(moves);
+      rs.push_back(moves);
       return HASH_DUPLICATE;
     }
     else
@@ -81,3 +71,4 @@ CheckDuplicate::print(std::ostream& out) const
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; End:
