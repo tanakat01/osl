@@ -46,6 +46,7 @@ namespace osl
       struct List;
       boost::scoped_array<Table> table;
       size_t total_size;
+      size_t growth_limit, gc_threshold;
     public:
       DfpnTable(Player attack);
       DfpnTable();
@@ -53,6 +54,7 @@ namespace osl
       template <Player Attack>
       const DfpnRecord probe(const HashKey& key, PieceStand white) const;
       const DfpnRecord probe(const HashKey& key, PieceStand white) const;
+      size_t estimateNodeCount(const HashKey& key, bool dominance_max=false) const;
       template <Player Attack>
       const DfpnRecord findProofOracle(const HashKey& key, PieceStand white, Move last_move=Move()) const;
       const DfpnRecord findProofOracle(const HashKey& key, PieceStand white, Move last_move=Move()) const;
@@ -72,6 +74,9 @@ namespace osl
 
       void testTable();
       size_t smallTreeGC(size_t threshold=10);
+      void setGrowthLimit(size_t new_limit) { growth_limit = new_limit; }
+      size_t growthLimit() const { return growth_limit; }
+      bool runGC();
     private:
 #ifdef OSL_DFPN_SMP
       typedef osl::misc::LightMutex Mutex;
@@ -95,6 +100,7 @@ namespace osl
       template <Player Attack>
       List *find(const HashKey& key, int subindex);
       template <Player Attack>
+      const List *find(const HashKey& key, int subindex) const;
       const List *find(const HashKey& key, int subindex) const;
     };
     /** 詰探索局面表 -- thread local */

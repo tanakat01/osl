@@ -34,6 +34,7 @@ double total_nodes=0, total_tables=0;
 int limit = 100000;
 bool blocking_verify = true;
 bool debug = false;
+size_t table_growth_limit = 4000000;
 
 template<class DfpnSearch>
 void search(DfpnSearch&, const char *filename);
@@ -50,7 +51,7 @@ int main(int argc, char **argv)
   extern int optind;
 
   char c;
-  while ((c = getopt(argc, argv, "dfl:N:vh")) != EOF)
+  while ((c = getopt(argc, argv, "dfl:N:t:vh")) != EOF)
   {
     switch(c)
     {
@@ -61,6 +62,8 @@ int main(int argc, char **argv)
     case 'l':	limit = atoi(optarg);
       break;
     case 'N':	parallel = atoi(optarg);
+      break;
+    case 't':	table_growth_limit = atoi(optarg);
       break;
 #if 0
     case 'V':	blocking_verify = false;
@@ -250,6 +253,7 @@ void search(DfpnSearch& searcher, const char *filename)
     || state.getKingPosition(state.getTurn()).isPieceStand()
     || ! state.inCheck(state.getTurn());
   DfpnTable table(attack ? state.getTurn() : alt(state.getTurn()));
+  table.setGrowthLimit(table_growth_limit);
   searcher.setTable(&table);
   ProofDisproof result;
   Move best_move;
