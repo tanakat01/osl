@@ -114,6 +114,12 @@ BookPlayer::setRootIgnoreMoves(const container::MoveVector *rim, bool prediction
   searcher->setRootIgnoreMoves(rim, prediction);
 }
 
+bool osl::game_playing::
+BookPlayer::stopSearchNow()
+{
+  return searcher->stopSearchNow();
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
