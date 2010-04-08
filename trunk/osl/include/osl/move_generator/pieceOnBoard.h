@@ -25,6 +25,7 @@ namespace osl
       template<Player P>
       static void generatePieceUnsafe(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
       {
+	assert(state.hasEffectByPiece(p, target));
 	Ptype ptype=p.ptype();
 	Position from=p.position();
 	if(canPromote(ptype)){
@@ -72,6 +73,7 @@ namespace osl
       template<Player P,Ptype T>
       static void generatePiecePtypeUnsafe(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
       {
+	assert(state.hasEffectByPiece(p, target));
 	assert(p.ptype()==T);
 //	Ptype ptype=p.ptype();
 	Position from=p.position();

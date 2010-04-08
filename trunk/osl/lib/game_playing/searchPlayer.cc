@@ -235,7 +235,7 @@ SearchPlayer::addMonitor(const boost::shared_ptr<search::SearchMonitor>& m)
 
 
 void osl::game_playing::
-SearchPlayer::pushMove(Move move)
+SearchPlayer::pushMove(Move /*move*/)
 {
   NonBlockDelete::reset(checkmate_ptr);
   if (speculative_search_allowed)

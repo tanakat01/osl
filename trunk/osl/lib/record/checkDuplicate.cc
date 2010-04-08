@@ -61,11 +61,11 @@ CheckDuplicate::regist(const HashKey& key,
 void osl::record::
 CheckDuplicate::print(std::ostream& out) const
 {
-  std::cout << boost::format("Trials %d, Unique %d, Duplicates Hash %d, Duplicated moves %d\n")
-               % regist_counter 
-               % keys.size() 
-               % duplicated_hash_counter 
-               % duplicated_moves_counter;
+  out << boost::format("Trials %d, Unique %d, Duplicates Hash %d, Duplicated moves %d\n")
+    % regist_counter 
+    % keys.size() 
+    % duplicated_hash_counter 
+    % duplicated_moves_counter;
 }
 
 // ;;; Local Variables:

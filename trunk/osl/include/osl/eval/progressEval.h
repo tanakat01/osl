@@ -182,7 +182,7 @@ namespace osl
       static void setValues(const SimpleState& s, container::PieceValues& o);
 
       int expect(const NumEffectState& state, Move move) const;
-      Move suggestMove(const NumEffectState& state) const 
+      Move suggestMove(const NumEffectState&) const 
       {
 	return Move();
       }

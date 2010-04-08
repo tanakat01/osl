@@ -31,7 +31,7 @@ namespace osl
        * 59 - 51はpinにはならないし，今は U -> DはopenではないとしているのでOK
        */
       static bool isMember(const NumEffectState& state, 
-			   Ptype ptype,Position from,Position to)
+			   Ptype /*ptype*/,Position from,Position to)
       {
 	int num=state.getPieceAt(from).number();
 	assert(Piece::isPieceNum(num));

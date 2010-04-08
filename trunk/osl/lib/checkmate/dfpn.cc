@@ -644,7 +644,7 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord
     }
     // assert(0); // fail when stop_all
   }
-  void testTable(const BoardKey& key) const
+  void testTable(const BoardKey& /*key*/) const
   {
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);

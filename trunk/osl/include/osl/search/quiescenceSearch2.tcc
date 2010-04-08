@@ -192,7 +192,7 @@ namespace osl
     template <bool has_record>
     struct QSearch2Util
     {
-      static bool moreMoves(const QuiescenceRecord *record)
+      static bool moreMoves(const QuiescenceRecord *)
       {
 	return false;
 	// TODO: count number of moves outside of record

@@ -342,7 +342,7 @@ namespace osl
 	}
       }
       template <osl::Player P,class Action>
-      void generateDrop(const NumEffectState& state,Position target,Action& action,int spaceMask,osl::Ptype T,int dirMask,Offset offset)
+      void generateDrop(Position target,Action& action,int spaceMask,osl::Ptype T,int dirMask,Offset offset)
       {
 	if((spaceMask&dirMask)!=0){
 	  Position pos=target-offset;
@@ -350,9 +350,9 @@ namespace osl
 	}
       }
       template <osl::Player P,class Action,Direction Dir>
-      void generateDropDir(const NumEffectState& state,Position target,Action& action,int spaceMask,osl::Ptype T)
+      void generateDropDir(Position target,Action& action,int spaceMask,osl::Ptype T)
       {
-	generateDrop<P,Action>(state,target,action,spaceMask,T,(1<<Dir),DirectionPlayerTraits<Dir,P>::offset());
+	generateDrop<P,Action>(target,action,spaceMask,T,(1<<Dir),DirectionPlayerTraits<Dir,P>::offset());
       }
       template<Player P,class Action,bool mustCareSilver>
       void generateOpenOrCapture(const NumEffectState& state,Position target,Piece p,int num,Action& action)
@@ -800,12 +800,12 @@ namespace osl
 	if(!state.hasPieceOnStand<GOLD>(P)) return;
 	unsigned int gold_mask=spaces&((1<<U)|(1<<UR)|(1<<UL)|(1<<L)|(1<<R)|(1<<D));
 	if(gold_mask==0) return;
-	generateDropDir<P,Action,U>(state,target,action,gold_mask,GOLD);
-	generateDropDir<P,Action,UL>(state,target,action,gold_mask,GOLD);
-	generateDropDir<P,Action,UR>(state,target,action,gold_mask,GOLD);
-	generateDropDir<P,Action,L>(state,target,action,gold_mask,GOLD);
-	generateDropDir<P,Action,R>(state,target,action,gold_mask,GOLD);
-	generateDropDir<P,Action,D>(state,target,action,gold_mask,GOLD);
+	generateDropDir<P,Action,U>(target,action,gold_mask,GOLD);
+	generateDropDir<P,Action,UL>(target,action,gold_mask,GOLD);
+	generateDropDir<P,Action,UR>(target,action,gold_mask,GOLD);
+	generateDropDir<P,Action,L>(target,action,gold_mask,GOLD);
+	generateDropDir<P,Action,R>(target,action,gold_mask,GOLD);
+	generateDropDir<P,Action,D>(target,action,gold_mask,GOLD);
       }
       template<Player P,class Action>
       void generateDropSilver(const NumEffectState& state,Position target,Action& action,int spaces)
@@ -814,11 +814,11 @@ namespace osl
 	unsigned int silver_mask=spaces&((1<<U)|(1<<UR)|(1<<UL)|(1<<DL)|(1<<DR));
 	if(silver_mask ==0) return;
 
-	generateDropDir<P,Action,DL>(state,target,action,silver_mask,SILVER);
-	generateDropDir<P,Action,DR>(state,target,action,silver_mask,SILVER);
-	generateDropDir<P,Action,U>(state,target,action,silver_mask,SILVER);
-	generateDropDir<P,Action,UL>(state,target,action,silver_mask,SILVER);
-	generateDropDir<P,Action,UR>(state,target,action,silver_mask,SILVER);
+	generateDropDir<P,Action,DL>(target,action,silver_mask,SILVER);
+	generateDropDir<P,Action,DR>(target,action,silver_mask,SILVER);
+	generateDropDir<P,Action,U>(target,action,silver_mask,SILVER);
+	generateDropDir<P,Action,UL>(target,action,silver_mask,SILVER);
+	generateDropDir<P,Action,UR>(target,action,silver_mask,SILVER);
       }
       /**
        * allEmpty - shadow attackを生成する場合は，posがemptyでないこともある．
