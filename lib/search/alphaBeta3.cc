@@ -169,7 +169,7 @@ osl::Move osl::search::AlphaBeta3::
 computeBestMoveIteratively(int limit, int /*step*/, int initial_limit, 
 			   size_t /*node_limit*/, 
 			   const TimeAssigned& assign,
-			   MoveWithComment *additional_info)
+			   MoveWithComment */*additional_info*/)
 {
   this->setStartTime(MilliSeconds::now());
   this->setTimeAssign(assign);

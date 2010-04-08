@@ -23,7 +23,7 @@ void * osl::misc::Align16New::operator new[](size_t size)
   return operator new(size);
 }
 
-void osl::misc::Align16New::operator delete(void *ptr, size_t size)
+void osl::misc::Align16New::operator delete(void *ptr, size_t /*size*/)
 {
   char *p = static_cast<char*>(ptr);
   int offset = *(p-1);

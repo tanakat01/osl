@@ -380,7 +380,11 @@ namespace osl
        * P の手番でPの玉に詰めろがかかっているかどうか
        */
       template <Player P>
-      bool isThreatmateState(int node_limit, Move& threatmate_move, bool parallel=false)
+      bool isThreatmateState(int node_limit, Move& threatmate_move, bool 
+#ifdef OSL_DFPN_SMP_SEARCH
+			     parallel
+#endif
+			     =false)
       {
 	search_assert(P == path().turn());
 	current_state.changeTurn();

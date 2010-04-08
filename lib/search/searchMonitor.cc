@@ -7,15 +7,15 @@ osl::search::SearchMonitor::
 {
 }
 
-void osl::search::SearchMonitor::newDepth(int depth)
+void osl::search::SearchMonitor::newDepth(int)
 {
 }
 
-void osl::search::SearchMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last)
+void osl::search::SearchMonitor::showPV(int, size_t, double, int, Move, const Move *, const Move *)
 {
 }
 
-void osl::search::SearchMonitor::rootMove(Move cur)
+void osl::search::SearchMonitor::rootMove(Move)
 {
 }
 
@@ -24,11 +24,11 @@ void osl::search::SearchMonitor::rootFirstMove(Move cur)
   rootMove(cur);
 }
 
-void osl::search::SearchMonitor::timeInfo(size_t node_count, double elapsed)
+void osl::search::SearchMonitor::timeInfo(size_t, double)
 {
 }
 
-void osl::search::SearchMonitor::hashInfo(double ratio)
+void osl::search::SearchMonitor::hashInfo(double)
 {
 }
 

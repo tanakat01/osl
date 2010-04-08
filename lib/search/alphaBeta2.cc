@@ -1289,7 +1289,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   }
 #endif
   if (this->table->isVerbose()) {
-    showPV(std::cerr, result, m, new_stable ? ' ' : '*');
+    showPV(os, result, m, new_stable ? ' ' : '*');
   }
 }
 

@@ -64,10 +64,10 @@ show(std::ostream& os) const
   SCOPED_LOCK(lk,mutex);
   for (size_t i=0; i<data.size(); ++i) {
     if (i)
-      std::cerr << ", ";
-    std::cerr << record::csa::show(data[i].first) << "=>" << record::csa::show(data[i].second.move);
+      os << ", ";
+    os << record::csa::show(data[i].first) << "=>" << record::csa::show(data[i].second.move);
   }
-  std::cerr << std::endl;
+  os << std::endl;
 }
 
 /* ------------------------------------------------------------------------- */

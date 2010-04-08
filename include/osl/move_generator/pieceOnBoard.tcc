@@ -80,7 +80,7 @@ namespace osl
       }
       template <Player P,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
       inline void 
-      generateLong(NumEffectState const& state,Piece p,const Piece *ptr, Position pos,Action& action,Int2Type<false>,Move moveBase,Ptype ptype)
+      generateLong(NumEffectState const&,Piece,const Piece *, Position,Action&,Int2Type<false>,Move,Ptype)
       {
       }
 
@@ -117,13 +117,13 @@ namespace osl
 
       template <Player P,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
     void 
-    generateShort(const Piece *ptr,Position from,Action& action,Int2Type<false>,Move moveBase,Ptype ptype)
+      generateShort(const Piece */*ptr*/,Position /*from*/,Action& /*action*/,Int2Type<false>,Move /*moveBase*/,Ptype /*ptype*/)
     {
     }
 
       template <Player P,Ptype T,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
     void 
-    generateShort(const Piece *ptr,Position from,Action& action,Move moveBase,Ptype ptype)
+      generateShort(const Piece *ptr,Position from,Action& action,Move moveBase,Ptype /*ptype*/)
     {
       generateShort<P,Action,
 	(CanP != CheckPromoteType ? CanP : (DirectionTraits<Dir>::canPromoteTo ? CanPromoteType : NoPromoteType)),
@@ -290,8 +290,8 @@ namespace osl
   inline void
   generatePawn(const NumEffectState& state, Piece p,Action& action,Position from,int dirMask)
   {
+    assert(from == p.position());
     if(!useDirMask || (dirMask&(1<<U))==0){
-      Position from=p.position();
       if(notPromoteCapture && (P==BLACK ? from.yLe<4>() : from.yGe<6>())) return;
       const Offset offset=DirectionPlayerTraits<U,P>::offset();
       Position to=from+offset;

@@ -53,8 +53,8 @@ Analyzer::isCheckmate(NumEffectState& state, Move& best_move, bool attack, size_
 
 void osl::annotate::
 CheckmateAnalyzer::match(AnalysesResult& shared,
-			 const NumEffectState& src, const vector<Move>& moves,
-			 int last_move)
+			 const NumEffectState& src, const vector<Move>& /*moves*/,
+			 int /*last_move*/)
 {
   if (! src.inCheck()) 
   {
@@ -68,8 +68,8 @@ CheckmateAnalyzer::match(AnalysesResult& shared,
 
 void osl::annotate::
 CheckmateWin::match(AnalysesResult& shared,
-		    const NumEffectState& src, const vector<Move>& moves,
-		    int last_move)
+		    const NumEffectState& src, const vector<Move>& /*moves*/,
+		    int /*last_move*/)
 {
   if (src.inCheck()) 
   {
@@ -245,7 +245,7 @@ ThreatmateIfMorePieces::suitable(const NumEffectState& state, Piece p)
 
 void osl::annotate::
 ThreatmateIfMorePieces::match(AnalysesResult& shared,
-			      const NumEffectState& src, const vector<Move>& history,
+			      const NumEffectState& src, const vector<Move>& /*history*/,
 			      int last_move)
 {
   if (last_move < 0)
