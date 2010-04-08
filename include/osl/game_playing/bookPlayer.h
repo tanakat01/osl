@@ -38,9 +38,11 @@ namespace osl
 					int byoyomi);
       const MoveWithComment selectBestMoveInTime(const GameState&, const search::TimeAssigned&);
 
-      void allowSpeculativeSearch(bool value);
       bool bookAvailable() const;
 
+      // delegations ...
+      void allowSpeculativeSearch(bool value);
+      virtual bool stopSearchNow();
       /** 注意: 定跡に関しては指定は無効 */
       void setRootIgnoreMoves(const container::MoveVector *rim, bool prediction);
     private:
