@@ -1131,8 +1131,7 @@ void osl::eval::ml::NonPawnAttackedKingRelative::setUp(
 
 template <int Sign>
 void osl::eval::ml::
-NonPawnAttacked::adjust(int black, int white,
-			int black_turn_king_attack,
+NonPawnAttacked::adjust(int black_turn_king_attack,
 			int black_turn_king_defense,
 			int white_turn_king_attack,
 			int white_turn_king_defense,
@@ -1168,8 +1167,6 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
   while (black_with_support.any())
   {
     const Piece piece = state.getPieceOf(black_with_support.takeOneBit());
-    const int index_black_turn = index(true, true, piece.ptype());
-    const int index_white_turn = index(false, true, piece.ptype());
     const int index_king_black_turn_attack =
       indexK<true>(kings[WHITE], true, true, piece);
     const int index_king_white_turn_attack =
@@ -1178,16 +1175,13 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
       indexK<false>(kings[BLACK], true, true, piece);
     const int index_king_white_turn_defense =
       indexK<false>(kings[BLACK], false, true, piece);
-    adjust<1>(index_black_turn, index_white_turn,
-	      index_king_black_turn_attack, index_king_black_turn_defense,
+    adjust<1>(index_king_black_turn_attack, index_king_black_turn_defense,
 	      index_king_white_turn_attack, index_king_white_turn_defense,
 	      result);
   }
   while (black_without_support.any())
   {
     const Piece piece = state.getPieceOf(black_without_support.takeOneBit());
-    const int index_black_turn = index(true, false, piece.ptype());
-    const int index_white_turn = index(false, false, piece.ptype());
     const int index_king_black_turn_attack =
       indexK<true>(kings[WHITE], true, false, piece);
     const int index_king_white_turn_attack =
@@ -1196,8 +1190,7 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
       indexK<false>(kings[BLACK], true, false, piece);
     const int index_king_white_turn_defense =
       indexK<false>(kings[BLACK], false, false, piece);
-    adjust<1>(index_black_turn, index_white_turn,
-	      index_king_black_turn_attack, index_king_black_turn_defense,
+    adjust<1>(index_king_black_turn_attack, index_king_black_turn_defense,
 	      index_king_white_turn_attack, index_king_white_turn_defense,
 	      result);
   }
@@ -1212,8 +1205,6 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
   while (white_with_support.any())
   {
     const Piece piece = state.getPieceOf(white_with_support.takeOneBit());
-    const int index_black_turn = index(false, true, piece.ptype());
-    const int index_white_turn = index(true, true, piece.ptype());
     const int index_king_black_turn_attack =
       indexK<true>(kings[BLACK], false, true, piece);
     const int index_king_white_turn_attack =
@@ -1222,16 +1213,13 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
       indexK<false>(kings[WHITE], false, true, piece);
     const int index_king_white_turn_defense =
       indexK<false>(kings[WHITE], true, true, piece);
-    adjust<-1>(index_black_turn, index_white_turn,
-	      index_king_black_turn_attack, index_king_black_turn_defense,
-	      index_king_white_turn_attack, index_king_white_turn_defense,
-	      result);
+    adjust<-1>(index_king_black_turn_attack, index_king_black_turn_defense,
+	       index_king_white_turn_attack, index_king_white_turn_defense,
+	       result);
   }
   while (white_without_support.any())
   {
     const Piece piece = state.getPieceOf(white_without_support.takeOneBit());
-    const int index_black_turn = index(false, false, piece.ptype());
-    const int index_white_turn = index(true, false, piece.ptype());
     const int index_king_black_turn_attack =
       indexK<true>(kings[BLACK], false, false, piece);
     const int index_king_white_turn_attack =
@@ -1240,10 +1228,9 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
       indexK<false>(kings[WHITE], false, false, piece);
     const int index_king_white_turn_defense =
       indexK<false>(kings[WHITE], true, false, piece);
-    adjust<-1>(index_black_turn, index_white_turn,
-	      index_king_black_turn_attack, index_king_black_turn_defense,
-	      index_king_white_turn_attack, index_king_white_turn_defense,
-	      result);
+    adjust<-1>(index_king_black_turn_attack, index_king_black_turn_defense,
+	       index_king_white_turn_attack, index_king_white_turn_defense,
+	       result);
   }
 }
 
@@ -1288,10 +1275,6 @@ NonPawnAttacked::evalWithUpdateBang(
     if (effected_mask[alt(P)].test(p.number()))
     {
       const bool has_support = effected_mask[P].test(p.number());
-      const int index_black_turn = index(BLACK == P,
-					 has_support, moved.oldPtype());
-      const int index_white_turn = index(WHITE == P,
-					 has_support, moved.oldPtype());
       const int index_king_black_turn_attack =
 	indexK<true>(kings[alt(P)], BLACK == P,
 		     has_support, moved.from(), P, moved.oldPtype());
@@ -1305,13 +1288,11 @@ NonPawnAttacked::evalWithUpdateBang(
 	indexK<false>(kings[P], WHITE == P,
 		      has_support, moved.from(), P, moved.oldPtype());
       if (P == BLACK)
-	adjust<-1>(index_black_turn, index_white_turn,
-		   index_king_black_turn_attack, index_king_black_turn_defense,
+	adjust<-1>(index_king_black_turn_attack, index_king_black_turn_defense,
 		   index_king_white_turn_attack, index_king_white_turn_defense,
 		   result);
       else
-	adjust<1>(index_black_turn, index_white_turn,
-		  index_king_black_turn_attack, index_king_black_turn_defense,
+	adjust<1>(index_king_black_turn_attack, index_king_black_turn_defense,
 		  index_king_white_turn_attack, index_king_white_turn_defense,
 		  result);
     }
@@ -1319,10 +1300,6 @@ NonPawnAttacked::evalWithUpdateBang(
   if (new_mask[alt(P)].test(p.number()))
   {
     const bool has_support = new_mask[P].test(p.number());
-    const int index_black_turn = index(BLACK == P,
-				       has_support, p.ptype());
-    const int index_white_turn = index(WHITE == P,
-				       has_support, p.ptype());
     const int index_king_black_turn_attack =
       indexK<true>(kings[alt(P)], BLACK == P,
 		   has_support, p);
@@ -1336,13 +1313,11 @@ NonPawnAttacked::evalWithUpdateBang(
       indexK<false>(kings[P], WHITE == P,
 		    has_support, p);
     if (P == BLACK)
-      adjust<1>(index_black_turn, index_white_turn,
-		index_king_black_turn_attack, index_king_black_turn_defense,
+      adjust<1>(index_king_black_turn_attack, index_king_black_turn_defense,
 		index_king_white_turn_attack, index_king_white_turn_defense,
 		result);
     else
-      adjust<-1>(index_black_turn, index_white_turn,
-		 index_king_black_turn_attack, index_king_black_turn_defense,
+      adjust<-1>(index_king_black_turn_attack, index_king_black_turn_defense,
 		 index_king_white_turn_attack, index_king_white_turn_defense,
 		 result);
   }
@@ -1354,10 +1329,6 @@ NonPawnAttacked::evalWithUpdateBang(
       (~state.getOnBoardMask(WHITE));
     
     const bool has_support = effected_mask[alt(P)].test(captured_mask.takeOneBit());
-    const int index_black_turn =
-      index(WHITE == P, has_support, captured);
-    const int index_white_turn =
-      index(BLACK == P, has_support, captured);
     const int index_king_black_turn_attack =
       indexK<true>(kings[P], WHITE == P,
 		   has_support, moved.to(), alt(P), captured);
@@ -1371,13 +1342,11 @@ NonPawnAttacked::evalWithUpdateBang(
       indexK<false>(kings[alt(P)], BLACK == P,
 		    has_support, moved.to(), alt(P), captured);
     if (P == BLACK)
-      adjust<1>(index_black_turn, index_white_turn,
-		index_king_black_turn_attack, index_king_black_turn_defense,
+      adjust<1>(index_king_black_turn_attack, index_king_black_turn_defense,
 		index_king_white_turn_attack, index_king_white_turn_defense,
 		result);
     else
-      adjust<-1>(index_black_turn, index_white_turn,
-		 index_king_black_turn_attack, index_king_black_turn_defense,
+      adjust<-1>(index_king_black_turn_attack, index_king_black_turn_defense,
 		 index_king_white_turn_attack, index_king_white_turn_defense,
 		 result);
   }

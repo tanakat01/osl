@@ -32,7 +32,7 @@ namespace osl
 	static void eval(const NumEffectState&, MultiInt& out);
       private:
 	static int indexX(Position rook, bool promoted,
-			  int count, bool vertical)
+			  int /* count BUG!!! */, bool vertical)
 	{
 	  const int x = (rook.x() > 5 ?
 			 10 - rook.x() : rook.x());
@@ -41,7 +41,7 @@ namespace osl
 	}
 	template <int Sign>
 	static int indexY(Position rook, bool promoted,
-			  int count, bool vertical)
+			  int /* count BUG!!! */, bool vertical)
 	{
 	  const int y = (Sign > 0 ? rook.y() : 10 - rook.y());
 	  return y - 1 + 9 * ((promoted ? 1 : 0) +

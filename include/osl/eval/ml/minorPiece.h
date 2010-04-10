@@ -663,7 +663,8 @@ namespace osl
 	      (uur.isOnBoard() && state.getPieceAt(uur).isEmpty() &&
 	       !state.hasEffectBy(gold.owner(), uur)))
 	  {
-	    const Position king = state.getKingPosition(gold.owner());
+	    assert(state.getKingPosition(gold.owner()) == kings[gold.owner()]);
+	    const Position king = kings[gold.owner()];
 	    const int x_diff = std::abs(king.x() - gold.position().x());
 	    const int y_diff = (gold.owner() == BLACK ?
 				gold.position().y() - king.y() :
@@ -925,11 +926,10 @@ namespace osl
 	  const CArray<PieceMask, 2> &effected_mask,
 	  MultiIntPair &last_value_and_out);
 	template <int Sign>
-	static void adjust(int black, int white,
-			int black_turn_king_attack,
-			int black_turn_king_defense,
-			int white_turn_king_attack,
-			int white_turn_king_defense,
+	static void adjust(int black_turn_king_attack,
+			   int black_turn_king_defense,
+			   int white_turn_king_attack,
+			   int white_turn_king_defense,
 			   MultiIntPair &result);
       private:
 	static int index(bool same_turn, bool has_support, Ptype ptype)
@@ -976,10 +976,6 @@ namespace osl
 	    const Piece piece = state.getPieceOf(black_old.takeOneBit());
 	    const bool has_support =
 	      new_mask[Attacked].test(piece.number());
-	    const int index_black_turn =
-	      index(Attacked == BLACK, has_support, piece.ptype());
-	    const int index_white_turn =
-	      index(Attacked == WHITE, has_support, piece.ptype());
 	    const int index_king_black_turn_attack =
 	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, has_support, piece);
 	    const int index_king_white_turn_attack =
@@ -989,7 +985,6 @@ namespace osl
 	    const int index_king_white_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == WHITE, has_support, piece);
 	    adjust<Attacked == BLACK ? 1 : -1>(
-	      index_black_turn, index_white_turn,
 	      index_king_black_turn_attack, index_king_black_turn_defense,
 	      index_king_white_turn_attack, index_king_white_turn_defense,
 	      result);
@@ -1003,10 +998,6 @@ namespace osl
 	    const Piece piece = state.getPieceOf(black_new.takeOneBit());
 	    const bool has_support =
 	      effected_mask[PlayerTraits<Attacked>::index].test(piece.number());
-	    const int index_black_turn =
-	      index(Attacked == BLACK, has_support, piece.ptype());
-	    const int index_white_turn =
-	      index(Attacked == WHITE, has_support, piece.ptype());
 	    const int index_king_black_turn_attack =
 	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, has_support, piece);
 	    const int index_king_white_turn_attack =
@@ -1016,7 +1007,6 @@ namespace osl
 	    const int index_king_white_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == WHITE, has_support, piece);
 	    adjust<Attacked == BLACK ? -1 : 1>(
-	      index_black_turn, index_white_turn,
 	      index_king_black_turn_attack, index_king_black_turn_defense,
 	      index_king_white_turn_attack, index_king_white_turn_defense,
 	      result);
@@ -1028,10 +1018,6 @@ namespace osl
 	  while (black_self_old.any())
 	  {
 	    const Piece piece = state.getPieceOf(black_self_old.takeOneBit());
-	    const int index_black_turn =
-	      index(Attacked == BLACK, false, piece.ptype());
-	    const int index_white_turn =
-	      index(Attacked == WHITE, false, piece.ptype());
 	    const int index_king_black_turn_attack =
 	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, false, piece);
 	    const int index_king_white_turn_attack =
@@ -1040,10 +1026,6 @@ namespace osl
 	      indexK<false>(kings[Attacked], Attacked == BLACK, false, piece);
 	    const int index_king_white_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == WHITE, false, piece);
-	    const int index_black_turn_old =
-	      index(Attacked == BLACK, true, piece.ptype());
-	    const int index_white_turn_old =
-	      index(Attacked == WHITE, true, piece.ptype());
 	    const int index_king_black_turn_attack_old =
 	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, true, piece);
 	    const int index_king_white_turn_attack_old =
@@ -1053,12 +1035,10 @@ namespace osl
 	    const int index_king_white_turn_defense_old =
 	      indexK<false>(kings[Attacked], Attacked == WHITE, true, piece);
 	    adjust<Attacked == BLACK ? -1 : 1>(
-	      index_black_turn_old, index_white_turn_old,
 	      index_king_black_turn_attack_old, index_king_black_turn_defense_old,
 	      index_king_white_turn_attack_old, index_king_white_turn_defense_old,
 	      result);
 	    adjust<Attacked == BLACK ? 1 : -1>(
-	      index_black_turn, index_white_turn,
 	      index_king_black_turn_attack, index_king_black_turn_defense,
 	      index_king_white_turn_attack, index_king_white_turn_defense,
 	      result);
@@ -1070,10 +1050,6 @@ namespace osl
 	  while (black_self_new.any())
 	  {
 	    const Piece piece = state.getPieceOf(black_self_new.takeOneBit());
-	    const int index_black_turn =
-	      index(Attacked == BLACK, true, piece.ptype());
-	    const int index_white_turn =
-	      index(Attacked == WHITE, true, piece.ptype());
 	    const int index_king_black_turn_attack =
 	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, true, piece);
 	    const int index_king_white_turn_attack =
@@ -1082,10 +1058,6 @@ namespace osl
 	      indexK<false>(kings[Attacked], Attacked == BLACK, true, piece);
 	    const int index_king_white_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == WHITE, true, piece);
-	    const int index_black_turn_old =
-	      index(Attacked == BLACK, false, piece.ptype());
-	    const int index_white_turn_old =
-	      index(Attacked == WHITE, false, piece.ptype());
 	    const int index_king_black_turn_attack_old =
 	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, false, piece);
 	    const int index_king_white_turn_attack_old =
@@ -1096,12 +1068,10 @@ namespace osl
 	      indexK<false>(kings[Attacked], Attacked == WHITE, false, piece);
 
 	    adjust<Attacked == BLACK ? -1 : 1>(
-	      index_black_turn_old, index_white_turn_old,
 	      index_king_black_turn_attack_old, index_king_black_turn_defense_old,
 	      index_king_white_turn_attack_old, index_king_white_turn_defense_old,
 	      result);
 	    adjust<Attacked == BLACK ? 1 : -1>(
-	      index_black_turn, index_white_turn,
 	      index_king_black_turn_attack, index_king_black_turn_defense,
 	      index_king_white_turn_attack, index_king_white_turn_defense,
 	      result);

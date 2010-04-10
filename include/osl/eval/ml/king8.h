@@ -294,8 +294,7 @@ namespace osl
 	static void setUp(const Weights &weights);
       private:
 	template <int Sign>
-	static void adjust(int index, int index_y,
-			   MultiInt &result)
+	static void adjust(int index_y, MultiInt &result)
 	{
 	  if(Sign>0)
 	    result += y_table[index_y];

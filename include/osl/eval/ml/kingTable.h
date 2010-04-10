@@ -331,7 +331,7 @@ namespace osl
       public:
 	static void setUp(const Weights &weights);
 	static MultiInt eval(
-	  const NumEffectState &state,
+	  const NumEffectState &,
 	  int black_attack_effect, int black_attack_piece,
 	  int white_attack_effect, int white_attack_piece,
 	  int black_stand_count, int white_stand_count)
@@ -598,8 +598,8 @@ namespace osl
 	template <Player Defense>
 	static void index(const NumEffectState &state, 
 			  Position target,
-			  int &index_x, int &index_y, int &index_xy,
-			  int rel_x, int rel_y, int king_x, int king_y, int x_diff
+			  int &index_xy,
+			  int rel_y, int king_x, int king_y, int x_diff
 	  );
 	template <osl::Player Defense>
 	static void evalOne(const NumEffectState &state,
