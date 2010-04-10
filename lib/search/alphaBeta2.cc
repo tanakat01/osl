@@ -1659,7 +1659,8 @@ computeBestMoveIteratively(int limit, const int step,
   }
   if (this->table->isVerbose())
     std::cerr << " time assign/max " << this->timeAssigned().standard.toSeconds()
-	      << "/" << this->timeAssigned().max.toSeconds() << "\n";
+	      << "/" << this->timeAssigned().max.toSeconds()
+	      << " multipv " << this->multi_pv << "\n";
   initial_limit = std::min(initial_limit, limit);
   
   this->recorder.resetNodeCount();
