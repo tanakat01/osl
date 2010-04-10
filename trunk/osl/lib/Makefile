@@ -25,6 +25,7 @@ CXXOPTFLAGS += -fomit-frame-pointer
 endif
 else
 OTHERFLAGS = $(DEBUGFLAGS)
+WARNING_FLAGS += -Wunused-parameter
 endif
 endif
 OTHERFLAGS += -pipe $(CPUOPTION)

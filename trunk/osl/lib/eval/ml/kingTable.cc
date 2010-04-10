@@ -963,8 +963,8 @@ osl::eval::ml::King25EffectEachBoth::effectStateIndex3(
 template <osl::Player Defense>
 void osl::eval::ml::King25EffectEachBoth::index(
   const NumEffectState &state, 
-  Position target, int &index_x, int &index_y, int &index_xy,
-  int rel_x, int rel_y, int king_x, int king_y, int x_diff)
+  Position target, int &index_xy,
+  int rel_y, int king_x, int king_y, int x_diff)
 {
   const Piece piece = state.getPieceAt(target);
   // piece_owner: 0 - empty, 1 - defense, 2 - attack
@@ -1005,7 +1005,7 @@ void osl::eval::ml::King25EffectEachBoth::evalOne(
     for (int dx = min_dx; dx <= max_dx; ++dx)
       {
 	// [0, 2]
-	const int rel_x = std::abs(dx);
+	// const int rel_x = std::abs(dx);
 	// [-2, 2]
 	int x_diff = dx;
 	for (int dy = min_dy; dy <= max_dy; ++dy)
@@ -1013,9 +1013,9 @@ void osl::eval::ml::King25EffectEachBoth::evalOne(
 	    const Position target(king.x()+dx, king.y()+dy);
 	    // [-2, +2]
 	    const int rel_y = dy * (Defense == BLACK ? 1 : -1);
-	    int index_x, index_y, index_xy;
-	    index<Defense>(state, target, index_x, index_y, index_xy,
-			   rel_x, rel_y,king_x,king_y,x_diff);
+	    int index_xy;
+	    index<Defense>(state, target, index_xy,
+			   rel_y,king_x,king_y,x_diff);
 	    out += xy_table[index_xy];
 	  }
       }
@@ -1024,7 +1024,7 @@ void osl::eval::ml::King25EffectEachBoth::evalOne(
     for (int dx = min_dx; dx <= max_dx; ++dx)
       {
 	// [0, 2]
-	const int rel_x = std::abs(dx);
+	// const int rel_x = std::abs(dx);
 	// [-2, 2]
 	int x_diff = -dx;
 	for (int dy = min_dy; dy <= max_dy; ++dy)
@@ -1032,9 +1032,9 @@ void osl::eval::ml::King25EffectEachBoth::evalOne(
 	    const Position target(king.x()+dx, king.y()+dy);
 	    // [-2, +2]
 	    const int rel_y = dy * (Defense == BLACK ? 1 : -1);
-	    int index_x, index_y, index_xy;
-	    index<Defense>(state, target, index_x, index_y, index_xy,
-			   rel_x, rel_y,king_x,king_y,x_diff);
+	    int index_xy;
+	    index<Defense>(state, target, index_xy,
+			   rel_y,king_x,king_y,x_diff);
 	    out +=  xy_table[index_xy];
 	  }
       }

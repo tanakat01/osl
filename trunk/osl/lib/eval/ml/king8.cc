@@ -971,11 +971,6 @@ KingXBlocked3::eval(const NumEffectState &state)
 			  DirectionTraits<DL>::mask)) == 0) 
   {
     adjust<1>(
-      index<BLACK>(state.getKingPosition<BLACK>(),
-		   true,
-		   (black.liberty() & DirectionTraits<U>::mask) == 0,
-		   (black.liberty() & DirectionTraits<UR>::mask) == 0,
-		   (black.liberty() & DirectionTraits<R>::mask) == 0),
       indexY<BLACK>(state.getKingPosition<BLACK>(),
 		    true,
 		    (black.liberty() & DirectionTraits<U>::mask) == 0,
@@ -988,11 +983,6 @@ KingXBlocked3::eval(const NumEffectState &state)
 			  DirectionTraits<DR>::mask)) == 0)
   {
     adjust<1>(
-      index<BLACK>(state.getKingPosition<BLACK>(),
-		   false,
-		   (black.liberty() & DirectionTraits<U>::mask) == 0,
-		   (black.liberty() & DirectionTraits<UL>::mask) == 0,
-		   (black.liberty() & DirectionTraits<L>::mask) == 0),
       indexY<BLACK>(state.getKingPosition<BLACK>(),
 		    false,
 		    (black.liberty() & DirectionTraits<U>::mask) == 0,
@@ -1006,11 +996,6 @@ KingXBlocked3::eval(const NumEffectState &state)
 			  DirectionTraits<DL>::mask)) == 0)
   {
     adjust<-1>(
-      index<WHITE>(state.getKingPosition<WHITE>(),
-		   true,
-		   (white.liberty() & DirectionTraits<U>::mask) == 0,
-		   (white.liberty() & DirectionTraits<UR>::mask) == 0,
-		   (white.liberty() & DirectionTraits<R>::mask) == 0),
       indexY<WHITE>(state.getKingPosition<WHITE>(),
 		    true,
 		    (white.liberty() & DirectionTraits<U>::mask) == 0,
@@ -1023,11 +1008,6 @@ KingXBlocked3::eval(const NumEffectState &state)
 			  DirectionTraits<DR>::mask)) == 0)
   {
     adjust<-1>(
-      index<WHITE>(state.getKingPosition<WHITE>(),
-		   false,
-		   (white.liberty() & DirectionTraits<U>::mask) == 0,
-		   (white.liberty() & DirectionTraits<UL>::mask) == 0,
-		   (white.liberty() & DirectionTraits<L>::mask) == 0),
       indexY<WHITE>(state.getKingPosition<WHITE>(),
 		    false,
 		    (white.liberty() & DirectionTraits<U>::mask) == 0,
