@@ -16,6 +16,7 @@ class MoveTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCapturePtpeO);
   CPPUNIT_TEST(testIgnoreUnpromote);
   CPPUNIT_TEST(testHasIgnoredUnpromote);
+  CPPUNIT_TEST(testRotate180);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testValid() {
@@ -186,6 +187,18 @@ public:
     CPPUNIT_ASSERT(Move(Position(6,8),Position(6,4),PROOK,PTYPE_EMPTY,true,WHITE).hasIgnoredUnpromote(WHITE));
     CPPUNIT_ASSERT(!Move(Position(6,8),Position(6,4),PROOK,PTYPE_EMPTY,false,WHITE).hasIgnoredUnpromote(WHITE));
     CPPUNIT_ASSERT(!Move(Position(6,7),ROOK,WHITE).hasIgnoredUnpromote(WHITE));
+  }
+  void testRotate180()
+  {
+    const Move m76(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, BLACK);
+    const Move m34(Position(3,3), Position(3,4), PAWN, PTYPE_EMPTY, false, WHITE);
+    CPPUNIT_ASSERT_EQUAL(m76.rotate180(), m34);
+
+    const Move m41(Position(4,1), SILVER, BLACK);
+    const Move m69(Position(6,9), SILVER, WHITE);
+    CPPUNIT_ASSERT_EQUAL(m41.rotate180(), m69);
+
+    CPPUNIT_ASSERT_EQUAL(Move::PASS(BLACK).rotate180(), Move::PASS(WHITE));
   }
 };
 

@@ -24,6 +24,15 @@ bool osl::Move::isValid() const
     && osl::isValid(player());
 }
 
+const osl::Move osl::Move::rotate180() const
+{
+  if (isPass())
+    return Move::PASS(alt(player()));
+  if (! isNormal())
+    return *this;
+  return Move(from().rotate180Safe(), to().rotate180(), ptype(),
+	      capturePtype(), isPromote(), alt(player()));
+}
 
 std::ostream& osl::operator<<(std::ostream& os,const Move move)
 {
