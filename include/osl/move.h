@@ -311,6 +311,7 @@ namespace osl
       if(pl==BLACK) return hasIgnoredUnpromote<BLACK>();
       else return hasIgnoredUnpromote<WHITE>();
     }
+    const Move rotate180() const;
   };
   inline bool operator<(Move lhs, Move rhs)
   {
