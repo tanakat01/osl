@@ -29,7 +29,7 @@ void HashRandomTest::testSetUp()
     for (size_t i=0; i<HashRandom::Length; ++i)
 	var.add(HashRandom::value(i));
     CPPUNIT_ASSERT_DOUBLES_EQUAL(0.0, var.getAverage(), 1);
-    CPPUNIT_ASSERT_DOUBLES_EQUAL(sigma, sqrt(var.variance()), 1);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(sigma, sqrt(var.variance()), 1.2);
 }
 
 // ;;; Local Variables:
