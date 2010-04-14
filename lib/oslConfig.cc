@@ -37,16 +37,17 @@
 const int osl::OslConfig::MaxThreads; // define
 unsigned int osl::OslConfig::eval_random = 0;
 
-static bool verbose = false;
+bool osl::OslConfig::is_verbose = false;
 #ifndef OSL_NCPUS
-static const int default_ncpus = osl::misc::ncores();
+const int osl::OslConfig::default_ncpus = osl::misc::ncores();
 #else
 BOOST_STATIC_ASSERT(OSL_NCPUS <= osl::OslConfig::MaxThreads);
-static const int default_ncpus = OSL_NCPUS;
+const int osl::OslConfig::default_ncpus = OSL_NCPUS;
 #endif
-static int num_cpu = default_ncpus;
-static volatile bool usi_mode = false, usi_mode_silent = false, 
-  use_log_linear_probability = false;
+int osl::OslConfig::num_cpu = default_ncpus;
+volatile bool osl::OslConfig::usi_mode = false, 
+  osl::OslConfig::usi_mode_silent = false, 
+  osl::OslConfig::use_log_linear_probability = false;
 
 namespace
 {
@@ -126,12 +127,12 @@ int osl::OslConfig::numCPUs()
 
 void osl::OslConfig::setVerbose(bool v)
 {
-  ::verbose = v;
+  is_verbose = v;
 }
 
 bool osl::OslConfig::verbose()
 {
-  return ::verbose;
+  return is_verbose;
 }
 
 bool osl::OslConfig::usiMode()

@@ -69,6 +69,11 @@ namespace osl
     static size_t memory_use_limit;
     static const size_t memory_use_limit_system_max;
     static unsigned int eval_random;
+    static bool is_verbose;
+    static const int default_ncpus;
+    static int num_cpu;
+    static volatile bool usi_mode, usi_mode_silent, 
+      use_log_linear_probability;
   };
 
   struct NoMoreMemory : std::runtime_error
