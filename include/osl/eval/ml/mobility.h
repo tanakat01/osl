@@ -32,20 +32,20 @@ namespace osl
 	static void eval(const NumEffectState&, MultiInt& out);
       private:
 	static int indexX(Position rook, bool promoted,
-			  int /* count BUG!!! */, bool vertical)
+			  int count, bool vertical)
 	{
 	  const int x = (rook.x() > 5 ?
 			 10 - rook.x() : rook.x());
 	  return x - 1 + 5 * ((promoted ? 1 : 0) +
-			      2 * (vertical ? 1 : 0));
+			      2 * ((vertical ? 1 : 0) + 2 * count));
 	}
 	template <int Sign>
 	static int indexY(Position rook, bool promoted,
-			  int /* count BUG!!! */, bool vertical)
+			  int count, bool vertical)
 	{
 	  const int y = (Sign > 0 ? rook.y() : 10 - rook.y());
 	  return y - 1 + 9 * ((promoted ? 1 : 0) +
-			      2 * (vertical ? 1 : 0));
+			      2 * ((vertical ? 1 : 0) + 2 * count));
 	}
 	static CArray<MultiInt, 18> rook_vertical_table;
 	static CArray<MultiInt, 18> rook_horizontal_table;
