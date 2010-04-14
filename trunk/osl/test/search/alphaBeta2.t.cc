@@ -73,7 +73,7 @@ void AlphaBeta2Test::testProblems2()
 }
 void AlphaBeta2Test::testProblems3()
 {
-  testProblems(problems3, numProblems3, 800);
+  testProblems(problems3, numProblems3, 1000);
 }
 
 void AlphaBeta2Test::testRootIgnore()
