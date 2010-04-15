@@ -2250,10 +2250,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     this->shared->waitAll();
 #endif      
 #ifndef GPSONE
-  if (this->hasMonitor() && !this->prediction_for_speculative_search) 
+  if (best_value == ValueNone
+      && this->hasMonitor() && !this->prediction_for_speculative_search) 
   {
     const double scale = 200.0/this->eval.captureValue(newPtypeO(alt(P),PAWN));
-    const int value = this->winByCheckmate(alt(P))/2;
+    const int value = this->winByCheckmate(alt(P));
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
       monitor->showPV(limit/200, this->recorder.allNodeCount(),
