@@ -1955,6 +1955,17 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (this->root_ignore_moves
 	&& this->root_ignore_moves->isMember(best_move.getMove()))
       best_move = MoveLogProb();
+#ifndef GPSONE
+    else if (this->hasMonitor() && !this->prediction_for_speculative_search) 
+    {
+      const double scale = 200.0/this->eval.captureValue(newPtypeO(alt(P),PAWN));
+      BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		    this->monitors())
+	monitor->showPV(1, this->recorder.allNodeCount(),
+			this->elapsed(), static_cast<int>(result*scale), 
+			best_move.getMove(), 0, 0);
+    }
+#endif
     return result;
   }
   if (record_in_table) {
@@ -2190,6 +2201,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  assert(! this->isWinValue(alt(P), result));
 	}
       }
+      else if (result == ValueNone)
+	this->setStable(false);
     }
     // other moves
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
@@ -2236,6 +2249,18 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (this->shared)
     this->shared->waitAll();
 #endif      
+#ifndef GPSONE
+  if (this->hasMonitor() && !this->prediction_for_speculative_search) 
+  {
+    const double scale = 200.0/this->eval.captureValue(newPtypeO(alt(P),PAWN));
+    const int value = this->winByCheckmate(alt(P))/2;
+    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		  this->monitors())
+      monitor->showPV(limit/200, this->recorder.allNodeCount(),
+		      this->elapsed(), static_cast<int>(value*scale), 
+		      Move::INVALID(), 0, 0);
+  }
+#endif
   return best_value;
 }
 
