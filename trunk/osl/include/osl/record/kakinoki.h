@@ -1,7 +1,7 @@
 /* kakinoki.h
  */
-#ifndef _KAKINOKI_H
-#define _KAKINOKI_H
+#ifndef OSL_KAKINOKI_H
+#define OSL_KAKINOKI_H
 
 #include "osl/record/record.h"
 #include "osl/state/numEffectState.h"
@@ -60,7 +60,7 @@ namespace osl
   using record::kakinoki::KakinokiIOError;
 }
 
-#endif /* _KAKINOKI_H */
+#endif /* OSL_KAKINOKI_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

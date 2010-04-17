@@ -16,6 +16,7 @@ class UsiTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testParseBoardError);
   CPPUNIT_TEST(testParseError);
   CPPUNIT_TEST(testKingAbsence);
+  CPPUNIT_TEST(testShowPosition);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMove();
@@ -25,6 +26,7 @@ public:
   void testParseBoardError();
   void testParseError();
   void testKingAbsence();
+  void testShowPosition();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(UsiTest);
@@ -161,6 +163,54 @@ void UsiTest::testKingAbsence()
   usi::parse("sfen 3l+R4/1l1g5/2k1n4/1p+p2s3/4+r+B3/1G1s+p4/9/2N2+p3/9 b BGS2NPgs2l13p 1", state);
   usi::parse("sfen 6n2/+PS1+Ps1k2/3s+B1l2/1Lp1G1p1S/3p1n1+R+p/3+p1+nG2/4Pp1G1/6G+r1/5L1N+B b 2Pl7p 1", state);
 #endif
+}
+
+void UsiTest::testShowPosition()
+{
+  {
+    SimpleState state(HIRATE);
+    CPPUNIT_ASSERT_EQUAL(std::string("startpos"), usi::show(state));
+  }
+  {
+    std::string str = "sfen kng5l/ls1S2r2/pppPp2Pp/7+B1/7p1/2Pp2P2/PP3P2P/L2+n5/K1G5L b B2S2N2Pr2gp 1";
+    SimpleState state(CsaString(
+			"P1-OU-KE-KI *  *  *  *  * -KY\n"
+			"P2-KY-GI * +GI *  * -HI *  * \n"
+			"P3-FU-FU-FU+FU-FU *  * +FU-FU\n"
+			"P4 *  *  *  *  *  *  * +UM * \n"
+			"P5 *  *  *  *  *  *  * -FU * \n"
+			"P6 *  * +FU-FU *  * +FU *  * \n"
+			"P7+FU+FU *  *  * +FU *  * +FU\n"
+			"P8+KY *  * -NK *  *  *  *  * \n"
+			"P9+OU * +KI *  *  *  *  * +KY\n"
+			"P+00KA00GI00GI00KE00KE00FU00FU\n"
+			"P-00HI00KI00KI00FU\n"
+			"+").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(str, usi::show(state));
+    SimpleState test;
+    usi::parse(str, test);
+    CPPUNIT_ASSERT_EQUAL(state, test);
+  }
+  {
+    std::string str = "sfen lnsg4l/2k2R+P2/pppp1s2p/9/4p1P2/2P2p+n2/PP1P4P/2KSG1p2/LN1G4L w BG2Prbsnp 1";
+    SimpleState state(CsaString(
+			"P1-KY-KE-GI-KI *  *  *  * -KY\n"
+			"P2 *  * -OU *  * +HI+TO *  * \n"
+			"P3-FU-FU-FU-FU * -GI *  * -FU\n"
+			"P4 *  *  *  *  *  *  *  *  * \n"
+			"P5 *  *  *  * -FU * +FU *  * \n"
+			"P6 *  * +FU *  * -FU-NK *  * \n"
+			"P7+FU+FU * +FU *  *  *  * +FU\n"
+			"P8 *  * +OU+GI+KI * -FU *  * \n"
+			"P9+KY+KE * +KI *  *  *  * +KY\n"
+			"P+00KA00KI00FU00FU\n"
+			"P-00HI00KA00GI00KE00FU\n"
+			"-\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(str, usi::show(state));
+    SimpleState test;
+    usi::parse(str, test);
+    CPPUNIT_ASSERT_EQUAL(state, test);
+  }
 }
 
 /* ------------------------------------------------------------------------- */
