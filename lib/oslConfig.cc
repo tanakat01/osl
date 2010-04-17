@@ -48,6 +48,7 @@ int osl::OslConfig::num_cpu = default_ncpus;
 volatile bool osl::OslConfig::usi_mode = false, 
   osl::OslConfig::usi_mode_silent = false, 
   osl::OslConfig::use_log_linear_probability = false;
+int osl::OslConfig::usi_output_pawn_value = 100;
 
 namespace
 {
