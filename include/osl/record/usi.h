@@ -1,8 +1,9 @@
 /* usi.h
  */
-#ifndef _USI_H
-#define _USI_H
+#ifndef OSL_USI_H
+#define OSL_USI_H
 
+#include "osl/record/record.h"
 #include "osl/move.h"
 #include "osl/stl/vector.h"
 #include <string>
@@ -22,6 +23,9 @@ namespace osl
       PtypeO charToPtypeO(char);
 
       const std::string show(Move);
+      const std::string show(PtypeO);
+      const std::string show(Piece);
+      const std::string show(const state::SimpleState&);
 
       class ParseError : public std::invalid_argument
       {
@@ -44,21 +48,34 @@ namespace osl
 
       /** 
        * URIやFile systemとして使えるように、文字をescape. 
-       * これはGPSによる拡張であり、standardではない.
+       * これはGPSShogiによる拡張であり、standardではない.
        * @str str自体が修正される
        */
       void escape(std::string& str);
       /** 
        * escapeされた文字を元に戻す.
-       * これはGPSによる拡張であり、standardではない.
+       * これはGPSShogiによる拡張であり、standardではない.
        * @str str自体が修正される
        */
       void unescape(std::string& str);
+
+      class UsiFile
+      {
+      private:
+	Record record;
+      public:
+	UsiFile(const std::string& filename);
+	~UsiFile();
+
+	Record const& getRecord() const;
+	const NumEffectState getInitialState() const;
+      };
     }
   } // record
+  using record::usi::UsiFile;
 } // osl
 
-#endif /* _USI_H */
+#endif /* OSL_USI_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

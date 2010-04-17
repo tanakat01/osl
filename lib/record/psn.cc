@@ -26,6 +26,7 @@ show(Ptype ptype)
   case GOLD:	return 'G';
   case BISHOP:	return 'B';
   case ROOK:	return 'R';
+  case KING:	return 'K';
   default:
     assert("unsupported ptype" == 0);
     return '!';

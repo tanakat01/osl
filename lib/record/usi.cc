@@ -4,9 +4,11 @@
 #include "osl/record/psn.h"
 #include "osl/state/simpleState.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/pieceStand.h"
 #include <boost/algorithm/string/replace.hpp>
 #include <boost/foreach.hpp>
 #include <iostream>
+#include <fstream>
 #include <sstream>
 #include <cctype>
 
@@ -20,6 +22,70 @@ show(Move m)
   if (! m.isNormal())
     return "resign";
   return psn::show(m);
+}
+
+const std::string osl::record::usi::
+show(PtypeO ptypeo)
+{
+  if (! isPiece(ptypeo))
+    return "";
+
+  char c = psn::show(unpromote(getPtype(ptypeo)));
+  if (getOwner(ptypeo) == WHITE)
+    c = tolower(c);
+  std::string ret(1,c);
+  if (isPromoted(ptypeo))
+    ret = "+" + ret;
+  return ret;
+}
+
+const std::string osl::record::usi::
+show(Piece p)
+{
+  return show(p.ptypeO());
+}
+
+const std::string osl::record::usi::
+show(const SimpleState& state)
+{
+  std::ostringstream ret;
+  if (state == SimpleState(HIRATE)) {
+    ret << "startpos";
+    return ret.str();
+  }
+  ret << "sfen ";
+  for (int y=1; y<=9; ++y) {
+    int empty_count = 0;
+    for (int x=9; x>=1; --x) {
+      const Piece p = state.getPieceOnBoard(Position(x,y));
+      if (p.isEmpty()) {
+	++empty_count;
+	continue;
+      }
+      if (empty_count) {
+	ret << empty_count;
+	empty_count = 0;
+      }
+      ret << show(p);
+    }
+    if (empty_count)
+      ret << empty_count;
+    if (y < 9) ret << "/";
+  }
+  ret << " " << "bw"[state.getTurn() == WHITE] << " ";
+  for (int z=0; z<2; ++z) {
+    const Player player = indexToPlayer(z);
+    BOOST_FOREACH(Ptype ptype, PieceStand::order) {
+      const int count = state.countPiecesOnStand(player, ptype);
+      if (count == 0)
+	continue;
+      if (count > 1)
+	ret << count;
+      ret << show(newPtypeO(player, ptype));
+    }
+  }
+  ret << " 1";
+  return ret.str();
 }
 
 const osl::Move osl::record::usi::
@@ -97,6 +163,8 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
   std::istringstream is(line);
   std::string word;
   is >> word;
+  if (word == "position")
+    is >> word;
   if (word == "startpos") 
     state.init(HIRATE);
   else {
@@ -159,6 +227,47 @@ unescape(std::string& str)
   boost::algorithm::replace_all(str, "_", "/");
   boost::algorithm::replace_all(str, "@", "+");
   boost::algorithm::replace_all(str, ".", " ");
+}
+
+
+osl::record::usi::
+UsiFile::UsiFile(const std::string& filename)
+{
+  std::ifstream is(filename.c_str());
+  std::string line;
+  if (! std::getline(is, line))
+  {
+    const std::string msg = "UsiFile::UsiFile file cannot read ";
+    std::cerr << msg << filename << "\n";
+    throw usi::ParseError(msg + filename);
+  }
+  SimpleState initial;
+  vector<Move> moves;
+  parse(line, initial, moves);
+  assert(initial.isConsistent());
+  record.setInitialState(initial);
+  record::RecordVisitor visitor;
+  visitor.setRecord(&record);
+  visitor.setState(&initial);
+  BOOST_FOREACH(Move move, moves)
+    visitor.addMoveAndAdvance(move);
+}
+
+osl::record::usi::
+UsiFile::~UsiFile()
+{
+}
+
+const osl::record::Record& osl::record::usi::
+UsiFile::getRecord() const
+{
+  return record;
+}
+
+const osl::NumEffectState osl::record::usi::
+UsiFile::getInitialState() const
+{
+  return NumEffectState(record.getInitialState());
 }
 
 /* ------------------------------------------------------------------------- */
