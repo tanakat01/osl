@@ -1280,7 +1280,8 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   this->setStable(new_stable);
 #ifndef GPSONE
   if (this->hasMonitor() && !this->prediction_for_speculative_search) {
-    const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
+    const double scale = OslConfig::usiOutputPawnValue()*2.0
+      / eval_t::captureValue(newPtypeO(alt(P),PAWN));
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
       monitor->showPV(root_limit/200, this->recorder.allNodeCount(),
@@ -1307,7 +1308,8 @@ addMultiPV(Player P, int result, Move m)
   std::swap(*this->shared_root->last_pv.rbegin(), *(this->shared_root->last_pv.rbegin()+1));
 
   if (this->hasMonitor() && !this->prediction_for_speculative_search) {
-    const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
+    const double scale = OslConfig::usiOutputPawnValue()*2.0
+      / eval_t::captureValue(newPtypeO(alt(P),PAWN));
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
       monitor->showPV(root_limit/200, this->recorder.allNodeCount(),
@@ -1958,7 +1960,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef GPSONE
     else if (this->hasMonitor() && !this->prediction_for_speculative_search) 
     {
-      const double scale = 200.0/this->eval.captureValue(newPtypeO(alt(P),PAWN));
+      const double scale = OslConfig::usiOutputPawnValue()*2.0
+	/ this->eval.captureValue(newPtypeO(alt(P),PAWN));
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
 	monitor->showPV(1, this->recorder.allNodeCount(),
@@ -2253,7 +2256,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (best_value == ValueNone
       && this->hasMonitor() && !this->prediction_for_speculative_search) 
   {
-    const double scale = 200.0/this->eval.captureValue(newPtypeO(alt(P),PAWN));
+    const double scale = OslConfig::usiOutputPawnValue()*2.0
+      / this->eval.captureValue(newPtypeO(alt(P),PAWN));
     const int value = this->winByCheckmate(alt(P));
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())

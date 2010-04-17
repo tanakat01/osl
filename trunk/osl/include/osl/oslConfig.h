@@ -60,6 +60,8 @@ namespace osl
     static bool useLogLinearProbability();
     /** only effective before the first call of useLogLinearProbability() */
     static void enableLogLinearProbability(bool enabled);
+    static void setUsiOutputPawnValue(int new_value) { usi_output_pawn_value = new_value; }
+    static int usiOutputPawnValue() { return usi_output_pawn_value; }
   private:
     static const std::string makeHome();
     static const std::string makeTest();
@@ -74,6 +76,7 @@ namespace osl
     static int num_cpu;
     static volatile bool usi_mode, usi_mode_silent, 
       use_log_linear_probability;
+    static int usi_output_pawn_value;
   };
 
   struct NoMoreMemory : std::runtime_error
