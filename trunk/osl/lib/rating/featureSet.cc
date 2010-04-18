@@ -390,6 +390,39 @@ namespace osl
 #endif
 
 void osl::rating::
+FeatureSet::normalize(const RatedMoveVector& score,
+		      MoveLogProbVector& out)
+{
+  static const double scale = 100.0 / log(0.5);
+  static const double scale_exp = 1.0/400.0*log(10.0);
+  double sum = 0.0;
+  FixedCapacityVector<double, Move::MaxUniqMoves> expscores;
+  BOOST_FOREACH(RatedMove m, score) {
+    double e = exp(m.rating()*scale_exp);
+    expscores.push_back(e);
+    sum += e;
+  }
+  for (size_t i=0; i<score.size(); ++i) {
+    double p = expscores[i]/sum;
+    if (std::isnan(p) || p <= 1.0/(1<<12)) p = 1.0/(1<<12);
+    int log_prob = std::max(10,(int)floor(log(p)*scale));
+    assert(log_prob >= 0);
+    out.push_back(MoveLogProb(score[i].move(), log_prob));
+  }
+}
+
+void osl::rating::
+FeatureSet::generateLogProbNormalized(const NumEffectState& state, const RatingEnv& env,
+				      int limit, MoveLogProbVector& out, bool in_pv_or_all) const
+{
+  RatedMoveVector score;
+  generateRating(state, env, limit, score, in_pv_or_all);
+  if (score.empty())
+    return;
+  normalize(score, out);
+}
+
+void osl::rating::
 FeatureSet::generateLogProb(const NumEffectState& state, const RatingEnv& env,
 			    int limit, MoveLogProbVector& out, bool in_pv_or_all) const
 {
@@ -401,22 +434,7 @@ FeatureSet::generateLogProb(const NumEffectState& state, const RatingEnv& env,
     return;
 
   if (use_log_linear_probability) {
-    static const double scale = 100.0 / log(0.5);
-    static const double scale_exp = 1.0/400.0*log(10.0);
-    double sum = 0.0;
-    FixedCapacityVector<double, Move::MaxUniqMoves> expscores;
-    BOOST_FOREACH(RatedMove m, score) {
-      double e = exp(m.rating()*scale_exp);
-      expscores.push_back(e);
-      sum += e;
-    }
-    for (size_t i=0; i<score.size(); ++i) {
-      double p = expscores[i]/sum;
-      if (std::isnan(p) || p <= 1.0/(1<<12)) p = 1.0/(1<<12);
-      int log_prob = std::max(10,(int)floor(log(p)*scale));
-      assert(log_prob >= 0);
-      out.push_back(MoveLogProb(score[i].move(), log_prob));
-    }
+    normalize(score, out);
     return;
   }
 
@@ -824,4 +842,5 @@ CaptureSet::CaptureSet(bool allow_load_failure)
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

@@ -1,7 +1,7 @@
 /* featureSet.h
  */
-#ifndef _FEATURESET_H
-#define _FEATURESET_H
+#ifndef OSL_FEATURESET_H
+#define OSL_FEATURESET_H
 
 #include "osl/rating/range.h"
 #include "osl/rating/ratedMoveVector.h"
@@ -70,6 +70,8 @@ namespace osl
 			  int limit, RatedMoveVector& out, bool in_pv_or_all=true) const;
       void generateLogProb(const NumEffectState& state, const RatingEnv& env,
 			   int limit, MoveLogProbVector& out, bool in_pv_or_all=true) const;
+      void generateLogProbNormalized(const NumEffectState& state, const RatingEnv& env,
+				     int limit, MoveLogProbVector& out, bool in_pv_or_all=true) const;
       int logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbSeePlus(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbKingEscape(const NumEffectState& state, const RatingEnv& env, Move) const;
@@ -78,6 +80,8 @@ namespace osl
       void save(const std::string& output_directory, size_t group_id) const;
 
       void showStatistics(std::ostream&) const;
+
+      static void normalize(const RatedMoveVector&, MoveLogProbVector& out);
     protected:
       void add(Feature *f);
       void add(Group *g);
@@ -114,8 +118,9 @@ namespace osl
   }
 }
 
-#endif /* _FEATURESET_H */
+#endif /* OSL_FEATURESET_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:
