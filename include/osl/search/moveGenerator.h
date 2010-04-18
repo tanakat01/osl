@@ -1,7 +1,7 @@
 /* moveGenerator.h
  */
-#ifndef _MOVEGENERATOR_H
-#define _MOVEGENERATOR_H
+#ifndef OSL_MOVEGENERATOR_H
+#define OSL_MOVEGENERATOR_H
 
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchState2.h"
@@ -155,8 +155,9 @@ namespace osl
 }
 
 
-#endif /* _MOVEGENERATOR_H */
+#endif /* OSL_MOVEGENERATOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:
