@@ -23,9 +23,11 @@ namespace osl
 	friend class RookMobilityX;
 	friend class RookMobilityY;
 	friend class RookMobilitySum;
+	friend class RookMobilitySumKingX;
+	friend class RookMobilityXKingX;
       public:
 	template<int Sign>
-	static void adjust(bool promoted,
+	static void adjust(const NumEffectState&, bool promoted,
 			   int vertical, int horizontal,
 			   Position pos, 
 			   MultiInt& value);
@@ -47,11 +49,23 @@ namespace osl
 	  return y - 1 + 9 * ((promoted ? 1 : 0) +
 			      2 * ((vertical ? 1 : 0) + 2 * count));
 	}
+	template <int Sign>
+	static int indexXKingX(Position rook, Position king, int count, bool vertical)
+	{
+	  const Position r = (Sign > 0) ? rook : rook.rotate180();
+	  const Position k = (Sign > 0) ? king : king.rotate180();
+	  const bool flip = r.x() > 5;
+	  const int x = (flip ? 10 - r.x() : r.x());
+	  const int king_x = (flip ? 10 - k.x() : k.x());
+	  return king_x - 1 + 9 * (x - 1 + 5 * ((vertical ? 1 : 0) + 2 * count));
+	}
 	static CArray<MultiInt, 18> rook_vertical_table;
 	static CArray<MultiInt, 18> rook_horizontal_table;
 	static CArray<MultiInt, 34> sum_table;
 	static CArray<MultiInt, 324> x_table;
 	static CArray<MultiInt, 324> y_table;
+	static CArray<MultiInt, 17 * 9> sumkingx_table;
+	static CArray<MultiInt, 9 * 2 * 5 * 9> xkingx_table;
       };
 
       class RookMobility
@@ -77,6 +91,18 @@ namespace osl
       {
       public:
 	enum { ONE_DIM = 324, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class RookMobilitySumKingX
+      {
+      public:
+	enum { ONE_DIM = 17 * 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class RookMobilityXKingX
+      {
+      public:
+	enum { ONE_DIM = 9 * 2 * 5 * 9, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
 

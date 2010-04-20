@@ -296,6 +296,8 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<RookMobilitySum>(is);
   read_count += setUpOne<RookMobilityX>(is);
   read_count += setUpOne<RookMobilityY>(is);
+  read_count += setUpOne<RookMobilitySumKingX>(is);
+  read_count += setUpOne<RookMobilityXKingX>(is);
   read_count += setUpOne<PinPtype>(is);
   read_count += setUpOne<PinPtypeDistance>(is);
   read_count += setUpOne<BishopMobilityEach>(is);
@@ -739,13 +741,9 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   piece_stand_value =
     PieceStand::evalWithUpdate<P>(new_state, last_move,
 				      piece_stand_value);
-  if (new_state.longEffectChanged<ROOK>())
+  if (new_state.longEffectChanged<ROOK>() || last_move.ptype() == KING)
   {
     RookMobilityAll::eval(new_state, rook_mobility);
-    rook_effect = RookEffectBase::eval(new_state);
-  }
-  else if( last_move.ptype() == KING)
-  {
     rook_effect = RookEffectBase::eval(new_state);
   }
   if (new_state.longEffectChanged<BISHOP>())
