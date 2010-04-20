@@ -15,6 +15,10 @@ osl::misc::CArray<MultiInt, 324>
 osl::eval::ml::RookMobilityAll::x_table;
 osl::misc::CArray<MultiInt, 324>
 osl::eval::ml::RookMobilityAll::y_table;
+osl::misc::CArray<MultiInt, 17*9>
+osl::eval::ml::RookMobilityAll::sumkingx_table;
+osl::misc::CArray<MultiInt, 9*2*5*9>
+osl::eval::ml::RookMobilityAll::xkingx_table;
 
 osl::misc::CArray<MultiInt, 36>
 osl::eval::ml::BishopMobilityAll::bishop_table;
@@ -75,15 +79,42 @@ RookMobilityY::setUp(const Weights &weights)
   }
 }
 
+void osl::eval::ml::
+RookMobilityXKingX::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      RookMobilityAll::xkingx_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+void osl::eval::ml::
+RookMobilitySumKingX::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      RookMobilityAll::sumkingx_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
 template <int Sign> inline
 void osl::eval::ml::
-RookMobilityAll::adjust(bool promoted, int vertical, int horizontal,
+RookMobilityAll::adjust(const NumEffectState& state,
+			bool promoted, int vertical, int horizontal,
 			Position position, MultiInt& value)
 {
   int offset=0;
   if(promoted) offset=9;
   if(Sign>0)
   {
+    if (! promoted) {
+      const Position king = state.getKingPosition<BLACK>();
+      value += (xkingx_table[indexXKingX<Sign>(position, king, vertical, true)]
+		+ xkingx_table[indexXKingX<Sign>(position, king, horizontal, false)]
+		+ sumkingx_table[vertical + horizontal + 17*std::abs(king.x()-position.x())]
+	);
+    }
     value+= (rook_vertical_table[vertical+offset]+
 	     rook_horizontal_table[horizontal+offset] +
 	     sum_table[vertical+horizontal+(promoted ? 17 : 0)] +
@@ -93,6 +124,13 @@ RookMobilityAll::adjust(bool promoted, int vertical, int horizontal,
 	     y_table[indexY<Sign>(position, promoted, horizontal, false)]);
   }
   else{ // Sign<0
+    if (! promoted) {
+      const Position king = state.getKingPosition<WHITE>();
+      value -= (xkingx_table[indexXKingX<Sign>(position, king, vertical, true)]
+		+ xkingx_table[indexXKingX<Sign>(position, king, horizontal, false)]
+		+ sumkingx_table[vertical + horizontal + 17*std::abs(king.x()-position.x())]
+	);
+    }
     value-= (rook_vertical_table[vertical+offset]+
 	     rook_horizontal_table[horizontal+offset] +
 	     sum_table[vertical+horizontal+(promoted ? 17 : 0)] +
@@ -119,14 +157,14 @@ RookMobilityAll::eval(const NumEffectState& state, MultiInt& out)
       const int vertical = osl::mobility::RookMobility::countVerticalAll<BLACK>(state,i);
       const int horizontal = osl::mobility::RookMobility::countHorizontalAll<BLACK>(
 	state, i);
-      adjust<1>(rook.isPromoted(), vertical, horizontal, rook.position(), out);
+      adjust<1>(state, rook.isPromoted(), vertical, horizontal, rook.position(), out);
     }
     else
     {
       const int vertical = osl::mobility::RookMobility::countVerticalAll<WHITE>(state,i);
       const int horizontal = osl::mobility::RookMobility::countHorizontalAll<WHITE>(
 	state, i);
-      adjust<-1>(rook.isPromoted(), vertical, horizontal, rook.position(), out);
+      adjust<-1>(state, rook.isPromoted(), vertical, horizontal, rook.position(), out);
     }
   }
 }
