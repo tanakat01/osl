@@ -2518,7 +2518,7 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
   if (node.children[0].proof_disproof.isCheckmateSuccess()) {
     node.setCheckmateAttack(P,0);
     record.node_count += node_count - node_count_org;
-    if (UseTable) {
+    if (UseTable || node_count - node_count_org > 32) {
       record.last_move = node.moved;
       table->store(node.hash_key, record);
     }
