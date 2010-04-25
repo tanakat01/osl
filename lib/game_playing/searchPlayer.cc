@@ -57,7 +57,8 @@ SearchPlayer::SearchPlayer()
 
 osl::game_playing::
 SearchPlayer::SearchPlayer(const SearchPlayer& copy)
-  : ComputerPlayer(copy), config(copy.config),
+  : ComputerPlayer(copy), ComputerPlayerSelectBestMoveInTime(copy),
+    config(copy.config),
     recorder_ptr(new CountRecorder()),
     searching(0), plan_stop(false),
     root_ignore_moves(0), prediction_for_speculative_search(0),
