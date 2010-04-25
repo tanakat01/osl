@@ -34,7 +34,7 @@ int main(int argc, char **argv)
     ("header,h", boost::program_options::value<std::string>(&header)->default_value(""),
      "header for kifu-file")
     ("input-file", boost::program_options::value< std::vector<std::string> >(),
-     "input files in ki2 format (.ki2)")
+     "input files in csa format (.csa)")
     ("help,h", "Show help message");
   boost::program_options::variables_map vm;
   boost::program_options::positional_options_description p;
@@ -81,6 +81,11 @@ void run(const std::string& filename)
     while (std::getline(is, line))
       std::cout << line << "\n";
   }
+  else {
+    std::cout << "# " 
+	      << IconvConvert::convert("EUC-JP", "SHIFT_JIS", record::K_KIFU)
+	      << "\r\n";
+  }
   try {
     CsaFile file(filename.c_str());
     record::Record record = file.getRecord();
@@ -123,7 +128,8 @@ void run(const std::string& filename)
       ApplyMoveOfTurn::doMove(state, moves[i]);	
 
       if (search_info.size() > i && ! search_info[i].moves.empty()) {
-	ss << "*読筋 " << search_info[i].value << " ";
+	ss << IconvConvert::convert("UTF-8", "EUC-JP", "*読筋 ")
+	   << search_info[i].value << " ";
 	NumEffectState copy(state);
 	for (size_t j=0; j<search_info[i].moves.size(); ++j) {
 	  const Move move = search_info[i].moves[j];
