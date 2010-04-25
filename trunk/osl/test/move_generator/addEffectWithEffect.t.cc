@@ -13,6 +13,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
 #include "osl/search/shouldPromoteCut.h"
+#include "osl/checkmate/king8Info.h"
 #include "osl/oslConfig.h"
 
 #include <algorithm>
