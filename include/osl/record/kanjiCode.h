@@ -89,6 +89,7 @@ namespace osl
     const static std::string K_TORYO       = "\xc5\xea\xce\xbb";  // 投了
     const static std::string K_HENKA       = "\xca\xd1\xb2\xbd"; // 変化
     const static std::string K_KISEN       = "\xb4\xfd\xc0\xef"; // 棋戦
+    const static std::string K_KIFU        = "\xb4\xfd\xc9\xe8"; // 棋譜
   } // namespace record
 } // namespace osl
 

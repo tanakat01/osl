@@ -229,7 +229,8 @@ KakinokiFile::isKakinokiFile(const std::string& filename)
   line = misc::sjis2euc(line);
   return line.find("Kifu for Windows") != line.npos
     || line.find("KIFU") != line.npos
-    || line.find(K_SENKEI) == 0;
+    || line.find(K_SENKEI) == 0
+    || (line.find("#") == 0 && line.find(K_KIFU) != line.npos);
 }
 
 // ;;; Local Variables:
