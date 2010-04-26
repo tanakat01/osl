@@ -135,6 +135,8 @@ UsiMonitor::hashInfo(double ratio)
 void osl::search::
 UsiMonitor::rootForcedMove(Move the_move)
 {
+  if (OslConfig::usiModeInSilent())
+    return;
   std::ostream& os = std::cout;
   os << "info string forced move at the root: "
      << record::usi::show(the_move) << "\n";
@@ -144,6 +146,8 @@ UsiMonitor::rootForcedMove(Move the_move)
 void osl::search::
 UsiMonitor::rootLossByCheckmate()
 {
+  if (OslConfig::usiModeInSilent())
+    return;
   std::ostream& os = std::cout;
   os << "info string loss by checkmate\n";
   os << std::flush;

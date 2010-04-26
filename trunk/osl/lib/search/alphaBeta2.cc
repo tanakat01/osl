@@ -2033,9 +2033,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     best_move = moves[0];
 #ifndef GPSONE
-    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
-		  this->monitors())
-      monitor->rootForcedMove(best_move.getMove());
+    if (this->hasMonitor() && !this->prediction_for_speculative_search) {
+      BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		    this->monitors())
+	monitor->rootForcedMove(best_move.getMove());
+    }
 #endif
     return 0;	// XXX
   }
