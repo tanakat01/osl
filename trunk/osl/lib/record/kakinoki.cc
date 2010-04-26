@@ -182,6 +182,9 @@ InputStream::load(Record* rec)
     // skip variations
     if (line.find(K_HENKA) == 0)
       break;
+    if (! line.empty() && line[0] == '#' 
+	&& line.find("separator") != line.npos)
+      break;			// tanase shogi
     
     kakinokiParseLine(rv, line);
   }
