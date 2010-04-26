@@ -37,7 +37,7 @@ namespace osl
 	    const Move move = (s == "%PASS" 
 			       ? Move::PASS(state.getTurn())
 			       : csa::strToMove(s, state));
-	    if (move.isPass() || state.isValidMove(move))
+	    if (move.isPass() || (move.isNormal() && state.isValidMove(move)))
 	    {
 	      info.moves.push_back(move);
 	      ApplyMoveOfTurn::doMove(state, move);
