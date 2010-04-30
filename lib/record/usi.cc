@@ -209,6 +209,8 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
   while (is >> word) {
     Move m = strToMove(word, state_copy);
     moves.push_back(m);
+    if (! m.isNormal() || ! state_copy.isValidMove(m))
+      throw ParseError("invalid move "+word);
     ApplyMoveOfTurn::doMove(state_copy, m);
   }
 } 
