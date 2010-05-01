@@ -62,6 +62,14 @@ namespace osl
     static void enableLogLinearProbability(bool enabled);
     static void setUsiOutputPawnValue(int new_value) { usi_output_pawn_value = new_value; }
     static int usiOutputPawnValue() { return usi_output_pawn_value; }
+    static bool forceRootNullWindow() { return force_root_null_window; }
+    static int rootNullWindow() { return root_null_window; }
+    static void setRootNullWindow(int value) 
+    {
+      root_null_window = value; 
+      force_root_null_window = true;
+    }
+    static void resetRootNullWindow() { force_root_null_window = false; }
   private:
     static const std::string makeHome();
     static const std::string makeTest();
@@ -77,6 +85,8 @@ namespace osl
     static volatile bool usi_mode, usi_mode_silent, 
       use_log_linear_probability;
     static int usi_output_pawn_value;
+    static volatile bool force_root_null_window;
+    static volatile int root_null_window;
   };
 
   struct NoMoreMemory : std::runtime_error

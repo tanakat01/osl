@@ -1645,6 +1645,24 @@ findCheckmateInPV(int verify_node, CArray<bool,2>& king_in_threat)
 }
 
 template <class EvalT>
+int osl::search::AlphaBeta2<EvalT>::
+alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
+{
+  if (OslConfig::forceRootNullWindow()) {
+    const double scale = this->eval.captureValue(newPtypeO(WHITE,PAWN))/2;
+    int a = (int)(OslConfig::rootNullWindow()*scale/OslConfig::usiOutputPawnValue());
+    if (a % 2 == 0) 
+      a += (a > 0) ? 1 : -1;
+    Window root_window(a, a);
+    assert(root_window.isConsistent());
+    return alphaBetaSearchRoot(root_window, best_move, limit);
+  }
+  const Player Turn = this->state().getTurn();
+  Window root_window = this->fullWindow(Turn);
+  return alphaBetaSearchRoot(root_window, best_move, limit);
+}
+
+template <class EvalT>
 osl::Move osl::search::AlphaBeta2<EvalT>::
 computeBestMoveIteratively(int limit, const int step, 
 			   int initial_limit, size_t node_limit,
@@ -1659,10 +1677,15 @@ computeBestMoveIteratively(int limit, const int step,
     char ctime_buf[64];
     std::cerr << "AlphaBeta2 " << ctime_r(&now, ctime_buf);
   }
-  if (this->table->isVerbose())
+  if (this->table->isVerbose()) {
     std::cerr << " time assign/max " << this->timeAssigned().standard.toSeconds()
 	      << "/" << this->timeAssigned().max.toSeconds()
-	      << " multipv " << this->multi_pv << "\n";
+	      << " multipv " << this->multi_pv;
+    if (OslConfig::forceRootNullWindow())
+      std::cerr << " root-null-window "
+		<< (OslConfig::rootNullWindow()*100.0/OslConfig::usiOutputPawnValue());
+    std::cerr << "\n";
+  }
   initial_limit = std::min(initial_limit, limit);
   
   this->recorder.resetNodeCount();
@@ -2157,7 +2180,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   try {
     // first move
     size_t i=0;
-    if (limit >= 1000 && ! moves.empty())
+    if (limit >= 1000 && ! moves.empty() && window == fullWindow(P))
     {
       // try aspiration window if we have sufficient limit
       const int root_alpha =
