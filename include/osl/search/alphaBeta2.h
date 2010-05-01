@@ -54,6 +54,10 @@ namespace osl
 	return eval::notLessThan(BLACK, beta(BLACK), alpha(BLACK));
       }
       bool null() const { return values[0] == values[1]; }
+      bool operator==(const AlphaBeta2Window& r) const
+      {
+	return values == r.values;
+      }
     };
 
     /**
@@ -301,11 +305,7 @@ namespace osl
 	else
 	  return alphaBetaSearchRoot<WHITE>(window, best_move, limit);
       }
-      int alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
-      {
-	Window full_window = this->fullWindow(this->state().getTurn());
-	return alphaBetaSearchRoot(full_window, best_move, limit);
-      }
+      int alphaBetaSearchRoot(MoveLogProb& best_move, int limit);
     
       /**
        * entrance of alpha beta iterative search.
