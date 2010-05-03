@@ -46,7 +46,7 @@ RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc csa-to-kisen.cc kisen-to-csa.cc \
 	      count-win-loss.cc win-rate-openingbook-weight-level.cc \
               all-states2.cc find-states.cc check-ki2.cc \
-	      kakinoki-to-csa.cc csa-to-kifu.cc
+	      kakinoki-to-csa.cc csa-to-kifu.cc 
 MISC_SRCS = showCores.cc showMemory.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
@@ -57,7 +57,7 @@ BOARD_SRCS = random_play.cc legal_moves.cc \
 	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) \
 	$(patsubst %.cc,misc/%.cc,$(MISC_SRCS))
 SEARCH_SRCS = 	dfpnstat.cc fixed-checkmate.cc sort.cc \
-	fixed-checkmate2.cc \
+	fixed-checkmate2.cc find-losing-moves.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	quiescence/quiescence2stat.cc \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \

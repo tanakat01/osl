@@ -1,7 +1,7 @@
 /* gameState.h
  */
-#ifndef _GAMESTATE_H
-#define _GAMESTATE_H
+#ifndef OSL_GAMESTATE_H
+#define OSL_GAMESTATE_H
 
 #include "osl/state/numEffectState.h"
 #include "osl/stl/vector.h"
@@ -18,6 +18,7 @@ namespace osl
   namespace container
   {
     class MoveStack;
+    class MoveVector;
   }
   namespace hash
   {
@@ -60,11 +61,13 @@ namespace osl
       const boost::shared_ptr<GameState> clone() const;
 
       const vector<int>& evalStack() const;
+      void generateNotLosingMoves(container::MoveVector& normal_or_win_or_draw, 
+				  container::MoveVector& loss) const;
     };
   } // namespace game_playing
 } // namespace osl
 
-#endif /* _GAMESTATE_H */
+#endif /* OSL_GAMESTATE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
