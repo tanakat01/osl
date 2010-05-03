@@ -1234,6 +1234,8 @@ Dfpn::tryProofLight(const NumEffectState& state, const HashKey& key,
   return tryProofMain<false>(state, key, path, oracle, oracle_id, best_move, last_move);
 }
 
+static const size_t root_proof_simulation_limit = 999999999;// large enough
+
 template <bool UseTable>
 const osl::checkmate::ProofDisproof 
 osl::checkmate::
@@ -1248,7 +1250,7 @@ Dfpn::tryProofMain(const NumEffectState& state, const HashKey& key,
   
   tree->state = state;
   node_count = tree->depth = 0;
-  node_count_limit = 1000000;	// large enough
+  node_count_limit = root_proof_simulation_limit;
 
   Node& root = tree->node[0];
   root.hash_key = key;
@@ -2431,7 +2433,11 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
   }
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   const size_t node_count_org = node_count++;
-
+  if (node_count_limit == root_proof_simulation_limit
+      && node_count > 100000) {
+    std::cerr << "dfpn proof simulation > 100000 throw " << thread_id << "\n";
+    throw DepthLimitReached();
+  }
   assert(tree->depth + 2 < MaxDepth);
   if (tree->depth + 2 >= MaxDepth) {
     std::cerr << "throw " << thread_id << "\n";
