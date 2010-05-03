@@ -68,8 +68,8 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
       maximum_node_count = std::max(maximum_node_count, node_count);
       maximum_memory_use_ratio = 0.82;
     }
-#ifndef OSL_SMP // GPSONE
-    // BUG: shared->lock_io needed here
+#ifndef GPSONE
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
     {

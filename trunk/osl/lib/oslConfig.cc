@@ -51,6 +51,7 @@ volatile bool osl::OslConfig::usi_mode = false,
   osl::OslConfig::force_root_null_window = false;
 int osl::OslConfig::usi_output_pawn_value = 100; 
 volatile int osl::OslConfig::root_null_window = 0; 
+boost::mutex osl::OslConfig::lock_io;
 
 namespace
 {

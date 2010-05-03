@@ -53,7 +53,7 @@ osl::search::AlphaBeta2Parallel<EvalT>::Worker::operator()()
 {
 #if DEBUG_SMP > 1
   {
-    boost::mutex::scoped_lock lk(shared->lock_io);
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
     std::cerr << "thread " << thread_id << " started\n";
   }
 #endif
@@ -257,7 +257,7 @@ threadWait(int thread_id, int waiting)
 {
 #if DEBUG_SMP > 2
   {
-    boost::mutex::scoped_lock lk(lock_io);
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
     std::cerr << "thread " << thread_id << " ready, waiting " << waiting << "\n";
   }
 #endif
@@ -288,7 +288,7 @@ threadWait(int thread_id, int waiting)
 	--smp_idle;
       }
 #if DEBUG_SMP > 1
-      boost::mutex::scoped_lock lk(lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "thread " << thread_id << " exiting\n";
 #endif
       return;
@@ -313,7 +313,7 @@ threadWait(int thread_id, int waiting)
       }
 #endif
 #if DEBUG_SMP > 3
-      boost::mutex::scoped_lock lk(lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "thread " << thread_id << " go up " 
 		<< waiting << " " << info[job[thread_id]].best_move << "\n";
 #endif
@@ -326,7 +326,7 @@ threadWait(int thread_id, int waiting)
     int my_job = job[thread_id];
 #if DEBUG_SMP > 3
     {
-      boost::mutex::scoped_lock lk(lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "thread " << thread_id << " go to job " << my_job << " waiting " << waiting << "\n";
       if (! tree[my_job]) {
 	std::cerr << "thread " << thread_id << " null job " << my_job << " waiting " << waiting << "\n";
@@ -354,7 +354,7 @@ threadWait(int thread_id, int waiting)
     tree[my_job] = 0;
 #if DEBUG_SMP > 3
     {
-      boost::mutex::scoped_lock lk(lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "thread " << thread_id << " back from job " << my_job << " waiting " << waiting;
       if (waiting >= 0)
 	std::cerr << " rest " << info[waiting].nprocs;
@@ -423,7 +423,7 @@ split(AlphaBeta2Tree<EvalT> *tree, int tree_id, int thread_id, int max_split)
 	continue;
 #if DEBUG_SMP > 3
       {
-	boost::mutex::scoped_lock lk(lock_io);
+	boost::mutex::scoped_lock lk(OslConfig::lock_io);
 	std::cerr << "split " << tree_id << " in " << thread_id << " => " << child_id << " in " << tid << "\n";
       }
 #endif
@@ -496,7 +496,7 @@ AlphaBeta2Parallel<EvalT>::copyToChild(int parent, int thread_id)
   
   if (cid >= last) {    
     if (++warnings < 6) {
-      boost::mutex::scoped_lock lk(lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "WARNING.  optimal SMP block cannot be allocated, thread "
 		<< thread_id << "\n";
     }
@@ -504,7 +504,7 @@ AlphaBeta2Parallel<EvalT>::copyToChild(int parent, int thread_id)
       ;    
     if (cid >= maxb) {
       if (warnings < 6) {
-	boost::mutex::scoped_lock lk(lock_io);
+	boost::mutex::scoped_lock lk(OslConfig::lock_io);
         std::cerr << "ERROR.  no SMP block can be allocated\n";
       }
       return 0;      
@@ -519,7 +519,7 @@ AlphaBeta2Parallel<EvalT>::copyToChild(int parent, int thread_id)
   }
   catch (std::bad_alloc&)
   {
-    boost::mutex::scoped_lock lk(lock_io);
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
     std::cerr << "ERROR.  split failed due to bad_alloc\n";
     return 0;
   }
@@ -652,7 +652,7 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
   const int id = shared->treeId(this);
 #if DEBUG_SMP > 3
   {
-    boost::mutex::scoped_lock lk(shared->lock_io);
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
     std::cerr << "start split root " << id << " turn " << P << " parent " << shared->info[id].parent << "\n";
     history().dump();
   }
@@ -686,7 +686,7 @@ examineMovesRootPar(int tree_id)
        m = shared->nextMove(tree_id).first) {
 #ifndef GPSONE
     if (OslConfig::usiMode()) {
-      boost::mutex::scoped_lock lk(shared->lock_io);      
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);      
       UsiReporter::rootMove(m.getMove());
     }
 #endif
@@ -708,7 +708,7 @@ examineMovesRootPar(int tree_id)
     }
     catch (std::exception& e) {
 #if DEBUG_SMP > 0
-      boost::mutex::scoped_lock lk(shared->lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "caught " << e.what() << " at root " << info->thread_id << "\n";
 #endif
       stop_tree = true;
@@ -716,7 +716,7 @@ examineMovesRootPar(int tree_id)
       break;
     }
     catch (...) {
-      boost::mutex::scoped_lock lk(shared->lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "caught something at root " << info->thread_id << "\n";
       stop_tree = true;
       this->stopNow();
@@ -804,7 +804,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   const int id = shared->treeId(this);
 #if DEBUG_SMP > 3
   {
-    boost::mutex::scoped_lock lk(shared->lock_io);
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
     std::cerr << "start split at " << curLimit() << " " << id << " turn " << P 
 	      << " move " << tried_moves 
 	      << " parent " << shared->info[id].parent << "\n";
@@ -823,7 +823,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   info->last_alpha_update = last_alpha_update;
   if (! shared->split(this, id, info->thread_id, shared->max_thread_group)) {
 #if DEBUG_SMP > 2
-    boost::mutex::scoped_lock lk(shared->lock_io);
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
     std::cerr << "failed split " << id << " turn " << P << "\n";
     for (int i=0; i<shared->max_threads; ++i) {
       std::cerr << "  " << i << " " << shared->job[i] << "\n";
@@ -841,7 +841,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   last_alpha_update = info->last_alpha_update;
 #if DEBUG_SMP > 3
   {
-    boost::mutex::scoped_lock lk(shared->lock_io);
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
     std::cerr << "back from split at " << curLimit() << " " << id << " turn " << P << " parent " << shared->info[id].parent << "\n";
   }
 #endif
@@ -885,7 +885,7 @@ examineMovesOther(int tree_id)
       stop_tree = true;
       this->stopNow();
 #if DEBUG_SMP > 2
-      boost::mutex::scoped_lock lk(shared->lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "caught timeout in tree " << tree_id << " thread " << shared->info[tree_id].thread_id << "\n";
 #endif
       break;
@@ -894,7 +894,7 @@ examineMovesOther(int tree_id)
       stop_tree = true;
       this->stopNow();
 #if DEBUG_SMP > 2
-      boost::mutex::scoped_lock lk(shared->lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "caught memory full in tree " << tree_id << " thread " << shared->info[tree_id].thread_id << "\n";
 #endif
       break;
@@ -902,12 +902,12 @@ examineMovesOther(int tree_id)
     catch (std::exception& e) {
       this->stopNow();
       stop_tree = true;
-      boost::mutex::scoped_lock lk(shared->lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "caught exception at " << tree_id << " " << e.what() << "\n";
       break;
     }
     catch (...) {
-      boost::mutex::scoped_lock lk(shared->lock_io);
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
       std::cerr << "caught unknown exception at " << tree_id << "\n";
       throw;
     }
