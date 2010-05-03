@@ -4,6 +4,7 @@
 #include "osl/game_playing/openingBookTracer.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_generator/legalMoves.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/state/historyState.h"
 #include "osl/hash/hashKeyStack.h"
@@ -11,6 +12,7 @@
 #include "osl/misc/align16New.h"
 #include "osl/repetitionCounter.h"
 #include "osl/sennichite.h"
+#include <boost/foreach.hpp>
 
 struct osl::game_playing::GameState::State
 #if OSL_WORDSIZE == 32
@@ -143,6 +145,28 @@ const osl::vector<int>& osl::game_playing::
 GameState::evalStack() const
 {
   return stack->eval_stack;
+}
+
+void osl::game_playing::
+GameState::generateNotLosingMoves(MoveVector& normal_or_win_or_draw, 
+				  MoveVector& loss) const
+{
+  MoveVector all;
+  LegalMoves::generate(state(), all);
+  BOOST_FOREACH(Move m, all) {
+    if (isIllegal(m) != VALID) {
+      loss.push_back(m);
+      continue;
+    }
+    const Sennichite result
+      = counter().isSennichite(state(), m);
+    if (result.hasWinner()
+	&& result.winner() == alt(state().getTurn())) {
+      loss.push_back(m);
+      continue;
+    } 
+    normal_or_win_or_draw.push_back(m);
+  }
 }
 
 /* ------------------------------------------------------------------------- */
