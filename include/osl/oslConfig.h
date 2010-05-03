@@ -4,6 +4,7 @@
 #define OSL_OSLCONFIG_H
 
 #include "osl/config.h"
+#include <boost/thread/mutex.hpp>
 #include <stdexcept>
 #include <string>
 
@@ -87,6 +88,8 @@ namespace osl
     static int usi_output_pawn_value;
     static volatile bool force_root_null_window;
     static volatile int root_null_window;
+  public:
+    static boost::mutex lock_io;
   };
 
   struct NoMoreMemory : std::runtime_error

@@ -1256,7 +1256,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 #ifdef OSL_SMP
   boost::scoped_ptr<boost::mutex::scoped_lock> lk;
   if (shared)
-    lk.reset(new boost::mutex::scoped_lock(shared->lock_io)); // lock_smp?
+    lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io)); // lock_smp?
 #endif
   this->makePV(m);
   const int last_root_value = shared_root->last_root_value.size() ? shared_root->last_root_value.back() : 0;
@@ -1301,7 +1301,7 @@ addMultiPV(Player P, int result, Move m)
 #ifdef OSL_SMP
   boost::scoped_ptr<boost::mutex::scoped_lock> lk;
   if (shared)
-    lk.reset(new boost::mutex::scoped_lock(shared->lock_io)); // lock_smp?
+    lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io)); // lock_smp?
 #endif
   this->makePV(m);
   this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
@@ -1516,7 +1516,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 #ifdef OSL_SMP
       boost::scoped_ptr<boost::mutex::scoped_lock> lk;
       if (shared)
-	lk.reset(new boost::mutex::scoped_lock(shared->lock_io));
+	lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io));
 #endif
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
@@ -1952,7 +1952,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifdef OSL_SMP
     boost::scoped_ptr<boost::mutex::scoped_lock> lk;
     if (this->shared)
-      lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+      lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io));
 #endif
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
@@ -2002,7 +2002,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifdef OSL_SMP
       boost::scoped_ptr<boost::mutex::scoped_lock> lk;
       if (this->shared)
-	lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+	lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io));
 #endif
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
@@ -2079,7 +2079,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifdef OSL_SMP
       boost::scoped_ptr<boost::mutex::scoped_lock> lk;
       if (this->shared)
-	lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+	lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io));
 #endif
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
@@ -2128,7 +2128,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #  ifdef OSL_SMP
 	boost::scoped_ptr<boost::mutex::scoped_lock> lk;
 	if (this->shared)
-	  lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+	  lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io));
 #  endif
 	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		      this->monitors())
@@ -2223,7 +2223,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #  ifdef OSL_SMP
 	  boost::scoped_ptr<boost::mutex::scoped_lock> lk;
 	  if (this->shared)
-	    lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+	    lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io));
 #  endif
 	  BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 			this->monitors())
@@ -2255,7 +2255,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #  ifdef OSL_SMP
 	boost::scoped_ptr<boost::mutex::scoped_lock> lk;
 	if (this->shared)
-	  lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+	  lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io));
 #  endif
 	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		      this->monitors())

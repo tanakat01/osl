@@ -69,7 +69,7 @@ namespace osl
       /** job the thread waiting for, maybe obsolete */
       CArray<volatile int,OslConfig::MaxThreads> waiting;
       CArray<boost::thread*,OslConfig::MaxThreads> threads;
-      boost::mutex lock_smp, lock_io;
+      boost::mutex lock_smp;
       boost::condition condition_smp;
       volatile int smp_idle;
       volatile bool quit;
