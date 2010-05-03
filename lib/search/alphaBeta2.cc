@@ -1512,9 +1512,16 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 
     const MoveLogProb& m = moves[i];
 #ifndef GPSONE
-    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
-		  this->monitors())
-      monitor->rootMove(m.getMove());
+    {
+#ifdef OSL_SMP
+      boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+      if (shared)
+	lk.reset(new boost::mutex::scoped_lock(shared->lock_io));
+#endif
+      BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		    this->monitors())
+	monitor->rootMove(m.getMove());
+    }
     if (this->multi_pv) {
       int width = this->multi_pv*this->eval.captureValue(newPtypeO(P, PAWN))/200;
       if (width % 2 == 0) 
@@ -1941,9 +1948,16 @@ int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 {
 #ifndef GPSONE
-  BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
-		this->monitors())
-    monitor->newDepth(limit/200);
+  {
+#ifdef OSL_SMP
+    boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+    if (this->shared)
+      lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+#endif
+    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		  this->monitors())
+      monitor->newDepth(limit/200);
+  }
 #endif
   assert(P == this->state().getTurn());
   assert(window.alpha(P) % 2);
@@ -1985,6 +1999,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     {
       const double scale = OslConfig::usiOutputPawnValue()*2.0
 	/ this->eval.captureValue(newPtypeO(alt(P),PAWN));
+#ifdef OSL_SMP
+      boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+      if (this->shared)
+	lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+#endif
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
 	monitor->showPV(1, this->recorder.allNodeCount(),
@@ -2057,6 +2076,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     best_move = moves[0];
 #ifndef GPSONE
     if (this->hasMonitor() && !this->prediction_for_speculative_search) {
+#ifdef OSL_SMP
+      boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+      if (this->shared)
+	lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+#endif
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
 	monitor->rootForcedMove(best_move.getMove());
@@ -2101,6 +2125,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	this->shared_root->last_root_move = Move();
 	this->shared_root->last_root_value_update = this->winByCheckmate(alt(P));
 #ifndef GPSONE
+#  ifdef OSL_SMP
+	boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+	if (this->shared)
+	  lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+#  endif
 	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		      this->monitors())
 	  monitor->rootLossByCheckmate();
@@ -2190,9 +2219,16 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	const Window window_copy = window;
 	window.alpha(P) = root_alpha;
 #ifndef GPSONE
-	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
-		      this->monitors())
-	  monitor->rootFirstMove(moves[0].getMove());
+	{
+#  ifdef OSL_SMP
+	  boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+	  if (this->shared)
+	    lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+#  endif
+	  BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+			this->monitors())
+	    monitor->rootFirstMove(moves[0].getMove());
+	}
 #endif
 	const int result = this->template alphaBetaSearch<P>(moves[0], window, true);
 	if (EvalTraits<P>::betterThan(result, root_alpha))
@@ -2215,9 +2251,16 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
 #ifndef GPSONE
-      BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
-		    this->monitors())
-	monitor->rootMove(m.getMove());
+      {
+#  ifdef OSL_SMP
+	boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+	if (this->shared)
+	  lk.reset(new boost::mutex::scoped_lock(this->shared->lock_io));
+#  endif
+	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		      this->monitors())
+	  monitor->rootMove(m.getMove());
+      }
 #endif
       const int result = this->template alphaBetaSearch<P>(m, window, true);
       if (eval::betterThan(P, result, best_value)) {
