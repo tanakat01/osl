@@ -234,7 +234,7 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
 bool osl::progress::ml::NewProgress::setUp()
 {
   std::string filename = OslConfig::home();
-  filename += "/data/test-progress.txt";
+  filename += "/data/progress.txt";
   return setUp(filename.c_str());  
 }
 
