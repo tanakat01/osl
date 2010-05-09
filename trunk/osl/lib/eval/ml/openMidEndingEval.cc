@@ -335,11 +335,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
 bool osl::eval::ml::OpenMidEndingEval::setUp()
 {
   std::string filename = OslConfig::home();
-#ifdef EVAL_QUAD
-  filename += "/data/test-eval-quad.txt";
-#else
-  filename += "/data/test-eval.txt";
-#endif
+  filename += "/data/eval.txt";
   return setUp(filename.c_str());  
 }
 
