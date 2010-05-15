@@ -2,6 +2,7 @@
 #include "osl/record/kanjiCode.h"
 #include "osl/record/kanjiPrint.h"
 #include "osl/record/ki2IOError.h"
+#include "osl/apply_move/applyMove.h"
 #include "osl/misc/sjis2euc.h"
 #include "osl/ptypeTable.h"
 #include <boost/algorithm/string/trim.hpp>
@@ -308,8 +309,10 @@ ki2::show(const Move *first, const Move *last, const NumEffectState& initial, Mo
     return "";
   NumEffectState state(initial);
   std::string ret = show(*first, state, prev);
-  for (; first+1 != last; ++first)
+  for (; first+1 != last; ++first) {
+    ApplyMoveOfTurn::doMove(state, *first);
     ret += show(*(first+1), state, *first);
+  }
   return ret;
 }
 
