@@ -1,7 +1,7 @@
 /* bitXmask.h
  */
-#ifndef _BITXMASK_H
-#define _BITXMASK_H
+#ifndef OSL_BITXMASK_H
+#define OSL_BITXMASK_H
 
 #include "osl/position.h"
 #include "osl/misc/carray.h"
@@ -49,8 +49,9 @@ namespace osl
   using container::BitXmask;
 } // namespace osl
 
-#endif /* _BITXMASK_H */
+#endif /* OSL_BITXMASK_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

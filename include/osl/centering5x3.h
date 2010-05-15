@@ -1,7 +1,7 @@
 /* centering5x3.h
  */
-#ifndef _CENTERING5X3_H
-#define _CENTERING5X3_H
+#ifndef OSL_CENTERING5X3_H
+#define OSL_CENTERING5X3_H
 
 #include "osl/position.h"
 #include "osl/misc/carray.h"
@@ -28,8 +28,9 @@ namespace osl
 
 } // namespace osl
 
-#endif /* _CENTERING5X3_H */
+#endif /* OSL_CENTERING5X3_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

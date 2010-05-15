@@ -546,4 +546,5 @@ selectBestMoveCleanUp()
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

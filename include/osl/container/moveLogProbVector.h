@@ -1,5 +1,5 @@
-#ifndef _MOVE_LOG_PROB_VECTOR_H
-#define _MOVE_LOG_PROB_VECTOR_H
+#ifndef OSL_MOVE_LOG_PROB_VECTOR_H
+#define OSL_MOVE_LOG_PROB_VECTOR_H
 #include "osl/moveLogProb.h"
 
 #include "osl/misc/fixedCapacityVector.h"
@@ -38,8 +38,9 @@ namespace osl
   } // namespace container
   using container::MoveLogProbVector;
 } // namespace osl
-#endif // _MOVE_LOG_PROB_VECTOR_H
+#endif // OSL_MOVE_LOG_PROB_VECTOR_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

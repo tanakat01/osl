@@ -1,7 +1,7 @@
 /* directionTraits.h
  */
-#ifndef _DIRECTIONTRAITS_H
-#define _DIRECTIONTRAITS_H
+#ifndef OSL_DIRECTIONTRAITS_H
+#define OSL_DIRECTIONTRAITS_H
 
 #include "osl/direction.h"
 #include "osl/offset.h"
@@ -265,8 +265,9 @@ namespace osl
   
 } // namespace osl
 
-#endif /* _DIRECTIONTRAITS_H */
+#endif /* OSL_DIRECTIONTRAITS_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

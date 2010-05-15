@@ -144,4 +144,5 @@ std::ostream& osl::progress::operator<<(std::ostream& os, PtypeProgress prog)
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

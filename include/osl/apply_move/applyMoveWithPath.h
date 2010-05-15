@@ -1,7 +1,7 @@
 /* applyMoveWithPath.h
  */
-#ifndef _APPLYMOVEWITHPATH_H
-#define _APPLYMOVEWITHPATH_H
+#ifndef OSL_APPLYMOVEWITHPATH_H
+#define OSL_APPLYMOVEWITHPATH_H
 
 #include "osl/apply_move/applyMove.h"
 #include "osl/pathEncoding.h"
@@ -41,8 +41,9 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _APPLYMOVEWITHPATH_H */
+#endif /* OSL_APPLYMOVEWITHPATH_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

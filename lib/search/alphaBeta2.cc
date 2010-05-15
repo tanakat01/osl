@@ -21,6 +21,7 @@
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/record/csa.h"
 #include "osl/record/ki2.h"
+#include "osl/record/kanjiCode.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
@@ -1356,6 +1357,13 @@ showPV(std::ostream& os, int result, Move m, char stable_char) const
     for (size_t i=0; i<pv[0].size(); ++i) {
       str += record::ki2::show(pv[0][i], state, i ? pv[0][i-1] : Move());
       ApplyMoveOfTurn::doMove(state, pv[0][i]);
+
+      // threatmate?
+      const SimpleHashRecord *record
+	= this->table->find(HashKey(state));
+      if (record && 
+	  record->threatmate().isThreatmate(state.getTurn()))
+	str += "(" + record::K_TSUMERO + ")";
     }
     std::string converted = IconvConvert::eucToLang(str);
     if (! converted.empty())
