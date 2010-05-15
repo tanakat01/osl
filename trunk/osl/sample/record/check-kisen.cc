@@ -1,6 +1,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
 #include "osl/record/kisen.h"
+#include "osl/record/csaIOError.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
@@ -29,22 +30,29 @@ void check_all(const char*filename, const char *output)
       std::cout << std::endl;
     else
       std::cout << ' ';
-    osl::vector<osl::Move> moves = kisen.getMoves(i);
     osl::state::NumEffectState state(kisen.getInitialState());
+    osl::vector<osl::Move> moves;
     size_t j = 0;
-    for (; j < moves.size(); j++)
-    {
-      const osl::Position opKingPosition 
-	= state.getKingPosition(alt(state.getTurn()));
-      if (state.hasEffectBy(state.getTurn(), opKingPosition))
+    try {
+      moves = kisen.getMoves(i);
+      for (; j < moves.size(); j++)
       {
-	if (j)
+	const osl::Position opKingPosition 
+	  = state.getKingPosition(alt(state.getTurn()));
+	if (state.hasEffectBy(state.getTurn(), opKingPosition))
+	{
+	  if (j)
 	    --j;
-	break;
+	  break;
+	}
+	osl::apply_move::ApplyMoveOfTurn::doMove(state, moves[j]);
       }
-      osl::apply_move::ApplyMoveOfTurn::doMove(state, moves[j]);
+      moves.resize(j);
     }
-    moves.resize(j);
+    catch (osl::record::csa::CsaIOError& e) {
+      std::cerr << e.what();
+    }
+    
     if (out)
       out->save(kisen.getInitialState(), moves);
   }
@@ -59,3 +67,7 @@ int main(int argc, char **argv)
 
   return 0;
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
