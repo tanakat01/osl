@@ -26,7 +26,10 @@ namespace record
 
     if(1<=c1 && c1<=0x51){
       Position from=convertPosition(c1),to;
-      Piece fromPiece=state.getPieceAt(from);
+      Piece fromPiece=state.getPieceOnBoard(from);
+      if (! fromPiece.isPiece()) 
+	throw CsaIOError("Position error");
+      assert(fromPiece.isPiece());
       assert(fromPiece.owner()==state.getTurn() ||
 	     (std::cerr << c1 << "," << from << "," << fromPiece << std::endl,0)
 	     );
@@ -39,10 +42,11 @@ namespace record
 	isPromote=true;
       }
       else{
-	abort();
+	throw CsaIOError("c0 range error");
       }
       Piece toPiece=state.getPieceAt(to);
-      assert(toPiece.isEmpty() || toPiece.owner()==alt(state.getTurn()));
+      if (! toPiece.isEmpty() && toPiece.owner()!=alt(state.getTurn()))
+	throw CsaIOError("inconsintent move (to)");
       Ptype ptype=fromPiece.ptype();
       if(isPromote)ptype=promote(ptype);
       const Ptype captured = toPiece.ptype();
