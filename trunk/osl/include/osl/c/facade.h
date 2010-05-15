@@ -1,7 +1,7 @@
 /* facade.h
  */
-#ifndef _FACADE_H
-#define _FACADE_H
+#ifndef OSL_FACADE_H
+#define OSL_FACADE_H
 
 extern "C" {
   // size of move must be at least 8
@@ -10,7 +10,7 @@ extern "C" {
   extern int search(const char *state, int seconds, int verbose, char *move);
 }
 
-#endif /* _FACADE_H */
+#endif /* OSL_FACADE_H */
 // ;;; Local Variables:
 // ;;; mode:c
 // ;;; c-basic-offset:2

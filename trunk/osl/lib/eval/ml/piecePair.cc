@@ -676,4 +676,5 @@ PiecePair::pieceValue(const NumEffectState& state, Piece p, const Weights& value
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

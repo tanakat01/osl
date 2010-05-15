@@ -1,5 +1,5 @@
-#ifndef _MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H
-#define _MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H
+#ifndef OSL_MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H
+#define OSL_MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H
 #include "osl/move_action/concept.h"
 #include "osl/state/numEffectState.h"
 #include "osl/move_action/store.h"
@@ -55,7 +55,7 @@ namespace osl
     };
   } // namespace move_generator
 } // namespace osl
-#endif /* _MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H */
+#endif /* OSL_MOVE_GENERATER_ADD_EFFECT_WITH_EFFECT_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

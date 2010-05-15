@@ -1,5 +1,5 @@
-#ifndef _PTYPEOPOSITIONVECTOR_H
-#define _PTYPEOPOSITIONVECTOR_H
+#ifndef OSL_PTYPEOPOSITIONVECTOR_H
+#define OSL_PTYPEOPOSITIONVECTOR_H
 #include "osl/piece.h"
 #include "osl/misc/fixedCapacityVector.h"
 #include <utility>
@@ -19,8 +19,9 @@ namespace osl
   } // namespace container
   using container::PtypeOPositionVector;
 } // namespace osl
-#endif // _PTYPEOPOSITIONVECTOR_H
+#endif // OSL_PTYPEOPOSITIONVECTOR_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:
