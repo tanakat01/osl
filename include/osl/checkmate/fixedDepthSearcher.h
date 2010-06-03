@@ -1,7 +1,7 @@
 /* fixedDepthSearcher.h
  */
-#ifndef _CHECKMATE_FIXED_DEPTH_SERCHER_H
-#define _CHECKMATE_FIXED_DEPTH_SERCHER_H
+#ifndef OSL_CHECKMATE_FIXED_DEPTH_SERCHER_H
+#define OSL_CHECKMATE_FIXED_DEPTH_SERCHER_H
 #include "osl/checkmate/proofDisproof.h"
 #include "osl/state/numEffectState.h"
 #include "osl/move.h"
@@ -156,7 +156,7 @@ namespace osl
   } // namespace checkmate
 } // namespace osl
 
-#endif /* _CHECKMATE_FIXED_DEPTH_SERCHER_H */
+#endif /* OSL_CHECKMATE_FIXED_DEPTH_SERCHER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

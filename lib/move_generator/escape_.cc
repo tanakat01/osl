@@ -8,10 +8,20 @@
 
 void osl::GenerateEscapeKing::generate(const NumEffectState& state, MoveVector& out)
 {
-  typedef move_action::Store store_t;
-  store_t store(out);
-  const Piece king =state.getKingPiece(state.getTurn());
-  move_generator::GenerateEscapeOfTurn::generate(state, king, store);
+  const size_t first = out.size();
+  {
+    typedef move_action::Store store_t;
+    store_t store(out);
+    const Piece king =state.getKingPiece(state.getTurn());
+    move_generator::GenerateEscapeOfTurn::generate(state, king, store);
+  }
+  MoveVector unpromote_moves;
+  for (size_t i=first; i<out.size(); ++i)
+  {
+    if(out[i].hasIgnoredUnpromote(state.getTurn()))
+      unpromote_moves.push_back(out[i].unpromote());
+  }
+  out.push_back(unpromote_moves.begin(), unpromote_moves.end());
 }
 
 void osl::GenerateEscapeKing::generateCheap(const NumEffectState& state, MoveVector& out)

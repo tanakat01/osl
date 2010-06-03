@@ -27,6 +27,7 @@ class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCheckFiles);
   CPPUNIT_TEST(testNoCheckFiles);
   CPPUNIT_TEST(testNoCheckmate);
+  CPPUNIT_TEST(testNoPromote);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testZero();
@@ -38,6 +39,7 @@ public:
   void testCheckFiles();
   void testNoCheckFiles();
   void testNoCheckmate();
+  void testNoPromote();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CheckmateFixedDepthSearcherTest);
@@ -588,6 +590,32 @@ void CheckmateFixedDepthSearcherTest::testNoCheckmate()
     CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
   }
 }
+
+void CheckmateFixedDepthSearcherTest::testNoPromote()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * +GI * \n"
+			   "P2 *  *  *  *  *  *  * -KE-KY\n"
+			   "P3 *  *  *  *  * +UM+KI-OU-FU\n"
+			   "P4 *  *  *  *  *  *  *  * -KE\n"
+			   "P5 *  *  *  *  *  *  *  * +GI\n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU+TO *  * -HI *  * \n"
+			   "P+00FU\n"
+			   "P-00AL\n"
+			   "-\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    const Move m33ki(Position(4,4), Position(3,3), GOLD, PTYPE_EMPTY, false, BLACK);
+    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(m33ki, 3);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
+    // 33同飛車不成なら不詰、成ると詰み
+  }
+}
+
+
 
 // ;;; Local Variables:
 // ;;; mode:c++

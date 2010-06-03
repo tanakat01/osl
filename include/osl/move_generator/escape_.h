@@ -129,6 +129,7 @@ namespace osl
 	Escape<move_action::Store>::template generate<P,true,false>(state, piece, store);
       }
 
+      /** 不成の受けは作成しないので必要な場合はユーザが作成 */
       template <size_t Capacity>
       static void generateKingEscape(const NumEffectState& state, FixedCapacityVector<Move,Capacity>& out)
       {
@@ -161,6 +162,7 @@ namespace osl
   } // namespace move_generator
   struct GenerateEscapeKing
   {
+    /** 不成の受けも作成 */
     static void generate(const NumEffectState& state, container::MoveVector& out);
     static void generateCheap(const NumEffectState& state, container::MoveVector& out);
   };
