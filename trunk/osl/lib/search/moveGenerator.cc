@@ -260,6 +260,10 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
 
   MoveVector src;
   move_generator::GenerateEscape<P>::generate(state,king,src);
+  size_t last = src.size();
+  for (size_t i=0; i<last; ++i)
+    if (src[i].hasIgnoredUnpromote<P>())
+      src.push_back(src[i].unpromote());
 
   if (src.size() == 1) {
     moves.push_back(MoveLogProb(src[0], 20));

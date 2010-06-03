@@ -16,7 +16,8 @@ void osl::GenerateEscapeKing::generate(const NumEffectState& state, MoveVector& 
     move_generator::GenerateEscapeOfTurn::generate(state, king, store);
   }
   MoveVector unpromote_moves;
-  for (size_t i=first; i<out.size(); ++i)
+  const size_t last = out.size();
+  for (size_t i=first; i<last; ++i)
   {
     if(out[i].hasIgnoredUnpromote(state.getTurn()))
       unpromote_moves.push_back(out[i].unpromote());
