@@ -353,7 +353,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   helper_t helper(*this, depth, pdp, child_proof);
   int minDisproof = ProofDisproof::DISPROOF_MAX;
   int sumProof = 0;
-  size_t i=0;
+  size_t i=0, no_promote_moves=0;
 start_examine:
   for (;i<moves.size();i++){
     ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,moves[i],helper);
@@ -384,32 +384,39 @@ start_examine:
       return ProofDisproof(sumProof,minDisproof);
     }
   }
-  if ((sumProof == 0) && blockable_check 
-      && (moves.size() == initial_moves))
+  if (sumProof == 0)
   {
-    using namespace move_generator;
-    using namespace move_action;
-    const Position attack_from=attacker_piece.position();
+    if (blockable_check && moves.size() == initial_moves)
     {
-      move_action::Store store(moves);
-      Escape<Store>::
-	generateBlockingKing<Defense,false>(*state, target_king, attack_from,store);
+      using namespace move_generator;
+      using namespace move_action;
+      const Position attack_from=attacker_piece.position();
+      {
+	move_action::Store store(moves);
+	Escape<Store>::
+	  generateBlockingKing<Defense,false>(*state, target_king, attack_from,store);
+      }
+      if ((int)moves.size() > nonblock_moves)
+	goto start_examine;
+      if (moves.empty()) {
+	assert(! (last_move.isValid() && last_move.isDrop() && last_move.ptype()==PAWN));
+	if (SetPieces)
+	  proof_pieces = ProofPieces::leaf(*state, P, stand(P));
+	return ProofDisproof::NoEscape();
+      }
     }
-    if ((int)moves.size() > nonblock_moves)
-      goto start_examine;
-    if (moves.empty()) {
-      assert(! (last_move.isValid() && last_move.isDrop() && last_move.ptype()==PAWN));
-      if (SetPieces)
-	proof_pieces = ProofPieces::leaf(*state, P, stand(P));
-      return ProofDisproof::NoEscape();
+    if (no_promote_moves == 0) 
+    {
+      no_promote_moves = moves.size();
+      for (size_t i=0; i<no_promote_moves; ++i) 
+	if (moves[i].hasIgnoredUnpromote<Defense>())
+	  moves.push_back(moves[i].unpromote());
+      if (moves.size() > no_promote_moves)
+	goto start_examine;
     }
+    if (SetPieces && blockable_check)
+      ProofPiecesUtil::addMonopolizedPieces(*state, P, stand(P), proof_pieces);
   }
-  
-  if (SetPieces && (sumProof == 0) && blockable_check)
-  {
-    ProofPiecesUtil::addMonopolizedPieces(*state, P, stand(P), proof_pieces);
-  }
-
   // depth >= 2 では unprmote も試す必要あり
   return ProofDisproof(sumProof,minDisproof);
 }

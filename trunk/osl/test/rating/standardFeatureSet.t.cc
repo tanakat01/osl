@@ -23,11 +23,13 @@ class StandardFeatureSetTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testMatch);
   CPPUNIT_TEST(testCover);
   CPPUNIT_TEST(testPass);
+  CPPUNIT_TEST(testKingEscape);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMatch();
   void testCover();
   void testPass();
+  void testKingEscape();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(StandardFeatureSetTest);
@@ -165,6 +167,31 @@ void StandardFeatureSetTest::testPass()
 
   MoveLogProbVector all_moves;
   feature_set.generateLogProb(state, env, 1200, all_moves);
+}
+
+void StandardFeatureSetTest::testKingEscape()
+{
+  static StandardFeatureSet feature_set;
+  NumEffectState state(CsaString(
+			 "P1-KY-KE-OU-KI *  *  * +HI * \n"
+			 "P2 *  * -GI * -KI-GI *  *  * \n"
+			 "P3-FU-FU-FU-FU *  *  *  *  * \n"
+			 "P4 *  *  *  * -FU+GI+HI *  * \n"
+			 "P5 * +FU * +FU *  *  * -KE+FU\n"
+			 "P6 *  *  *  * +FU *  * -FU * \n"
+			 "P7+FU * +KE * +UM * -UM-GI+OU\n"
+			 "P8 *  * +FU+KI *  * -KI *  * \n"
+			 "P9 *  *  *  *  *  * +KE * +KY\n"
+			 "P+00KY00KY00FU00FU00FU00FU\n"
+			 "P-00FU00FU\n"
+			 "+\n").getInitialState());
+  RatingEnv env;
+  env.make(state);
+  MoveLogProbVector all_moves;
+  feature_set.generateLogProb(state, env, 1200, all_moves);
+  const Move m25hi(Position(2,1), Position(2,5), ROOK, KNIGHT, false, BLACK);
+  // 成ると詰み 第33期朝日アマ名人戦三番勝負第3局より
+  CPPUNIT_ASSERT(all_moves.find(m25hi));
 }
 
 // ;;; Local Variables:

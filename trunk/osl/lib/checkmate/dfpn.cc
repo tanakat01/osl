@@ -1411,22 +1411,19 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves, bool &ha
   }
   else
   {
-    {
-      move_action::Store store(moves);
-      move_generator::AddEffectWithEffect<move_action::Store>::template generate<P,true>
-	(state,state.getKingPiece(alt(P)).position(),store,has_pawn_checkmate);
+    move_action::Store store(moves);
+    move_generator::AddEffectWithEffect<move_action::Store>::template generate<P,true>
+      (state,state.getKingPiece(alt(P)).position(),store,has_pawn_checkmate);
+  }
+  BOOST_FOREACH(Move move, moves)
+  {
+    if(move.hasIgnoredUnpromote<P>()){
+      if(Ptype_Table.getEffect(unpromote(move.ptypeO()),move.to(),
+			       state.getKingPosition(alt(P))).hasEffect()
+	 || (state.pinOrOpen(alt(P)).test
+	     (state.getPieceAt(move.from()).number())))
+	moves.push_back(move.unpromote());
     }
-    BOOST_FOREACH(Move move, moves)
-    {
-      if(move.hasIgnoredUnpromote<P>()){
-	if(Ptype_Table.getEffect(unpromote(move.ptypeO()),move.to(),
-				 state.getKingPosition(alt(P))).hasEffect()
-	   || (state.pinOrOpen(alt(P)).test
-	       (state.getPieceAt(move.from()).number())))
-	  moves.push_back(move.unpromote());
-      }
-    }
-    
   }
   sort<P>(state, moves);
 }

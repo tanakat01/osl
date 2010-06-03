@@ -29,6 +29,7 @@ struct CheckmateSearcherTestDfpn
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST(test30c);
+  CPPUNIT_TEST(testNoPromote);
   CPPUNIT_TEST_SUITE_END();
 
   typedef NumEffectState state_t;
@@ -39,6 +40,7 @@ struct CheckmateSearcherTestDfpn
   void testFilesCheck();
   void testFilesNoCheck();
   void testLimit();
+  void testNoPromote();
 private:
   static CArray<int,2> numSolved;
   template<bool isCheck,bool isDefense>
@@ -487,6 +489,34 @@ void CheckmateSearcherTestDfpn::testFilesNoCheck()
   CPPUNIT_ASSERT(ratio >= 0.9);
 }
 
+void CheckmateSearcherTestDfpn::testNoPromote()
+{
+  {
+    SimpleState sstate=CsaString(
+      "P1 *  *  *  *  *  *  * -KE * \n"
+      "P2 *  *  *  *  *  *  * -OU * \n"
+      "P3 *  *  *  *  *  *  * -KE-FU\n"
+      "P4 *  *  *  *  *  * +RY+FU * \n"
+      "P5 *  *  *  *  *  * -GI * +OU\n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7 *  *  *  *  *  *  *  *  * \n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 *  *  *  *  *  *  *  *  * \n"
+      "P+00FU\n"
+      "P-00AL\n"
+      "+\n").getInitialState();
+    state_t state(sstate);
+    table_t table(BLACK);
+    Dfpn searcher;
+    searcher.setTable(&table);
+    const PathEncoding path(BLACK);
+    Move best_move;
+    ProofDisproof pdp
+      =searcher.hasCheckmateMove(state,HashKey(state),path,1500,best_move);
+    CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
+    // -2423TOは打歩詰, -2423FUは詰み
+  }
+}
 
 
 
