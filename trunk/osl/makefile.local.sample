@@ -2,7 +2,7 @@
 ### build options
 ### --------  --------  --------  --------  -------- 
 
-###### CPUOPTION (defalut: -march=native)
+###### CPUOPTION (default: -march=native)
 ### build option for smp (need more memory than sequential version)
 CPUOPTION = -march=native -DOSL_SMP
 ### specialized build for endgame analysis or checkmate search (need more memory than above)
@@ -53,9 +53,9 @@ QMAKEPATH = /Developer/Tools/Qt
 ### --------  --------  --------  --------  -------- 
 
 ##### memory allocator
-### tcmalloc (recomended in Linux) (default: 1)
+### tcmalloc (recommended in Linux) (default: 1)
 USE_TCMALLOC = 1 
-### TBB allocator (intel threading building blocks) (recomended in Mac OS X) (default: 0)
+### TBB allocator (intel threading building blocks) (recommended in Mac OS X) (default: 0)
 USE_TBB_SCALABLE_ALLOCATOR = 1
 ### boost::fast_pool_allocator (maybe useful in Windows XP) (default: 0)
 USE_BOOST_POOL_ALLOCATOR = 1
