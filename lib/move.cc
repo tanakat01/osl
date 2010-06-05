@@ -1,5 +1,6 @@
 #include "osl/piece.h"
 #include "osl/move.h"
+#include "move-phash.c"
 #include <boost/static_assert.hpp>
 #include <iostream>
 
@@ -69,6 +70,12 @@ std::ostream& osl::operator<<(std::ostream& os,const Move move)
        << " " << move.capturePtype() << "\n";
   }
   return os;
+}
+
+unsigned int osl::Move::hash() const
+{
+  assert(capturePtype() == PTYPE_EMPTY);
+  return move_phash(intValue());
 }
 
 // ;;; Local Variables:
