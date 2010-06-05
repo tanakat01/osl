@@ -307,8 +307,8 @@ namespace osl
       default: return false;
       }
     }
-    bool hasIgnoredUnpromote(Player pl) const{
-      if(pl==BLACK) return hasIgnoredUnpromote<BLACK>();
+    bool hasIgnoredUnpromote() const{
+      if(player()==BLACK) return hasIgnoredUnpromote<BLACK>();
       else return hasIgnoredUnpromote<WHITE>();
     }
     const Move rotate180() const;

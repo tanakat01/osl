@@ -47,7 +47,7 @@ LegalMoves::generateWithFullUnpromotions(const NumEffectState& state,
   generate(state, moves);
   for (int i=0, iend=moves.size(); i<iend; ++i) {
     const osl::Move move = moves[i];
-    if (move.hasIgnoredUnpromote(move.player()))
+    if (move.hasIgnoredUnpromote())
       moves.push_back(move.unpromote());
   }
 }
