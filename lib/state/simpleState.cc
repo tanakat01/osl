@@ -405,7 +405,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
   return true;
 }
 
-bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
+bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) 
 {
   assert(move.isNormal());
   const Position from=move.from();
@@ -424,6 +424,11 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
   }
   else
   {
+    if (isBasic(move.ptype()) && move.isPromote()) 
+    {
+      if (show_error) std::cerr << " inconsistent promote " << move << std::endl;
+      return false;
+    }
     const PtypeO old_ptypeo = move.oldPtypeO();
     const EffectContent effect
       = Ptype_Table.getEffect(old_ptypeo, Offset32(to,from));
