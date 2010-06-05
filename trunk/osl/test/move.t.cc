@@ -1,7 +1,11 @@
 #include "osl/move.h"
+#include "osl/stl/vector.h"
+#include "osl/ptypeTable.h"
+#include "osl/state/simpleState.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/foreach.hpp>
 
 using namespace osl;
 
@@ -17,6 +21,7 @@ class MoveTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testIgnoreUnpromote);
   CPPUNIT_TEST(testHasIgnoredUnpromote);
   CPPUNIT_TEST(testRotate180);
+  CPPUNIT_TEST(testHash);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testValid() {
@@ -199,6 +204,41 @@ public:
     CPPUNIT_ASSERT_EQUAL(m41.rotate180(), m69);
 
     CPPUNIT_ASSERT_EQUAL(Move::PASS(BLACK).rotate180(), Move::PASS(WHITE));
+  }
+  static void registerMove(Move move, vector<char>& table)
+  {
+    const unsigned int hash = move.hash();
+    CPPUNIT_ASSERT(! table.at(hash));
+    table[hash] = true;
+  }
+  void testHash()
+  {
+    vector<char> table(16305+1);
+    for (int z=0; z<2; ++z) {
+      const Player player = indexToPlayer(z);
+      for (int y=1; y<=9; ++y) {
+	for (int x=1; x<=9; ++x) {
+	  const Position to(x,y);
+	  for (int p=PTYPE_PIECE_MIN; p<PTYPE_MAX; ++p) {
+	    const Ptype ptype = static_cast<Ptype>(p);
+	    if (isBasic(ptype) && ptype != KING
+		&& Ptype_Table.canDropTo(player, ptype, to))
+	      registerMove(Move(to, ptype, player), table);
+	    for (int y2=1; y2<=9; ++y2) {
+	      for (int x2=1; x2<=9; ++x2) {
+		const Position from(x2, y2);
+		Move move(from, to, ptype, PTYPE_EMPTY, false, player);
+		if (SimpleState::isValidMoveByRule(move, false))
+		  registerMove(move, table);
+		if (canPromote(ptype)
+		    && SimpleState::isValidMoveByRule(move.promote(), false))
+		  registerMove(move.promote(), table);
+	      }
+	    }
+	  }
+	}
+      }
+    }    
   }
 };
 

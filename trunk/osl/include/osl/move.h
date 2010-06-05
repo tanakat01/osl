@@ -60,6 +60,8 @@ namespace osl
     };
   public:
     int intValue() const { return move; }
+    /** 駒を取らない手を [0, 16305] にmap */
+    unsigned int hash() const;
     /** 一局面辺りの合法手の最大値 
      * 重複して手を生成することがある場合は，600では不足かもしれない
      */
