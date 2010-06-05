@@ -244,9 +244,8 @@ namespace osl
       /**
        * 盤面以外の部分の反則のチェック
        *
-       * 本来はstatic にできるが，急いでいるので後回し
        */
-      bool isValidMoveByRule(Move move,bool showError) const;
+      static bool isValidMoveByRule(Move move,bool showError);
 
       /**
        * @param from - マスの位置
