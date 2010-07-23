@@ -32,7 +32,7 @@ int main(int argc, char **argv)
   const char *program_name = argv[0];
   bool error_flag = false;
 
-  extern char *optarg;
+  // extern char *optarg;
   extern int optind;
   char c;
   while ((c = getopt(argc, argv, "vh")) != EOF)

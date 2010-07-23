@@ -10,7 +10,7 @@ Position target(5,8);
 
 int main(int argc, char **argv)
 {
-  const char *program_name = argv[0];
+  // const char *program_name = argv[0];
   bool error_flag = false;
   bool verbose = false;
   
