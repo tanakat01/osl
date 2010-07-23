@@ -50,7 +50,7 @@ void find_all(const int num_ply, const int threshold,
       osl::state::NumEffectState state(kisen.getInitialState());
 
       size_t j = 0;
-      for (; j < moves.size() && j < num_ply; j++)
+      for (; j < moves.size() && (int)j < num_ply; j++)
       {
 	const osl::Position opKingPosition 
 	  = state.getKingPosition(alt(state.getTurn()));
@@ -60,7 +60,7 @@ void find_all(const int num_ply, const int threshold,
 	}
 	osl::apply_move::ApplyMoveOfTurn::doMove(state, moves[j]);
       }
-      if (j == num_ply)
+      if ((int)j == num_ply)
       {
 	osl::stl::hash_map<osl::state::SimpleState, State, hash, equalKey>::iterator it = states.find(state);
 	if (it != states.end())
@@ -71,7 +71,7 @@ void find_all(const int num_ply, const int threshold,
 	{
 	  State s;
 	  s.count = 1;
-	  for (size_t k = 0; k < num_ply; k++)
+	  for (int k = 0; k < num_ply; k++)
 	  {
 	    s.moves.push_back(moves[k]);
 	  }

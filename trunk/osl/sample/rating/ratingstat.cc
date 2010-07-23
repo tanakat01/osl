@@ -106,7 +106,7 @@ namespace osl
     assert(numerator.length() == denominator.length());
     assert(numerator.start() == denominator.start());
     stat::Histogram logprob(numerator.width(), numerator.length(), numerator.start());
-    for (int i=0; i<numerator.length(); ++i) {
+    for (size_t i=0; i<numerator.length(); ++i) {
       const double n = numerator.frequency(i);
       const double d = denominator.frequency(i);
       const double prob = n / d;
@@ -122,7 +122,7 @@ namespace osl
     assert(denom1.width() == denom2.width() && denom1.length() == denom2.length() && denom1.start() == denom2.start());
     stat::Histogram l1(numerator.width(), numerator.length(), numerator.start()), 
       l2(numerator.width(), numerator.length(), numerator.start());
-    for (int i=0; i<numerator.length(); ++i) {
+    for (size_t i=0; i<numerator.length(); ++i) {
       const double n = numerator.frequency(i);
       const double d1 = denom1.frequency(i);
       const double d2 = denom2.frequency(i);
@@ -300,7 +300,7 @@ namespace osl
 	return;
       generated_all.add(moves[i].rating());
       const RatedMove *found = moves.find(selected);
-      if (found && (found - &*moves.begin()) <= i) {
+      if (found && (found - &*moves.begin()) <= (int)i) {
 	if (moves[i].move() == selected)
 	  this->selected.add(moves[i].rating());
 	generated.add(moves[i].rating());
@@ -358,8 +358,8 @@ namespace osl
     void show(std::ostream& os)
     {
       os << "depth\n";
-      for (size_t i=0; i<sc_length_2d; ++i) {
-	for (size_t j=0; j<sc_length_2d; ++j) {
+      for (int i=0; i<sc_length_2d; ++i) {
+	for (int j=0; j<sc_length_2d; ++j) {
 	  double s = selected.frequency(i*sc_length_2d+j);
 	  double g = generated.frequency(i*sc_length_2d+j);
 	  // os << std::setw(5) << (g > 20 ? s/g : 0.0);
@@ -368,8 +368,8 @@ namespace osl
 	os << "\n";
       }
       os << "width\n";
-      for (size_t i=0; i<sc_length_2d; ++i) {
-	for (size_t j=0; j<sc_length_2d; ++j) {
+      for (int i=0; i<sc_length_2d; ++i) {
+	for (int j=0; j<sc_length_2d; ++j) {
 	  double s = selected.frequency(i*sc_length_2d+j);
 	  double a = all_generated.frequency(i*sc_length_2d+j);
 	  // os << std::setw(5) << (a > 20 ? s/a : 0.0);
@@ -378,8 +378,8 @@ namespace osl
 	os << "\n";
       }
       os << "order\n";
-      for (size_t i=0; i<sc_length_2d; ++i) {
-	for (size_t j=0; j<sc_length_2d; ++j) {
+      for (int i=0; i<sc_length_2d; ++i) {
+	for (int j=0; j<sc_length_2d; ++j) {
 	  // os << std::setw(5) << std::setprecision(3) << variance[i*sc_length_2d+j].getAverage();
 	  os << std::setw(5) << static_cast<int>(variance[i*sc_length_2d+j].getAverage());
 	}
