@@ -3,6 +3,7 @@
 #ifndef OSL_DFPN_H
 #define OSL_DFPN_H
 #include "osl/checkmate/proofDisproof.h"
+#include "osl/checkmate/checkMoveVector.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/hash/hashKey.h"
@@ -106,8 +107,8 @@ namespace osl
     {
     public:
       enum { MaxDepth = OSL_DFPN_MAX_DEPTH };
-      enum { DfpnMaxUniqMoves = Move::MaxUniqMoves/4 }; // 150
-      typedef FixedCapacityVector<Move,DfpnMaxUniqMoves> DfpnMoveVector;
+      enum { DfpnMaxUniqMoves = CheckOrEscapeMaxUniqMoves };
+      typedef CheckMoveVector DfpnMoveVector;
       typedef DfpnTable table_t;
     private:
       DfpnTable *table;

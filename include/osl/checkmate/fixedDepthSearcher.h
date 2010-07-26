@@ -10,12 +10,9 @@
 namespace osl
 {
   class PieceStand;
-  namespace container
-  {
-    class MoveVector;
-  }
   namespace checkmate
   {
+    class CheckMoveVector;
     /**
      * 深さ固定で，その深さまで depth first searchで読む詰将棋.
      * 深さ0で詰み状態かどうか(攻め手の手番の場合)，王手をかける手がないかを判定可能
@@ -149,7 +146,7 @@ namespace osl
        */
       template <Player Defense>
       void generateBlockingWhenLiberty0(Piece defense_king, Position attack_from,
-					container::MoveVector& moves) const;
+					CheckMoveVector& moves) const;
       template <Player Defense>
       int blockEstimation(Position attack_from, Position defense_king) const;
     };

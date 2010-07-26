@@ -6,6 +6,7 @@
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/proofPieces.h"
 #include "osl/checkmate/proofNumberTable.h"
+#include "osl/checkmate/checkMoveVector.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_action/store.h"
@@ -136,11 +137,13 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   
   const Position targetKing
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
-  MoveVector moves;
+  CheckMoveVector moves;
   bool has_pawn_checkmate=false;
-  move_generator::GenerateAddEffectWithEffect::generate<true>
-    (P,*state,targetKing,moves,has_pawn_checkmate);
-
+  {
+    move_action::Store store(moves);    
+    move_generator::AddEffectWithEffect<move_action::Store>::template generate<P,true>
+      (*state,targetKing,store,has_pawn_checkmate);
+  }
   if (moves.size()==0){
     if(has_pawn_checkmate)
       return ProofDisproof::PawnCheckmate();
@@ -219,12 +222,12 @@ defenseEstimation(Move last_move, PieceStand& proof_pieces,
 template <osl::Player Defense>
 void osl::checkmate::FixedDepthSearcher::
 generateBlockingWhenLiberty0(Piece defense_king, Position attack_from,
-			     MoveVector& moves) const
+			     CheckMoveVector& moves) const
 {
   assert(state->getKingPiece(Defense) == defense_king);
   using namespace move_generator;
   using namespace move_action;
-  MoveVector all_moves;
+  CheckMoveVector all_moves;
   {
     Store store(all_moves);
     Escape<Store>::
@@ -287,7 +290,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   }
 
   assert(depth > 0);
-  MoveVector moves;
+  CheckMoveVector moves;
   bool blockable_check = false;
   int nonblock_moves;
   {
