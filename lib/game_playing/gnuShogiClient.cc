@@ -23,7 +23,7 @@ GnuShogiClient::~GnuShogiClient()
 {
 }
 
-void osl::game_playing::
+bool osl::game_playing::
 GnuShogiClient::readAndProcessCommand()
 {
   CsaStopwatch timer;
@@ -35,37 +35,42 @@ GnuShogiClient::readAndProcessCommand()
     throw EndGame();
   }
 
+  if (line == "quit" || line == "exit")
+    throw GnuShogiQuit();
+
   if (line == "undo")
   {
     logger->popMove();
     popMove();
-    return;
+    return false;
   }
   if (line == "force")
   {
     setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, false);
     logger->breakGame();
-    return;
+    return false;
   }
   if (line == "black") {
     setComputerPlayer(BLACK, true);
     setComputerPlayer(WHITE, false);
-    return;
+    return true;
   }
   if (line == "white") {
     setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, true);
-    return;
+    return true;
   }
-  if (line == "go" && ! isComputer(BLACK)) {
+  if (line == "go") {
     const Player turn = state->state().getTurn();
-    setComputerPlayer(turn, true);
-    setComputerPlayer(alt(turn), false);
-    return;
+    if (! isComputer(turn)) {
+      setComputerPlayer(turn, true);
+      setComputerPlayer(alt(turn), false);
+    }
+    return false;
   }
   if (line == "new" || line == "beep" || line == "random")
-    return; // XXX
+    return false; // XXX
   if (line.find("time") == 0 || line.find("otime") == 0) {
     if (line.find("time") == 0) {
       std::istringstream ss(line);
@@ -75,7 +80,7 @@ GnuShogiClient::readAndProcessCommand()
       setTimeLeft(time/100, time/100);
     }
     std::cerr << line << "\n";
-    return;
+    return false;
   }
   
   if (line.size() < 4)
@@ -88,7 +93,7 @@ GnuShogiClient::readAndProcessCommand()
     {
       os << "Illegal move\n";
       logger->inputError(line.c_str());
-      return;
+      return true;
     }
     const Sennichite result = pushMove(MoveWithComment(op_move), op_think_time);
     if (! result.isNormal())
@@ -104,12 +109,13 @@ GnuShogiClient::readAndProcessCommand()
       logger->endByRepetition(result);
       throw EndGame();
     }
-    return;
+    return false;
   }
 ignore:
   std::cerr << line << "\n";
   std::string comment = "ignored line " + line;
   logger->writeComment(comment.c_str());
+  return false;
 }
 
 void osl::game_playing::
@@ -131,7 +137,7 @@ GnuShogiClient::processComputerMove(const MoveWithComment& selected,
 
   const int chess_moves = state->chessMoves();
   os << chess_moves << ". ... " << record::psn::show(best_move)
-     << "  " << (time_keeper.timeLeft(turn) - my_think_time)*100
+     << " " << (time_keeper.timeLeft(turn) - my_think_time)*100
      << std::endl << std::flush;
 
   const Sennichite result = pushMove(selected, my_think_time);

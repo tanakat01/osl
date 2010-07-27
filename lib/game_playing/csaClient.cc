@@ -28,7 +28,7 @@ CsaClient::~CsaClient()
 {
 }
 
-void osl::game_playing::
+bool osl::game_playing::
 CsaClient::readAndProcessCommand()
 {
   char ctime_buf[64];
@@ -119,7 +119,7 @@ CsaClient::readAndProcessCommand()
     logger->inputError(line.c_str());
     throw EndGame();
   }
-  return;
+  return false;
 }
 
 void osl::game_playing::
