@@ -34,7 +34,8 @@ CuiClient::run()
     {
       while (! isComputer(state->state().getTurn()))
       {
-	readAndProcessCommand();
+	while (readAndProcessCommand())
+	  ;
       }
       int seconds=0;
       MoveWithComment best_move;
