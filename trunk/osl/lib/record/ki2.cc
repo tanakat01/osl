@@ -305,11 +305,13 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
 const std::string osl::record::
 ki2::show(const Move *first, const Move *last, const NumEffectState& initial, Move prev)
 {
-  if (first == last)
+  if (first == last || first->isInvalid())
     return "";
   NumEffectState state(initial);
   std::string ret = show(*first, state, prev);
   for (; first+1 != last; ++first) {
+    if (first->isInvalid())
+      break;
     ApplyMoveOfTurn::doMove(state, *first);
     ret += show(*(first+1), state, *first);
   }
