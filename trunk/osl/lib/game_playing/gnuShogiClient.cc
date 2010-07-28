@@ -82,6 +82,15 @@ GnuShogiClient::readAndProcessCommand()
     std::cerr << line << "\n";
     return false;
   }
+  if (line.find("help") == 0) {
+    std::cerr << "  2g7f        move a piece from 2g to 2f\n"
+      "  P*2d        drop a pawn to 2d\n"
+      "  undo        undo the last move\n"
+      "  force       human plays both colors\n"
+      "  black/white set computer's color\n"
+      "  exit/quit   exit program\n";
+    return true;
+  }
   
   if (line.size() < 4)
     goto ignore;
@@ -109,6 +118,10 @@ GnuShogiClient::readAndProcessCommand()
       logger->endByRepetition(result);
       throw EndGame();
     }
+    const int chess_moves = state->chessMoves();
+    os << chess_moves << ". " << record::psn::show(op_move)
+       << " " << (time_keeper.timeLeft(op_move.player()) - op_think_time)*100
+       << std::endl << std::flush;
     return false;
   }
 ignore:
