@@ -58,9 +58,6 @@ namespace osl
     static unsigned int evalRandom() { return eval_random; }
     static void setEvalRandom(unsigned int sigma) { eval_random = sigma; }
 
-    static bool useLogLinearProbability();
-    /** only effective before the first call of useLogLinearProbability() */
-    static void enableLogLinearProbability(bool enabled);
     static void setUsiOutputPawnValue(int new_value) { usi_output_pawn_value = new_value; }
     static int usiOutputPawnValue() { return usi_output_pawn_value; }
     static bool forceRootNullWindow() { return force_root_null_window; }
@@ -83,8 +80,7 @@ namespace osl
     static bool is_verbose;
     static const int default_ncpus;
     static int num_cpu;
-    static volatile bool usi_mode, usi_mode_silent, 
-      use_log_linear_probability;
+    static volatile bool usi_mode, usi_mode_silent;
     static int usi_output_pawn_value;
     static volatile bool force_root_null_window;
     static volatile int root_null_window;

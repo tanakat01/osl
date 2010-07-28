@@ -71,8 +71,7 @@ namespace osl
     {
       static int rootLimitBias() 
       {
-	static int value = OslConfig::useLogLinearProbability() ? 200 : 0;
-	return value;
+	return 0;
       }
       static int leafLimit() 
       {
