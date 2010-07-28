@@ -202,8 +202,6 @@ void osl::rating::
 FeatureSet::generateRating(const NumEffectState& state, const RatingEnv& env,
 			   int limit, RatedMoveVector& out, bool in_pv_or_all) const
 {
-  static bool use_log_linear_probability = OslConfig::useLogLinearProbability();
-  in_pv_or_all |= use_log_linear_probability;
 #if (defined RATING_STAT) || (defined RATING_STAT2)
   in_pv_or_all = true;
 #endif
@@ -426,17 +424,10 @@ void osl::rating::
 FeatureSet::generateLogProb(const NumEffectState& state, const RatingEnv& env,
 			    int limit, MoveLogProbVector& out, bool in_pv_or_all) const
 {
-  static bool use_log_linear_probability = OslConfig::useLogLinearProbability();
-
   RatedMoveVector score;
   generateRating(state, env, limit, score, in_pv_or_all);
   if (score.empty())
     return;
-
-  if (use_log_linear_probability) {
-    normalize(score, out);
-    return;
-  }
 
   const int highest = score[0].rating();
   const int progress8 = env.progress.value()/2;

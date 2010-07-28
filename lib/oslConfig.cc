@@ -47,7 +47,6 @@ const int osl::OslConfig::default_ncpus = OSL_NCPUS;
 int osl::OslConfig::num_cpu = default_ncpus;
 volatile bool osl::OslConfig::usi_mode = false, 
   osl::OslConfig::usi_mode_silent = false, 
-  osl::OslConfig::use_log_linear_probability = false,
   osl::OslConfig::force_root_null_window = false;
 int osl::OslConfig::usi_output_pawn_value = 100; 
 volatile int osl::OslConfig::root_null_window = 0; 
@@ -154,17 +153,6 @@ bool osl::OslConfig::usiModeInSilent()
 void osl::OslConfig::setUsiSilent(bool enable)
 {
   usi_mode_silent = enable;
-}
-
-bool osl::OslConfig::useLogLinearProbability()
-{
-  static bool fixed_use_log_linear_probability
-    = use_log_linear_probability || getenv("OSL_USE_LOG_LINEAR_PROBABILITY");
-  return fixed_use_log_linear_probability;
-}
-void osl::OslConfig::enableLogLinearProbability(bool enabled)
-{
-  use_log_linear_probability = enabled;
 }
 
 void osl::OslConfig::showOslHome(const std::string& home)
