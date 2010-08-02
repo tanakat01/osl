@@ -1,7 +1,7 @@
 /* simpleHashRecord.h
  */
-#ifndef _SEARCH_SIMPLEHASHRECORD_H
-#define _SEARCH_SIMPLEHASHRECORD_H
+#ifndef OSL_SEARCH_SIMPLEHASHRECORD_H
+#define OSL_SEARCH_SIMPLEHASHRECORD_H
 
 #include "osl/search/quiescenceRecord.h"
 #include "osl/search/searchTable.h"
@@ -62,11 +62,11 @@ namespace osl
 	else
 	  this->best_move = MoveLogProb();
       }
-      void setBestMove(Move m) 
+      void setBestMove(Move m, int logprob=100) 
       {
 	assert(! m.isInvalid());
 	// 普通の更新はsetLowerBoundで。
-	best_move = MoveLogProb(m, 100);
+	best_move = MoveLogProb(m, logprob);
 	qrecord.best_moves.add(m);
       }
       void setAbsoluteValue(MoveLogProb best_move, int value, int limit)
@@ -259,7 +259,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _SEARCH_SIMPLEHASHRECORD_H */
+#endif /* OSL_SEARCH_SIMPLEHASHRECORD_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
