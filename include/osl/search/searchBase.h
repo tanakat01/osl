@@ -1,7 +1,7 @@
 /* searchBase.h
  */
-#ifndef _SEARCHBASE_H
-#define _SEARCHBASE_H
+#ifndef OSL_SEARCHBASE_H
+#define OSL_SEARCHBASE_H
 
 #include "osl/search/searchRecorder.h"
 #include "osl/search/searchTable.h"
@@ -70,42 +70,6 @@ namespace osl
 	}
 	return valid;
       }
-
-      void recordLowerBound(Player P,
-			    SimpleHashRecord *record, int limit,
-			    const MoveLogProb& best_move, int val) const
-      {
-	assert(limit >= 0);
-	recorder.tableStoreLowerBound(P, best_move, val, limit);
-	if (best_move.validMove())
-	{
-	  MoveLogProb store_move = best_move;
-	  store_move.setLogProbAtLeast(Probabilities::TableMove);
-	  record->setLowerBound(P, limit, store_move, val);
-	}
-	else
-	{
-	  record->setLowerBound(P, limit, best_move, val);
-	}
-      }
-      void recordUpperBound(Player P,
-			    SimpleHashRecord *record, int limit,
-			    const MoveLogProb& best_move, int val) const
-      {
-	assert(limit >= 0);
-	recorder.tableStoreUpperBound(P, best_move, val, limit);
-
-	if (best_move.validMove())
-	{
-	  MoveLogProb store_move = best_move;
-	  store_move.setLogProbAtLeast(Probabilities::TableMove);
-	  record->setUpperBound(P, limit, store_move, val);
-	}
-	else
-	{
-	  record->setUpperBound(P, limit, best_move, val);
-	}
-      }
     private:
       void recordCheckmateResult(Player P, SimpleHashRecord *record,
 				 int val, Move move) const
@@ -145,7 +109,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _SEARCHBASE_H */
+#endif /* OSL_SEARCHBASE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

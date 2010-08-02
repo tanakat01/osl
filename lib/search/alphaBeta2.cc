@@ -184,8 +184,18 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   // 局面表が利用不可能の場合にこの関数と子孫で利用するrecord
   // TODO: class に max_depth だけ持たせるべき
   boost::scoped_ptr<SimpleHashRecord> record_if_unavailable;
+  int alloc_limit = curLimit(), memory1000 = lastMemoryUseRatio1000();
+  const SimpleHashRecord *parent = hasLastRecord(1) ? lastRecord(1) : 0;
+  if (memory1000 > 500 && (root_limit >= 1600 || memory1000 > 750)
+      && ! in_pv && ! state().inCheck() && (!parent||! parent->inCheck()))
+  {
+    alloc_limit -= (root_limit >= 1800) ? 300 : 200;
+    if (memory1000 > 900)
+      alloc_limit -= 200;
+    alloc_limit = std::max(0, alloc_limit);
+  }
   SimpleHashRecord *record 
-    = this->table->allocate(currentHash(), curLimit());
+    = this->table->allocate(currentHash(), alloc_limit);
   const bool has_table_record = record;
   if (! record) {
     record_if_unavailable.reset(new SimpleHashRecord());
@@ -213,7 +223,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
       if (! record->bestMove().validMove()) {
 	Move quiesce_best = record->qrecord.bestMove();
 	if (quiesce_best.isNormal())
-	  record->setBestMove(quiesce_best);
+	  record->setBestMove(quiesce_best, 200);
       }
     }
   }
@@ -235,12 +245,13 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   if (eval::betterThan(P, result, w.alpha(P))) {
     const SimpleHashRecord *parent = lastRecord(1);
     int consumption_here = consumption+1;
-    if (! w.null() && (! in_pv || consumption > 100))
-      consumption_here = std::min(consumption, 100);
-    else if (consumption > 100
+    const int re_search = 100;
+    if (! w.null() && (! in_pv || consumption > re_search))
+      consumption_here = std::min(consumption, re_search);
+    else if (consumption > re_search
 	     && (record->threatmate().status(P).status() == ThreatmateState::CHECK_AFTER_THREATMATE
 		 || record->threatmate().mayHaveCheckmate(P)))
-      consumption_here = 100;
+      consumption_here = re_search;
     else if (consumption > 150
 	     && ((parent && parent->inCheck())
 		 || state().hasEffectBy(P, state().getKingPosition(alt(P)))))
@@ -487,13 +498,18 @@ AlphaBeta2Tree<EvalT>::nextMove()
       break;
     }
     this->move_type[this->curDepth()] = common_t::TACTICAL;
-    const MoveLogProb best_move_in_table = record->bestMove();
+    MoveLogProb best_move_in_table = record->bestMove();
     assert(curLimit() > 0);
     generator.init<eval_t>(curLimit(), record, this->eval, state(), 
 			   node_type[this->curDepth()] != CutNode,
 			   best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
 	this->validTableMove(state(), best_move_in_table, curLimit())) {
+      if (this->in_pv[this->curDepth()] 
+	  || best_move_in_table.getMove().capturePtype())
+	best_move_in_table.setLogProbAtMost(RealizationProbability::TableMove);
+      else 
+	best_move_in_table.setLogProbAtMost(state().inCheck() ? 120 : 150);
       return best_move_in_table;
     }
   }
@@ -849,16 +865,13 @@ register_table:
   }
   else if (EvalTraits<P>::betterThan(w.alpha(P), initial_alpha)) {
     if (best_move.validMove()) {
-      best_move.setLogProb(RealizationProbability::TableMove);
       assert(best_value % 2 == 0);
       record->setLowerBound(P, curLimit(), best_move, best_value);
     }
   }
   if (EvalTraits<P>::betterThan(w.beta(P), best_value)) {
-    if (best_move.validMove()) {
-      best_move.setLogProb(RealizationProbability::TableMove);
+    if (best_move.validMove())
       record->setUpperBound(P, curLimit(), best_move, best_value);
-    }
   }
   return best_value;
 move_generation_failure:
@@ -872,13 +885,13 @@ move_generation_failure:
       if (EvalTraits<P>::betterThan(w.beta(P), best_value)) {
 	record->setAbsoluteValue(MoveLogProb(), best_value, curLimit());
       } else {
-	this->recordLowerBound(P, record, curLimit(), MoveLogProb(), best_value);
+	record->setLowerBound(P, curLimit(), MoveLogProb(), best_value);
       }
     }
     else 
     {
       assert(EvalTraits<P>::betterThan(w.beta(P), best_value));
-      this->recordUpperBound(P, record, curLimit(), MoveLogProb(), best_value);
+      record->setUpperBound(P, curLimit(), MoveLogProb(), best_value);
     }
   }
   assert(eval::isConsistentValue(best_value));
@@ -1480,8 +1493,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
 
   this->recorder.addNodeCount();  
   const eval_t old_eval = this->eval;
-  doUndoMoveOrPass<P,NextMove<P> >
-    (new_hash, move, helper);
+  doUndoMoveOrPass<P,NextMove<P> >(new_hash, move, helper);
   this->eval = old_eval;
   if (move.isPass())
     this->pass_count.dec(P);
