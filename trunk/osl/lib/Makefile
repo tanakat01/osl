@@ -131,7 +131,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	alphaBeta3.o hashRejections.o moveWithComment.o \
 	moveStackRejections.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o \
-	quiescenceLog.o recordStack.o \
+	quiescenceLog.o \
 	analyzer/dotWriter.o analyzer/logWriter.o 
 CHECKMATE_OBJS = pieceCost.o proofTreeDepthDfpn.o \
 	fixedDepthSearcher.o \
