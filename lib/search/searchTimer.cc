@@ -45,6 +45,7 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
   static int skip = 0;
   if (++skip % (100 / period100) == 0) {
     const double memory_use_ratio = OslConfig::memoryUseRatio();
+    shared_timer->last_memory_use1000 = static_cast<int>(1000*memory_use_ratio);
     if (memory_use_ratio > 0.85) {
       if (maximum_node_count > 0) {
 	if (node_count > maximum_node_count 

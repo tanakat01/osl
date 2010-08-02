@@ -44,6 +44,7 @@ namespace osl
       volatile bool stop_all;
       volatile StopReason stop_reason;
       uint64_t node_count_hard_limit;
+      int last_memory_use1000;
       
       // work area
       MilliSeconds last_tested;
@@ -58,7 +59,7 @@ namespace osl
 	: start_time(MilliSeconds::now()), 
 	  next_iteration_coefficient(4.0), stop_all(0), stop_reason(NotStopped),
 	  node_count_hard_limit(std::numeric_limits<uint64_t>::max()),
-	  stable(true)
+	  last_memory_use1000(0), stable(true)
       {
       }
     };
@@ -160,6 +161,10 @@ namespace osl
       const vector<boost::shared_ptr<SearchMonitor> >& monitors() const
       {
 	return shared_timer->monitors;
+      }
+      int lastMemoryUseRatio1000() const 
+      {
+	return shared_timer->last_memory_use1000;
       }
     private:
       void testAndUpdateNextTimeTest(uint64_t node_count);
