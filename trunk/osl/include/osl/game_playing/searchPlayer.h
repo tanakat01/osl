@@ -86,6 +86,10 @@ namespace osl
       void setVerbose(int verbose=1);
       void setDrawCoef(int new_value) { config.draw_coef = new_value; }
       void setNextIterationCoefficient(double new_value);
+      double nextIterationCoefficient() const 
+      {
+	return config.next_iteration_coefficient;
+      }
       void enableSavePV(bool enable=true) { config.save_pv = enable; }
       void enableMultiPV(int width) { config.multi_pv_width = width; }
       void addMonitor(const boost::shared_ptr<search::SearchMonitor>&);
