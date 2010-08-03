@@ -102,6 +102,7 @@ namespace osl
       boost::shared_ptr<SearchPlayer> player;
       boost::scoped_ptr<Generator> generator;
       SpeculativeAllMoves::ResultVector& results;
+      double next_iteration_coefficient;
       Move current_move;
       volatile Status status;
       int seconds;
