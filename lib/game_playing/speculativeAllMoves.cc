@@ -156,7 +156,8 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
 
 osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::SearchAllMoves(ResultVector& r)
-  : results(r), current_move(Move::INVALID()), status(INITIAL), seconds(-1),
+  : results(r), next_iteration_coefficient(1.0),
+    current_move(Move::INVALID()), status(INITIAL), seconds(-1),
     stop_flag(false)
 {
 }
@@ -172,11 +173,12 @@ SearchAllMoves::setUp(const GameState& main_state,
 		      int standard_seconds, bool has_byoyomi)
 {
   NonBlockDelete::reset(player);
+  next_iteration_coefficient = main_player.nextIterationCoefficient();
   try
   {
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
     player->setVerbose(1);
-    player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 の半分
+    player->setNextIterationCoefficient(std::max(1.0, next_iteration_coefficient/2));
     state = main_state.clone();
     generator.reset(new Generator(*state, *player, *this, standard_seconds, has_byoyomi));
     seconds = standard_seconds;
@@ -286,7 +288,7 @@ SearchAllMoves::stopOtherThan(Move the_move)
       OslConfig::setUsiSilent(false);
 #endif
     assert(player);
-    player->setNextIterationCoefficient(4);
+    player->setNextIterationCoefficient(next_iteration_coefficient);
     player->setVerbose(2);
   }
 }
