@@ -26,7 +26,7 @@ osl::game_playing::SearchPlayer::
 Config::Config()
   : limit(1200), node_limit(800000), table_size(10000),
     table_record_limit(0), initial_limit(600), deepening_step(200),
-    verbose(0), next_iteration_coefficient(4), draw_coef(-1),
+    verbose(0), next_iteration_coefficient(3), draw_coef(-1),
     save_pv(true), node_count_hard_limit(std::numeric_limits<uint64_t>::max()),
     multi_pv_width(0)
 {
@@ -279,7 +279,7 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
   const int time_left = time_limit - elapsed;
   if (time_left <= 1)
     return 1;
-  const int seconds_for_this_move 
+  int seconds_for_this_move 
     = search::TimeControl::secondsForThisMove(time_left);
 
   // Think more if book leads us to near endgame
@@ -309,7 +309,10 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
     }
   }
   // others
-  return std::max(byoyomi, seconds_for_this_move);
+  seconds_for_this_move += byoyomi;
+  if (byoyomi >= 10 && time_left >= byoyomi*2)
+    seconds_for_this_move += byoyomi/2;
+  return seconds_for_this_move;
 }
 
 const osl::search::TimeAssigned osl::game_playing::

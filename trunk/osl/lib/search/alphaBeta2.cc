@@ -186,12 +186,14 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   boost::scoped_ptr<SimpleHashRecord> record_if_unavailable;
   int alloc_limit = curLimit(), memory1000 = lastMemoryUseRatio1000();
   const SimpleHashRecord *parent = hasLastRecord(1) ? lastRecord(1) : 0;
-  if (memory1000 > 500 && (root_limit >= 1600 || memory1000 > 750)
+  if (memory1000 > 400 && (root_limit >= 1600 || memory1000 > 750)
       && ! in_pv && ! state().inCheck() && (!parent||! parent->inCheck()))
   {
     alloc_limit -= (root_limit >= 1800) ? 300 : 200;
     if (memory1000 > 900)
       alloc_limit -= 200;
+    else if (memory1000 > 800)
+      alloc_limit -= 100;
     alloc_limit = std::max(0, alloc_limit);
   }
   SimpleHashRecord *record 
@@ -1360,6 +1362,9 @@ showPV(std::ostream& os, int result, Move m, char stable_char) const
   BOOST_FOREACH(Move m, pv[0]) {
     os << record::csa::show(m);
   }
+  const double elapsed = this->elapsed();
+  if (elapsed > 1.0)
+    os << " (" << elapsed << "s, " << OslConfig::memoryUseRatio()*100.0 << "%)";
   os << std::endl;
 #ifndef MINIMAL
 #ifndef _WIN32
@@ -1707,7 +1712,10 @@ computeBestMoveIteratively(int limit, const int step,
   if (this->table->isVerbose()) {
     std::cerr << " time assign/max " << this->timeAssigned().standard.toSeconds()
 	      << "/" << this->timeAssigned().max.toSeconds()
-	      << " multipv " << this->multi_pv;
+	      << " multipv " << this->multi_pv
+	      << " iteration " << this->nextIterationCoefficient()
+	      << " mem " << std::fixed << std::setprecision(2)
+	      << OslConfig::memoryUseRatio()*100.0 << "%";
     if (OslConfig::forceRootNullWindow())
       std::cerr << " root-null-window "
 		<< (OslConfig::rootNullWindow()*100.0/OslConfig::usiOutputPawnValue());
