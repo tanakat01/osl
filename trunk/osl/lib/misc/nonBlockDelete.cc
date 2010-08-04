@@ -2,6 +2,7 @@
  */
 #include "osl/misc/nonBlockDelete.h"
 #include "osl/misc/pointerQueue.h"
+#include "osl/oslConfig.h"
 #include <boost/thread.hpp>
 #include <iostream>
 
@@ -70,7 +71,7 @@ NonBlockDelete::waiting()
 
 void osl::misc::NonBlockDelete::resetAny(boost::shared_ptr<void>& ptr)
 {
-  if (finish) {
+  if (finish || OslConfig::memoryUseRatio() > 0.7) {
     ptr.reset();
     return;
   }
