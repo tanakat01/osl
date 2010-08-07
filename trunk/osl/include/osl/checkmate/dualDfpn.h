@@ -72,7 +72,7 @@ namespace osl
 			 const HashKey& key, const PathEncoding& path,
 			 Move last_move=Move::INVALID());
 
-      void runGC();
+      void runGC(bool verbose=false, size_t memory_use_ratio_1000=0);
 
       // debug
       void setVerbose(int level=1);
