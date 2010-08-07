@@ -422,7 +422,7 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
 #ifdef CHECKMATE_COUNT
   checkmate_before += checkmateSearcher().totalNodeCount() - count;
 #endif
-  if (this->root_limit >= 1600 && checkmate_limit >= 200)
+  if (this->root_limit >= 1600 && checkmate_limit >= 100)
     this->checkmate_searcher->runGC(this->table->isVerbose(),
 				    lastMemoryUseRatio1000());
   return win;
@@ -483,10 +483,9 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 #ifdef CHECKMATE_COUNT
   checkmate_after += checkmateSearcher().totalNodeCount() - count;
 #endif
-  if (this->root_limit >= 1600 && checkmate_limit >= 200)
+  if (this->root_limit >= 1600 && checkmate_limit >= 100)
     this->checkmate_searcher->runGC(this->table->isVerbose(),
 				    lastMemoryUseRatio1000());
-
   return win;
 }
 

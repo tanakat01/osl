@@ -294,7 +294,7 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
       return seconds_for_this_move*2;
     }
   }
-  if (byoyomi == 0) 
+  if (byoyomi == 0 || time_left >= byoyomi*60) 
   {
     // do not think too much in opening
     if (progress.progress16().value() == 0) {
