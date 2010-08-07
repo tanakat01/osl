@@ -147,7 +147,7 @@ struct osl::checkmate::DualDfpn::Shared
   CArray<OraclePool,2> pool;
   size_t main_node_count;
   size_t simulation_count;
-  size_t last_gc, gc_threshold;
+  volatile size_t last_gc, gc_threshold;
   CArray<stat::Average,max_oracle_list_size> proof_by_oracle;
   CArray<bool,2> blocking_verify;
 #ifdef OSL_SMP
