@@ -695,6 +695,9 @@ examineMovesRootPar(int tree_id)
 	testMoveRoot<BLACK>(tree_id, m);
       else
 	testMoveRoot<WHITE>(tree_id, m);
+      if (this->root_limit >= 1600)
+	this->checkmate_searcher->runGC(this->table->isVerbose(),
+					lastMemoryUseRatio1000());
     }
     catch (BetaCut& e) {
       std::cerr << "caught BetaCut at root " << info->thread_id << "\n";

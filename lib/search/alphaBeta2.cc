@@ -186,13 +186,20 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   boost::scoped_ptr<SimpleHashRecord> record_if_unavailable;
   int alloc_limit = curLimit(), memory1000 = lastMemoryUseRatio1000();
   const SimpleHashRecord *parent = hasLastRecord(1) ? lastRecord(1) : 0;
-  if (memory1000 > 400 && (root_limit >= 1600 || memory1000 > 750)
+  const uint64_t table_use = this->table->memoryUse();
+  if (table_use*8 > OslConfig::memoryUseLimit()
+      && memory1000 > 300 && (root_limit >= 1600 || memory1000 > 500)
       && ! in_pv && ! state().inCheck() && (!parent||! parent->inCheck()))
   {
-    alloc_limit -= (root_limit >= 1800) ? 300 : 200;
+    if (table_use*6 > OslConfig::memoryUseLimit())
+      alloc_limit -= std::max(root_limit - 1400, 200);
+    else
+      alloc_limit -= std::max((root_limit - 1400)*3/4, 0);
     if (memory1000 > 900)
+      alloc_limit -= 400;
+    else if (root_limit >= 1600 && memory1000 > 800)
       alloc_limit -= 200;
-    else if (memory1000 > 800)
+    else if (root_limit >= 1600 && memory1000 > 700)
       alloc_limit -= 100;
     alloc_limit = std::max(0, alloc_limit);
   }
@@ -415,6 +422,9 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
 #ifdef CHECKMATE_COUNT
   checkmate_before += checkmateSearcher().totalNodeCount() - count;
 #endif
+  if (this->root_limit >= 1600 && checkmate_limit >= 200)
+    this->checkmate_searcher->runGC(this->table->isVerbose(),
+				    lastMemoryUseRatio1000());
   return win;
 }
 
@@ -473,6 +483,9 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 #ifdef CHECKMATE_COUNT
   checkmate_after += checkmateSearcher().totalNodeCount() - count;
 #endif
+  if (this->root_limit >= 1600 && checkmate_limit >= 200)
+    this->checkmate_searcher->runGC(this->table->isVerbose(),
+				    lastMemoryUseRatio1000());
 
   return win;
 }
@@ -1572,6 +1585,9 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       addMultiPV(P, result, m.getMove());
     }
 #endif
+    if (this->root_limit >= 1600)
+      this->checkmate_searcher->runGC(this->table->isVerbose(),
+				      lastMemoryUseRatio1000());
   }
 }
 
@@ -1612,6 +1628,8 @@ findCheckmateInPV(int verify_node, CArray<bool,2>& king_in_threat)
   SearchState2::checkmate_t *checkmate_searcher = this->checkmate_searcher;
   for (size_t i=0; i<pv.size(); ++i)
   {
+    this->checkmate_searcher->runGC(this->table->isVerbose(),
+				    this->lastMemoryUseRatio1000());
     assert(pv[i].isPass() || state.isValidMove(pv[i]));
     if (! pv[i].isPass() && ! state.isValidMove(pv[i]))
     {
@@ -1671,7 +1689,8 @@ findCheckmateInPV(int verify_node, CArray<bool,2>& king_in_threat)
     }
     state.changeTurn();
   }
-  this->checkmate_searcher->runGC();
+  this->checkmate_searcher->runGC(this->table->isVerbose(),
+				  this->lastMemoryUseRatio1000());
   this->updateCheckmateCount();
   return found;
 }
@@ -2230,7 +2249,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     this->testStop();
   }
-  this->checkmate_searcher->runGC();
+  this->checkmate_searcher->runGC(this->table->isVerbose(),
+				  this->lastMemoryUseRatio1000());
 #endif
   const int ValueNone = window.alpha(P) - EvalTraits<P>::delta;
   int best_value = ValueNone;
@@ -2274,6 +2294,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  this->setStable(false);
 	  window = window_copy;
 	}
+	this->checkmate_searcher->runGC(this->table->isVerbose(),
+					this->lastMemoryUseRatio1000());
       }
     }
     for (;i<moves.size() && best_value == ValueNone; ++i) {
@@ -2302,6 +2324,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       }
       else if (result == ValueNone)
 	this->setStable(false);
+      this->checkmate_searcher->runGC(this->table->isVerbose(),
+				      this->lastMemoryUseRatio1000());
     }
     // other moves
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
