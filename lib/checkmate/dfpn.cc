@@ -756,6 +756,7 @@ List::findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move
       continue;
     if (attack_stand.isSuperiorOrEqualTo(record.proofPieces())) {
       result.setFrom(record);
+      ++record.node_count;
       if (record.last_move == last_move)
 	break;
     }

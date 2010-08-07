@@ -24,7 +24,8 @@ namespace osl
 #endif
       Move best_move;
       PieceStand proof_pieces;
-      unsigned int node_count, tried_oracle;
+      mutable unsigned int node_count;
+      unsigned int tried_oracle;
       /** 合流検知+simulation中の簡易 無限ループ回避 */
       Move last_move;		
       /** solved のmax */
