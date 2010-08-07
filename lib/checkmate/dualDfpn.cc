@@ -20,6 +20,7 @@
 #  include "osl/stat/ratio.h"
 #endif
 #include "osl/misc/milliSeconds.h"
+#include "osl/oslConfig.h"
 #include <boost/foreach.hpp>
 #include <iostream>
 #include <iomanip>
@@ -153,8 +154,8 @@ struct osl::checkmate::DualDfpn::Shared
   boost::mutex mutex;
   boost::condition condition;
   CArray<LightMutex,max_oracle_list_size> proof_by_oracle_mutex;
-  volatile int shared_table_user, shared_table_gc_wait;
 #endif
+  volatile int shared_table_user, shared_table_gc_wait;
 #ifdef OSL_DFPN_SMP
   boost::scoped_ptr<DfpnParallel> parallel_search;
 #endif
