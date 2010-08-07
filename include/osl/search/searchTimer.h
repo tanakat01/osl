@@ -44,7 +44,7 @@ namespace osl
       volatile bool stop_all;
       volatile StopReason stop_reason;
       uint64_t node_count_hard_limit;
-      int last_memory_use1000;
+      volatile int last_memory_use1000;
       
       // work area
       MilliSeconds last_tested;

@@ -1,7 +1,7 @@
 /* simpleHashTable.h
  */
-#ifndef _SIMPLE_HASHTABLE_H
-#define _SIMPLE_HASHTABLE_H
+#ifndef OSL_SIMPLE_HASHTABLE_H
+#define OSL_SIMPLE_HASHTABLE_H
 
 #include "osl/container/generalSimpleHashTable.h"
 #include "osl/container/moveVector.h"
@@ -82,6 +82,7 @@ namespace osl
       int divSize() const;
 
       void getPV(const HashKey&, MoveVector&, size_t *quiesce_start=0) const;
+      uint64_t memoryUse() const;
     };
     
   } // namespace search
@@ -89,7 +90,7 @@ namespace osl
   using search::SimpleHashTable;
 } // namespace osl
 
-#endif /* _SIMPLE_HASHTABLE_H_ */
+#endif /* OSL_SIMPLE_HASHTABLE_H_ */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
