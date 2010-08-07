@@ -18,10 +18,16 @@ SimpleHashTable(size_t capacity, int minimum_recordlimit, int v)
 {
 }
 
+uint64_t osl::search::SimpleHashTable::
+memoryUse() const
+{
+  return 1ull * (sizeof(SimpleHashRecord)+sizeof(HashKey)+sizeof(SimpleHashRecord*)) * size();
+}
+
 osl::search::SimpleHashTable::
 ~SimpleHashTable() 
 {
-  const uint64_t memory_use = 1ull * (sizeof(SimpleHashRecord)+sizeof(HashKey)+sizeof(SimpleHashRecord*)) * size();
+  const uint64_t memory_use = memoryUse();
   if ((verbose > 1 && size()) || memory_use > (1024*(1ull<<20)))
   {
     std::cerr << "SimpleHashTable size: " << size() << " ("
