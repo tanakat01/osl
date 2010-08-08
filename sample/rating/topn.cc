@@ -101,7 +101,7 @@ void show(const NumEffectState& state, Move next)
   RatingEnv env;
   env.make(state);
 
-  feature_set.generateLogProbNormalized(state, env, 2000, moves);
+  feature_set.generateLogProb(state, env, 2000, moves);
   const MoveLogProb *rm = moves.find(next);
   if (! rm)
     return;

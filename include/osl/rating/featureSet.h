@@ -70,8 +70,6 @@ namespace osl
 			  int limit, RatedMoveVector& out, bool in_pv_or_all=true) const;
       void generateLogProb(const NumEffectState& state, const RatingEnv& env,
 			   int limit, MoveLogProbVector& out, bool in_pv_or_all=true) const;
-      void generateLogProbNormalized(const NumEffectState& state, const RatingEnv& env,
-				     int limit, MoveLogProbVector& out, bool in_pv_or_all=true) const;
       int logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbSeePlus(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbKingEscape(const NumEffectState& state, const RatingEnv& env, Move) const;
