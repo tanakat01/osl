@@ -110,8 +110,9 @@ namespace osl
     };
     struct AlphaBeta2SharedRoot
     {
-      /** value for each iteration */
-      vector<int> last_root_value;
+      /** value for each pv-update, for each iteration */
+      vector<int> root_values, root_values_for_iteration;
+      vector<Move> best_move_for_iteration;
       /** history of pv */
       vector<RootPV> last_pv;
       /** best move of the previous completed iteration */
@@ -122,6 +123,14 @@ namespace osl
       {
       }
       void showLastPv(int limit) const;
+      int sameBestMoves() const 
+      {
+	int ret = 0;
+	for (int i=best_move_for_iteration.size()-2; i>=0; --i, ++ret)
+	  if (best_move_for_iteration[i] != best_move_for_iteration[i+1])
+	    break;
+	return ret;
+      }
     };
 
     template <class EvalT> class AlphaBeta2Parallel;
