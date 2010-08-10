@@ -1287,7 +1287,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
     lk.reset(new boost::mutex::scoped_lock(OslConfig::lock_io)); // lock_smp?
 #endif
   this->makePV(m);
-  const int last_root_value = shared_root->last_root_value.size() ? shared_root->last_root_value.back() : 0;
+  const int last_root_value = shared_root->root_values_for_iteration.size() ? shared_root->root_values_for_iteration.back() : 0;
   const int threshold = stableThreshold(P, last_root_value);
   bool new_stable = eval::betterThan(P, result, threshold);
   shared_root->last_root_value_update = result;
@@ -1297,8 +1297,8 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 	  || eval::betterThan(P, result, eval_t::captureValue(newPtypeO(alt(P),KING))))) {
     new_stable = false;
   }
-  if (new_stable && shared_root->last_root_value.size() > 1) {
-    const int last_root_value2 = shared_root->last_root_value[shared_root->last_root_value.size()-2];
+  if (new_stable && shared_root->root_values_for_iteration.size() > 1) {
+    const int last_root_value2 = shared_root->root_values_for_iteration[shared_root->root_values_for_iteration.size()-2];
     const int threshold2 = stableThreshold(P, last_root_value2);
     if (eval::betterThan(P, threshold2, result)
 	&& eval::betterThan(P, last_root_value2, last_root_value))
@@ -1775,8 +1775,9 @@ computeBestMoveIteratively(int limit, const int step,
     }
 
     MoveLogProb search_move;
-    this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, 0));
+    this->shared_root->root_values.push_back(alphaBetaSearchRoot(search_move, 0));
     this->shared_root->last_root_move = search_move.getMove();
+    this->shared_root->best_move_for_iteration.push_back(search_move.getMove());
     if (this->table->verboseLevel() > 1)
       std::cerr << "=> quiesce "
 		<< record::csa::show(search_move.getMove()) << "\n";
@@ -1791,7 +1792,7 @@ computeBestMoveIteratively(int limit, const int step,
       try {
 	for (int i=0; i<8; ++i)
 	{
-	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative+this->rootLimitBias()));
+	  this->shared_root->root_values.push_back(alphaBetaSearchRoot(search_move, limit_iterative+this->rootLimitBias()));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
 	  if (this->stopping())
@@ -1819,6 +1820,9 @@ computeBestMoveIteratively(int limit, const int step,
 
       last_iteration_consumed = this->elapsed() - total_consumed;
       total_consumed += last_iteration_consumed;
+      this->shared_root->best_move_for_iteration.push_back(last_best_move);
+      this->shared_root->root_values_for_iteration.push_back
+	(this->shared_root->root_values.back());
 
       this->updateCheckmateCount();
       if (this->table->verboseLevel() > 2) {
@@ -1848,6 +1852,25 @@ computeBestMoveIteratively(int limit, const int step,
 	double coef = this->nextIterationCoefficient();
 	if (! this->isStableNow())
 	  coef = std::min(0.5, coef);
+	else {
+	  const int same_best_moves = this->shared_root->sameBestMoves();
+	  if (same_best_moves == 0) {
+	    if (this->table->verboseLevel() > 2 && coef > 0.75)
+	      std::cerr << "info: " << coef << " -> 0.75 by bestmove update\n";
+	    coef = std::min(0.75, coef);
+	  }
+	  else if (same_best_moves >= 3) {
+	    const Move last_move = this->lastMove();
+	    if (last_move.isNormal()
+		&& last_move.to() == last_best_move.to()
+		&& isMajor(last_best_move.capturePtype())
+		&& isMajorNonPieceOK(last_move.capturePtype())) {
+	      if (coef < 5.0 && this->table->verboseLevel() > 2)
+		std::cerr << "info: " << coef << " -> 5.0 by takeback major piece\n";
+	      coef = std::max(5.0, coef);
+	    }
+	  }
+	}
 	if (current_time_left 
 	    < last_iteration_consumed * coef)
 	  time_over = true;
@@ -1891,7 +1914,7 @@ computeBestMoveIteratively(int limit, const int step,
       try {
 	for (int i=0; i<8; ++i)
 	{
-	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit+this->rootLimitBias()));
+	  this->shared_root->root_values.push_back(alphaBetaSearchRoot(search_move, limit+this->rootLimitBias()));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
 	  if (this->stopping())
@@ -1921,6 +1944,9 @@ computeBestMoveIteratively(int limit, const int step,
       this->updateCheckmateCount();
       this->recorder.finishSearch(search_move.getMove(), total_consumed,
 			    this->table->verboseLevel());
+      this->shared_root->best_move_for_iteration.push_back(last_best_move);
+      this->shared_root->root_values_for_iteration.push_back
+	(this->shared_root->root_values.back());
 
       if (last_best_move.isNormal())
 	break;
@@ -1974,7 +2000,7 @@ finish:
     additional_info->moves.clear();
     additional_info->root_limit = this->root_limit;
   }
-  if (additional_info && this->shared_root->last_root_value.size() > 1) { // last_root_value[0] is for quiesce
+  if (additional_info && this->shared_root->root_values.size() > 1) { // last_root_value[0] is for quiesce
     assert(last_best_move == this->shared_root->last_root_move);
     additional_info->move = last_best_move;
     const double scale = 200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN));
@@ -2260,7 +2286,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     {
       // try aspiration window if we have sufficient limit
       const int root_alpha =
-	this->rootAlpha(P, this->shared_root->last_root_value.size() ? this->shared_root->last_root_value.back() : 0,
+	this->rootAlpha(P, this->shared_root->root_values.size() ? this->shared_root->root_values.back() : 0,
 			this->eval.progress16());
       if (EvalTraits<P>::betterThan(root_alpha, window.alpha(P))) {
 	const Window window_copy = window;
