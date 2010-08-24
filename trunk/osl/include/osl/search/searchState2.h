@@ -1,7 +1,7 @@
 /* searchState2.h
  */
-#ifndef SEARCHSTATE2_H
-#define SEARCHSTATE2_H
+#ifndef OSL_SEARCHSTATE2_H
+#define OSL_SEARCHSTATE2_H
 
 #include "osl/search/killerMoveTable.h"
 #include "osl/search/bigramKillerMove.h"
@@ -540,7 +540,7 @@ namespace osl
 #undef search_assert
 #undef search_assert2
 
-#endif /* SEARCHSTATE2_H */
+#endif /* OSL_SEARCHSTATE2_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

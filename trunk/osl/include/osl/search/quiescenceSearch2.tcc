@@ -744,7 +744,9 @@ searchMain(QuiescenceRecord *record,
 #if (!defined OSL_USE_RACE_DETECTOR) && (!defined MINIMAL)
   state.depth_node_count_quiesce[state.curDepth()]++;
 #endif
+#ifndef DONT_USE_CHECKMATE
   const int node_count_before = node_count;
+#endif
   const Position last_to = last_move.to();
   int cur_val = base_t::winByCheckmate(alt(P));
   if (has_record)
