@@ -596,7 +596,9 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
+#ifndef DONT_USE_CHECKMATE
   const int node_count_at_beginning = nodeCount();
+#endif
 #if (! defined OSL_USE_RACE_DETECTOR) && (! defined MINIMAL)
   depth_node_count[this->curDepth()]++;
 #endif
@@ -1802,6 +1804,9 @@ computeBestMoveIteratively(int limit, const int step,
 	  int verify_node_limit = limit <= (1200 + this->rootLimitBias()) ? 10000 : 40000;
 	  if (this->timeAssigned().standard.toSeconds() < 20)
 	    verify_node_limit /= 4;
+#ifdef DONT_USE_CHECKMATE
+	  break;
+#endif
 	  need_more_verify = findCheckmateInPV(verify_node_limit, king_in_threat);
 	  if (need_more_verify == PVStable
 	      || (i > 0 && need_more_verify == PVThreatmateNotRecord))
@@ -1924,6 +1929,9 @@ computeBestMoveIteratively(int limit, const int step,
 	  int verify_node_limit = limit <= (1200 + this->rootLimitBias()) ? 10000 : 40000;
 	  if (this->timeAssigned().standard.toSeconds() < 20)
 	    verify_node_limit /= 4;
+#ifdef DONT_USE_CHECKMATE
+	  break;
+#endif
 	  need_more_verify = findCheckmateInPV(verify_node_limit, king_in_threat);
 	  if (need_more_verify == PVStable
 	      || (i > 0 && need_more_verify == PVThreatmateNotRecord))
