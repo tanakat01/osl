@@ -1961,7 +1961,7 @@ computeBestMoveIteratively(int limit, const int step,
       this->testStop();
 
       // ほっておくと投了
-      if (limit >= 2000)
+      if (limit >= 2000 || this->root_ignore_moves)
 	break;
 
       limit += 200;
