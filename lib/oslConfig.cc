@@ -47,9 +47,10 @@ const int osl::OslConfig::default_ncpus = OSL_NCPUS;
 int osl::OslConfig::num_cpu = default_ncpus;
 volatile bool osl::OslConfig::usi_mode = false, 
   osl::OslConfig::usi_mode_silent = false, 
-  osl::OslConfig::force_root_null_window = false;
+  osl::OslConfig::force_root_window = false;
 int osl::OslConfig::usi_output_pawn_value = 100; 
-volatile int osl::OslConfig::root_null_window = 0; 
+volatile int osl::OslConfig::root_window_alpha = 0; 
+volatile int osl::OslConfig::root_window_beta = 0; 
 boost::mutex osl::OslConfig::lock_io;
 
 namespace

@@ -1700,16 +1700,22 @@ template <class EvalT>
 int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
 {
-  if (OslConfig::forceRootNullWindow()) {
+  const Player Turn = this->state().getTurn();
+  if (OslConfig::forceRootWindow()) {
     const double scale = this->eval.captureValue(newPtypeO(WHITE,PAWN))/2;
-    int a = (int)(OslConfig::rootNullWindow()*scale/OslConfig::usiOutputPawnValue());
-    if (a % 2 == 0) 
-      a += (a > 0) ? 1 : -1;
-    Window root_window(a, a);
+    std::pair<int,int> ab = OslConfig::rootWindow();
+    ab = std::make_pair((int)(ab.first*scale/OslConfig::usiOutputPawnValue()),
+			(int)(ab.second*scale/OslConfig::usiOutputPawnValue()));
+    if (ab.first % 2 == 0) 
+      ab.first += (ab.first > 0) ? 1 : -1;
+    if (ab.second % 2 == 0) 
+      ab.second += (ab.second > 0) ? 1 : -1;
+    if (eval::betterThan(Turn, ab.first, ab.second))
+      ab = std::make_pair(ab.second, ab.first);
+    Window root_window(Turn, ab.first, ab.second);
     assert(root_window.isConsistent());
     return alphaBetaSearchRoot(root_window, best_move, limit);
   }
-  const Player Turn = this->state().getTurn();
   Window root_window = this->fullWindow(Turn);
   return alphaBetaSearchRoot(root_window, best_move, limit);
 }
@@ -1736,9 +1742,18 @@ computeBestMoveIteratively(int limit, const int step,
 	      << " iteration " << this->nextIterationCoefficient()
 	      << " mem " << std::fixed << std::setprecision(2)
 	      << OslConfig::memoryUseRatio()*100.0 << "%";
-    if (OslConfig::forceRootNullWindow())
-      std::cerr << " root-null-window "
-		<< (OslConfig::rootNullWindow()*100.0/OslConfig::usiOutputPawnValue());
+    if (OslConfig::forceRootWindow()) {
+      std::pair<int,int> ab = OslConfig::rootWindow();
+      if (ab.first == ab.second)
+	std::cerr << " root-null-window "
+		  << (ab.first*100.0/OslConfig::usiOutputPawnValue());
+      else
+	std::cerr << " root-window ["
+		  << (ab.first*100.0/OslConfig::usiOutputPawnValue())
+		  << ", "
+		  << (ab.second*100.0/OslConfig::usiOutputPawnValue())
+		  << "]";
+    }
     std::cerr << "\n";
   }
   initial_limit = std::min(initial_limit, limit);
@@ -1866,7 +1881,7 @@ computeBestMoveIteratively(int limit, const int step,
 	  }
 	  else if (same_best_moves >= 3) {
 	    const Move last_move = this->lastMove();
-	    if (last_move.isNormal()
+	    if (last_move.isNormal() && last_best_move.isNormal()
 		&& last_move.to() == last_best_move.to()
 		&& isMajor(last_best_move.capturePtype())
 		&& isMajorNonPieceOK(last_move.capturePtype())) {
@@ -2331,7 +2346,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 					this->lastMemoryUseRatio1000());
       }
     }
-    for (;i<moves.size() && best_value == ValueNone; ++i) {
+    for (; i<moves.size() && best_value == ValueNone
+	   && window == fullWindow(P); ++i) {
       const MoveLogProb& m = moves[i];
 #ifndef GPSONE
       {
