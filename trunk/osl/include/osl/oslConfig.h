@@ -7,6 +7,7 @@
 #include <boost/thread/mutex.hpp>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 namespace osl
 {
@@ -60,14 +61,18 @@ namespace osl
 
     static void setUsiOutputPawnValue(int new_value) { usi_output_pawn_value = new_value; }
     static int usiOutputPawnValue() { return usi_output_pawn_value; }
-    static bool forceRootNullWindow() { return force_root_null_window; }
-    static int rootNullWindow() { return root_null_window; }
-    static void setRootNullWindow(int value) 
-    {
-      root_null_window = value; 
-      force_root_null_window = true;
+    static bool forceRootWindow() { return force_root_window; }
+    static std::pair<int,int> rootWindow() 
+    { 
+      return std::make_pair(root_window_alpha, root_window_beta); 
     }
-    static void resetRootNullWindow() { force_root_null_window = false; }
+    static void setRootWindow(int alpha, int beta) 
+    {
+      root_window_alpha = alpha;
+      root_window_beta  = beta;
+      force_root_window = true;
+    }
+    static void resetRootWindow() { force_root_window = false; }
   private:
     static const std::string makeHome();
     static const std::string makeTest();
@@ -82,8 +87,8 @@ namespace osl
     static int num_cpu;
     static volatile bool usi_mode, usi_mode_silent;
     static int usi_output_pawn_value;
-    static volatile bool force_root_null_window;
-    static volatile int root_null_window;
+    static volatile bool force_root_window;
+    static volatile int root_window_alpha, root_window_beta;
   public:
     static boost::mutex lock_io;
   };
