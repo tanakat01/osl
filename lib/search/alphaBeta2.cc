@@ -313,7 +313,13 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
     int threatmate_limit = 0;
 
     threatmate_limit = 4500-this->curDepth()*1000;
-    threatmate_limit = std::max(threatmate_limit, 100);
+    int threatmate_max = 0;
+    if (record->nodeCount() >= 1000
+	|| (record->nodeCount() >= 200 
+	    && (state().king8Info(P).dropCandidate()
+		|| state().king8Info(P).template hasMoveCandidate<PlayerTraits<P>::opponent>(state()))))
+      threatmate_max = 100;
+    threatmate_limit = std::max(threatmate_limit, threatmate_max);
     if (! in_pv)
       threatmate_limit /= 2;
     if (root_limit < 800)
