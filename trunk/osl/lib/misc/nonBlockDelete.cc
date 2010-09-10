@@ -71,7 +71,7 @@ NonBlockDelete::waiting()
 
 void osl::misc::NonBlockDelete::resetAny(boost::shared_ptr<void>& ptr)
 {
-  if (finish || OslConfig::memoryUseRatio() > 0.4) {
+  if (finish || OslConfig::memoryUseRatio() > 0.9) {
     ptr.reset();
     return;
   }
