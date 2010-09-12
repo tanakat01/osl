@@ -136,7 +136,7 @@ PinPtypeAll::evalOne(const NumEffectState &state)
     }
     else if (king.x() == piece.position().x())
     {
-      if (state.hasEffectByPtypeStrict<LANCE>(PlayerTraits<Defense>::opponent,
+      if (state.hasEffectByPtypeStrict<LANCE>(alt(Defense),
 					      piece.position())) // lance
       {
 	result +=

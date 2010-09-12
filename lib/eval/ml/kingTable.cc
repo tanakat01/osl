@@ -155,9 +155,9 @@ KingPieceRelativeNoSupport::eval(const NumEffectState &state)
   while (black.any())
   {
     const Piece piece = state.getPieceOf(black.takeOneBit());
-    const int index_attack = index(BLACK, kings[PlayerTraits<WHITE>::index],
+    const int index_attack = index(BLACK, kings[WHITE],
 				   piece);
-    const int index_defense = index(BLACK, kings[PlayerTraits<BLACK>::index],
+    const int index_defense = index(BLACK, kings[BLACK],
 				    piece) + ONE_DIM / 2;
     adjust<1>(index_attack, index_defense, result);
   }
@@ -166,9 +166,9 @@ KingPieceRelativeNoSupport::eval(const NumEffectState &state)
   while (white.any())
   {
     const Piece piece = state.getPieceOf(white.takeOneBit());
-    const int index_attack = index(WHITE, kings[PlayerTraits<BLACK>::index],
+    const int index_attack = index(WHITE, kings[BLACK],
 				   piece);
-    const int index_defense = index(WHITE, kings[PlayerTraits<WHITE>::index],
+    const int index_defense = index(WHITE, kings[WHITE],
 				    piece) + ONE_DIM / 2;
     adjust<-1>(index_attack, index_defense, result);
   }
@@ -255,9 +255,9 @@ KingPieceRelativeNoSupport::evalWithUpdate(
   {
     const Piece piece = state.getPieceOf(black_old.takeOneBit());
     const int index_attack =
-      index(BLACK, kings[PlayerTraits<WHITE>::index], piece);
+      index(BLACK, kings[WHITE], piece);
     const int index_defense =
-      index(BLACK, kings[PlayerTraits<BLACK>::index], piece) + ONE_DIM / 2;
+      index(BLACK, kings[BLACK], piece) + ONE_DIM / 2;
     adjust<-1>(index_attack, index_defense, result);
   }
   // old 1, new 0
@@ -267,9 +267,9 @@ KingPieceRelativeNoSupport::evalWithUpdate(
   {
     const Piece piece = state.getPieceOf(black_new.takeOneBit());
     const int index_attack =
-      index(BLACK, kings[PlayerTraits<WHITE>::index], piece);
+      index(BLACK, kings[WHITE], piece);
     const int index_defense =
-      index(BLACK, kings[PlayerTraits<BLACK>::index], piece) + ONE_DIM / 2;
+      index(BLACK, kings[BLACK], piece) + ONE_DIM / 2;
     adjust<1>(index_attack, index_defense, result);
   }
 
@@ -282,9 +282,9 @@ KingPieceRelativeNoSupport::evalWithUpdate(
   {
     const Piece piece = state.getPieceOf(white_old.takeOneBit());
     const int index_attack =
-      index(WHITE, kings[PlayerTraits<BLACK>::index], piece);
+      index(WHITE, kings[BLACK], piece);
     const int index_defense =
-      index(WHITE, kings[PlayerTraits<WHITE>::index], piece) + ONE_DIM / 2;
+      index(WHITE, kings[WHITE], piece) + ONE_DIM / 2;
     adjust<1>(index_attack, index_defense, result);
   }
   // old 1, new 0
@@ -294,9 +294,9 @@ KingPieceRelativeNoSupport::evalWithUpdate(
   {
     const Piece piece = state.getPieceOf(white_new.takeOneBit());
     const int index_attack =
-      index(WHITE, kings[PlayerTraits<BLACK>::index], piece);
+      index(WHITE, kings[BLACK], piece);
     const int index_defense =
-      index(WHITE, kings[PlayerTraits<WHITE>::index], piece) + ONE_DIM / 2;
+      index(WHITE, kings[WHITE], piece) + ONE_DIM / 2;
     adjust<-1>(index_attack, index_defense, result);
   }
 
@@ -780,12 +780,12 @@ osl::eval::ml::King25EffectEach<Stage>::effectState(
   const NumEffectState &state,
   Position target)
 {
-  if (!state.hasEffectBy(PlayerTraits<Defense>::opponent, target))
+  if (!state.hasEffectBy(alt(Defense), target))
   {
     return static_cast<EffectState>(std::min(2, state.countEffect(Defense, target)));
   }
   const int diff = state.countEffect(Defense, target) -
-    state.countEffect(PlayerTraits<Defense>::opponent, target);
+    state.countEffect(alt(Defense), target);
   return static_cast<EffectState>(std::max(-2, std::min(2, diff)) + ATTACK_DIFF_0);
 }
 
@@ -1429,9 +1429,9 @@ KingMobility::evalOne(const NumEffectState &state)
   const int king_y = (P == BLACK ? king.y() : 10 - king.y()) - 1;
   int indexBase=9*8*(king_y+9*king_x);
   if(P==BLACK){
-    if (state.hasPieceOnStand<ROOK>(PlayerTraits<P>::opponent))
+    if (state.hasPieceOnStand<ROOK>(alt(P)))
     {
-      if(state.hasPieceOnStand<BISHOP>(PlayerTraits<P>::opponent)){
+      if(state.hasPieceOnStand<BISHOP>(alt(P))){
 	result =
 	  rook_bishop_table[indexBase+0*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
 	  rook_bishop_table[indexBase+1*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
@@ -1454,7 +1454,7 @@ KingMobility::evalOne(const NumEffectState &state)
 	  rook_table[indexBase+7*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))];
       }
     }
-    else if(state.hasPieceOnStand<BISHOP>(PlayerTraits<P>::opponent)){
+    else if(state.hasPieceOnStand<BISHOP>(alt(P))){
       result = 
 	bishop_table[indexBase+0*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
 	bishop_table[indexBase+1*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
@@ -1478,9 +1478,9 @@ KingMobility::evalOne(const NumEffectState &state)
     }
   }
   else{
-    if (state.hasPieceOnStand<ROOK>(PlayerTraits<P>::opponent))
+    if (state.hasPieceOnStand<ROOK>(alt(P)))
     {
-      if(state.hasPieceOnStand<BISHOP>(PlayerTraits<P>::opponent)){
+      if(state.hasPieceOnStand<BISHOP>(alt(P))){
 	result = -(
 	  rook_bishop_table[indexBase+7*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
 	  rook_bishop_table[indexBase+6*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
@@ -1503,7 +1503,7 @@ KingMobility::evalOne(const NumEffectState &state)
 	  rook_table[indexBase+0*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))]);
       }
     }
-    else if(state.hasPieceOnStand<BISHOP>(PlayerTraits<P>::opponent)){
+    else if(state.hasPieceOnStand<BISHOP>(alt(P))){
       result = -(
 	bishop_table[indexBase+7*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
 	bishop_table[indexBase+6*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+

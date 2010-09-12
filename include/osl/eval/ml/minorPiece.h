@@ -568,7 +568,7 @@ namespace osl
 	  {
 	    const Piece up_piece = state.getPieceAt(up);
 	    if (up_piece.isEmpty() &&
-		(state.hasEffectByPtype<PAWN>(PlayerTraits<P>::opponent, up) ||
+		(state.hasEffectByPtype<PAWN>(alt(P), up) ||
 		 !state.isPawnMaskSet<PlayerTraits<P>::opponent>(silver.position().x())))
 	    {
 	      const int x_diff =
@@ -969,7 +969,7 @@ namespace osl
 	  CArray<Position, 2> kings = {{ state.getKingPosition<BLACK>(),
 					 state.getKingPosition<WHITE>() }};
 	  // old without, new with
-	  PieceMask black_old = (~effected_mask[PlayerTraits<Attacked>::opponent]) & new_mask[PlayerTraits<Attacked>::opponent] & state.getOnBoardMask(Attacked);
+	  PieceMask black_old = (~effected_mask[alt(Attacked)]) & new_mask[alt(Attacked)] & state.getOnBoardMask(Attacked);
 	  black_old.reset(moved_piece_number);
 	  while (black_old.any())
 	  {
@@ -977,9 +977,9 @@ namespace osl
 	    const bool has_support =
 	      new_mask[Attacked].test(piece.number());
 	    const int index_king_black_turn_attack =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, has_support, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == BLACK, has_support, piece);
 	    const int index_king_white_turn_attack =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, has_support, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == WHITE, has_support, piece);
 	    const int index_king_black_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == BLACK, has_support, piece);
 	    const int index_king_white_turn_defense =
@@ -991,17 +991,17 @@ namespace osl
 	  }
 
 	  // old with, new without
-	  PieceMask black_new = effected_mask[PlayerTraits<Attacked>::opponent] & (~new_mask[PlayerTraits<Attacked>::opponent]) & state.getOnBoardMask(Attacked);
+	  PieceMask black_new = effected_mask[alt(Attacked)] & (~new_mask[alt(Attacked)]) & state.getOnBoardMask(Attacked);
 	  black_new.reset(moved_piece_number);
 	  while (black_new.any())
 	  {
 	    const Piece piece = state.getPieceOf(black_new.takeOneBit());
 	    const bool has_support =
-	      effected_mask[PlayerTraits<Attacked>::index].test(piece.number());
+	      effected_mask[Attacked].test(piece.number());
 	    const int index_king_black_turn_attack =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, has_support, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == BLACK, has_support, piece);
 	    const int index_king_white_turn_attack =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, has_support, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == WHITE, has_support, piece);
 	    const int index_king_black_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == BLACK, has_support, piece);
 	    const int index_king_white_turn_defense =
@@ -1012,24 +1012,24 @@ namespace osl
 	      result);
 	  }
 	  // old with, new with, self with, self without
-	  PieceMask black_self_old = effected_mask[PlayerTraits<Attacked>::opponent] & new_mask[PlayerTraits<Attacked>::opponent] &
+	  PieceMask black_self_old = effected_mask[alt(Attacked)] & new_mask[alt(Attacked)] &
 	    effected_mask[Attacked] & (~new_mask[Attacked]) & state.getOnBoardMask(Attacked);
 	  black_self_old.reset(moved_piece_number);
 	  while (black_self_old.any())
 	  {
 	    const Piece piece = state.getPieceOf(black_self_old.takeOneBit());
 	    const int index_king_black_turn_attack =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, false, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == BLACK, false, piece);
 	    const int index_king_white_turn_attack =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, false, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == WHITE, false, piece);
 	    const int index_king_black_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == BLACK, false, piece);
 	    const int index_king_white_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == WHITE, false, piece);
 	    const int index_king_black_turn_attack_old =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, true, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == BLACK, true, piece);
 	    const int index_king_white_turn_attack_old =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, true, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == WHITE, true, piece);
 	    const int index_king_black_turn_defense_old =
 	      indexK<false>(kings[Attacked], Attacked == BLACK, true, piece);
 	    const int index_king_white_turn_defense_old =
@@ -1044,24 +1044,24 @@ namespace osl
 	      result);
 	  }
 	  // old with, new with, self without, self with
-	  PieceMask black_self_new = effected_mask[PlayerTraits<Attacked>::opponent] & new_mask[PlayerTraits<Attacked>::opponent] &
+	  PieceMask black_self_new = effected_mask[alt(Attacked)] & new_mask[alt(Attacked)] &
 	    (~effected_mask[Attacked]) & new_mask[Attacked] & state.getOnBoardMask(Attacked);
 	  black_self_new.reset(moved_piece_number);
 	  while (black_self_new.any())
 	  {
 	    const Piece piece = state.getPieceOf(black_self_new.takeOneBit());
 	    const int index_king_black_turn_attack =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, true, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == BLACK, true, piece);
 	    const int index_king_white_turn_attack =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, true, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == WHITE, true, piece);
 	    const int index_king_black_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == BLACK, true, piece);
 	    const int index_king_white_turn_defense =
 	      indexK<false>(kings[Attacked], Attacked == WHITE, true, piece);
 	    const int index_king_black_turn_attack_old =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, false, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == BLACK, false, piece);
 	    const int index_king_white_turn_attack_old =
-	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, false, piece);
+	      indexK<true>(kings[alt(Attacked)], Attacked == WHITE, false, piece);
 	    const int index_king_black_turn_defense_old =
 	      indexK<false>(kings[Attacked], Attacked == BLACK, false, piece);
 	    const int index_king_white_turn_defense_old =
@@ -1163,16 +1163,16 @@ namespace osl
 				  MultiIntPair &result)
 	{
 	  // old without, new with
-	  PieceMask old = (~effected_mask[PlayerTraits<P>::opponent]) & new_mask[PlayerTraits<P>::opponent] & state.getOnBoardMask(P);
+	  PieceMask old = (~effected_mask[alt(P)]) & new_mask[alt(P)] & state.getOnBoardMask(P);
 	  old.reset(p.number());
 	  while (old.any())
 	  {
 	    const Piece piece = state.getPieceOf(old.takeOneBit());
 	    const bool has_support =
-	      new_mask[PlayerTraits<P>::index].test(piece.number());
+	      new_mask[P].test(piece.number());
 	    PieceMask attacking =
 	      state.getEffect(piece.position()) &
-	      state.getOnBoardMask(PlayerTraits<P>::opponent);
+	      state.getOnBoardMask(alt(P));
 	    attacked_mask[piece.number()] = attacking;
 	    while (attacking.any())
 	    {
@@ -1182,13 +1182,13 @@ namespace osl
 	    }
 	  }
 	  // old with, new without
-	  PieceMask new_without = effected_mask[PlayerTraits<P>::opponent] & (~new_mask[PlayerTraits<P>::opponent]) & state.getOnBoardMask(P);
+	  PieceMask new_without = effected_mask[alt(P)] & (~new_mask[alt(P)]) & state.getOnBoardMask(P);
 	  new_without.reset(p.number());
 	  while (new_without.any())
 	  {
 	    const Piece piece = state.getPieceOf(new_without.takeOneBit());
 	    const bool has_support =
-	      effected_mask[PlayerTraits<P>::index].test(piece.number());
+	      effected_mask[P].test(piece.number());
 	    PieceMask attacking = attacked_mask[piece.number()];
 	    if (moved.isPromote() && attacking.test(p.number()))
 	    {
@@ -1210,8 +1210,8 @@ namespace osl
 	    }
 	  }
 	  // old with, new with, self with, self without
-	  PieceMask self_old = effected_mask[PlayerTraits<P>::opponent] &
-	    new_mask[PlayerTraits<P>::opponent] &
+	  PieceMask self_old = effected_mask[alt(P)] &
+	    new_mask[alt(P)] &
 	    effected_mask[P] & (~new_mask[P]) & state.getOnBoardMask(P);
 	  self_old.reset(p.number());
 	  while (self_old.any())
@@ -1237,7 +1237,7 @@ namespace osl
 				       true, result);
 	    }
 	    PieceMask new_attacking = state.getEffect(piece.position())
-	      & state.getOnBoardMask(PlayerTraits<P>::opponent);
+	      & state.getOnBoardMask(alt(P));
 	    attacked_mask[piece.number()] = new_attacking;
 	    while (new_attacking.any())
 	    {
@@ -1247,8 +1247,8 @@ namespace osl
 	    }
 	  }
 	  // old with, new with, self without, self with
-	  PieceMask self_new_with = effected_mask[PlayerTraits<P>::opponent] &
-	    new_mask[PlayerTraits<P>::opponent] &
+	  PieceMask self_new_with = effected_mask[alt(P)] &
+	    new_mask[alt(P)] &
 	    (~effected_mask[P]) & new_mask[P] & state.getOnBoardMask(P);
 	  self_new_with.reset(p.number());
 	  while (self_new_with.any())
@@ -1274,7 +1274,7 @@ namespace osl
 				       false, result);
 	    }
 	    PieceMask new_attacking = state.getEffect(piece.position())
-	      & state.getOnBoardMask(PlayerTraits<P>::opponent);
+	      & state.getOnBoardMask(alt(P));
 	    attacked_mask[piece.number()] = new_attacking;
 	    while (new_attacking.any())
 	    {
@@ -1287,16 +1287,16 @@ namespace osl
 	  PieceMask effected = effected_mask[P];
 	  effected ^= new_mask[P];
 	  effected = ~effected;
-	  PieceMask attack_changed = effected_mask[PlayerTraits<P>::opponent] &
-	    new_mask[PlayerTraits<P>::opponent] &
+	  PieceMask attack_changed = effected_mask[alt(P)] &
+	    new_mask[alt(P)] &
 	    effected & state.getOnBoardMask(P) &
-	    state.effectedChanged(PlayerTraits<P>::opponent);
+	    state.effectedChanged(alt(P));
 	  attack_changed.reset(p.number());
 	  while (attack_changed.any())
 	  {
 	    const Piece attacked = state.getPieceOf(attack_changed.takeOneBit());
 	    PieceMask attack_old_mask = attacked_mask[attacked.number()];
-	    PieceMask attack_new_mask = state.getEffect(attacked.position()) & state.getOnBoardMask(PlayerTraits<P>::opponent);
+	    PieceMask attack_new_mask = state.getEffect(attacked.position()) & state.getOnBoardMask(alt(P));
 	    if (captured_number != -1 &&
 		attack_old_mask.test(captured_number))
 	    {
@@ -1343,7 +1343,7 @@ namespace osl
 				       result);
 	    }
 
-	    attacked_mask[attacked.number()] = state.getEffect(attacked.position()) & state.getOnBoardMask(PlayerTraits<P>::opponent);
+	    attacked_mask[attacked.number()] = state.getEffect(attacked.position()) & state.getOnBoardMask(alt(P));
 	  }
 	}
 

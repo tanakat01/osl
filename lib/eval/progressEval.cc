@@ -126,7 +126,7 @@ ProgressEvalGeneral<Opening>::initializeCheckPieceDir(
 {
   if (PtypeTraits<PTYPE>::moveMask & (DirectionTraits<Dir>::mask
 				      | DirectionTraits<LongDir>::mask))
-    can_check_pieces[PlayerTraits<P>::index][Dir] = count;
+    can_check_pieces[P][Dir] = count;
 }
 
 template <class Opening>
@@ -443,7 +443,7 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusOne(
 		       state.countEffect(PlayerTraits<Attack>::opponent, target));
     if ((effect_diff >= 0 && p.isEmpty()) ||
 	(effect_diff >= 1 && !p.isEmpty() &&
-	 p.owner() == PlayerTraits<Attack>::opponent))
+	 p.owner() ==alt(Attack)))
     {
       if (Dir == UL || Dir == U || Dir == UR)
 	result = PtypeEvalTraits<PAWN>::val * 3 * 16;
@@ -460,7 +460,7 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusOne(
 	    state.hasEffectByPtype<ROOK>(Attack,target) ||
 	    state.hasEffectByPtype<BISHOP>(Attack,target))) ||
 	  (p.isEmpty() &&
-	   can_check_pieces[PlayerTraits<Attack>::index][Dir] > 0))
+	   can_check_pieces[Attack][Dir] > 0))
 	result += PtypeEvalTraits<PAWN>::val * 16;
     }
   }
@@ -647,17 +647,17 @@ ProgressEvalGeneral<Opening>::calculateEnterKingBonus(
 	if (!state.hasEffectBy<PlayerTraits<P>::opponent>(pos))
 	  found_opening = true;
 	else if (state.countEffect(P, pos) <=
-		 state.countEffect(PlayerTraits<P>::opponent, pos))
+		 state.countEffect(alt(P), pos))
 	  return 0;
       }
-      else if (piece.owner() == PlayerTraits<P>::opponent)
+      else if (piece.owner() == alt(P))
       {
 	return 0;
       }
       else if (piece.owner() == P)
       {
 	if (state.countEffect(P, pos) <
-	    state.countEffect(PlayerTraits<P>::opponent, pos))
+	    state.countEffect(alt(P), pos))
 	  return 0;
       }
       else
