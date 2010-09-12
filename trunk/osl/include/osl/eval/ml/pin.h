@@ -57,12 +57,10 @@ namespace osl
 	  const Position up =
 	    piece.position() + DirectionPlayerTraits<U, Defense>::offset();
 	  return (up.isOnBoard() &&
-		  (state.hasEffectByPtypeStrict<PAWN>(
-		    PlayerTraits<Defense>::opponent,
-		    up) ||
-		   (!state.isPawnMaskSet(PlayerTraits<Defense>::opponent,
-					 piece.position().x()) &&
-		    state.getPieceAt(up).isEmpty())));
+		  (state.hasEffectByPtypeStrict<PAWN>(alt(Defense), up) 
+		   || (!state.isPawnMaskSet(alt(Defense),
+					    piece.position().x()) 
+		       && state.getPieceAt(up).isEmpty())));
 	}
       protected:
 	static CArray<MultiInt, 80> table;

@@ -37,7 +37,7 @@ namespace osl
       static PieceMask makeStep(const NumEffectState& state, Position target)
       {
 	PieceMask pins;
-	PieceMask mask=state.getOnBoardMask(PlayerTraits<Defense>::opponent);
+	PieceMask mask=state.getOnBoardMask(alt(Defense));
 	findDirectionStep<Defense,UL>(state,target,pins,mask);
 	findDirectionStep<Defense,U>(state,target,pins,mask);
 	findDirectionStep<Defense,UR>(state,target,pins,mask);

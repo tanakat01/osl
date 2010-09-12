@@ -182,7 +182,7 @@ void osl::progress::Effect5x3Table::setupAttackEffect()
 	for(int dy=0;dy<3;dy++){
 	  const Position p(center.x()+dx-2,center.y()+dy-1);
 	  int val=16-std::abs(p.x()-king.x());
-	  attackEffect[PlayerTraits<BLACK>::index][king.index()][dx*3+dy]=val;
+	  attackEffect[BLACK][king.index()][dx*3+dy]=val;
 	}
       }
     }
@@ -193,8 +193,8 @@ void osl::progress::Effect5x3Table::setupAttackEffect()
       for(int dx=0;dx<5;dx++){
 	for(int dy=0;dy<3;dy++){
 	  int r_dx=4-dx,r_dy=2-dy;
-	  attackEffect[PlayerTraits<WHITE>::index][king.index()][dx*3+dy]=
-	    attackEffect[PlayerTraits<BLACK>::index][r_king.index()][r_dx*3+r_dy];
+	  attackEffect[WHITE][king.index()][dx*3+dy]=
+	    attackEffect[BLACK][r_king.index()][r_dx*3+r_dy];
 	}
       }
     }
@@ -211,7 +211,7 @@ void osl::progress::Effect5x3Table::setupDefenseEffect()
 	for(int dy=0;dy<3;dy++){
 	  const Position p(center.x()+dx-2,center.y()+dy-1);
 	  int val=16-std::abs(p.x()-king.x());
-	  defenseEffect[PlayerTraits<WHITE>::index][king.index()][dx*3+dy]=val;
+	  defenseEffect[WHITE][king.index()][dx*3+dy]=val;
 	}
       }
     }
@@ -222,8 +222,8 @@ void osl::progress::Effect5x3Table::setupDefenseEffect()
       for(int dx=0;dx<5;dx++){
 	for(int dy=0;dy<3;dy++){
 	  int r_dx=4-dx,r_dy=2-dy;
-	  defenseEffect[PlayerTraits<BLACK>::index][king.index()][dx*3+dy]=
-	    defenseEffect[PlayerTraits<WHITE>::index][r_king.index()][r_dx*3+r_dy];
+	  defenseEffect[BLACK][king.index()][dx*3+dy]=
+	    defenseEffect[WHITE][r_king.index()][r_dx*3+r_dy];
 	}
       }
     }

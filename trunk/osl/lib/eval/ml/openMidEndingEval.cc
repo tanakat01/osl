@@ -649,7 +649,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
       const int x_diff = std::abs(last_move.to().x() - opp_king.x());
       if (y_diff <= 2 && x_diff <= 3)
       {
-	--gs_near_king_count[PlayerTraits<P>::opponent][std::max(x_diff, y_diff) - 1];
+	--gs_near_king_count[alt(P)][std::max(x_diff, y_diff) - 1];
       }
     }
   }

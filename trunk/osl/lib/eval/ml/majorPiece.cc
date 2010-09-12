@@ -99,7 +99,7 @@ RookPawnY::eval(const NumEffectState &state,
       if (piece.owner() == BLACK)
       {
 	const int pawn_y =
-	  pawns[PlayerTraits<BLACK>::index][piece.position().x() - 1];
+	  pawns[BLACK][piece.position().x() - 1];
 	result +=
 	  table[index(piece, pawn_y)] +
 	  y_attack_table[indexY(kings[WHITE], piece, pawn_y)] +
@@ -107,7 +107,7 @@ RookPawnY::eval(const NumEffectState &state,
       }
       else
       {
-	int y = pawns[PlayerTraits<WHITE>::index][piece.position().x() - 1];
+	int y = pawns[WHITE][piece.position().x() - 1];
 	if (y != 0)
 	  y = 10 - y;
 	result -=
