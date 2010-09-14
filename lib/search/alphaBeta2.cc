@@ -2433,7 +2433,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     const double scale = OslConfig::usiOutputPawnValue()*2.0
       / this->eval.captureValue(newPtypeO(alt(P),PAWN));
-    const int value = this->winByCheckmate(alt(P));
+    const int value = OslConfig::forceRootWindow() 
+      ? ValueNone : this->winByCheckmate(alt(P));
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
       monitor->showPV(limit/200, this->recorder.allNodeCount(),
