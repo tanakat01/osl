@@ -73,6 +73,7 @@ show(const SimpleState& state)
     if (y < 9) ret << "/";
   }
   ret << " " << "bw"[state.getTurn() == WHITE] << " ";
+  bool has_any = false;
   for (int z=0; z<2; ++z) {
     const Player player = indexToPlayer(z);
     BOOST_FOREACH(Ptype ptype, PieceStand::order) {
@@ -82,8 +83,11 @@ show(const SimpleState& state)
       if (count > 1)
 	ret << count;
       ret << show(newPtypeO(player, ptype));
+      has_any = true;
     }
   }
+  if (! has_any)
+    ret << "-";
   ret << " 1";
   return ret.str();
 }
