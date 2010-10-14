@@ -1,7 +1,7 @@
 /* boardKey.h
  */
-#ifndef _BOARD_KEY_H
-#define _BOARD_KEY_H
+#ifndef OSL_BOARD_KEY_H
+#define OSL_BOARD_KEY_H
 #include "osl/misc/carray.h"
 #include "osl/pieceStand.h"
 #include <cstddef>
@@ -216,8 +216,8 @@ namespace hash
   inline bool operator<(const GeneralHashKey<T>& l,
 			const GeneralHashKey<T>& r)
   {
-    if (l.pieceStand < r.pieceStand) return true;
-    else if (r.pieceStand < l.pieceStand) return false;
+    if (l.piece_stand < r.piece_stand) return true;
+    else if (r.piece_stand < l.piece_stand) return false;
     return l.board_key < r.board_key;
   }
 
@@ -228,7 +228,7 @@ namespace hash
 } // namespace hash
 } // namespace osl
 
-#endif /* _BOARD_KEY_H */
+#endif /* OSL_BOARD_KEY_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
