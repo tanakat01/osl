@@ -1,0 +1,53 @@
+exe all-states
+    : all-states.cc
+      /boost//program_options
+    ;
+
+exe bad-moves
+    : bad-moves.cc
+    ;
+
+exe check-ki2
+    : check-ki2.cc
+      /boost//program_options
+    ;
+
+exe check-kisen
+    : check-kisen.cc
+    ;
+
+exe csa-to-kisen
+    : csa-to-kisen.cc
+      /boost//program_options
+    ;
+
+exe count-win-loss
+    : count-win-loss.cc
+      /boost//program_options
+    ;
+
+exe kakinoki-to-csa
+    : kakinoki-to-csa.cc
+    ;
+
+exe kisen-to-csa
+    : kisen-to-csa.cc
+    ;
+
+exe show-ipx
+    : show-ipx.cc
+    ;
+
+exe show-ipx-result
+    : show-ipx-result.cc
+    ;
+
+exe show-ki2
+    : show-ki2.cc
+      /boost//program_options
+    ;
+
+exe win-rate-openingbook-weight-level
+    : win-rate-openingbook-weight-level.cc
+      /boost//program_options
+    ;
