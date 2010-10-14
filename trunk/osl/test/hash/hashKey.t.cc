@@ -8,6 +8,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
 #include <sstream>
+#include <map>
 
 using namespace osl;
 
@@ -17,6 +18,7 @@ class HashKeyTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDump);
   CPPUNIT_TEST(testPass);
   CPPUNIT_TEST(testFiles);
+  CPPUNIT_TEST(testMultiMap);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testDump();
@@ -27,6 +29,10 @@ public:
     CPPUNIT_ASSERT(key != key_black_pass); 
     const HashKey key_white_pass = key.newHashWithMove(Move::PASS(WHITE));
     CPPUNIT_ASSERT(key != key_white_pass); 
+  }
+  void testMultiMap()
+  {
+    std::multimap<HashKey, int> table;
   }
 };
 
