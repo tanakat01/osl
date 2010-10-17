@@ -165,6 +165,11 @@ namespace osl
       return operator[](playerToIndex(p));
 #endif
     }
+
+    T& front() { return *begin(); }
+    T& back() { return *(end() - 1); }
+    const T& front() const { return *begin(); }
+    const T& back() const { return *(end() - 1); }
   };
   } // namespace misc
   using misc::CArray;
