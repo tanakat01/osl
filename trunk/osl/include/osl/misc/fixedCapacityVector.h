@@ -77,13 +77,23 @@ namespace osl
     typedef typename array_t::const_iterator const_iterator;
     
     FixedCapacityVector() : ptr(&(elements()[0])) {}
-    ~FixedCapacityVector() 
+    explicit FixedCapacityVector(size_t size) : ptr(&(elements()[0])) 
     {
-      destroy(begin(),end());
+      resize(size);
     }
     FixedCapacityVector(FixedCapacityVector const& rhs){
       ptr= &*begin()+rhs.size();
       std::uninitialized_copy(rhs.begin(),rhs.end(),begin());
+    }
+    template <class RangeIterator>
+    FixedCapacityVector(const RangeIterator& first, const RangeIterator& last)
+      : ptr(&(elements()[0]))
+    {
+      push_back(first, last);
+    }
+    ~FixedCapacityVector() 
+    {
+      destroy(begin(),end());
     }
     FixedCapacityVector& operator=(FixedCapacityVector const& rhs){
       if (this == &rhs)

@@ -76,7 +76,7 @@ namespace osl
 	if (seconds > 0)
 	  boost::this_thread::sleep(boost::posix_time::seconds(seconds));
 	Mutex::scoped_lock lk(mutex);
-	condition.notify_one();
+	condition.notify_all();
       }
     };
   }
