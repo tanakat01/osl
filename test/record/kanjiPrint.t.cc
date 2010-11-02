@@ -13,12 +13,14 @@ class KanjiPrintTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testShowVKanji);
   CPPUNIT_TEST(testShowVKanjiColor);
   CPPUNIT_TEST(testColor);
+  CPPUNIT_TEST(testKanjiNumber);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testShow();
   void testShowVKanji();
   void testShowVKanjiColor();
   void testColor();
+  void testKanjiNumber();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(KanjiPrintTest);
@@ -125,6 +127,18 @@ void KanjiPrintTest::testColor(){
 
     CPPUNIT_ASSERT_EQUAL(Color::Blue, Color::colorFor("BLUE"));
     CPPUNIT_ASSERT_EQUAL(Color::Blue, Color::colorFor("blue"));
+}
+
+void KanjiPrintTest::testKanjiNumber()
+{
+  for (int i=1; i<=10; ++i) {
+    const std::string str = kanjiNumber(i);
+    CPPUNIT_ASSERT_EQUAL(2, (int)str.size());
+  }
+  for (int i=11; i<=18; ++i) {
+    const std::string str = kanjiNumber(i);
+    CPPUNIT_ASSERT_EQUAL(4, (int)str.size());
+  }
 }
 
 // ;;; Local Variables:

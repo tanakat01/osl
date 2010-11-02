@@ -33,6 +33,15 @@ namespace osl
     const static std::string K_K7          = "\xBC\xB7"; // 七
     const static std::string K_K8          = "\xC8\xAC"; // 八
     const static std::string K_K9          = "\xB6\xE5"; // 九
+    const static std::string K_K10         = "\xBD\xBD"; // 十
+    const static std::string K_K11         = "\xBD\xBD\xA3\xB1"; // 十一
+    const static std::string K_K12         = "\xBD\xBD\xA3\xB2"; // 十二
+    const static std::string K_K13         = "\xBD\xBD\xBB\xB0"; // 十三
+    const static std::string K_K14         = "\xBD\xBD\xBB\xCD"; // 十四
+    const static std::string K_K15         = "\xBD\xBD\xB8\xDE"; // 十五
+    const static std::string K_K16         = "\xBD\xBD\xCF\xBB"; // 十六
+    const static std::string K_K17         = "\xBD\xBD\xBC\xB7"; // 十七
+    const static std::string K_K18         = "\xBD\xBD\xC8\xAC"; // 十八
     const static std::string K_MIGI        = "\xB1\xA6"; // 右
     const static std::string K_HIDARI      = "\xBA\xB8"; // 左
     const static std::string K_UE          = "\xBE\xE5"; // 上
