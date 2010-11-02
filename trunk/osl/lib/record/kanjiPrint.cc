@@ -69,6 +69,34 @@ osl::record::Color::~Color()
 {
 }
 
+std::string osl::record::
+kanjiNumber(const int n)
+{
+  assert((1 <= n) && (n <= 18));
+  switch(n) {
+    case 1: return K_K1;
+    case 2: return K_K2;
+    case 3: return K_K3;
+    case 4: return K_K4;
+    case 5: return K_K5;
+    case 6: return K_K6;
+    case 7: return K_K7;
+    case 8: return K_K8;
+    case 9: return K_K9;
+    case 10: return K_K10;
+    case 11: return K_K11;
+    case 12: return K_K12;
+    case 13: return K_K13;
+    case 14: return K_K14;
+    case 15: return K_K15;
+    case 16: return K_K16;
+    case 17: return K_K17;
+    case 18: return K_K18;
+  }
+  assert(false);
+  return "";
+}
+
 osl::record::Characters::~Characters()
 {
 }

@@ -89,6 +89,9 @@ namespace osl
       ~ChangeShellColor() {escColReSet();}
     };
 
+    /** 漢数字を返す（持ち駒の数などで用いる） */
+    std::string kanjiNumber(const int n);
+
     /**
      * 駒の文字を管理するAbstract class。
      */
