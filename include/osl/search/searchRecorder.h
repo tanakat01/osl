@@ -81,6 +81,13 @@ namespace osl
 #endif
 	return checkmate_count; 
       }
+      size_t searchNodeCount() const 
+      {
+#if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
+	SCOPED_LOCK(lk,mutex);
+#endif
+	return node_count + quiescence_count; 
+      }
       size_t allNodeCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
 	SCOPED_LOCK(lk,mutex);
