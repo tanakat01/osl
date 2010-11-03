@@ -44,7 +44,10 @@ namespace osl
     static void setUsiSilent(bool silent=true);
 
     static size_t residentMemoryUse();
-    static size_t memoryUseLimit() { return memory_use_limit; }
+    static size_t memoryUseLimit()
+    {
+      return static_cast<size_t>(memory_use_limit * memory_use_percent / 100.0); 
+    }
     static void setMemoryUseLimit(size_t limit) { memory_use_limit = limit; }
     static double memoryUseRatio() 
     {
@@ -54,6 +57,13 @@ namespace osl
     {
       return memory_use_limit != memory_use_limit_system_max
 	&& residentMemoryUse() > 0;
+    }
+    static void setMemoryUsePercent(double limit) 
+    { 
+      assert(limit > 0.0 && limit <= 100.0);
+      limit = std::max(0.01, limit);
+      limit = std::min(100.0, limit);
+      memory_use_percent = limit; 
     }
     /** @return standard deviation of normal distribution */
     static unsigned int evalRandom() { return eval_random; }
@@ -80,6 +90,7 @@ namespace osl
     static void trySetDir(std::string&, const std::string&);
     static void showOslHome(const std::string&);
     static size_t memory_use_limit;
+    static double memory_use_percent;
     static const size_t memory_use_limit_system_max;
     static unsigned int eval_random;
     static bool is_verbose;

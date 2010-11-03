@@ -114,6 +114,7 @@ const size_t osl::OslConfig::memory_use_limit_system_max =
 #else
   std::numeric_limits<rlim_t>::max();
 #endif
+double osl::OslConfig::memory_use_percent = 100.0;
 
 void osl::OslConfig::setNumCPUs(int ncpu)
 {
