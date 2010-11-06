@@ -447,7 +447,6 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
     else 
       checkmate_limit = node_count / 8;
     checkmate_limit += 100;
-#ifdef CHECKMATE_BY_ROOT_IMPORTANCE
     int checkmate_importance_wrt_root = this->recorder.searchNodeCount()/2
       + this->recorder.checkmateCount()/8;
     for (int i=0; i<this->curDepth(); ++i) {
@@ -457,7 +456,6 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 	checkmate_importance_wrt_root /= 7;
     }
     checkmate_limit = std::max(checkmate_limit, checkmate_importance_wrt_root);
-#endif
   } else if (record->threatmate().mayHaveCheckmate(alt(P))) {
     checkmate_limit = countCheckAfterThreatmate(alt(P),2)*320 + 100;
 #ifdef MORE_CHECKMATE_IF_CAPTURE_MAJOR
