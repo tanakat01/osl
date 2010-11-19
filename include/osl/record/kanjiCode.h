@@ -100,6 +100,9 @@ namespace osl
     const static std::string K_KISEN       = "\xb4\xfd\xc0\xef"; // 棋戦
     const static std::string K_KIFU        = "\xb4\xfd\xc9\xe8"; // 棋譜
     const static std::string K_TSUMERO     = "\xb5\xcd\xa4\xe1\xa4\xed"; // 詰めろ
+    const static std::string K_KAISHI      = "\xb3\xab\xbb\xcf"; // 開始
+    const static std::string K_NICHIJI     = "\xc6\xfc\xbb\xfe"; // 日時
+
   } // namespace record
 } // namespace osl
 

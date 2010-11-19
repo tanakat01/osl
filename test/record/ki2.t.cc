@@ -12,9 +12,11 @@ class Ki2Test : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE( Ki2Test );
   CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testParseDate );
   CPPUNIT_TEST_SUITE_END();
 public:
   void testShow();
+  void testParseDate();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION( Ki2Test );
@@ -467,6 +469,13 @@ void Ki2Test::testShow()
   }
 }
 
+void Ki2Test::testParseDate()
+{
+  using namespace boost::gregorian;
+  osl::record::ki2::Ki2File ki2("record/ki2_test1.ki2", false);
+  CPPUNIT_ASSERT(!ki2.getRecord().getDate().is_special());
+  CPPUNIT_ASSERT(date(2010, Nov, 13) == ki2.getRecord().getDate());
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

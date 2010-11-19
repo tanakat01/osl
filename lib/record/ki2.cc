@@ -30,6 +30,14 @@ namespace osl
 
         if (line.empty() || line.at(0) == '*')
           return OK;
+        else if (line.size() > 10 && line.substr(0,10) == (K_KAISHI+K_NICHIJI+K_COLON))
+        {
+          Record *record = rv.getRecord();
+          const std::string date_str(line.substr(10));
+          record->setDate(date_str);
+          assert(!record->getDate().is_special());
+          return OK;
+        }
         else if (line.size() > 6 && line.substr(0,6) == (K_BLACK+K_COLON))
         {
           Record *record = rv.getRecord();

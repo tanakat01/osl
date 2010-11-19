@@ -1,6 +1,9 @@
 #include "osl/record/record.h"
 #include "osl/record/csaIOError.h"
 #include "osl/apply_move/applyMove.h"
+#include <boost/algorithm/string/classification.hpp>
+#include <boost/algorithm/string/split.hpp>
+#include <boost/lexical_cast.hpp>
 #include <stack>
 #include <iostream>
 
@@ -40,6 +43,7 @@ namespace record
     nrs.push_back(NodeRecord());
     initialState.init(HIRATE);
     result = UNKNOWN;
+    start_date = boost::gregorian::date();
   }
 
   void Record::load(IRecordStream& irs){
@@ -99,6 +103,38 @@ namespace record
   }
   NodeRecord& Record::operator[](int index){
     return nrs.at(index);
+  }
+  void Record::setDate(const std::string& date_str)
+  {
+    std::vector<std::string> values;
+    boost::algorithm::split(values, date_str, boost::algorithm::is_any_of("/"));
+    if (!values.size() == 3) {
+      assert(!"Invalid date format found");
+      return;
+    }
+    int year  = 0;
+    int month = 0;
+    int day   = 0;
+    try {
+      year  = boost::lexical_cast<int>(values[0]);
+      month = boost::lexical_cast<int>(values[1]);
+      day   = boost::lexical_cast<int>(values[2]);
+      start_date = boost::gregorian::date(year, month, day);
+      assert(!start_date.is_special());
+    } catch (boost::bad_lexical_cast& e) {
+      assert(!"Invalid date format found");
+    } catch (boost::gregorian::bad_day_of_month& ebdm) {
+      assert(!"Bad day of month");
+    }
+    return;
+  }
+  void Record::setDate(const boost::gregorian::date& date)
+  {
+    start_date = date;
+  }
+  boost::gregorian::date Record::getDate() const
+  {
+    return start_date;
   }
   
   void RecordVisitor::addMoveAndAdvance(Move move){
