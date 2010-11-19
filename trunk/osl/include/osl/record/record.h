@@ -5,6 +5,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
+#include <boost/date_time/gregorian/gregorian_types.hpp>
 #include <boost/ptr_container/ptr_vector.hpp>
 #include <iosfwd>
 
@@ -104,6 +105,7 @@ namespace osl
       vector<NodeRecord> nrs;
       vector<MoveRecord> mrs;
       ResultType result;
+      boost::gregorian::date start_date; // default : not_a_date_time
     public:
       Record();
       void init();
@@ -140,6 +142,9 @@ namespace osl
       ResultType getResult() const { return result; }
       void setTounamentName(const std::string& name) { tounament_name = name; }
       const std::string& tounamentName() const { return tounament_name; }
+      void setDate(const std::string& date_str);
+      void setDate(const boost::gregorian::date& date);
+      boost::gregorian::date getDate() const;
     };
 
     class RecordVisitor;
