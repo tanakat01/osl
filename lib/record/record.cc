@@ -108,8 +108,8 @@ namespace record
   {
     std::vector<std::string> values;
     boost::algorithm::split(values, date_str, boost::algorithm::is_any_of("/"));
-    if (!values.size() == 3) {
-      assert(!"Invalid date format found");
+    if (values.size() != 3) {
+      std::cerr << "Invalid date format found: " << date_str << "\n";
       return;
     }
     int year  = 0;
@@ -118,13 +118,17 @@ namespace record
     try {
       year  = boost::lexical_cast<int>(values[0]);
       month = boost::lexical_cast<int>(values[1]);
+      if (month == 0) month = 1;
       day   = boost::lexical_cast<int>(values[2]);
+      if (day == 0) day = 1;
       start_date = boost::gregorian::date(year, month, day);
       assert(!start_date.is_special());
     } catch (boost::bad_lexical_cast& e) {
-      assert(!"Invalid date format found");
+      std::cerr << "Invalid date format found: " << date_str << "\n"
+                << e.what() << std::endl;
     } catch (boost::gregorian::bad_day_of_month& ebdm) {
-      assert(!"Bad day of month");
+      std::cerr << "Bad day of month: " << date_str << "\n"
+                << ebdm.what() << std::endl;
     }
     return;
   }

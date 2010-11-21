@@ -142,6 +142,11 @@ namespace osl
       ResultType getResult() const { return result; }
       void setTounamentName(const std::string& name) { tounament_name = name; }
       const std::string& tounamentName() const { return tounament_name; }
+      /**
+       * Parse a date_str of YYYY/MM/DD format representing a date
+       * - if MM is zero, it becomes January.
+       * - if DD is zero, it becomes 1st.
+       */
       void setDate(const std::string& date_str);
       void setDate(const boost::gregorian::date& date);
       boost::gregorian::date getDate() const;
