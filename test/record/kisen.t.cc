@@ -16,6 +16,7 @@ class KisenTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testConsistent );
   CPPUNIT_TEST( testGetPlayer );
   CPPUNIT_TEST( testGetRating );
+  CPPUNIT_TEST( testGetStartDate );
   CPPUNIT_TEST( testResult );
   CPPUNIT_TEST( testGetIpxFileName );
   CPPUNIT_TEST_SUITE_END();
@@ -29,6 +30,7 @@ class KisenTest : public CppUnit::TestFixture
   void testConsistent();
   void testGetPlayer();
   void testGetRating();
+  void testGetStartDate();
   void testResult();
   void testGetIpxFileName();
 };
@@ -83,6 +85,15 @@ void KisenTest::testGetRating(){
   KisenIpxFile kisenIpxFile(ipxFilename);
   CPPUNIT_ASSERT_EQUAL(2149u,kisenIpxFile.getRating(6,BLACK));
   CPPUNIT_ASSERT_EQUAL(2165u,kisenIpxFile.getRating(6,WHITE));
+}
+
+void KisenTest::testGetStartDate(){
+  using namespace boost::gregorian;
+  KisenIpxFile kisenIpxFile(ipxFilename);
+  const date answer(2001, Jul, 10);
+  CPPUNIT_ASSERT_EQUAL(answer.year(),  kisenIpxFile.getStartDate(6).year());
+  CPPUNIT_ASSERT_EQUAL(answer.month(), kisenIpxFile.getStartDate(6).month());
+  CPPUNIT_ASSERT_EQUAL(answer.day(),   kisenIpxFile.getStartDate(6).day());
 }
 
 void KisenTest::testResult(){
