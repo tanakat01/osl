@@ -423,13 +423,13 @@ KisenIpxWriter::save(const Record &record,
     else
       os << static_cast<char>(KisenIpxFile::BLACK_WIN_256);
   }
-  for (int i = 119; i < 214; ++i)
+  for (int i = 119; i < 212; ++i)
   {
     os << '\0';
   }
   writeRating(black_rating);
   writeRating(white_rating);
-  for (int i = 218; i < 256; ++i)
+  for (int i = 216; i < 256; ++i)
   {
     os << '\0';
   }

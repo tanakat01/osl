@@ -1,7 +1,9 @@
 #include "osl/record/kisen.h"
+#include "osl/record/ki2.h"
 #include "osl/stl/vector.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
+#include <boost/filesystem.hpp>
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -19,6 +21,7 @@ class KisenTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testGetStartDate );
   CPPUNIT_TEST( testResult );
   CPPUNIT_TEST( testGetIpxFileName );
+  CPPUNIT_TEST( testSave );
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
@@ -33,6 +36,7 @@ class KisenTest : public CppUnit::TestFixture
   void testGetStartDate();
   void testResult();
   void testGetIpxFileName();
+  void testSave();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION( KisenTest );
@@ -119,6 +123,27 @@ void KisenTest::testGetIpxFileName() {
   CPPUNIT_ASSERT_EQUAL(std::string(ipxFilename), kisenFile.ipxFileName());
 }
 
+void KisenTest::testSave() {
+  using namespace boost::gregorian;
+  record::ki2::Ki2File ki2("record/ki2_test1.ki2", false);
+  {
+    std::ofstream ofs("record/test_kisen_t_temp.ipx");
+    record::KisenIpxWriter writer(ofs);
+    writer.save(ki2.getRecord(), 100, 1100, "black", "white");
+  }
+  record::KisenIpxFile ipx("record/test_kisen_t_temp.ipx");
+  CPPUNIT_ASSERT(date(2010, Nov, 13) == ipx.getStartDate(0));
+  CPPUNIT_ASSERT_EQUAL(std::string("black"), ipx.getTitle(0, BLACK));
+  CPPUNIT_ASSERT_EQUAL(std::string("white"), ipx.getTitle(0, WHITE));
+  CPPUNIT_ASSERT_EQUAL(100u, ipx.getRating(0, BLACK));
+  CPPUNIT_ASSERT_EQUAL(1100u, ipx.getRating(0, WHITE));
+  {
+    using namespace boost::filesystem;
+    path ipx("record/test_kisen_t_temp.ipx");
+    if (exists(ipx))
+      remove(ipx);
+  }
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

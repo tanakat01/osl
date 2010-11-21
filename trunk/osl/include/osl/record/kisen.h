@@ -74,10 +74,10 @@ namespace osl
      *    - 091-096: 終了 年月日時分 [6]
      *    - 097-118: unknown
      *    - 119    : 結果フラグ [1]
-     *    - 120-214: unknown
-     *    - 215-216: 先手rating [2]
-     *    - 217-218: 後手rating [2]
-     *    - 219-256: unknown
+     *    - 120-212: unknown
+     *    - 213-214: 先手rating [2]
+     *    - 215-216: 後手rating [2]
+     *    - 217-256: unknown
      */
     class KisenIpxFile{
       std::ifstream ifs;
