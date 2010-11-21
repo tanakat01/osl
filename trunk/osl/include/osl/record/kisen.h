@@ -4,6 +4,7 @@
 #include "osl/record/record.h"
 #include "osl/state/numEffectState.h"
 #include "osl/misc/carray.h"
+#include <boost/date_time/gregorian/gregorian_types.hpp>
 #include <string>
 #include <iosfwd>
 #include <fstream>
@@ -57,6 +58,26 @@ namespace osl
      * 「.ipx」という拡張子を持つ棋泉形式ファイル.
      * 対局者に関する情報(「プレイヤー名」，「レーティング」)
      * が分かっている．
+     *
+     * 1 record = 256Bytesの固定長が並ぶファイル。
+     *    - 001-014: 先手 名前 [14]
+     *    - 015-028: 後手 名前 [14]
+     *    - 029-036: 先手 肩書き [8]
+     *    - 037-044: 後手 肩書き [8]
+     *    - 045-084: unknown
+     *    - 085-090: 開始日の年月日時分 [6]
+     *      - 085-086: 開始日の年 [2]
+     *      - 087    : 月 [1]
+     *      - 088    : 日 [1]
+     *      - 089    : 時 [1]
+     *      - 090    : 分 [1]
+     *    - 091-096: 終了 年月日時分 [6]
+     *    - 097-118: unknown
+     *    - 119    : 結果フラグ [1]
+     *    - 120-214: unknown
+     *    - 215-216: 先手rating [2]
+     *    - 217-218: 後手rating [2]
+     *    - 219-256: unknown
      */
     class KisenIpxFile{
       std::ifstream ifs;
@@ -83,6 +104,10 @@ namespace osl
       unsigned int getRating(size_t index,Player pl);
       unsigned int getResult(size_t index);
       const std::string& getFileName() const { return file_name; }
+      /**
+       * 開始日の年月日を返す
+       */
+      boost::gregorian::date getStartDate(size_t index);
     };
     /**
      * 「.kpf」という拡張子を持つ棋泉プラス形式ファイル.
@@ -129,6 +154,7 @@ namespace osl
     private:
       void writeString(const std::string &name, size_t length);
       void writeRating(int rating);
+      void writeStartDate(int year, int month, int day, int hour, int min);
       std::ostream &os;
     };
   } // namespace record

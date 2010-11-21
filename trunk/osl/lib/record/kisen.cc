@@ -187,6 +187,18 @@ namespace record
     strncpy(&buf[0],reinterpret_cast<const char*>(&cbuf[startIndex]),8);
     return std::string(&buf[0]);
   }
+  boost::gregorian::date KisenIpxFile::getStartDate(size_t index)
+  {
+    assert(index<size());
+    ifs.seekg(index*256,std::ios::beg);
+    CArray<unsigned char, 256> cbuf;
+    ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
+    const int startIndex=84;
+    const unsigned int year  = cbuf[startIndex] + 256*cbuf[startIndex+1];
+    const unsigned int month = cbuf[startIndex+2];
+    const unsigned int day   = cbuf[startIndex+3];
+    return boost::gregorian::date(year, month, day);
+  }
 
   KisenPlusFile::KisenPlusFile(const std::string& fileName) 
     :ifs(fileName.c_str()),initialState(HIRATE) 
@@ -349,6 +361,19 @@ KisenIpxWriter::writeRating(int rating)
 }
 
 void osl::record::
+KisenIpxWriter::writeStartDate(int year, int month, int day, int hour, int min)
+{
+  const int high_year = year / 256;
+  const int low_year  = year % 256;
+  os << static_cast<char>(low_year)
+     << static_cast<char>(high_year)
+     << static_cast<char>(month)
+     << static_cast<char>(day)
+     << static_cast<char>(hour)
+     << static_cast<char>(min);
+}
+
+void osl::record::
 KisenIpxWriter::save(const Record &record,
 		     int black_rating, int white_rating,
 		     const std::string &black_title,
@@ -362,7 +387,21 @@ KisenIpxWriter::save(const Record &record,
 #endif
   writeString(black_title, 8);
   writeString(white_title, 8);
-  for (int i = 44; i < 118; ++i)
+  for (int i = 44; i < 84; ++i)
+  {
+    os << '\0';
+  }
+  const boost::gregorian::date start_date = record.getDate();
+  if (!start_date.is_special()) {
+    // time is fixed with 9am
+    writeStartDate(start_date.year(), start_date.month(), start_date.day(), 9, 0);
+  } else {
+    for (int i = 84; i < 90; ++i)
+    {
+      os << '\0';
+    }
+  }
+  for (int i = 90; i < 118; ++i)
   {
     os << '\0';
   }
