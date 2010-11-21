@@ -5,6 +5,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/misc/sjis2euc.h"
 #include "osl/ptypeTable.h"
+#include <boost/foreach.hpp>
 #include <boost/algorithm/string/trim.hpp>
 #include <fstream>
 #include <iostream>
@@ -33,9 +34,17 @@ namespace osl
         else if (line.size() > 10 && line.substr(0,10) == (K_KAISHI+K_NICHIJI+K_COLON))
         {
           Record *record = rv.getRecord();
-          const std::string date_str(line.substr(10));
+          std::string date_str(line.substr(10)); // this may or may not include HH:MM
+          /** eliminates HH:MM part */
+          const static std::string spaces[] = {" ", K_SPACE};
+          BOOST_FOREACH(const std::string& space, spaces) {
+            const std::string::size_type pos_space = date_str.find(space);
+            if (pos_space != std::string::npos)
+              date_str = date_str.substr(0, pos_space);
+          }
           record->setDate(date_str);
-          assert(!record->getDate().is_special());
+          // an invalid date_str results in an invalid boost::gregorian::date value
+          // you can check it date.is_special()
           return OK;
         }
         else if (line.size() > 6 && line.substr(0,6) == (K_BLACK+K_COLON))

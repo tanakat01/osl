@@ -32,6 +32,8 @@ void process( const std::string& file_name)
     bool verbose = false;
     if (vm.count("verbose"))
       verbose = true;
+    if (verbose)
+      std::cout << "Processing...  " << file_name << std::endl;
     const osl::Ki2File ki2(file_name, verbose);
     const osl::Record& record = ki2.getRecord();
     const osl::stl::vector<osl::Move>& moves = record.getMoves();

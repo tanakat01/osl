@@ -418,7 +418,9 @@ KanjiMove::strToMove(const std::string& orig,
         move.to()        == to_pos &&
         move.isPromote() == is_promote)
     {
-      found.push_back(move);
+      /** eliminate duplicate moves */
+      if (std::find(found.begin(), found.end(), move) == found.end())
+        found.push_back(move);
     }
   }
   if (verbose)
@@ -426,9 +428,14 @@ KanjiMove::strToMove(const std::string& orig,
     std::cerr << "\n" << orig << "\n" << state;
     std::cerr << "remain: " << str  << " (" << str.size() << " bytes)\n";
     std::cerr << "promote: " << is_promote << "\n";
-    std::cerr << "ptype: " << "\n";
+    std::cerr << "ptype: " << ptype << "\n";
     std::cerr << "to_position: " << to_pos << "\n";
     std::cerr << "candidates: " << found.size() << std::endl;
+    if (found.size() >=2) {
+      BOOST_FOREACH(const Move move, found) {
+        std::cerr << "            " << move << std::endl;
+      }
+    }
   }
   if (found.empty()) {
     // there is no leagal move
