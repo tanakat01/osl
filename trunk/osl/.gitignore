@@ -2,6 +2,8 @@ makefile.local
 release
 *.diff
 *.log
+*.swp
+*.vim
 *.o
 *.a
 .deps
@@ -11,6 +13,7 @@ dist-smp
 install-lib
 tags
 # executables in test/
+test/**/*.t
 test/testAll
 test/testBoard
 test/testCategory
