@@ -1,7 +1,7 @@
 /* kajiMove.h
  */
-#ifndef _KANJIMOVE_H
-#define _KANJIMOVE_H
+#ifndef OSL_RECORD_KANJIMOVE_H
+#define OSL_RECORD_KANJIMOVE_H
 
 #include "osl/ptype.h"
 #include "osl/position.h"
@@ -57,8 +57,9 @@ namespace osl
   } // record
 } // osl
 
-#endif /* _KANJIMOVE_H */
+#endif /* OSL_RECORD_KANJIMOVE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

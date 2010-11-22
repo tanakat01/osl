@@ -1,15 +1,18 @@
 /* myshogi.cc
  */
 #include "osl/record/myshogi.h"
+#include "osl/record/ki2.h"
+#include "osl/record/csa.h"
 #include "osl/pieceStand.h"
 #include <boost/foreach.hpp>
 #include <sstream>
 
 std::string osl::record::
-myshogi::show(const NumEffectState& state)
+myshogi::show(const NumEffectState& state,
+	      Move last_move, const NumEffectState& prev, bool add_csa_move)
 {
   std::ostringstream os;
-  os << "\\begin{myshogi} \\banmen \n";
+  os << "\\begin{myshogi}[.7] \\banmen \n";
   os << "\\mochigoma{\\sente}";
   BOOST_FOREACH(Ptype ptype, PieceStand::order)
     os << "{" << state.countPiecesOnStand(BLACK, ptype) << "}";
@@ -17,6 +20,13 @@ myshogi::show(const NumEffectState& state)
   BOOST_FOREACH(Ptype ptype, PieceStand::order)
     os << "{" << state.countPiecesOnStand(WHITE, ptype) << "}";
   os << "\n";
+  if (last_move.isNormal()) {
+    os << "\\lastmove[" << last_move.to().x() << last_move.to().y()
+       << "]{" << ki2::show(last_move, prev);
+    if (add_csa_move)
+      os << '(' << csa::show(last_move) << ')';
+    os << "}\n";
+  }
   for (int i=0; i<Piece::SIZE; ++i)
   {
     const Piece p = state.getPieceOf(i);
@@ -27,6 +37,13 @@ myshogi::show(const NumEffectState& state)
   }
   os << "\\end{myshogi}\n";
   return os.str();
+}
+
+std::string osl::record::
+myshogi::show(const NumEffectState& state) 
+{
+  static NumEffectState dummy;
+  return show(state, Move(), dummy);
 }
 
 std::string osl::record::

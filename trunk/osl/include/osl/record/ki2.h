@@ -1,8 +1,8 @@
 /* ki2.h
  */
 
-#ifndef _KI2_H
-#define _KI2_H
+#ifndef OSL_RECORD_KI2_H
+#define OSL_RECORD_KI2_H
 
 #include "osl/record/record.h"
 #include "osl/record/kanjiMove.h"
@@ -58,7 +58,7 @@ namespace osl
   using record::ki2::Ki2File;
 } // namespace osl
 
-#endif /* _KI2_H */
+#endif /* OSL_RECORD_KI2_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
