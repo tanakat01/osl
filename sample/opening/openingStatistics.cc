@@ -1,30 +1,29 @@
-#include "osl/record/opening/openingBook.h"
-#include "osl/record/compactBoard.h"
+#include "osl/move.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/hash/hashKey.h"
+#include "osl/misc/math.h"
 #include "osl/record/csa.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/kanjiPrint.h"
+#include "osl/record/record.h"
+#include "osl/record/opening/openingBook.h"
+#include "osl/search/fixedEval.h"
 #include "osl/search/quiescenceSearch2.h"
 #include "osl/search/quiescenceSearch2.tcc"
 #include "osl/search/simpleHashTable.h"
-#include "osl/eval/pieceEval.h"
+#include "osl/state/numEffectState.h"
 #include "osl/stl/vector.h"
-#include "osl/misc/math.h"
-#include "osl/search/fixedEval.h"
-#include <boost/shared_ptr.hpp>
-#include <boost/program_options.hpp>
-#include <boost/progress.hpp>
 #include <boost/format.hpp>
 #include <boost/lambda/lambda.hpp>
 #include <boost/lambda/bind.hpp>
-#include <iostream>
+#include <boost/program_options.hpp>
+#include <boost/progress.hpp>
+#include <boost/shared_ptr.hpp>
 #include <deque>
+#include <iostream>
 #include <vector>
 
-#include "osl/move.h"
-#include "osl/record/csaRecord.h"
-#include "osl/record/record.h"
-#include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
-#include <boost/shared_ptr.hpp>
 
 using namespace boost::lambda;
 namespace bp = boost::program_options;
@@ -233,7 +232,16 @@ void doMain(const std::string& file_name)
     for (std::vector<osl::record::opening::WMove>::const_iterator each = moves.begin();
          each != moves.end(); ++each)
     {
+      // consistancy check
+      const osl::SimpleState state(book.getBoard(stateIndex));
+      const osl::hash::HashKey hash(state);
       const int nextIndex = each->getStateIndex();
+      const osl::SimpleState next_state(book.getBoard(nextIndex));
+      const osl::hash::HashKey next_hash(next_state);
+      const osl::hash::HashKey moved_hash = hash.newMakeMove(each->getMove());
+      if (moved_hash != next_hash)
+        throw std::string("Illegal move found.");
+
       if (! states[nextIndex])
 	stateToVisit.push_back(state_depth_t(nextIndex, depth+1));
     } // each wmove
