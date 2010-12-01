@@ -94,6 +94,12 @@ namespace osl
 #endif
 	return node_count + quiescence_count + checkmate_count; 
       }
+      double checkmateRatio() const 
+      {
+	const double checkmate = checkmateCount();
+	const double search = searchNodeCount();
+	return checkmate / (checkmate + search);
+      }
       /** recordValue とセットで呼ぶ */
       void tryMove(const MoveLogProb& /*m*/, int /*last_f*/, int /*limit*/) const {}
       /** recordValue とセットで呼ぶ */
