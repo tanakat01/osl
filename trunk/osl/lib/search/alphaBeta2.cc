@@ -308,13 +308,14 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
 {
   if ((! record->inCheck())
       && (! (record && record->threatmate().isThreatmate(P)))
+      && (in_pv || this->node_type[this->curDepth()] == CutNode)
       && tryThreatmate())
   {
     int threatmate_limit = 0;
 
     threatmate_limit = 4500-this->curDepth()*1000;
     int threatmate_max = 0;
-    if (record->nodeCount() >= 1000
+    if ((record->nodeCount() >= 1000 && this->recorder.checkmateRatio() < 0.5)
 	|| (record->nodeCount() >= 200 
 	    && (state().king8Info(P).dropCandidate()
 		|| state().king8Info(P).template hasMoveCandidate<PlayerTraits<P>::opponent>(state()))))
@@ -400,6 +401,8 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
     if (record->threatmate().mayHaveCheckmate(alt(P))
 	|| (parent && parent->threatmate().maybeThreatmate(alt(P))))
       checkmate_limit += std::max(100, checkmate_limit);
+    else
+      checkmate_limit = std::min((long)record->nodeCount()/2, (long)checkmate_limit);
     if (root_limit < 800)
       checkmate_limit /= 2;
   }
@@ -447,15 +450,17 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
     else 
       checkmate_limit = node_count / 8;
     checkmate_limit += 100;
-    int checkmate_importance_wrt_root = this->recorder.searchNodeCount()/2
-      + this->recorder.checkmateCount()/8;
-    for (int i=0; i<this->curDepth(); ++i) {
-      if (this->in_pv[i])
-	checkmate_importance_wrt_root = checkmate_importance_wrt_root*7/8;
-      else
-	checkmate_importance_wrt_root /= 7;
+    if (this->recorder.checkmateRatio() < 0.5) {
+      int checkmate_importance_wrt_root = this->recorder.searchNodeCount()/2
+	+ this->recorder.checkmateCount()/8;
+      for (int i=0; i<this->curDepth(); ++i) {
+	if (this->in_pv[i])
+	  checkmate_importance_wrt_root = checkmate_importance_wrt_root*7/8;
+	else
+	  checkmate_importance_wrt_root /= 7;
+      }
+      checkmate_limit = std::max(checkmate_limit, checkmate_importance_wrt_root);
     }
-    checkmate_limit = std::max(checkmate_limit, checkmate_importance_wrt_root);
   } else if (record->threatmate().mayHaveCheckmate(alt(P))) {
     checkmate_limit = countCheckAfterThreatmate(alt(P),2)*320 + 100;
 #ifdef MORE_CHECKMATE_IF_CAPTURE_MAJOR
@@ -1630,6 +1635,8 @@ findCheckmateInPV(int verify_node, CArray<bool,2>& king_in_threat)
   PathEncoding path = this->path();
   PVCheckmateStatus found = PVStable;
   SearchState2::checkmate_t *checkmate_searcher = this->checkmate_searcher;
+  if (this->node_count < verify_node*pv.size())
+    verify_node = this->node_count/(pv.size()+1)/4;
   for (size_t i=0; i<pv.size(); ++i)
   {
     this->checkmate_searcher->runGC(this->table->isVerbose(),
