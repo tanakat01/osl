@@ -1,0 +1,27 @@
+/* myshogi.h
+ */
+#ifndef OSL_RECORD_MYSHOGI_H
+#define OSL_RECORD_MYSHOGI_H
+
+#include "osl/state/numEffectState.h"
+#include <string>
+namespace osl
+{
+  namespace record
+  {
+    namespace myshogi
+    {
+      std::string show(const NumEffectState& state);
+      std::string show(Player);
+      std::string show(Ptype);
+      std::string show(Position);
+      std::string show(Piece);
+    }
+  }
+}
+
+#endif /* OSL_RECORD_MYSHOGI_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

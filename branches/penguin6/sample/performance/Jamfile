@@ -1,0 +1,19 @@
+exe isCheckPerf
+    : isCheckPerf.cc
+    ;
+
+exe pin_perf
+    : pin_perf.cc
+    ;
+
+exe progress_perf
+    : progress_perf.cc
+    ;
+
+exe rating-perf
+    : rating-perf.cc
+    ;
+
+exe see-perf
+    : see-perf.cc
+    ;

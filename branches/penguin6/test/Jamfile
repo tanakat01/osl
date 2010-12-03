@@ -1,0 +1,40 @@
+import path ;
+
+lib cppunit ;
+
+project
+        : requirements <source>$(TOP)/lib//libosl
+        : requirements <source>$(TOP)/test//cppunit
+        ;
+
+build-project apply_move ;
+build-project checkmate ;
+build-project container ;
+build-project effect ;
+build-project effect_util ;
+build-project enter_king ;
+build-project eval ;
+build-project game_playing ;
+build-project hash ;
+build-project misc ;
+build-project mobility ;
+build-project move_action ;
+build-project move_classifier ;
+build-project move_generator ;
+build-project move_order ;
+build-project progress ;
+build-project rating ;
+build-project record ;
+build-project search ;
+build-project stat ;
+build-project state ;
+build-project threatmate ;
+
+# See http://boost.org/boost-build2/doc/html/bbv2/builtins/testing.html
+
+# ntesuki contains duplicated file names.
+
+run-tests [ path.glob $(TOP)/test : *.t.cc : ntesuki ]
+         : $(TOP)/test/testOne.cc
+         :
+         ; 
