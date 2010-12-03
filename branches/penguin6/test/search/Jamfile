@@ -1,5 +1,0 @@
-run-tests [ glob *.t.cc ]
-        : $(TOP)/test/testOne.cc
-          problems.cc
-        ;        
-

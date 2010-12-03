@@ -1,4 +1,0 @@
-osl-sources osl-annotate
-        : [ glob *.cc ]
-        ;
-
