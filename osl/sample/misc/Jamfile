@@ -1,0 +1,7 @@
+exe showCores
+    : showCores.cc
+    ;
+
+exe showMemory
+    : showMemory.cc
+    ;
