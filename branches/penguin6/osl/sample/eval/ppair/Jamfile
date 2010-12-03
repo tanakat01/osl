@@ -1,0 +1,12 @@
+exe pairdiff
+    : pairdiff.cc
+    ;
+
+exe pairedit
+    : pairedit.cc
+    ;
+
+exe pairstat
+    : pairstat.cc
+    ;
+
