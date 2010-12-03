@@ -1,4 +1,0 @@
-exe annoate
-    : annotate.cc
-    ;
-

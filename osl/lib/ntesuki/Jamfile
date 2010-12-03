@@ -1,3 +1,0 @@
-osl-sources osl-ntesuki
-        : [ glob *.cc ]
-        ;
