@@ -1,0 +1,11 @@
+exe quiescence2stat
+    : quiescence2stat.cc
+    ;
+
+exe quiescencestat
+    : quiescencestat.cc
+    ;
+
+exe range-vs-nodes
+    : range-vs-nodes.cc
+    ;

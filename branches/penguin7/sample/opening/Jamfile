@@ -1,0 +1,24 @@
+import path ;
+
+exe compare-book
+    : compare-book.cc
+      /boost//program_options
+    ;
+
+exe convert
+    : convert.cc openingBookConverter.cc
+    : <include>.
+    ;
+
+exe opening-validator
+    : opening-validator.cc
+    ;
+
+exe showOpening
+    : showOpening.cc
+    ;
+
+exe openingStatistics
+    : openingStatistics.cc
+      /boost//program_options
+    ;
