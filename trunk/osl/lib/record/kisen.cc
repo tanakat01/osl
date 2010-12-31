@@ -197,7 +197,14 @@ namespace record
     const unsigned int year  = cbuf[startIndex] + 256*cbuf[startIndex+1];
     const unsigned int month = cbuf[startIndex+2];
     const unsigned int day   = cbuf[startIndex+3];
-    return boost::gregorian::date(year, month, day);
+    try {
+      const boost::gregorian::date d = boost::gregorian::date(year, month, day);
+      return d;
+    } catch (std::out_of_range& e) {
+      std::cerr << e.what() << ": ["
+        << index << "] " << year << "-" << month << "-" << day << "\n"; 
+      return boost::gregorian::date(boost::gregorian::not_a_date_time); 
+    }
   }
 
   KisenPlusFile::KisenPlusFile(const std::string& fileName) 
