@@ -3,8 +3,10 @@
 #  include "osl/move_generator/addEffectWithEffect.tcc"
 #endif
 #include "osl/move_generator/allMoves.h"
-#include "osl/move_action/store.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/safeMove.h"
+#include "osl/move_action/store.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
@@ -16,11 +18,12 @@
 #include "osl/checkmate/king8Info.h"
 #include "osl/oslConfig.h"
 
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+#include <boost/foreach.hpp>
 #include <algorithm>
 #include <iostream>
 #include <fstream>
-#include <cppunit/TestCase.h>
-#include <cppunit/extensions/HelperMacros.h>
 
 class AddEffectWithEffectTest : public CppUnit::TestFixture 
 {
@@ -34,6 +37,7 @@ class AddEffectWithEffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testShadow);
   CPPUNIT_TEST(testMoveMemberCheck);
   CPPUNIT_TEST(testMoveMember);
+  CPPUNIT_TEST(testBug20110116);
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state;
@@ -48,6 +52,7 @@ public:
   void testShadow();
   void testMoveMemberCheck();
   void testMoveMember();
+  void testBug20110116();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AddEffectWithEffectTest);
@@ -55,6 +60,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(AddEffectWithEffectTest);
 using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
+using osl::move_classifier::isSafeMove;
 
 AddEffectWithEffectTest::AddEffectWithEffectTest()
 {
@@ -1207,6 +1213,9 @@ static void testMoveFile(const std::string& fileName){
 	  for(size_t j=0;j<allMoves.size();j++){
 	    if(isAddEffectWithEffectMove(state,pos,allMoves[j])){
 	      tmpMoves.push_back(allMoves[j]);
+	      using namespace move_classifier;
+	      if (PlayerMoveAdaptor<PawnDropCheckmate>::isMember(state, allMoves[j]))
+		continue;
 	      count++;
 	      CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j]) ||
 			     (std::cerr << std::endl << state << std::endl << pos << "," <<
@@ -1255,6 +1264,36 @@ void AddEffectWithEffectTest::testMoveMemberCheck(){
     if (! isShortTest)
       std::cerr << fileName << " ";
     testMoveFile<true>(OslConfig::testCsaFile(fileName));
+  }
+}
+
+
+void AddEffectWithEffectTest::testBug20110116()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY *  * -KI-OU *  * -KE-KY\n"
+			 "P2 *  * -GI * -KI-HI *  *  * \n"
+			 "P3 * -FU * -FU-FU-GI+UM-FU-FU\n"
+			 "P4 *  * -FU *  *  * -FU *  * \n"
+			 "P5-FU *  *  *  * -FU * +FU * \n"
+			 "P6 *  * +FU * +FU * +FU *  * \n"
+			 "P7+KE+FU * +FU * +FU *  * +FU\n"
+			 "P8+KY *  *  * +KI+GI * +HI * \n"
+			 "P9+OU * +GI+KI *  *  * +KE+KY\n"
+			 "P+00KA00KE\n"
+			 "P-00FU\n"
+			 "-\n").getInitialState());
+  MoveVector moves;
+  {
+    Store store(moves);
+    GenerateAddEffectWithEffect::
+      generate<false>(state.getTurn(),state,Position(6,1),store);
+  }
+  BOOST_FOREACH(Move move, moves) {
+    if (! isSafeMove(state, move)) {
+      std::cerr << state << move << "\n";
+    }
+    CPPUNIT_ASSERT(isSafeMove(state, move));
   }
 }
 

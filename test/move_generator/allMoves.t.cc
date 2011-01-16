@@ -35,6 +35,7 @@ class generateAllMovesTest : public CppUnit::TestFixture {
 using namespace osl;
 using namespace osl::move_generator;
 using namespace osl::move_action;
+using osl::move_classifier::isSafeMove;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(generateAllMovesTest);
 

@@ -50,6 +50,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(EscapeMovesTest);
 using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
+using osl::move_classifier::isSafeMove;
 extern bool isShortTest;
 
 void assertSafe(const NumEffectState& state, const MoveVector& moves)
