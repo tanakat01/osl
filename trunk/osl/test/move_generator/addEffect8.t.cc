@@ -50,6 +50,7 @@ using namespace osl;
 using namespace osl::state;
 using namespace osl::move_generator;
 using namespace osl::move_action;
+using osl::move_classifier::isSafeMove;
 
 static bool isAddEffect8Move(const NumEffectState& state_org,Move move);
 static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move);

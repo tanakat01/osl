@@ -1,7 +1,7 @@
 /* pawnDropCheckmate.h
  */
-#ifndef _MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H
-#define _MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H
+#ifndef OSL_MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H
+#define OSL_MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H
 
 #include "osl/ptype.h"
 #include "osl/player.h"
@@ -121,7 +121,7 @@ escape7(const State& state, Position king_position, Position to)
 }
       
 
-#endif /* _MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H */
+#endif /* OSL_MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

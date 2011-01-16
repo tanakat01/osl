@@ -1,7 +1,7 @@
 /* moveAdaptor.h
  */
-#ifndef _MOVE_CLASSIFIER_MOVE_ADAPTOR_H
-#define _MOVE_CLASSIFIER_MOVE_ADAPTOR_H
+#ifndef OSL_MOVE_CLASSIFIER_MOVE_ADAPTOR_H
+#define OSL_MOVE_CLASSIFIER_MOVE_ADAPTOR_H
 
 #include "osl/move.h"
 #include "osl/position.h"
@@ -51,7 +51,7 @@ namespace osl
   } // namespace move_classifier
 } // namespace osl
 
-#endif /* _MOVE_CLASSIFIER_MOVE_ADAPTOR_H */
+#endif /* OSL_MOVE_CLASSIFIER_MOVE_ADAPTOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
