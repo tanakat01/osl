@@ -78,8 +78,16 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
 	  return true;
       }
     }
+  } else if (info.liberty() == 0 && state.hasPieceOnStand<KNIGHT>(attacker)) {
+      for (int i=0; i<2; ++i) {
+	const Position kp = knight_position[i];
+	const Piece kpp = state.getPieceAt(kp);
+	if (! kpp.isOnBoardByOwner(defender))
+	  continue;
+	if (state.hasEffectByPiece(kpp, move.to()))
+	  return true;
+      }
   }
-  
   // テストでは出てこないが焦点もあるか?
   while (pieces.any())
   {
