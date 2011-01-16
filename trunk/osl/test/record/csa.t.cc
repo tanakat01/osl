@@ -77,7 +77,7 @@ void CsaTest::testSearchInfo()
 }
 
 void CsaTest::setUp(){
-  rec=CsaFile(OslConfig::testFile("hirate.csa")).getRecord();
+  rec=CsaFile(OslConfig::testPublicFile("hirate.csa")).getRecord();
   state=rec.getInitialState();
   moves=rec.getMoves();
 }

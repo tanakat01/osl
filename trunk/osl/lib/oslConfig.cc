@@ -249,9 +249,28 @@ const std::string osl::OslConfig::makeTest()
   return result;
 }
 
-const std::string osl::OslConfig::test()
+const std::string osl::OslConfig::makeTestPublic()
+{
+  std::string result;
+  if (const char *env = getenv("OSL_TEST_PUBLIC"))
+    trySetDir(result, env);
+
+  if (result.empty())
+    result = home() + "/public-domain";
+
+  std::cerr << "using " << result << " as OSL_TEST_PUBLIC" << std::endl;
+  return result;
+}
+
+const std::string osl::OslConfig::testPrivate()
 {
   static const std::string test_directory = makeTest();
+  return test_directory;
+}
+
+const std::string osl::OslConfig::testPublic()
+{
+  static const std::string test_directory = makeTestPublic();
   return test_directory;
 }
 
@@ -282,9 +301,19 @@ namespace
   };
 }
 
-const char * osl::OslConfig::testFile(const std::string& filename)
+const char * osl::OslConfig::testPrivateFile(const std::string& filename)
 {
-  static NameHolder table(test());
+  static NameHolder table(testPrivate());
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    p = table.addRelative(filename);
+  }
+  return p->second.c_str();
+}
+
+const char * osl::OslConfig::testPublicFile(const std::string& filename)
+{
+  static NameHolder table(testPublic());
   NameHolder::iterator p=table.find(filename);
   if (p == table.end()) {
     p = table.addRelative(filename);
@@ -294,7 +323,7 @@ const char * osl::OslConfig::testFile(const std::string& filename)
 
 const char * osl::OslConfig::testCsaFile(const std::string& filename)
 {
-  static NameHolder table(test()+"/kifdat");
+  static NameHolder table(testPublic()+"/floodgate2010");
   NameHolder::iterator p=table.find(filename);
   if (p == table.end()) {
     p = table.addRelative(filename);

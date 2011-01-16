@@ -28,7 +28,6 @@ struct CheckmateSearcherTestDfpn
   CPPUNIT_TEST(testFilesNoCheck);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testLimit);
-  CPPUNIT_TEST(test30c);
   CPPUNIT_TEST(testNoPromote);
   CPPUNIT_TEST_SUITE_END();
 
@@ -36,7 +35,6 @@ struct CheckmateSearcherTestDfpn
   typedef DfpnTable table_t;
   void testNoCheck();
   void testPawnCheckmate();
-  void test30c();
   void testFilesCheck();
   void testFilesNoCheck();
   void testLimit();
@@ -386,9 +384,8 @@ void CheckmateSearcherTestDfpn::testFile(const std::string& filename)
 
   Record rec=CsaFile(filename).getRecord();
   vector<osl::Move> moves=rec.getMoves();
-  SimpleState sstate=rec.getInitialState();
 
-  state_t state(sstate);
+  state_t state(rec.getInitialState());
   ProofDisproof proofDisproof;
   Move checkMove=Move::INVALID();
   const Player attacker = ((state.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
@@ -436,16 +433,9 @@ void CheckmateSearcherTestDfpn::testFile(const std::string& filename)
     std::cerr << "\n";
 }
 
-void CheckmateSearcherTestDfpn::test30c()
-{
-  if (! isShortTest)
-    std::cerr << "testFilesCheck: 30c.csa" << std::endl;
-  testFile<true,true>(OslConfig::testFile("ProblemProgress2/checkmate/30c.csa"));
-}
-
 void CheckmateSearcherTestDfpn::testFilesCheck()
 {
-  std::ifstream ifs(OslConfig::testFile("kisenCheckProblems/FILES"));
+  std::ifstream ifs(OslConfig::testPublicFile("checkmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=400;
@@ -457,7 +447,7 @@ void CheckmateSearcherTestDfpn::testFilesCheck()
       break;
     if (! isShortTest)
       std::cerr << "testFilesCheck: " << filename << " ";
-    testFile<true,false>(OslConfig::testFile("kisenCheckProblems/" + filename));
+    testFile<true,false>(OslConfig::testPublicFile("checkmate-problems/" + filename));
   }
   const double ratio = (double)numSolved[true]/i;
   if (! isShortTest)
@@ -468,8 +458,7 @@ void CheckmateSearcherTestDfpn::testFilesCheck()
 
 void CheckmateSearcherTestDfpn::testFilesNoCheck()
 {
-  // CheckmateRecorder::DepthTracer::maxVerboseLogDepth=5;
-  std::ifstream ifs(OslConfig::testFile("kisenNoCheckProblems/FILES"));
+  std::ifstream ifs(OslConfig::testPublicFile("nocheckmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=400;
@@ -481,7 +470,7 @@ void CheckmateSearcherTestDfpn::testFilesNoCheck()
 	break;
     if (! isShortTest)
       std::cerr << "testFilesNoCheck: " << filename << " ";
-    testFile<false,false>(OslConfig::testFile("kisenNoCheckProblems/" + filename));
+    testFile<false,false>(OslConfig::testPublicFile("nocheckmate-problems/" + filename));
   }
   const double ratio = (double)numSolved[false]/i;
   std::cerr << numSolved[false] << " / " << i << " = " 

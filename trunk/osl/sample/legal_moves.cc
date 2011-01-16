@@ -120,4 +120,5 @@ int main(int argc, char **argv)
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

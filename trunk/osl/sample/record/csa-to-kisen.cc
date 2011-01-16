@@ -35,7 +35,8 @@ bool accept_tournament(const std::string& name)
 static void convert(const std::string &kisen_filename,
 		    const std::vector<std::string> &files,
 		    bool output_ipx,
-                    osl::record::CheckDuplicate& check_duplicates)
+                    osl::record::CheckDuplicate& check_duplicates,
+		    int default_rating)
 {
   std::ofstream ofs(kisen_filename.c_str());
   osl::record::OKisenStream ks(ofs);
@@ -88,7 +89,7 @@ static void convert(const std::string &kisen_filename,
       ks.save(&record);
       if (output_ipx)
       {
-        ipx_writer->save(record, 0, 0, "", "");
+        ipx_writer->save(record, default_rating, default_rating, "", "");
       }
     }
     catch(std::exception& e)
@@ -104,6 +105,7 @@ int main(int argc, char **argv)
 {
   bool output_ipx;
   std::string kisen_filename, tournament_filename;
+  int default_rating;
   boost::program_options::options_description command_line_options;
   command_line_options.add_options()
     ("output-ipx",
@@ -118,6 +120,9 @@ int main(int argc, char **argv)
      "Output filename of Kisen file")
     ("input-file", boost::program_options::value< std::vector<std::string> >(),
      "input files in kisen format")
+    ("default-rating", boost::program_options::value<int>(&default_rating)->
+     default_value(0),
+     "default rating")
     ("help", "Show help message");
   boost::program_options::variables_map vm;
   boost::program_options::positional_options_description p;
@@ -175,7 +180,7 @@ int main(int argc, char **argv)
   }
 
   osl::record::CheckDuplicate check_duplicate;
-  convert(kisen_filename, files, output_ipx, check_duplicate);
+  convert(kisen_filename, files, output_ipx, check_duplicate, default_rating);
 
   std::locale::global(std::locale(""));
   check_duplicate.print(std::cout);
@@ -185,4 +190,5 @@ int main(int argc, char **argv)
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

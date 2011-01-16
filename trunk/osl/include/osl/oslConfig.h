@@ -21,8 +21,10 @@ namespace osl
     static const std::string gpsusiConf();
 
     /** テストケースのデータ */
-    static const std::string test();
-    static const char *testFile(const std::string& filename);
+    static const std::string testPrivate();
+    static const std::string testPublic();
+    static const char *testPrivateFile(const std::string& filename);
+    static const char *testPublicFile(const std::string& filename);
     static const char *testCsaFile(const std::string& filename);
 
     /** 標準の定跡ファイルを返す
@@ -86,6 +88,7 @@ namespace osl
   private:
     static const std::string makeHome();
     static const std::string makeTest();
+    static const std::string makeTestPublic();
     static bool isGoodDir(const std::string&);
     static void trySetDir(std::string&, const std::string&);
     static void showOslHome(const std::string&);

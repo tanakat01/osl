@@ -61,7 +61,6 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
 	$(patsubst %.o,mobility/%.o,$(MOBILITY_OBJS)) \
 	enter_king/enterKing.t.o 
-# 	move_action/safeFilter.t.o move_action/shouldPromoteFilter.t.o \
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o usi.t.o \
 	kanjiMove.t.o ki2.t.o compactBoard.t.o miniBoard.t.o miniBoardChar50.t.o
 MOVE_GENERATOR_OBJS = allMoves.t.o capture_.t.o \
