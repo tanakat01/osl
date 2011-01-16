@@ -421,7 +421,7 @@ int checkCount;
 int checkCounts[20];
 static void testCheckFile(std::string filename)
 {
-  filename = OslConfig::testFile(filename);
+  filename = OslConfig::testPublicFile(filename);
   
   checkCount++;
   Record rec=CsaFile(filename).getRecord();
@@ -447,7 +447,7 @@ static void testCheckFile(std::string filename)
 }
 void CheckmateFixedDepthSearcherTest::testCheckFiles()
 {
-  std::ifstream ifs(OslConfig::testFile("kisenCheckProblems/FILES"));
+  std::ifstream ifs(OslConfig::testPublicFile("checkmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=500;
@@ -459,7 +459,7 @@ void CheckmateFixedDepthSearcherTest::testCheckFiles()
       break;
     if (! isShortTest)
       std::cerr << "testCheckFile: " << filename << " ";
-    testCheckFile("kisenCheckProblems/" + filename);
+    testCheckFile("checkmate-problems/" + filename);
   }
   if(!isShortTest){
     std::cerr << std::endl << "checkCount=" << checkCount << std::endl;
@@ -473,7 +473,7 @@ int noCheckCount;
 int noCheckCounts[20];
 static void testNoCheckFile(std::string filename)
 {
-  filename = OslConfig::testFile(filename);
+  filename = OslConfig::testPublicFile(filename);
 
   noCheckCount++;
   Record rec=CsaFile(filename).getRecord();
@@ -499,7 +499,7 @@ static void testNoCheckFile(std::string filename)
 }
 void CheckmateFixedDepthSearcherTest::testNoCheckFiles()
 {
-  std::ifstream ifs(OslConfig::testFile("kisenNoCheckProblems/FILES"));
+  std::ifstream ifs(OslConfig::testPublicFile("nocheckmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=500;
@@ -511,7 +511,7 @@ void CheckmateFixedDepthSearcherTest::testNoCheckFiles()
       break;
     if (! isShortTest)
       std::cerr << "testNoCheckFile: " << filename << " ";
-    testNoCheckFile("kisenNoCheckProblems/" + filename);
+    testNoCheckFile("nocheckmate-problems/" + filename);
   }
   if(!isShortTest){
     std::cerr << std::endl << "noCheckCount=" << noCheckCount << std::endl;

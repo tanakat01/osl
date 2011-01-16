@@ -72,6 +72,11 @@ namespace osl
 	  }
 	  return;
 	case '$': /* コメント行 */
+	  if (s.find("$START_TIME:") == 0) {
+	    const std::string YYMMDD = s.substr(12,10);
+	    rec->setDate(YYMMDD);
+	    return;
+	  }
 	  rec->addInitialComment(s.substr(1));
 	  return;
 	case 'V': /* バージョン番号 */

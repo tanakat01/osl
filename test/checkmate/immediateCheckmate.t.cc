@@ -1366,7 +1366,7 @@ static void level1(const NumEffectState &state_org)
 }
 static void testFile(std::string filename)
 {
-  filename = OslConfig::testFile(filename);
+  filename = OslConfig::testPublicFile(filename);
   
   Record rec=CsaFile(filename).getRecord();
   vector<osl::Move> dummy=rec.getMoves();
@@ -1390,7 +1390,7 @@ static void testFile(std::string filename)
 }
 void ImmediateCheckmateTest::testFiles()
 {
-  std::ifstream ifs(OslConfig::testFile("kisenCheckProblems/FILES"));
+  std::ifstream ifs(OslConfig::testPublicFile("checkmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=10;
@@ -1402,7 +1402,7 @@ void ImmediateCheckmateTest::testFiles()
       break;
     if (! isShortTest)
       std::cerr << "testFilesCheck: " << filename << " ";
-    testFile("kisenCheckProblems/" + filename);
+    testFile("checkmate-problems/" + filename);
   }
   if(!isShortTest)
     std::cerr << std::endl << "stateCount=" << stateCount <<

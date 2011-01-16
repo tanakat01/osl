@@ -47,8 +47,8 @@ extern bool isShortTest;
 void KisenTest::setUp(){
 }
 
-const char *filename = OslConfig::testFile("kisen/01.kif");
-const char *ipxFilename = OslConfig::testFile("kisen/01.ipx");
+const char *filename = OslConfig::testPublicFile("floodgate2010/gps_l-vs-Bonanza.kif");
+const char *ipxFilename = OslConfig::testPublicFile("floodgate2010/gps_l-vs-Bonanza.ipx");
 
 void KisenTest::testShow(){
   KisenFile kisenFile(filename);
@@ -77,24 +77,24 @@ void KisenTest::testConsistent(){
 
 void KisenTest::testGetPlayer(){
   KisenIpxFile kisenIpxFile(ipxFilename);
-  CPPUNIT_ASSERT("raymond"==kisenIpxFile.getPlayer(2,BLACK) ||
+  CPPUNIT_ASSERT("Bonanza"==kisenIpxFile.getPlayer(2,BLACK) ||
 		 (std::cerr <<kisenIpxFile.getPlayer(2,BLACK) << std::endl,0)
 		 );
-  CPPUNIT_ASSERT("Yang_WengLi"==kisenIpxFile.getPlayer(2,WHITE) ||
+  CPPUNIT_ASSERT("gps_l"==kisenIpxFile.getPlayer(2,WHITE) ||
 		 (std::cerr <<kisenIpxFile.getPlayer(2,WHITE) << std::endl,0)
 		 );
 }
 
 void KisenTest::testGetRating(){
   KisenIpxFile kisenIpxFile(ipxFilename);
-  CPPUNIT_ASSERT_EQUAL(2149u,kisenIpxFile.getRating(6,BLACK));
-  CPPUNIT_ASSERT_EQUAL(2165u,kisenIpxFile.getRating(6,WHITE));
+  CPPUNIT_ASSERT_EQUAL(777u,kisenIpxFile.getRating(6,BLACK));
+  CPPUNIT_ASSERT_EQUAL(777u,kisenIpxFile.getRating(6,WHITE));
 }
 
 void KisenTest::testGetStartDate(){
   using namespace boost::gregorian;
   KisenIpxFile kisenIpxFile(ipxFilename);
-  const date answer(2001, Jul, 10);
+  const date answer(2010, Jan, 03);
   CPPUNIT_ASSERT_EQUAL(answer.year(),  kisenIpxFile.getStartDate(6).year());
   CPPUNIT_ASSERT_EQUAL(answer.month(), kisenIpxFile.getStartDate(6).month());
   CPPUNIT_ASSERT_EQUAL(answer.day(),   kisenIpxFile.getStartDate(6).day());
@@ -106,8 +106,8 @@ void KisenTest::testResult(){
   extern bool isShortTest;
   const size_t count=isShortTest ? (size_t)100u : std::min((size_t)5000u, kisenFile.size());
   for(size_t i=0;i<count;i++){
-    if(i==553 || i==1683 || i==2187 || i==2545 || i==2803 || i==4432 || i==4641) continue; // 王手放置
     moves = kisenFile.getMoves(i);  
+    if (moves.size() >= 256) continue;
     unsigned int result=kisenIpxFile.getResult(i);
     if(result==KisenIpxFile::BLACK_WIN || result==KisenIpxFile::BLACK_WIN_256){
       CPPUNIT_ASSERT((moves.size()%2)==1);
@@ -149,4 +149,5 @@ void KisenTest::testSave() {
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

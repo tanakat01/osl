@@ -42,6 +42,7 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc openingStatistics.cc \
 	compare-book.cc show-moves.cc
 RATING_SRCS = ratingstat.cc probability.cc topn.cc
+CHECKMATE_SRCS = dfpnstat.cc fixed-checkmate.cc make-problems.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc csa-to-kisen.cc kisen-to-csa.cc \
 	      count-win-loss.cc win-rate-openingbook-weight-level.cc \
@@ -56,10 +57,11 @@ BOARD_SRCS = random_play.cc legal_moves.cc \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
 	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) \
 	$(patsubst %.cc,misc/%.cc,$(MISC_SRCS))
-SEARCH_SRCS = 	dfpnstat.cc fixed-checkmate.cc sort.cc \
+SEARCH_SRCS = 	sort.cc \
 	fixed-checkmate2.cc find-losing-moves.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	quiescence/quiescence2stat.cc \
+	$(patsubst %.cc,checkmate/%.cc,$(CHECKMATE_SRCS)) \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
 	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS)) \
 	$(patsubst %.cc,rating/%.cc,$(RATING_SRCS)) \
