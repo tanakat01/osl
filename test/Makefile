@@ -66,8 +66,8 @@ RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o usi.t.o \
 	kanjiMove.t.o ki2.t.o compactBoard.t.o miniBoard.t.o miniBoardChar50.t.o
 MOVE_GENERATOR_OBJS = allMoves.t.o capture_.t.o \
   escapeMoves.t.o promote_.t.o kingWalk.t.o dropAroundKing8.t.o \
-  openKingRoad.t.o captureEffectToAroundKing8.t.o safeDropMajorPiece.t.o \
-	addEffect8.t.o attackToPinned.t.o addEffect8Defense.t.o \
+  openKingRoad.t.o safeDropMajorPiece.t.o \
+	addEffect8.t.o attackToPinned.t.o  \
 	addEffectWithEffect.t.o legalMoves.t.o
 # addEffect_.t.o 
 MOVE_CLASSIFIER_OBJS = check_.t.o kingOpenMove.t.o safeMove.t.o \
@@ -99,7 +99,8 @@ CHECKMATE_OBJS = proofDisproof.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \
 	oracleAdjust.t.o 
 NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o rzone.t.o \
-	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
+	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o \
+	move_generator/addEffect8Defense.t.o move_generator/captureEffectToAroundKing8.t.o 
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
 	gameState.t.o alphaBetaPlayer.t.o alphaBetaOpenMidEndingEvalPlayer.t.o \
