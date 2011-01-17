@@ -1,5 +1,5 @@
-#ifndef _GENERATE_ESCAPE_MOVES_H
-#define _GENERATE_ESCAPE_MOVES_H
+#ifndef OSL_MOVE_GENERATOR_ESCAPE_H
+#define OSL_MOVE_GENERATOR_ESCAPE_H
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_generator/capture_.h"
 #include "osl/move_action/noEffectFilter.h"
@@ -85,20 +85,21 @@ namespace osl
        * @param p 例えば king
        */
       template<Player P,Ptype Type,bool CheapOnly>
-      static void generateMovesBy(const NumEffectState& state,Piece p,Piece attackerPiece,Action& action);
+      static void generateMovesBy(const NumEffectState& state,Piece p,Piece attacker,Action& action);
       template<Player P,Ptype Type,bool CheapOnly>
       static void generateMovesBy(const NumEffectState& state,Piece p,Move last_move,Action& action);
       template<Player P,Ptype Type,bool CheapOnly>
       static void generateMovesBy(const NumEffectState& state,Piece p,Action& action);
 
       /**
-       * last_move以前からで利きを逃れる
+       * attacker からの利きを逃れる.  
+       * CAVEAT: 両王手の場合はPIECE_EMPTYにしておく必要がある
        */
       template<Player P,bool CheapOnly>
-      static void generateMoves(const NumEffectState& state,Piece piece,Piece attackerPiece,Action& action);
+      static void generateMoves(const NumEffectState& state,Piece piece,Piece attacker,Action& action);
 
       /**
-       * last_move以前からで利きを逃れる
+       * attacker からの利きを逃れる.  
        */
       template<Player P,bool shouldPromote,bool CheapOnly>
       static void generate(const NumEffectState& state,Piece piece,Action& action);
@@ -168,7 +169,7 @@ namespace osl
   };
   using move_generator::GenerateEscape;
 } // namespace osl
-#endif // _GENERATE_ESCAPE_MOVES_H
+#endif // OSL_MOVE_GENERATOR_ESCAPE_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

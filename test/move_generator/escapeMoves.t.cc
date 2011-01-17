@@ -9,14 +9,14 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
-typedef osl::NumEffectState test_state_t;
-
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+#include <boost/foreach.hpp>
 #include <algorithm>
 #include <iostream>
 #include <fstream>
-#include <cppunit/TestCase.h>
-#include <cppunit/extensions/HelperMacros.h>
 
+typedef osl::NumEffectState test_state_t;
 class EscapeMovesTest : public CppUnit::TestFixture 
 #if OSL_WORDSIZE == 32
 		      , public osl::misc::Align16New
@@ -369,90 +369,97 @@ void EscapeMovesTest::testBlocking(){
 
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  test_state_t neState(rec.getInitialState());
+  test_state_t state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   for (unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
     {
     Store store(allMoves);
-    //    std::cerr << "Before AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
+    //    std::cerr << "Before AllGene: " << state.pawnMask[0] << "," << state.pawnMask[1] << std::endl;
     AllMoves<Store>::
-      generate(neState.getTurn(),neState,store);
+      generate(state.getTurn(),state,store);
     }
-    //    std::cerr << "After AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
+    //    std::cerr << "After AllGene: " << state.pawnMask[0] << "," << state.pawnMask[1] << std::endl;
     {
       size_t origSize=allMoves.size();
       allMoves.unique();
       CPPUNIT_ASSERT_EQUAL(origSize,allMoves.size());
     }
     for (int num=0;num<40;num++){
-      Piece p=neState.getPieceOf(num);
-      const Player pl=neState.getTurn();
+      Piece p=state.getPieceOf(num);
+      const Player pl=state.getTurn();
       if (p.isOnBoard() && p.owner()==pl){
 	Position pos=p.position();
-	if (neState.hasEffectBy(alt(pl),pos)){
+	if (state.hasEffectBy(alt(pl),pos)){
 	  if(p.ptype()!=KING &&
-	     neState.hasEffectBy(alt(pl),neState.getKingPosition(pl)))
+	     state.hasEffectBy(alt(pl),state.getKingPosition(pl)))
 	    continue;
 	  //
-	  Piece p1=neState.findCheapThreat(alt(pl),pos);
+	  Piece attacker=state.findCheapThreat(alt(pl),pos);
+	  if (p.ptype() == KING)
+	    pl == BLACK 
+	      ? state.findCheckPiece<BLACK>(attacker)
+	      : state.findCheckPiece<WHITE>(attacker);
 	  //
 	  MoveVector escapeMoves, escape_cheap;
 	  {
 	    Store storeEscape(escapeMoves), store_cheap(escape_cheap);
 	    if(pl==BLACK) {
 	      Escape<Store >::
-		generateMoves<BLACK,false>(neState,p,p1,storeEscape);
+		generateMoves<BLACK,false>(state,p,attacker,storeEscape);
 	      Escape<Store>::
-		generateMoves<BLACK,true>(neState,p,p1,store_cheap);
+		generateMoves<BLACK,true>(state,p,attacker,store_cheap);
 	    }
 	    else
 	    {
 	      Escape<Store >::
-		generateMoves<WHITE,false>(neState,p,p1,storeEscape);
+		generateMoves<WHITE,false>(state,p,attacker,storeEscape);
 	      Escape<Store>::
-		generateMoves<WHITE,true>(neState,p,p1,store_cheap);
+		generateMoves<WHITE,true>(state,p,attacker,store_cheap);
 	    }
 	  }
 	  // 逃げる手は全部生成する
-	  for (size_t i=0;i<allMoves.size();i++)
-	  {
-	    if(!isSafeMove(neState,allMoves[i])) continue;
-	    assert(neState.isConsistent(true));
-	    NumEffectState next_state = neState;
-	    ApplyMoveOfTurn::doMove(next_state, allMoves[i]);
+	  BOOST_FOREACH (Move move, allMoves) {
+	    if(!isSafeMove(state,move)) continue;
+	    assert(state.isConsistent(true));
+	    NumEffectState next_state = state;
+	    ApplyMoveOfTurn::doMove(next_state, move);
 	    assert(next_state.isConsistent(true));
 	    if (!next_state.hasEffectBy(next_state.getTurn(),
 					next_state.getPieceOf(num).position()))
 	    {
-	      CPPUNIT_ASSERT(escapeMoves.isMember(allMoves[i])
+	      CPPUNIT_ASSERT(escapeMoves.isMember(move)
 			     || (std::cerr << "state=\n" << next_state << "\nlast move=" << allMoves[i] << "\n" << escapeMoves << std::endl,0)
 		);
 	    }
 	  }
 	  // 王手の場合は生成した手は全部逃げる手
 	  if(p.ptype()==KING){
-	    for (size_t i=0;i<escapeMoves.size();i++){
-	      assert(neState.isConsistent(true));
-	      CPPUNIT_ASSERT(!escapeMoves[i].ignoreUnpromote(neState.getTurn()));
+	    BOOST_FOREACH (Move move, escapeMoves) { 
+	      assert(state.isConsistent(true));
+	      CPPUNIT_ASSERT(! move.ignoreUnpromote(state.getTurn()));
 	      
-	      NumEffectState next_state = neState;
-	      ApplyMoveOfTurn::doMove(next_state, escapeMoves[i]);
-	      CPPUNIT_ASSERT(!next_state.
-			     hasEffectBy(next_state.getTurn(),
-					 next_state.getPieceOf(num).position())
-			     || (std::cerr << "next_state=\n" << next_state << "\nlast move=" << escapeMoves[i] << std::endl,0)
+	      NumEffectState next_state = state;
+	      ApplyMoveOfTurn::doMove(next_state, move);
+	      CPPUNIT_ASSERT(!next_state.inCheck(pl)
+			     || (std::cerr << "next_state=\n" << next_state << "\nlast move=" << move << std::endl << state << p << ' ' << attacker << "\n",0)
 		);
+	    }
+	    BOOST_FOREACH (Move move, escape_cheap) { 
+	      CPPUNIT_ASSERT(! move.ignoreUnpromote(state.getTurn()));	      
+	      NumEffectState next_state = state;
+	      ApplyMoveOfTurn::doMove(next_state, move);
+	      CPPUNIT_ASSERT(! next_state.inCheck(pl));
 	    }
 	  }
 	}
       }
     }
-    assert(neState.isConsistent(true));
+    assert(state.isConsistent(true));
     Move move=moves[i];
-    ApplyMoveOfTurn::doMove(neState, move);
-    assert(neState.isConsistent(true) ||
-	   (std::cerr << move << std::endl << neState << std::endl,0)
+    ApplyMoveOfTurn::doMove(state, move);
+    assert(state.isConsistent(true) ||
+	   (std::cerr << move << std::endl << state << std::endl,0)
 	   );
   }
 }
