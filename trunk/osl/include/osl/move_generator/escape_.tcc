@@ -1,5 +1,5 @@
-#ifndef _GENERATE_ESCAPE_MOVES_TCC
-#define _GENERATE_ESCAPE_MOVES_TCC
+#ifndef OSL_GENERATE_ESCAPE_MOVES_TCC
+#define OSL_GENERATE_ESCAPE_MOVES_TCC
 
 #include "osl/move_generator/escape_.h"
 #include "osl/move_action/concept.h"
@@ -145,14 +145,21 @@ namespace osl
     template<class Action>
     template<Player P,Ptype Type,bool CheapOnly>
     void Escape<Action>::
-    generateMovesBy(const NumEffectState& state,Piece p,Piece const attackerPiece,Action& action)
+    generateMovesBy(const NumEffectState& state,Piece p,Piece const attacker,Action& action)
     {
-      if(attackerPiece==Piece::EMPTY()){
+      if(attacker==Piece::EMPTY()){
 	/** escape only */
 	generateEscape<P,Type>(state,p,action);
       }
       else if(Type == KING){
-	Position attackFrom=attackerPiece.position();
+#ifndef NDEBUG
+	{
+	  Piece attack_by_position;
+	  state.template findCheckPiece<P>(attack_by_position);
+	  assert(attacker == attack_by_position);
+	}
+#endif
+	Position attackFrom=attacker.position();
 
 	generateCaptureKing<P>( state, p, attackFrom, action );
 	/** escape */
@@ -161,7 +168,7 @@ namespace osl
 	generateBlockingKing<P,CheapOnly>(state,p,attackFrom,action);
       }
       else{
-	Position attackFrom=attackerPiece.position();
+	Position attackFrom=attacker.position();
 	generateCapture<P>( state, p, attackFrom, action );
 	/** escape */
 	generateEscape<P,Type>( state,p,action);
@@ -175,13 +182,13 @@ namespace osl
     void Escape<Action>::
     generateKingEscape(const NumEffectState& state,Action& action){
       Piece kingPiece=state.getPieceOf(KingTraits<P>::index);
-      Piece attackerPiece;
+      Piece attacker;
 #ifndef NDEBUG
-      const bool isAttacked=
+      const bool is_attacked=
 #endif
-	state.template findCheckPiece<P>(attackerPiece);
-      assert(isAttacked); // 相手からの利きがないのに呼ぶな
-      generateMovesBy<P,KING,CheapOnly>(state,kingPiece,attackerPiece,action);
+	state.template findCheckPiece<P>(attacker);
+      assert(is_attacked); // 相手からの利きがないのに呼ぶな
+      generateMovesBy<P,KING,CheapOnly>(state,kingPiece,attacker,action);
     }
 
     template<class Action>
@@ -190,33 +197,35 @@ namespace osl
     generateMovesBy(const NumEffectState& state,Piece p,Action& action)
     {
       Position target=p.position();
-      Piece attackerPiece;
-      bool isAttacked=
-	state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attackerPiece);
-      assert(isAttacked); // 相手からの利きがないのに呼ぶな
-      generateMovesBy<P,TYPE,CheapOnly>(state,p,attackerPiece,action);
+      Piece attacker;
+#ifndef NDEBUG
+      const bool is_attacked=
+#endif
+	state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attacker);
+      assert(is_attacked); // 相手からの利きがないのに呼ぶな
+      generateMovesBy<P,TYPE,CheapOnly>(state,p,attacker,action);
     }
 
     template<class Action>
     template<Player P,bool CheapOnly>
     void Escape<Action>::
-    generateMoves(const NumEffectState& state,Piece piece,Piece attackerPiece,Action& action)
+    generateMoves(const NumEffectState& state,Piece piece,Piece attacker,Action& action)
     {
       switch(piece.ptype()){
-      case PAWN: generateMovesBy<P,PAWN,CheapOnly>(state,piece,attackerPiece,action); break;
-      case LANCE: generateMovesBy<P,LANCE,CheapOnly>(state,piece,attackerPiece,action); break;
-      case KNIGHT: generateMovesBy<P,KNIGHT,CheapOnly>(state,piece,attackerPiece,action); break;
-      case SILVER: generateMovesBy<P,SILVER,CheapOnly>(state,piece,attackerPiece,action); break;
-      case PPAWN: generateMovesBy<P,PPAWN,CheapOnly>(state,piece,attackerPiece,action); break;
-      case PLANCE: generateMovesBy<P,PLANCE,CheapOnly>(state,piece,attackerPiece,action); break;
-      case PKNIGHT: generateMovesBy<P,PKNIGHT,CheapOnly>(state,piece,attackerPiece,action); break;
-      case PSILVER: generateMovesBy<P,PSILVER,CheapOnly>(state,piece,attackerPiece,action); break;
-      case GOLD: generateMovesBy<P,GOLD,CheapOnly>(state,piece,attackerPiece,action); break;
-      case BISHOP: generateMovesBy<P,BISHOP,CheapOnly>(state,piece,attackerPiece,action); break;
-      case PBISHOP: generateMovesBy<P,PBISHOP,CheapOnly>(state,piece,attackerPiece,action); break;
-      case ROOK: generateMovesBy<P,ROOK,CheapOnly>(state,piece,attackerPiece,action); break;
-      case PROOK: generateMovesBy<P,PROOK,CheapOnly>(state,piece,attackerPiece,action); break;
-      case KING: generateMovesBy<P,KING,CheapOnly>(state,piece,attackerPiece,action); break;
+      case PAWN: generateMovesBy<P,PAWN,CheapOnly>(state,piece,attacker,action); break;
+      case LANCE: generateMovesBy<P,LANCE,CheapOnly>(state,piece,attacker,action); break;
+      case KNIGHT: generateMovesBy<P,KNIGHT,CheapOnly>(state,piece,attacker,action); break;
+      case SILVER: generateMovesBy<P,SILVER,CheapOnly>(state,piece,attacker,action); break;
+      case PPAWN: generateMovesBy<P,PPAWN,CheapOnly>(state,piece,attacker,action); break;
+      case PLANCE: generateMovesBy<P,PLANCE,CheapOnly>(state,piece,attacker,action); break;
+      case PKNIGHT: generateMovesBy<P,PKNIGHT,CheapOnly>(state,piece,attacker,action); break;
+      case PSILVER: generateMovesBy<P,PSILVER,CheapOnly>(state,piece,attacker,action); break;
+      case GOLD: generateMovesBy<P,GOLD,CheapOnly>(state,piece,attacker,action); break;
+      case BISHOP: generateMovesBy<P,BISHOP,CheapOnly>(state,piece,attacker,action); break;
+      case PBISHOP: generateMovesBy<P,PBISHOP,CheapOnly>(state,piece,attacker,action); break;
+      case ROOK: generateMovesBy<P,ROOK,CheapOnly>(state,piece,attacker,action); break;
+      case PROOK: generateMovesBy<P,PROOK,CheapOnly>(state,piece,attacker,action); break;
+      case KING: generateMovesBy<P,KING,CheapOnly>(state,piece,attacker,action); break;
       default: assert(0);
 	
       }
@@ -228,15 +237,15 @@ namespace osl
     {
       assert(piece.owner() == P);
       Position target=piece.position();
-      Piece attackerPiece;
-      state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attackerPiece);
-      generateMoves<P,CheapOnly>(state,piece,attackerPiece,action);
+      Piece attacker;
+      state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attacker);
+      generateMoves<P,CheapOnly>(state,piece,attacker,action);
     }
   } // namespace move_generator
 
 } // namespace osl
 
-#endif // _GENERATE_ESCAPE_MOVES_TCC
+#endif // OSL_GENERATE_ESCAPE_MOVES_TCC
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
