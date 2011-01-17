@@ -31,6 +31,7 @@ class AddEffect8Test : public CppUnit::TestFixture
   CPPUNIT_TEST(testShort);
   CPPUNIT_TEST(testMoveMember);
   CPPUNIT_TEST(testBug_r3527);
+  CPPUNIT_TEST(test20100117);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testOne();
@@ -43,6 +44,7 @@ public:
   void testAdditional();
   void testMoveMember();
   void testBug_r3527();
+  void test20100117();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AddEffect8Test);
@@ -993,6 +995,58 @@ void AddEffect8Test::testBug_r3527()
     move_generator::AddEffect8<WHITE>::generate(state, store); // assersion failure here with r3527
   }
   CPPUNIT_ASSERT(! moves.empty());
+}
+
+void AddEffect8Test::test20100117()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY * -OU * +GI *  *  * -KY\n"
+			   "P2 *  *  * -HI *  *  * +TO * \n"
+			   "P3-KE *  * -KI-FU+KA *  * -FU\n"
+			   "P4-FU+OU * -FU *  *  * +HI * \n"
+			   "P5 *  *  * -KE *  *  *  *  * \n"
+			   "P6+FU * +FU * +FU+FU *  *  * \n"
+			   "P7 *  * +KA+FU *  *  *  * +FU\n"
+			   "P8-GI *  *  * +KI *  *  *  * \n"
+			   "P9 * -TO * +KI *  *  * +KE+KY\n"
+			   "P+00KI00GI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+			   "P-00GI\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      move_generator::AddEffect8<WHITE>::generate(state, store);
+    }
+    Move m85ke(Position(9,3), Position(8,5), KNIGHT, PTYPE_EMPTY, false, WHITE);
+    CPPUNIT_ASSERT(moves.isMember(m85ke)
+		   || mayNotGeneratedMove(state, m85ke)
+		   ||! isAddEffect8Move(state, m85ke));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  * -KI *  * -KY\n"
+			   "P2 *  *  *  * -KI *  *  *  * \n"
+			   "P3-FU *  *  *  * -FU * -FU * \n"
+			   "P4 *  *  *  *  *  * -FU * -FU\n"
+			   "P5 *  *  * +FU * +KE *  *  * \n"
+			   "P6 * -OU *  * +GI+FU *  * +FU\n"
+			   "P7+FU *  *  * +KA * +FU+FU * \n"
+			   "P8+GI-UM *  * +KI * +GI * +OU\n"
+			   "P9+KY * +FU *  *  *  * +KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00HI00HI00KI00KE00KE00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      move_generator::AddEffect8<BLACK>::generate(state, store);
+    }
+    Move m89gi(Position(9,8), Position(8,9), SILVER, PTYPE_EMPTY, false, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m89gi)
+		   || mayNotGeneratedMove(state,m89gi)
+		   || ! isAddEffect8Move(state,m89gi));
+  }
 }
 
 // ;;; Local Variables:
