@@ -2,6 +2,7 @@
 #include "osl/record/csaIOError.h"
 #include "osl/state/simpleState.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 #include <iostream>
 #include <fstream>
 #include <stdexcept>
@@ -34,7 +35,7 @@ namespace osl
 	  last_move = Move::INVALID();
 	  try
 	  {
-	    const Move move = (s == "%PASS" 
+	    const Move move = ((s == "%PASS" || /* gekisashi */ s == "<PASS>")
 			       ? Move::PASS(state.getTurn())
 			       : csa::strToMove(s, state));
 	    if (move.isPass() || (move.isNormal() && state.isValidMove(move)))
@@ -53,7 +54,8 @@ namespace osl
 	}
 	return info;
       }
-      void csaParseLine(boost::shared_ptr<RecordVisitor>& rv, std::string s)
+      void csaParseLine(boost::shared_ptr<RecordVisitor>& rv, std::string s,
+			bool parse_move_comment=true)
       {
 	Record *rec=rv->getRecord();
 	SimpleState* state=rv->getState();
@@ -65,7 +67,7 @@ namespace osl
  	case '\'': /* コメント行 */
 	  if (s.substr(1,2) == "* ")
 	    rv->getLastMove()->addComment(s.substr(3));
-	  else if (s.substr(1,2) == "**") 
+	  else if (s.substr(1,2) == "**" && parse_move_comment) 
 	  {
 	    MoveRecord *mr = rv->getLastMove();
 	    rv->getLastMove()->info = makeInfo(*state, s.substr(3), mr ? mr->getMove() : Move::INVALID());
@@ -213,7 +215,7 @@ InputStream::load(Record* rec)
     if ((! line.empty())
 	&& (line[line.size()-1] == 13))
       line.erase(line.size()-1);
-    csaParseLine(rv, line);
+    csaParseLine(rv, line, !OslConfig::inUnitTest());
   }
   assert(state.isConsistent());
 }
