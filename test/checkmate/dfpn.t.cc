@@ -28,7 +28,6 @@ struct CheckmateSearcherTestDfpn
   CPPUNIT_TEST(testFilesNoCheck);
   CPPUNIT_TEST(testNoCheck);
   CPPUNIT_TEST(testLimit);
-  CPPUNIT_TEST(test30c);
   CPPUNIT_TEST(testNoPromote);
   CPPUNIT_TEST_SUITE_END();
 
@@ -36,7 +35,6 @@ struct CheckmateSearcherTestDfpn
   typedef DfpnTable table_t;
   void testNoCheck();
   void testPawnCheckmate();
-  void test30c();
   void testFilesCheck();
   void testFilesNoCheck();
   void testLimit();
@@ -434,13 +432,6 @@ void CheckmateSearcherTestDfpn::testFile(const std::string& filename)
   }
   if (! isShortTest)
     std::cerr << "\n";
-}
-
-void CheckmateSearcherTestDfpn::test30c()
-{
-  if (! isShortTest)
-    std::cerr << "testFilesCheck: 30c.csa" << std::endl;
-  testFile<true,true>(OslConfig::testFile("ProblemProgress2/checkmate/30c.csa"));
 }
 
 void CheckmateSearcherTestDfpn::testFilesCheck()
