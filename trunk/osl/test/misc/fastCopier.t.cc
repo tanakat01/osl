@@ -50,9 +50,12 @@ void FastCopierTest::testFile()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string filename;
-  while ((ifs >> filename)) {
+  size_t count = 0, limit = OslConfig::inUnitTestShort ? 512 : 65536;
+  while ((ifs >> filename) && count++ < limit) {
     if (filename == "") 
       break;
+    if (count % 128 == 0)
+	std::cerr << '.';
     Record record=CsaFile(OslConfig::testCsaFile(filename)).getRecord();
     state = NumEffectState(record.getInitialState());
     vector<Move> moves=record.getMoves();

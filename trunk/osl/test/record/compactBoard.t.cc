@@ -23,7 +23,6 @@ class CompactBoardTest : public CppUnit::TestFixture
 CPPUNIT_TEST_SUITE_REGISTRATION( CompactBoardTest );
 
 using namespace osl;
-extern bool isShortTest;
 
 void CompactBoardTest::testBase64Encode(){
   const SimpleState state(HIRATE);

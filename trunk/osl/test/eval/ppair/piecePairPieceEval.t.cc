@@ -37,7 +37,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairPieceEvalTest);
 using namespace osl;
 using namespace osl::eval;
 using namespace osl::eval::ppair;
-extern bool isShortTest;
 
 void PiecePairPieceEvalTest::testLoad()
 {
@@ -77,11 +76,10 @@ void PiecePairPieceEvalTest::testPieces()
 
 void PiecePairPieceEvalTest::testValues()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 100 : 10) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort ? 10 : 100) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
@@ -113,14 +111,13 @@ void PiecePairPieceEvalTest::testValues()
 
 void PiecePairPieceEvalTest::testSum()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
 
   const int tolerance = (40*39/2)*128/100+PtypeEvalTraits<GOLD>::val*4/5*4; // cumulative errors
   int large_errors = 0;
-  for (int i=0;i<(isShortTest ? 20 : 400) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort ? 20 : 400) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
@@ -151,7 +148,7 @@ void PiecePairPieceEvalTest::testSum()
       {
 	++large_errors;
 	std::cerr << expected - actual << "\n";
-	if (! isShortTest)
+	if (OslConfig::verbose())
 	{
 	  std::cerr << state << "\n";
 	  std::cerr << piece_eval.value() 

@@ -1,6 +1,7 @@
 #include "osl/ptype.h"
 #include "osl/ptypeTraits.h"
 #include "osl/ptypeTable.h"
+#include "osl/oslConfig.h"
 #include <iostream>
 #include <iomanip>
 #include <cppunit/TestCase.h>
@@ -40,7 +41,6 @@ class PtypeTest : public CppUnit::TestFixture
 };
 
 using namespace osl;
-extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PtypeTest);
 
@@ -183,15 +183,16 @@ void PtypeTest::testPromoteUnpromote(){
   for_each_piece_ptype(checkPromoteUnpromote);
 }
 static void checkTable(Ptype ptype){
-  std::cout << ptype << ",Index=" << Ptype_Table.getIndex(ptype) 
-	    << ",maskLow=" << Ptype_Table.getMaskLow(ptype).value() 
-	    << ",moveMask=" << std::setbase(16) 
-	    << Ptype_Table.getMoveMask(ptype) 
-	    << std::setbase(10) << std::endl;
+  std::ostringstream ss;
+  ss << ptype << ",Index=" << Ptype_Table.getIndex(ptype) 
+     << ",maskLow=" << Ptype_Table.getMaskLow(ptype).value() 
+     << ",moveMask=" << std::setbase(16) 
+     << Ptype_Table.getMoveMask(ptype) 
+     << std::setbase(10) << std::endl;
 }
 
 void PtypeTest::testShow(){
-  if (! isShortTest)
+  if (OslConfig::verbose())
   {
     for_each_piece_ptype(checkTable);
     for(int i=0;i<2;i++){
@@ -200,7 +201,7 @@ void PtypeTest::testShow(){
 	Direction dir=static_cast<Direction>(j);
 	for(int k=PPAWN;k<=PTYPE_MAX;k++){
 	  Ptype ptype=static_cast<Ptype>(k);
-	  std::cout << p << "," << dir << "," << ptype << "," << std::setbase(16) 
+	  std::cerr << p << "," << dir << "," << ptype << "," << std::setbase(16) 
 		    << Ptype_Table.getShortMoveMask(p,static_cast<PtypeO>(k),dir)
 		    << ","
 		    << Ptype_Table.getShortMoveMask(p,static_cast<PtypeO>(k-16),dir)

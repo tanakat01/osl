@@ -29,7 +29,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairRawEvalTest);
 using namespace osl;
 using namespace osl::eval;
 using namespace osl::eval::ppair;
-extern bool isShortTest;
 
 void PiecePairRawEvalTest::testLoad()
 {
@@ -52,7 +51,7 @@ void PiecePairRawEvalTest::testEval()
       DoUndoMoveLock lock12(state, m12);
       CPPUNIT_ASSERT(state.isConsistent());
       value12 = PiecePairRawEval(state).value();
-      if (! isShortTest)
+      if (OslConfig::verbose())
 	std::cerr << "76FU34FU " << start_value 
 		  << " ==> " << value1 
 		  << " ==> " << value12 
@@ -67,7 +66,7 @@ void PiecePairRawEvalTest::testEval()
     DoUndoMoveLock lock2(state, m2);
     CPPUNIT_ASSERT(state.isConsistent());
     value2 = PiecePairRawEval(state).value();
-    if (! isShortTest)
+    if (OslConfig::verbose())
       std::cerr << "26FU " << start_value << " ==> " << value2 << "\n";
   } //  state.undoMove(m2);
   CPPUNIT_ASSERT(state.isConsistent());
@@ -77,7 +76,7 @@ void PiecePairRawEvalTest::testEval()
     DoUndoMoveLock lock2(state, m3);
     CPPUNIT_ASSERT(state.isConsistent());
     const int value3 = PiecePairRawEval(state).value();
-    if (! isShortTest)
+    if (OslConfig::verbose())
       std::cerr << "86FU " << start_value << " ==> " << value3 << "\n";
 
     CPPUNIT_ASSERT(start_value < value1);

@@ -12,8 +12,6 @@
 using namespace osl;
 using namespace osl::effect_util;
 
-extern bool isShortTest;
-
 class PinTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(PinTest);
@@ -223,13 +221,13 @@ public:
     CPPUNIT_ASSERT(ifs);
     int i=0;
     int count=100;
-    if (isShortTest)
+    if (OslConfig::inUnitTestShort())
       count=10;
     std::string file_name;
     while ((ifs >> file_name) && (++i<count)) {
       if (file_name == "") 
 	break;
-      if (! isShortTest)
+      if (OslConfig::verbose())
 	std::cerr << file_name << " ";
       testEquality(OslConfig::testCsaFile(file_name));
     }

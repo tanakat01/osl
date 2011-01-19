@@ -16,7 +16,6 @@ class MiniBoardTest : public CppUnit::TestFixture
 CPPUNIT_TEST_SUITE_REGISTRATION( MiniBoardTest );
 
 using namespace osl;
-extern bool isShortTest;
 
 void MiniBoardTest::testBase64Encode(){
   const SimpleState state(HIRATE);

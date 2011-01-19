@@ -19,8 +19,7 @@ using namespace osl;
 
 void SearchRecorderTest::testWrite()
 {
-  extern bool isShortTest;
-  const bool verbose = ! isShortTest;
+  const bool verbose = OslConfig::verbose();
 
   SearchRecorder recorder("SearchRecorderTest.log");
   MoveLogProb m(Move(Position(6,5),Position(2,1),PBISHOP,KNIGHT,true,BLACK),

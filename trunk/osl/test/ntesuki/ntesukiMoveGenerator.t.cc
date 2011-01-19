@@ -20,8 +20,6 @@ public:
   void testGetAttackMoves();
 };
 
-extern bool isShortTest;
-
 //-----------------------------------------------------------------------------
 // Attack
 //-----------------------------------------------------------------------------
@@ -29,7 +27,7 @@ extern bool isShortTest;
 void NtesukiMoveGeneratorTest::
 testGetAttackMoves()
 {
-  NtesukiMoveGenerator gam(!isShortTest);
+  NtesukiMoveGenerator gam(OslConfig::verbose());
   {
     SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -67,7 +65,7 @@ testGetAttackMoves()
     "P-00AL\n"
     "+\n").getInitialState();
     NumEffectState nState(state);
-    NtesukiMoveGenerator gam(!isShortTest);
+    NtesukiMoveGenerator gam(OslConfig::verbose());
     
     NtesukiMoveList moves;
     osl::Position lastTo = Position::STAND();
@@ -90,7 +88,7 @@ testGetAttackMoves()
     "P-00AL\n"
     "+\n").getInitialState();
     NumEffectState nState(state);
-    NtesukiMoveGenerator gam(!isShortTest);
+    NtesukiMoveGenerator gam(OslConfig::verbose());
     
     NtesukiMoveList moves;
     osl::Position lastTo = Position::STAND();
@@ -113,7 +111,7 @@ testGetAttackMoves()
     "P-00AL\n"
     "+\n").getInitialState();
     NumEffectState nState(state);
-    NtesukiMoveGenerator gam(!isShortTest);
+    NtesukiMoveGenerator gam(OslConfig::verbose());
     
     NtesukiMoveList moves;
       

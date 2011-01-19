@@ -3,6 +3,7 @@
 #include "osl/container/pieceMask.h"
 #include "osl/misc/slowBsf.h"
 #include "osl/state/simpleState.h"
+#include "osl/oslConfig.h"
 
 #include <iomanip>
 #include <iostream>
@@ -40,7 +41,6 @@ class PieceTest : public CppUnit::TestFixture
 
 using namespace osl;
 using namespace osl::misc;
-extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceTest);
 
@@ -49,11 +49,12 @@ void PieceTest::testSize(){
 }
 
 void PieceTest::testShow(){
-  if (! isShortTest)
+  if (OslConfig::verbose())
   {
+    std::ostringstream ss;
     for(int num=0;num<Piece::SIZE;num++)
-      std::cerr << num << ":" << Piece_Table.getPtypeOf(num) 
-		<< std::setbase(10) << std::endl;
+      ss << num << ":" << Piece_Table.getPtypeOf(num) 
+	 << std::setbase(10) << std::endl;
   }
 }
 void PieceTest::testBsf(){
@@ -179,9 +180,10 @@ void PieceTest::testIsOnBoardBy(){
 			   p.isOnBoardByOwner(BLACK));
       if(is_onboard_by_owner[1] &&
 	 !p.isOnBoardByOwner(WHITE)){
-	std::cerr << p << ",p.intValue()=" << p.intValue() << std::endl;
+	std::ostringstream ss;
+	ss << p << ",p.intValue()=" << p.intValue() << std::endl;
 	Piece p1=Piece::EDGE();
-	std::cerr << p1 << ",p1.intValue()=" << p1.intValue() << std::endl;
+	ss << p1 << ",p1.intValue()=" << p1.intValue() << std::endl;
       }
       CPPUNIT_ASSERT_EQUAL(is_onboard_by_owner[1],
 			   p.isOnBoardByOwner(WHITE));

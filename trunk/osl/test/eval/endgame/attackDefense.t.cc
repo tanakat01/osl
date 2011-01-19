@@ -53,11 +53,10 @@ void EndgameAttackDeffenseTest::testInitial()
 
 void EndgameAttackDeffenseTest::testMax() 
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0; i<(isShortTest ? 10 : 100) && (ifs >> file_name) ; i++)
+  for (int i=0; i<(OslConfig::inUnitTestShort() ? 10 : 100) && (ifs >> file_name) ; i++)
   {
     if ((i % 20) == 0)
       std::cerr << '.';

@@ -1,5 +1,6 @@
 // fixedEval.t.cc
 #include "osl/search/fixedEval.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -16,8 +17,7 @@ class FixedEvalTest : public CppUnit::TestFixture
 public:
   void testShow()
   {
-    extern bool isShortTest;
-    if (isShortTest)
+    if (! OslConfig::verbose())
       return;
     std::cerr << "max\t" << eval::EvalTraits<BLACK>::MAX_VALUE << "\n";
     std::cerr << "foul\t" << FixedEval::winByFoul(BLACK) << "\n";

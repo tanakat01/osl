@@ -59,7 +59,8 @@ void DoUndoMoveLockTest::testFiles()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string filename;
-  for (int i=0; (ifs >> filename); ++i) {
+  size_t limit = OslConfig::inUnitTestShort ? 512 : 65536;
+  for (int i=0; (ifs >> filename) && i<limit; ++i) {
     if ((i % 200) == 199)
       std::cerr << '.';
     if (filename == "") 

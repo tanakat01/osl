@@ -27,8 +27,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(TrapRookTest);
 
 void TrapRookTest::testFindInRecord()
 {
-  extern bool isShortTest;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
     return;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
@@ -44,10 +43,8 @@ void TrapRookTest::testFindInRecord()
     {
       if (PlayerMoveAdaptor<TrapRook>::isMember(state, moves[i]))
       {
-#if 0
-	// testLong の邪魔
-	std::cerr << state << moves[i] << "\n";
-#endif
+	if (OslConfig::verbose())
+	  std::cerr << state << moves[i] << "\n";
       }
       ApplyMoveOfTurn::doMove(state, moves[i]);
     }

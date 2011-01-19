@@ -6,10 +6,11 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
-#include <fstream>
-#include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/progress.hpp>
+#include <fstream>
+#include <iostream>
 
 class liberty8Test : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( liberty8Test );
@@ -28,7 +29,6 @@ class liberty8Test : public CppUnit::TestFixture {
 using namespace osl;
 using namespace osl::record;
 using namespace osl::effect;
-extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(liberty8Test);
 
@@ -287,20 +287,15 @@ static void testFile(const std::string& fileName)
 }
 
 void liberty8Test::testCsaFiles(){
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
       count=10;
-  std::string fileName;
-  while((ifs >> fileName) && (++i<count)) {
-    if(fileName == "") 
-	break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
-    testFile(OslConfig::testCsaFile(fileName));
+  std::string filename;
+  while((ifs >> filename) && filename != "" && (++i<count)) {
+    testFile(OslConfig::testCsaFile(filename));
   }
 }
 /* ------------------------------------------------------------------------- */

@@ -28,18 +28,15 @@ using namespace osl::progress;
 
 void PtypeProgressTest::testConsistent()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int max=100;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
       max=10;
   std::string filename;
   int i=0;
   while((ifs >> filename) && (++i<max)) 
   {
-    if (! isShortTest)
-      std::cerr << filename << " ";
     std::string full_filename = OslConfig::testCsaFile(filename);
 
     Record rec=CsaFile(full_filename).getRecord();

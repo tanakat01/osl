@@ -22,7 +22,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION( MiniBoardChar50Test );
 
 using namespace osl;
 using namespace osl::record;
-extern bool isShortTest;
 
 void MiniBoardChar50Test::testConstruct()
 {
@@ -41,7 +40,7 @@ void MiniBoardChar50Test::testFile()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string filename;
-  for (int i=0; i<(isShortTest ? 10 : 900) && (ifs >> filename); ++i)
+  for (int i=0; i<(OslConfig::inUnitTestShort() ? 10 : 900) && (ifs >> filename); ++i)
   {
     if ((i % 100) == 0)
       std::cerr << '.';

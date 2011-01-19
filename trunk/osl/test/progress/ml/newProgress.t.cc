@@ -10,8 +10,6 @@
 #include <iostream>
 #include <fstream>
 
-extern bool isShortTest;
-
 class NewProgressTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(NewProgressTest);
@@ -37,11 +35,10 @@ void NewProgressTest::testConsistentUpdate()
 {
   using namespace osl;
 
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 200) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
@@ -79,7 +76,7 @@ void NewProgressTest::testSymmetry()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 200) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;

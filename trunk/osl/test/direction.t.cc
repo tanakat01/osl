@@ -1,11 +1,11 @@
 #include "osl/direction.h"
 #include "osl/directionTraits.h"
 #include "osl/boardTable.h"
+#include "osl/oslConfig.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
 using namespace osl;
-extern bool isShortTest;
 
 class directionTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( directionTest );
@@ -80,11 +80,11 @@ void directionTest::testPrimDir(){
 template<int i>
 static void showDirect(){
   Direction d=static_cast<Direction>(i);
-  std::cerr << i << "," << d << "," << DirectionTraits<static_cast<Direction>(i)>::mask << std::endl;
+  std::ostringstream ss;
+  ss << i << "," << d << "," << DirectionTraits<static_cast<Direction>(i)>::mask << std::endl;
 }
 void directionTest::testShow(){
-  if (! isShortTest)
-    {
+  if (OslConfig::verbose()) {
       showDirect<0>();
       showDirect<1>();
       showDirect<2>();
@@ -105,7 +105,8 @@ void directionTest::testShow(){
       showDirect<17>();
       for(int dy=-8;dy<=8;dy++){
 	for(int dx=-8;dx<=8;dx++){
-	  std::cerr << "LongDirection<BLACK>(" << dx << "," << dy << ")=" << Board_Table.getLongDirection<BLACK>(Offset32(dx,dy)) << std::endl;
+	  std::ostringstream ss;
+	  ss << "LongDirection<BLACK>(" << dx << "," << dy << ")=" << Board_Table.getLongDirection<BLACK>(Offset32(dx,dy)) << std::endl;
 	}
       }
     }

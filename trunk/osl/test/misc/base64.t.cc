@@ -4,7 +4,6 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
-extern bool isShortTest;
 
 class Base64Test : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( Base64Test );

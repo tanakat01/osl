@@ -70,11 +70,10 @@ void ProgressEffect5x3WithBonusTest::testMakeProgress()
 {
   using namespace osl;
 
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 200) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
@@ -106,11 +105,10 @@ void ProgressEffect5x3WithBonusTest::testSymmetry()
 {
   using namespace osl;
 
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 200) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;

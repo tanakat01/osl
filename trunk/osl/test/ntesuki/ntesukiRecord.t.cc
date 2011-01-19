@@ -11,8 +11,6 @@
 using namespace osl;
 using namespace osl::ntesuki;
 
-extern bool isShortTest;
-
 class NtesukiRecordTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(NtesukiRecordTest);
@@ -55,7 +53,7 @@ public:
   
     osl::Position lastTo = Position::STAND();
 
-    NtesukiMoveGenerator mg(!isShortTest);
+    NtesukiMoveGenerator mg(OslConfig::verbose());
     NtesukiRecord::mg = &mg;
     NtesukiRecord::state = &nState;
     NtesukiMoveList movelist;
@@ -117,7 +115,7 @@ public:
   //for experiments with positions where black is to play
 #define TEST_DOMINANCE_BEFORE(I,PL,PV,BV, WV) \
     {\
-      if (!isShortTest) std::cerr << "\nBEFORE " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
+      if (OslConfig::verbose()) std::cerr << "\nBEFORE " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
       NumEffectState state(sstate);\
       NtesukiRecord::RecordList list;\
       NtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
@@ -147,7 +145,7 @@ public:
 
 #define TEST_DOMINANCE_AFTER(I,PL,PV,BV,WV) \
     {\
-      if (!isShortTest) std::cerr << "\nAFTER  " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
+      if (OslConfig::verbose()) std::cerr << "\nAFTER  " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
       NumEffectState state(sstate);\
       NtesukiRecord::RecordList list;\
       NtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\

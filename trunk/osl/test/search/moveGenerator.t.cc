@@ -46,12 +46,11 @@ void MoveGeneratorTest::testCopy()
   eval::ProgressEval::setUp();
   MoveGenerator::initOnce();
   
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
-  if (isShortTest) 
+  if (OslConfig::inUnitTestShort()) 
     count=10;
   checkmate_t checkmate;
   std::string file_name;
@@ -59,7 +58,7 @@ void MoveGeneratorTest::testCopy()
   {
     if(file_name == "") 
       break;
-    if (! isShortTest)
+    if (OslConfig::verbose())
       std::cerr << file_name << " ";
     Record rec=CsaFile(OslConfig::testCsaFile(file_name)).getRecord();
     NumEffectState initial_state(rec.getInitialState());
@@ -95,12 +94,11 @@ void MoveGeneratorTest::testAllMoves()
   eval::ProgressEval::setUp();
   MoveGenerator::initOnce();
   
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
-  if (isShortTest) 
+  if (OslConfig::inUnitTestShort()) 
     count=10;
   checkmate_t checkmate;
   std::string file_name;
@@ -108,7 +106,7 @@ void MoveGeneratorTest::testAllMoves()
   {
     if(file_name == "") 
       break;
-    if (! isShortTest)
+    if (OslConfig::verbose())
       std::cerr << file_name << " ";
     Record rec=CsaFile(OslConfig::testCsaFile(file_name)).getRecord();
     NumEffectState state(rec.getInitialState());

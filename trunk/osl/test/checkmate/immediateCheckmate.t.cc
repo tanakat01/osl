@@ -13,7 +13,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-
+#include <boost/progress.hpp>
 #include <iostream>
 #include <fstream>
 
@@ -49,7 +49,6 @@ using namespace osl::checkmate;
 using namespace osl::state;
 using namespace osl::move_generator;
 using namespace osl::move_action;
-extern bool isShortTest;
 
 typedef AllMoves<Store> DoAll;
 
@@ -1326,7 +1325,7 @@ static void level1(const NumEffectState &state_org)
 	  immediateDrop++;
 	  Move bestMove;
 	  if(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove)){
-	    if(!isShortTest)
+	    if(OslConfig::verbose())
 	      std::cerr << std::endl << bestMove1 << std::endl << 
 		state << std::endl;
 	  }
@@ -1340,7 +1339,7 @@ static void level1(const NumEffectState &state_org)
 	else{
 	  Move bestMove;
 	  if(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove)){
-	    if(!isShortTest)
+	    if(OslConfig::verbose())
 	      std::cerr << std::endl << bestMove1 << std::endl << 
 		state << std::endl;
 	  }
@@ -1390,21 +1389,22 @@ static void testFile(std::string filename)
 }
 void ImmediateCheckmateTest::testFiles()
 {
-  std::ifstream ifs(OslConfig::testPublicFile("checkmate-problems/FILES"));
+  std::ifstream ifs(OslConfig::testPublicFile("short-checkmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=10;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
     count=2;
   std::string filename;
-  while((ifs >> filename) && (++i<count)) {
-    if(filename == "") 
-      break;
-    if (! isShortTest)
-      std::cerr << "testFilesCheck: " << filename << " ";
-    testFile("checkmate-problems/" + filename);
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename != "" && (++i<count)) {
+    if (progress)
+      ++(*progress);
+    testFile("short-checkmate-problems/" + filename);
   }
-  if(!isShortTest)
+  if(OslConfig::verbose())
     std::cerr << std::endl << "stateCount=" << stateCount <<
       ",state0Count=" << state0Count <<
       ",state1Count=" << state1Count <<

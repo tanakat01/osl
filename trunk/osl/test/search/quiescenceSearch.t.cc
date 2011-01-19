@@ -15,6 +15,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/progress.hpp>
 
 #include <fstream>
 #include <iostream>
@@ -72,7 +73,6 @@ using namespace osl;
 using namespace osl::search;
 using namespace osl::game_playing;
 using namespace osl::eval;
-extern bool isShortTest;
 
 const int Gold = PtypeEvalTraits<GOLD>::val;
 const int Silver = PtypeEvalTraits<SILVER>::val;
@@ -488,7 +488,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     SearchState2Core sstate(state2, checkmate_searcher);
     qsearch_t searcher2(sstate, table);
     PieceEval ev(state2);
-    if (! isShortTest)
+    if (OslConfig::verbose())
       std::cerr << ev.value() << "\n";
     const Move last_move = Move(Position(3,9),SILVER,WHITE);
     const int val2 = searcher2.search(BLACK, ev, last_move);
@@ -513,7 +513,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     SearchState2Core sstate(state3, checkmate_searcher);
     qsearch_t searcher3(sstate, table);
     PieceEval ev(state3);
-    if (! isShortTest)
+    if (OslConfig::verbose())
       std::cerr << ev.value() << "\n";
     // +2818OU -4938NG PASS
     const Move last_move = Move(Position(3,9),BISHOP,WHITE);
@@ -648,7 +648,7 @@ void QuiescenceSearchTest::testIsEvalValueConsistent(std::string const& fileName
 
   PieceEval ev(sstate);
   GameState state(sstate);
-  SimpleHashTable table(400000,-8,!isShortTest);
+  SimpleHashTable table(400000,-8,OslConfig::verbose());
   SimpleHashTable null_table(400000,100,false);
   const int black_win = search::FixedEval::winByLoop(BLACK);
   const int white_win = search::FixedEval::winByLoop(WHITE);
@@ -675,9 +675,9 @@ void QuiescenceSearchTest::testIsEvalValueConsistent(std::string const& fileName
       const int val_null = qs_null.search(state0.getTurn(), ev, last_move, 6);
       const int val = qs.searchIteratively(state1.getTurn(), ev, last_move, 6);
       node_count += qs.nodeCount() + qs_null.nodeCount();
-      if (abs(val_null - val) > 1000)
+      if (abs(val_null - val) > 10000)
       {
-	if (! isShortTest)
+	if (OslConfig::verbose())
 	  std::cerr << fileName << " " << i << "\n" << state0
 		    << "\n" << ev.value() << " " << val_null << " " << val << "\n";
 	++error_count;
@@ -685,7 +685,7 @@ void QuiescenceSearchTest::testIsEvalValueConsistent(std::string const& fileName
     
       CPPUNIT_ASSERT(isConsistentValue(val));
       
-      if (isShortTest)		// 最近はかなり異なる
+      if (OslConfig::inUnitTestShort())		// 最近はかなり異なる
 	CPPUNIT_ASSERT(error_count < 50);
       // CPPUNIT_ASSERT_EQUAL(val_null, val);
       CPPUNIT_ASSERT(state0.isConsistent(true));
@@ -696,7 +696,7 @@ void QuiescenceSearchTest::testIsEvalValueConsistent(std::string const& fileName
     state.pushMove(move);
     ev.update(state.state(), move);
   }
-  if (! isShortTest)
+  if (OslConfig::verbose())
   {
     std::cerr << node_count << " " << (MilliSeconds::now() - started).toSeconds() << "\n";
   }
@@ -706,8 +706,14 @@ void QuiescenceSearchTest::testEquality()
 {
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
+  const int count = (OslConfig::inUnitTestShort() ? 10: 100);
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong() && !OslConfig::verbose())
+    progress.reset(new boost::progress_display(count, std::cerr));
   std::string file_name;
-  for (int i=0; i<(isShortTest ? 10: 100) && (ifs >> file_name); i++){
+  for (int i=0; i<count && (ifs >> file_name); i++){
+    if (progress)
+      ++(*progress);
     if (file_name == "") 
       break;
     testIsEvalValueConsistent(OslConfig::testCsaFile(file_name));

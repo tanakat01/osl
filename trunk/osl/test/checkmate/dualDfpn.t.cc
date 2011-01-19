@@ -4,6 +4,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -38,7 +39,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(DualDfpnTest);
 
 using namespace osl;
 using namespace osl::checkmate;
-extern bool isShortTest;
 const size_t limit = 400000;
 
 void DualDfpnTest::testNoCheckmate()
@@ -84,7 +84,7 @@ void DualDfpnTest::testDistance()
     "P-00AL\n"
     "+\n").getInitialState());
   DualDfpn checker(limit);
-  if (! isShortTest)
+  if (OslConfig::verbose())
     checker.setVerbose();
   Move check_move = Move::INVALID();
   const int distance = 3;
@@ -116,7 +116,7 @@ void DualDfpnTest::testPawnCheckmate()
   NumEffectState hStateNoEscape(stateNoEscape);
   const Move last_move = Move(Position(2,3), PAWN, BLACK);
   DualDfpn checker(limit);
-  checker.setVerbose(!isShortTest);
+  checker.setVerbose(OslConfig::verbose());
   const PathEncoding path(WHITE);
   CPPUNIT_ASSERT_EQUAL(false, 
 		       checker.isLosingState<WHITE>(500, hStateNoEscape, HashKey(hStateNoEscape),
@@ -141,7 +141,7 @@ void DualDfpnTest::testNoPromote()
   // +8382FU
   DualDfpn checker(limit);
   Move checkmate_move;
-  checker.setVerbose(!isShortTest);
+  checker.setVerbose(OslConfig::verbose());
   const PathEncoding path(BLACK);
   CPPUNIT_ASSERT_EQUAL(true, 
 		       checker.isWinningState(8000, state, HashKey(state),
@@ -199,7 +199,7 @@ void DualDfpnTest::testCheck()
 
   {
     DualDfpn checker(limit);
-    checker.setVerbose(!isShortTest);
+    checker.setVerbose(OslConfig::verbose());
     Move checkmate_move = Move::INVALID();
     const PathEncoding path(WHITE);
     // 3 手詰なのですぐに詰めてほしいところ
@@ -213,7 +213,7 @@ void DualDfpnTest::testCheck()
     // 一手進めばすぐ詰む
     ApplyMoveOfTurn::doMove(hState, Move(Position(8,8),GOLD,WHITE));
     DualDfpn checker(limit);
-    checker.setVerbose(!isShortTest);
+    checker.setVerbose(OslConfig::verbose());
     const PathEncoding path(BLACK);
     const bool lose = checker.isLosingState<BLACK>(10, hState, HashKey(hState), path);
     CPPUNIT_ASSERT(lose);
@@ -249,7 +249,7 @@ void DualDfpnTest::testInfty()
   NumEffectState hState(state);
   const PathEncoding path(WHITE);
   DualDfpn checker(limit);
-  checker.setVerbose(!isShortTest);
+  checker.setVerbose(OslConfig::verbose());
   Move checkmate_move = Move::INVALID();
   const bool win = checker.isWinningState<WHITE>
     (1000, hState, HashKey(hState), path, checkmate_move);
@@ -282,7 +282,7 @@ void DualDfpnTest::testInfty2()
   NumEffectState hState((NumEffectState(state)));
   const PathEncoding path(BLACK);
   DualDfpn checker(limit);
-  checker.setVerbose(!isShortTest);
+  checker.setVerbose(OslConfig::verbose());
   const bool lose = checker.isLosingState<BLACK>(100, hState, HashKey(hState), path);
   CPPUNIT_ASSERT(! lose);
 }

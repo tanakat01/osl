@@ -18,7 +18,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(KanjiMoveTest);
 
 using namespace osl;
 using namespace osl::record;
-extern bool isShortTest;
 
 void KanjiMoveTest::testMove()
 {

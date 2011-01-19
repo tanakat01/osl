@@ -16,7 +16,6 @@ class TwoDimensionalStatisticsTest : public CppUnit::TestFixture
 
 using namespace osl;
 using namespace osl::stat;
-extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(TwoDimensionalStatisticsTest);
 

@@ -21,6 +21,7 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <boost/foreach.hpp>
+#include <boost/progress.hpp>
 #include <algorithm>
 #include <iostream>
 #include <fstream>
@@ -1232,38 +1233,38 @@ static void testMoveFile(const std::string& fileName){
 }
 
 void AddEffectWithEffectTest::testMoveMember(){
-  extern bool isShortTest;
-  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
-  CPPUNIT_ASSERT(ifs);
-  int i=0;
-  int count=20;
-  if (isShortTest) 
-    count=2;
-  std::string fileName;
-  while((ifs >> fileName) && ++i<count){
-    if(fileName == "") 
-      break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
-    testMoveFile<false>(OslConfig::testCsaFile(fileName));
-  }
-}
-
-void AddEffectWithEffectTest::testMoveMemberCheck(){
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=10000;
-  if (isShortTest) 
+  if (OslConfig::inUnitTestShort()) 
+    count=2;
+  std::string filename;
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename != "" && ++i<count){
+    if (progress)
+      ++(*progress);
+    testMoveFile<false>(OslConfig::testCsaFile(filename));
+  }
+}
+
+void AddEffectWithEffectTest::testMoveMemberCheck(){
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=10000;
+  if (OslConfig::inUnitTestShort()) 
     count=100;
-  std::string fileName;
-  while((ifs >> fileName) && ++i<count){
-    if(fileName == "") 
-      break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
-    testMoveFile<true>(OslConfig::testCsaFile(fileName));
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  std::string filename;
+  while((ifs >> filename) && filename != "" && ++i<count){
+    if (progress)
+      ++(*progress);
+    testMoveFile<true>(OslConfig::testCsaFile(filename));
   }
 }
 

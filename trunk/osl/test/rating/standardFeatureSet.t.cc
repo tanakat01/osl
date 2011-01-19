@@ -36,7 +36,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(StandardFeatureSetTest);
 
 using namespace osl;
 using namespace osl::rating;
-extern bool isShortTest;
 
 static void testFileMatch(std::string const& filename)
 {
@@ -135,7 +134,7 @@ static void testFile(std::string const& filename)
     ApplyMoveOfTurn::doMove(state, move);
     history.push(move);
   }
-  if (! isShortTest) {
+  if (OslConfig::verbose()) {
     std::cout << filename 
 	      << " average order " << order_average.getAverage() << "\n";
     if (order_average.getAverage() >= 10)

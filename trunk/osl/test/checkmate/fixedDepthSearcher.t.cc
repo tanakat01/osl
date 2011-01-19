@@ -7,12 +7,12 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/progress.hpp>
 #include <iostream>
 #include <fstream>
 
 using namespace osl;
 using namespace osl::checkmate;
-extern bool isShortTest;
 
 class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture 
 {
@@ -447,21 +447,22 @@ static void testCheckFile(std::string filename)
 }
 void CheckmateFixedDepthSearcherTest::testCheckFiles()
 {
-  std::ifstream ifs(OslConfig::testPublicFile("checkmate-problems/FILES"));
+  std::ifstream ifs(OslConfig::testPublicFile("short-checkmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=500;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
     count=2;
   std::string filename;
-  while((ifs >> filename) && (++i<count)) {
-    if(filename == "") 
-      break;
-    if (! isShortTest)
-      std::cerr << "testCheckFile: " << filename << " ";
-    testCheckFile("checkmate-problems/" + filename);
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename != "" && (++i<count)) {
+    if (progress)
+      ++(*progress);
+    testCheckFile("short-checkmate-problems/" + filename);
   }
-  if(!isShortTest){
+  if(OslConfig::verbose()){
     std::cerr << std::endl << "checkCount=" << checkCount << std::endl;
     for(i=0;i<=8;i++){
       std::cerr  << "checkCounts[" << i << "]=" << checkCounts[i] << std::endl;
@@ -503,17 +504,18 @@ void CheckmateFixedDepthSearcherTest::testNoCheckFiles()
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=500;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
     count=2;
   std::string filename;
-  while((ifs >> filename) && (++i<count)) {
-    if(filename == "") 
-      break;
-    if (! isShortTest)
-      std::cerr << "testNoCheckFile: " << filename << " ";
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename != "" && (++i<count)) {
+    if (progress)
+      ++(*progress);
     testNoCheckFile("nocheckmate-problems/" + filename);
   }
-  if(!isShortTest){
+  if(OslConfig::verbose()){
     std::cerr << std::endl << "noCheckCount=" << noCheckCount << std::endl;
     for(i=0;i<=8;i++){
       std::cerr  << "noCheckCounts[" << i << "]=" << noCheckCounts[i] << std::endl;

@@ -9,10 +9,11 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
-#include <iostream>
-#include <fstream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/progress.hpp>
+#include <iostream>
+#include <fstream>
 typedef osl::NumEffectState test_state_t;
 
 class CheckTest : public CppUnit::TestFixture 
@@ -108,19 +109,16 @@ static void testMoveFile(const std::string& fileName){
   }
 }
 void CheckTest::testFile(){
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=50;
-  if (isShortTest) 
+  if (OslConfig::inUnitTestShort()) 
     count=5;
   std::string fileName;
   while((ifs >> fileName) && ++i<count){
     if(fileName == "") 
       break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     testMoveFile<test_state_t>(OslConfig::testCsaFile(fileName));
   }
 }

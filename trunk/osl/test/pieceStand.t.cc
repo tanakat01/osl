@@ -46,7 +46,6 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceStandTest);
-extern bool isShortTest;
 
 void PieceStandTest::testMax() 
 {
@@ -76,7 +75,7 @@ testMaxRecursive(PieceStand stand, unsigned int ptype_index)
     }
     return;
   }
-  for (unsigned int i=0; i<(isShortTest ? 8 : 16); ++i)
+  for (unsigned int i=0; i<(OslConfig::inUnitTest() < 2 ? 8 : 16); ++i)
   {
     const PieceStand target(random() % 19, random() % 5, random() % 5,
 			    random() % 5, random() % 5, random() % 3, 
@@ -265,11 +264,10 @@ void PieceStandTest::testAddSubAtmostOnePiece()
 
 void PieceStandTest::testNextPrev() 
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 10 : 900) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTest() < 2 ? 10 : 900) && (ifs >> file_name) ; i++)
   {
     if ((i % 100) == 0)
       std::cerr << '.';
