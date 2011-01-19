@@ -581,7 +581,8 @@ static void testFile(const std::string& fileName)
   NumEffectState state=rec.getInitialState();
   state_t ne_state(state);
   const vector<osl::Move> moves=rec.getMoves();
-
+  if (moves.empty())
+    return;
   DoUndoMoveLockTest<state_t> lockTest(ne_state, moves);
   lockTest.run();
 
@@ -602,19 +603,16 @@ static void testFile(const std::string& fileName)
 
 void EffectTest::testCsaFiles()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
     count=10;
   std::string fileName;
   while ((ifs >> fileName) && (++i<count)) {
     if (fileName == "") 
       break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     testFile(OslConfig::testCsaFile(fileName));
   }
 }
@@ -776,19 +774,16 @@ void EffectTest::testEffectPtype()
 }
 void EffectTest::testChangedEffect()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
     count=10;
   std::string fileName;
   while ((ifs >> fileName) && (++i<count)) {
     if (fileName == "") 
       break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     Record rec=CsaFile(OslConfig::testCsaFile(fileName)).getRecord();
     NumEffectState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
@@ -951,19 +946,16 @@ void EffectTest::testEffected()
     ApplyMoveOfTurn::doMove(state1, move);
     testEffectedState(state1,move);
   }
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
-  if (isShortTest)
+  if (OslConfig::inUnitTestShort())
     count=10;
   std::string fileName;
   while ((ifs >> fileName) && (++i<count)) {
     if (fileName == "") 
       break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     Record rec=CsaFile(OslConfig::testCsaFile(fileName)).getRecord();
     NumEffectState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();

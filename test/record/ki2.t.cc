@@ -23,7 +23,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION( Ki2Test );
 
 using namespace osl;
 using namespace osl::record;
-extern bool isShortTest;
 
 // reference: http://www.shogi.or.jp/faq/kihuhyouki.html
 

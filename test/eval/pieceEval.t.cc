@@ -38,7 +38,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(PieceEvalTest);
 
 using namespace osl;
 using namespace osl::eval;
-extern bool isShortTest;
 
 const int Gold = PtypeEvalTraits<GOLD>::val;
 const int Rook = PtypeEvalTraits<ROOK>::val;

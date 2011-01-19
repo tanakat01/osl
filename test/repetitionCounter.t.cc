@@ -6,11 +6,13 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+#include <boost/progress.hpp>
 #include <iostream>
 #include <fstream>
 #include <iomanip>
-#include <cppunit/TestCase.h>
-#include <cppunit/extensions/HelperMacros.h>
 
 class RepetitionCounterTest : public CppUnit::TestFixture 
 {
@@ -34,7 +36,6 @@ class RepetitionCounterTest : public CppUnit::TestFixture
 
 using namespace osl;
 using namespace osl::record;
-extern bool isShortTest;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(RepetitionCounterTest);
 
@@ -321,7 +322,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
       {
 	if (sennichite.isDraw())
 	{
-	  if (! isShortTest)
+	  if (OslConfig::verbose())
 	    std::cerr << "DRAW\n";
 	}
 	else
@@ -337,19 +338,19 @@ void RepetitionCounterTest::testFile(const std::string& filename)
 
 void RepetitionCounterTest::testCsaFiles()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=1000;
-  if (isShortTest)
+  if (OslConfig::inUnitTest() < 2)
       count=10;
   std::string filename;
-  while((ifs >> filename) && (++i<count)) {
-    if(filename == "") 
-	break;
-    if (! isShortTest)
-      std::cerr << filename << " ";
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTest() >= 2)
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename != "" && (++i<count)) {
+    if (progress)
+      ++(*progress);
     testFile(OslConfig::testCsaFile(filename));
   }
 }
@@ -357,4 +358,5 @@ void RepetitionCounterTest::testCsaFiles()
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

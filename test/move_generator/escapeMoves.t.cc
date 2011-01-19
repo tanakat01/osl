@@ -12,6 +12,7 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <boost/foreach.hpp>
+#include <boost/progress.hpp>
 #include <algorithm>
 #include <iostream>
 #include <fstream>
@@ -51,12 +52,9 @@ using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
 using osl::move_classifier::isSafeMove;
-extern bool isShortTest;
 
 void assertSafe(const NumEffectState& state, const MoveVector& moves)
 {
-  if (! isShortTest)
-    std::cerr << moves;
   for (size_t i=0; i<moves.size(); ++i)
   {
     CPPUNIT_ASSERT(move_classifier::SafeMove<BLACK>::isMember
@@ -367,8 +365,8 @@ void EscapeMovesTest::testBlocking(){
   ::testBlocking(state);
 }
 
-static void testMoveFile(const std::string& fileName){
-  Record rec=CsaFile(fileName).getRecord();
+static void testMoveFile(const std::string& filename){
+  Record rec=CsaFile(filename).getRecord();
   test_state_t state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   for (unsigned int i=0;i<moves.size();i++){
@@ -465,20 +463,20 @@ static void testMoveFile(const std::string& fileName){
 }
 
 void EscapeMovesTest::testMoveMember(){
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=1000;
-  if (isShortTest) 
+  int count=500;
+  if (OslConfig::inUnitTestShort()) 
       count=10;
-  std::string fileName;
-  while((ifs >> fileName) && ++i<count){
-    if (fileName == "") 
-	break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
-    testMoveFile(OslConfig::testCsaFile(fileName));
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  std::string filename;
+  while((ifs >> filename) && filename != "" && ++i<count){
+    if (progress)
+      ++(*progress);
+    testMoveFile(OslConfig::testCsaFile(filename));
   }
 }
 

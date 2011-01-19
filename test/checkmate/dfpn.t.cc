@@ -7,6 +7,7 @@
 #include "osl/oslConfig.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/progress.hpp>
 
 #include <string>
 #include <fstream>
@@ -14,11 +15,7 @@
 
 using namespace osl;
 using namespace osl::checkmate;
-extern bool isShortTest;
 
-/**
- * ArrayCheckHashTable を使うテスト
- */
 struct CheckmateSearcherTestDfpn
   : public CppUnit::TestFixture 
 {
@@ -400,7 +397,7 @@ void CheckmateSearcherTestDfpn::testFile(const std::string& filename)
     proofDisproof
       =searcher.hasCheckmateMove(state,HashKey(state),path,100000,checkMove);
 
-  if (! isShortTest)
+  if (OslConfig::verbose())
   {
     if (proofDisproof.isFinal())
       std::cerr << " | ";
@@ -416,7 +413,7 @@ void CheckmateSearcherTestDfpn::testFile(const std::string& filename)
       CPPUNIT_ASSERT(proofDisproof.isCheckmateSuccess());
       if ((! moves.empty()) && (checkMove!=moves[0]))
       {
-	if (! isShortTest)
+	if (OslConfig::verbose())
 	  std::cerr << "different solution in " << filename;
 #if 0
 	std::cerr << "checkMove=" << checkMove << ",correct answer=" << moves[0] << std::endl;
@@ -429,7 +426,7 @@ void CheckmateSearcherTestDfpn::testFile(const std::string& filename)
       CPPUNIT_ASSERT(proofDisproof.isCheckmateFail());
     }
   }
-  if (! isShortTest)
+  if (OslConfig::verbose())
     std::cerr << "\n";
 }
 
@@ -438,19 +435,20 @@ void CheckmateSearcherTestDfpn::testFilesCheck()
   std::ifstream ifs(OslConfig::testPublicFile("checkmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=400;
-  if (isShortTest)
-    count=40;
+  int count=OslConfig::inUnitTestShort() ? 40 : 4000;
   std::string filename;
-  while((ifs >> filename) && (++i<count)) {
-    if(filename == "") 
-      break;
-    if (! isShortTest)
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong() && ! OslConfig::verbose())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename != "" && (++i<count)) {
+    if (OslConfig::verbose())
       std::cerr << "testFilesCheck: " << filename << " ";
+    if (progress)
+      ++(*progress);
     testFile<true,false>(OslConfig::testPublicFile("checkmate-problems/" + filename));
   }
   const double ratio = (double)numSolved[true]/i;
-  if (! isShortTest)
+  if (OslConfig::verbose())
     std::cerr << numSolved[true] << " / " << i << " = " 
 	      << ratio << "\n";
   CPPUNIT_ASSERT(ratio >= 0.9);
@@ -461,14 +459,15 @@ void CheckmateSearcherTestDfpn::testFilesNoCheck()
   std::ifstream ifs(OslConfig::testPublicFile("nocheckmate-problems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=400;
-  if (isShortTest)
-      count=40;
+  int count=OslConfig::inUnitTestShort() ? 40 : 4000;
   std::string filename;
-  while((ifs >> filename) && (++i<count)) {
-    if(filename == "") 
-	break;
-    if (! isShortTest)
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong() && ! OslConfig::verbose())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename != "" && (++i<count)) {
+    if (progress)
+      ++(*progress);
+    if (OslConfig::verbose())
       std::cerr << "testFilesNoCheck: " << filename << " ";
     testFile<false,false>(OslConfig::testPublicFile("nocheckmate-problems/" + filename));
   }

@@ -1,6 +1,7 @@
 #include "osl/ptypeList.h"
 #include "osl/ptypeList.tcc"
 #include "osl/misc/loki.h"
+#include "osl/oslConfig.h"
 #include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -25,8 +26,7 @@ using namespace osl::ptl;
 typedef Filter<PtypeListAll,CheckHasMoveMask<DirectionTraits<U>::mask> >::Result PtypeListHasShortUpMove;
 
 void ptypeListTest::testShow(){
-  extern bool isShortTest;
-  if(!isShortTest){
+  if(OslConfig::verbose()){
     {
       PtypeListAll::show(std::cout); 
       std::cout << std::endl;
@@ -90,3 +90,7 @@ void ptypeListTest::testFilter(){
   CPPUNIT_ASSERT_EQUAL(true,(retBool(Int2Type<IsMember<PtypeListHasShortUpMove,KING>::value>())));
 #endif
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

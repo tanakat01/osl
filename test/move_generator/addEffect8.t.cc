@@ -12,6 +12,7 @@
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/oslConfig.h"
 
+#include <boost/progress.hpp>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
@@ -893,20 +894,20 @@ static void testDropFile(const std::string& fileName){
 }
 
 void AddEffect8Test::testDropMember(){
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=20;
-  if (isShortTest) 
+  int count=100;
+  if (OslConfig::inUnitTestShort()) 
     count=2;
-  std::string fileName;
-  while((ifs >> fileName) && ++i<count){
-    if(fileName == "") 
-      break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
-    testDropFile(OslConfig::testCsaFile(fileName));
+  std::string filename;
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename != "" && ++i<count){
+    if (progress)
+      ++(*progress);
+    testDropFile(OslConfig::testCsaFile(filename));
   }
 }
 
@@ -957,20 +958,20 @@ static void testMoveFile(const std::string& fileName){
 }
 
 void AddEffect8Test::testMoveMember(){
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=200;
-  if (isShortTest) 
+  if (OslConfig::inUnitTestShort()) 
     count=2;
-  std::string fileName;
-  while((ifs >> fileName) && ++i<count){
-    if(fileName == "") 
-      break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
-    testMoveFile(OslConfig::testCsaFile(fileName));
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  std::string filename;
+  while((ifs >> filename) && filename != "" && ++i<count){
+    if (progress)
+      ++(*progress);
+    testMoveFile(OslConfig::testCsaFile(filename));
   }
 }
 

@@ -21,8 +21,6 @@ class MoveLogProbVectorTest : public CppUnit::TestFixture
 };
 
 using namespace osl;
-extern bool isShortTest;
-
 CPPUNIT_TEST_SUITE_REGISTRATION(MoveLogProbVectorTest);
 
 bool sameElements(const MoveLogProbVector& l, const MoveLogProbVector& r)

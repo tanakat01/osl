@@ -122,14 +122,13 @@ void GameStateTest::testRootHistoryImmediateUse()
 }
 void GameStateTest::testRootHistoryFiles()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0; i<(isShortTest ? 3: 300) && (ifs >> file_name); i++){
+  for (int i=0; i<(OslConfig::inUnitTestShort() ? 3: 300) && (ifs >> file_name); i++){
     if (file_name == "") 
       break;
-    if (! isShortTest)
+    if (OslConfig::verbose())
       std::cerr << file_name << "\n";
     file_name = OslConfig::testCsaFile(file_name);
     Record rec=CsaFile(file_name).getRecord();

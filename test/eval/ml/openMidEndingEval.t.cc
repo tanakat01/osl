@@ -35,7 +35,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(OpenMidEndingEvalTest);
 using namespace osl;
 using namespace osl::eval;
 using namespace osl::eval::ml;
-extern bool isShortTest;
 
 void OpenMidEndingEvalTest::testInit()
 {
@@ -58,7 +57,7 @@ void OpenMidEndingEvalTest::testSymmetry()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 200) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
@@ -174,7 +173,7 @@ void OpenMidEndingEvalTest::testKing25EmptyPositionNoEffect()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 200) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;

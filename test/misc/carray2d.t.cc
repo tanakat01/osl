@@ -16,7 +16,6 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CArray2dTest);
-extern bool isShortTest;
 
 void CArray2dTest::testAddress()
 {

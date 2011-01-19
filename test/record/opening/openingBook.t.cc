@@ -27,6 +27,7 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(OpeningBookTest);
+using osl::OslConfig;
 
 void OpeningBookTest::testOpen()
 {
@@ -48,18 +49,13 @@ void OpeningBookTest::testGetMoves()
 
 void OpeningBookTest::testMove()
 {
-  extern bool isShortTest;
   std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
-  int max=100;
-  if (isShortTest)
-      max=10;
+  const int max=OslConfig::inUnitTestShort ? 10 : 100;
   std::string fileName;
   int i=0;
   while((ifs >> fileName) && (++i<max)) 
   {
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     std::string fullFileName = osl::OslConfig::testCsaFile(fileName);
 
     osl::Record rec=osl::CsaFile(fullFileName).getRecord();
@@ -81,18 +77,13 @@ void OpeningBookTest::testMove()
 
 void OpeningBookTest::testCompactBoard()
 {
-  extern bool isShortTest;
   std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
-  int max=100;
-  if (isShortTest)
-      max=10;
+  const int max=OslConfig::inUnitTestShort ? 10 :100;
   std::string fileName;
   int i=0;
   while((ifs >> fileName) && (++i<max)) 
   {
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     std::string fullFileName = osl::OslConfig::testCsaFile(fileName);
 
     osl::Record rec=osl::CsaFile(fullFileName).getRecord();
@@ -126,18 +117,13 @@ void OpeningBookTest::testCompactBoard()
 
 void OpeningBookTest::testCompactBoardOrder()
 {
-  extern bool isShortTest;
   std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
-  int max=100;
-  if (isShortTest)
-      max=10;
+  const int max=OslConfig::inUnitTestShort ? 10 : 100;
   std::string fileName;
   int i=0;
   while((ifs >> fileName) && (++i<max)) 
   {
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     std::string fullFileName = osl::OslConfig::testCsaFile(fileName);
 
     osl::Record rec=osl::CsaFile(fullFileName).getRecord();

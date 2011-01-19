@@ -12,8 +12,6 @@
 using namespace osl;
 using namespace osl::effect_util;
 
-extern bool isShortTest;
-
 class VirtualPinTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(VirtualPinTest);

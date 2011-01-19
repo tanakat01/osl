@@ -6,6 +6,7 @@
 #include "osl/checkmate/proofPieces.h"
 #include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -28,7 +29,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(ProofPiecesTest);
 
 using namespace osl;
 using namespace osl::checkmate;
-extern bool isShortTest;
 const size_t limit = 400000;
 
 void ProofPiecesTest::testLeaf() 
@@ -108,7 +108,7 @@ void ProofPiecesTest::testAttack()
 			  "P-00AL\n"
 			  "+\n").getInitialState());
   DualDfpn checker(limit);
-  checker.setVerbose(!isShortTest);
+  checker.setVerbose(OslConfig::verbose());
   Move check_move = Move::INVALID();
   const PathEncoding path(BLACK);
   const bool win = checker.isWinningState<BLACK>
@@ -139,7 +139,7 @@ void ProofPiecesTest::testDefense()
 			    "P-00AL\n"
 			    "-\n").getInitialState());
     DualDfpn checker(limit);
-    checker.setVerbose(!isShortTest);
+    checker.setVerbose(OslConfig::verbose());
     const PathEncoding path(WHITE);
     const bool checkmate
       = checker.isLosingState<WHITE>(100, state, HashKey(state), path);
@@ -166,7 +166,7 @@ void ProofPiecesTest::testDefense()
 			    "P-00AL\n"
 			    "-\n").getInitialState());
     DualDfpn checker(limit);
-    checker.setVerbose(!isShortTest);
+    checker.setVerbose(OslConfig::verbose());
     const PathEncoding path(WHITE);
     const bool checkmate
       = checker.isLosingState<WHITE>(100, state, HashKey(state), path);

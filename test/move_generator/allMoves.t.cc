@@ -12,10 +12,11 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
-#include <fstream>
-#include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/progress.hpp>
+#include <fstream>
+#include <iostream>
 
 class generateAllMovesTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( generateAllMovesTest );
@@ -185,20 +186,20 @@ static void testMoveFile(const std::string& fileName){
 }
 
 void generateAllMovesTest::testMoveMember(){
-  extern bool isShortTest;
-  // std::cerr << std::endl << " generateAllMovesTest::testMoveMember" << std::endl;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=1000;
-  if (isShortTest) 
+  int count=10000;
+  if (OslConfig::inUnitTestShort()) 
     count=10;
-  std::string fileName;
-  while((ifs >> fileName) && ++i<count){
-    if(fileName == "") break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
-    testMoveFile(OslConfig::testCsaFile(fileName));
+  std::string filename;
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTestLong())
+    progress.reset(new boost::progress_display(count, std::cerr));
+  while((ifs >> filename) && filename !="" && ++i<count){
+    if (progress)
+      ++(*progress);
+    testMoveFile(OslConfig::testCsaFile(filename));
   }
 }
 

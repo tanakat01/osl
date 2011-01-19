@@ -65,11 +65,10 @@ void consistencyTestExpect(int threshold=0)
 {
   using namespace osl;
 
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 10 : 900) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 900) && (ifs >> file_name) ; i++)
   {
     if ((i % 100) == 0)
       std::cerr << '.';
@@ -109,11 +108,10 @@ void consistencyTestUpdate()
 {
   using namespace osl;
 
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(isShortTest ? 100 : 900) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 100 : 900) && (ifs >> file_name) ; i++)
   {
     if ((i % 100) == 0)
       std::cerr << '.';

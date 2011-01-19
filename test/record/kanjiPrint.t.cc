@@ -1,7 +1,8 @@
 #include "osl/record/kanjiPrint.h"
 #include "osl/record/csaString.h"
 #include "osl/state/simpleState.h"
-#include "boost/shared_ptr.hpp"
+#include "osl/oslConfig.h"
+#include <boost/shared_ptr.hpp>
 #include <iostream>
 
 #include <cppunit/TestCase.h>
@@ -27,7 +28,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(KanjiPrintTest);
 
 using namespace osl;
 using namespace osl::record;
-extern bool isShortTest;
 
 void KanjiPrintTest::testShow(){
   SimpleState state=CsaString(
@@ -46,10 +46,10 @@ void KanjiPrintTest::testShow(){
 "+\n").getInitialState();
 
   KanjiPrint printer(std::cerr);
-  if (! isShortTest)
+  if (OslConfig::verbose())
     printer.print(state);
   SimpleState state1(HIRATE);
-  if (! isShortTest)
+  if (OslConfig::verbose())
     printer.print(state1);
 }
 
@@ -71,10 +71,10 @@ void KanjiPrintTest::testShowVKanji(){
 
   KanjiPrint printer(std::cerr, 
                      boost::shared_ptr<KIFCharacters>(new KIFCharacters()));
-  if (! isShortTest)
+  if (OslConfig::verbose())
     printer.print(state);
   SimpleState state1(HIRATE);
-  if (! isShortTest)
+  if (OslConfig::verbose())
     printer.print(state1);
 }
 
@@ -99,10 +99,10 @@ void KanjiPrintTest::testShowVKanjiColor(){
   printer.setBlackColor(Color::Yellow);
   printer.setWhiteColor(Color::Blue);
   printer.setLastMoveColor(Color::Red);
-  if (! isShortTest)
+  if (OslConfig::verbose())
     printer.print(state);
   SimpleState state1(HIRATE);
-  if (! isShortTest)
+  if (OslConfig::verbose())
     printer.print(state1);
 }
 

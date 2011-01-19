@@ -5,7 +5,6 @@
 //#include "osl/state/simpleHashState.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-extern bool isShortTest;
 
 // 一部を simpleHashRecordTest に分離する必要がある
 

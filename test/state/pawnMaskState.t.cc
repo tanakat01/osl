@@ -36,7 +36,6 @@ class pawnMaskStateTest : public CppUnit::TestFixture
 CPPUNIT_TEST_SUITE_REGISTRATION(pawnMaskStateTest);
 
 using namespace osl;
-extern bool isShortTest;
 
 void pawnMaskStateTest::setUp(){
   state=SimpleState(CsaString(
@@ -57,11 +56,11 @@ void pawnMaskStateTest::setUp(){
 
 void pawnMaskStateTest::testShow(){
   CPPUNIT_ASSERT(state.isConsistent() || state.isConsistent(true) );
-  if (! isShortTest)
+  std::ostringstream ss;
   {
-    std::cout << state;
+    ss << state;
     SimpleState state1(HIRATE);
-    std::cout << state1;
+    ss << state1;
   }
 }
 
@@ -151,21 +150,18 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=100;
-  if (isShortTest)
-      count=10;
+  int count= OslConfig::inUnitTestShort() ? 10 : 100;
   std::string fileName;
   while((ifs >> fileName) && (++i<count)) {
     if(fileName == "") 
 	break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
 
     fileName = OslConfig::testCsaFile(fileName);
     Record rec=CsaFile(fileName).getRecord();
     SimpleState state(rec.getInitialState());
     vector<osl::Move> moves=rec.getMoves();
-  
+    if (moves.empty())
+      continue;
     size_t depth=0;
     if (moves.begin()->player()==BLACK){
       RecursiveDoUndoMove<BLACK,SimpleState>

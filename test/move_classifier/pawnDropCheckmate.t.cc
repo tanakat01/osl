@@ -179,20 +179,17 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
 
 void PawnDropCheckmateTest::testFile()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=1000;
-  if (isShortTest) 
+  if (OslConfig::inUnitTestShort()) 
     count=50;
   std::string fileName;
   while((ifs >> fileName) && (++i<count))
   {
     if(fileName == "") 
       break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     testFile(OslConfig::testCsaFile(fileName));
     std::cerr << '.';
   }

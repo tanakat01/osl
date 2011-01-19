@@ -155,19 +155,16 @@ static void testMoveFile(const std::string& fileName){
   }
 }
 void SafeMoveTest::testFile(){
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=50;
-  if (isShortTest) 
+  if (OslConfig::inUnitTestShort()) 
     count=5;
   std::string fileName;
   while((ifs >> fileName) && ++i<count){
     if(fileName == "") 
       break;
-    if (! isShortTest)
-      std::cerr << fileName << " ";
     testMoveFile<test_state_t>(OslConfig::testCsaFile(fileName));
   }
 }

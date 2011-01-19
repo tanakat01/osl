@@ -2,6 +2,7 @@
  */
 #include "osl/pathEncoding.h"
 #include "osl/stl/hash_set.h"
+#include "osl/oslConfig.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
@@ -25,7 +26,6 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PathEncodingTest);
-extern bool isShortTest;
 
 void PathEncodingTest::testPass()
 {
@@ -130,7 +130,7 @@ void PathEncodingTest::testUniq()
   size_t deja_high = 0, deja_low = 0;
   for (size_t i=0; i<PathEncodingTable::MaxEncodingLength; ++i)
   {
-    if (isShortTest && (i % 7))
+    if (OslConfig::inUnitTest() < 2 && (i % 7))
       continue;
     if (i % 16==0)
       std::cerr << '.';
@@ -150,24 +150,16 @@ void PathEncodingTest::testUniq()
 	if (! uh)
 	{
 	  ++deja_high;
-#if 0
-	  if (! isShortTest)
-	    std::cerr << "h! " << i << " " << j << " " << k << "\n";
-#endif
 	}
 	if (! ul)
 	{
 	  ++deja_low;
-#if 0
-	  if (! isShortTest)
-	    std::cerr << "l! " << i << " " << j << " " << k << "\n";
-#endif
 	}
 	CPPUNIT_ASSERT(uh || ul);
       }
     }
   }
-  if (! isShortTest)
+  if (OslConfig::verbose())
     std::cerr << " dl " << deja_low << " dh " << deja_high << "\n";
   CPPUNIT_ASSERT(deja_low + deja_high< 387); // 374
 }

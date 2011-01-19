@@ -68,7 +68,7 @@ MOVE_GENERATOR_OBJS = allMoves.t.o capture_.t.o \
   openKingRoad.t.o safeDropMajorPiece.t.o \
 	addEffect8.t.o attackToPinned.t.o  \
 	addEffectWithEffect.t.o legalMoves.t.o
-# addEffect_.t.o 
+
 MOVE_CLASSIFIER_OBJS = check_.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o \
 	blockLongEffect.t.o trapRook.t.o 
@@ -139,7 +139,7 @@ search/alphaBeta2.t: search/alphaBeta2.t.o testOne.o search/problems.o $(FILE_OS
 testAll: $(OBJS) $(FILE_OSL_ALL)
 	mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LOADLIBES) 
-testLong: testOne.o $(TEST_OBJS) $(FILE_OSL_ALL)
+testLong: testLong.o $(TEST_OBJS) $(FILE_OSL_ALL)
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LOADLIBES) 
 

@@ -1,11 +1,11 @@
 #include "osl/container/bitXmask.h"
+#include "osl/oslConfig.h"
 #include <iomanip>
 #include <iostream>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
-extern bool isShortTest;
 
 class BoardTest : public CppUnit::TestFixture 
 {
@@ -115,7 +115,7 @@ void BoardTest::testIsValid(){
 }
 
 void BoardTest::testOffsetShow(){
-  if (! isShortTest)
+  if (OslConfig::verbose())
   {
     std::cerr << Offset(-3,5) << std::endl;
     std::cerr << Offset(9,9) << std::endl;

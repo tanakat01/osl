@@ -96,17 +96,14 @@ void AdditionalEffectTest::testFile(const std::string& filename)
 
 void AdditionalEffectTest::testFiles()
 {
-  extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  const int count = isShortTest ? 10 : 100;
+  const int count = OslConfig::inUnitTestShort() ? 10 : 100;
   std::string filename;
   while ((ifs >> filename) && (++i<count)) {
     if (filename == "") 
       break;
-    if (! isShortTest)
-      std::cerr << filename << " ";
     testFile(OslConfig::testCsaFile(filename));
   }
 }

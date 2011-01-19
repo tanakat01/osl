@@ -42,7 +42,6 @@ class KisenTest : public CppUnit::TestFixture
 CPPUNIT_TEST_SUITE_REGISTRATION( KisenTest );
 
 using namespace osl;
-extern bool isShortTest;
 
 void KisenTest::setUp(){
 }
@@ -54,15 +53,15 @@ void KisenTest::testShow(){
   KisenFile kisenFile(filename);
   moves = kisenFile.getMoves(0);  
   CPPUNIT_ASSERT( !moves.empty() );
-  if (! isShortTest)
+  if (OslConfig::verbose())
       copy(moves.begin(), moves.end(), 
 	   std::ostream_iterator<Move>( std::cout , "\n" ));
 }
 
 void KisenTest::testConsistent(){
   KisenFile kisenFile(filename);
-  extern bool isShortTest;
-  const size_t count=isShortTest ? (size_t)100u : std::min((size_t)10000u, kisenFile.size());
+  const size_t count=OslConfig::inUnitTestShort()
+    ? (size_t)100u : std::min((size_t)10000u, kisenFile.size());
   for (size_t i=0;i<count;i++) {
     if (i==172518) 
       continue;
@@ -103,8 +102,8 @@ void KisenTest::testGetStartDate(){
 void KisenTest::testResult(){
   KisenIpxFile kisenIpxFile(ipxFilename);
   KisenFile kisenFile(filename);
-  extern bool isShortTest;
-  const size_t count=isShortTest ? (size_t)100u : std::min((size_t)5000u, kisenFile.size());
+  const size_t count=OslConfig::inUnitTestShort
+    ? (size_t)100u : std::min((size_t)5000u, kisenFile.size());
   for(size_t i=0;i<count;i++){
     moves = kisenFile.getMoves(i);  
     if (moves.size() >= 256) continue;

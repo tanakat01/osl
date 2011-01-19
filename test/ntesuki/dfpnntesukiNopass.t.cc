@@ -40,7 +40,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(dfpnNtesukiNopassTest);
 
 using namespace osl;
 using namespace osl::ntesuki;
-extern bool isShortTest;
 const size_t limit = 40000;
 
 typedef  GetMultipleAttackMoves gam;
@@ -52,7 +51,7 @@ typedef  GetNoMoves gdm;
 static void results()
 {
 #if 0
-  if (!isShortTest)
+  if (OslConfig::verbose())
   {
     std::cerr << "Move reduction(all/used):\t" << gam::allMovesCount
 	      << "\t" << gam::reducedMovesCount
@@ -79,7 +78,7 @@ void dfpnNtesukiNopassTest::test0tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
@@ -101,7 +100,7 @@ void dfpnNtesukiNopassTest::test0tesuki1()
     "P+00GI\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
@@ -124,7 +123,7 @@ void dfpnNtesukiNopassTest::test1tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
@@ -146,7 +145,7 @@ void dfpnNtesukiNopassTest::test1tesuki1()
     "P+00GI00KA\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
@@ -169,7 +168,7 @@ void dfpnNtesukiNopassTest::test2tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
@@ -191,7 +190,7 @@ void dfpnNtesukiNopassTest::test2tesuki1()
     "P+00KA\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest);
+  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
@@ -214,7 +213,7 @@ void dfpnNtesukiNopassTest::test3tesuki0()
     "P-00AL\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest, 4);
+  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose(), 4);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();
@@ -235,7 +234,7 @@ void dfpnNtesukiNopassTest::test3tesuki1()
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
     "+\n").getInitialState();
   HashEffectState hState(state);
-  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, !isShortTest, 4);
+  DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose(), 4);
 
   const int ntesuki_num = searcher.searchSlow(hState.getTurn());
   results();

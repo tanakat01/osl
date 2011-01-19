@@ -1,9 +1,9 @@
 #include "osl/record/record.h"
+#include "osl/oslConfig.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
 using namespace osl;
-extern bool isShortTest;
 
 class recordTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( recordTest );
@@ -19,7 +19,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(recordTest);
 
 void recordTest::testShow(){
   Record r;
-  if (! isShortTest)
+  if (OslConfig::verbose())
   {
     std::cout << r << std::endl;
   }

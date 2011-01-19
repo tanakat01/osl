@@ -4,6 +4,7 @@
 #include "osl/checkmate/dfpn.h"
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -32,15 +33,13 @@ public:
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(OracleProverTest);
 
-extern bool isShortTest;
-
 const size_t limit = 400000;
 static bool isCheckmate(const char *org, const char *similar)
 {
   NumEffectState state(CsaString(org).getInitialState());
 
   DualDfpn checkmate_search(limit);
-  checkmate_search.setVerbose(! isShortTest);
+  checkmate_search.setVerbose(OslConfig::verbose());
   Move check_move;
   PathEncoding path(state.getTurn());
   const bool win = checkmate_search.isWinningState(limit, state, HashKey(state),

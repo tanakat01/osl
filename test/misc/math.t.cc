@@ -5,7 +5,6 @@
 #include <vector>
 
 using namespace osl;
-extern bool isShortTest;
 
 class MathTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE( MathTest );

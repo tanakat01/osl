@@ -15,7 +15,6 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CArrayTest);
-extern bool isShortTest;
 
 void CArrayTest::testPlayerAccess()
 {

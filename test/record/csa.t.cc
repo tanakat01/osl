@@ -49,6 +49,10 @@ using namespace osl::record;
 
 void CsaTest::testSearchInfo()
 {
+  // XXX
+  const int old_unit_test_level = OslConfig::inUnitTest();
+  OslConfig::setInUnitTest(0);
+
   CsaString csa(
     "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
     "P2 * -HI *  *  *  *  * -KA * \n"
@@ -74,6 +78,8 @@ void CsaTest::testSearchInfo()
   CPPUNIT_ASSERT_EQUAL((size_t)2, info.size());
   CPPUNIT_ASSERT_EQUAL( 3, info[0].value);
   CPPUNIT_ASSERT_EQUAL(-5, info[1].value);
+
+  OslConfig::setInUnitTest(old_unit_test_level);
 }
 
 void CsaTest::setUp(){

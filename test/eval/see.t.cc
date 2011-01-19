@@ -24,7 +24,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(SeeTest);
 
 using namespace osl;
 using namespace osl::eval;
-extern bool isShortTest;
 
 const int Gold = PtypeEvalTraits<GOLD>::val;
 const int Silver = PtypeEvalTraits<SILVER>::val;
