@@ -51,6 +51,7 @@ volatile bool osl::OslConfig::usi_mode = false,
 int osl::OslConfig::usi_output_pawn_value = 100; 
 volatile int osl::OslConfig::root_window_alpha = 0; 
 volatile int osl::OslConfig::root_window_beta = 0; 
+volatile int osl::OslConfig::in_unit_test = 0;
 boost::mutex osl::OslConfig::lock_io;
 
 namespace

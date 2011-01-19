@@ -85,6 +85,11 @@ namespace osl
       force_root_window = true;
     }
     static void resetRootWindow() { force_root_window = false; }
+    /** @return 0 not testing, 1 short test, 2 long test */
+    static int inUnitTest() { return in_unit_test; }
+    static bool inUnitTestShort() { return in_unit_test == 1; }
+    static bool inUnitTestLong() { return in_unit_test == 2; }
+    static void setInUnitTest(int new_value) { in_unit_test = new_value; }
   private:
     static const std::string makeHome();
     static const std::string makeTest();
@@ -103,6 +108,7 @@ namespace osl
     static int usi_output_pawn_value;
     static volatile bool force_root_window;
     static volatile int root_window_alpha, root_window_beta;
+    static volatile int in_unit_test;
   public:
     static boost::mutex lock_io;
   };
