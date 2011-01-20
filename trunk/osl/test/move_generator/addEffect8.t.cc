@@ -399,8 +399,8 @@ void AddEffect8Test::testLong()
       move_action::Store store(moves);
       GenerateAddEffect8::generate(WHITE,eState,store);
     }
-    // openだが，直接利きを減らしている．生成しない
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(9,5),Position(8,6),GOLD,PTYPE_EMPTY,false,WHITE)));
+    // open，直接利きを減らしているが，生成する．
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,5),Position(8,6),GOLD,PTYPE_EMPTY,false,WHITE)));
   }
   {
     SimpleState state=
@@ -736,6 +736,11 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
 	effect_util::AdditionalEffect::count2(state,pos,pl))){
       return true;
     }
+    if(state.hasEffectBy(pl,pos) &&
+       (effect_util::AdditionalEffect::count(savedState,pl,pos)<
+	effect_util::AdditionalEffect::count(state,pl,pos))){
+      return true;
+    }
     for(int num=0;num<40;num++){
       Piece p=state.getPieceOf(num);
       if(p.ptype()==KING) continue;
@@ -783,7 +788,7 @@ void AddEffect8Test::testIsAddEffect8()
 "+\n"
 		).getInitialState();
     NumEffectState eState(state);
-    CPPUNIT_ASSERT(!isAddEffect8Move(eState,Move(Position(5,1),Position(4,2),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(isAddEffect8Move(eState,Move(Position(5,1),Position(4,2),PROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     SimpleState state=
@@ -1002,30 +1007,6 @@ void AddEffect8Test::test20100117()
 {
   {
     NumEffectState state(CsaString(
-			   "P1-KY * -OU * +GI *  *  * -KY\n"
-			   "P2 *  *  * -HI *  *  * +TO * \n"
-			   "P3-KE *  * -KI-FU+KA *  * -FU\n"
-			   "P4-FU+OU * -FU *  *  * +HI * \n"
-			   "P5 *  *  * -KE *  *  *  *  * \n"
-			   "P6+FU * +FU * +FU+FU *  *  * \n"
-			   "P7 *  * +KA+FU *  *  *  * +FU\n"
-			   "P8-GI *  *  * +KI *  *  *  * \n"
-			   "P9 * -TO * +KI *  *  * +KE+KY\n"
-			   "P+00KI00GI00KE00KY00FU00FU00FU00FU00FU00FU\n"
-			   "P-00GI\n"
-			   "-\n").getInitialState());
-    MoveVector moves;
-    {
-      Store store(moves);
-      move_generator::AddEffect8<WHITE>::generate(state, store);
-    }
-    Move m85ke(Position(9,3), Position(8,5), KNIGHT, PTYPE_EMPTY, false, WHITE);
-    CPPUNIT_ASSERT(moves.isMember(m85ke)
-		   || mayNotGeneratedMove(state, m85ke)
-		   ||! isAddEffect8Move(state, m85ke));
-  }
-  {
-    NumEffectState state(CsaString(
 			   "P1-KY *  *  *  * -KI *  * -KY\n"
 			   "P2 *  *  *  * -KI *  *  *  * \n"
 			   "P3-FU *  *  *  * -FU * -FU * \n"
@@ -1047,6 +1028,102 @@ void AddEffect8Test::test20100117()
     CPPUNIT_ASSERT(moves.isMember(m89gi)
 		   || mayNotGeneratedMove(state,m89gi)
 		   || ! isAddEffect8Move(state,m89gi));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  * -KI *  * -KY\n"
+			   "P2 *  *  *  * -KI *  *  *  * \n"
+			   "P3-FU *  *  *  * -FU * -FU * \n"
+			   "P4 *  *  *  *  *  * -FU * -FU\n"
+			   "P5+FU *  * +FU * +KE *  *  * \n"
+			   "P6+KE-OU *  * +GI+FU *  * +FU\n"
+			   "P7 *  *  *  * +GI * +FU+FU * \n"
+			   "P8 * -UM *  * +KI * +GI * +OU\n"
+			   "P9+KY * +FU *  *  *  * +KA+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00HI00HI00KI00KE00KE00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      move_generator::AddEffect8<BLACK>::generate(state, store);
+    }
+    Move m84ke(Position(9,6), Position(8,4), KNIGHT, PTYPE_EMPTY, false, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m84ke)
+		   || mayNotGeneratedMove(state, m84ke)
+		   ||! isAddEffect8Move(state, m84ke));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  * -KI *  * -KY\n"
+			   "P2 *  *  *  * -KI *  *  *  * \n"
+			   "P3-FU *  *  *  * -FU * -FU * \n"
+			   "P4 *  *  *  *  *  * -FU * -FU\n"
+			   "P5+FU *  * +FU * +KE *  *  * \n"
+			   "P6+KA-OU *  * +GI+FU *  * +FU\n"
+			   "P7 *  *  *  * +GI * +FU+FU * \n"
+			   "P8 * -UM *  * +KI * +GI * +OU\n"
+			   "P9+KY * +FU *  *  *  * +KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00HI00HI00KI00KE00KE00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      move_generator::AddEffect8<BLACK>::generate(state, store);
+    }
+    Move m69ka(Position(9,6), Position(6,9), BISHOP, PTYPE_EMPTY, false, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m69ka)
+		   || mayNotGeneratedMove(state, m69ka)
+		   ||! isAddEffect8Move(state, m69ka));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  * -KI *  * -KY\n"
+			   "P2 *  *  *  * -KI *  *  *  * \n"
+			   "P3-FU *  *  *  * -FU * -FU * \n"
+			   "P4 *  *  *  *  *  * -FU * -FU\n"
+			   "P5 *  *  * +FU * +KE *  *  * \n"
+			   "P6 * -OU *  * +GI+FU *  * +FU\n"
+			   "P7+FU *  *  * +GI * +FU+FU * \n"
+			   "P8+KA-UM *  * +KI * +GI * +OU\n"
+			   "P9+KY * +FU *  *  *  * +KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00HI00HI00KI00KE00KE00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      move_generator::AddEffect8<BLACK>::generate(state, store);
+    }
+    Move m89ka(Position(9,8), Position(8,9), BISHOP, PTYPE_EMPTY, false, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m89ka)
+		   || mayNotGeneratedMove(state,m89ka)
+		   || ! isAddEffect8Move(state,m89ka));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY * -OU * +GI *  *  * -KY\n"
+			   "P2 *  *  * -HI *  *  * +TO * \n"
+			   "P3-KE *  * -KI-FU+KA *  * -FU\n"
+			   "P4-FU+OU * -FU *  *  * +HI * \n"
+			   "P5 *  *  * -KE *  *  *  *  * \n"
+			   "P6+FU * +FU * +FU+FU *  *  * \n"
+			   "P7 *  * +KA+FU *  *  *  * +FU\n"
+			   "P8-GI *  *  * +KI *  *  *  * \n"
+			   "P9 * -TO * +KI *  *  * +KE+KY\n"
+			   "P+00KI00GI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+			   "P-00GI\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      move_generator::AddEffect8<WHITE>::generate(state, store);
+    }
+    Move m85ke(Position(9,3), Position(8,5), KNIGHT, PTYPE_EMPTY, false, WHITE);
+    CPPUNIT_ASSERT(moves.isMember(m85ke)
+		   || mayNotGeneratedMove(state, m85ke)
+		   ||! isAddEffect8Move(state, m85ke));
   }
 }
 

@@ -173,11 +173,60 @@ namespace osl
 	  if(p.isEmpty()){
 	    if(!state.pinOrOpen(P).test(attacker.number()) ||
 	       state.pinnedCanMoveTo<P>(attacker,pos))
-	    action.simpleMove(from,pos,T,false,P);
+	      action.simpleMove(from,pos,T,false,P);
 	  }
 	}
       }
 
+      /**
+       * fromにプレイヤーPの駒がある．
+       * toは玉の8近傍でPがfromから長い利きを持ちうるマスだとする．
+       * 味方の駒で8近傍への利きをblockしている駒(味方か敵かを問わず)があるかどうかをチェックし，
+       * あるならblockerに入れてtrueを返す
+       */
+      template<Player P>
+      bool findBlocker(NumEffectState const& state,Piece attacker, Position target, Position from,Position& pos,Piece& blocker, Offset offset)
+      {
+	if(state.hasEffectByPiece(attacker,pos)){
+	  blocker=state.getPieceAt(pos);
+	  if(!blocker.isEmpty()) return blocker.isOnBoardByOwner<P>();
+	  pos-=offset;
+	  if(abs(pos.x()-target.x())>1 || abs(pos.y()-target.y())>1)
+	    return false;
+	  blocker=state.getPieceAt(pos);
+	  return blocker.isOnBoardByOwner<P>();
+	}
+	else{
+	  // TODO effectedNumTableを使える?
+	  for(Position pos1=from+offset;pos1!=pos;pos1+=offset){
+	    Piece p=state.getPieceAt(pos1);
+	    if(!p.isEmpty()){
+	      if(!p.isOnBoardByOwner<P>()) return false;
+	      if(!Ptype_Table.getEffect(p.ptypeO(),pos1,pos).hasEffect()){
+		blocker=p;
+		for(pos1+=offset;pos1!=pos;pos1+=offset){
+		  p=state.getPieceAt(pos1);
+		  if(!p.isEmpty()){
+		    if(!p.isOnBoardByOwner<P>() ||
+		       !Ptype_Table.getEffect(p.ptypeO(),pos1,pos).hasEffect()) return false;
+		  }
+		}
+		pos=blocker.position();
+		return true;
+	      }
+	      if(pos1==pos-offset &&
+		 (pos+offset).isOnBoard() &&
+		 !Ptype_Table.getEffect(p.ptypeO(),pos1,pos+offset).hasEffect()){
+		blocker=p;
+		pos=blocker.position();
+		return true;
+	      }
+	      return false;
+	    }
+	  }
+	  return false;
+	}
+      }
       /**
        * fromにプレイヤーPの種類Tの駒があったら利きがある盤面かどうか.
        * 追加も含める.
@@ -250,16 +299,11 @@ namespace osl
 	  Offset offset=op.second.blackOffset<P>();
 	  if(pos.isOnBoard()){
 	    Piece blocker=Piece::EMPTY();
-	    if(!canAddLongEffect<P,T>(state,from,pos,blocker,-offset) &&
-	       state.hasEffectByPiece(attacker,blocker.position())){
-	      assert(!blocker.isEmpty() && !blocker.isEdge());
-	      Position pos1=blocker.position();
-	      if(blocker.isOnBoardByOwner<P>()){
-		Direction d=longToShort(Board_Table.getLongDirection<BLACK>(Offset32(pos,from).blackOffset32<P>()));
+	    if(findBlocker<P>(state,attacker,target,from,pos,blocker,offset)){
+	      Direction d=longToShort(Board_Table.getLongDirection<BLACK>(Offset32(pos,from).blackOffset32<P>()));
 //		std::cerr << "blocker=" << blocker << ",d=" << d << std::endl;
-		PieceOnBoard<Action,true>::template generate<P,true>(
-		  state,blocker,action,1<<primDir(d));
-	      }
+	      PieceOnBoard<Action,true>::template generate<P,true>(
+		state,blocker,action,1<<primDir(d));
 	    }
 	  }
 	}
@@ -276,7 +320,7 @@ namespace osl
 	      state.getPieceAt(pos).isEmpty()){
 	    if(!state.pinOrOpen(P).test(attacker.number()) ||
 	       state.pinnedCanMoveTo<P>(attacker,pos))
-	    action.simpleMove(from,pos,T,false,P);
+	      action.simpleMove(from,pos,T,false,P);
 	  }
 	}
 	// 移動後に長い利きで迫る

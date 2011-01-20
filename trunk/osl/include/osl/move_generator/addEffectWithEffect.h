@@ -17,6 +17,13 @@ namespace osl
      * \li 自分の利きがあった時に，そこに移動したら問題のマスに利きをつけられる駒の種類かをチェックする
      * 特徴:
      * \li 相手玉の自由度が小さく，近傍に自分の利きがない時は高速に判定
+     * isAttackToKing == true の時
+     *  既に王手がかかっている状態は扱わない
+     *  自殺手は生成しない?
+     * isAttackToKing == false の時
+     *  Additional Effect(利きが付いている方向の後ろに長い利きを足す)はいくつでも扱う．
+     *  Shadow Effect(相手の利きが付いている方向の後ろに味方の長い利きを足す)は相手が1つの時だけ足す．
+     *  自殺手は生成しない．
      */
     template<class Action>
     class AddEffectWithEffect

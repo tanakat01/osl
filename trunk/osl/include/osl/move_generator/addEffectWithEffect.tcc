@@ -25,6 +25,7 @@ namespace osl
        * @param action - 手生成のaction(典型的にはstoreかfilterつきstore)
        * @param ptypeMask - 移動後の駒のptypeに対応するbitが1なら手を生成する
        * should promoteは?
+       * 呼び出す時はpinnedの場合のunsafeなdirectionは排除済み
        */
       template<osl::Player P,class Action>
       void generateMovePiecePtypeMask(const NumEffectState& state,Piece p,Position to,Piece toP,Action& action,unsigned int ptypeMask)
@@ -152,7 +153,10 @@ namespace osl
 	      assert(!lance_mask.hasMultipleBit());
 	      int num=lance_mask.bsf()+PtypeFuns<LANCE>::indexNum*32;
 	      Piece p2=state.getPieceOf(num);
-	      action.unknownMove(p2.position(),pos1,p1,LANCE,false,P);
+	      if(!state.pinOrOpen(P).test(num) ||
+		 state.getKingPosition<P>().isUD(p2.position())){
+		action.unknownMove(p2.position(),pos1,p1,LANCE,false,P);
+	      }
 	    }
 	  }
 	  // - PAWN, LANCEはここで調べる?
@@ -262,8 +266,9 @@ namespace osl
 	    if(lance_mask.any()){
 	      assert(!lance_mask.hasMultipleBit());
 	      int num=lance_mask.bsf()+PtypeFuns<LANCE>::indexNum*32;
-	      if(!state.pinOrOpen(P).test(num)){
-		Piece p2=state.getPieceOf(num);
+	      Piece p2=state.getPieceOf(num);
+	      if(!state.pinOrOpen(P).test(num) || 
+		 state.getKingPosition<P>().isUD(p2.position())){
 		action.unknownMove(p2.position(),pos,p,LANCE,false,P);
 	      }
 	    }
@@ -518,6 +523,11 @@ namespace osl
 	  if(target.isULRD(p.position())){
 	    continue;
 	  }
+	  int dirMask=0; // can move to all direction 
+	  if(state.pin(P).test(num)){
+	    Direction d=state.pinnedDir<P>(p);
+	    dirMask=(~(1<<primDir(d)));
+	  }
 	  int target_x=target.x();
 	  int target_y=target.y();
 	  int rook_x=p.position().x();
@@ -531,6 +541,7 @@ namespace osl
 		  if(p1.canMoveOn<P>() &&
 		     pieceMobility[R] > pos.uintValue() &&
 		     pos.uintValue() > pieceMobility[L] &&
+		     (dirMask&(1<<U))==0 &&
 		     state.getEffect(pos).test(num)
 		    ){
 		    action.unknownMove(p.position(),pos,p1,PROOK,false,P);
@@ -542,6 +553,7 @@ namespace osl
 		  if(p1.canMoveOn<P>() &&
 		     pieceMobility[U] > pos.uintValue() &&
 		     pos.uintValue() > pieceMobility[D] &&
+		     (dirMask&(1<<L))==0 &&
 		     state.getEffect(pos).test(num)){
 		    action.unknownMove(p.position(),pos,p1,PROOK,false,P);
 		  }
@@ -556,6 +568,7 @@ namespace osl
 		max_x=std::min(max_x,rook_x+1);
 		for(int x=min_x;x<=max_x;x++){
 		  Position pos=Position::makeNoCheck(x,target_y);
+		  if(((1<<primDirUnsafe(Board_Table.getShort8Unsafe<P>(p.position(),pos)))&dirMask)!=0) continue;
 		  Piece p1=state.getPieceAt(pos);
 		  if(p1.canMoveOn<P>())
 		    action.unknownMove(p.position(),pos,p1,PROOK,false,P);
@@ -571,6 +584,7 @@ namespace osl
 	      max_y=std::min(max_y,rook_y+1);
 	      for(int y=min_y;y<=max_y;y++){
 		Position pos=Position::makeNoCheck(target_x,y);
+		if(((1<<primDirUnsafe(Board_Table.getShort8Unsafe<P>(p.position(),pos)))&dirMask)!=0) continue;
 		Piece p1=state.getPieceAt(pos);
 		if(p1.canMoveOn<P>())
 		  action.unknownMove(p.position(),pos,p1,PROOK,false,P);
@@ -585,6 +599,7 @@ namespace osl
 	      if(p1.canMoveOn<P>() &&
 		 pieceMobility[R] > pos.uintValue() &&
 		 pos.uintValue() > pieceMobility[L] &&
+		 (dirMask&(1<<U))==0 &&
 		 state.getEffect(pos).test(num)
 		){
 		if(Position::canPromoteY<P>(rook_y) || Position::canPromoteY<P>(target_y)){
@@ -601,6 +616,7 @@ namespace osl
 	      if(p1.template canMoveOn<P>() &&
 		 pieceMobility[U] > pos.uintValue() &&
 		 pos.uintValue() > pieceMobility[D] &&
+		 (dirMask&(1<<L))==0 &&
 		 state.getEffect(pos).test(num)
 		){
 		if(Position::canPromoteY<P>(rook_y)){
