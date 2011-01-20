@@ -21,6 +21,7 @@ class AdditionalEffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testPile);
   CPPUNIT_TEST(testFiles);
   CPPUNIT_TEST(testCount2);
+  CPPUNIT_TEST(testCount);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testHasEffect();
@@ -30,6 +31,7 @@ public:
   void testFile(const std::string&);
   void testFiles();
   void testCount2();
+  void testCount();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AdditionalEffectTest);
@@ -209,6 +211,43 @@ void AdditionalEffectTest::testCount2()
 			   "+\n").getInitialState());
     CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count2(state, Position(8,3),
 						     BLACK));
+  }
+}
+void AdditionalEffectTest::testCount()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  *  *  *  * \n"
+			   "P2 * -OU-GI-KI-KI *  *  *  * \n"
+			   "P3+FU-FU-FU *  *  * -KE *  * \n"
+			   "P4-FU *  * -FU *  *  *  * -HI\n"
+			   "P5 *  *  * +KE * -FU * -GI-KY\n"
+			   "P6 *  * +FU+GI+HI * +FU-FU-FU\n"
+			   "P7 * +FU+KA *  * +FU *  *  * \n"
+			   "P8 *  *  *  * +KI * +GI+OU+FU\n"
+			   "P9-UM *  *  *  * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KY00FU00FU00FU00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, WHITE,Position(1,7)));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  *  *  *  * \n"
+			   "P2 * -OU-GI-KI-KI *  *  *  * \n"
+			   "P3+FU-FU-FU *  *  * -KE * -KY\n"
+			   "P4-FU *  * -FU *  *  *  * -HI\n"
+			   "P5 *  *  * +KE * -FU * -GI-KY\n"
+			   "P6 *  * +FU+GI+HI * +FU-FU-FU\n"
+			   "P7 * +FU+KA *  * +FU *  *  * \n"
+			   "P8 *  *  *  * +KI * +GI+OU+FU\n"
+			   "P9-UM *  *  *  * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00FU00FU00FU00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    CPPUNIT_ASSERT_EQUAL(3, AdditionalEffect::count(state, WHITE,Position(1,7)));
   }
 }
 // ;;; Local Variables:

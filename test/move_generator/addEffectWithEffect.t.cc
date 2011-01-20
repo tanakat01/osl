@@ -36,6 +36,7 @@ class AddEffectWithEffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testOpen);
   CPPUNIT_TEST(testAdditional);
   CPPUNIT_TEST(testShadow);
+  CPPUNIT_TEST(testPinned);
   CPPUNIT_TEST(testMoveMemberCheck);
   CPPUNIT_TEST(testMoveMember);
   CPPUNIT_TEST(testBug20110116);
@@ -51,6 +52,7 @@ public:
   void testOpen();
   void testAdditional();
   void testShadow();
+  void testPinned();
   void testMoveMemberCheck();
   void testMoveMember();
   void testBug20110116();
@@ -1101,6 +1103,548 @@ static bool hasShadowEffect(NumEffectState const& state, PtypeO ptypeO,Position 
     if(!p.isEdge() && state.hasEffectByPiece(p,to)) return true;
   }
   return false;
+}
+// pinされている駒を使う
+void AddEffectWithEffectTest::testPinned(){
+  {
+    // actually, 98KY is not a pinned piece
+    NumEffectState state(CsaString(
+			   "P1 *  *  * -KI-OU *  *  * -KY\n"
+			   "P2 *  * -GI * -KI-HI *  *  * \n"
+			   "P3 * -FU *  * -FU-GI-KE * -FU\n"
+			   "P4 *  * -FU-FU * -KA-FU+HI * \n"
+			   "P5 * +KE *  *  * -FU *  *  * \n"
+			   "P6 *  * +FU * +FU * +FU *  * \n"
+			   "P7-KY+FU * +FU * +FU *  * +FU\n"
+			   "P8+KY+GI *  * +KI+GI *  *  * \n"
+			   "P9+OU *  * +KI *  *  * +KE+KY\n"
+			   "P+00KA00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(9,1),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,8),Position(9,7),LANCE,LANCE,false,BLACK)) ||
+		   (std::cerr << moves << std::endl,0)
+      );
+  }
+  {
+    // 88KY is a pinned piece
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  * -KI-OU *  *  * \n"
+			   "P2 *  *  * -GI * -KI-HI *  * \n"
+			   "P3-FU * -FU *  * -FU-GI-KE * \n"
+			   "P4 *  *  * -FU-FU * -KA-FU+HI\n"
+			   "P5 *  * +KE *  *  * -FU *  * \n"
+			   "P6 *  * +FU+FU * +FU * +FU * \n"
+			   "P7+FU-KY-KA * +FU * +FU *  * \n"
+			   "P8 * +KY+GI *  * +KI+GI *  * \n"
+			   "P9+OU+KY *  * +KI *  *  * +KE\n"
+			   "P+00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(8,1),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,8),Position(8,7),LANCE,LANCE,false,BLACK)));
+  }
+  {
+    // 88KY is a pinned piece
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  * -KI-OU *  *  * \n"
+			   "P2 *  *  * -GI * -KI *  *  * \n"
+			   "P3-FU * -FU *  * -FU-GI-KE * \n"
+			   "P4 *  *  * -FU-FU * -KA-FU+HI\n"
+			   "P5 *  * +KE *  *  * -FU *  * \n"
+			   "P6 *  * +FU+FU * +FU * +FU * \n"
+			   "P7+FU-KY-KA * +FU * +FU *  * \n"
+			   "P8+OU+KY-HI *  * +KI+GI *  * \n"
+			   "P9 * +KY+GI * +KI *  *  * +KE\n"
+			   "P+00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(8,1),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,8),Position(8,7),LANCE,LANCE,false,BLACK)));
+  }
+  {
+    // actually, 98KY is not a pinned piece
+    NumEffectState state(CsaString(
+			   "P1-OU *  * -KI *  *  *  * -KY\n"
+			   "P2 *  * -GI * -KI-HI *  *  * \n"
+			   "P3 * -FU *  * -FU-GI-KE * -FU\n"
+			   "P4 *  * -FU-FU * -KA-FU+HI * \n"
+			   "P5 * +KE *  *  * -FU *  *  * \n"
+			   "P6 *  * +FU * +FU * +FU *  * \n"
+			   "P7-KY+FU * +FU * +FU *  * +FU\n"
+			   "P8+KY+GI *  * +KI+GI *  *  * \n"
+			   "P9+OU *  * +KI *  *  * +KE+KY\n"
+			   "P+00KA00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(9,1),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,8),Position(9,7),LANCE,LANCE,false,BLACK)) ||
+		   (std::cerr << moves << std::endl,0)
+      );
+  }
+  {
+    // 88KY is a pinned piece
+    NumEffectState state(CsaString(
+			   "P1-KY-OU *  * -KI *  *  *  * \n"
+			   "P2 *  *  * -GI * -KI-HI *  * \n"
+			   "P3-FU * -FU *  * -FU-GI-KE * \n"
+			   "P4 *  *  * -FU-FU * -KA-FU+HI\n"
+			   "P5 *  * +KE *  *  * -FU *  * \n"
+			   "P6 *  * +FU+FU * +FU * +FU * \n"
+			   "P7+FU-KY-KA * +FU * +FU *  * \n"
+			   "P8 * +KY+GI *  * +KI+GI *  * \n"
+			   "P9+OU+KY *  * +KI *  *  * +KE\n"
+			   "P+00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(8,1),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,8),Position(8,7),LANCE,LANCE,false,BLACK)));
+  }
+  {
+    // 88KY is a pinned piece
+    NumEffectState state(CsaString(
+			   "P1-KY-OU *  * -KI *  *  *  * \n"
+			   "P2 *  *  * -GI * -KI *  *  * \n"
+			   "P3-FU * -FU *  * -FU-GI-KE * \n"
+			   "P4 *  *  * -FU-FU * -KA-FU+HI\n"
+			   "P5 *  * +KE *  *  * -FU *  * \n"
+			   "P6 *  * +FU+FU * +FU * +FU * \n"
+			   "P7+FU-KY-KA * +FU * +FU *  * \n"
+			   "P8+OU+KY-HI *  * +KI+GI *  * \n"
+			   "P9 * +KY+GI * +KI *  *  * +KE\n"
+			   "P+00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(8,1),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,8),Position(8,7),LANCE,LANCE,false,BLACK)));
+  }
+  // ROOK (attack king)
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  * -OU * -KY *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  * +HI *  * \n"
+			   "P6 *  *  *  *  *  * +OU *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(5,3),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  * -OU *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  * -KA * \n"
+			   "P5 *  *  *  *  *  * +HI *  * \n"
+			   "P6 *  *  *  *  * +OU **  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(5,3),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  * -OU *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  * -HI *  * +HI+OU * \n"
+			   "P6 *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(5,3),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  * -OU *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  * -HI * +HI+OU * \n"
+			   "P6 *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(5,3),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),Position(5,5),ROOK,ROOK,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * -OU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  * -HI *  *  * +HI+OU *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(5,4),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,6),Position(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  * -HI *  * \n"
+			   "P4 *  *  *  * -OU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  * +HI *  *  * \n"
+			   "P7 *  *  *  *  *  * +OU *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(5,4),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  // ROOK (not attack king)
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1-OU *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  * -KY *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  * +HI *  * \n"
+			   "P6 *  *  *  *  *  * +OU *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(5,3),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1-OU *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  * -KA * \n"
+			   "P5 *  *  *  *  *  * +HI *  * \n"
+			   "P6 *  *  *  *  * +OU **  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(5,3),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1-OU *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  * -HI *  * +HI+OU * \n"
+			   "P6 *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(5,3),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1-OU *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  * -HI * +HI+OU * \n"
+			   "P6 *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(5,3),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),Position(5,5),ROOK,ROOK,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1-OU *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  * -HI *  *  * +HI+OU *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(5,4),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,6),Position(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1-OU *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  * -HI *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  * +HI *  *  * \n"
+			   "P7 *  *  *  *  *  * +OU *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(5,4),store);
+    }
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  // ROOK (attack king)
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  * -KY *  * \n"
+			   "P3 *  *  * -OU *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  * +RY *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  * +OU *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(BLACK,state,Position(6,3),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),Position(4,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),Position(3,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),Position(2,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  // ROOK (not attack king)
+  {
+    // 
+    NumEffectState state(CsaString(
+			   "P1-OU *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  * -KY *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  * +RY *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  * +OU *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(BLACK,state,Position(6,3),store);
+    }
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),Position(4,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),Position(3,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),Position(2,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  * -OU * -KI-KE-KY\n"
+			   "P2 *  * -GI * -KI-HI *  *  * \n"
+			   "P3 * -FU * -FU-FU-GI+UM-FU-FU\n"
+			   "P4 *  * -FU *  *  * -FU *  * \n"
+			   "P5-FU *  *  *  * -FU * +FU * \n"
+			   "P6 *  * +FU * +FU * +FU *  * \n"
+			   "P7+KE+FU * +FU * +FU *  * +FU\n"
+			   "P8+KY *  *  * +KI+GI * +HI * \n"
+			   "P9+OU * +GI+KI *  *  * +KE+KY\n"
+			   "P+00KA00KE\n"
+			   "P-00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffectWithEffect::
+      generate<false>(state.getTurn(),state,Position(3,1),store);
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,2),Position(4,1),ROOK,PTYPE_EMPTY,false,WHITE)));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  * -KI-OU *  * -KE-KY\n"
+			   "P2 *  * -GI * -KI-HI *  *  * \n"
+			   "P3 * -FU * -FU-FU-GI+UM-FU-FU\n"
+			   "P4 *  * -FU *  *  * -FU *  * \n"
+			   "P5-FU *  *  *  * -FU * +FU * \n"
+			   "P6 *  * +FU * +FU * +FU *  * \n"
+			   "P7+KE+FU * +FU * +FU *  * +FU\n"
+			   "P8+KY *  *  * +KI+GI * +HI * \n"
+			   "P9+OU * +GI+KI *  *  * +KE+KY\n"
+			   "P+00KA00KE\n"
+			   "P-00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(state.getTurn(),state,Position(6,1),store);
+    }
+    BOOST_FOREACH(Move move, moves) {
+      if (! isSafeMove(state, move)) {
+	std::cerr << state << move << "\n";
+      }
+      CPPUNIT_ASSERT(isSafeMove(state, move));
+    }
+  }
 }
 
 static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Position pos,Move move){
