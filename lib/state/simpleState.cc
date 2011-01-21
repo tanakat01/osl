@@ -307,97 +307,33 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
   assert(isValidMoveByRule(move, true));
 
   const Position from=move.from();
-  const Position to=move.to();
-  const Piece toPiece=getPieceAt(to);
-  const Ptype ptype=move.ptype();
-  const Player turn = move.player();
-    
   if (from.isPieceStand()) // 打つ手
-  {      
-    // ターゲットが空白か
-    if (! toPiece.isEmpty()) {
-      if (show_error) std::cerr << "drop on to piece : " << move << std::endl;
-      return false;
-    }
-    // そもそもその駒を持っているか?
-    if (! hasPieceOnStand(turn,ptype)) {
-      if (show_error) std::cerr << turn << " don't have : " << ptype << std::endl;
-      return false;
-    }
-    // 二歩のチェック
-    if (ptype==PAWN && isPawnMaskSet(turn, to.x())) {
-      if (show_error) std::cerr << " Double Pawn : " << move << std::endl;
-      return false;
-    }
-  }
-  else
+    return isAlmostValidDrop<show_error>(move);
+  const Position to=move.to();
+  const Piece to_piece=getPieceAt(to);
+    
+  if (! testValidityOtherThanEffect<show_error>(move))
+    return false;
+
+  const Piece from_piece = getPieceAt(from);
+  // その offsetの動きがptypeに関してvalidか?
+  EffectContent effect=Ptype_Table.getEffect(from_piece.ptypeO(),from,to);
+  if (!effect.hasUnblockableEffect())
   {
-    const Piece from_piece = getPieceAt(from);
-    // fromにあるのがその駒か
-    if (from_piece.isEmpty() 
-	|| (from_piece.owner() != turn))
-    {
-      if (show_error) 
-	std::cerr << " No such piece0 : " << move << std::endl;
+    const Offset o=effect.offset();
+    if (o.zero()) {
+      if (show_error) {
+	std::cerr << " No such move2 : " << move << std::endl;
+      }
       return false;
     }
-    // promoteしている時にpromote可能か
-    if (move.isPromote())
-    {
-      // fromにあるのがその駒か
-      if (from_piece.ptype() != unpromote(move.ptype()))
-      {
+    // 離れた動きの時に間が全部空いているか?
+    for (Position p=from+o;p!=to;p+=o) {
+      if (! getPieceAt(p).isEmpty()) {
 	if (show_error) 
-	  std::cerr << " No such piece1  : " << move << std::endl;
+	  std::cerr << " Not space to move : " << move << std::endl;
 	return false;
       }
-      if (from_piece.isPromotedNotKingGold())
-      {
-	if (show_error) 
-	  std::cerr << " can't promote promoted piece : " << move << std::endl;
-	return false;
-      }
-    }
-    else
-    {
-      // fromにあるのがその駒か
-      if (from_piece.ptype() != move.ptype())
-      {
-	if (show_error) 
-	  std::cerr << " No such piece2  : " << move << std::endl;
-	return false;
-      }
-    }
-    // toにあるのが，相手の駒か空白か?
-    if (!toPiece.isEmpty() && toPiece.owner()==turn) {
-      if (show_error) std::cerr << " No move on  : " << move << std::endl;
-      return false;
-    }
-    // その offsetの動きがptypeに関してvalidか?
-    EffectContent effect=Ptype_Table.getEffect(from_piece.ptypeO(),from,to);
-    if (!effect.hasUnblockableEffect())
-    {
-      const Offset o=effect.offset();
-      if (o.zero()) {
-	if (show_error) {
-	  std::cerr << " No such move2 : " << move << std::endl;
-	}
-	return false;
-      }
-      // 離れた動きの時に間が全部空いているか?
-      for (Position p=from+o;p!=to;p+=o) {
-	if (! getPieceAt(p).isEmpty()) {
-	  if (show_error) 
-	    std::cerr << " Not space to move : " << move << std::endl;
-	  return false;
-	}
-      }
-    }
-    // capturePtypeが一致しているか?
-    if (toPiece.ptype()!=move.capturePtype()) {
-      if (show_error) std::cerr << " Not such capture : " << move 
-				<< std::endl << *this;
-      return false;
     }
   }
 
