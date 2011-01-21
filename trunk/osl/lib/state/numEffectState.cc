@@ -2,6 +2,7 @@
  */
 #include "osl/state/numEffectState.h"
 #include "osl/state/numEffectState.tcc"
+#include "osl/state/simpleState.tcc"
 #include "osl/effect/numSimpleEffect.tcc"
 
 #include <iostream>
@@ -412,7 +413,7 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
 template <bool show_error>
 bool
 #if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
-__attribute__ ((used))
+__attribute__ ((used,noinline))
 #endif
 osl::state::NumEffectState::isAlmostValidMove(Move move) const{
   assert(move.isValid());
@@ -421,79 +422,19 @@ osl::state::NumEffectState::isAlmostValidMove(Move move) const{
   assert(isValidMoveByRule(move, true));
 
   const Position from=move.from();
+  if (from.isPieceStand()) // 打つ手
+    return isAlmostValidDrop<show_error>(move);
   const Position to=move.to();
-  const Piece toPiece=this->getPieceAt(to);
-  const Ptype ptype=move.ptype();
-  const Player turn = move.player();
+  const Piece from_piece = this->getPieceAt(from);
     
-  if (from.isPieceStand()){ // 打つ手
-    // ターゲットが空白か
-    if (! toPiece.isEmpty()) {
-      if (show_error) std::cerr << "drop on to piece : " << move << std::endl;
-      return false;
+  if (! testValidityOtherThanEffect<show_error>(move))
+    return false;
+  if(!hasEffectByPiece(from_piece,to)){
+    if (show_error) {
+      std::cerr << " No such move2 : " << move << std::endl;
     }
-    // そもそもその駒を持っているか?
-    if (! this->hasPieceOnStand(turn,ptype)) {
-      if (show_error) std::cerr << turn << " don't have : " << ptype << std::endl;
-      return false;
-    }
-    // 二歩のチェック
-    if (ptype==PAWN && isPawnMaskSet(turn, to.x())) {
-      if (show_error) std::cerr << " Double Pawn : " << move << std::endl;
-      return false;
-    }
+    return false;
   }
-  else{
-    const Piece from_piece = this->getPieceAt(from);
-    // fromにあるのがその駒か
-    if (from_piece.isEmpty() || (from_piece.owner() != turn)){
-      if (show_error) 
-	std::cerr << " No such piece0 : " << move << std::endl;
-      return false;
-    }
-    // promoteしている時にpromote可能か
-    if (move.isPromote()){
-      // fromにあるのがその駒か
-      if (from_piece.ptype() != unpromote(move.ptype()))
-	{
-	  if (show_error) 
-	    std::cerr << " No such piece1  : " << move << std::endl;
-	  return false;
-	}
-      if (from_piece.isPromotedNotKingGold()){
-	if (show_error) 
-	  std::cerr << " can't promote promoted piece : " << move << std::endl;
-	return false;
-      }
-    }
-    else{
-      // fromにあるのがその駒か
-      if (from_piece.ptype() != move.ptype()){
-	if (show_error) 
-	  std::cerr << " No such piece2  : " << move << std::endl;
-	return false;
-      }
-    }
-    // toにあるのが，相手の駒か空白か?
-    if (!toPiece.isEmpty() && toPiece.owner()==turn) {
-      if (show_error) std::cerr << " No move on  : " << move << std::endl;
-      return false;
-    }
-    if(!hasEffectByPiece(from_piece,to)){
-      if (show_error) {
-	std::cerr << " No such move2 : " << move << std::endl;
-      }
-      return false;
-    }
-    // capturePtypeが一致しているか?
-    if (toPiece.ptype()!=move.capturePtype()) {
-      if (show_error) std::cerr << " Not such capture : " << move 
-				<< std::endl << *this;
-      return false;
-    }
-  }
-
-  assert(isValidMoveByRule(move, true));
   return true;
 }
 

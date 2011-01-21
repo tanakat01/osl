@@ -1,7 +1,7 @@
 /* simpleState.h
  */
-#ifndef _SIMPLE_STATE_H
-#define _SIMPLE_STATE_H
+#ifndef OSL_SIMPLE_STATE_H
+#define OSL_SIMPLE_STATE_H
 
 #include "osl/misc/loki.h"
 #include "osl/direction.h"
@@ -221,9 +221,9 @@ namespace osl
       void makeMovePass() { changeTurn(); }
 
       // check
-      bool isConsistent(bool showError=true) const;
+      bool isConsistent(bool show_error=true) const;
       /** エラー表示をするかどうかをtemplateパラメータにした高速化版 */
-      template <bool showError>
+      template <bool show_error>
       bool isAlmostValidMove(Move move) const;
       /**
        * 合法手かどうかを簡単に検査する．局面に依存するチェックのみ．
@@ -232,20 +232,23 @@ namespace osl
        * 局面に依存する検査でも，玉の素抜きや王手を防いでいるか，
        * 千日手，打歩詰かどうかは検査しない．
        */
-      bool isAlmostValidMove(Move move,bool showError=true) const;
+      bool isAlmostValidMove(Move move,bool show_error=true) const;
       /**
        * 合法手かどうかを検査する．
        * isValidMoveByRule, isAlmostValidMove をおこなう．
        * 玉の素抜きや王手を防いでいるか，
        * 千日手，打歩詰かどうかは検査しない．
        */
-      bool isValidMove(Move move,bool showError=true) const;
-
+      bool isValidMove(Move move,bool show_error=true) const;
+    protected:
+      template <bool show_error> bool isAlmostValidDrop(Move move) const;
+      template <bool show_error> bool testValidityOtherThanEffect(Move move) const;
+    public:
       /**
        * 盤面以外の部分の反則のチェック
        *
        */
-      static bool isValidMoveByRule(Move move,bool showError);
+      static bool isValidMoveByRule(Move move,bool show_error);
 
       /**
        * @param from - マスの位置
@@ -521,7 +524,7 @@ namespace osl
   } // namespace apply_move
 } // namespace osl
 
-#endif /* _SIMPLE_STATE_H */
+#endif /* OSL_SIMPLE_STATE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
