@@ -38,12 +38,12 @@ namespace osl
 	    const Move move = ((s == "%PASS" || /* gekisashi */ s == "<PASS>")
 			       ? Move::PASS(state.getTurn())
 			       : csa::strToMove(s, state));
-	    if (move.isPass() || (move.isNormal() && state.isValidMove(move)))
+	    if (move.isPass() || (move.isNormal() && state.isValidMove(move,false)))
 	    {
 	      info.moves.push_back(move);
 	      ApplyMoveOfTurn::doMove(state, move);
+	      continue;
 	    }
-	    continue;
 	  }
 	  catch(CsaIOError& e)
 	  {
