@@ -371,14 +371,14 @@ DualDfpn::runGC(bool verbose, size_t memory_use_ratio_1000)
 
 
 template <osl::Player P>
-bool
+osl::ProofDisproof
 #if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((noinline))
 #endif
  osl::checkmate::
-DualDfpn::isWinningState(int node_limit, const NumEffectState& state, 
-			 const HashKey& key, const PathEncoding& path,
-			 Move& best_move, Move last_move)
+DualDfpn::findProof(int node_limit, const NumEffectState& state, 
+		    const HashKey& key, const PathEncoding& path,
+		    Move& best_move, Move last_move)
 {
   assert(state.getTurn() == P);
   // oracle
@@ -407,13 +407,13 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
     if (pdp.isCheckmateSuccess()) 
       assert(best_move.isNormal());
     if (pdp.isFinal())
-      return pdp.isCheckmateSuccess();
+      return pdp;
   }
   if (node_limit == 0 && num_tried) 
-    return false;			// already tested table
+    return ProofDisproof(1,1);			// already tested table
   const ProofDisproof table_pdp = dfpn.hasCheckmateMove(state, key, path, 0, best_move, last_move);
   if (table_pdp.isCheckmateSuccess())
-    return true;
+    return table_pdp;
   {
 #ifdef OSL_SMP
     boost::mutex::scoped_lock lk(shared->mutex);
@@ -422,7 +422,7 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
     if (p != shared->disproof_table.end()) {
       BOOST_FOREACH(const PathEncoding& ppath, p->second)
 	if (ppath == path)
-	  return false;
+	  return ProofDisproof::LoopDetection();
     }
   }
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
@@ -446,7 +446,7 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
       shared->disproof_table[key].push_front(path);
     }
     if (! pdp.isCheckmateSuccess())
-      return false;
+      return pdp;
     assert(best_move.isNormal());
     // fall through if checkmate success (TODO: efficient proof tree migration)
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
@@ -474,7 +474,18 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
   }
   if (pdp.isCheckmateSuccess())
     assert(best_move.isNormal());
-  return pdp.isCheckmateSuccess();
+  return pdp;
+}
+
+osl::checkmate::ProofDisproof osl::checkmate::
+DualDfpn::findProof(int node_limit, const NumEffectState& state, 
+		    const HashKey& key, const PathEncoding& path,
+		    Move& best_move, Move last_move)
+{
+  if (state.getTurn() == BLACK)
+    return findProof<BLACK>(node_limit, state, key, path, best_move, last_move);
+  else
+    return findProof<WHITE>(node_limit, state, key, path, best_move, last_move);
 }
 
 bool osl::checkmate::
@@ -482,10 +493,8 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
 			   const HashKey& key, const PathEncoding& path,
 			   Move& best_move, Move last_move)
 {
-  if (state.getTurn() == BLACK)
-    return isWinningState<BLACK>(node_limit, state, key, path, best_move, last_move);
-  else
-    return isWinningState<WHITE>(node_limit, state, key, path, best_move, last_move);
+  return findProof(node_limit, state, key, path, best_move, last_move)
+    .isCheckmateSuccess();
 }
 
 #ifdef OSL_DFPN_SMP
