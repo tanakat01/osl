@@ -68,7 +68,7 @@ void consistencyTestExpect(int threshold=0)
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 900) && (ifs >> file_name) ; i++)
+  for (int i=0;i<10 && (ifs >> file_name) ; i++)
   {
     if ((i % 100) == 0)
       std::cerr << '.';

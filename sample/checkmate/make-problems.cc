@@ -1,4 +1,5 @@
 #include "osl/checkmate/dualDfpn.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/numEffectState.h"
@@ -75,7 +76,7 @@ int main(int argc, char **argv)
 }
 
 using namespace osl;
-void write_file(const NumEffectState& state, Move move, size_t count)
+std::string write_file(const NumEffectState& state, Move move, size_t count)
 {
   std::ostringstream ss;
   ss << std::setw(4) << std::setfill('0') << filenumber++ << ".csa";
@@ -84,6 +85,7 @@ void write_file(const NumEffectState& state, Move move, size_t count)
   if (search_proof)
     os << record::csa::show(move) << "\n";
   os << "' " << count << " nodes\n";
+  return ss.str();
 }
 bool find_problem(DualDfpn& dfpn, NumEffectState& state)
 {
@@ -91,9 +93,11 @@ bool find_problem(DualDfpn& dfpn, NumEffectState& state)
   PathEncoding path(state.getTurn());
   Move win_move;
   const size_t before = dfpn.totalNodeCount();
-  const bool win = dfpn.isWinningState(max_nodes, state, key, path, win_move);
+  ProofDisproof pdp = dfpn.findProof(max_nodes, state, key, path, win_move);
   const size_t after = dfpn.totalNodeCount();
-  if (win != search_proof || after-before < min_nodes)
+  if ((search_proof && !pdp.isCheckmateSuccess())
+      || (!search_proof && !pdp.isCheckmateFail())
+      || after-before < min_nodes)
     return false;
   write_file(state, win_move, after-before);
   return true;

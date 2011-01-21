@@ -3,6 +3,7 @@
 #ifndef OSL_DUALDFPN_H
 #define OSL_DUALDFPN_H
 #include "osl/state/numEffectState.h"
+#include "osl/checkmate/proofDisproof.h"
 #include "osl/hash/hashKey.h"
 #include "osl/pathEncoding.h"
 #include "osl/container/moveStack.h"
@@ -39,6 +40,10 @@ namespace osl
       ~DualDfpn();
 
       void setRootPlayer(Player);
+      template <Player P>
+      ProofDisproof findProof(int node_limit, const NumEffectState& state, 
+			      const HashKey& key, const PathEncoding& path,
+			      Move& best_move, Move last_move=Move::INVALID());
       /**
        * 詰みを発見. 
        * 別々のスレッドから呼び出し可能
@@ -47,10 +52,17 @@ namespace osl
       template <Player P>
       bool isWinningState(int node_limit, const NumEffectState& state, 
 			  const HashKey& key, const PathEncoding& path,
-			  Move& best_move, Move last_move=Move::INVALID());
+			  Move& best_move, Move last_move=Move::INVALID())
+      {
+	return findProof(node_limit, state, key, path, best_move, last_move)
+	  .isCheckmateSuccess();
+      }
       bool isWinningState(int node_limit, const NumEffectState& state, 
 			  const HashKey& key, const PathEncoding& path,
 			  Move& best_move, Move last_move=Move::INVALID());
+      ProofDisproof findProof(int node_limit, const NumEffectState& state, 
+			      const HashKey& key, const PathEncoding& path,
+			      Move& best_move, Move last_move=Move::INVALID());
 #ifdef OSL_DFPN_SMP
       /** 
        * 詰みを発見. 
