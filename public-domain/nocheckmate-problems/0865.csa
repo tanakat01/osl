@@ -1,13 +1,13 @@
-P1 *  *  * -KI-OU * -GI * -KY
-P2 *  * -GI *  *  * -KI *  * 
-P3 *  *  *  * -FU *  *  *  * 
-P4 *  *  * +KA * -FU-KE+GI-FU
-P5 *  *  *  * +FU-KE *  *  * 
-P6 *  *  * +KY-HI *  *  *  * 
-P7 * +FU+KI+FU * +FU+FU+HI+FU
-P8+KY *  *  * +KI *  *  *  * 
-P9 *  *  * +OU *  *  * +KE+KY
-P+00KA00KE00FU00FU00FU00FU00FU00FU00FU00FU00FU
-P-00GI
-+
-' 16354 nodes
+P1 * -KE-KI *  *  *  *  * +UM
+P2-KY-OU-KI+KY *  *  *  *  * 
+P3 * -FU-GI+FU-FU+KI-KE *  * 
+P4-FU * -FU-FU *  *  * -FU * 
+P5 *  *  *  *  *  *  *  * +FU
+P6 * +FU * -HI *  *  *  * +KY
+P7 *  *  *  * +FU *  * +FU * 
+P8 *  *  * +GI *  * +GI+OU * 
+P9+KY *  *  *  * +KI * +KE * 
+P+00HI00KA00FU00FU00FU00FU00FU
+P-00GI00KE00FU00FU
+-
+' 1444 nodes
