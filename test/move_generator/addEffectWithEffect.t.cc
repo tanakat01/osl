@@ -40,6 +40,7 @@ class AddEffectWithEffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testMoveMemberCheck);
   CPPUNIT_TEST(testMoveMember);
   CPPUNIT_TEST(testBug20110116);
+  CPPUNIT_TEST(testBug20110121);
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state;
@@ -56,6 +57,7 @@ public:
   void testMoveMemberCheck();
   void testMoveMember();
   void testBug20110116();
+  void testBug20110121();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AddEffectWithEffectTest);
@@ -1841,7 +1843,63 @@ void AddEffectWithEffectTest::testBug20110116()
     CPPUNIT_ASSERT(isSafeMove(state, move));
   }
 }
-
+void AddEffectWithEffectTest::testBug20110121()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  * +KA-KY *  * \n"
+			   "P2 * -HI *  * +FU * -KE *  * \n"
+			   "P3 *  * -FU-GI-FU *  * -OU-KI\n"
+			   "P4-FU *  * -FU * -FU-GI *  * \n"
+			   "P5 * -FU+FU *  *  *  *  * -KY\n"
+			   "P6 *  *  *  *  *  * -FU *  * \n"
+			   "P7+FU+FU+KE+FU * +FU+FU+FU+HI\n"
+			   "P8 * +GI *  * +KI *  *  *  * \n"
+			   "P9+KY *  *  *  *  *  *  * +OU\n"
+			   "P+00KA00KI00KE\n"
+			   "P-00KI00GI00FU00FU00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<true>(WHITE,state,Position(1,9),store);
+    }
+    // open move
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,5),Position(1,7),LANCE,ROOK,false,WHITE)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(1,5),Position(1,7),PLANCE,ROOK,true,WHITE)) ||
+		   (std::cerr << moves << std::endl,0)
+      );
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  * +KA-KY *  * \n"
+			   "P2 * -HI *  * +FU * -KE *  * \n"
+			   "P3 *  * -FU-GI-FU *  * -OU-KI\n"
+			   "P4-FU *  * -FU * -FU-GI *  * \n"
+			   "P5 * -FU+FU *  *  *  *  * -KY\n"
+			   "P6 *  *  *  *  *  * -FU *  * \n"
+			   "P7+FU+FU+KE+FU * +FU+FU+FU+HI\n"
+			   "P8 * +GI *  * +KI *  *  *  * \n"
+			   "P9+KY *  *  *  *  * +OU *  * \n"
+			   "P+00KA00KI00KE\n"
+			   "P-00KI00GI00FU00FU00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    MoveVector moves;
+    {
+      Store store(moves);
+      GenerateAddEffectWithEffect::
+	generate<false>(WHITE,state,Position(1,9),store);
+    }
+    // open move
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,5),Position(1,7),LANCE,ROOK,false,WHITE)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(1,5),Position(1,7),PLANCE,ROOK,true,WHITE)) ||
+		   (std::cerr << moves << std::endl,0)
+      );
+  }
+}
 
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -242,7 +242,15 @@ namespace osl
 	  if(p1.isOnBoardByOwner<P>()){
 	    if(pos!=nextPosition){
 	      Position from=p1.position();
-	      PieceOnBoard<Action>::template generatePiece<P>(state,p1,pos,p,action);
+	      if(p1.ptype()==LANCE){
+		int num=p1.number();
+		if(!state.pinOrOpen(P).test(num) ||
+		   p1.position().isUD(state.getKingPosition<P>())){
+		  action.unknownMove(p1.position(),pos,p,LANCE,false,P);
+		}
+	      }
+	      else
+		PieceOnBoard<Action>::template generatePiece<P>(state,p1,pos,p,action);
 	    }
 	    pos=p1.position();
 	    p=p1;
