@@ -105,9 +105,9 @@ namespace osl
       {
 	return effects.mobilityTable.get(d,num);
       }
-      void setMobility(Direction d,int num,Position pos)
+      Position getMobility(Direction d, Piece p) const 
       {
-	effects.mobilityTable.set(d,num,pos);
+	return getMobility(d, p.number());
       }
       Position kingMobilityAbs(Player p, Direction d) const
       {
