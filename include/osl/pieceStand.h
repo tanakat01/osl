@@ -1,7 +1,7 @@
 /* pieceStand.h
  */
-#ifndef _PIECESTAND_H
-#define _PIECESTAND_H
+#ifndef OSL_PIECESTAND_H
+#define OSL_PIECESTAND_H
 #include "osl/move.h"
 #include "osl/misc/carray.h"
 #include <iosfwd>
@@ -271,7 +271,7 @@ namespace osl
   std::ostream& operator<<(std::ostream&, PieceStand l);
 } // namespace osl
 
-#endif /* _PIECESTAND_H */
+#endif /* OSL_PIECESTAND_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

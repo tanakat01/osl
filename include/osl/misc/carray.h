@@ -1,7 +1,7 @@
 /* carray.h
  */
-#ifndef _CARRAY_H
-#define _CARRAY_H
+#ifndef OSL_CARRAY_H
+#define OSL_CARRAY_H
 #include "osl/player.h"
 #include "osl/config.h"
 #include <cstddef>

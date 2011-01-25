@@ -1,7 +1,7 @@
 /* position.h
  */
-#ifndef _POSITION_H
-#define _POSITION_H
+#ifndef OSL_POSITION_H
+#define OSL_POSITION_H
 
 #include "osl/misc/loki.h"
 #include "osl/offset.h"
@@ -301,7 +301,7 @@ namespace osl
 
 } // namespace osl
 
-#endif /* _POSITION_H */
+#endif /* OSL_POSITION_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

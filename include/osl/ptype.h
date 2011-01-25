@@ -1,5 +1,5 @@
-#ifndef _PTYPE_H
-#define _PTYPE_H
+#ifndef OSL_PTYPE_H
+#define OSL_PTYPE_H
 
 #include "osl/config.h"
 #include "osl/player.h"
@@ -235,7 +235,7 @@ namespace osl
   
 } // namespace osl
 
-#endif /* _PTYPE_H */
+#endif /* OSL_PTYPE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

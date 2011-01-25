@@ -1,5 +1,5 @@
-#ifndef _RANDOM_H
-#define _RANDOM_H
+#ifndef OSL_RANDOM_H
+#define OSL_RANDOM_H
 namespace osl
 {
   namespace misc

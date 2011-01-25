@@ -1,7 +1,7 @@
 /* offset32.h
  */
-#ifndef _OFFSET32_H
-#define _OFFSET32_H
+#ifndef OSL_OFFSET32_H
+#define OSL_OFFSET32_H
 
 #include "osl/misc/loki.h"
 #include "osl/position.h"
@@ -69,7 +69,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _OFFSET32_H */
+#endif /* OSL_OFFSET32_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -1,7 +1,7 @@
 /* pathEncoding.h
  */
-#ifndef _PATH_ENCODING_H
-#define _PATH_ENCODING_H
+#ifndef OSL_PATH_ENCODING_H
+#define OSL_PATH_ENCODING_H
 
 #include "osl/move.h"
 #include "osl/misc/carray.h"
@@ -83,7 +83,7 @@ namespace osl
   std::ostream& operator<<(std::ostream&, const PathEncoding&);
 } // namespace osl
 
-#endif /* _PATH_ENCODING_H */
+#endif /* OSL_PATH_ENCODING_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

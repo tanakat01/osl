@@ -1,7 +1,7 @@
 /* readme.h
  */
-#ifndef _README_H
-#define _README_H
+#ifndef OSL_README_H
+#define OSL_README_H
 
 /**
  * @mainpage
@@ -31,7 +31,7 @@ namespace osl
 {
 }
 
-#endif /* _README_H */
+#endif /* OSL_README_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

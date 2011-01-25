@@ -1,7 +1,7 @@
 /* offset.h
  */
-#ifndef _OFFSET_H
-#define _OFFSET_H
+#ifndef OSL_OFFSET_H
+#define OSL_OFFSET_H
 
 #include "osl/player.h"
 #include "osl/misc/loki.h"
@@ -111,7 +111,7 @@ namespace osl
 
 } // namespace osl
 
-#endif /* _OFFSET_H */
+#endif /* OSL_OFFSET_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

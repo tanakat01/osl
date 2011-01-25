@@ -1,7 +1,7 @@
 /* effectContent.h
  */
-#ifndef _EFFECTCONTENT_H
-#define _EFFECTCONTENT_H
+#ifndef OSL_EFFECTCONTENT_H
+#define OSL_EFFECTCONTENT_H
 
 #include "osl/offset.h"
 
@@ -66,7 +66,7 @@ namespace osl
   
 } // namespace osl
 
-#endif /* _EFFECTCONTENT_H */
+#endif /* OSL_EFFECTCONTENT_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

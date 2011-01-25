@@ -1,7 +1,7 @@
 /* neighboring8.h
  */
-#ifndef _NEIGHBORING8_H
-#define _NEIGHBORING8_H
+#ifndef OSL_NEIGHBORING8_H
+#define OSL_NEIGHBORING8_H
 
 #include "osl/boardTable.h"
 
@@ -18,7 +18,7 @@ namespace osl
 
 } // namespace osl
 
-#endif /* _NEIGHBORING8_H */
+#endif /* OSL_NEIGHBORING8_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

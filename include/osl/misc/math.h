@@ -1,5 +1,5 @@
-#ifndef _MISC_MATH_H
-#define _MISC_MATH_H
+#ifndef OSL_MISC_MATH_H
+#define OSL_MISC_MATH_H
 
 #include <numeric>
 #include <cmath>

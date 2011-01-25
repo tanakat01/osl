@@ -1,5 +1,5 @@
-#ifndef _PIECE_H
-#define _PIECE_H
+#ifndef OSL_PIECE_H
+#define OSL_PIECE_H
 #include "osl/misc/loki.h"
 #include "osl/player.h"
 #include "osl/position.h"
@@ -239,7 +239,7 @@ namespace osl
   std::ostream& operator<<(std::ostream& os,const Piece piece);
 }
 
-#endif /* _PIECE_H */
+#endif /* OSL_PIECE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

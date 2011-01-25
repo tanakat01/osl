@@ -1,5 +1,5 @@
-#ifndef _MOVELOGPROB_H
-#define _MOVELOGPROB_H
+#ifndef OSL_MOVELOGPROB_H
+#define OSL_MOVELOGPROB_H
 
 #include "osl/move.h"
 #include <iosfwd>
@@ -57,7 +57,7 @@ namespace osl
 } // namespace ostream
 
 
-#endif /* _MOVELOGPROB_H */
+#endif /* OSL_MOVELOGPROB_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

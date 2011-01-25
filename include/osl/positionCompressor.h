@@ -1,7 +1,7 @@
 /* positionCompressor.h
  */
-#ifndef _POSITIONCOMPRESSOR_H
-#define _POSITIONCOMPRESSOR_H
+#ifndef OSL_POSITIONCOMPRESSOR_H
+#define OSL_POSITIONCOMPRESSOR_H
 
 #include "osl/position.h"
 #include "osl/misc/carray.h"
@@ -44,7 +44,7 @@ __attribute__ ((noinline))
 
 } // namespace osl
 
-#endif /* _POSITIONCOMPRESSOR_H */
+#endif /* OSL_POSITIONCOMPRESSOR_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

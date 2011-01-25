@@ -1,7 +1,7 @@
 /* ptypeTable.h
  */
-#ifndef _PTYPETABLE_H
-#define _PTYPETABLE_H
+#ifndef OSL_PTYPETABLE_H
+#define OSL_PTYPETABLE_H
 
 #include "osl/config.h"
 #include "osl/ptype.h"
@@ -172,7 +172,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _PTYPETABLE_H */
+#endif /* OSL_PTYPETABLE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

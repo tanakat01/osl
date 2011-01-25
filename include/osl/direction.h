@@ -1,5 +1,5 @@
-#ifndef _DIRECTION_H
-#define _DIRECTION_H
+#ifndef OSL_DIRECTION_H
+#define OSL_DIRECTION_H
 #include <cassert>
 #include <iosfwd>
 
@@ -96,7 +96,7 @@ namespace osl
   
   std::ostream& operator<<(std::ostream& os,const Direction d);
 }
-#endif /* _DIRECTION_H */
+#endif /* OSL_DIRECTION_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

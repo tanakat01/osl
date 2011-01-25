@@ -1,7 +1,7 @@
 /* ptypeTraits.h
  */
-#ifndef _PTYPETRAITS_H
-#define _PTYPETRAITS_H
+#ifndef OSL_PTYPETRAITS_H
+#define OSL_PTYPETRAITS_H
 
 #include "osl/misc/mask.h"
 #include "osl/misc/loki.h"
@@ -480,7 +480,7 @@ namespace osl
   
 } // namespace osl
 
-#endif /* _PTYPETRAITS_H */
+#endif /* OSL_PTYPETRAITS_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

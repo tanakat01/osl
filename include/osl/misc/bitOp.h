@@ -1,5 +1,5 @@
-#ifndef MISC_BITOP_H
-#define MISC_BITOP_H
+#ifndef OSL_MISC_BITOP_H
+#define OSL_MISC_BITOP_H
 
 #include "osl/config.h"
 #include <cassert>
