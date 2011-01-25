@@ -1,5 +1,5 @@
-#ifndef _PLAYER_H
-#define _PLAYER_H
+#ifndef OSL_PLAYER_H
+#define OSL_PLAYER_H
 #include <boost/static_assert.hpp>
 #include <cassert>
 #include <iosfwd>
@@ -64,7 +64,7 @@ namespace osl{
   
   std::ostream& operator<<(std::ostream& os,Player player);
 }
-#endif /* _PLAYER_H */
+#endif /* OSL_PLAYER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -1,7 +1,7 @@
 /* repetitionCounter.h
  */
-#ifndef _RepetitionCounter_H
-#define _RepetitionCounter_H
+#ifndef OSL_REPETITIONCOUNTER_H
+#define OSL_REPETITIONCOUNTER_H
 
 #include "osl/move.h"
 #include "osl/state/numEffectState.h"
@@ -102,7 +102,7 @@ namespace osl
 
 }
 
-#endif /* _RepetitionCounter_H */
+#endif /* OSL_REPETITIONCOUNTER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

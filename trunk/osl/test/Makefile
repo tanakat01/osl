@@ -92,7 +92,7 @@ SEARCH_OBJS = problems.o simpleHashRecord.t.o fixedEval.t.o \
 	shouldPromoteCut.t.o 
 CHECKMATE_OBJS = proofDisproof.t.o \
 	proofPieces.t.o \
-	pawnCheckmateMoves.t.o \
+	pawnCheckmateMoves.t.o king8Info.t.o \
 	dfpn.t.o dualDfpn.t.o oracleProver.t.o \
 	fixedDepthSearcher.t.o checkmateIfCapture.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \

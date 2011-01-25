@@ -1,5 +1,5 @@
-#ifndef _MASK_H
-#define _MASK_H
+#ifndef OSL_MISC_MASK_H
+#define OSL_MISC_MASK_H
 #include "osl/misc/bitOp.h"
 #include "osl/misc/cstdint.h"
 #include "osl/config.h"

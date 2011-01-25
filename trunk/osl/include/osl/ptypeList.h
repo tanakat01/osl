@@ -1,5 +1,5 @@
-#ifndef _PTYPE_LIST_H
-#define _PTYPE_LIST_H
+#ifndef OSL_PTYPE_LIST_H
+#define OSL_PTYPE_LIST_H
 
 #include "osl/ptype.h"
 #include "osl/ptypeTraits.h"
@@ -154,7 +154,7 @@ namespace osl
 
 };
 
-#endif /* _PTYPE_LIST_H */
+#endif /* OSL_PTYPE_LIST_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

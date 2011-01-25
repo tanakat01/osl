@@ -1,7 +1,7 @@
 /* fastCopier.h
  */
-#ifndef _FAST_COPIER_H
-#define _FAST_COPIER_H
+#ifndef OSL_FAST_COPIER_H
+#define OSL_FAST_COPIER_H
 namespace osl{
   namespace effect{
     class NumSimpleEffectTable;

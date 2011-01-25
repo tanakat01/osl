@@ -1,7 +1,7 @@
 /* immediateCheckmateTable.h
  */
-#ifndef _CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H
-#define _CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H
+#ifndef OSL_CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H
+#define OSL_CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H
 #include "osl/checkmate/king8Info.h"
 #include "osl/ptype.h"
 #include "osl/direction.h"
@@ -46,7 +46,7 @@ namespace osl
   }
 }
 
-#endif /* _CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H */
+#endif /* OSL_CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

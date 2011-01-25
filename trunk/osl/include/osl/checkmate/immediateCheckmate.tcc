@@ -1,7 +1,7 @@
 /* immediateCheckmate.tcc
  */
-#ifndef _CHECKMATE_IMMEDIATE_CHECKMATE_TCC
-#define _CHECKMATE_IMMEDIATE_CHECKMATE_TCC
+#ifndef OSL_CHECKMATE_IMMEDIATE_CHECKMATE_TCC
+#define OSL_CHECKMATE_IMMEDIATE_CHECKMATE_TCC
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/immediateCheckmateTable.h"
 #include "osl/move_classifier/kingOpenMove.h"
@@ -439,7 +439,7 @@ hasCheckmateMove(NumEffectState const& state,Move& bestMove)
   return hasCheckmateMove<P>(state, canMoveMask, target, bestMove);
 }
 
-#endif /* _CHECKMATE_IMMEDIATE_CHECKMATE_TCC */
+#endif /* OSL_CHECKMATE_IMMEDIATE_CHECKMATE_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
