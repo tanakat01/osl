@@ -62,6 +62,7 @@ void NewProgressTest::testConsistentUpdate()
 			   progress.progress16(WHITE).value());
       CPPUNIT_ASSERT_EQUAL(new_progress.progress(), 
 			   progress.progress());
+      CPPUNIT_ASSERT(new_progress == progress);
       CPPUNIT_ASSERT(new_progress.progress() <= progress.maxProgress());
       CPPUNIT_ASSERT(new_progress.progress16().isValid());
       CPPUNIT_ASSERT(progress.progress16().isValid());

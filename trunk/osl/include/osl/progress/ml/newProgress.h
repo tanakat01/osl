@@ -248,6 +248,11 @@ namespace osl
 	static bool setUp();
 	const NewProgressData rawData() const { return *this; }
       };
+      bool operator==(const NewProgressData& l, const NewProgressData& r);
+      inline bool operator==(const NewProgress& l, const NewProgress& r) 
+      {
+	return l.rawData() == r.rawData();
+      }
     }
   }
 }

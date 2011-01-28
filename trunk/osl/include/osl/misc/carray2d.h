@@ -89,6 +89,12 @@ namespace osl
     {
       return operator[](playerToIndex(p));
     }
+
+    bool operator==(const CArray2d& other) const
+    {
+      return std::equal(&elements[0][0], &elements[0][0]+size1()*size2(),
+			&other.elements[0][0]);
+    }
   };
   } // namespace osl
   using misc::CArray2d;
