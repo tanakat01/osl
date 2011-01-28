@@ -12,6 +12,12 @@
 #include <cstdio>
 
 extern "C" 
+void osl_init()
+{
+  osl::OslConfig::setUp();
+}
+
+extern "C" 
 int checkmate_attack(const char *state_str, int& limit, char *move)
 {
   osl::DualDfpn checkmate;

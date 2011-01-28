@@ -90,6 +90,9 @@ namespace osl
     static bool inUnitTestShort() { return in_unit_test == 1; }
     static bool inUnitTestLong() { return in_unit_test == 2; }
     static void setInUnitTest(int new_value) { in_unit_test = new_value; }
+
+    /** 標準の設定で評価関数等を初期化 */
+    static void setUp();
   private:
     static const std::string makeHome();
     static const std::string makeTest();
