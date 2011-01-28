@@ -4,6 +4,7 @@
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 #include "osl/misc/carray.h"
+#include "osl/misc/iconvConvert.h"
 #include <boost/foreach.hpp>
 #include <iostream>
 #include <string>
@@ -180,12 +181,12 @@ void osl::record::KanjiPrint::
 print(const osl::state::SimpleState& state, 
       const osl::Move *last_move) const
 {
-  os << K_WHITE_STAND << " ";
+  os << IconvConvert::eucToLang(K_WHITE_STAND) << " ";
   BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
     const int count = state.countPiecesOnStand(WHITE, ptype);
     if (count)
-      os << pieces->stand_kanji(newPtypeO(BLACK, ptype))
+      os << IconvConvert::eucToLang(pieces->stand_kanji(newPtypeO(BLACK, ptype)))
 	 << count << " ";
   }
   os << std::endl;  
@@ -193,7 +194,7 @@ print(const osl::state::SimpleState& state,
   os << " ";
   for(int x=9;x>0;x--)
   {
-    os << pieces->getSuji(x);
+    os << IconvConvert::eucToLang(pieces->getSuji(x));
   }
   os << std::endl;  
 
@@ -210,12 +211,14 @@ print(const osl::state::SimpleState& state,
     for(int x=9;x>0;x--)
     {
       const PtypeO ptypeo = state.getPieceOnBoard(Position(x,y)).ptypeO();
+      const std::string piece =
+	IconvConvert::eucToLang(pieces->kanji(ptypeo));
       if (last_move && 
           !last_move->isInvalid() && 
           last_move->to() == Position(x,y))
       {
         ChangeShellColor csc(os, last_move_color);
-        os << pieces->kanji(ptypeo);
+        os << piece;
       } // csc destroyed
       else if (isPiece(ptypeo)) {
         Player owner = getOwner(ptypeo);
@@ -225,15 +228,15 @@ print(const osl::state::SimpleState& state,
         else
           color = white_color;
         ChangeShellColor csc(os, color);
-        os << pieces->kanji(ptypeo);
+        os << piece;
       } // csc destroyed
       else
       { // empty space
-        os << pieces->kanji(ptypeo);
+        os << piece;
       }
     }
     os << '|';  
-    os << pieces->getDan(y);
+    os << IconvConvert::eucToLang(pieces->getDan(y));
     os << std::endl;
   }
 
@@ -245,12 +248,12 @@ print(const osl::state::SimpleState& state,
   os << "+" << std::endl;
 
   // 持ち駒の表示
-  os << K_BLACK_STAND << " ";
+  os << IconvConvert::eucToLang(K_BLACK_STAND) << " ";
   BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
     const int count = state.countPiecesOnStand(BLACK, ptype);
     if (count)
-      os << pieces->stand_kanji(newPtypeO(BLACK, ptype))
+      os << IconvConvert::eucToLang(pieces->stand_kanji(newPtypeO(BLACK, ptype)))
 	 << count << " ";
   }
   os << std::endl;  

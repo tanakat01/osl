@@ -5,7 +5,7 @@
 
 #include "osl/state/simpleState.h"
 #include "osl/misc/carray.h"
-#include "boost/shared_ptr.hpp"
+#include <boost/shared_ptr.hpp>
 #include <iosfwd>
 #include <string>
 
