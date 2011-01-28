@@ -4,6 +4,7 @@
 #define OSL_FACADE_H
 
 extern "C" {
+  extern void osl_init();
   // size of move must be at least 8
   extern int checkmate_attack(const char *state, int& limit, char *move);
   extern int checkmate_escape(const char *state, int limit);

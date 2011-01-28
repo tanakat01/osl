@@ -3,6 +3,8 @@
 #include "osl/oslConfig.h"
 #include "osl/config.h"
 #include "osl/misc/ncores.h"
+#include "osl/eval/ml/openMidEndingEval.h"
+#include "osl/progress/ml/newProgress.h"
 #include <map>
 #include <boost/filesystem/operations.hpp>
 #include <boost/static_assert.hpp>
@@ -393,6 +395,12 @@ size_t osl::OslConfig::residentMemoryUse()
 #endif  
 #endif
   return 0;
+}
+
+void osl::OslConfig::setUp()
+{
+  eval::ml::OpenMidEndingEval::setUp();
+  progress::ml::NewProgress::setUp();
 }
 
 /* ------------------------------------------------------------------------- */
