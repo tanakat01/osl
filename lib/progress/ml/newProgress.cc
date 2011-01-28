@@ -8,6 +8,22 @@
 #include <iostream>
 #include <fstream>
 
+bool osl::progress::ml::
+operator==(const NewProgressData& l, const NewProgressData& r)
+{
+  return l.progresses == r.progresses
+    && l.attack5x5_progresses == r.attack5x5_progresses
+    && l.stand_progresses == r.stand_progresses
+    && l.effect_progresses == r.effect_progresses
+    && l.defenses == r.defenses
+    && l.rook == r.rook && l.bishop == r.bishop && l.gold == r.gold
+    && l.silver == r.silver && l.promoted == r.promoted
+    && l.king_relative_attack == r.king_relative_attack
+    && l.king_relative_defense == r.king_relative_defense
+    && l.non_pawn_ptype_attacked_pair == r.non_pawn_ptype_attacked_pair
+    && l.non_pawn_ptype_attacked_pair_eval == r.non_pawn_ptype_attacked_pair_eval;
+}
+
 osl::misc::CArray<int, 81*15*10>
 osl::progress::ml::NewProgress::attack_relative;
 osl::misc::CArray<int, 81*15*10>
