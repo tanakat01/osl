@@ -22,7 +22,7 @@ void usage(const char *prog)
   exit(1);
 }
 
-void show(std::ostream& os, Position pos, PtypeO ptypeo)
+void show(std::ostream& os, Square pos, PtypeO ptypeo)
 {
   csaShow(os, pos);
   os << " ";
@@ -68,7 +68,7 @@ int main(int argc, char **argv)
     {
       size_t i1, i2;
       PiecePairRawTable::meltIndex(i, i1, i2);
-      Position pos1, pos2;
+      Square pos1, pos2;
       PtypeO ptypeo1, ptypeo2;
       PiecePairRawTable::meltIndex(i1, pos1, ptypeo1);
       PiecePairRawTable::meltIndex(i2, pos2, ptypeo2);

@@ -4,7 +4,7 @@
 #define _SEE_H
 
 #include "osl/state/numEffectState.h"
-#include "osl/container/ptypeOPositionVector.h"
+#include "osl/container/ptypeOSquareVector.h"
 namespace osl
 {
   namespace eval
@@ -19,26 +19,26 @@ namespace osl
       static int seeInteral(const NumEffectState& state, Move move,
 			    const PieceMask& my_pin, const PieceMask& op_pin);
       template <Player P>
-      static void findEffectPieces(const NumEffectState& state, Position effect_to,
+      static void findEffectPieces(const NumEffectState& state, Square effect_to,
 				   const PieceMask& my_pin, const PieceMask& op_pin,
-				   PtypeOPositionVector& my_pieces, PtypeOPositionVector& op_pieces);
+				   PtypeOSquareVector& my_pieces, PtypeOSquareVector& op_pieces);
       template <osl::Player P>
       static void findEffectPiecesAfterMove(const NumEffectState& state, Move move,
 					    const PieceMask& my_pin, const PieceMask& op_pin,
-					    PtypeOPositionVector& my_pieces, PtypeOPositionVector& op_pieces);
-      static void findAdditionalPieces(const NumEffectState& state, Player attack, Position target,
-				       Position direct_attack_from,
-				       PtypeOPositionVector& out);
+					    PtypeOSquareVector& my_pieces, PtypeOSquareVector& op_pieces);
+      static void findAdditionalPieces(const NumEffectState& state, Player attack, Square target,
+				       Square direct_attack_from,
+				       PtypeOSquareVector& out);
       /**
-       * PtypeOPositionVector をもとに取り返し値を計算する
+       * PtypeOSquareVector をもとに取り返し値を計算する
        * @param P alt(P) からの取り返し
        * @param target ここに関する取り返し
        * @param ptypeo target にあると想定される駒
        */
       template <Player P>
-      static int computeValue(Position target, PtypeO ptypeO, 
-			      const PtypeOPositionVector& my_pieces, 
-			      const PtypeOPositionVector& op_pieces);
+      static int computeValue(Square target, PtypeO ptypeO, 
+			      const PtypeOSquareVector& my_pieces, 
+			      const PtypeOSquareVector& op_pieces);
       struct StorePtypeO;
       struct FindEffectMore;
 

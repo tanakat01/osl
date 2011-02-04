@@ -45,7 +45,7 @@ public:
       last_move(last_move)
   {}
 
-  void operator()(Position p)
+  void operator()(Square p)
   {
     (*searcher).template defenseForDisproof<PlayerTraits<P>::opponent>
       (record, record_orig, pass_left, last_move);
@@ -74,7 +74,7 @@ public:
   {}
 
 	
-  void operator()(Position p)
+  void operator()(Square p)
   {
     (*searcher).template attackForDisproof<PlayerTraits<P>::opponent>
       (record, record_orig, pass_left, last_move);

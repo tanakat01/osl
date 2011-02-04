@@ -26,7 +26,7 @@ namespace osl
       int value, my_value;
       bool has_long, has_long_support;
 
-      Piece findThreat(Position to) const
+      Piece findThreat(Square to) const
       {
 	Piece attack = state.findCheapThreatNotBy(alt(P), to, state.pinOrOpen(alt(P))); // == pin
 	if (! attack.isEmpty())
@@ -45,7 +45,7 @@ namespace osl
 	return Piece::EMPTY();
       }
       template <bool IsSimple>
-      bool suitable(Position to) const
+      bool suitable(Square to) const
       {
 	const Piece attack = findThreat(to);
 	if (attack.isEmpty())
@@ -75,7 +75,7 @@ namespace osl
 	  && state.getPieceOf(num).owner() == P;
       }
     public:
-      EscapeFilter(const NumEffectState& s, OrigAction & action,Position pos, Ptype ptype)
+      EscapeFilter(const NumEffectState& s, OrigAction & action,Square pos, Ptype ptype)
 	: state(s), action(action),
 	  attack_pin(state.pin(alt(P))), defense_pin(state.pin(P)),
 	  removed(state.getPieceAt(pos)), 
@@ -92,33 +92,33 @@ namespace osl
 	my_value = eval::Ptype_Eval_Table.captureValue(newPtypeO(WHITE, removed.ptype()))
 	  - eval::Ptype_Eval_Table.value(PAWN);
       }
-      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player /* p */,Move m){
+      void simpleMove(Square from,Square to,Ptype ptype, bool isPromote,Player /* p */,Move m){
 	if (suitable<true>(to))
 	  action.simpleMove(from,to,ptype,isPromote,P,m);
       }
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player /* p */,Move m){
+      void unknownMove(Square from,Square to,Piece p1,Ptype ptype,bool isPromote,Player /* p */,Move m){
 	if (suitable<false>(to))
 	  action.unknownMove(from,to,p1,ptype,isPromote,P,m);
       }
-      void dropMove(Position to,Ptype ptype,Player /* p */,Move){
+      void dropMove(Square to,Ptype ptype,Player /* p */,Move){
 	assert(0);
       }
     
     };
       // old interfaces
-      void simpleMove(Position from,Position to,Ptype ptype, 
+      void simpleMove(Square from,Square to,Ptype ptype, 
 		      bool isPromote,Player p)
       {
 	simpleMove(from,to,ptype,isPromote,p,
 		   Move(from,to,ptype,PTYPE_EMPTY,isPromote,p));
       }
-      void unknownMove(Position from,Position to,Piece captured,
+      void unknownMove(Square from,Square to,Piece captured,
 		       Ptype ptype,bool isPromote,Player p)
       {
 	unknownMove(from,to,captured,ptype,isPromote,p,
 		    Move(from,to,ptype,captured.ptype(),isPromote,p));
       }
-      void dropMove(Position to,Ptype ptype,Player p)
+      void dropMove(Square to,Ptype ptype,Player p)
       {
 	dropMove(to,ptype,p,
 		 Move(to,ptype,p));

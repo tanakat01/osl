@@ -12,7 +12,7 @@ namespace osl
     {
     private:
       template <Direction DIR>
-      static bool findDirection(const SimpleState& state, Position target,
+      static bool findDirection(const SimpleState& state, Square target,
 				Player defense, const PieceMask& remove)
       {
 	const Offset diff = Board_Table.getOffset(defense, DIR);
@@ -32,7 +32,7 @@ namespace osl
     public:
       /** remove が全て動くと defenseの玉に攻め方の効きが発生するか。*/
       static bool find(const NumEffectState& state, Player defense, const PieceMask& remove);
-      static bool find(const NumEffectState& state, Player defense, Position target)
+      static bool find(const NumEffectState& state, Player defense, Square target)
       {
 	return find(state, defense, state.getEffect(target));
       }

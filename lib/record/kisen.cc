@@ -11,12 +11,12 @@ namespace osl
 {
 namespace record
 {
-  Position KisenUtils::convertPosition( int pos ){
+  Square KisenUtils::convertSquare( int pos ){
     assert(1<=pos && pos<=0x51);
     int y=((pos-1)/9)+1, x=((pos-1)%9)+1;
-    return Position(x,y);
+    return Square(x,y);
   }
-  int KisenUtils::convertPosition(Position pos)
+  int KisenUtils::convertSquare(Square pos)
   {
     return ((pos.y() - 1) * 9 + 1) + pos.x() - 1;
   }
@@ -25,20 +25,20 @@ namespace record
     Move move;
 
     if(1<=c1 && c1<=0x51){
-      Position from=convertPosition(c1),to;
+      Square from=convertSquare(c1),to;
       Piece fromPiece=state.getPieceOnBoard(from);
       if (! fromPiece.isPiece()) 
-	throw CsaIOError("Position error");
+	throw CsaIOError("Square error");
       assert(fromPiece.isPiece());
       assert(fromPiece.owner()==state.getTurn() ||
 	     (std::cerr << c1 << "," << from << "," << fromPiece << std::endl,0)
 	     );
       bool isPromote=false;
       if(1<=c0 && c0<=0x51){
-	to=convertPosition(c0);
+	to=convertSquare(c0);
       }
       else if(0x65<=c0 && c0<=0xb5){
-	to=convertPosition(c0-0x64);
+	to=convertSquare(c0-0x64);
 	isPromote=true;
       }
       else{
@@ -57,7 +57,7 @@ namespace record
     else{
       assert(0x65<=c1);
       assert(1<=c0&&c0<=0x51);
-      Position to=convertPosition(c0);
+      Square to=convertSquare(c0);
       Ptype ptype=PTYPE_EMPTY;
       int piece_on_stand = c1;
       const Ptype ptypes[]={ROOK,BISHOP,GOLD,SILVER,KNIGHT,LANCE,PAWN};
@@ -249,7 +249,7 @@ namespace record
 	c0 = 256 - c0;
       }
 
-      Position to(c0 % 10, c0 / 10);
+      Square to(c0 % 10, c0 / 10);
 
       if (c1 < 10)
       {
@@ -260,7 +260,7 @@ namespace record
       }
       else
       {
-	Position from(c1 % 10, c1 / 10);
+	Square from(c1 % 10, c1 / 10);
 	Ptype type = state.getPieceAt(from).ptype();
 	if (is_promote)
 	  type = promote(type);
@@ -302,8 +302,8 @@ OKisenStream::save(SimpleState state, const vector<Move> &moves)
     const Move move = moves[i];
     if (!move.isDrop())
     {
-      int from = KisenUtils::convertPosition(move.from());
-      int to = KisenUtils::convertPosition(move.to());
+      int from = KisenUtils::convertSquare(move.from());
+      int to = KisenUtils::convertSquare(move.to());
       if (move.isPromote())
       {
 	to += 100;
@@ -312,7 +312,7 @@ OKisenStream::save(SimpleState state, const vector<Move> &moves)
     }
     else
     {
-      int to = KisenUtils::convertPosition(move.to());
+      int to = KisenUtils::convertSquare(move.to());
       int count = 1;
       BOOST_FOREACH(Ptype ptype, PieceStand::order)
       {

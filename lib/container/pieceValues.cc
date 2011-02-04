@@ -33,7 +33,7 @@ PieceValues::showValues(std::ostream& os, const SimpleState& state) const
   for (int y=1;y<=9;y++) {
     os << y;  
     for (int x=9;x>0;x--) {
-      const Piece piece = state.getPieceOnBoard(Position(x,y));
+      const Piece piece = state.getPieceOnBoard(Square(x,y));
       os << std::setw(7);
       if (piece.isEmpty())
 	os << 0;

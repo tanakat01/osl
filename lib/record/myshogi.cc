@@ -59,7 +59,7 @@ myshogi::show(Ptype p)
 }
 
 std::string osl::record::
-myshogi::show(Position p)
+myshogi::show(Square p)
 {
   std::string ret = "xx";
   ret[0] = '0'+p.x();

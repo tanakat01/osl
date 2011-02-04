@@ -59,8 +59,8 @@ Pin::eval(const NumEffectState &state,
 	  PieceMask black_mask, PieceMask white_mask)
 {
   MultiInt value;
-  const Position black_king = state.getKingPosition<BLACK>();
-  const Position white_king = state.getKingPosition<WHITE>();
+  const Square black_king = state.getKingSquare<BLACK>();
+  const Square white_king = state.getKingSquare<WHITE>();
   while (black_mask.any())
   {
     const osl::Piece piece = state.getPieceOf(black_mask.takeOneBit());
@@ -116,7 +116,7 @@ osl::MultiInt osl::eval::ml::
 PinPtypeAll::evalOne(const NumEffectState &state)
 {
   MultiInt result;
-  const Position king = state.getKingPosition<Defense>();
+  const Square king = state.getKingSquare<Defense>();
   osl::container::PieceMask pin_mask = state.pin(Defense);
   while (pin_mask.any())
   {

@@ -37,7 +37,7 @@ public:
     : searcher(searcher), record_orig(record_orig), pass_left(pass_left)
   {}
 
-  void operator()(Position p)
+  void operator()(Square p)
   {
     const Player O = PlayerTraits<P>::opponent;
     result = (*searcher).template defense<O>(record_orig, pass_left);
@@ -61,7 +61,7 @@ public:
     : searcher(searcher), record_orig(record_orig), pass_left(pass_left)
   {}
 
-  void operator()(Position p)
+  void operator()(Square p)
   {
     const Player O = PlayerTraits<P>::opponent;
     result = (*searcher).template attack<O>(record_orig, pass_left);

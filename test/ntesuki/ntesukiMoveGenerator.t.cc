@@ -45,7 +45,7 @@ testGetAttackMoves()
     NumEffectState nState(state);
   
     NtesukiMoveList moves;
-    osl::Position lastTo = Position::STAND();
+    osl::Square lastTo = Square::STAND();
     
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT_EQUAL(size_t(85), moves.size());
@@ -68,7 +68,7 @@ testGetAttackMoves()
     NtesukiMoveGenerator gam(OslConfig::verbose());
     
     NtesukiMoveList moves;
-    osl::Position lastTo = Position::STAND();
+    osl::Square lastTo = Square::STAND();
     
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)91, moves.size());
@@ -91,7 +91,7 @@ testGetAttackMoves()
     NtesukiMoveGenerator gam(OslConfig::verbose());
     
     NtesukiMoveList moves;
-    osl::Position lastTo = Position::STAND();
+    osl::Square lastTo = Square::STAND();
     
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size());

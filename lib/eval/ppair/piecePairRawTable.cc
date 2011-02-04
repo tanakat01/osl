@@ -48,9 +48,9 @@ PiecePairRawTable::writeInBinaryFile(const char *filename) const
   std::ofstream os(filename);
   osl::stl::vector<signed char> buffer(82*PTYPEO_SIZE*82*PTYPEO_SIZE);
   for(int i=0;i<82;i++){
-    Position pos0=PositionCompressor::melt(i);
+    Square pos0=SquareCompressor::melt(i);
     for(int j=0;j<82;j++){
-      Position pos1=PositionCompressor::melt(j);
+      Square pos1=SquareCompressor::melt(j);
       for(int k=0;k<PTYPEO_SIZE;k++)
 	for(int l=0;l<PTYPEO_SIZE;l++){
 	  int index0=PiecePairIndex::indexOf(pos0,static_cast<PtypeO>(k+PTYPEO_MIN));
@@ -87,9 +87,9 @@ loadFromBinaryFile(const char *filename) const
   osl::stl::vector<signed char> buffer(82*PTYPEO_SIZE*82*PTYPEO_SIZE);
   is.read(reinterpret_cast<char*>(&*buffer.begin()), buffer.size());
   for(int i=0;i<82;i++){
-    Position pos0=PositionCompressor::melt(i);
+    Square pos0=SquareCompressor::melt(i);
     for(int j=0;j<82;j++){
-      Position pos1=PositionCompressor::melt(j);
+      Square pos1=SquareCompressor::melt(j);
       for(int k=0;k<PTYPEO_SIZE;k++)
        for(int l=0;l<PTYPEO_SIZE;l++){
          int index0=PiecePairIndex::indexOf(pos0,static_cast<PtypeO>(k+PTYPEO_MIN));

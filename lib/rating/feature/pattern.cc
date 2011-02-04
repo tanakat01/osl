@@ -36,10 +36,10 @@ PatternLong::PatternLong(Direction d, Ptype s, LongTarget t)
   assert(unpromote(s) == LANCE || unpromote(s) == BISHOP || unpromote(s) == ROOK);
 }
 
-const osl::rating::PiecePosition osl::rating::
-PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Offset diff) 
+const osl::rating::PieceSquare osl::rating::
+PatternLong::nextPieceOrEnd(const SimpleState& state, Square start, Offset diff) 
 {
-  Position cur = start;
+  Square cur = start;
   assert(cur.isOnBoard());
   assert(! diff.zero());
   cur += diff;
@@ -55,17 +55,17 @@ PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Offset dif
   return std::make_pair(state.getPieceOnBoard(cur), cur); // EMPTY
 }
 
-const osl::rating::PiecePosition osl::rating::
-PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction) 
+const osl::rating::PieceSquare osl::rating::
+PatternLong::nextPieceOrEnd(const SimpleState& state, Square start, Player player, Direction direction) 
 {
   const Offset diff = Board_Table.getOffset(player, direction);
   return nextPieceOrEnd(state, start, diff);
 }
 
-const osl::rating::PiecePosition osl::rating::
+const osl::rating::PieceSquare osl::rating::
 PatternLong::find(const NumEffectState& state, Move move, Direction direction) 
 {
-  PiecePosition p = nextPieceOrEnd(state, move.to(), move.player(), direction);
+  PieceSquare p = nextPieceOrEnd(state, move.to(), move.player(), direction);
   if (p.second == move.from())
     p = nextPieceOrEnd(state, p.second, move.player(), direction);
   return p;
@@ -101,7 +101,7 @@ PatternBlock::PatternBlock(Ptype s, Ptype a, LongTarget t)
 {
 }
 
-const osl::rating::PiecePosition osl::rating::
+const osl::rating::PieceSquare osl::rating::
 PatternBlock::find(const NumEffectState& state, Move move, Ptype ap) 
 {
   Piece attack;
@@ -124,7 +124,7 @@ PatternBlock::find(const NumEffectState& state, Move move, Ptype ap)
 	(state, move.to(), 
 	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
   }
-  return std::make_pair(Piece::EDGE(), Position::STAND());
+  return std::make_pair(Piece::EDGE(), Square::STAND());
 }
 
 /* ------------------------------------------------------------------------- */

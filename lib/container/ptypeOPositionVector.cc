@@ -1,13 +1,13 @@
-#include "osl/container/ptypeOPositionVector.h"
+#include "osl/container/ptypeOSquareVector.h"
 #include "osl/eval/pieceEval.h"
 #include <algorithm>
 
 namespace osl
 {
-  struct PtypeOPositionLessThan
+  struct PtypeOSquareLessThan
   {
-    bool operator()(const std::pair<PtypeO,Position>& l,
-		    const std::pair<PtypeO,Position>& r)
+    bool operator()(const std::pair<PtypeO,Square>& l,
+		    const std::pair<PtypeO,Square>& r)
     {
       const int vall = abs(eval::Ptype_Eval_Table.captureValue(l.first));
       const int valr = abs(eval::Ptype_Eval_Table.captureValue(r.first));
@@ -17,9 +17,9 @@ namespace osl
     }
   };
 
-  void container::PtypeOPositionVector::sort()
+  void container::PtypeOSquareVector::sort()
   {
-    std::sort(begin(),end(),PtypeOPositionLessThan());
+    std::sort(begin(),end(),PtypeOSquareLessThan());
   }
 
 }

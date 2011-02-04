@@ -255,7 +255,7 @@ namespace osl
       int proof = 0;
       if (move.capturePtype() == PTYPE_EMPTY)
       {
-	const Position from=move.from(), to=move.to();
+	const Square from=move.from(), to=move.to();
 	const int a = (state.countEffect(attacker,to) 
 		       + (from.isPieceStand() ? 1 : 0));
 	int d = state.countEffect(alt(attacker),to);
@@ -1101,7 +1101,7 @@ struct osl::checkmate::Dfpn::CallAttack
   CallAttack(Dfpn *s) : search(s)
   {
   }
-  void operator()(Position) const 
+  void operator()(Square) const 
   {
     search->attack<P>();
   }
@@ -1114,7 +1114,7 @@ struct osl::checkmate::Dfpn::CallDefense
   CallDefense(Dfpn *s) : search(s)
   {
   }
-  void operator()(Position) const 
+  void operator()(Square) const 
   {
     search->defense<P>();
   }
@@ -1301,7 +1301,7 @@ Dfpn::hasEscapeMove(const NumEffectState& state,
 		    size_t limit, Move last_move)
 {
   assert(table);
-  if (! state.hasEffectBy(alt(state.getTurn()), state.getKingPosition(state.getTurn())))
+  if (! state.hasEffectBy(alt(state.getTurn()), state.getKingSquare(state.getTurn())))
     return ProofDisproof::NoCheckmate();
   if (! table)
     return ProofDisproof();
@@ -1420,7 +1420,7 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves, bool &ha
   {
     if(move.hasIgnoredUnpromote<P>()){
       if(Ptype_Table.getEffect(unpromote(move.ptypeO()),move.to(),
-			       state.getKingPosition(alt(P))).hasEffect()
+			       state.getKingSquare(alt(P))).hasEffect()
 	 || (state.pinOrOpen(alt(P)).test
 	     (state.getPieceAt(move.from()).number())))
 	moves.push_back(move.unpromote());
@@ -1525,7 +1525,7 @@ Dfpn::attack()
 #ifdef CHECKMATE_A3_GOLD
       || (record.proof_disproof == ProofDisproof(1,1) && tree->state.hasPieceOnStand<GOLD>(P)
 	  && (tree->king(alt(P)).position().x() <= 3 || tree->king(alt(P)).position().x() >= 7
-	      || tree->king(alt(P)).position().template positionForBlack<P>().y() <= 3))
+	      || tree->king(alt(P)).position().template squareForBlack<P>().y() <= 3))
 #endif
     )
   {
@@ -1833,12 +1833,12 @@ Dfpn::attack()
 template <osl::Player P> 
 void osl::checkmate::
 Dfpn::generateEscape(const NumEffectState& state, bool need_full_width, 
-		     Position last_to, DfpnMoveVector& moves)
+		     Square last_to, DfpnMoveVector& moves)
 {
   assert(moves.empty());
   const Player AltP=PlayerTraits<P>::opponent;
 #ifdef GRAND_PARENT_DELAY
-  const bool delay_node = last_to != Position() 
+  const bool delay_node = last_to != Square() 
       && state.hasEffectBy(alt(P), last_to)
       && (state.hasEffectNotBy(alt(P), state.getKingPiece(alt(P)), last_to)
 	  || ! state.hasEffectBy(P, last_to));
@@ -1956,10 +1956,10 @@ Dfpn::defense()
   if (record.proof_disproof.isFinal())
     return;
   const bool grand_parent_simulation = grandParentSimulationSuitable();
-  if (record.last_to == Position())
+  if (record.last_to == Square())
     record.last_to = grand_parent_simulation ? node.moved.to() : tree->king(alt(P)).position();
-  const Position grand_parent_delay_last_to
-    = (record.last_to != tree->king(alt(P)).position()) ? record.last_to : Position();
+  const Square grand_parent_delay_last_to
+    = (record.last_to != tree->king(alt(P)).position()) ? record.last_to : Square();
 
   generateEscape<P>(tree->state, record.need_full_width, grand_parent_delay_last_to, node.moves);
   if (node.moves.empty() && ! record.need_full_width) {
@@ -2357,8 +2357,8 @@ Dfpn::analyze(const PathEncoding& path_src,
 	generateCheck<WHITE>(state, moves, has_pawn_checkmate);
     }    
     else {
-      const Position grand_parent_delay_last_to
-	= (record.last_to != state.getKingPosition(state.getTurn())) ? record.last_to : Position();
+      const Square grand_parent_delay_last_to
+	= (record.last_to != state.getKingSquare(state.getTurn())) ? record.last_to : Square();
       if (state.getTurn() == BLACK)
 	generateEscape<WHITE>(state, true, grand_parent_delay_last_to, moves);
       else
@@ -2391,7 +2391,7 @@ struct osl::checkmate::Dfpn::CallProofOracleAttack
   CallProofOracleAttack(Dfpn *s, const ProofOracle& o) : search(s), oracle(o)
   {
   }
-  void operator()(Position) const 
+  void operator()(Square) const 
   {
     search->proofOracleAttack<P,UseTable>(oracle);
   }
@@ -2405,7 +2405,7 @@ struct osl::checkmate::Dfpn::CallProofOracleDefense
   CallProofOracleDefense(Dfpn *s, const ProofOracle& o) : search(s), oracle(o)
   {
   }
-  void operator()(Position) const 
+  void operator()(Square) const 
   {
     search->proofOracleDefense<P,UseTable>(oracle);
   }
@@ -2566,10 +2566,10 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
     return;
   // move generation
   const bool grand_parent_simulation = grandParentSimulationSuitable();
-  if (record.last_to == Position())
+  if (record.last_to == Square())
     record.last_to = grand_parent_simulation ? node.moved.to() : tree->king(alt(P)).position();
-  const Position grand_parent_delay_last_to
-    = (record.last_to != tree->king(alt(P)).position()) ? record.last_to : Position();
+  const Square grand_parent_delay_last_to
+    = (record.last_to != tree->king(alt(P)).position()) ? record.last_to : Square();
   generateEscape<P>(tree->state, true, grand_parent_delay_last_to, node.moves);
   if (node.moves.empty()) {
     record.setProofPieces(ProofPieces::leaf(tree->state, P, record.stands[P]));
@@ -2649,7 +2649,7 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 	break;
       continue;
     }
-    const Position next_to = node.moves[next_i].to();
+    const Square next_to = node.moves[next_i].to();
     if (sum_proof && tree->state.hasEffectBy(P, next_to)
 	&& (! tree->state.hasEffectBy(alt(P), next_to)
 	    || (tree->state.countEffect(alt(P), next_to) == 1
@@ -2707,7 +2707,7 @@ Dfpn::blockingSimulation(int oracle_i, const ProofOracle& oracle)
   Node& node = tree->node[tree->depth];
   Node& next = tree->node[tree->depth+1];
   const Move oracle_move = node.moves[oracle_i];
-  const Position to = oracle_move.to();
+  const Square to = oracle_move.to();
   assert((node.record.solved & (1ull << oracle_i))
 	 || node.children[oracle_i].proof_disproof.isCheckmateSuccess());
   for (size_t i=0; i<node.moves.size(); ++i) {

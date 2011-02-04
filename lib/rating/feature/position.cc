@@ -30,13 +30,13 @@ RelativeKingY::name(int y, int old_y, bool /*attack*/, Ptype ptype)
   return os.str();
 }
 
-const std::string osl::rating::PositionX::name(int x) 
+const std::string osl::rating::SquareX::name(int x) 
 {
   std::ostringstream os;
   os << "PX" << x << "-";
   return os.str();
 }
-const std::string osl::rating::PositionY::name(int y) 
+const std::string osl::rating::SquareY::name(int y) 
 {
   std::ostringstream os;
   os << "PY" << y << "-";

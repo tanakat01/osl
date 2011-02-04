@@ -8,18 +8,18 @@
 #include <sstream>
 
 int osl::record::
-OPiece::position2Bits(const Position& pos)
+OPiece::position2Bits(const Square& pos)
 {
   return pos.isPieceStand() ? 0 : pos.x() << 4 | pos.y(); // 8 bits
 }
 
-osl::Position osl::record::
-OPiece::bits2Position(const int bit_position)
+osl::Square osl::record::
+OPiece::bits2Square(const int bit_position)
 {
   if ((bit_position & 0xff) == 0)
-    return Position::STAND();
+    return Square::STAND();
   else
-    return Position((bit_position >> 4) & 0xf, bit_position & 0xf);
+    return Square((bit_position >> 4) & 0xf, bit_position & 0xf);
 }
 
 namespace osl
@@ -32,11 +32,11 @@ namespace osl
       bool operator()(const OPiece& l, const OPiece& r)
       {
 	// need to special case pieces on stand
-	if (l.getPosition() == Position::STAND() || r.getPosition() == Position::STAND())
+	if (l.getSquare() == Square::STAND() || r.getSquare() == Square::STAND())
 	  {
-	    if (l.getPosition() == Position::STAND() && r.getPosition() != Position::STAND())
+	    if (l.getSquare() == Square::STAND() && r.getSquare() != Square::STAND())
 	      return true;
-	    else if (l.getPosition() != Position::STAND() && r.getPosition() == Position::STAND())
+	    else if (l.getSquare() != Square::STAND() && r.getSquare() == Square::STAND())
 	      return false;
 	    else
 	      {
@@ -47,13 +47,13 @@ namespace osl
 	  }
 	else
 	  {
-	    if (l.getPosition().x() < r.getPosition().x())
+	    if (l.getSquare().x() < r.getSquare().x())
 	      return true;
-	    else if (l.getPosition().x() > r.getPosition().x())
+	    else if (l.getSquare().x() > r.getSquare().x())
 	      return false;
 	    else
 	      {
-		if (l.getPosition().y() <= r.getPosition().y())
+		if (l.getSquare().y() <= r.getSquare().y())
 		  return true;
 		else
 		  return false;
@@ -85,7 +85,7 @@ CompactBoard::getState() const
   state.init();
 
   BOOST_FOREACH(const OPiece& p, pieces) {
-    state.setPiece(p.getOwner(), p.getPosition(), p.getPtype());
+    state.setPiece(p.getOwner(), p.getSquare(), p.getPtype());
   }
   state.setTurn(turn);
   state.initPawnMask();

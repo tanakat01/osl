@@ -2,7 +2,7 @@
 #define OSL_MOVE_H
 #include "osl/player.h"
 #include "osl/ptype.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/piece.h"
 #include <iosfwd>
 
@@ -67,7 +67,7 @@ namespace osl
      */
     static const unsigned int MaxUniqMoves=600;
   private:
-    void init(Position from, Position to, Ptype ptype,
+    void init(Square from, Square to, Ptype ptype,
 	      Ptype capture_ptype, bool is_promote, Player player)
     {
       move =  (to.uintValue()
@@ -94,7 +94,7 @@ namespace osl
     /**
      * 移動
      */
-    Move(Position from, Position to, Ptype ptype,
+    Move(Square from, Square to, Ptype ptype,
 	 Ptype capture_ptype, bool is_promote, Player player)
     {
       move_assert(from.isValid());
@@ -108,26 +108,26 @@ namespace osl
     /**
      * drop
      */
-    Move(Position to, Ptype ptype, Player player)
+    Move(Square to, Ptype ptype, Player player)
     {
       move_assert(to.isOnBoard());
       move_assert(isValid(ptype));
       move_assert(isValid(player));
-      init(Position::STAND(), to, ptype, PTYPE_EMPTY, false, player);
+      init(Square::STAND(), to, ptype, PTYPE_EMPTY, false, player);
       move_assert(isValid());
     }
 
-    const Position from() const 
+    const Square from() const 
     {
       assert(! isInvalid());
       move_assert(isValidOrPass());
-      const Position result = Position::makeDirect((move>>8) & 0xff);
+      const Square result = Square::makeDirect((move>>8) & 0xff);
       return result;
     }
-    const Position to() const {
+    const Square to() const {
       assert(! isInvalid());
       move_assert(isValidOrPass());
-      const Position result = Position::makeDirect(move & 0xff);
+      const Square result = Square::makeDirect(move & 0xff);
       return result;
     }
     /** fromとtoをまとめて同一性の判定など */
@@ -194,7 +194,7 @@ namespace osl
     }
     bool isValidOrPass() const { return isPass() || isValid(); }
 
-    Move newFrom(Position new_from) const
+    Move newFrom(Square new_from) const
     {
       assert(isNormal());
       int result = static_cast<int>(intValue());
@@ -202,7 +202,7 @@ namespace osl
       result += (new_from.uintValue()<<8);
       return makeDirect(result);
     }
-    Move newAddFrom(Position new_from) const
+    Move newAddFrom(Square new_from) const
     {
       assert(isNormal());
       assert(from().uintValue()==0);
@@ -254,7 +254,7 @@ namespace osl
      * つくってあったmoveの雛形のpositionをsetする．
      * mのtoは0
      */
-    inline Move newAddTo(Position pos) const{
+    inline Move newAddTo(Square pos) const{
       assert((intValue()&0xff)==0);
       return Move::makeDirect(intValue()+pos.uintValue());
     }
@@ -267,7 +267,7 @@ namespace osl
 			      + (static_cast<unsigned int>(newPtype)<<24));
     }
     template<Player P>
-    static bool ignoreUnpromote(Ptype ptype,Position from,Position to){
+    static bool ignoreUnpromote(Ptype ptype,Square from,Square to){
       switch(ptype){
       case PAWN: 
 	return to.canPromote<P>();

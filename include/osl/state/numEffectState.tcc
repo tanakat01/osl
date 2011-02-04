@@ -9,7 +9,7 @@
 
 template <osl::Player P>
 bool osl::NumEffectState::
-hasEffectByWithRemove(Position target,Position removed) const
+hasEffectByWithRemove(Square target,Square removed) const
 {
   const Piece piece = getPieceAt(removed);
   if (! piece.isPiece()) 

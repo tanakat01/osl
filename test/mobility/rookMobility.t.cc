@@ -44,7 +44,7 @@ void RookMobilityTest::testVertical()
 		).getInitialState();
     NumEffectState state(sState);
     // 83 飛車 
-    Piece p=state.getPieceAt(Position(8,3));
+    Piece p=state.getPieceAt(Square(8,3));
     CPPUNIT_ASSERT_EQUAL(6,RookMobility::countVerticalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(3,RookMobility::countVerticalSafe(BLACK,state,p));
     int countAll=0,countSafe=0;
@@ -71,7 +71,7 @@ void RookMobilityTest::testVertical()
 		).getInitialState();
     NumEffectState state(sState);
     // 81 飛車 
-    Piece p=state.getPieceAt(Position(8,1));
+    Piece p=state.getPieceAt(Square(8,1));
     CPPUNIT_ASSERT_EQUAL(1,RookMobility::countVerticalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(1,RookMobility::countVerticalSafe(BLACK,state,p));
     int countAll=0,countSafe=0;
@@ -102,7 +102,7 @@ void RookMobilityTest::testHorizontal()
 		).getInitialState();
     NumEffectState state(sState);
     // 83 飛車 
-    Piece p=state.getPieceAt(Position(8,3));
+    Piece p=state.getPieceAt(Square(8,3));
     CPPUNIT_ASSERT_EQUAL(3,RookMobility::countHorizontalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(2,RookMobility::countHorizontalSafe(BLACK,state,p));
     int countAll=0,countSafe=0;
@@ -129,7 +129,7 @@ void RookMobilityTest::testHorizontal()
 		).getInitialState();
     NumEffectState state(sState);
     // 92 飛車 
-    Piece p=state.getPieceAt(Position(9,2));
+    Piece p=state.getPieceAt(Square(9,2));
     CPPUNIT_ASSERT_EQUAL(5,RookMobility::countHorizontalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(4,RookMobility::countHorizontalSafe(BLACK,state,p));
     int countAll=0,countSafe=0;
@@ -144,4 +144,5 @@ void RookMobilityTest::testHorizontal()
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

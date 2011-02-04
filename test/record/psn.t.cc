@@ -24,7 +24,7 @@ using namespace osl::record;
 void PsnTest::testMove()
 {
   SimpleState state(HIRATE);
-  const Move m76fu = Move(Position(7,7), Position(7,6), PAWN, 
+  const Move m76fu = Move(Square(7,7), Square(7,6), PAWN, 
 			     PTYPE_EMPTY, false, BLACK);
   const std::string psn76fu = "7g7f";
   const Move m76fu2 = psn::strToMove(psn76fu, state);
@@ -36,22 +36,22 @@ void PsnTest::testMove()
 
 void PsnTest::testShowXP()
 {
-  const Move m11kakunari = Move(Position(7,7), Position(1,1), PBISHOP, 
+  const Move m11kakunari = Move(Square(7,7), Square(1,1), PBISHOP, 
 				LANCE, true, BLACK);
   const std::string psn11kakunari = "7gx1a+";
   CPPUNIT_ASSERT_EQUAL(psn11kakunari, psn::showXP(m11kakunari));
 
-  const Move m11kakunarazu = Move(Position(7,7), Position(1,1), BISHOP, 
+  const Move m11kakunarazu = Move(Square(7,7), Square(1,1), BISHOP, 
 				LANCE, false, BLACK);
   const std::string psn11kakunarazu = "7gx1a=";
   CPPUNIT_ASSERT_EQUAL(psn11kakunarazu, psn::showXP(m11kakunarazu));
 
-  const Move m11kin = Move(Position(2,2), Position(1,1), GOLD, 
+  const Move m11kin = Move(Square(2,2), Square(1,1), GOLD, 
 			   LANCE, false, BLACK);
   const std::string psn11kin = "2bx1a";
   CPPUNIT_ASSERT_EQUAL(psn11kin, psn::showXP(m11kin));
 
-  const Move m11ou = Move(Position(2,2), Position(1,1), KING, 
+  const Move m11ou = Move(Square(2,2), Square(1,1), KING, 
 			   LANCE, false, BLACK);
   const std::string psn11ou = "2bx1a";
   CPPUNIT_ASSERT_EQUAL(psn11ou, psn::showXP(m11ou));

@@ -40,7 +40,7 @@ void EndgameDefenseKingTest::testSymmetry()
 {
   for (int king_x=1; king_x <= 9; ++king_x) {
     for (int king_y=1; king_y <= 9; ++king_y) {
-      const Position bkp(king_x, king_y);
+      const Square bkp(king_x, king_y);
       const Piece king_b = Piece::makeKing(BLACK, bkp);
       const Piece king_w = Piece::makeKing(WHITE, bkp.rotate180());
 
@@ -49,8 +49,8 @@ void EndgameDefenseKingTest::testSymmetry()
 	const PtypeO ptypeo_w = newPtypeO(WHITE, static_cast<Ptype>(ptype));
 	for (int x=1; x <= 9; ++x) {
 	  for (int y=1; y <= 9; ++y) {
-	    const Position position_b(x,y);
-	    const Position position_w = position_b.rotate180();
+	    const Square position_b(x,y);
+	    const Square position_w = position_b.rotate180();
 
 	    if (king_b.position() == position_b)
 	      continue;
@@ -73,12 +73,12 @@ void EndgameDefenseKingTest::testSymmetry()
 
 void EndgameDefenseKingTest::testPawnLance()
 {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
 
-  const Position p58(5,8);
-  const Position p52(5,2);
+  const Square p58(5,8);
+  const Square p52(5,2);
   // 1つしか動けない香は歩と同じ点数
   CPPUNIT_ASSERT_EQUAL(DefenseKing::valueOf(black_king, newPtypeO(WHITE,PAWN), 
 					   p58),
@@ -110,8 +110,8 @@ void EndgameDefenseKingTest::testPawnLance()
 
 void EndgameDefenseKingTest::testKing()
 {
-  const Position p11(1,1);
-  const Position p19(1,9);
+  const Square p11(1,1);
+  const Square p19(1,9);
   const Piece black_king11 = Piece::makeKing(BLACK, p11);
   const Piece black_king19 = Piece::makeKing(BLACK, p19);
   CPPUNIT_ASSERT(EvalTraits<BLACK>::betterThan
@@ -127,12 +127,12 @@ void EndgameDefenseKingTest::testKing()
 
 void EndgameDefenseKingTest::directionTest(Ptype ptype, bool up_is_better)
 {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
 
-  const Position up(4,4);
-  const Position down(4,6);
+  const Square up(4,4);
+  const Square down(4,6);
 
   const int black_defense_front 
     = DefenseKing::valueOf(black_king, newPtypeO(BLACK,ptype), up);
@@ -162,18 +162,18 @@ void EndgameDefenseKingTest::directionTest(Ptype ptype, bool up_is_better)
   
 
 void EndgameDefenseKingTest::testStand() {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
 
   const int black_defense
     = DefenseKing::valueOf(black_king, newPtypeO(BLACK,GOLD), 
-			   Position::STAND());
+			   Square::STAND());
   CPPUNIT_ASSERT_EQUAL(Ptype_Eval_Table.value(GOLD), black_defense);
 
   const int white_defense
     = DefenseKing::valueOf(white_king, newPtypeO(WHITE,GOLD), 
-			   Position::STAND());
+			   Square::STAND());
   CPPUNIT_ASSERT_EQUAL(-Ptype_Eval_Table.value(GOLD), white_defense);
 }
 

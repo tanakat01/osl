@@ -5,7 +5,7 @@
 
 #include "osl/ptype.h"
 #include "osl/player.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/direction.h"
 #include "osl/piece.h"
 #include "osl/effect_util/effectUtil.h"
@@ -23,17 +23,17 @@ namespace osl
     struct PawnDropCheckmate
     {
       /**
-       * kingPosition に居る alt(P)の玉が dir 方向に逃げられるか.
+       * kingSquare に居る alt(P)の玉が dir 方向に逃げられるか.
        */
       template <class State>
-      static bool canEscape(const State& state, Position kingPosition, 
-			    Direction dir, Position dropAt);
+      static bool canEscape(const State& state, Square kingSquare, 
+			    Direction dir, Square dropAt);
       /** 王が前以外に移動可能か */
       template <class State>
       static bool escape7(const State& state, 
-			  Position kingPosition, Position to);
+			  Square kingSquare, Square to);
       static bool isMember(const NumEffectState& state, 
-			   Ptype ptype,Position from,Position to)
+			   Ptype ptype,Square from,Square to)
       {
 	// 打歩
 	if (! from.isPieceStand())
@@ -42,7 +42,7 @@ namespace osl
 	  return false;
 	const Player Opponent = PlayerTraits<P>::opponent;
 	const Piece king = state.template getKingPiece<Opponent>();
-	const Position king_position = king.position();
+	const Square king_position = king.position();
 	// DirectionPlayerTraits?
 	// 玉頭
         if (king_position != (to + DirectionPlayerTraits<U,P>::offset()))
@@ -67,12 +67,12 @@ namespace osl
 template <osl::Player P>
 template <class State>
 bool osl::move_classifier::PawnDropCheckmate<P>::
-canEscape(const State& state, Position kingPosition, 
-	  Direction dir, Position dropAt) 
+canEscape(const State& state, Square kingSquare, 
+	  Direction dir, Square dropAt) 
 {
   const Player Opponent = PlayerTraits<P>::opponent;
-  const Position target 
-    = kingPosition + Board_Table.getOffset(Opponent, dir);
+  const Square target 
+    = kingSquare + Board_Table.getOffset(Opponent, dir);
   const Piece p = state.getPieceAt(target);
   if (p.isOnBoardByOwner<Opponent>())
     return false;		// 自分の駒がいたら移動不能
@@ -92,7 +92,7 @@ canEscape(const State& state, Position kingPosition,
     = Board_Table.getShortOffsetNotKnight(Offset32(target,dropAt));
   if (shortOffset.zero())
     return false;
-  const Position attackFrom = attacker.position();
+  const Square attackFrom = attacker.position();
   return shortOffset
     == Board_Table.getShortOffsetNotKnight(Offset32(dropAt,attackFrom));
 }
@@ -100,7 +100,7 @@ canEscape(const State& state, Position kingPosition,
 template <osl::Player P>
 template <class State>
 bool osl::move_classifier::PawnDropCheckmate<P>::
-escape7(const State& state, Position king_position, Position to)
+escape7(const State& state, Square king_position, Square to)
 {
   // U は歩
   if (canEscape(state, king_position, UL, to))

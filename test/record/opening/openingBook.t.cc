@@ -98,7 +98,7 @@ void OpeningBookTest::testCompactBoard()
       {
 	osl::Piece piece = state.getPieceOf(p_index);
 	osl::record::OPiece opiece(piece);
-	CPPUNIT_ASSERT_EQUAL(piece.position(), opiece.getPosition());
+	CPPUNIT_ASSERT_EQUAL(piece.position(), opiece.getSquare());
 	CPPUNIT_ASSERT_EQUAL(piece.ptype(), opiece.getPtype());
 	CPPUNIT_ASSERT_EQUAL(piece.owner(), opiece.getOwner());
       }

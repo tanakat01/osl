@@ -19,7 +19,7 @@ namespace osl
     struct ShouldPromoteCut
     {
       template <Player P>
-      static bool canIgnore(Ptype ptype, Position from, Position to)
+      static bool canIgnore(Ptype ptype, Square from, Square to)
       {
 	assert(! from.isPieceStand());
 	return (ptype==LANCE && (P==BLACK ? to.y()==2 : to.y()==8)) ||

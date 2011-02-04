@@ -10,7 +10,7 @@
 
 template<osl::effect::NumBitmapEffect::Op OP,bool UC>
 void  osl::effect::
-NumSimpleEffectTable::doEffect(const SimpleState& state,PtypeO ptypeo,Position pos,int num)
+NumSimpleEffectTable::doEffect(const SimpleState& state,PtypeO ptypeo,Square pos,int num)
 {
   switch(ptypeo){
   case NEW_PTYPEO(WHITE,PAWN): doEffectBy<WHITE,PAWN,OP,UC>(state,pos,num); break;
@@ -48,7 +48,7 @@ NumSimpleEffectTable::doEffect(const SimpleState& state,PtypeO ptypeo,Position p
 
 template<osl::Player P, osl::Ptype T, osl::effect::NumBitmapEffect::Op OP,bool UC>
 void  osl::effect::
-NumSimpleEffectTable::doEffectBy(const SimpleState& state,Position pos,int num)
+NumSimpleEffectTable::doEffectBy(const SimpleState& state,Square pos,int num)
 {
   if(UC){
     if(T==LANCE || T==BISHOP || T==PBISHOP || T==ROOK || T==PROOK)

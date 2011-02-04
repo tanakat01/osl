@@ -28,34 +28,34 @@ RelativeKingYGroup::RelativeKingYGroup(bool a) : Group(a ? "KingRelAY" : "KingRe
   }
 }
 
-osl::rating::PositionXGroup::PositionXGroup() : Group("PositionX")
+osl::rating::SquareXGroup::SquareXGroup() : Group("SquareX")
 {
   for (int x=1; x<=5; ++x) {
     for (int s=PTYPE_PIECE_MIN; s<=PTYPE_BASIC_MIN; ++s) { // we cannot drop KING 
       for (int p=0; p<8; ++p)	// progress8
-	push_back(new PositionX(x, static_cast<Ptype>(s), false));
+	push_back(new SquareX(x, static_cast<Ptype>(s), false));
     }
     for (int s=PTYPE_BASIC_MIN+1; s<=PTYPE_MAX; ++s) {
       for (int p=0; p<8; ++p)	// progress8
-	push_back(new PositionX(x, static_cast<Ptype>(s), false));
+	push_back(new SquareX(x, static_cast<Ptype>(s), false));
       for (int p=0; p<8; ++p)	// progress8
-	push_back(new PositionX(x, static_cast<Ptype>(s), true));
+	push_back(new SquareX(x, static_cast<Ptype>(s), true));
     }
   }
 }
 
-osl::rating::PositionYGroup::PositionYGroup() : Group("PositionY")
+osl::rating::SquareYGroup::SquareYGroup() : Group("SquareY")
 {
   for (int y=1; y<=9; ++y) {
     for (int s=PTYPE_PIECE_MIN; s<=PTYPE_BASIC_MIN; ++s) { // we cannot drop KING 
       for (int p=0; p<8; ++p)	// progress8
-	push_back(new PositionY(y, static_cast<Ptype>(s), false));
+	push_back(new SquareY(y, static_cast<Ptype>(s), false));
     }
     for (int s=PTYPE_BASIC_MIN+1; s<=PTYPE_MAX; ++s) {
       for (int p=0; p<8; ++p)	// progress8
-	push_back(new PositionY(y, static_cast<Ptype>(s), false));
+	push_back(new SquareY(y, static_cast<Ptype>(s), false));
       for (int p=0; p<8; ++p)	// progress8
-	push_back(new PositionY(y, static_cast<Ptype>(s), true));
+	push_back(new SquareY(y, static_cast<Ptype>(s), true));
     }
   }
 }

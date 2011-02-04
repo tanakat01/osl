@@ -32,7 +32,7 @@ void osl::SimpleState::initPawnMask(){
       num< PtypeTraits<PAWN>::indexLimit; num++){
     Piece p=getPieceOf(num);
     Player player=p.owner();
-    Position pos=p.position();
+    Square pos=p.position();
     if(!pos.isPieceStand() && !p.isPromotedNotKingGold()){
       if (isPawnMaskSet(player,pos.x()))
       {
@@ -46,12 +46,12 @@ void osl::SimpleState::initPawnMask(){
 
 void osl::SimpleState::init() {
   turn=BLACK;
-  for (int ipos=0;ipos<Position::SIZE;ipos++) {
-    setBoard(Position::nth(ipos),Piece::EDGE());
+  for (int ipos=0;ipos<Square::SIZE;ipos++) {
+    setBoard(Square::nth(ipos),Piece::EDGE());
   }
   for (int y=1;y<=9;y++)
     for (int x=9;x>0;x--) {
-      setBoard(Position(x,y),Piece::EMPTY());
+      setBoard(Square(x,y),Piece::EMPTY());
     }
   //  promoteMask.clearAll();
   stand_mask[BLACK].resetAll();
@@ -72,38 +72,38 @@ void osl::SimpleState::init(Handicap h) {
   }
   // 歩
   for (int x=9;x>0;x--) {
-    setPiece(BLACK,Position(x,7),PAWN);
-    setPiece(WHITE,Position(x,3),PAWN);
+    setPiece(BLACK,Square(x,7),PAWN);
+    setPiece(WHITE,Square(x,3),PAWN);
   }
   // 
-  setPiece(BLACK,Position(1,9),LANCE);
-  setPiece(BLACK,Position(9,9),LANCE);
-  setPiece(WHITE,Position(1,1),LANCE);
-  setPiece(WHITE,Position(9,1),LANCE);
+  setPiece(BLACK,Square(1,9),LANCE);
+  setPiece(BLACK,Square(9,9),LANCE);
+  setPiece(WHITE,Square(1,1),LANCE);
+  setPiece(WHITE,Square(9,1),LANCE);
   //
-  setPiece(BLACK,Position(2,9),KNIGHT);
-  setPiece(BLACK,Position(8,9),KNIGHT);
-  setPiece(WHITE,Position(2,1),KNIGHT);
-  setPiece(WHITE,Position(8,1),KNIGHT);
+  setPiece(BLACK,Square(2,9),KNIGHT);
+  setPiece(BLACK,Square(8,9),KNIGHT);
+  setPiece(WHITE,Square(2,1),KNIGHT);
+  setPiece(WHITE,Square(8,1),KNIGHT);
   //
-  setPiece(BLACK,Position(3,9),SILVER);
-  setPiece(BLACK,Position(7,9),SILVER);
-  setPiece(WHITE,Position(3,1),SILVER);
-  setPiece(WHITE,Position(7,1),SILVER);
+  setPiece(BLACK,Square(3,9),SILVER);
+  setPiece(BLACK,Square(7,9),SILVER);
+  setPiece(WHITE,Square(3,1),SILVER);
+  setPiece(WHITE,Square(7,1),SILVER);
   //
-  setPiece(BLACK,Position(4,9),GOLD);
-  setPiece(BLACK,Position(6,9),GOLD);
-  setPiece(WHITE,Position(4,1),GOLD);
-  setPiece(WHITE,Position(6,1),GOLD);
+  setPiece(BLACK,Square(4,9),GOLD);
+  setPiece(BLACK,Square(6,9),GOLD);
+  setPiece(WHITE,Square(4,1),GOLD);
+  setPiece(WHITE,Square(6,1),GOLD);
   //
-  setPiece(BLACK,Position(5,9),KING);
-  setPiece(WHITE,Position(5,1),KING);
+  setPiece(BLACK,Square(5,9),KING);
+  setPiece(WHITE,Square(5,1),KING);
   //
-  setPiece(BLACK,Position(8,8),BISHOP);
-  setPiece(WHITE,Position(2,2),BISHOP);
+  setPiece(BLACK,Square(8,8),BISHOP);
+  setPiece(WHITE,Square(2,2),BISHOP);
   //
-  setPiece(BLACK,Position(2,8),ROOK);
-  setPiece(WHITE,Position(8,2),ROOK);
+  setPiece(BLACK,Square(2,8),ROOK);
+  setPiece(WHITE,Square(8,2),ROOK);
 
   initPawnMask();
 }
@@ -111,7 +111,7 @@ void osl::SimpleState::init(Handicap h) {
 
 osl::SimpleState::~SimpleState() {}
 
-void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
+void osl::SimpleState::setPiece(Player player,Square pos,Ptype ptype) {
   int num;
   for (num=0;num<40;num++) {
     if (!used_mask.test(num) && Piece_Table.getPtypeOf(num)==unpromote(ptype)
@@ -147,7 +147,7 @@ void osl::SimpleState::setPieceAll(Player player) {
       {
 	pplayer=alt(player);
       }
-      Piece p(pplayer,Piece_Table.getPtypeOf(num),num,Position::STAND());
+      Piece p(pplayer,Piece_Table.getPtypeOf(num),num,Square::STAND());
       setPieceOf(num,p);
     }
   }
@@ -161,7 +161,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
   {
     for (int x=9;x>=1;x--)
     {
-      const Position pos(x,y);
+      const Square pos(x,y);
       const Piece p0=getPieceAt(pos);
       if (p0.isPiece())
       {
@@ -202,7 +202,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
 	if (show_error) std::cerr << "mochigoma[" << num0 << "]=true" << std::endl;
 	return false;
       }
-      Position pos=p0.position();
+      Square pos=p0.position();
       if (!pos.isOnBoard()) {
 	if (show_error) std::cerr << "position " << pos << " is not onboard" << std::endl;
 	return false;
@@ -306,10 +306,10 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
   assert(getTurn() == move.player());
   assert(isValidMoveByRule(move, true));
 
-  const Position from=move.from();
+  const Square from=move.from();
   if (from.isPieceStand()) // 打つ手
     return isAlmostValidDrop<show_error>(move);
-  const Position to=move.to();
+  const Square to=move.to();
   const Piece to_piece=getPieceAt(to);
     
   if (! testValidityOtherThanEffect<show_error>(move))
@@ -328,7 +328,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
       return false;
     }
     // 離れた動きの時に間が全部空いているか?
-    for (Position p=from+o;p!=to;p+=o) {
+    for (Square p=from+o;p!=to;p+=o) {
       if (! getPieceAt(p).isEmpty()) {
 	if (show_error) 
 	  std::cerr << " Not space to move : " << move << std::endl;
@@ -344,8 +344,8 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
 bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) 
 {
   assert(move.isNormal());
-  const Position from=move.from();
-  const Position to=move.to();
+  const Square from=move.from();
+  const Square to=move.to();
   const Ptype ptype=move.ptype();
   const Player turn = move.player();
     
@@ -425,7 +425,7 @@ bool osl::SimpleState::dump() const
 }
 #endif
   
-void osl::SimpleState::doSimpleMove(Position from, Position to, int promoteMask)
+void osl::SimpleState::doSimpleMove(Square from, Square to, int promoteMask)
 {
   Piece oldPiece;
   int num;
@@ -441,7 +441,7 @@ void osl::SimpleState::doSimpleMove(Position from, Position to, int promoteMask)
     clearPawn(getTurn(), from);
 }
 
-void osl::SimpleState::doDropMove(Position to,Ptype ptype)
+void osl::SimpleState::doDropMove(Square to,Ptype ptype)
 {
   Piece oldPiece;
   int num, numIndex, numLow;
@@ -457,7 +457,7 @@ void osl::SimpleState::doDropMove(Position to,Ptype ptype)
     setPawn(getTurn(),to);
 }
 
-void osl::SimpleState::doCaptureMove(Position from, Position to, Piece target,int promoteMask)
+void osl::SimpleState::doCaptureMove(Square from, Square to, Piece target,int promoteMask)
 
 {
   Piece oldPiece;
@@ -490,7 +490,7 @@ osl::SimpleState::emulateCapture(Piece from, Player new_owner) const {
   for(int i=0;i<40;i++){
     Piece p=getPieceOf(i);
     if(p==from){
-      newState.setPiece(new_owner,Position::STAND(),unpromote(p.ptype()));
+      newState.setPiece(new_owner,Square::STAND(),unpromote(p.ptype()));
     }
     else{
       newState.setPiece(p.owner(),p.position(),p.ptype());
@@ -516,7 +516,7 @@ osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
        p.owner()==from &&
        !p.isOnBoard() &&
        p.ptype()==ptype){
-      newState.setPiece(to,Position::STAND(),ptype);
+      newState.setPiece(to,Square::STAND(),ptype);
       done=true;
     }
     else{
@@ -563,8 +563,8 @@ bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
   if (st1.pawnMask[1]!=st2.pawnMask[1]) return false;
   for (int y=1;y<=9;y++)
     for (int x=9;x>0;x--) {
-      Piece p1=st1.getPieceAt(Position(x,y));
-      Piece p2=st2.getPieceAt(Position(x,y));
+      Piece p1=st1.getPieceAt(Square(x,y));
+      Piece p2=st2.getPieceAt(Square(x,y));
       if (p1.ptypeO()!=p2.ptypeO()) return false;
     }
   return true;
@@ -598,7 +598,7 @@ std::ostream& osl::state::operator<<(std::ostream& os,const SimpleState& state)
   for (int y=1;y<=9;y++) {
     os << 'P' << y;  
     for (int x=9;x>0;x--) {
-      csaShow(os,state.getPieceOnBoard(Position(x,y)));
+      csaShow(os,state.getPieceOnBoard(Square(x,y)));
     }
     os << std::endl;
   }

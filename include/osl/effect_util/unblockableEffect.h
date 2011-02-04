@@ -19,7 +19,7 @@ namespace osl
        * おいしい順にoutに格納
        */
       static int find(const NumEffectState& state,
-		       PtypeO ptypeo, Position from, 
+		       PtypeO ptypeo, Square from, 
 		       PieceVector& supported,
 		       PieceVector& unsupported)
       {
@@ -31,8 +31,8 @@ namespace osl
 	  if (! (move_mask & (1<<i)))
 	    continue;
 	  const Direction dir = static_cast<Direction>(i);
-	  const Position to
-	    = Board_Table.nextPosition(player, from, dir);
+	  const Square to
+	    = Board_Table.nextSquare(player, from, dir);
 	  const Piece target = state.getPieceAt(to);
 	  if(!target.isOnBoardByOwner(alt(player)))
 	    continue;

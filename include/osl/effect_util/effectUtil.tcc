@@ -15,7 +15,7 @@ namespace osl
     struct TestEffectOfMove
     {
       template <class State, class Function>
-      static void testShort(const State& s, int mask, Position from, 
+      static void testShort(const State& s, int mask, Square from, 
 			    Function& f)
       {
 	BOOST_STATIC_ASSERT(! DirectionTraits<Dir>::isLong);
@@ -23,7 +23,7 @@ namespace osl
 	  return;
 
 	const Offset offset = DirectionPlayerTraits<Dir,P>::offset();
-	const Position target = from+offset;
+	const Square target = from+offset;
 	const Piece piece = s.getPieceAt(target);
 	if (piece.isEdge())
 	  return;
@@ -31,7 +31,7 @@ namespace osl
 	  f(target);
       }
       template <class State, class Function>
-      static void testLong(const State& s, int mask, Position from, 
+      static void testLong(const State& s, int mask, Square from, 
 			    Function& f)
       {
 	BOOST_STATIC_ASSERT(DirectionTraits<Dir>::isLong);
@@ -40,7 +40,7 @@ namespace osl
 
 	const Offset offset = DirectionPlayerTraits<Dir,P>::offset();
 
-	Position target = from+offset;
+	Square target = from+offset;
 	Piece piece = s.getPieceAt(target);
 	while (piece.isEmpty())
 	{
@@ -60,7 +60,7 @@ namespace osl
 
 template <osl::Player P, class Function, bool InterestEmpty>
 void osl::effect_util::EffectUtil::
-forEachEffectOfPtypeO(const NumEffectState& state, Position from, Ptype ptype,
+forEachEffectOfPtypeO(const NumEffectState& state, Square from, Ptype ptype,
 		      Function& f)
 {
   const int mask = Ptype_Table.getMoveMask(ptype);
@@ -86,7 +86,7 @@ forEachEffectOfPtypeO(const NumEffectState& state, Position from, Ptype ptype,
 
 template <class Function, bool InterestEmpty>
 void osl::effect_util::EffectUtil::
-forEachEffectOfPtypeO(const NumEffectState& state, Position from, PtypeO ptypeo,
+forEachEffectOfPtypeO(const NumEffectState& state, Square from, PtypeO ptypeo,
 		      Function& f)
 {
   const Player P = getOwner(ptypeo);
@@ -106,7 +106,7 @@ struct osl::effect_util::EffectUtil::SafeCapture
   {
   }
   template <Player P>
-  void doAction(Piece effect_piece, Position target)
+  void doAction(Piece effect_piece, Square target)
   {
     if (move_classifier::KingOpenMove<P>::isMember
 	(state, effect_piece.ptype(), effect_piece.position(), target))
@@ -117,7 +117,7 @@ struct osl::effect_util::EffectUtil::SafeCapture
 
 template <osl::Player P>
 osl::Piece
-osl::effect_util::EffectUtil::safeCaptureNotByKing(const NumEffectState& state, Position target,
+osl::effect_util::EffectUtil::safeCaptureNotByKing(const NumEffectState& state, Square target,
 						   Piece king)
 {
   assert(king.owner() == P);

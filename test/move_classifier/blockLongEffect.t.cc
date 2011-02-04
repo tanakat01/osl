@@ -38,8 +38,8 @@ bool isBlockRookTest(const NumEffectState& state, Move m)
 {
   assert(state.isValidMove(m,true));
   const Ptype ptype = m.ptype();
-  const Position from = m.from();
-  const Position to = m.to();
+  const Square from = m.from();
+  const Square to = m.to();
   if (m.player() == BLACK)
     return BlockLongEffect<BLACK,ROOK>::isMember(state, ptype, from, to);
   else
@@ -64,42 +64,42 @@ void BlockLongEffectTest::testBlockRookBlack()
   NumEffectState state((CsaString(problem).getInitialState()));
   // 駒を取る手は入らない
   {
-    Move move(Position(3,3),Position(2,2),GOLD,LANCE,false,BLACK);
+    Move move(Square(3,3),Square(2,2),GOLD,LANCE,false,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
   // moveで利きを止める手
   {
-    Move move(Position(7,6),Position(6,5),GOLD,PTYPE_EMPTY,false,BLACK);
+    Move move(Square(7,6),Square(6,5),GOLD,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
   // dropして利きを止める手
   {
-    Move move(Position(3,5),SILVER,BLACK);
+    Move move(Square(3,5),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
   // 利きの中に入るだけではダメ
   {
-    Move move(Position(3,6),SILVER,BLACK);
+    Move move(Square(3,6),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
   // 利きを止めているが，盤端
   {
-    Move move(Position(9,5),SILVER,BLACK);
+    Move move(Square(9,5),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
   // 利きを止めた先が相手の駒でもtrue
   {
-    Move move(Position(3,3),Position(2,3),GOLD,PTYPE_EMPTY,false,BLACK);
+    Move move(Square(3,3),Square(2,3),GOLD,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT((isBlockRookTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
-    Move move(Position(3,9),Position(2,7),KNIGHT,PTYPE_EMPTY,false,BLACK);
+    Move move(Square(3,9),Square(2,7),KNIGHT,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
   // 元々ブロックしていた駒の場合も近づくならtrueにする
   {
-    Move move(Position(2,8),Position(2,7),PAWN,PTYPE_EMPTY,false,BLACK);
+    Move move(Square(2,8),Square(2,7),PAWN,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
 }
@@ -122,42 +122,42 @@ void BlockLongEffectTest::testBlockRookWhite()
   NumEffectState state((CsaString(problem).getInitialState()));
   // moveで利きを止める手
   {
-    Move move(Position(5,6),Position(5,7),PPAWN,PTYPE_EMPTY,true,WHITE);
+    Move move(Square(5,6),Square(5,7),PPAWN,PTYPE_EMPTY,true,WHITE);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
   // dropして利きを止める手
   {
-    Move move(Position(2,7),SILVER,WHITE);
+    Move move(Square(2,7),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
   // 利きの中に入るだけではダメ
   {
-    Move move(Position(3,8),SILVER,WHITE);
+    Move move(Square(3,8),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
   // 利きを止めているが，盤端
   {
-    Move move(Position(4,9),SILVER,WHITE);
+    Move move(Square(4,9),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
   // 利きを止めた先が相手の駒でもtrue
   {
-    Move move(Position(6,6),Position(6,7),PPAWN,PTYPE_EMPTY,true,WHITE);
+    Move move(Square(6,6),Square(6,7),PPAWN,PTYPE_EMPTY,true,WHITE);
     CPPUNIT_ASSERT((isBlockRookTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
-    Move move(Position(2,7),SILVER,WHITE);
+    Move move(Square(2,7),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
   // 駒を取る手は入らない
   {
-    Move move(Position(6,8),Position(7,7),SILVER,KNIGHT,false,WHITE);
+    Move move(Square(6,8),Square(7,7),SILVER,KNIGHT,false,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
   // 元々ブロックしていた駒の場合も近づくならtrueにする
   {
-    Move move(Position(4,4),Position(4,5),PAWN,PTYPE_EMPTY,false,WHITE);
+    Move move(Square(4,4),Square(4,5),PAWN,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
 }
@@ -167,8 +167,8 @@ bool isBlockBishopTest(const NumEffectState& state, Move m)
 {
   assert(state.isValidMove(m,true));
   const Ptype ptype = m.ptype();
-  const Position from = m.from();
-  const Position to = m.to();
+  const Square from = m.from();
+  const Square to = m.to();
   if (m.player() == BLACK)
     return BlockLongEffect<BLACK,BISHOP>::isMember(state, ptype, from, to);
   else
@@ -193,42 +193,42 @@ void BlockLongEffectTest::testBlockBishopBlack()
   NumEffectState state((CsaString(problem).getInitialState()));
   // moveで利きを止める手
   {
-    Move move(Position(7,6),Position(6,5),GOLD,PTYPE_EMPTY,false,BLACK);
+    Move move(Square(7,6),Square(6,5),GOLD,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
   // dropして利きを止める手
   {
-    Move move(Position(7,4),SILVER,BLACK);
+    Move move(Square(7,4),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
   // 利きの中に入るだけではダメ
   {
-    Move move(Position(5,7),SILVER,BLACK);
+    Move move(Square(5,7),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
   // 利きを止めているが，盤端
   {
-    Move move(Position(2,9),SILVER,BLACK);
+    Move move(Square(2,9),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
   // 利きを止めた先が相手の駒でもtrue
   {
-    Move move(Position(8,3),SILVER,BLACK);
+    Move move(Square(8,3),SILVER,BLACK);
     CPPUNIT_ASSERT((isBlockBishopTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
-    Move move(Position(6,7),SILVER,BLACK);
+    Move move(Square(6,7),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
   // 駒を取る手は入らない
   {
-    Move move(Position(8,1),Position(9,2),PSILVER,LANCE,true,BLACK);
+    Move move(Square(8,1),Square(9,2),PSILVER,LANCE,true,BLACK);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
   // 元々ブロックしていた駒の場合も近づくならtrueにする
   {
-    Move move(Position(7,8),Position(6,7),SILVER,PTYPE_EMPTY,false,BLACK);
+    Move move(Square(7,8),Square(6,7),SILVER,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
 }
@@ -251,42 +251,42 @@ void BlockLongEffectTest::testBlockBishopWhite()
   NumEffectState state((CsaString(problem).getInitialState()));
   // moveで利きを止める手
   {
-    Move move(Position(5,4),Position(6,5),SILVER,PTYPE_EMPTY,false,WHITE);
+    Move move(Square(5,4),Square(6,5),SILVER,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
   // dropして利きを止める手
   {
-    Move move(Position(3,8),SILVER,WHITE);
+    Move move(Square(3,8),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
   // 利きの中に入るだけではダメ
   {
-    Move move(Position(4,6),SILVER,WHITE);
+    Move move(Square(4,6),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
   // 利きを止めているが，盤端
   {
-    Move move(Position(2,9),SILVER,WHITE);
+    Move move(Square(2,9),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
   // 利きを止めた先が相手の駒でもtrue
   {
-    Move move(Position(7,4),SILVER,WHITE);
+    Move move(Square(7,4),SILVER,WHITE);
     CPPUNIT_ASSERT((isBlockBishopTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
-    Move move(Position(6,7),SILVER,WHITE);
+    Move move(Square(6,7),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
   // 駒を取る手は入らない
   {
-    Move move(Position(8,2),Position(8,3),LANCE,SILVER,false,WHITE);
+    Move move(Square(8,2),Square(8,3),LANCE,SILVER,false,WHITE);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
   // 元々ブロックしていた駒の場合も近づくならtrueにする
   {
-    Move move(Position(7,8),Position(6,7),SILVER,PTYPE_EMPTY,false,WHITE);
+    Move move(Square(7,8),Square(6,7),SILVER,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
 }
@@ -296,8 +296,8 @@ bool isBlockLanceTest(const NumEffectState& state, Move m)
 {
   assert(state.isValidMove(m,true));
   const Ptype ptype = m.ptype();
-  const Position from = m.from();
-  const Position to = m.to();
+  const Square from = m.from();
+  const Square to = m.to();
   if (m.player() == BLACK)
     return BlockLongEffect<BLACK,LANCE>::isMember(state, ptype, from, to);
   else
@@ -322,37 +322,37 @@ void BlockLongEffectTest::testBlockLanceBlack()
   NumEffectState state((CsaString(problem).getInitialState()));
   // moveで利きを止める手
   {
-    Move move(Position(3,3),Position(2,3),GOLD,PTYPE_EMPTY,false,BLACK);
+    Move move(Square(3,3),Square(2,3),GOLD,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
   // dropして利きを止める手
   {
-    Move move(Position(1,8),SILVER,BLACK);
+    Move move(Square(1,8),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
   // 利きを止めているが，盤端
   {
-    Move move(Position(1,9),SILVER,BLACK);
+    Move move(Square(1,9),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
   // 利きを止めた先が相手の駒でもtrue
   {
-    Move move(Position(2,4),SILVER,BLACK);
+    Move move(Square(2,4),SILVER,BLACK);
     CPPUNIT_ASSERT((isBlockLanceTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
-    Move move(Position(9,5),SILVER,BLACK);
+    Move move(Square(9,5),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
   // 駒を取る手は入らない
   {
-    Move move(Position(2,6),Position(2,5),PAWN,PROOK,false,BLACK);
+    Move move(Square(2,6),Square(2,5),PAWN,PROOK,false,BLACK);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
   // 元々ブロックしていた駒の場合も近づくならtrueにする
   {
-    Move move(Position(9,6),Position(9,5),PAWN,PTYPE_EMPTY,false,BLACK);
+    Move move(Square(9,6),Square(9,5),PAWN,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
 }
@@ -375,37 +375,37 @@ void BlockLongEffectTest::testBlockLanceWhite()
   NumEffectState state((CsaString(problem).getInitialState()));
   // moveで利きを止める手
   {
-    Move move(Position(3,2),Position(2,2),GOLD,PTYPE_EMPTY,false,WHITE);
+    Move move(Square(3,2),Square(2,2),GOLD,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
   // dropして利きを止める手
   {
-    Move move(Position(2,6),SILVER,WHITE);
+    Move move(Square(2,6),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
   // 利きを止めているが，盤端
   {
-    Move move(Position(2,1),SILVER,WHITE);
+    Move move(Square(2,1),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
   // 利きを止めた先が相手の駒でもtrue
   {
-    Move move(Position(9,7),SILVER,WHITE);
+    Move move(Square(9,7),SILVER,WHITE);
     CPPUNIT_ASSERT((isBlockLanceTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
-    Move move(Position(1,6),SILVER,WHITE);
+    Move move(Square(1,6),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
   // 駒を取る手は入らない
   {
-    Move move(Position(8,5),Position(8,6),SILVER,PAWN,false,WHITE);
+    Move move(Square(8,5),Square(8,6),SILVER,PAWN,false,WHITE);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
   // 元々ブロックしていた駒の場合も近づくならtrueにする
   {
-    Move move(Position(1,5),Position(1,6),PAWN,PTYPE_EMPTY,false,WHITE);
+    Move move(Square(1,5),Square(1,6),PAWN,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
 }

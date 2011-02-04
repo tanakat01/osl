@@ -5,7 +5,7 @@
 #include <boost/foreach.hpp>
 
 bool osl::effect_util::
-AdditionalEffect::hasEffect(const NumEffectState& state, Position target, 
+AdditionalEffect::hasEffect(const NumEffectState& state, Square target, 
 			       Player attack)
 {
   PieceMask direct = state.getEffect(target) & state.getOnBoardMask(attack);
@@ -16,7 +16,7 @@ AdditionalEffect::hasEffect(const NumEffectState& state, Position target,
   
   while (direct.any()) {
     const int num = direct.takeOneBit();
-    const Position p = state.getPieceOf(num).position();
+    const Square p = state.getPieceOf(num).position();
     const Direction d=Board_Table.getShort8<BLACK>(p,target);
     const int num1=state.longEffectNumTable()[num][d];
     if(!Piece::isEmptyNum(num1) && state.getPieceOf(num1).owner()==attack) return true;
@@ -26,7 +26,7 @@ AdditionalEffect::hasEffect(const NumEffectState& state, Position target,
 
 template <int count_max>
 int osl::effect_util::
-AdditionalEffect::count(const NumEffectState& state, Position target, 
+AdditionalEffect::count(const NumEffectState& state, Square target, 
 			Player attack)
 {
   PieceVector direct_pieces;
@@ -36,27 +36,27 @@ AdditionalEffect::count(const NumEffectState& state, Position target,
 }
 
 bool osl::effect_util::
-AdditionalEffect::hasEffectStable(const NumEffectState& state, Position target, 
+AdditionalEffect::hasEffectStable(const NumEffectState& state, Square target, 
 				  Player attack)
 {
   return count<1>(state, target, attack);
 }
 
 int osl::effect_util::
-AdditionalEffect::count2(const NumEffectState& state, Position target, 
+AdditionalEffect::count2(const NumEffectState& state, Square target, 
 			    Player attack)
 {
   return count<2>(state, target, attack);
 }
 
 void osl::effect_util::
-AdditionalEffect::find(const NumEffectState& state, Position target, 
+AdditionalEffect::find(const NumEffectState& state, Square target, 
 		       const PieceVector& direct_effects,
 		       PieceVector& black, PieceVector& white)
 {
   BOOST_FOREACH(Piece p, direct_effects)
   {
-    const Position from = p.position();
+    const Square from = p.position();
     const Offset32 diff32 = Offset32(from, target);
     const Offset step = Board_Table.getShortOffsetNotKnight(diff32);
     if (step.zero())
@@ -83,7 +83,7 @@ AdditionalEffect::find(const NumEffectState& state, Position target,
 }
 
 void osl::effect_util::
-AdditionalEffect::find(const NumEffectState& state, Position target, 
+AdditionalEffect::find(const NumEffectState& state, Square target, 
 		     PieceVector& black, PieceVector& white)
 {
   PieceVector direct_pieces;
@@ -96,7 +96,7 @@ AdditionalEffect::find(const NumEffectState& state, Position target,
 }
 
 void osl::effect_util::
-AdditionalEffect::count(const NumEffectState& state, Position target,
+AdditionalEffect::count(const NumEffectState& state, Square target,
 		      int& black, int& white)
 {
   PieceVector black_pieces, white_pieces;

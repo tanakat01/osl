@@ -4,7 +4,7 @@
 #define OSL_MOVE_CLASSIFIER_MOVE_ADAPTOR_H
 
 #include "osl/move.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/ptype.h"
 #include "osl/move_classifier/classifierTraits.h"
 namespace osl

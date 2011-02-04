@@ -67,7 +67,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     Dfpn searcher;
     searcher.setTable(&table);
     const PathEncoding path(WHITE);
-    const Move lastMove = Move(Position(2,4),KNIGHT,BLACK);;
+    const Move lastMove = Move(Square(2,4),KNIGHT,BLACK);;
     ProofDisproof proofDisproof
       =searcher.hasEscapeMove(state,HashKey(state),path,1500,lastMove);
     CPPUNIT_ASSERT(!proofDisproof.isCheckmateSuccess());
@@ -91,7 +91,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     Dfpn searcher;
     searcher.setTable(&table);
     const PathEncoding path(WHITE);
-    const Move lastMove = Move(Position(1,2),PAWN,BLACK);;
+    const Move lastMove = Move(Square(1,2),PAWN,BLACK);;
     ProofDisproof proofDisproof
       =searcher.hasEscapeMove(state,HashKey(state),path,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::PawnCheckmate(),proofDisproof); // bug id 1
@@ -144,7 +144,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
       std::cerr << proofDisproof << "\n";
     }
     CPPUNIT_ASSERT(proofDisproof.isCheckmateSuccess());
-    const Move bestMove=Move(Position(2,4),Position(2,3),PAWN,PAWN,false,BLACK);
+    const Move bestMove=Move(Square(2,4),Square(2,3),PAWN,PAWN,false,BLACK);
     CPPUNIT_ASSERT_EQUAL(bestMove, checkMove);
   }
   {
@@ -165,7 +165,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     table_t table(BLACK);
     const PathEncoding path(WHITE);
     Dfpn searcher; searcher.setTable(&table);
-    Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,PAWN,true,BLACK);
+    Move lastMove=Move(Square(2,4),Square(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisproof pdp
       =searcher.hasEscapeMove(state,HashKey(state),path,1500,lastMove);
     if (pdp != ProofDisproof::PawnCheckmate())
@@ -219,7 +219,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     ProofDisproof pdp
       =searcher.hasCheckmateMove(state,HashKey(state),path,1000,checkMove);
     CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
-    const Move bestMove=Move(Position(3,4),Position(2,3),BISHOP,PTYPE_EMPTY,false,BLACK);
+    const Move bestMove=Move(Square(3,4),Square(2,3),BISHOP,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT_EQUAL(bestMove, checkMove);
 
   }

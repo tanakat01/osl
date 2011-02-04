@@ -16,12 +16,12 @@ namespace osl
     struct RatingEnv
     {
       MoveStack history;
-      Position8 sendoffs;
+      Square8 sendoffs;
       PieceMask my_pin, op_pin;
       int attack_count_for_turn;
       Progress16 progress;
-      mutable CArray<signed char,Position::SIZE> counteffect2_cache;
-      mutable CArray<int,Position::SIZE> pattern_cache;
+      mutable CArray<signed char,Square::SIZE> counteffect2_cache;
+      mutable CArray<int,Square::SIZE> pattern_cache;
 
       void update(const NumEffectState& new_state, Move last_move);
       void make(const NumEffectState& new_state);

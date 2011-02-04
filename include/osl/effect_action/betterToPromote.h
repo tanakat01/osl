@@ -21,9 +21,9 @@ namespace osl
       {
       }
       template<Player P,Ptype Type>
-      void doActionPtype(Piece p1,Position to){
+      void doActionPtype(Piece p1,Square to){
 	assert(Type == unpromote(p1.ptype()));
-	Position from=p1.position(); 
+	Square from=p1.position(); 
 	Piece target = state.getPieceAt(to);
 	if (canPromote(Type) &&
 	   !p1.isPromotedNotKingGold() &&
@@ -44,9 +44,9 @@ namespace osl
        * Ptypeをtemplate引数にできない場合
        */
       template<Player P>
-      void doAction(Piece p1,Position to)
+      void doAction(Piece p1,Square to)
       {
-	Position from=p1.position(); 
+	Square from=p1.position(); 
 	Ptype ptype=p1.ptype();
 	Piece target = state.getPieceAt(to);
 	if(canPromote(ptype))

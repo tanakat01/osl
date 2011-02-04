@@ -37,25 +37,25 @@ namespace osl
      * @param to - 利きをつけたいマス
      */
     template<Player P>
-    NearMask getNearMask(Ptype ptype,Position from, Position to) const{
+    NearMask getNearMask(Ptype ptype,Square from, Square to) const{
       assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
       return nearMask[ptype][offset32.index()];
     }
     template<Player P>
-    NearMask getNearMaskWithPromote(Ptype ptype,Position from, Position to) const{
+    NearMask getNearMaskWithPromote(Ptype ptype,Square from, Square to) const{
       assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
       return nearMaskWithPromote[ptype][offset32.index()];
     }
     template<Player P>
-    NearMask getNearMaskLong(Ptype ptype,Position from, Position to) const{
+    NearMask getNearMaskLong(Ptype ptype,Square from, Square to) const{
       assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
       return nearMaskLong[ptype][offset32.index()];
     }
     template<Player P>
-    Offset getOffsetLong(Ptype ptype,Position from, Position to,int n) const 
+    Offset getOffsetLong(Ptype ptype,Square from, Square to,int n) const 
     {
       assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard() && 
 	     0<=n && n<8);
@@ -63,26 +63,26 @@ namespace osl
       return offsetLong[ptype](offset32.index(),n);
     }
     template<Player P>
-    NearMask getNearMaskPBISHOP(Position from, Position to) const{
+    NearMask getNearMaskPBISHOP(Square from, Square to) const{
       assert(from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
       return nearMaskPBISHOP[offset32.index()];
     }
     template<Player P>
-    Offset getOffsetPBISHOP(Position from, Position to,int n) const 
+    Offset getOffsetPBISHOP(Square from, Square to,int n) const 
     {
       assert(from.isOnBoard() && to.isOnBoard() && 0<=n && n<8);
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
       return offsetPBISHOP(offset32.index(),n);
     }
     template<Player P>
-    NearMask getNearMaskPROOK(Position from, Position to) const{
+    NearMask getNearMaskPROOK(Square from, Square to) const{
       assert(from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
       return nearMaskPROOK[offset32.index()];
     }
     template<Player P>
-    Offset getOffsetPROOK(Position from, Position to,int n) const
+    Offset getOffsetPROOK(Square from, Square to,int n) const
     {
       assert(from.isOnBoard() && to.isOnBoard() && 0<=n && n<8);
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();

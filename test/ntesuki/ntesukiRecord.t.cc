@@ -51,7 +51,7 @@ public:
     "+\n").getInitialState();
     NumEffectState nState(state);
   
-    osl::Position lastTo = Position::STAND();
+    osl::Square lastTo = Square::STAND();
 
     NtesukiMoveGenerator mg(OslConfig::verbose());
     NtesukiRecord::mg = &mg;
@@ -119,7 +119,7 @@ public:
       NumEffectState state(sstate);\
       NtesukiRecord::RecordList list;\
       NtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
-      NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
+      NtesukiMove best_move = Move(Square(7,7), Square(7,6), PAWN, PTYPE_EMPTY, false, PL);\
 \
       list.push_front(NtesukiRecord(0, key_P, ps_P_W, &list));\
       NtesukiRecord& record_P = list.front();\
@@ -149,7 +149,7 @@ public:
       NumEffectState state(sstate);\
       NtesukiRecord::RecordList list;\
       NtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
-      NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
+      NtesukiMove best_move = Move(Square(7,7), Square(7,6), PAWN, PTYPE_EMPTY, false, PL);\
       NtesukiRecord::state = &state;\
 \
       list.push_front(NtesukiRecord(0, key_P, ps_P_W, &list));\

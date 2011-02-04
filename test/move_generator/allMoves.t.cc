@@ -76,7 +76,7 @@ void generateAllMovesTest::testOne(){
 			   ).getInitialState());
     MoveVector moves;
     GenerateAllMoves::generate(WHITE,state,moves);
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,1),Position(2,2),SILVER,PTYPE_EMPTY,false,WHITE)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,1),Square(2,2),SILVER,PTYPE_EMPTY,false,WHITE)));
   }
   {
     NumEffectState state(CsaString(
@@ -95,7 +95,7 @@ void generateAllMovesTest::testOne(){
 			   ).getInitialState());
     MoveVector moves;
     GenerateAllMoves::generate(BLACK,state,moves);
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,6),Position(2,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(1,6),Square(2,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
   }
   {
     NumEffectState state(CsaString(
@@ -114,7 +114,7 @@ void generateAllMovesTest::testOne(){
 			   ).getInitialState());
     MoveVector moves;
     GenerateAllMoves::generate(WHITE,state,moves);
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(6,4),GOLD,PTYPE_EMPTY,false,WHITE)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,3),Square(6,4),GOLD,PTYPE_EMPTY,false,WHITE)));
   }
 }
 

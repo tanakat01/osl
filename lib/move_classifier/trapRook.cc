@@ -6,10 +6,10 @@
 template <osl::Player P>
 template <osl::Direction Dir>
 bool osl::move_classifier::
-TrapRook<P>::testDirection(const NumEffectState& state, Position initial)
+TrapRook<P>::testDirection(const NumEffectState& state, Square initial)
 {
   const Player Opponent = PlayerTraits<P>::opponent;
-  for (Position p=initial+DirectionPlayerTraits<Dir,P>::offset();; 
+  for (Square p=initial+DirectionPlayerTraits<Dir,P>::offset();; 
        p+=DirectionPlayerTraits<Dir,P>::offset())
   {
     const Piece focus = state.getPieceAt(p);
@@ -29,7 +29,7 @@ TrapRook<P>::testDirection(const NumEffectState& state, Position initial)
 template <osl::Player P>
 bool osl::move_classifier::
 TrapRook<P>::isMember(const NumEffectState& state, 
-		      Ptype ptype,Position from,Position to)
+		      Ptype ptype,Square from,Square to)
 {
   // 横に行けない、縦に成れない、飛車の一つ後ろに利きがある
   // とりあえず歩で封じるものだけ
@@ -39,7 +39,7 @@ TrapRook<P>::isMember(const NumEffectState& state,
     return false;
   if (! state.hasEffectBy<P>(to))
     return false;
-  const Position back_position = to + DirectionPlayerTraits<D,P>::offset();
+  const Square back_position = to + DirectionPlayerTraits<D,P>::offset();
   const Piece rook = state.getPieceAt(back_position);
   if (rook.ptypeO() != newPtypeO(alt(P), ROOK))
     return false;  
@@ -49,7 +49,7 @@ TrapRook<P>::isMember(const NumEffectState& state,
     return false;
 
   const Player Opponent = PlayerTraits<P>::opponent;
-  for (Position p=back_position+DirectionPlayerTraits<D,P>::offset();;
+  for (Square p=back_position+DirectionPlayerTraits<D,P>::offset();;
        p+=DirectionPlayerTraits<D,P>::offset())
   {
     const Piece focus = state.getPieceAt(p);

@@ -154,7 +154,7 @@ namespace osl
       bool isNormal() const;
       bool isPass() const;
       bool isDrop() const;
-      Position to() const;
+      Square to() const;
       Ptype ptype() const;
       Move getMove() const;
 
@@ -174,4 +174,5 @@ namespace osl
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

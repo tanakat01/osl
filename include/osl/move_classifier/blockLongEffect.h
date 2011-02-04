@@ -29,7 +29,7 @@ namespace osl
        * @param to - 動かす駒の移動後の位置
        */
       static bool isMember(NumEffectState const& state,
-			   Ptype /*ptype*/,Position /*from*/,Position to){
+			   Ptype /*ptype*/,Square /*from*/,Square to){
 	BOOST_STATIC_ASSERT((PtypeFuns<T>::hasLongMove));
 	if(!state.getPieceAt(to).isEmpty())return false;
 	mask_t e1=state.getOnBoardMask(PlayerTraits<P>::opponent).getMask(PtypeFuns<T>::indexNum);
@@ -55,7 +55,7 @@ namespace osl
     struct BlockLongAny
     {
       static bool isMember(const NumEffectState& state,
-			   Ptype ptype,Position from,Position to) {
+			   Ptype ptype,Square from,Square to) {
 	return BlockLongEffect<P,ROOK>::isMember(state, ptype, from, to)
 	  || BlockLongEffect<P,BISHOP>::isMember(state, ptype, from, to)
 	  || BlockLongEffect<P,LANCE>::isMember(state, ptype, from, to);

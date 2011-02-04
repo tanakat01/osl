@@ -52,14 +52,14 @@ void AdditionalEffectTest::testHasEffect()
 			 "P-00GI00FU00FU00FU\n"
 			 "-\n").getInitialState());
   CPPUNIT_ASSERT_EQUAL(true, AdditionalEffect::hasEffect
-		       (state, Position(7,7), WHITE));
+		       (state, Square(7,7), WHITE));
   CPPUNIT_ASSERT_EQUAL(false, AdditionalEffect::hasEffect
-		       (state, Position(7,7), BLACK));
+		       (state, Square(7,7), BLACK));
 
   CPPUNIT_ASSERT_EQUAL(false, AdditionalEffect::hasEffect
-		       (state, Position(8,8), WHITE));
+		       (state, Square(8,8), WHITE));
   CPPUNIT_ASSERT_EQUAL(true, AdditionalEffect::hasEffect
-		       (state, Position(8,8), BLACK));
+		       (state, Square(8,8), BLACK));
 }
 
 void AdditionalEffectTest::testFile(const std::string& filename)
@@ -70,14 +70,14 @@ void AdditionalEffectTest::testFile(const std::string& filename)
   for (unsigned int i=0; i<moves.size(); ++i)
   {
     const Player turn = state.getTurn();
-    const Position target = state.getKingPosition(turn);
+    const Square target = state.getKingSquare(turn);
 
     // 8近傍の利きの数をカウント
     int kagekiki = 0;
     for (int x=-1; x<2; x++)
     {
       for (int y=-1; y<2; y++){
-	Position pos = Position(target.x()+x, target.y()+y);
+	Square pos = Square(target.x()+x, target.y()+y);
 	if (pos.isOnBoard())
 	  kagekiki += AdditionalEffect::count(state, turn, pos);
       }
@@ -85,7 +85,7 @@ void AdditionalEffectTest::testFile(const std::string& filename)
 
     for (int x=1; x<=9; x++) {
       for (int y=1; y<=9; y++) {
-	const Position p(x,y);
+	const Square p(x,y);
 	CPPUNIT_ASSERT_EQUAL(AdditionalEffect::hasEffect(state, p, BLACK),
 			     AdditionalEffect::hasEffectStable(state, p, BLACK));
 	CPPUNIT_ASSERT_EQUAL(AdditionalEffect::hasEffect(state, p, WHITE),
@@ -124,15 +124,15 @@ void AdditionalEffectTest::testZero()
 			 "P9+KY+KE+GI * -OU * +GI+KE+KY\n"
 			 "+\n").getInitialState());
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, WHITE, 
-						Position(5,2)));
+						Square(5,2)));
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, BLACK, 
-						Position(5,2)));
+						Square(5,2)));
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, BLACK, 
-						Position(6,6)));
+						Square(6,6)));
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, BLACK, 
-						Position(7,6)));
+						Square(7,6)));
   CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count(state, BLACK,
-						Position(8,4)));
+						Square(8,4)));
 }
 
 void AdditionalEffectTest::testOne()
@@ -149,9 +149,9 @@ void AdditionalEffectTest::testOne()
 			 "P9+KY+KE+GI * -OU * +GI+KE+KY\n"
 			 "+\n").getInitialState());
   CPPUNIT_ASSERT_EQUAL(1, AdditionalEffect::count(state, BLACK, 
-						Position(6,6)));
+						Square(6,6)));
   CPPUNIT_ASSERT_EQUAL(1, AdditionalEffect::count(state, WHITE, 
-						Position(6,2)));
+						Square(6,2)));
 }
 
 void AdditionalEffectTest::testPile()
@@ -169,11 +169,11 @@ void AdditionalEffectTest::testPile()
 			 "+\n").getInitialState());
   // KYO, HI
   CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, BLACK, 
-						Position(1,5)));
+						Square(1,5)));
   CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, WHITE, 
-						Position(1,5)));
+						Square(1,5)));
   CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, BLACK, 
-						Position(3,3)));
+						Square(3,3)));
 }
 
 void AdditionalEffectTest::testCount2()
@@ -192,7 +192,7 @@ void AdditionalEffectTest::testCount2()
 			   "P+00FU\n"
 			   "P-00KA00FU\n"
 			   "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count2(state, Position(1,2),
+    CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count2(state, Square(1,2),
 						     BLACK));
   }
   {
@@ -209,7 +209,7 @@ void AdditionalEffectTest::testCount2()
 			   "P+00KE\n"
 			   "P-00KA00KI00KE00KY00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count2(state, Position(8,3),
+    CPPUNIT_ASSERT_EQUAL(0, AdditionalEffect::count2(state, Square(8,3),
 						     BLACK));
   }
 }
@@ -230,7 +230,7 @@ void AdditionalEffectTest::testCount()
 			   "P-00KY00FU00FU00FU00FU\n"
 			   "-\n"
 			   ).getInitialState());
-    CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, WHITE,Position(1,7)));
+    CPPUNIT_ASSERT_EQUAL(2, AdditionalEffect::count(state, WHITE,Square(1,7)));
   }
   {
     NumEffectState state(CsaString(
@@ -247,7 +247,7 @@ void AdditionalEffectTest::testCount()
 			   "P-00FU00FU00FU00FU\n"
 			   "-\n"
 			   ).getInitialState());
-    CPPUNIT_ASSERT_EQUAL(3, AdditionalEffect::count(state, WHITE,Position(1,7)));
+    CPPUNIT_ASSERT_EQUAL(3, AdditionalEffect::count(state, WHITE,Square(1,7)));
   }
 }
 // ;;; Local Variables:

@@ -28,7 +28,7 @@ void QuiescenceRecordTest::testBestMoves()
   
   MoveVector moves;
   for (int x=1; x<=9; ++x)
-    moves.push_back(Move(Position(x,5), GOLD, BLACK));
+    moves.push_back(Move(Square(x,5), GOLD, BLACK));
 
   best_moves.add(moves[0]);
   CPPUNIT_ASSERT_EQUAL(moves[0], best_moves[0]);

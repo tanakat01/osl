@@ -18,37 +18,37 @@ namespace osl
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
       const NumEffectState& state;
       OrigAction & action;
-      Position removed;
+      Square removed;
     public:
-      NoEffectFilter(const NumEffectState& s, OrigAction & action,Position pos) : state(s), action(action),removed(pos) {}
-      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player /* p */,Move m){
+      NoEffectFilter(const NumEffectState& s, OrigAction & action,Square pos) : state(s), action(action),removed(pos) {}
+      void simpleMove(Square from,Square to,Ptype ptype, bool isPromote,Player /* p */,Move m){
 	if(!state.template hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,removed))
 	  action.simpleMove(from,to,ptype,isPromote,P,m);
       }
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player /* p */,Move m){
+      void unknownMove(Square from,Square to,Piece p1,Ptype ptype,bool isPromote,Player /* p */,Move m){
 	if(!state.template hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,removed)){
 	  action.unknownMove(from,to,p1,ptype,isPromote,P,m);
 	}
       }
-      void dropMove(Position to,Ptype ptype,Player /* p */,Move m){
+      void dropMove(Square to,Ptype ptype,Player /* p */,Move m){
 	/** ここは呼ばれないはず */
 	if(!state.template hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,removed))
 	  action.dropMove(to,ptype,P,m);
       }
       // old interfaces
-      void simpleMove(Position from,Position to,Ptype ptype, 
+      void simpleMove(Square from,Square to,Ptype ptype, 
 		      bool isPromote,Player p)
       {
 	simpleMove(from,to,ptype,isPromote,p,
 		   Move(from,to,ptype,PTYPE_EMPTY,isPromote,p));
       }
-      void unknownMove(Position from,Position to,Piece captured,
+      void unknownMove(Square from,Square to,Piece captured,
 		       Ptype ptype,bool isPromote,Player p)
       {
 	unknownMove(from,to,captured,ptype,isPromote,p,
 		    Move(from,to,ptype,captured.ptype(),isPromote,p));
       }
-      void dropMove(Position to,Ptype ptype,Player p)
+      void dropMove(Square to,Ptype ptype,Player p)
       {
 	dropMove(to,ptype,p,
 		 Move(to,ptype,p));

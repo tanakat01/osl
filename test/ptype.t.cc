@@ -82,44 +82,44 @@ void PtypeTest::testInput(){
 }
 
 void PtypeTest::testCanDropTo(){
-  CPPUNIT_ASSERT_EQUAL( false, (PtypePlayerTraits<PAWN,BLACK>::canDropTo(Position(4,1))));
-  CPPUNIT_ASSERT_EQUAL( false, Ptype_Table.canDropTo(BLACK,PAWN,Position(4,1)));
+  CPPUNIT_ASSERT_EQUAL( false, (PtypePlayerTraits<PAWN,BLACK>::canDropTo(Square(4,1))));
+  CPPUNIT_ASSERT_EQUAL( false, Ptype_Table.canDropTo(BLACK,PAWN,Square(4,1)));
 }
 void PtypeTest::testMayPromote(){
-  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,BLACK>::mayPromote(Position(9,2))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,BLACK>::mayPromote(Position(8,4))));
-  CPPUNIT_ASSERT((!PtypePlayerTraits<PAWN,BLACK>::mayPromote(Position(1,5))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,BLACK>::mayPromote(Square(9,2))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,BLACK>::mayPromote(Square(8,4))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<PAWN,BLACK>::mayPromote(Square(1,5))));
 
-  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,WHITE>::mayPromote(Position(9,8))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,WHITE>::mayPromote(Position(8,6))));
-  CPPUNIT_ASSERT((!PtypePlayerTraits<PAWN,WHITE>::mayPromote(Position(1,5))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,WHITE>::mayPromote(Square(9,8))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<PAWN,WHITE>::mayPromote(Square(8,6))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<PAWN,WHITE>::mayPromote(Square(1,5))));
 
-  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,BLACK>::mayPromote(Position(9,2))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,BLACK>::mayPromote(Position(8,4))));
-  CPPUNIT_ASSERT((!PtypePlayerTraits<SILVER,BLACK>::mayPromote(Position(1,5))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,BLACK>::mayPromote(Square(9,2))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,BLACK>::mayPromote(Square(8,4))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<SILVER,BLACK>::mayPromote(Square(1,5))));
 
-  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,WHITE>::mayPromote(Position(9,8))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,WHITE>::mayPromote(Position(8,6))));
-  CPPUNIT_ASSERT((!PtypePlayerTraits<SILVER,WHITE>::mayPromote(Position(1,5))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,WHITE>::mayPromote(Square(9,8))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<SILVER,WHITE>::mayPromote(Square(8,6))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<SILVER,WHITE>::mayPromote(Square(1,5))));
 
-  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(Position(9,3))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(Position(8,5))));
-  CPPUNIT_ASSERT((!PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(Position(1,6))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(Square(9,3))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(Square(8,5))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<KNIGHT,BLACK>::mayPromote(Square(1,6))));
 
-  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(Position(9,7))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(Position(8,6))));
-  CPPUNIT_ASSERT((!PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(Position(1,2))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(Square(9,7))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(Square(8,6))));
+  CPPUNIT_ASSERT((!PtypePlayerTraits<KNIGHT,WHITE>::mayPromote(Square(1,2))));
 
-  CPPUNIT_ASSERT((PtypePlayerTraits<LANCE,BLACK>::mayPromote(Position(1,9))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<LANCE,WHITE>::mayPromote(Position(8,2))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<LANCE,BLACK>::mayPromote(Square(1,9))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<LANCE,WHITE>::mayPromote(Square(8,2))));
 
-  CPPUNIT_ASSERT((PtypePlayerTraits<ROOK,BLACK>::mayPromote(Position(1,9))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<ROOK,WHITE>::mayPromote(Position(8,2))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<ROOK,BLACK>::mayPromote(Square(1,9))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<ROOK,WHITE>::mayPromote(Square(8,2))));
 
-  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,BLACK>::mayPromote(Position(1,9))));
-  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,WHITE>::mayPromote(Position(8,2))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,BLACK>::mayPromote(Square(1,9))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,WHITE>::mayPromote(Square(8,2))));
   // 先手BISHOPが49,58,59,69などにいる場合はこれではチェックはできない．
-  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,BLACK>::mayPromote(Position(5,9))));
+  CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,BLACK>::mayPromote(Square(5,9))));
 
 }
 void PtypeTest::testIsPromoted(){

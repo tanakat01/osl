@@ -30,9 +30,9 @@ namespace osl
     {
     public:
       template<Player P,bool isAttackToKing>
-      static void generate(const NumEffectState& state,Position target,Action& action,bool& hasPawnCheckmate);
+      static void generate(const NumEffectState& state,Square target,Action& action,bool& hasPawnCheckmate);
       template<Player P,bool isAttackToKing>
-      static void generate(const NumEffectState& state,Position target,Action& action){
+      static void generate(const NumEffectState& state,Square target,Action& action){
 	bool dummy;
 	generate<P,isAttackToKing>(state,target,action,dummy);
       }
@@ -44,10 +44,10 @@ namespace osl
        * Note: Action がPlayerで型付けされていると，無駄があるのでStore限定に
        */
       template<bool isAttackToKing>
-      static void generate(Player player, const NumEffectState& state, Position target, 
+      static void generate(Player player, const NumEffectState& state, Square target, 
 			   move_action::Store& store);
       template<bool isAttackToKing>
-      static void generate(Player player,const NumEffectState& state,Position target,MoveVector& out, bool& has_pawn_checkmate) {
+      static void generate(Player player,const NumEffectState& state,Square target,MoveVector& out, bool& has_pawn_checkmate) {
 	move_action::Store store(out);
 	if(player==BLACK)
 	   AddEffectWithEffect<move_action::Store>::template generate<BLACK,isAttackToKing>(state,target,store,has_pawn_checkmate);
@@ -55,7 +55,7 @@ namespace osl
 	   AddEffectWithEffect<move_action::Store>::template generate<WHITE,isAttackToKing>(state,target,store,has_pawn_checkmate);
       }
       template<bool isAttackToKing>
-      static void generate(Player player,const NumEffectState& state,Position target,MoveVector& out) {
+      static void generate(Player player,const NumEffectState& state,Square target,MoveVector& out) {
 	bool dummy;
 	generate<isAttackToKing>(player,state,target,out,dummy);
       }

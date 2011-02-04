@@ -25,7 +25,7 @@ void usage(const char *prog)
 }
 
 void showPieceStat(Player, Ptype);
-void showPairStat(Player, Position, Ptype);
+void showPairStat(Player, Square, Ptype);
 
 int main(int argc, char **argv)
 {
@@ -33,7 +33,7 @@ int main(int argc, char **argv)
   bool error_flag = false;
   const char *pairFileName = 0;
   int ptype = PROOK;
-  Position pos(1,1);
+  Square pos(1,1);
   Player player = BLACK;
   int singleStateMode = true;
   
@@ -46,7 +46,7 @@ int main(int argc, char **argv)
     {
     case 'f':	pairFileName = optarg;
       break;
-    case 'p':	pos = Position(atoi(optarg)/10, atoi(optarg)%10);
+    case 'p':	pos = Square(atoi(optarg)/10, atoi(optarg)%10);
       singleStateMode = false;
       break;
     case 'P':	player = (atoi(optarg) ? WHITE : BLACK);
@@ -87,13 +87,13 @@ void showPieceStat(Player player, Ptype ptype)
   {
     for (int x=9; x>=1; --x)
     {
-      const Position pos1(x,y);
+      const Square pos1(x,y);
       const unsigned int index1 = PiecePairIndex::indexOf(pos1,ptypeo);
       std::cout << std::setw(4) << PiecePairRawTable::Table.valueOf(index1,index1);
     }
     std::cout << "\n";
   }
-  const Position pos1 = Position::STAND();
+  const Square pos1 = Square::STAND();
   const unsigned int index1 = PiecePairIndex::indexOf(pos1,ptypeo);
   std::cout << pos1 << " " << std::setw(4) << PiecePairRawTable::Table.valueOf(index1,index1);
   std::cout << "\n";
@@ -106,19 +106,19 @@ void showPairStatAgainst(Player player2, Ptype ptype2, unsigned int index1)
   {
     for (int x=9; x>=1; --x)
     {
-      const Position pos2(x,y);
+      const Square pos2(x,y);
       const unsigned int index2 = PiecePairIndex::indexOf(pos2,ptypeo2);
       std::cout << std::setw(4) << PiecePairRawTable::Table.valueOf(index1,index2);
     }
     std::cout << "\n";
   }
-  const Position pos2 = Position::STAND();
+  const Square pos2 = Square::STAND();
   const unsigned int index2 = PiecePairIndex::indexOf(pos2,ptypeo2);
   std::cout << pos2 << " " << std::setw(4) << PiecePairRawTable::Table.valueOf(index1,index2);
   std::cout << "\n";
 }
 
-void showPairStat(Player player, Position pos1, Ptype ptype1)
+void showPairStat(Player player, Square pos1, Ptype ptype1)
 {
   const PtypeO ptypeo1 = newPtypeO(player, ptype1);
   std::cout << player << ", " << pos1 << ", " << ptype1 << "\n";

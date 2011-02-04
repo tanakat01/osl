@@ -13,10 +13,10 @@ bool osl::Move::isValid() const
 {
   if (! isNormal())
     return false;
-  const Position from = this->from();
+  const Square from = this->from();
   if (! from.isValid())
     return false;
-  const Position to = this->to();
+  const Square to = this->to();
   if (! to.isOnBoard())
     return false;
   return osl::isValid(ptype())

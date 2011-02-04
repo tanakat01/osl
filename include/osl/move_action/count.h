@@ -17,7 +17,7 @@ namespace osl
       {
       }
       /** コマをとらないMove */
-      void simpleMove(Position /*from*/,Position /*to*/,Ptype /*ptype*/, bool /*isPromote*/,Player /*p*/,Move){
+      void simpleMove(Square /*from*/,Square /*to*/,Ptype /*ptype*/, bool /*isPromote*/,Player /*p*/,Move){
 	count++;
       }
       /** 
@@ -29,25 +29,25 @@ namespace osl
        * @param isPromote - 成りか?
        * @param p - プレイヤー
        */
-      void unknownMove(Position /*from*/,Position /*to*/,Piece /*p1*/,Ptype /*ptype*/,bool /*isPromote*/,Player /*p*/,Move){
+      void unknownMove(Square /*from*/,Square /*to*/,Piece /*p1*/,Ptype /*ptype*/,bool /*isPromote*/,Player /*p*/,Move){
 	count++;
       }
       /** コマを打つMove */
-      void dropMove(Position /*to*/,Ptype /*ptype*/,Player /*p*/,Move ){
+      void dropMove(Square /*to*/,Ptype /*ptype*/,Player /*p*/,Move ){
 	count++;
       }
       // old interfaces
-      void simpleMove(Position from,Position to,Ptype ptype, 
+      void simpleMove(Square from,Square to,Ptype ptype, 
 		      bool isPromote,Player p)
       {
 	simpleMove(from,to,ptype,isPromote,p,Move());
       }
-      void unknownMove(Position from,Position to,Piece captured,
+      void unknownMove(Square from,Square to,Piece captured,
 		       Ptype ptype,bool isPromote,Player p)
       {
 	unknownMove(from,to,captured,ptype,isPromote,p,Move());
       }
-      void dropMove(Position to,Ptype ptype,Player p)
+      void dropMove(Square to,Ptype ptype,Player p)
       {
 	dropMove(to,ptype,p,Move());
       }

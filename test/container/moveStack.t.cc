@@ -26,7 +26,7 @@ void MoveStackTest::testPush()
   CPPUNIT_ASSERT_EQUAL(Move::INVALID(), s.lastMove());
   
   const Move move71rook = 
-    Move(Position::STAND(),Position(7,1),ROOK,PTYPE_EMPTY,false,BLACK);
+    Move(Square::STAND(),Square(7,1),ROOK,PTYPE_EMPTY,false,BLACK);
   s.push(move71rook);
 
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(1u), s.size());

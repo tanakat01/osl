@@ -330,8 +330,8 @@ PieceStandY::setUp(const Weights &weights)
 	int oldIndex=(king_y - 1) * 40 + Ptype_Table.getIndexMin(ptype) + count;
 	int newIndex=(king_y - 1) * 7*19 + i*19 + count;
 #else
-	int oldIndex=index(ptype,BLACK,Position(5,king_y),count);
-	int newIndex=index(i,BLACK,Position(5,king_y),count);
+	int oldIndex=index(ptype,BLACK,Square(5,king_y),count);
+	int newIndex=index(i,BLACK,Square(5,king_y),count);
 #endif
 	y_attack_table_sum[newIndex]=attack_sum;
 	y_defense_table_sum[newIndex]=defense_sum;
@@ -344,7 +344,7 @@ PieceStandY::setUp(const Weights &weights)
 }
 
 inline 
-void osl::eval::ml::PieceStandY::updateResult(osl::state::NumEffectState const& state,osl::MultiInt &result,int i, osl::Ptype ptype, osl::misc::CArray<osl::Position,2> const&kings)
+void osl::eval::ml::PieceStandY::updateResult(osl::state::NumEffectState const& state,osl::MultiInt &result,int i, osl::Ptype ptype, osl::misc::CArray<osl::Square,2> const&kings)
 {
   const int black_count = state.countPiecesOnStand(BLACK, ptype);
   const int white_count = state.countPiecesOnStand(WHITE, ptype);
@@ -360,9 +360,9 @@ osl::MultiInt osl::eval::ml::
 PieceStandY::eval(const NumEffectState &state)
 {
   MultiInt result;
-  const CArray<Position,2> kings = {{ 
-      state.getKingPosition(BLACK),
-      state.getKingPosition(WHITE),
+  const CArray<Square,2> kings = {{ 
+      state.getKingSquare(BLACK),
+      state.getKingSquare(WHITE),
     }};
   updateResult(state,result,0,ROOK,kings);
   updateResult(state,result,1,BISHOP,kings);
@@ -390,10 +390,10 @@ PieceStandY::evalWithUpdate(
     const int count =
       state.countPiecesOnStand(P, ptype);
     const int attack_index = index(ptype, P,
-				   state.getKingPosition(alt(P)),
+				   state.getKingSquare(alt(P)),
 				   count);
     const int defense_index = index(ptype, P,
-				    state.getKingPosition(P),
+				    state.getKingSquare(P),
 				    count); 
     if(P==BLACK)
       result -= y_attack_table[attack_index] +y_defense_table[defense_index];
@@ -405,10 +405,10 @@ PieceStandY::evalWithUpdate(
     Ptype ptype = unpromote(moved.capturePtype());
     const int count = state.countPiecesOnStand(P, ptype)-1;
     const int attack_index = index(ptype, P,
-				   state.getKingPosition(alt(P)),
+				   state.getKingSquare(alt(P)),
 				   count);
     const int defense_index = index(ptype, P,
-				    state.getKingPosition(P),
+				    state.getKingSquare(P),
 				    count);
     if(P==BLACK)
       result += y_attack_table[attack_index] +y_defense_table[defense_index];

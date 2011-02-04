@@ -211,7 +211,7 @@ bool osl::ntesuki::NtesukiMove::
 isPass() const { return move.isPass(); }
 bool osl::ntesuki::NtesukiMove::
 isDrop() const { return move.isDrop(); }
-osl::Position osl::ntesuki::NtesukiMove::
+osl::Square osl::ntesuki::NtesukiMove::
 to() const { return move.to(); }
 osl::Ptype osl::ntesuki::NtesukiMove::
 ptype() const { return move.ptype(); }

@@ -2,7 +2,7 @@
 #define _MOVE_CLASSIFIER_CAN_ATTACK_IN_THREE_MOVES_TABLE
 
 /**
- * 各駒について、ある Position から 3手以内に敵玉の 5x5 以内に侵入できるかどうかのテーブル
+ * 各駒について、ある Square から 3手以内に敵玉の 5x5 以内に侵入できるかどうかのテーブル
  */
 
 

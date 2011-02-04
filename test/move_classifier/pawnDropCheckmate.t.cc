@@ -60,8 +60,8 @@ static
 bool isPawnCheckmateTest(const NumEffectState& sstate, Move m)
 {
   const Ptype ptype = m.ptype();
-  const Position from = m.from();
-  const Position to = m.to();
+  const Square from = m.from();
+  const Square to = m.to();
   if (m.player() == BLACK)
     return PawnDropCheckmate<BLACK>::isMember(sstate, ptype, from, to);
   else
@@ -85,9 +85,9 @@ void PawnDropCheckmateTest::testBlock()
     "+\n";
   NumEffectState sstate((CsaString(problem).getInitialState()));
   // 62 に歩を打っても飛車の利きが消えるため打歩詰ではない
-  const Position target = Position(6,2);
+  const Square target = Square(6,2);
   CPPUNIT_ASSERT((! PawnDropCheckmate<BLACK>::
-		  isMember(sstate, PAWN, Position::STAND(), target)));
+		  isMember(sstate, PAWN, Square::STAND(), target)));
   const Move m = Move(target, PAWN, BLACK);
   CPPUNIT_ASSERT(! isPawnCheckmate(sstate, m));
 }
@@ -109,11 +109,11 @@ void PawnDropCheckmateTest::testKingExposure()
     "+\n";
   NumEffectState sstate((CsaString(problem).getInitialState()));
   // 92歩は金でとれるが打歩詰
-  const Position target = Position(9,2);
+  const Square target = Square(9,2);
   const Move m = Move(target, PAWN, BLACK);
   CPPUNIT_ASSERT(isPawnCheckmate(sstate, m));
   CPPUNIT_ASSERT((PawnDropCheckmate<BLACK>::
-		  isMember(sstate, PAWN, Position::STAND(), target)));
+		  isMember(sstate, PAWN, Square::STAND(), target)));
 }
 
 void PawnDropCheckmateTest::testOne()
@@ -133,20 +133,20 @@ void PawnDropCheckmateTest::testOne()
     "+\n";
   NumEffectState sstate((CsaString(problem).getInitialState()));
   CPPUNIT_ASSERT((PawnDropCheckmate<BLACK>::
-		  isMember(sstate, PAWN, Position::STAND(), Position(1,3))));
-  const Move m13fu = Move(Position(1,3), PAWN, BLACK);
+		  isMember(sstate, PAWN, Square::STAND(), Square(1,3))));
+  const Move m13fu = Move(Square(1,3), PAWN, BLACK);
   CPPUNIT_ASSERT(isPawnCheckmate(sstate, m13fu));
   CPPUNIT_ASSERT((! PawnDropCheckmate<BLACK>::
-		  isMember(sstate, LANCE, Position::STAND(), Position(1,3))));
+		  isMember(sstate, LANCE, Square::STAND(), Square(1,3))));
   CPPUNIT_ASSERT((! PawnDropCheckmate<WHITE>::
-		  isMember(sstate, PAWN, Position::STAND(), Position(1,3))));
+		  isMember(sstate, PAWN, Square::STAND(), Square(1,3))));
 
   CPPUNIT_ASSERT((PawnDropCheckmate<WHITE>::
-		  isMember(sstate, PAWN, Position::STAND(), Position(6,7))));
+		  isMember(sstate, PAWN, Square::STAND(), Square(6,7))));
   CPPUNIT_ASSERT((! PawnDropCheckmate<WHITE>::
-		  isMember(sstate, LANCE, Position::STAND(), Position(6,7))));
+		  isMember(sstate, LANCE, Square::STAND(), Square(6,7))));
   CPPUNIT_ASSERT((! PawnDropCheckmate<BLACK>::
-		  isMember(sstate, PAWN, Position::STAND(), Position(6,7))));
+		  isMember(sstate, PAWN, Square::STAND(), Square(6,7))));
 }
 
 void PawnDropCheckmateTest::testFile(const std::string& filename)
@@ -161,9 +161,9 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
     if (sstate.inCheck())
       break;
 
-    const Position target = sstate.getKingPosition(alt(turn));
-    const Position drop_to 
-      = Board_Table.nextPosition(turn, target, D);
+    const Square target = sstate.getKingSquare(alt(turn));
+    const Square drop_to 
+      = Board_Table.nextSquare(turn, target, D);
     if (! drop_to.isOnBoard())
       continue;
     const Move m = Move(drop_to, PAWN, turn);

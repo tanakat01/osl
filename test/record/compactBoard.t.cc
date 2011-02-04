@@ -44,7 +44,7 @@ void CompactBoardTest::testBase64Decode(){
 void CompactBoardTest::testisEqual()
 {
   SimpleState state1((HIRATE)); // hirate
-  const Move m76fu(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m76fu(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
   ApplyMoveOfTurn::doMove(state1, m76fu);
 
   SimpleState state2(CsaString(

@@ -31,13 +31,13 @@ namespace osl
 
 	template <int maxCount>
 	bool hasAtMaxPieceBetween(const NumEffectState& state,
-				  Position from, Position target) const
+				  Square from, Square target) const
 	{
 	  assert(from.isOnBoard());
 	  Offset offset=Board_Table.getShortOffset(Offset32(target, from));
 	  assert(! offset.zero());
 	  int count = 0;
-	  for (Position pos=from+offset; pos != target; pos+=offset)
+	  for (Square pos=from+offset; pos != target; pos+=offset)
 	  {
 	    if (!state.getPieceAt(pos).isEmpty())
 	    {
@@ -52,8 +52,8 @@ namespace osl
 	Table();
 
 	bool hasEffect(const NumEffectState& state,
-		       PtypeO ptypeo, Position from, 
-		       Position target) const
+		       PtypeO ptypeo, Square from, 
+		       Square target) const
 	{
 	  const Offset32 offset32 = Offset32(target, from);
 	  const Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
@@ -62,7 +62,7 @@ namespace osl
 	  if (e.nearest.zero())
 	    return false;
 	  assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
-	  const Position nearest = from+e.nearest;
+	  const Square nearest = from+e.nearest;
 	  if (! nearest.isOnBoard())
 	  {
 	    return false;
@@ -76,19 +76,19 @@ namespace osl
        * ptypeo の駒がfromからtargetの8近傍に利きを持つか
        */
       static bool hasEffect(const NumEffectState& state,
-			    PtypeO ptypeo, Position from, 
-			    Position target)
+			    PtypeO ptypeo, Square from, 
+			    Square target)
       {
 	return table.hasEffect(state, ptypeo, from, target);
       }
     private:
       static bool hasEffectFromTo(const NumEffectState& state,
-				  PtypeO ptypeo, Position from, 
-				  Position target, Direction d);
+				  PtypeO ptypeo, Square from, 
+				  Square target, Direction d);
     public:
       static bool hasEffectNaive(const NumEffectState& state,
-				 PtypeO ptypeo, Position from, 
-				 Position target);
+				 PtypeO ptypeo, Square from, 
+				 Square target);
     };
 
   } // namespace effect_util

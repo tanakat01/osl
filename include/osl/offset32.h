@@ -4,7 +4,7 @@
 #define OSL_OFFSET32_H
 
 #include "osl/misc/loki.h"
-#include "osl/position.h"
+#include "osl/square.h"
 
 namespace osl 
 {
@@ -28,7 +28,7 @@ namespace osl
     {
     }
   public:
-    Offset32Base(Position to, Position from)
+    Offset32Base(Square to, Square from)
       : offset32(to.indexForOffset32()-from.indexForOffset32())
     {
       assert((to.x()-from.x() >= -Width) && (to.x()-from.x() <= Width) 

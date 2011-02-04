@@ -20,7 +20,7 @@ namespace osl
       {
       }
       // [0,4]
-      static int indexKing(Player attack, Position king, bool focus_x)
+      static int indexKing(Player attack, Square king, bool focus_x)
       {
 	int x = focus_x ? king.x() : king.y();
 	if (! focus_x && attack == WHITE)
@@ -31,7 +31,7 @@ namespace osl
 	  return x-5;
 	return 2;
       }
-      static int indexOfMove(Position king, Move move)
+      static int indexOfMove(Square king, Move move)
       {
 	int x_diff = move.to().x() - king.x();
 	if (abs(x_diff) > 2)
@@ -54,7 +54,7 @@ namespace osl
 	const Move prev = env.history.lastMove(same+1);
 	if (! prev.isNormal())
 	  return -1;
-	const Position king = state.getKingPosition(alt(state.getTurn()));
+	const Square king = state.getKingSquare(alt(state.getTurn()));
 	const int index1 = indexOfMove(king, prev);
 	if (index1 < 0)
 	  return -1;

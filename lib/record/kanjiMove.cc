@@ -15,13 +15,13 @@ using namespace boost::lambda;
 
 int moveFromX(const osl::Move& move)
 {
-  const osl::Position& p = move.from();
+  const osl::Square& p = move.from();
   return p.x();
 }
 
 int moveFromY(const osl::Move& move)
 {
-  const osl::Position& p = move.from();
+  const osl::Square& p = move.from();
   return p.y();
 }
 
@@ -30,8 +30,8 @@ struct SortMoveFromX :
 {
   bool operator()(const osl::Move& a, const osl::Move& b) const
   {
-    const osl::Position& a_p = a.from();
-    const osl::Position& b_p = b.from();
+    const osl::Square& a_p = a.from();
+    const osl::Square& b_p = b.from();
     return a_p.x() < b_p.x();
   }
 };
@@ -41,8 +41,8 @@ struct SortMoveFromXDesc :
 {
   bool operator()(const osl::Move& a, const osl::Move& b) const
   {
-    const osl::Position& a_p = a.from();
-    const osl::Position& b_p = b.from();
+    const osl::Square& a_p = a.from();
+    const osl::Square& b_p = b.from();
     return a_p.x() > b_p.x();
   }
 };
@@ -52,8 +52,8 @@ struct SortMoveFromY :
 {
   bool operator()(const osl::Move& a, const osl::Move& b) const
   {
-    const osl::Position& a_p = a.from();
-    const osl::Position& b_p = b.from();
+    const osl::Square& a_p = a.from();
+    const osl::Square& b_p = b.from();
     return a_p.y() < b_p.y();
   }
 };
@@ -63,8 +63,8 @@ struct SortMoveFromYDesc :
 {
   bool operator()(const osl::Move& a, const osl::Move& b) const
   {
-    const osl::Position& a_p = a.from();
-    const osl::Position& b_p = b.from();
+    const osl::Square& a_p = a.from();
+    const osl::Square& b_p = b.from();
     return a_p.y() > b_p.y();
   }
 };
@@ -79,7 +79,7 @@ struct RemoveMoveFromXOver :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.x() > min_x;
   }
 };
@@ -94,7 +94,7 @@ struct RemoveMoveFromXGTE :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.x() >= min_x;
   }
 };
@@ -109,7 +109,7 @@ struct RemoveMoveFromYOver :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.y() > min_y;
   }
 };
@@ -124,7 +124,7 @@ struct RemoveMoveFromYGTE :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.y() >= min_y;
   }
 };
@@ -139,7 +139,7 @@ struct RemoveMoveFromXUnder :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.x() < max_x;
   }
 };
@@ -154,7 +154,7 @@ struct RemoveMoveFromXLTE :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.x() <= max_x;
   }
 };
@@ -169,7 +169,7 @@ struct RemoveMoveFromYUnder :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.y() < max_y;
   }
 };
@@ -184,7 +184,7 @@ struct RemoveMoveFromYLTE :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.y() <= max_y;
   }
 };
@@ -199,7 +199,7 @@ struct RemoveMoveFromXEqual :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.x() == x;
   }
 };
@@ -214,7 +214,7 @@ struct RemoveMoveFromYEqual :
 
   bool operator()(const osl::Move& m) const
   {
-    const osl::Position& p = m.from();
+    const osl::Square& p = m.from();
     return p.y() == y;
   }
 };
@@ -229,7 +229,7 @@ KanjiMove::KanjiMove()
     {
       const std::string str = osl::record::StandardCharacters::suji[x] + 
                               osl::record::StandardCharacters::dan[y];
-      str2position[str] = osl::Position(x,y);
+      str2position[str] = osl::Square(x,y);
     }
   }
   str2piece[K_PAWN]      = osl::PAWN;
@@ -254,12 +254,12 @@ KanjiMove::~KanjiMove()
 {
 }
 
-osl::Position osl::record::
-KanjiMove::toPosition(const std::string& s) const
+osl::Square osl::record::
+KanjiMove::toSquare(const std::string& s) const
 {
   str2position_t::const_iterator p=str2position.find(s);
   if (p == str2position.end())
-    return Position();
+    return Square();
   return p->second;
 }
 
@@ -275,7 +275,7 @@ KanjiMove::toPtype(const std::string& s) const
 void osl::record::
 KanjiMove::selectCandidates(found_moves_t& found, 
                             std::string& str,
-                            const osl::Position& to_pos,
+                            const osl::Square& to_pos,
                             const osl::Player& player) const
 {
   assert(!str.empty());
@@ -366,7 +366,7 @@ KanjiMove::strToMove(const std::string& orig,
   assert(player == state.getTurn());
   str.erase(0,2);
 
-  Position to_pos;
+  Square to_pos;
   if (str.substr(0,2) == K_ONAZI)
   {
     to_pos = last_move.to();
@@ -376,7 +376,7 @@ KanjiMove::strToMove(const std::string& orig,
   }
   else
   {
-    to_pos = toPosition(str.substr(0,4));
+    to_pos = toSquare(str.substr(0,4));
     str.erase(0,4);
   }
 

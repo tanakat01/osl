@@ -18,7 +18,7 @@ namespace osl
 		       bool add_csa_move=false);
       std::string show(Player);
       std::string show(Ptype);
-      std::string show(Position);
+      std::string show(Square);
       std::string show(Piece);
     }
   }

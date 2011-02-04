@@ -80,7 +80,7 @@ void CheckmateFixedDepthSearcherTest::testZero()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,
+    Move lastMove=Move(Square(2,4),Square(2,3),PPAWN,
 		       PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
@@ -100,7 +100,7 @@ void CheckmateFixedDepthSearcherTest::testZero()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    Move lastMove=Move(Position(1,2),PAWN,BLACK);
+    Move lastMove=Move(Square(1,2),PAWN,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::PawnCheckmate(),pdp);
   }
@@ -142,7 +142,7 @@ void CheckmateFixedDepthSearcherTest::testOne()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    Move lastMove=Move(Position(2,4),Position(3,3),PPAWN,
+    Move lastMove=Move(Square(2,4),Square(3,3),PPAWN,
 		       PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,1);
     CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
@@ -207,8 +207,8 @@ void CheckmateFixedDepthSearcherTest::testThree()
     Move best_move;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
-    CPPUNIT_ASSERT(best_move == Move(Position(9,4),Position(9,3),PPAWN,PTYPE_EMPTY,true,BLACK) ||
-		   best_move == Move(Position(7,1),Position(8,2),PSILVER,KNIGHT,true,BLACK));
+    CPPUNIT_ASSERT(best_move == Move(Square(9,4),Square(9,3),PPAWN,PTYPE_EMPTY,true,BLACK) ||
+		   best_move == Move(Square(7,1),Square(8,2),PSILVER,KNIGHT,true,BLACK));
   }
   {
     NumEffectState state(CsaString(
@@ -228,7 +228,7 @@ void CheckmateFixedDepthSearcherTest::testThree()
     Move best_move;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
-    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(3,3),GOLD,BLACK), best_move);
   }  
 }
 
@@ -253,7 +253,7 @@ void CheckmateFixedDepthSearcherTest::testProofPieces()
     PieceStand pieces;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move, pieces);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
-    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(3,3),GOLD,BLACK), best_move);
     CPPUNIT_ASSERT_EQUAL(PieceStand(0,0,0,0,2,0,0,0), pieces);
   }  
   {
@@ -275,7 +275,7 @@ void CheckmateFixedDepthSearcherTest::testProofPieces()
     PieceStand pieces;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(2, best_move, pieces);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
-    CPPUNIT_ASSERT_EQUAL(Move(Position(4,4),Position(4,1),PROOK,PTYPE_EMPTY,
+    CPPUNIT_ASSERT_EQUAL(Move(Square(4,4),Square(4,1),PROOK,PTYPE_EMPTY,
 			      false,BLACK), 
 			 best_move);
     CPPUNIT_ASSERT_EQUAL(PieceStand(0,4,4,4,0,2,0,0), pieces);
@@ -299,7 +299,7 @@ void CheckmateFixedDepthSearcherTest::testProofPieces()
     PieceStand pieces;
     ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move, pieces);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
-    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(3,3),GOLD,BLACK), best_move);
     CPPUNIT_ASSERT_EQUAL(PieceStand(0,0,1,0,2,0,0,0), pieces);
   }  
 }
@@ -322,7 +322,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    Move lastMove=Move(Position(2,1),GOLD,BLACK);
+    Move lastMove=Move(Square(2,1),GOLD,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,/*0*/1);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoEscape(),pdp);
   }
@@ -342,7 +342,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    Move lastMove=Move(Position(3,1),ROOK,BLACK);
+    Move lastMove=Move(Square(3,1),ROOK,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoEscape(),pdp);
   }
@@ -610,7 +610,7 @@ void CheckmateFixedDepthSearcherTest::testNoPromote()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    const Move m33ki(Position(4,4), Position(3,3), GOLD, PTYPE_EMPTY, false, BLACK);
+    const Move m33ki(Square(4,4), Square(3,3), GOLD, PTYPE_EMPTY, false, BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(m33ki, 3);
     CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
     // 33同飛車不成なら不詰、成ると詰み

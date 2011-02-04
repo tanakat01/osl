@@ -19,8 +19,8 @@ namespace osl
 	OMove(int i) { value = i; }
 	OMove(Move m)
 	{ 
-	  const Position from = m.from();
-	  const Position to = m.to();
+	  const Square from = m.from();
+	  const Square to = m.to();
 	  const int bitFrom = (from.isPieceStand() ? 0 : 
 			       (from.x() << 4 | from.y()));
 	  const int bitTo = (to.isPieceStand() ? 0 : 
@@ -31,19 +31,19 @@ namespace osl
 		   static_cast<unsigned int>(m.ptype()) << 24 |
 		   static_cast<int>(m.player()) << 28);
 	}
-	Position getFrom()
+	Square getFrom()
 	{
 	  if ((value & 0xff) == 0)
-	    return Position::STAND();
+	    return Square::STAND();
 	  else
-	    return Position((value >> 4) & 0xf, value & 0xf);
+	    return Square((value >> 4) & 0xf, value & 0xf);
 	}
-	Position getTo()
+	Square getTo()
 	{
 	  if (((value >> 8) & 0xff) == 0)
-	    return Position::STAND();
+	    return Square::STAND();
 	  else
-	    return Position((value >> 12) & 0xf, (value >> 8) & 0xf);
+	    return Square((value >> 12) & 0xf, (value >> 8) & 0xf);
 	}
 	bool isPromote()
 	{

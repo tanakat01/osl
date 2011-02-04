@@ -84,11 +84,11 @@ PtypeProgress::PtypeProgress(SimpleState const& state)
   {
     if(state.standMask(BLACK).test(num)){
       ret+=Ptype_Progress_Table.progress(newPtypeO(BLACK,Piece_Table.getPtypeOf(num)),
-				     Position::STAND());
+				     Square::STAND());
     }
     else if(state.standMask(WHITE).test(num)){
       ret+=Ptype_Progress_Table.progress(newPtypeO(WHITE,Piece_Table.getPtypeOf(num)),
-				     Position::STAND());
+				     Square::STAND());
     }
     else{
       assert(state.isOnBoard(num));
@@ -117,15 +117,15 @@ osl::progress::PtypeProgressTable::PtypeProgressTable()
   ptype2Val[PROOK]=PtypeProgressTraits<PROOK>::val;
   for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++){
     Ptype ptype=static_cast<Ptype>(i);
-    pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][Position::STAND().index()]=ptype2Val[i]*yVals[5];
-    pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][Position::STAND().index()]=ptype2Val[i]*yVals[5];
+    pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][Square::STAND().index()]=ptype2Val[i]*yVals[5];
+    pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][Square::STAND().index()]=ptype2Val[i]*yVals[5];
     for(int y=1;y<10;y++)
     {
       for(int x=9;x>0;x--)
       {
-	pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][Position(x,y).index()]
+	pos2Val[newPtypeO(BLACK,ptype)-PTYPEO_MIN][Square(x,y).index()]
 	  = ptype2Val[i]*yVals[y];
-	pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][Position(x,10-y).index()]
+	pos2Val[newPtypeO(WHITE,ptype)-PTYPEO_MIN][Square(x,10-y).index()]
 	  = ptype2Val[i]*yVals[y];
       }
     }

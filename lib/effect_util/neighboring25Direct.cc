@@ -4,8 +4,8 @@
 
 bool osl::effect_util::
 Neighboring25Direct::hasEffectFromTo(const NumEffectState& state,
-				     PtypeO ptypeo, Position from, 
-				     Position target, Offset offset)
+				     PtypeO ptypeo, Square from, 
+				     Square target, Offset offset)
 {
   target += offset; // 25 近傍全て試すなら手番による符合変換は不要
   return target.isOnBoard()
@@ -14,8 +14,8 @@ Neighboring25Direct::hasEffectFromTo(const NumEffectState& state,
 
 bool osl::effect_util::
 Neighboring25Direct::hasEffectNaive(const NumEffectState& state,
-				    PtypeO ptypeo, Position from, 
-				    Position target)
+				    PtypeO ptypeo, Square from, 
+				    Square target)
 {
   const Ptype ptype = getPtype(ptypeo);
 	

@@ -1,35 +1,35 @@
 /* position.cc
  */
-#include "osl/position.h"
+#include "osl/square.h"
 #include <boost/static_assert.hpp>
 #include <iostream>
 
-BOOST_STATIC_ASSERT(sizeof(osl::Position) == 4);
+BOOST_STATIC_ASSERT(sizeof(osl::Square) == 4);
 
-bool osl::Position::isOnBoardSlow() const 
+bool osl::Square::isOnBoardSlow() const 
 {
     return (1<=x() && x() <=9 
 	    && 1<=y() && y() <=9);
 }
 
-bool osl::Position::isValid() const
+bool osl::Square::isValid() const
 {
   return isPieceStand() || isOnBoard();
 }
 
-const osl::Position osl::
-Position::positionForBlackSlow(Player player) const
+const osl::Square osl::
+Square::squareForBlackSlow(Player player) const
 {
   if (player == BLACK) 
     return *this;
-  return Position(reverseX(x()),reverseY(y()));
+  return Square(reverseX(x()),reverseY(y()));
 }
 
-std::ostream& osl::operator<<(std::ostream& os, Position position)
+std::ostream& osl::operator<<(std::ostream& os, Square position)
 {
   if (position.isPieceStand())
     return os << "OFF";
-  return os << "Position(" << position.x() << position.y() << ")";
+  return os << "Square(" << position.x() << position.y() << ")";
 }
 
 /* ------------------------------------------------------------------------- */

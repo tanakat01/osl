@@ -32,11 +32,11 @@ namespace osl
  * @param dir - dir方向へのattack
  */
 template<Player P> inline
-bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos, const PieceMask& pinned,
+bool hasEnoughEffect(NumEffectState const& state,Square target,Square pos, const PieceMask& pinned,
 		     const PieceMask& on_board_defense,
   Direction dir)
 {
-  assert(state.getKingPosition(P)==target);
+  assert(state.getKingSquare(P)==target);
   assert(pos.isOnBoard());
   PieceMask pieceMask = state.getEffect(pos)&on_board_defense;
   if(pieceMask.none()) return false;
@@ -48,7 +48,7 @@ bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos, c
     int num=pieceMask.takeOneBit();
     Piece p=state.getPieceOf(num);
     assert(p.isOnBoardByOwner(P));
-    Position pos1=p.position();
+    Square pos1=p.position();
     assert(Board_Table.getShortOffset(Offset32(pos,target))
 	   == pos-target);
     Direction dir1=Board_Table.getShort8<P>(target,pos1);
@@ -61,11 +61,11 @@ bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos, c
 
 template<osl::Player P,osl::Direction Dir>
 uint64_t osl::checkmate::
-King8Info::hasEffectMask(NumEffectState const& state,Position target, PieceMask pinned,
+King8Info::hasEffectMask(NumEffectState const& state,Square target, PieceMask pinned,
 			 PieceMask on_board_defense)
 {
   const Player altP=PlayerTraits<P>::opponent;
-  Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
+  Square pos=target-DirectionPlayerTraits<Dir,P>::offset();
   Piece p=state.getPieceAt(pos);
   if(p.isEdge())
     return 0ull;
@@ -105,7 +105,7 @@ const osl::checkmate::King8Info
 #if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((noinline))
 #endif
-osl::checkmate::King8Info::make(NumEffectState const& state,Position target, PieceMask pinned)
+osl::checkmate::King8Info::make(NumEffectState const& state,Square target, PieceMask pinned)
 {
   PieceMask on_board_defense=state.getOnBoardMask(alt(P));
   on_board_defense.reset(KingTraits<PlayerTraits<P>::opponent>::index);
@@ -137,7 +137,7 @@ const osl::checkmate::King8Info
 __attribute__ ((noinline))
 #endif
 osl::checkmate::
-King8Info::make(NumEffectState const& state, Position target)
+King8Info::make(NumEffectState const& state, Square target)
 {
   return make<P>(state,target,state.pin(alt(P)));
 }
@@ -145,7 +145,7 @@ King8Info::make(NumEffectState const& state, Position target)
 const osl::checkmate::King8Info osl::checkmate::
 King8Info::make(Player attack, NumEffectState const& state)
 {
-  const Position king=state.getKingPosition(alt(attack));
+  const Square king=state.getKingSquare(alt(attack));
   if (attack == BLACK)
     return make<BLACK>(state, king);
   else
@@ -156,7 +156,7 @@ const osl::checkmate::King8Info osl::checkmate::
 King8Info::makeWithPin(Player attack, NumEffectState const& state,
 		       const PieceMask& pins)
 {
-  const Position king=state.getKingPosition(alt(attack));
+  const Square king=state.getKingSquare(alt(attack));
   if (attack == BLACK)
     return make<BLACK>(state, king, pins);
   else
@@ -168,9 +168,9 @@ osl::checkmate::EdgeTable::EdgeTable()
   edge_mask.fill(~(0xfull << 48));
   for (int x=1; x<=9; ++x) {
     for (int y=1; y<=9; ++y) {
-      Position king(x,y);
+      Square king(x,y);
       for (int d=DIRECTION_MIN; d<=SHORT8_DIRECTION_MAX; ++d) {
-	Position target = king+Board_Table.getOffset(BLACK, Direction(d));
+	Square target = king+Board_Table.getOffset(BLACK, Direction(d));
 	if (target.x() <= 1 || target.x() >= 9 || target.y() <=1 || target.y() >=9)
 	  edge_mask[BLACK][king.index()] &= ~(0x100ull<<d);
 	target = king+Board_Table.getOffset(WHITE, Direction(d));

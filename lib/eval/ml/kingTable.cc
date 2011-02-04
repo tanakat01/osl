@@ -27,15 +27,15 @@ MultiInt osl::eval::ml::
 KingPieceRelative::eval(const NumEffectState &state)
 {
   MultiInt value;
-  const Position b_king = state.getKingPosition(BLACK);
-  const Position w_king = state.getKingPosition(WHITE);
+  const Square b_king = state.getKingSquare(BLACK);
+  const Square w_king = state.getKingSquare(WHITE);
   for (int i = 0; i < osl::Piece::SIZE; ++i)
   {
     const osl::Piece piece = state.getPieceOf(i);
     if (!piece.isOnBoard())
       continue;
     const Ptype ptype = piece.ptype();
-    const Position position = piece.position();
+    const Square position = piece.position();
     if (piece.owner() == BLACK)
     {
       const int attack_index = index(state, BLACK,position, w_king);
@@ -146,9 +146,9 @@ MultiInt osl::eval::ml::
 KingPieceRelativeNoSupport::eval(const NumEffectState &state)
 {
   MultiInt result;
-  const CArray<Position, 2> kings = {{ 
-      state.getKingPosition(BLACK),
-      state.getKingPosition(WHITE),
+  const CArray<Square, 2> kings = {{ 
+      state.getKingSquare(BLACK),
+      state.getKingSquare(WHITE),
     }};
   PieceMask black = (~state.effectedMask(BLACK)) & state.getOnBoardMask(BLACK);
   black.reset(KingTraits<BLACK>::index);
@@ -189,9 +189,9 @@ KingPieceRelativeNoSupport::evalWithUpdate(
       state.effectedMask(BLACK),
       state.effectedMask(WHITE)
     }};
-  const CArray<Position, 2> kings = {{ 
-      state.getKingPosition<BLACK>(),
-      state.getKingPosition<WHITE>(),
+  const CArray<Square, 2> kings = {{ 
+      state.getKingSquare<BLACK>(),
+      state.getKingSquare<WHITE>(),
     }};
 
   MultiInt result(last_values);
@@ -330,9 +330,9 @@ MultiInt osl::eval::ml::
 PtypeYY::eval(const NumEffectState &state)
 {
   MultiInt result;
-  const CArray<Position,2> kings = {{ 
-      state.getKingPosition(BLACK),
-      state.getKingPosition(WHITE),
+  const CArray<Square,2> kings = {{ 
+      state.getKingSquare(BLACK),
+      state.getKingSquare(WHITE),
     }};
   for (int i = 0; i < Piece::SIZE; ++i)
   {
@@ -360,9 +360,9 @@ MultiInt osl::eval::ml::PtypeYY::evalWithUpdate(
   if (!moved.isDrop())
   {
     const int index_black = index<BLACK>(moved.oldPtypeO(), moved.from(),
-					 state.getKingPosition<BLACK>());
+					 state.getKingSquare<BLACK>());
     const int index_white = index<WHITE>(moved.oldPtypeO(), moved.from(),
-					 state.getKingPosition<WHITE>());
+					 state.getKingSquare<WHITE>());
     adjust<-1>(index_black, index_white, result);
   }
   Ptype captured = moved.capturePtype();
@@ -370,17 +370,17 @@ MultiInt osl::eval::ml::PtypeYY::evalWithUpdate(
   {
     const PtypeO ptypeO = newPtypeO(alt(moved.player()), captured);
     const int index_black = index<BLACK>(ptypeO, moved.to(),
-					 state.getKingPosition<BLACK>());
+					 state.getKingSquare<BLACK>());
     const int index_white = index<WHITE>(ptypeO, moved.to(),
-					 state.getKingPosition<WHITE>());
+					 state.getKingSquare<WHITE>());
     adjust<-1>(index_black, index_white, result);
   }
 
   {
     const int index_black = index<BLACK>(moved.ptypeO(), moved.to(),
-					 state.getKingPosition<BLACK>());
+					 state.getKingSquare<BLACK>());
     const int index_white = index<WHITE>(moved.ptypeO(), moved.to(),
-					 state.getKingPosition<WHITE>());
+					 state.getKingSquare<WHITE>());
     adjust<1>(index_black, index_white, result);
   }
   return result;
@@ -406,7 +406,7 @@ void osl::eval::ml::King25Effect::countEffectAndPieces(
   int &effect,
   int &piece)
 {
-  const Position king = state.getKingPosition(alt(attack));
+  const Square king = state.getKingSquare(alt(attack));
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -418,7 +418,7 @@ void osl::eval::ml::King25Effect::countEffectAndPieces(
   {
     for (int x = min_x; x <= max_x; ++x)
     {
-      const Position target(x, y);
+      const Square target(x, y);
       count += state.countEffect(attack, target);
       mask |= state.getEffect(target);
     }
@@ -524,7 +524,7 @@ void
 {
   king_verticals.fill(0);
   const Player Defense = PlayerTraits<Attack>::opponent;
-  const Position king = state.getKingPosition(Defense);
+  const Square king = state.getKingSquare(Defense);
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -547,7 +547,7 @@ void
       int y_mask=y_mask_base;
       for (int y = min_y; y <= max_y; ++y, y_mask+=y_mask)
       {
-	const Position target(x, y);
+	const Square target(x, y);
 	const int count = state.countEffect(Attack, target);
 	defense_count += state.countEffect(alt(Attack), target);
 	mask |= state.getEffect(target);
@@ -567,7 +567,7 @@ void
       int y_mask=y_mask_base;
       for (int y = max_y; y >= min_y; --y, y_mask+=y_mask)
       {
-	const Position target(x, y);
+	const Square target(x, y);
 	const int count = state.countEffect(Attack, target);
 	defense_count += state.countEffect(alt(Attack), target);
 	mask |= state.getEffect(target);
@@ -619,7 +619,7 @@ King25EffectY::setUp(const Weights &weights)
 
 
 void osl::eval::ml::
-King25EmptyPositionNoEffect::setUpBase(const Weights &weights, CArray<int, 15>& table)
+King25EmptySquareNoEffect::setUpBase(const Weights &weights, CArray<int, 15>& table)
 {
   table.fill(0);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -630,11 +630,11 @@ King25EmptyPositionNoEffect::setUpBase(const Weights &weights, CArray<int, 15>& 
 
 template <osl::Player defense>
 int osl::eval::ml::
-King25EmptyPositionNoEffect::evalOne(const NumEffectState &state, const CArray<int, 15>& table)
+King25EmptySquareNoEffect::evalOne(const NumEffectState &state, const CArray<int, 15>& table)
 {
   int result = 0;
   const Piece king_piece = state.getKingPiece<defense>();
-  const Position king = king_piece.position();
+  const Square king = king_piece.position();
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -647,7 +647,7 @@ King25EmptyPositionNoEffect::evalOne(const NumEffectState &state, const CArray<i
   {
     for (int y = min_y; y <= max_y; ++y)
     {
-      Position target(x, y);
+      Square target(x, y);
       if (state.getPieceAt(target).isEmpty()
 	  && ! /*state.hasEffectNotBy(defense, king_piece, target)*/
 	  (pieces & state.getEffect(target)).any())
@@ -664,12 +664,12 @@ King25EmptyPositionNoEffect::evalOne(const NumEffectState &state, const CArray<i
 
 template <osl::Player defense>
 std::pair<int,int> osl::eval::ml::
-King25EmptyPositionNoEffect::evalOne(const NumEffectState &state, 
+King25EmptySquareNoEffect::evalOne(const NumEffectState &state, 
 				     const CArray<int, 15>& opening, const CArray<int, 15>& ending)
 {
   int result_o = 0, result_e = 0;
   const Piece king_piece = state.getKingPiece<defense>();
-  const Position king = king_piece.position();
+  const Square king = king_piece.position();
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -682,7 +682,7 @@ King25EmptyPositionNoEffect::evalOne(const NumEffectState &state,
   {
     for (int y = min_y; y <= max_y; ++y)
     {
-      Position target(x, y);
+      Square target(x, y);
       if (state.getPieceAt(target).isEmpty()
 	  && ! /*state.hasEffectNotBy(defense, king_piece, target)*/
 	  (pieces & state.getEffect(target)).any())
@@ -704,7 +704,7 @@ King25EmptyPositionNoEffect::evalOne(const NumEffectState &state,
 }
 
 std::pair<osl::CArray<int,2>, osl::CArray<int,2> > osl::eval::ml::
-King25EmptyPositionNoEffect::eval(const NumEffectState &state, 
+King25EmptySquareNoEffect::eval(const NumEffectState &state, 
 				  const CArray<int, 15>& opening, const CArray<int, 15>& ending)
 {
   std::pair<int,int> b = evalOne<BLACK>(state, opening, ending);
@@ -715,15 +715,15 @@ King25EmptyPositionNoEffect::eval(const NumEffectState &state,
 }
 
 std::pair<osl::CArray<int,2>, osl::CArray<int,2> > osl::eval::ml::
-King25EmptyPositionNoEffect::evalWithUpdate(const NumEffectState &state, Move last_move,
+King25EmptySquareNoEffect::evalWithUpdate(const NumEffectState &state, Move last_move,
 					    const CArray<int, 15>& opening, const CArray<int, 15>& ending,
 					    const CArray<int, 2>& last_opening_value, 
 					    const CArray<int, 2>& last_ending_value)
 {
   BoardMask mb = state.changedEffects(BLACK), mw = state.changedEffects(WHITE);
-  mb.set(Position(last_move.to())); mb.set(Position(last_move.from()));
-  mw.set(Position(last_move.to())); mw.set(Position(last_move.from()));
-  const Position kb = state.getKingPosition<BLACK>(), kw = state.getKingPosition<WHITE>();
+  mb.set(Square(last_move.to())); mb.set(Square(last_move.from()));
+  mw.set(Square(last_move.to())); mw.set(Square(last_move.from()));
+  const Square kb = state.getKingSquare<BLACK>(), kw = state.getKingSquare<WHITE>();
   const bool update_black = mb.anyInRange(Board_Mask_Table5x5.mask(kb));
   const bool update_white = mw.anyInRange(Board_Mask_Table5x5.mask(kw));
   std::pair<int,int> b = update_black 
@@ -739,19 +739,19 @@ King25EmptyPositionNoEffect::evalWithUpdate(const NumEffectState &state, Move la
 
 
 osl::misc::CArray<int, 15>
-osl::eval::ml::King25EmptyPositionNoEffectOpening::table;
+osl::eval::ml::King25EmptySquareNoEffectOpening::table;
 osl::misc::CArray<int, 15>
-osl::eval::ml::King25EmptyPositionNoEffectEnding::table;
+osl::eval::ml::King25EmptySquareNoEffectEnding::table;
 
 const osl::CArray<int,2> osl::eval::ml::
-King25EmptyPositionNoEffectOpening::eval(const NumEffectState &state)
+King25EmptySquareNoEffectOpening::eval(const NumEffectState &state)
 {
   CArray<int, 2> result = {{ evalOne<BLACK>(state, table), evalOne<WHITE>(state, table) }};
   return result;
 }
 
 const osl::CArray<int,2> osl::eval::ml::
-King25EmptyPositionNoEffectEnding::eval(const NumEffectState &state)
+King25EmptySquareNoEffectEnding::eval(const NumEffectState &state)
 {
   CArray<int, 2> result = {{ evalOne<BLACK>(state, table), evalOne<WHITE>(state, table) }};
   return result;
@@ -778,7 +778,7 @@ template <osl::Player Defense>
 osl::eval::ml::EffectState
 osl::eval::ml::King25EffectEach<Stage>::effectState(
   const NumEffectState &state,
-  Position target)
+  Square target)
 {
   if (!state.hasEffectBy(alt(Defense), target))
   {
@@ -792,8 +792,8 @@ osl::eval::ml::King25EffectEach<Stage>::effectState(
 template <int Stage>
 template <osl::Player Defense>
 int osl::eval::ml::King25EffectEach<Stage>::index(
-  const NumEffectState &state, Position king,
-  Position target)
+  const NumEffectState &state, Square king,
+  Square target)
 {
   const Piece piece = state.getPieceAt(target);
   // [0, 2]
@@ -820,7 +820,7 @@ int osl::eval::ml::King25EffectEach<Stage>::evalOne(
   const NumEffectState &state)
 {
   int result = 0;
-  const Position king = state.getKingPosition<Defense>();
+  const Square king = state.getKingSquare<Defense>();
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -829,7 +829,7 @@ int osl::eval::ml::King25EffectEach<Stage>::evalOne(
   {
     for (int y = min_y; y <= max_y; ++y)
     {
-      Position target(x, y);
+      Square target(x, y);
       result += table[index<Defense>(state, king, target)];
     }
   }
@@ -952,7 +952,7 @@ King25EffectEachKXY::setUp(const Weights &weights)
 template <osl::Player Defense>
 int
 osl::eval::ml::King25EffectEachBoth::effectStateIndex3(
-  const NumEffectState &state, Position target)
+  const NumEffectState &state, Square target)
 {
   NumBitmapEffect effect=state.getEffect(target);
   const int d_effect=effect.countEffect(Defense);
@@ -963,7 +963,7 @@ osl::eval::ml::King25EffectEachBoth::effectStateIndex3(
 template <osl::Player Defense>
 void osl::eval::ml::King25EffectEachBoth::index(
   const NumEffectState &state, 
-  Position target, int &index_xy,
+  Square target, int &index_xy,
   int rel_y, int king_x, int king_y, int x_diff)
 {
   const Piece piece = state.getPieceAt(target);
@@ -993,7 +993,7 @@ void osl::eval::ml::King25EffectEachBoth::evalOne(
   const NumEffectState &state, MultiInt &out)
 {
   out.clear();
-  const Position king = state.getKingPosition<Defense>();
+  const Square king = state.getKingSquare<Defense>();
   const int min_dx = std::max(1, king.x() - 2)-king.x();
   const int max_dx = std::min(9, king.x() + 2)-king.x();
   const int min_dy = std::max(1, king.y() - 2)-king.y();
@@ -1010,7 +1010,7 @@ void osl::eval::ml::King25EffectEachBoth::evalOne(
 	int x_diff = dx;
 	for (int dy = min_dy; dy <= max_dy; ++dy)
 	  {
-	    const Position target(king.x()+dx, king.y()+dy);
+	    const Square target(king.x()+dx, king.y()+dy);
 	    // [-2, +2]
 	    const int rel_y = dy * (Defense == BLACK ? 1 : -1);
 	    int index_xy;
@@ -1029,7 +1029,7 @@ void osl::eval::ml::King25EffectEachBoth::evalOne(
 	int x_diff = -dx;
 	for (int dy = min_dy; dy <= max_dy; ++dy)
 	  {
-	    const Position target(king.x()+dx, king.y()+dy);
+	    const Square target(king.x()+dx, king.y()+dy);
 	    // [-2, +2]
 	    const int rel_y = dy * (Defense == BLACK ? 1 : -1);
 	    int index_xy;
@@ -1059,9 +1059,9 @@ osl::eval::ml::King25EffectEachBoth::evalWithUpdate(
   MultiIntPair &values)
 {
   BoardMask mb = state.changedEffects(BLACK), mw = state.changedEffects(WHITE);
-  mb.set(Position(last_move.to())); mb.set(Position(last_move.from()));
-  mw.set(Position(last_move.to())); mw.set(Position(last_move.from()));
-  const Position kb = state.getKingPosition<BLACK>(), kw = state.getKingPosition<WHITE>();
+  mb.set(Square(last_move.to())); mb.set(Square(last_move.from()));
+  mw.set(Square(last_move.to())); mw.set(Square(last_move.from()));
+  const Square kb = state.getKingSquare<BLACK>(), kw = state.getKingSquare<WHITE>();
   const bool update_black = mb.anyInRange(Board_Mask_Table5x5.mask(kb)) ||
     mw.anyInRange(Board_Mask_Table5x5.mask(kb));
   const bool update_white = mw.anyInRange(Board_Mask_Table5x5.mask(kw)) ||
@@ -1092,8 +1092,8 @@ King25EmptyAbs<Opening>::setUp(const Weights &weights)
 
 template <bool Opening>
 template <osl::Player player>
-int osl::eval::ml::King25EmptyAbs<Opening>::index(Position king,
-							    Position target)
+int osl::eval::ml::King25EmptyAbs<Opening>::index(Square king,
+							    Square target)
 {
   int x, target_x;
   if ((player == BLACK && king.x() >= 6) ||
@@ -1120,7 +1120,7 @@ int osl::eval::ml::King25EmptyAbs<Opening>::evalOne(
   const osl::state::NumEffectState &state)
 {
   int result = 0;
-  const Position king = state.getKingPosition<Defense>();
+  const Square king = state.getKingSquare<Defense>();
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -1129,7 +1129,7 @@ int osl::eval::ml::King25EmptyAbs<Opening>::evalOne(
   {
     for (int y = min_y; y <= max_y; ++y)
     {
-      Position target(x, y);
+      Square target(x, y);
       if (target.isOnBoard() && state.getPieceAt(target).isEmpty())
       {
 	result += table[index<Defense>(king, target)];
@@ -1158,13 +1158,13 @@ int osl::eval::ml::King25EmptyAbs<Opening>::evalWithUpdate(
   {
     return eval(state);
   }
-  const osl::Position self_king = state.getKingPosition(moved.player());
-  const osl::Position opp_king = state.getKingPosition(alt(moved.player()));
+  const osl::Square self_king = state.getKingSquare(moved.player());
+  const osl::Square opp_king = state.getKingSquare(alt(moved.player()));
   int result = last_value;
 
   if (!moved.isDrop())
   {
-    const Position from = moved.from();
+    const Square from = moved.from();
     if (std::abs(self_king.x() - moved.from().x()) <= 2 &&
 	std::abs(self_king.y() - moved.from().y()) <= 2)
     {
@@ -1183,7 +1183,7 @@ int osl::eval::ml::King25EmptyAbs<Opening>::evalWithUpdate(
   Ptype captured = moved.capturePtype();
   if (captured == PTYPE_EMPTY)
   {
-    const Position to = moved.to();
+    const Square to = moved.to();
     if (std::abs(self_king.x() - moved.to().x()) <= 2 &&
 	std::abs(self_king.y() - moved.to().y()) <= 2)
     {
@@ -1232,7 +1232,7 @@ template <osl::Player King>
 void osl::eval::ml::King3Pieces::evalOne(const NumEffectState &state,
 						   MultiInt &result)
 {
-  const Position king = state.getKingPosition<King>();
+  const Square king = state.getKingSquare<King>();
   const int vertical_index =
     index<King, VERTICAL>(
       state.getPieceAt(king + DirectionPlayerTraits<U, King>::offset()).ptypeO(),
@@ -1320,9 +1320,9 @@ osl::eval::ml::King3Pieces::evalWithUpdate(
   Move last_move,
   MultiInt &last_value)
 {
-  const CArray<Position,2> kings = {{ 
-      state.getKingPosition(BLACK),
-      state.getKingPosition(WHITE),
+  const CArray<Square,2> kings = {{ 
+      state.getKingSquare(BLACK),
+      state.getKingSquare(WHITE),
     }};
   if ((std::abs(last_move.to().x() - kings[0].x()) <= 1 &&
        std::abs(last_move.to().y() - kings[0].y()) <= 1) ||
@@ -1424,7 +1424,7 @@ osl::MultiInt osl::eval::ml::
 KingMobility::evalOne(const NumEffectState &state)
 {
   MultiInt result;
-  const Position king = state.getKingPosition<P>();
+  const Square king = state.getKingSquare<P>();
   const int king_x = (king.x() > 5 ? 10 - king.x() : king.x()) - 1;
   const int king_y = (P == BLACK ? king.y() : 10 - king.y()) - 1;
   int indexBase=9*8*(king_y+9*king_x);
@@ -1562,7 +1562,7 @@ osl::MultiInt osl::eval::ml::
 KingMobilitySum::evalOne(const NumEffectState &state)
 {
   MultiInt result;
-  const Position king = state.getKingPosition<P>();
+  const Square king = state.getKingSquare<P>();
   int sum=state.kingMobilityAbs(P, UL).y()+state.kingMobilityAbs(P, U).y()+
     state.kingMobilityAbs(P, UR).y()+state.kingMobilityAbs(P, R).x()-
     state.kingMobilityAbs(P, DL).y()-state.kingMobilityAbs(P, D).y()-
@@ -1636,7 +1636,7 @@ osl::MultiInt osl::eval::ml::
 King25BothSide::evalOne(const NumEffectState &state,
 			const CArray<int, 5> &effects)
 {
-  const Position king=state.getKingPosition<P>();
+  const Square king=state.getKingSquare<P>();
   const int king_y = (P==BLACK ? king.y() : 10 - king.y());
   const int king_x = (king.x() >= 6 ? 10 - king.x() : king.x());
   if ((P== BLACK && king.x() > 5) || (P==WHITE && king.x() < 5)){
@@ -1750,7 +1750,7 @@ King25Effect3::evalOne(const NumEffectState &state,
 		       stand_count, stand_with_knight, attacked_count)] +
       y_table[indexY(piece_count, with_knight,
 		     stand_count, stand_with_knight, attacked_count,
-		     state.getKingPosition<WHITE>().y())];
+		     state.getKingSquare<WHITE>().y())];
   }
   else
   {
@@ -1758,7 +1758,7 @@ King25Effect3::evalOne(const NumEffectState &state,
 			 stand_count, stand_with_knight, attacked_count)] +
 	     y_table[indexY(piece_count, with_knight,
 			    stand_count, stand_with_knight, attacked_count,
-			    10 - state.getKingPosition<BLACK>().y())]);
+			    10 - state.getKingSquare<BLACK>().y())]);
   }
 }
 
@@ -1810,9 +1810,9 @@ King25Mobility::eval(const NumEffectState &state,
 		     const CArray<int, 5> &black,
 		     const CArray<int, 5> &white)
 {
-  const CArray<Position,2> kings = {{ 
-      state.getKingPosition<BLACK>(),
-      state.getKingPosition<WHITE>(),
+  const CArray<Square,2> kings = {{ 
+      state.getKingSquare<BLACK>(),
+      state.getKingSquare<WHITE>(),
     }};
   MultiInt result;
   for (size_t i = 1; i < black.size(); ++i)
@@ -1886,8 +1886,8 @@ King25EffectCountCombination::evalOne(const NumEffectState &state,
 				    state.countPiecesOnStand<BISHOP>(Defense) +
 				    state.countPiecesOnStand<GOLD>(Defense) +
 				    state.countPiecesOnStand<SILVER>(Defense));
-  const int y = (Attack == BLACK ? state.getKingPosition<Defense>().y() :
-		 10 - state.getKingPosition<Defense>().y());
+  const int y = (Attack == BLACK ? state.getKingSquare<Defense>().y() :
+		 10 - state.getKingSquare<Defense>().y());
   MultiInt result = table[attack_count + 10 * defense_count] +
     y_table[y - 1 + 9 * (attack_count + 10 * defense_count)];
   if (Attack == BLACK)

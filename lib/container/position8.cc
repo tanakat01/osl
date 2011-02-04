@@ -3,9 +3,9 @@
 #include "osl/container/position8.h"
 
 #ifndef MINIMAL
-std::ostream& osl::container::operator<<(std::ostream& os, const Position8& v)
+std::ostream& osl::container::operator<<(std::ostream& os, const Square8& v)
 {
-  os << "Position8(";
+  os << "Square8(";
   for (size_t i=0; i<v.size(); ++i)
     os << " " << v[i].x() << v[i].y();
   return os << ")";

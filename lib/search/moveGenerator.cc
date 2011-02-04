@@ -300,7 +300,7 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
   const Move last_move = sstate.lastMove();
   if (! last_move.isNormal())
     return;
-  const Position last_to = last_move.to();
+  const Square last_to = last_move.to();
   
   const NumEffectState& state = sstate.state();
 #ifndef MINIMAL
@@ -425,7 +425,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
 #ifndef MINIMAL
 template <osl::Player P>
 void osl::search::
-MoveGenerator::quiesceCapture(const NumEffectState& state, Position to)
+MoveGenerator::quiesceCapture(const NumEffectState& state, Square to)
 {
   MoveVector moves;
   move_generator::GenerateCapture::generate(state, to, moves);

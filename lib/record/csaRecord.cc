@@ -104,7 +104,7 @@ namespace osl
 	  case '-':{ /* 後手の駒 */
 	    Player pl=csa::charToPlayer(s.at(1));
 	    for(int i=2;i<=(int)s.length()-4;i+=4){
-	      Position pos=csa::strToPos(s.substr(i,2));
+	      Square pos=csa::strToPos(s.substr(i,2));
 	      if(s.substr(i+2,2) == "AL"){
 		state->setPieceAll(pl);
 	      }
@@ -121,7 +121,7 @@ namespace osl
 	      for(unsigned int x=9,i=2;i<s.length();i+=3,x--){
 		if(s.at(i)==' ') continue;
 		Player pl=csa::charToPlayer(s.at(i));
-		Position pos(x,y);
+		Square pos(x,y);
 		Ptype ptype=csa::strToPtype(s.substr(i+1,2));
 		state->setPiece(pl,pos,ptype);
 	      }

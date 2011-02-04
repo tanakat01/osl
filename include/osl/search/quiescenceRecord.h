@@ -164,27 +164,27 @@ namespace osl
       }
 
       template <Player Turn>
-      const Position8 sendOffPosition(const NumEffectState& state) const
+      const Square8 sendOffSquare(const NumEffectState& state) const
       {
 #ifdef OSL_SMP
 	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
 	assert(Turn == state.getTurn());
-	Position8 ret;
-	const Position king_position = state.getKingPosition(alt(Turn));
-	if (threatmate.sendoffs == SendOffPosition::invalidData())
-	  threatmate.sendoffs = SendOffPosition::find<Turn>(state, king_position, ret);
+	Square8 ret;
+	const Square king_position = state.getKingSquare(alt(Turn));
+	if (threatmate.sendoffs == SendOffSquare::invalidData())
+	  threatmate.sendoffs = SendOffSquare::find<Turn>(state, king_position, ret);
 	else
-	  SendOffPosition::unpack(threatmate.sendoffs, king_position, ret);
+	  SendOffSquare::unpack(threatmate.sendoffs, king_position, ret);
 	return ret;
       }
-      const Position8
-      sendOffPosition(Player turn, const NumEffectState& state) const
+      const Square8
+      sendOffSquare(Player turn, const NumEffectState& state) const
       {
 	if (turn == BLACK)
-	  return sendOffPosition<BLACK>(state);
+	  return sendOffSquare<BLACK>(state);
 	else
-	  return sendOffPosition<WHITE>(state);
+	  return sendOffSquare<WHITE>(state);
       }
       /**
        * @param max このrecordで使って良いノード数

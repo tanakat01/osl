@@ -4,7 +4,7 @@
 #define _APPLY_MOVE_H
 
 #include "osl/apply_move/applyDoUndoXMove.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/move.h"
 #include "osl/piece.h"
 #include <boost/type_traits.hpp>
@@ -23,7 +23,7 @@ namespace osl
       {
 	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
 	state.changeTurn();
-	f(Position::STAND());
+	f(Square::STAND());
 	state.changeTurn();
       }
     };
@@ -56,8 +56,8 @@ namespace osl
 	assert(move.isValid());
 	assert(state.isAlmostValidMove(move));
 	assert(P == move.player());
-	Position from=move.from();
-	Position to=move.to();
+	Square from=move.from();
+	Square to=move.to();
 	if (from.isPieceStand())
 	{
 	  assert(state.getPieceAt(to) == Piece::EMPTY());
@@ -120,8 +120,8 @@ namespace osl
 	}
 
 	assert(state.isAlmostValidMove(move));
-	const Position from=move.from();
-	const Position to=move.to();
+	const Square from=move.from();
+	const Square to=move.to();
 	if (from.isPieceStand())
 	{
 	  state.doDropMove(to,move.ptype());

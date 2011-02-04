@@ -16,7 +16,7 @@ namespace osl
       template <class Action>
       static void generateDir(const NumEffectState& state, Action& action, const Direction& dir)
       {
-	Position pos = state.getKingPosition<P>()
+	Square pos = state.getKingSquare<P>()
 	  + Board_Table.getOffset<P>(dir);
 	if (pos.isEdge()) return;
 

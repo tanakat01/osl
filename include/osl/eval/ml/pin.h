@@ -28,7 +28,7 @@ namespace osl
 
       class Pin
       {
-	static int index(const Position king,
+	static int index(const Square king,
 			 const Piece piece)
 	{
 	  return std::abs(piece.position().x() - king.x()) * 17 +
@@ -54,7 +54,7 @@ namespace osl
 	template <Player Defense>
 	static bool pawnAttack(const NumEffectState &state, Piece piece)
 	{
-	  const Position up =
+	  const Square up =
 	    piece.position() + DirectionPlayerTraits<U, Defense>::offset();
 	  return (up.isOnBoard() &&
 		  (state.hasEffectByPtypeStrict<PAWN>(alt(Defense), up) 

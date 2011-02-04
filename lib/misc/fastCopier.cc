@@ -174,7 +174,7 @@ inline void osl::misc::FastCopier::copy(NumSimpleEffectTable *dst, const NumSimp
 #else
   for(int x=1;x<=9;x++)
     for(int y=1;y<=9;y++)
-      (*dst).effects[Position(x,y).index()]=(*src).effects[Position(x,y).index()];
+      (*dst).effects[Square(x,y).index()]=(*src).effects[Square(x,y).index()];
 #endif
 }
 void osl::misc::FastCopier::copy(NumEffectState *dst, const osl::state::NumEffectState *src){
@@ -276,7 +276,7 @@ void osl::misc::FastCopier::copy(NumEffectState *dst, const osl::state::NumEffec
 #else
   for(int x=1;x<=9;x++)
     for(int y=1;y<=9;y++)
-      (*dst).board[Position(x,y).index()]=(*src).board[Position(x,y).index()];
+      (*dst).board[Square(x,y).index()]=(*src).board[Square(x,y).index()];
   (*dst).pieces=(*src).pieces;
 #endif
   (*dst).pawnMask=(*src).pawnMask;

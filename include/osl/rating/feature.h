@@ -91,7 +91,7 @@ namespace osl
     public:
       static const std::string name(int self, int opponent);
       Block(int s, int o) : Feature(name(s, o)), self(s), opponent(o) {}
-      static int count(const NumEffectState& state, Position position, Player player) 
+      static int count(const NumEffectState& state, Square position, Player player) 
       {
 	return (state.effectPtype<LANCE>(player, position).ptype() == LANCE)
 	  + state.hasEffectByPtype<BISHOP>(player, position)
@@ -108,7 +108,7 @@ namespace osl
     // { none, tate, naname, both }
     struct CountOpen
     {
-      static int index(const NumEffectState& state, Player player, Position from) 
+      static int index(const NumEffectState& state, Player player, Square from) 
       {
 	if (from.isPieceStand())
 	  return -1;
@@ -223,7 +223,7 @@ namespace osl
       explicit BadLance(bool h) : Feature(h ? "StrongBadLance" : "WeakBadLance"), has_effect(h)
       {
       }
-      static bool basicMatch(const NumEffectState& state, Move move, Position front) 
+      static bool basicMatch(const NumEffectState& state, Move move, Square front) 
       {
 	if (! (move.isDrop() && move.ptype() == LANCE))
 	  return false;
@@ -233,7 +233,7 @@ namespace osl
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	const Position front = Board_Table.nextPosition(move.player(), move.to(), U);
+	const Square front = Board_Table.nextSquare(move.player(), move.to(), U);
 	return basicMatch(state, move, front)
 	  && ((!has_effect) ^ state.hasEffectBy(alt(move.player()), front));
       }

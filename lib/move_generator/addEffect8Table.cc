@@ -37,7 +37,7 @@ namespace addeffect8{
 }
 
 void
-osl::move_generator::addeffect8::AddEffect8Table::initDropPosition()
+osl::move_generator::addeffect8::AddEffect8Table::initDropSquare()
 {
   for(int i=PTYPE_BASIC_MIN;i<=PTYPE_MAX;i++){
     Ptype ptype=static_cast<Ptype>(i);
@@ -45,32 +45,32 @@ osl::move_generator::addeffect8::AddEffect8Table::initDropPosition()
     if(Ptype_Table.hasLongMove(ptype)) continue;
     for(int x=1;x<=9;x++)
       for(int y=1;y<=9;y++){
-	Position pos(x,y);
+	Square pos(x,y);
 	int index=0;
 	for(int x1=1;x1<=9;x1++)
 	  for(int y1=1;y1<=9;y1++){
-	    Position pos1(x1,y1);
+	    Square pos1(x1,y1);
 	    if(pos==pos1)continue;
 	    // 直接利きがある時は除く
 	    if(hasUnblockableEffect(ptype,x-x1,y-y1)) continue;
 	    for(int dx0=-1;dx0<=1;dx0++)
 	      for(int dy0=-1;dy0<=1;dy0++){
 		int x2=x+dx0,y2=y+dy0;
-		Position pos2(x2,y2);
+		Square pos2(x2,y2);
 		if(!pos2.isOnBoard()) continue;
 		if(hasUnblockableEffect(ptype,x2-x1,y2-y1))
 		  goto found;
 	      }
 	    continue;
 	  found:
-	    dropPosition[ptype](pos.index(),index++)=pos1;
+	    dropSquare[ptype](pos.index(),index++)=pos1;
 	  }
       }
   }
 }
 
 void
-osl::move_generator::addeffect8::AddEffect8Table::initLongDropPosition()
+osl::move_generator::addeffect8::AddEffect8Table::initLongDropSquare()
 {
   for(int i=PTYPE_BASIC_MIN;i<=PTYPE_MAX;i++){
     Ptype ptype=static_cast<Ptype>(i);
@@ -78,16 +78,16 @@ osl::move_generator::addeffect8::AddEffect8Table::initLongDropPosition()
     assert(ptype==ROOK || ptype==BISHOP || ptype==LANCE);
     for(int x=1;x<=9;x++)
       for(int y=1;y<=9;y++){
-	const Position pos(x,y);
+	const Square pos(x,y);
 	int sIndex=0,dIndex=0,index1=0,index2=0;
 	for(int x1=1;x1<=9;x1++)
 	  for(int y1=1;y1<=9;y1++){
-	    Position pos1(x1,y1);
+	    Square pos1(x1,y1);
 	    if(pos==pos1)continue;
 	    // 直接利きがある時はdirectにチャレンジ
 	    if(hasEffect(ptype,x-x1,y-y1)){
 	      if(!hasUnblockableEffect(ptype,x-x1,y-y1)) continue;
-	      Position pos2(x+(x1-x)*2,y+(y1-y)*2);
+	      Square pos2(x+(x1-x)*2,y+(y1-y)*2);
 	      if(!pos2.isOnBoard()) continue;
 	      longDropDirect[ptype](pos.index(),dIndex++)=Offset(x1-x,y1-y);
 	      continue;
@@ -97,7 +97,7 @@ osl::move_generator::addeffect8::AddEffect8Table::initLongDropPosition()
 	    for(int dx0=-1;dx0<=1;dx0++)
 	      for(int dy0=-1;dy0<=1;dy0++){
 		int x2=x+dx0,y2=y+dy0;
-		Position pos2(x2,y2);
+		Square pos2(x2,y2);
 		if(pos2==pos) continue;
 		if(!pos2.isOnBoard()) continue;
 		if(hasUnblockableEffect(ptype,x2-x1,y2-y1)){
@@ -107,13 +107,13 @@ osl::move_generator::addeffect8::AddEffect8Table::initLongDropPosition()
 	      }
 	    if(count>0){
 	      if(abs(x-x1)<=1 && abs(y-y1)<=1)
-		dropPosition[ptype](pos.index(),sIndex++)=pos1;
+		dropSquare[ptype](pos.index(),sIndex++)=pos1;
 	      else if(count==1){
-		longDropPosition[ptype](pos.index(),index1++)=
+		longDropSquare[ptype](pos.index(),index1++)=
 		  PO(pos1,Offset(dxs[0],dys[0]));
 	      }
 	      else if(count==2){
-		longDrop2Position[ptype](pos.index(),index2++)=
+		longDrop2Square[ptype](pos.index(),index2++)=
 		  POO(pos1,OffsetPair(Offset(dxs[0],dys[0]),
 				      Offset(dxs[1],dys[1])));
 	      }
@@ -216,8 +216,8 @@ osl::move_generator::addeffect8::AddEffect8Table::initMoveOffset()
 }
 osl::move_generator::addeffect8::AddEffect8Table::AddEffect8Table()
 {
-  initDropPosition();
-  initLongDropPosition();
+  initDropSquare();
+  initLongDropSquare();
   initMoveOffset();
 }
 // ;;; Local Variables:

@@ -57,7 +57,7 @@ show(const SimpleState& state)
   for (int y=1; y<=9; ++y) {
     int empty_count = 0;
     for (int x=9; x>=1; --x) {
-      const Piece p = state.getPieceOnBoard(Position(x,y));
+      const Piece p = state.getPieceOnBoard(Square(x,y));
       if (p.isEmpty()) {
 	++empty_count;
 	continue;
@@ -119,7 +119,7 @@ void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
     const char c = word[i];
     if (isalpha(c)) {
       const PtypeO ptypeo = charToPtypeO(c);
-      state.setPiece(getOwner(ptypeo), Position(x,y), getPtype(ptypeo));
+      state.setPiece(getOwner(ptypeo), Square(x,y), getPtype(ptypeo));
       --x;
     } else if (c == '+') {
       if ( (i+1) >= word.size() )
@@ -131,7 +131,7 @@ void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
       if (!canPromote(ptypeo))
         throw ParseError(word);
       const PtypeO promoted = promote(ptypeo);
-      state.setPiece(getOwner(promoted), Position(x,y), getPtype(promoted));
+      state.setPiece(getOwner(promoted), Square(x,y), getPtype(promoted));
       --x;
       ++i;
     } else if (c == '/') {
@@ -187,7 +187,7 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
 	if (isalpha(c)) {
 	  PtypeO ptypeo = charToPtypeO(c);
 	  for (int j=0; j<std::max(1, prefix); ++j)
-	    state.setPiece(getOwner(ptypeo), Position::STAND(), getPtype(ptypeo));
+	    state.setPiece(getOwner(ptypeo), Square::STAND(), getPtype(ptypeo));
 	  prefix = 0;
 	}
 	else {

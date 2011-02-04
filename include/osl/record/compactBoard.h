@@ -13,7 +13,7 @@ namespace osl
     public:
       OPiece(Piece p)
       {
-	const Position pos = p.position();
+	const Square pos = p.position();
 	const int bitPos = position2Bits(pos);
 	value = (static_cast<int>(p.owner()) << 20 |
 		 static_cast<int>(p.ptype()) << 16 | bitPos);
@@ -22,9 +22,9 @@ namespace osl
       {
 	value = i;
       }
-      Position getPosition() const
+      Square getSquare() const
       {
-        return bits2Position(value);
+        return bits2Square(value);
       }
       Ptype getPtype() const
       {
@@ -37,9 +37,9 @@ namespace osl
       operator int() const { return value; }
 
       /** Converts a position to an integer (bits) */
-      static int position2Bits(const Position& pos);
-      /** Converts an integer (bits) to Position */
-      static Position bits2Position(const int bit_position);
+      static int position2Bits(const Square& pos);
+      /** Converts an integer (bits) to Square */
+      static Square bits2Square(const int bit_position);
     private:
       int value;
     };

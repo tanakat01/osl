@@ -25,9 +25,9 @@ osl::rating::AttackKing8Group::AttackKing8Group()
 int osl::rating::AttackKing8Group::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
 {
   const Ptype self = move.ptype();
-  const Position position
+  const Square position
     = Neighboring8Direct::findNearest(state, move.ptypeO(), move.to(), 
-				      state.getKingPosition(alt(state.getTurn())));
+				      state.getKingSquare(alt(state.getTurn())));
   if (position.isPieceStand() || position == move.from())
     return -1;
   if (! move.isDrop() && state.hasEffectByPiece(state.getPieceOnBoard(move.from()), position))

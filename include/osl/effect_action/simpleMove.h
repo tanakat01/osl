@@ -1,7 +1,7 @@
 #ifndef _SIMPLE_ALWAYS_MOVE_ACTION_H
 #define _SIMPLE_ALWAYS_MOVE_ACTION_H
 #include "osl/piece.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/move_action/concept.h"
 
 namespace osl
@@ -20,8 +20,8 @@ namespace osl
     public:
       SimpleMove(Action & a) :ac(a){}
       template<Player P,Ptype Type>
-      void doActionPtype(Piece p1,Position to){
-	Position from=p1.position(); 
+      void doActionPtype(Piece p1,Square to){
+	Square from=p1.position(); 
 	if(canPromote(Type) &&
 	   !p1.isPromotedNotKingGold() &&
 	   (to.canPromote<P>() || from.canPromote<P>())){
@@ -34,8 +34,8 @@ namespace osl
 	}
       }
       template<Player P>
-      void doAction(Piece p1,Position to){
-	Position from=p1.position(); 
+      void doAction(Piece p1,Square to){
+	Square from=p1.position(); 
 	Ptype ptype=p1.ptype();
 	if(canPromote(ptype)){
 	  if (to.canPromote<P>()){

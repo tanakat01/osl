@@ -71,8 +71,8 @@ namespace osl
        * 桂馬は表をひく必要がないので呼び出し側で処理する．
        * @return 空王手の場合は 0 のことがある．
        */
-      const Liberty countLibertyShortNotKnight(Player player, Position to, Ptype ptype, 
-					       Position king, King8Info info) const
+      const Liberty countLibertyShortNotKnight(Player player, Square to, Ptype ptype, 
+					       Square king, King8Info info) const
       {
 	assert(Neighboring8::isNeighboring8(to, king));
 	assert(ptype != KNIGHT);
@@ -83,8 +83,8 @@ namespace osl
 	  : Board_Table.getShort8<WHITE>(to, king);
 	return countLiberty(ptype, d, liberty_mask);
       }
-      const Liberty countLibertyLong(Player player, Position to, Ptype ptype, 
-				     Position king, King8Info info) const
+      const Liberty countLibertyLong(Player player, Square to, Ptype ptype, 
+				     Square king, King8Info info) const
       {
 	assert(! Neighboring8::isNeighboring8(to, king));
 	const unsigned int liberty_mask = info.liberty();
@@ -110,12 +110,12 @@ namespace osl
        * move は王手である必要がある
        */
       int countLiberty(const NumEffectState& state, int liberty_count,
-		       Move move, Position king, King8Info info) const
+		       Move move, Square king, King8Info info) const
       {
 	assert(liberty_count == misc::BitOp::countBit(info.liberty()));
 	const Player attack = move.player();
 	const Player defense = alt(attack);
-	const Position to = move.to();
+	const Square to = move.to();
 	const Ptype ptype = move.ptype();
 	if (ptype == KNIGHT)
 	  return std::max(1,liberty_count + state.countEffect(defense, to));
@@ -164,7 +164,7 @@ namespace osl
       /** 移動 のみ */
       int libertyAfterAllMove(const NumEffectState& state) const;
       int libertyAfterAllMove(const NumEffectState& state, Player attack,
-			      King8Info info, Position king) const;
+			      King8Info info, Square king) const;
       /** 全て */
       int libertyAfterAllCheck(const NumEffectState& state) const;
 
@@ -173,7 +173,7 @@ namespace osl
       const ProofDisproof attackEstimation(const NumEffectState& state) const;
       const ProofDisproof attackEstimation(const NumEffectState& state,
 					   Player attack,
-					   King8Info info, Position king) const;
+					   King8Info info, Square king) const;
     };
     extern const ProofNumberTable Proof_Number_Table;
   }

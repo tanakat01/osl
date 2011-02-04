@@ -41,14 +41,14 @@ namespace osl
 
     class HashGenTable
     {
-      CArray2d<HashKey,Position::SIZE,PTYPEO_SIZE> hashKey;
+      CArray2d<HashKey,Square::SIZE,PTYPEO_SIZE> hashKey;
     public:
       HashGenTable();
-      void addHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
+      void addHashKey(HashKey& hk,Square pos,PtypeO ptypeo) const{
 	assert(pos.isValid() && isValidPtypeO(ptypeo));
 	hk+=hashKey[pos.index()][ptypeo-PTYPEO_MIN];
       }
-      void subHashKey(HashKey& hk,Position pos,PtypeO ptypeo) const{
+      void subHashKey(HashKey& hk,Square pos,PtypeO ptypeo) const{
 	assert(pos.isValid() && isValidPtypeO(ptypeo));
 	hk-=hashKey[pos.index()][ptypeo-PTYPEO_MIN];
       }

@@ -455,8 +455,8 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 				   white_attack_piece,
 				   black_attack_supported_piece,
 				   white_attack_supported_piece,
-				   state.getKingPosition<BLACK>().y(),
-				   state.getKingPosition<WHITE>().y());
+				   state.getKingSquare<BLACK>().y(),
+				   state.getKingSquare<WHITE>().y());
 
     recalculated_stage_value = result_supported + result_supported_y;
     king_rook_bishop[BLACK]=KingRookBishop::evalOne<BLACK>(state);
@@ -606,10 +606,10 @@ void osl::eval::ml::
 OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
 {
   assert(last_move.player()==P);
-  const Position opp_king =
-    new_state.getKingPosition<PlayerTraits<P>::opponent>();
-  const Position self_king =
-    new_state.getKingPosition<P>();
+  const Square opp_king =
+    new_state.getKingSquare<PlayerTraits<P>::opponent>();
+  const Square self_king =
+    new_state.getKingSquare<P>();
   Ptype captured = last_move.capturePtype();
   if (captured != PTYPE_EMPTY)
   {
@@ -692,7 +692,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   {
     pawns[P][last_move.to().x() - 1] = last_move.to().y();
   }
-  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
   {
     BoardMask mask = new_state.changedEffects();
     mask.set(last_move.from());
@@ -811,8 +811,8 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
 				   white_attack_piece,
 				   black_attack_supported_piece,
 				   white_attack_supported_piece,
-				   new_state.getKingPosition<BLACK>().y(),
-				   new_state.getKingPosition<WHITE>().y());
+				   new_state.getKingSquare<BLACK>().y(),
+				   new_state.getKingSquare<WHITE>().y());
     recalculated_stage_value += result_supported + result_supported_y;
     if(isMajorNonPieceOK(last_move.ptype()) || 
        isMajorNonPieceOK(last_move.capturePtype())){ // rook or bishop

@@ -694,9 +694,9 @@ osl::rating::
 StandardFeatureSet::StandardFeatureSet(bool allow_load_failure)
 {
   add(new CaptureGroup());
-  add(new PositionYGroup());
+  add(new SquareYGroup());
   add(new RelativeKingXGroup(true));
-  add(new PositionXGroup());
+  add(new SquareXGroup());
   add(new TakeBackGroup());
   add(new RelativeKingYGroup(true));
   add(new FromEffectGroup());

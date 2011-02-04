@@ -2,19 +2,19 @@
  */
 #include "osl/eval/see.h"
 #include "osl/eval/pieceEval.h"
-#include "osl/effect_action/storePtypeOPosition.h"
+#include "osl/effect_action/storePtypeOSquare.h"
 
 struct osl::eval::See::FindEffectMore
 {
-  PtypeOPositionVector *direct;
-  PtypeOPositionVector *more;
-  Position target;
+  PtypeOSquareVector *direct;
+  PtypeOSquareVector *more;
+  Square target;
   const NumEffectState *state;
   
   template<Player P,Ptype Type>
   void doActionPtype(Piece p) { store(p); }
   template<Player P>
-  void doAction(Piece p, Position) { store(p);}
+  void doAction(Piece p, Square) { store(p);}
   void store(Piece p);  
 };
 
@@ -27,12 +27,12 @@ FindEffectMore::store(Piece p)
 
 template <osl::Player P>
 void osl::eval::
-See::findEffectPieces(const NumEffectState& state, Position effect_to,
+See::findEffectPieces(const NumEffectState& state, Square effect_to,
 		      const PieceMask& /*my_pin*/, const PieceMask& op_pin,
-		      PtypeOPositionVector& my_pieces, 
-		      PtypeOPositionVector& op_pieces)
+		      PtypeOSquareVector& my_pieces, 
+		      PtypeOSquareVector& op_pieces)
 {
-  typedef effect_action::StorePtypeOPosition store_t;
+  typedef effect_action::StorePtypeOSquare store_t;
   store_t op_pieces_store(&op_pieces, effect_to);
   state.forEachEffect<PlayerTraits<P>::opponent,store_t>(effect_to, op_pieces_store, op_pin);
   if (op_pieces.empty())
@@ -45,7 +45,7 @@ See::findEffectPieces(const NumEffectState& state, Position effect_to,
     my_pieces.sort();
     return;
   }
-  PtypeOPositionVector my_pieces_more;
+  PtypeOSquareVector my_pieces_more;
   FindEffectMore action = { &my_pieces, &my_pieces_more, effect_to, &state };
   state.forEachEffect<P,FindEffectMore>(effect_to, action); // ignore my_pin
   my_pieces.sort();
@@ -66,13 +66,13 @@ template <osl::Player P>
 void osl::eval::
 See::findEffectPiecesAfterMove(const NumEffectState& state, Move move,
 			       const PieceMask& /*my_pin*/, const PieceMask& op_pin,
-			       PtypeOPositionVector& my_pieces, 
-			       PtypeOPositionVector& op_pieces)
+			       PtypeOSquareVector& my_pieces, 
+			       PtypeOSquareVector& op_pieces)
 {
-  const Position from=move.from();
-  const Position to=move.to();
+  const Square from=move.from();
+  const Square to=move.to();
 
-  typedef effect_action::StorePtypeOPosition store_t;
+  typedef effect_action::StorePtypeOSquare store_t;
   store_t op_pieces_store(&op_pieces, to);
   state.forEachEffect<PlayerTraits<P>::opponent,store_t>(to, op_pieces_store, op_pin);
   if (op_pieces.empty())
@@ -90,7 +90,7 @@ See::findEffectPiecesAfterMove(const NumEffectState& state, Move move,
     return;
   }
 
-  PtypeOPositionVector my_pieces_more;
+  PtypeOSquareVector my_pieces_more;
   findAdditionalPieces(state, move.player(), to, moved.position(), my_pieces_more);
 
   FindEffectMore action = { &my_pieces, &my_pieces_more, to, &state };
@@ -111,9 +111,9 @@ See::findEffectPiecesAfterMove(const NumEffectState& state, Move move,
 
 template <osl::Player P>
 int osl::eval::
-See::computeValue(Position target, PtypeO ptypeO, 
-		  const PtypeOPositionVector& my_pieces, 
-		  const PtypeOPositionVector& op_pieces)
+See::computeValue(Square target, PtypeO ptypeO, 
+		  const PtypeOSquareVector& my_pieces, 
+		  const PtypeOSquareVector& op_pieces)
 {
   int val = 0;
   CArray<int,Piece::SIZE> vals;
@@ -167,9 +167,9 @@ int osl::eval::See::seeInteral(const NumEffectState& state, Move move,
 {
   assert(state.isAlmostValidMove(move));
   
-  const Position from=move.from();
-  const Position to=move.to();
-  PtypeOPositionVector my_pieces, op_pieces;
+  const Square from=move.from();
+  const Square to=move.to();
+  PtypeOSquareVector my_pieces, op_pieces;
   int val=0; 
   if (from.isPieceStand())
   {
@@ -196,9 +196,9 @@ int osl::eval::See::see(const NumEffectState& state, Move move,
 
 void osl::eval::
 See::findAdditionalPieces(const NumEffectState& state, Player attack, 
-			  Position target,
-			  Position from,
-			  PtypeOPositionVector& out)
+			  Square target,
+			  Square from,
+			  PtypeOSquareVector& out)
 {
   const Offset32 diff32 = Offset32(from, target);
   const Offset step = Board_Table.getShortOffsetNotKnight(diff32);

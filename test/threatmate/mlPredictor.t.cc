@@ -38,7 +38,7 @@ void MlPredictorTest::setUp()
 void MlPredictorTest::testBeginning()
 {
   const NumEffectState state((SimpleState(HIRATE)));
-  const Move move = Move(Position(3,3), PAWN, WHITE);
+  const Move move = Move(Square(3,3), PAWN, WHITE);
   MlPredictor Ml;
   CPPUNIT_ASSERT( Ml.predict(state, move) < 0.0 ); 
   CPPUNIT_ASSERT( Ml.probability(state, move) < 0.5 ); 
@@ -59,7 +59,7 @@ void MlPredictorTest::testAddEffect()
 				       "P+00KI00FU\n"
 				       "P-00KA00GI00GI00GI00FU00FU\n"
 				       "-\n").getInitialState());
-  const Move move = Move(Position(5,2), ROOK, BLACK);
+  const Move move = Move(Square(5,2), ROOK, BLACK);
   MlPredictor Ml;
   CPPUNIT_ASSERT( Ml.predict(state, move) > 0.0 ); 
   CPPUNIT_ASSERT( Ml.probability(state, move) > 0.5 ); 
@@ -81,7 +81,7 @@ void MlPredictorTest::testNotAddEffect()
 				       "P-00FU00FU00FU00FU00FU00FU\n"
 				       "-\n").getInitialState());
 
-  const Move move = Move(Position(3,6), BISHOP, BLACK);
+  const Move move = Move(Square(3,6), BISHOP, BLACK);
   MlPredictor Ml;
   CPPUNIT_ASSERT( Ml.predict(state, move) < 0.0 ); 
   CPPUNIT_ASSERT( Ml.probability(state, move) < 0.5 ); 
@@ -103,7 +103,7 @@ void MlPredictorTest::testCheck()
 				       "P-00KA00KY00FU00FU00FU00FU00FU00FU\n"
 				       "-\n").getInitialState());
 
-  const Move move = Move(Position(2,3), LANCE, BLACK);
+  const Move move = Move(Square(2,3), LANCE, BLACK);
   MlPredictor Ml;
   CPPUNIT_ASSERT( Ml.predict(state, move) > 0.0 ); 
   CPPUNIT_ASSERT( Ml.probability(state, move) > 0.5 ); 

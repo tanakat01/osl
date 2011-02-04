@@ -92,7 +92,7 @@ void DualDfpnTest::testDistance()
   const bool win = checker.isWinningState<BLACK>
     (10, state, HashKey(state), path, check_move);
   CPPUNIT_ASSERT_EQUAL(true, win);
-  CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK), check_move);
+  CPPUNIT_ASSERT_EQUAL(Move(Square(2,2),GOLD,BLACK), check_move);
 
   CPPUNIT_ASSERT_EQUAL(distance, checker.distance(BLACK, HashKey(state)));
 }
@@ -114,7 +114,7 @@ void DualDfpnTest::testPawnCheckmate()
     "P-00AL\n"
     "-\n").getInitialState();
   NumEffectState hStateNoEscape(stateNoEscape);
-  const Move last_move = Move(Position(2,3), PAWN, BLACK);
+  const Move last_move = Move(Square(2,3), PAWN, BLACK);
   DualDfpn checker(limit);
   checker.setVerbose(OslConfig::verbose());
   const PathEncoding path(WHITE);
@@ -146,7 +146,7 @@ void DualDfpnTest::testNoPromote()
   CPPUNIT_ASSERT_EQUAL(true, 
 		       checker.isWinningState(8000, state, HashKey(state),
 					      path, checkmate_move));
-  CPPUNIT_ASSERT_EQUAL(Move(Position(8,3),Position(8,2),PAWN,PTYPE_EMPTY,false,
+  CPPUNIT_ASSERT_EQUAL(Move(Square(8,3),Square(8,2),PAWN,PTYPE_EMPTY,false,
 			    BLACK),
 		       checkmate_move);
 }
@@ -194,7 +194,7 @@ void DualDfpnTest::testCheck()
     "P-00AL\n"
     "+\n").getInitialState();
 
-  ApplyMoveOfTurn::doMove(state, Move(Position(9,2),PAWN,BLACK));
+  ApplyMoveOfTurn::doMove(state, Move(Square(9,2),PAWN,BLACK));
   NumEffectState hState(state);
 
   {
@@ -211,7 +211,7 @@ void DualDfpnTest::testCheck()
   
   {
     // 一手進めばすぐ詰む
-    ApplyMoveOfTurn::doMove(hState, Move(Position(8,8),GOLD,WHITE));
+    ApplyMoveOfTurn::doMove(hState, Move(Square(8,8),GOLD,WHITE));
     DualDfpn checker(limit);
     checker.setVerbose(OslConfig::verbose());
     const PathEncoding path(BLACK);

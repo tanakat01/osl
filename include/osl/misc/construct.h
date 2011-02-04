@@ -13,7 +13,7 @@ namespace osl
 {
   class Piece;
   class Move;
-  class Position;
+  class Square;
   namespace rating
   {
     class RatedMove;
@@ -31,7 +31,7 @@ namespace osl
 
       template <> struct BitCopyTraits<Move> { static const bool value=true; };
       template <> struct BitCopyTraits<Piece> { static const bool value=true; };
-      template <> struct BitCopyTraits<Position> { static const bool value=true; };
+      template <> struct BitCopyTraits<Square> { static const bool value=true; };
       template <> struct BitCopyTraits<rating::RatedMove> { static const bool value=true; };
     }
 

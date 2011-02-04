@@ -27,7 +27,7 @@ std::ostream& osl::search::operator<<(std::ostream& os,osl::search::StandElement
   return os << "]";
 }
 void osl::search::StateElements::
-addMyBoard(osl::Position pos,osl::PtypeO ptypeO)
+addMyBoard(osl::Square pos,osl::PtypeO ptypeO)
 {
   short posPtypeO=OnBoardElement::makePosPtypeO(pos,ptypeO);
   for(size_t i=0;i<myOnboardMinus.size();++i){
@@ -40,7 +40,7 @@ addMyBoard(osl::Position pos,osl::PtypeO ptypeO)
   myOnboardPlus.push_back(OnBoardElement(pos,ptypeO));
 }
 void osl::search::StateElements::
-subMyBoard(osl::Position pos,osl::PtypeO ptypeO)
+subMyBoard(osl::Square pos,osl::PtypeO ptypeO)
 {
   short posPtypeO=OnBoardElement::makePosPtypeO(pos,ptypeO);
   for(size_t i=0;i<myOnboardPlus.size();++i){
@@ -53,7 +53,7 @@ subMyBoard(osl::Position pos,osl::PtypeO ptypeO)
   myOnboardMinus.push_back(OnBoardElement(pos,ptypeO));
 }
 void osl::search::StateElements::
-addOpBoard(osl::Position pos,osl::PtypeO ptypeO)
+addOpBoard(osl::Square pos,osl::PtypeO ptypeO)
 {
   short posPtypeO=OnBoardElement::makePosPtypeO(pos,ptypeO);
   for(size_t i=0;i<opOnboardMinus.size();++i){
@@ -66,7 +66,7 @@ addOpBoard(osl::Position pos,osl::PtypeO ptypeO)
   opOnboardPlus.push_back(OnBoardElement(pos,ptypeO));
 }
 void osl::search::StateElements::
-subOpBoard(osl::Position pos,osl::PtypeO ptypeO)
+subOpBoard(osl::Square pos,osl::PtypeO ptypeO)
 {
   short posPtypeO=OnBoardElement::makePosPtypeO(pos,ptypeO);
   for(size_t i=0;i<opOnboardPlus.size();++i){
@@ -133,7 +133,7 @@ validSimpleMove(osl::state::NumEffectState const& state,
 		osl::search::OnBoardElement const& fromElement,
 		osl::search::OnBoardElement const& toElement) const
 {
-  Position from=fromElement.pos(), to=toElement.pos();
+  Square from=fromElement.pos(), to=toElement.pos();
   PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
 
   if(fromPtypeO!=toPtypeO &&
@@ -156,7 +156,7 @@ validSimpleMove(osl::state::NumEffectState const& state,
 		osl::search::OnBoardElement const& fromElement,
 		osl::search::OnBoardElement const& toElement,Move lastMove) const
 {
-  Position from=fromElement.pos(), to=toElement.pos();
+  Square from=fromElement.pos(), to=toElement.pos();
   PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
 
   if(fromPtypeO!=toPtypeO &&
@@ -167,8 +167,8 @@ validSimpleMove(osl::state::NumEffectState const& state,
   if(!effect.hasEffect()) return false;
   if(effect.hasUnblockableEffect()) return true;
   Offset o=effect.offset();
-  Position moveTo=lastMove.to(),moveFrom=lastMove.from();
-  Position pos=from+o;
+  Square moveTo=lastMove.to(),moveFrom=lastMove.from();
+  Square pos=from+o;
   for (;; pos+=o) {
     if(pos==to) return true;
     if(pos==moveTo) return false;
@@ -195,9 +195,9 @@ validCaptureMove(osl::state::NumEffectState const& state,
 		 osl::search::OnBoardElement const& toElement,
 		 osl::search::OnBoardElement const& captureElement) const
 {
-  Position to=toElement.pos();
+  Square to=toElement.pos();
   if(to!=captureElement.pos()) return false;
-  Position from=fromElement.pos();
+  Square from=fromElement.pos();
   PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
 
   if(fromPtypeO!=toPtypeO ||
@@ -218,9 +218,9 @@ validCaptureMove(osl::state::NumEffectState const& state,
 		 osl::search::OnBoardElement const& captureElement,
 		 osl::Move lastMove) const
 {
-  Position to=toElement.pos();
+  Square to=toElement.pos();
   if(to!=captureElement.pos()) return false;
-  Position from=fromElement.pos();
+  Square from=fromElement.pos();
   PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
 
   if(fromPtypeO!=toPtypeO ||
@@ -231,8 +231,8 @@ validCaptureMove(osl::state::NumEffectState const& state,
   if(!effect.hasEffect()) return false;
   if(effect.hasUnblockableEffect()) return true;
   Offset o=effect.offset();
-  Position moveTo=lastMove.to(),moveFrom=lastMove.from();
-  Position pos=from+o;
+  Square moveTo=lastMove.to(),moveFrom=lastMove.from();
+  Square pos=from+o;
   for (;; pos+=o) {
     if(pos==to) return true;
     if(pos==moveTo) return false;

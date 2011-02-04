@@ -16,12 +16,12 @@ namespace osl
       template <int count_max>
       static int count(const PieceVector& direct_pieces, 
 		       const NumEffectState& state,
-		       Position target, Player attack)
+		       Square target, Player attack)
       {
 	int result=0;
 	BOOST_FOREACH(Piece p, direct_pieces)
 	{
-	  const Position from = p.position();
+	  const Square from = p.position();
 	  int num = p.number();
 	  const Direction long_d=Board_Table.getLongDirection<BLACK>(Offset32(target,from));
 	  if(!isLong(long_d)) continue; // unpromoted Knightを除いておくのとどちらが得か?

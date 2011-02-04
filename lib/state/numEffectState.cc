@@ -37,10 +37,10 @@ void osl::state::NumEffectState::makeKing8Info()
 {
   const Player altP=PlayerTraits<P>::opponent;
 #ifdef ALLOW_KING_ABSENCE
-  if (getKingPosition<P>().isPieceStand())
+  if (getKingSquare<P>().isPieceStand())
     return;
 #endif
-  king8infos[P]=King8Info::make<altP>(*this,getKingPosition<P>()).value;
+  king8infos[P]=King8Info::make<altP>(*this,getKingSquare<P>()).value;
 }
 
 osl::state::
@@ -72,9 +72,9 @@ NumEffectState::NumEffectState(const SimpleState& st)
   }
   makePinOpen(BLACK);
   makePinOpen(WHITE);
-  if(getKingPosition<BLACK>().isOnBoard())
+  if(getKingSquare<BLACK>().isOnBoard())
     makeKing8Info<BLACK>();
-  if(getKingPosition<WHITE>().isOnBoard())
+  if(getKingSquare<WHITE>().isOnBoard())
     makeKing8Info<WHITE>();
 }
 osl::state::
@@ -160,7 +160,7 @@ NumEffectState::findThreatenedPiece(Player P) const
 }
 
 void osl::state::NumEffectState::
-doSimpleMove(Position from, Position to, int promoteMask)
+doSimpleMove(Square from, Square to, int promoteMask)
 {
   Piece oldPiece;
   int num;
@@ -190,7 +190,7 @@ doSimpleMove(Position from, Position to, int promoteMask)
     clearPawn(getTurn(),from);
 }
 void osl::state::NumEffectState::
-doCaptureMove(Position from, Position to, Piece target, int promoteMask)
+doCaptureMove(Square from, Square to, Piece target, int promoteMask)
 {
   Piece oldPiece;
   PtypeO oldPtypeO, capturePtypeO, newPtypeO;
@@ -225,7 +225,7 @@ doCaptureMove(Position from, Position to, Piece target, int promoteMask)
 }
 
 void osl::state::NumEffectState::
-doDropMove(Position to,Ptype ptype)
+doDropMove(Square to,Ptype ptype)
 {
   Piece oldPiece;
   PtypeO ptypeO;
@@ -272,7 +272,7 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
       for(int y=1;y<=9;y++)
 	for(int x=9;x>0;x--)
 	{
-	  Position pos(x,y);
+	  Square pos(x,y);
 	  if (!(effects1.getEffect(pos)==effects.getEffect(pos)))
 	  {
 	    std::cerr << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
@@ -293,7 +293,7 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
   for (int z=0; z<2; ++z) {
     const Player p = indexToPlayer(z);
 #ifdef ALLOW_KING_ABSENCE
-    if (getKingPosition(p).isPieceStand())
+    if (getKingSquare(p).isPieceStand())
       continue;
 #endif
     const PieceMask pin2 = effect_util::Pin::make(*this, p);
@@ -339,7 +339,7 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
   }
   for (int x=1; x<=9; ++x) {
     for (int y=1; y<=9; ++y) {
-      const Position sq(x, y);
+      const Square sq(x, y);
       for (int i=0; i<Piece::SIZE; ++i) {
 	if (getEffect(sq).test(i))
 	  each_effect[i].set(sq);
@@ -421,10 +421,10 @@ osl::state::NumEffectState::isAlmostValidMove(Move move) const{
   assert(this->getTurn() == move.player());
   assert(isValidMoveByRule(move, true));
 
-  const Position from=move.from();
+  const Square from=move.from();
   if (from.isPieceStand()) // 打つ手
     return isAlmostValidDrop<show_error>(move);
-  const Position to=move.to();
+  const Square to=move.to();
   const Piece from_piece = this->getPieceAt(from);
     
   if (! testValidityOtherThanEffect<show_error>(move))
@@ -456,7 +456,7 @@ void osl::state::NumEffectState::showEffect(std::ostream& os) const
   for(int y=1;y<=9;y++){
     os << 'P' << y;  
     for(int x=9;x>0;x--){
-      Position pos(x,y);
+      Square pos(x,y);
       os << record::csa::show(getPieceAt(pos)) << getEffect(pos);
     }
     os << std::endl;
@@ -476,7 +476,7 @@ void osl::state::NumEffectState::showEffect(std::ostream& os) const
 #endif
 
 osl::container::PieceMask osl::state::NumEffectState::
-makePinOpen(osl::Position target,osl::Player defense)
+makePinOpen(osl::Square target,osl::Player defense)
 {
   PieceMask pins;
   if(target.isPieceStand()) return pins;
@@ -495,11 +495,11 @@ makePinOpen(osl::Position target,osl::Player defense)
 void osl::state::NumEffectState::
 makePinOpen(osl::Player defense)
 {
-  pin_or_open[defense]=makePinOpen(getKingPosition(defense),defense);
+  pin_or_open[defense]=makePinOpen(getKingSquare(defense),defense);
 }
 
 const osl::mask_t osl::state::NumEffectState::
-effectBit(Player attack, Ptype ptype, Position target) const
+effectBit(Player attack, Ptype ptype, Square target) const
 {
   switch (ptype) {
   case PAWN: case PPAWN:
@@ -529,9 +529,9 @@ namespace osl
   // explicit template instantiation
 
   template bool NumEffectState:: 
-  hasEffectByWithRemove<BLACK>(Position, Position) const;
+  hasEffectByWithRemove<BLACK>(Square, Square) const;
   template bool NumEffectState:: 
-  hasEffectByWithRemove<WHITE>(Position, Position) const;
+  hasEffectByWithRemove<WHITE>(Square, Square) const;
   template void NumEffectState::makeKing8Info<BLACK>();
   template void NumEffectState::makeKing8Info<WHITE>();
 }

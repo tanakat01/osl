@@ -13,14 +13,14 @@ namespace osl
 
     struct oposition_sort
     { 
-      bool operator()(const OPosition& l, const OPosition& r)
+      bool operator()(const OSquare& l, const OSquare& r)
       {
 	// need to special case pieces on stand
-	if (l.getPosition() == Position::STAND() || r.getPosition() == Position::STAND())
+	if (l.getSquare() == Square::STAND() || r.getSquare() == Square::STAND())
 	{
-	  if (l.getPosition() == Position::STAND() && r.getPosition() != Position::STAND())
+	  if (l.getSquare() == Square::STAND() && r.getSquare() != Square::STAND())
 	    return true;
-	  else if (l.getPosition() != Position::STAND() && r.getPosition() == Position::STAND())
+	  else if (l.getSquare() != Square::STAND() && r.getSquare() == Square::STAND())
 	    return false;
 	  else
 	    {
@@ -31,13 +31,13 @@ namespace osl
 	}
 	else
 	{
-	  if (l.getPosition().x() < r.getPosition().x())
+	  if (l.getSquare().x() < r.getSquare().x())
 	    return true;
-	  else if (l.getPosition().x() > r.getPosition().x())
+	  else if (l.getSquare().x() > r.getSquare().x())
 	    return false;
 	  else
 	    {
-	      if (l.getPosition().y() <= r.getPosition().y())
+	      if (l.getSquare().y() <= r.getSquare().y())
 	        return true;
 	      else
 	        return false;
@@ -47,8 +47,8 @@ namespace osl
     };
 
     const size_t MiniBoard::total_bits  = 400; 
-    const size_t OPosition::total_bits  =   9;
-    const size_t OPPosition::total_bits =  10;
+    const size_t OSquare::total_bits  =   9;
+    const size_t OPSquare::total_bits =  10;
 
     MiniBoard::MiniBoard(const SimpleState& state)
     {
@@ -66,25 +66,25 @@ namespace osl
         switch (unpromote(p.ptype()))
         {
         case PAWN:
-          pawn_pieces.push_back(OPPosition(p));
+          pawn_pieces.push_back(OPSquare(p));
           break;
         case LANCE:
-          lance_pieces.push_back(OPPosition(p));
+          lance_pieces.push_back(OPSquare(p));
           break;
         case KNIGHT:
-          knight_pieces.push_back(OPPosition(p));
+          knight_pieces.push_back(OPSquare(p));
           break;
         case SILVER:
-          silver_pieces.push_back(OPPosition(p));
+          silver_pieces.push_back(OPSquare(p));
           break;
         case BISHOP:
-          bishop_pieces.push_back(OPPosition(p));
+          bishop_pieces.push_back(OPSquare(p));
           break;
         case ROOK:
-          rook_pieces.push_back(OPPosition(p));
+          rook_pieces.push_back(OPSquare(p));
           break;
         case GOLD:
-          gold_pieces.push_back(OPosition(p));
+          gold_pieces.push_back(OSquare(p));
           break;
         case KING:
           if (p.owner() == BLACK)
@@ -119,7 +119,7 @@ namespace osl
         Ptype ptype = PAWN;
         if (p->isPromoted())
           ptype = promote(ptype);
-	state.setPiece(p->getOwner(), p->getPosition(), ptype);
+	state.setPiece(p->getOwner(), p->getSquare(), ptype);
       }
       for (LanceArray::const_iterator p = lance_pieces.begin();
            p != lance_pieces.end(); ++p)
@@ -127,7 +127,7 @@ namespace osl
         Ptype ptype = LANCE;
         if (p->isPromoted())
           ptype = promote(ptype);
-	state.setPiece(p->getOwner(), p->getPosition(), ptype);
+	state.setPiece(p->getOwner(), p->getSquare(), ptype);
       }
       for (KnightArray::const_iterator p = knight_pieces.begin();
            p != knight_pieces.end(); ++p)
@@ -135,7 +135,7 @@ namespace osl
         Ptype ptype = KNIGHT;
         if (p->isPromoted())
           ptype = promote(ptype);
-	state.setPiece(p->getOwner(), p->getPosition(), ptype);
+	state.setPiece(p->getOwner(), p->getSquare(), ptype);
       }
       for (SilverArray::const_iterator p = silver_pieces.begin();
            p != silver_pieces.end(); ++p)
@@ -143,7 +143,7 @@ namespace osl
         Ptype ptype = SILVER;
         if (p->isPromoted())
           ptype = promote(ptype);
-	state.setPiece(p->getOwner(), p->getPosition(), ptype);
+	state.setPiece(p->getOwner(), p->getSquare(), ptype);
       }
       for (BishopArray::const_iterator p = bishop_pieces.begin();
            p != bishop_pieces.end(); ++p)
@@ -151,7 +151,7 @@ namespace osl
         Ptype ptype = BISHOP;
         if (p->isPromoted())
           ptype = promote(ptype);
-	state.setPiece(p->getOwner(), p->getPosition(), ptype);
+	state.setPiece(p->getOwner(), p->getSquare(), ptype);
       }
       for (RookArray::const_iterator p = rook_pieces.begin();
            p != rook_pieces.end(); ++p)
@@ -159,15 +159,15 @@ namespace osl
         Ptype ptype = ROOK;
         if (p->isPromoted())
           ptype = promote(ptype);
-	state.setPiece(p->getOwner(), p->getPosition(), ptype);
+	state.setPiece(p->getOwner(), p->getSquare(), ptype);
       }
       for (GoldArray::const_iterator p = gold_pieces.begin();
            p != gold_pieces.end(); ++p)
       {
-	state.setPiece(p->getOwner(), p->getPosition(), GOLD);
+	state.setPiece(p->getOwner(), p->getSquare(), GOLD);
       }
-      state.setPiece(BLACK, OPiece::bits2Position(king_pieces[0]), KING);
-      state.setPiece(WHITE, OPiece::bits2Position(king_pieces[1]), KING);
+      state.setPiece(BLACK, OPiece::bits2Square(king_pieces[0]), KING);
+      state.setPiece(WHITE, OPiece::bits2Square(king_pieces[1]), KING);
       state.setTurn(turn);
 
       return state;
@@ -183,49 +183,49 @@ namespace osl
       {
         const int value = static_cast<int>(*p);
         const boost::dynamic_bitset<> mask(total_bits, static_cast<unsigned long>(value));
-        bits = bits << OPPosition::total_bits | mask;
+        bits = bits << OPSquare::total_bits | mask;
       }
       for (LanceArray::const_iterator p = lance_pieces.begin();
            p != lance_pieces.end(); ++p)
       {
         const int value = static_cast<int>(*p);
         const boost::dynamic_bitset<> mask(total_bits, static_cast<unsigned long>(value));
-        bits = bits << OPPosition::total_bits | mask;
+        bits = bits << OPSquare::total_bits | mask;
       }
       for (KnightArray::const_iterator p = knight_pieces.begin();
            p != knight_pieces.end(); ++p)
       {
         const int value = static_cast<int>(*p);
         const boost::dynamic_bitset<> mask(total_bits, static_cast<unsigned long>(value));
-        bits = bits << OPPosition::total_bits | mask;
+        bits = bits << OPSquare::total_bits | mask;
       }
       for (SilverArray::const_iterator p = silver_pieces.begin();
            p != silver_pieces.end(); ++p)
       {
         const int value = static_cast<int>(*p);
         const boost::dynamic_bitset<> mask(total_bits, static_cast<unsigned long>(value));
-        bits = bits << OPPosition::total_bits | mask;
+        bits = bits << OPSquare::total_bits | mask;
       }
       for (BishopArray::const_iterator p = bishop_pieces.begin();
            p != bishop_pieces.end(); ++p)
       {
         const int value = static_cast<int>(*p);
         const boost::dynamic_bitset<> mask(total_bits, static_cast<unsigned long>(value));
-        bits = bits << OPPosition::total_bits | mask;
+        bits = bits << OPSquare::total_bits | mask;
       }
       for (RookArray::const_iterator p = rook_pieces.begin();
            p != rook_pieces.end(); ++p)
       {
         const int value = static_cast<int>(*p);
         const boost::dynamic_bitset<> mask(total_bits, static_cast<unsigned long>(value));
-        bits = bits << OPPosition::total_bits | mask;
+        bits = bits << OPSquare::total_bits | mask;
       }
       for (GoldArray::const_iterator p = gold_pieces.begin();
            p != gold_pieces.end(); ++p)
       {
         const int value = static_cast<int>(*p);
         const boost::dynamic_bitset<> mask(total_bits, static_cast<unsigned long>(value));
-        bits = bits << OPosition::total_bits | mask;
+        bits = bits << OSquare::total_bits | mask;
       }
       for (KingArray::const_iterator p = king_pieces.begin();
            p != king_pieces.end(); ++p)
@@ -264,69 +264,69 @@ namespace osl
       {
         const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 1023ul);
         const unsigned long value = 
-          (bits >> (MiniBoard::total_bits - OPPosition::total_bits*(i+1)) 
+          (bits >> (MiniBoard::total_bits - OPSquare::total_bits*(i+1)) 
            & mask).to_ulong();
-        const OPPosition p(static_cast<int>(value));
+        const OPSquare p(static_cast<int>(value));
         mb.pawn_pieces.push_back(p);
       }
       for (int i=0; i<4; ++i)
       {
         const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 1023ul);
         const unsigned long value = 
-          (bits >> (MiniBoard::total_bits - OPPosition::total_bits*(i+19)) 
+          (bits >> (MiniBoard::total_bits - OPSquare::total_bits*(i+19)) 
            & mask).to_ulong();
-        const OPPosition p(static_cast<int>(value));
+        const OPSquare p(static_cast<int>(value));
         mb.lance_pieces.push_back(p);
       }
       for (int i=0; i<4; ++i)
       {
         const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 1023ul);
         const unsigned long value = 
-          (bits >> (MiniBoard::total_bits - OPPosition::total_bits*(i+23)) 
+          (bits >> (MiniBoard::total_bits - OPSquare::total_bits*(i+23)) 
            & mask).to_ulong();
-        const OPPosition p(static_cast<int>(value));
+        const OPSquare p(static_cast<int>(value));
         mb.knight_pieces.push_back(p);
       }
       for (int i=0; i<4; ++i)
       {
         const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 1023ul);
         const unsigned long value = 
-          (bits >> (MiniBoard::total_bits - OPPosition::total_bits*(i+27)) 
+          (bits >> (MiniBoard::total_bits - OPSquare::total_bits*(i+27)) 
            & mask).to_ulong();
-        const OPPosition p(static_cast<int>(value));
+        const OPSquare p(static_cast<int>(value));
         mb.silver_pieces.push_back(p);
       }
       for (int i=0; i<2; ++i)
       {
         const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 1023ul);
         const unsigned long value = 
-          (bits >> (MiniBoard::total_bits - OPPosition::total_bits*(i+31)) 
+          (bits >> (MiniBoard::total_bits - OPSquare::total_bits*(i+31)) 
            & mask).to_ulong();
-        const OPPosition p(static_cast<int>(value));
+        const OPSquare p(static_cast<int>(value));
         mb.bishop_pieces.push_back(p);
       }
       for (int i=0; i<2; ++i)
       {
         const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 1023ul);
         const unsigned long value = 
-          (bits >> (MiniBoard::total_bits - OPPosition::total_bits*(i+33)) 
+          (bits >> (MiniBoard::total_bits - OPSquare::total_bits*(i+33)) 
            & mask).to_ulong();
-        const OPPosition p(static_cast<int>(value));
+        const OPSquare p(static_cast<int>(value));
         mb.rook_pieces.push_back(p);
       }
       for (int i=0; i<4; ++i)
       {
         const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 511ul);
         const unsigned long value = 
-          (bits >> (MiniBoard::total_bits - OPPosition::total_bits*34 - OPosition::total_bits*(i+1)) & mask).to_ulong();
-        const OPosition p(static_cast<int>(value));
+          (bits >> (MiniBoard::total_bits - OPSquare::total_bits*34 - OSquare::total_bits*(i+1)) & mask).to_ulong();
+        const OSquare p(static_cast<int>(value));
         mb.gold_pieces.push_back(p);
       }
       for (int i=0; i<2; ++i)
       {
         const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 255ul);
         const unsigned long value = 
-          (bits >> (MiniBoard::total_bits - OPPosition::total_bits*34 - OPosition::total_bits*4 - 8*(i+1)) & mask).to_ulong();
+          (bits >> (MiniBoard::total_bits - OPSquare::total_bits*34 - OSquare::total_bits*4 - 8*(i+1)) & mask).to_ulong();
         mb.king_pieces[i] = static_cast<char>(value);
       }
       const boost::dynamic_bitset<> mask(MiniBoard::total_bits, 255ul);

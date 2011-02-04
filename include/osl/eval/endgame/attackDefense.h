@@ -52,8 +52,8 @@ namespace osl
 	
 	int expect(const SimpleState& state, Move move) const;
       private:
-	void updateKingMove(const SimpleState&, Position from, Position to);
-	void updateKingMove(const SimpleState&, Position from, Position to,
+	void updateKingMove(const SimpleState&, Square from, Square to);
+	void updateKingMove(const SimpleState&, Square from, Square to,
 			    Piece target);
       public:
 	static int infty()
@@ -68,7 +68,7 @@ namespace osl
 			 target.ptypeO(), target.position());
 	}
 	static int valueOf(Piece black_king, Piece white_king,
-			   PtypeO ptypeo, Position position)
+			   PtypeO ptypeo, Square position)
 	{
 	  assert(black_king.owner() == BLACK);
 	  assert(white_king.owner() == WHITE);

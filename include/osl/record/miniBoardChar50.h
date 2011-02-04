@@ -26,7 +26,7 @@ namespace osl
       const SimpleState toSimpleState(Player turn=BLACK) const;
     private:
       /**
-       * - 40 byte: Position (各1byte)
+       * - 40 byte: Square (各1byte)
        * -  5 byte: owner   (各1bit)
        * -  5 byte: promote (各1bit)
        */

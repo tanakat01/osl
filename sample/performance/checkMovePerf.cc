@@ -50,7 +50,7 @@ struct DoUndoHelper
   Move move;
     
   DoUndoHelper(State& s, int level) : state(s), level(level), move(MOVE_INVALID){}
-  void operator()(Position p)
+  void operator()(Square p)
   {
     assert(move!=MOVE_INVALID);
     nextMoves<P,State,isAttack,withEffect>(state,level,move);
@@ -72,26 +72,26 @@ void nextMoves(State& state,int level,Move lastMove)
     {
       typedef SafeFilter<P,typename State::effect_state_t,Store> action_t;
       action_t safeAction(state,store);
-      const Position opKingPosition
-	=state.template getKingPosition<PlayerTraits<P>::opponent>();
+      const Square opKingSquare
+	=state.template getKingSquare<PlayerTraits<P>::opponent>();
 #if 1
-      if (state.hasEffectBy(P,opKingPosition)) // 逃げる手になっていない
+      if (state.hasEffectBy(P,opKingSquare)) // 逃げる手になっていない
 	return; // 詰
 #else
-      assert(!state.hasEffectBy(P,opKingPosition));
+      assert(!state.hasEffectBy(P,opKingSquare));
 #endif
       if(withEffect)
 	AddEffectWithEffect<typename State::effect_state_t,action_t>::
-	  generateMoves(P,(effect_t)state,opKingPosition,safeAction);
+	  generateMoves(P,(effect_t)state,opKingSquare,safeAction);
 #if 1
       else
 	AddEffect<typename State::effect_state_t,action_t>::
-	  generateMoves(P,state,opKingPosition,safeAction);
+	  generateMoves(P,state,opKingSquare,safeAction);
 #endif
     }
     else
     {
-      assert(!state.hasEffectBy(P,state.template getKingPosition<PlayerTraits<P>::opponent>()));
+      assert(!state.hasEffectBy(P,state.template getKingSquare<PlayerTraits<P>::opponent>()));
 
       Escape<P,typename State::effect_state_t,Store>::
 	generateKingEscape((effect_t)state, lastMove,store);
@@ -168,7 +168,7 @@ int main(int argc,char **argv){
     HashEffectState hState(neState);
     EvalHashEffectState eState(hState);
     
-    Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
+    Move lastMove=newMove(newSquare(4,4),newSquare(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
 
     if(withEffectMode)
@@ -182,7 +182,7 @@ int main(int argc,char **argv){
     NumEffectState neState(state);
     HashEffectState hState(neState);
     
-    Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
+    Move lastMove=newMove(newSquare(4,4),newSquare(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
     if(withEffectMode)
       nextMoves<WHITE,HashEffectState,false,true>(hState,0,lastMove);
@@ -195,7 +195,7 @@ int main(int argc,char **argv){
     
     std::cerr << "effectMode" << std::endl;
     NumEffectState neState(state);
-    Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
+    Move lastMove=newMove(newSquare(4,4),newSquare(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
     if(withEffectMode)
       nextMoves<WHITE,NumEffectState,false,true>(neState,0,lastMove);
@@ -208,7 +208,7 @@ int main(int argc,char **argv){
     std::cerr << "boardBitEffectMode" << std::endl;
     typedef BoardBitEffect<SimpleState> effect_state_t;
     effect_state_t neState(state);
-    Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
+    Move lastMove=newMove(newSquare(4,4),newSquare(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
     nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
   }
@@ -218,7 +218,7 @@ int main(int argc,char **argv){
     std::cerr << "nullBoardEffectMode" << std::endl;
     typedef NullBoardEffect<SimpleState> effect_state_t;
     effect_state_t neState(state);
-    Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
+    Move lastMove=newMove(newSquare(4,4),newSquare(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
     nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
   }
@@ -229,7 +229,7 @@ int main(int argc,char **argv){
       std::cerr << "nullBoardEffectMode" << std::endl;
       typedef SimpleState effect_state_t;
       effect_state_t neState(state);
-    Move lastMove=newMove(newPosition(4,4),newPosition(4,3),PROOK,
+    Move lastMove=newMove(newSquare(4,4),newSquare(4,3),PROOK,
 			  PTYPE_EMPTY,false,BLACK);
       nextMoves<WHITE,effect_state_t,false,true>(neState,0,lastMove);
     }

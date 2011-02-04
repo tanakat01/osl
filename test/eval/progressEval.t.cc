@@ -121,9 +121,9 @@ void ProgressEvalTest::testPinBonus()
     CPPUNIT_ASSERT(bonus < 0);
     CPPUNIT_ASSERT_EQUAL(
       -(endgame.valueOf(black_king, white_king,
-			state.getPieceAt(Position(6, 6))) +
+			state.getPieceAt(Square(6, 6))) +
 	endgame.valueOf(black_king, white_king,
-			state.getPieceAt(Position(7, 8)))) / 4 *
+			state.getPieceAt(Square(7, 8)))) / 4 *
       eval.progress16().value() / 16,
       bonus);
   }
@@ -150,7 +150,7 @@ void ProgressEvalTest::testPinBonus()
     CPPUNIT_ASSERT(bonus > 0);
     CPPUNIT_ASSERT_EQUAL(
       -(endgame.valueOf(black_king, white_king,
-		       state.getPieceAt(Position(3, 2))) / 4) *
+		       state.getPieceAt(Square(3, 2))) / 4) *
       eval.progress16().value() / 16,
       bonus);
   }

@@ -6,7 +6,7 @@
 #include <iostream>
 #include <cstdio>
 using namespace osl;
-Position target(5,8);
+Square target(5,8);
 
 int main(int argc, char **argv)
 {

@@ -19,7 +19,7 @@ namespace osl
     struct AddEffect8Defense
     {
       static void generateTo(const NumEffectState& state,
-			     Position p,
+			     Square p,
 			     move_action::Store& action)
       {
 	if (!p.isOnBoard()) return;
@@ -28,8 +28,8 @@ namespace osl
 
       static void generate(const NumEffectState& state, MoveVector& moves)
       {
-	const Position king =  state.template getKingPosition<P>();
-	const Position center = Centering3x3::adjustCenter(king);
+	const Square king =  state.template getKingSquare<P>();
+	const Square center = Centering3x3::adjustCenter(king);
 	{
 	move_action::Store action(moves);
 	generateTo(state, center, action);

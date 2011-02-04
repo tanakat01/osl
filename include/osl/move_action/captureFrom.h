@@ -2,7 +2,7 @@
  */
 #ifndef _MOVE_capture_from_H
 #define _MOVE_capture_from_H
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/move_action/concept.h"
@@ -31,14 +31,14 @@ namespace osl
       }
 
       template <Player PP>
-      void doAction (Piece const& p, Position const& /*to*/)
+      void doAction (Piece const& p, Square const& /*to*/)
       {
 	move_generator::Capture<OrigAction>::
 	  template generate<PlayerTraits<PP>::opponent>(state, p.position(), action);
       
       }
 
-      void simpleMove(Position from,Position to,Ptype ptype,
+      void simpleMove(Square from,Square to,Ptype ptype,
 		      bool isPromote,Player p,Move move)
       {
 	assert(p == P);
@@ -46,7 +46,7 @@ namespace osl
 	  generate<PlayerTraits<P>::opponent >(state, from, action);
       
       }
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,
+      void unknownMove(Square from,Square to,Piece p1,Ptype ptype,
 		       bool isPromote,Player p,Move move)
       {
 	assert(p == P);
@@ -56,22 +56,22 @@ namespace osl
       /**
        * dropMove では取れない
        */
-      void dropMove(Position to,Ptype ptype,Player p,Move move){
+      void dropMove(Square to,Ptype ptype,Player p,Move move){
 	assert(p == P);
 	return;
       }
       // old interfaces
-      void simpleMove(Position from,Position to,Ptype ptype, 
+      void simpleMove(Square from,Square to,Ptype ptype, 
 		      bool isPromote,Player p)
       {
 	simpleMove(from,to,ptype,isPromote,p,Move());
       }
-      void unknownMove(Position from,Position to,Piece captured,
+      void unknownMove(Square from,Square to,Piece captured,
 		       Ptype ptype,bool isPromote,Player p)
       {
 	unknownMove(from,to,captured,ptype,isPromote,p,Move());
       }
-      void dropMove(Position to,Ptype ptype,Player p)
+      void dropMove(Square to,Ptype ptype,Player p)
       {
 	dropMove(to,ptype,p,Move());
       }

@@ -4,7 +4,7 @@
 #define OSL_SEARCH__DUALTHREATMATESTATE_H
 
 #include "osl/search/threatmateState.h"
-#include "osl/effect_util/sendOffPosition.h"
+#include "osl/effect_util/sendOffSquare.h"
 #include <iosfwd>
 
 namespace osl
@@ -21,14 +21,14 @@ namespace osl
       }
     public:
       /** XXX: QuiescenceRecord への詰め込みのため */
-      mutable SendOffPosition::SendOff8 sendoffs;
+      mutable SendOffSquare::SendOff8 sendoffs;
       struct Flags {
 	bool is_king_in_check:4;
 	char static_value_type:4;
       } flags;
       explicit DualThreatmateState(ThreatmateState::Status b=ThreatmateState::UNKNOWN,
 				   ThreatmateState::Status w=ThreatmateState::UNKNOWN) 
-	: sendoffs(SendOffPosition::invalidData())
+	: sendoffs(SendOffSquare::invalidData())
       {
 	wstatus(BLACK) = b;
 	wstatus(WHITE) = w;

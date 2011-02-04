@@ -35,7 +35,7 @@ namespace osl
       void iterate();
     private:
       void update(size_t g);
-      bool addPosition(size_t g, const NumEffectState& state, 
+      bool addSquare(size_t g, const NumEffectState& state, 
 		       const RatingEnv& env, Move selected,
 		       valarray_t& wins, std::valarray<long double>& denominator) const;  
 

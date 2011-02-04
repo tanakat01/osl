@@ -193,7 +193,7 @@ namespace osl
       /** Pは攻撃側 */
       template <Player P>
       static void generateEscape(const NumEffectState&, bool need_full_width, 
-				 Position grand_parent_delay_last_to, DfpnMoveVector&);
+				 Square grand_parent_delay_last_to, DfpnMoveVector&);
       /** test suitability of simulation of grand-parent relation */
       bool grandParentSimulationSuitable() const;
       template <Player Turn>

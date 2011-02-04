@@ -20,19 +20,19 @@ namespace osl
      * 
      */
     typedef std::pair<Offset,Offset> OffsetPair;
-    typedef std::pair<Position,Offset> PO;
-    typedef std::pair<Position,OffsetPair> POO;
+    typedef std::pair<Square,Offset> PO;
+    typedef std::pair<Square,OffsetPair> POO;
     class AddEffect8Table
     {
-      static const int maxDropPosition=32;
-      CArray3d<Position,PTYPE_SIZE,Position::SIZE,maxDropPosition> dropPosition;
+      static const int maxDropSquare=32;
+      CArray3d<Square,PTYPE_SIZE,Square::SIZE,maxDropSquare> dropSquare;
       static const int maxLongDropDirect=8;
-      CArray3d<Offset,PTYPE_SIZE,Position::SIZE,maxLongDropDirect> longDropDirect;
+      CArray3d<Offset,PTYPE_SIZE,Square::SIZE,maxLongDropDirect> longDropDirect;
 
-      static const int maxLongDropPosition=32;
-      CArray3d<PO,PTYPE_SIZE,Position::SIZE,maxLongDropPosition> longDropPosition;
-      static const int maxLongDrop2Position=8;
-      CArray3d<POO,PTYPE_SIZE,Position::SIZE,maxLongDrop2Position> longDrop2Position;
+      static const int maxLongDropSquare=32;
+      CArray3d<PO,PTYPE_SIZE,Square::SIZE,maxLongDropSquare> longDropSquare;
+      static const int maxLongDrop2Square=8;
+      CArray3d<POO,PTYPE_SIZE,Square::SIZE,maxLongDrop2Square> longDrop2Square;
 
       static const int maxShortMoveOffset=32;
       CArray3d<Offset,PTYPE_SIZE,Offset32::SIZE,maxShortMoveOffset> shortMoveOffset;
@@ -47,50 +47,50 @@ namespace osl
       /**
        * ptypeの駒を打って敵の玉の8近傍に短い利きがつく地点の相対位置.
        * 長い利きを8近傍内につけるのも可
-       * 黒から見てkingPosition+offsetに駒を打つと良い
-       * 手番から見た相手の玉のPosition
+       * 黒から見てkingSquare+offsetに駒を打つと良い
+       * 手番から見た相手の玉のSquare
        */
-      Position getDropPosition(Ptype ptype,Position kingPosition,int i) const
+      Square getDropSquare(Ptype ptype,Square kingSquare,int i) const
       {
 	//	std::cerr << "getDropOffset(" << ptype << "," << i << ")" << std::endl;
-	return dropPosition[ptype](kingPosition.index(),i);
+	return dropSquare[ptype](kingSquare.index(),i);
       }
 
       /**
        * ptypeの駒を打って敵の玉の8近傍に長い利きをつける.
        * 間に駒がなければ，王手になるタイプ
        */
-      Offset getLongDropDirect(Ptype ptype,Position kingPosition,int i) const
+      Offset getLongDropDirect(Ptype ptype,Square kingSquare,int i) const
       {
-	return longDropDirect[ptype](kingPosition.index(),i);
+	return longDropDirect[ptype](kingSquare.index(),i);
       }
 
       /**
        * ptypeの駒を打って敵の玉の8近傍に長い利きをつける.
        * 1方向
-       * 黒から見てkingPosition+firstに打つ手から始めて，+secondしていっても
+       * 黒から見てkingSquare+firstに打つ手から始めて，+secondしていっても
        * emptyならOK
        */
-      PO getLongDropPosition(Ptype ptype,Position kingPosition,int i) const
+      PO getLongDropSquare(Ptype ptype,Square kingSquare,int i) const
       {
-	return longDropPosition[ptype](kingPosition.index(),i);
+	return longDropSquare[ptype](kingSquare.index(),i);
       }
 
       /**
        * ptypeの駒を打って敵の玉の8近傍に長い利きをつける.
        * 1方向
-       * 黒から見てkingPosition+firstに打つ手から始めて，+secondしていっても
+       * 黒から見てkingSquare+firstに打つ手から始めて，+secondしていっても
        * emptyならOK
        */
-      POO getLongDrop2Position(Ptype ptype,Position kingPosition,int i) const
+      POO getLongDrop2Square(Ptype ptype,Square kingSquare,int i) const
       {
-	return longDrop2Position[ptype](kingPosition.index(),i);
+	return longDrop2Square[ptype](kingSquare.index(),i);
       }
 
       /**
        * ptypeの駒を動かして(長い動きも可
        * )敵の玉の8近傍に短い利きがつく地点の相対位置.
-       * 黒から見てkingPosition+offsetに駒を移動すると良い
+       * 黒から見てkingSquare+offsetに駒を移動すると良い
        * @param isPromote - promoteするかしないか
        * @param ptype - 移動前の駒の種類
        * @param o32 - targetからみたfromの相対位置 = Offset32(from,target)
@@ -109,8 +109,8 @@ namespace osl
       }
       /**
        * ptypeの駒を動かして敵の玉の8近傍に長い利きがつく地点の相対位置.
-       * 黒から見てkingPosition+firstに駒を移動できて，
-       * kingPosition+secondとの間がずっとemptyなら良い
+       * 黒から見てkingSquare+firstに駒を移動できて，
+       * kingSquare+secondとの間がずっとemptyなら良い
        * @param ptype - 移動前の駒の種類
        * @param o32 - targetからみたfromの相対位置 = Offset32(from,target)
        * @param i - 何番目か
@@ -122,7 +122,7 @@ namespace osl
       }
       /**
        * ptypeの駒が敵の駒がなければ8近傍に長い利きがある場合.
-       * 黒からsecondの方向にたどってkingPosition+firstまでに邪魔が1つなら良い
+       * 黒からsecondの方向にたどってkingSquare+firstまでに邪魔が1つなら良い
        * @param ptype - 移動前の駒の種類
        * @param o32 - targetからみたfromの相対位置 = Offset32(from,target)
        */
@@ -131,8 +131,8 @@ namespace osl
 	return betweenOffset[ptype][o32.index()];
       }
     private:
-      void initDropPosition();
-      void initLongDropPosition();
+      void initDropSquare();
+      void initLongDropSquare();
       void initMoveOffset();
     };
     }

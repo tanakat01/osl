@@ -5,7 +5,7 @@
 bool osl::effect_util::
 VirtualPin::find(const NumEffectState& state, Player defense, const PieceMask& remove)
 {
-  const Position target = state.getKingPosition(defense);
+  const Square target = state.getKingSquare(defense);
   return findDirection<UL>(state, target, defense, remove)
     || findDirection<U>(state, target, defense, remove)
     || findDirection<UR>(state, target, defense, remove)

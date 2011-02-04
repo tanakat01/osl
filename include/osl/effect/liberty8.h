@@ -22,16 +22,16 @@ namespace osl
     class AddMaskAction{
       Liberty & liberty;
       NumEffectState const& state;
-      const Position target;
+      const Square target;
       const NearMask nearMask;
     public:
-      AddMaskAction(Liberty& l,NumEffectState const& s,Position t,NearMask n) 
+      AddMaskAction(Liberty& l,NumEffectState const& s,Square t,NearMask n) 
 	: liberty(l), state(s), target(t), nearMask(n)
       {
       }
       void operator()(Piece p){
 #if 1
-	const Position from=p.position();
+	const Square from=p.position();
 	const NearMask shortMask = Liberty8_Table.
 	  getShortMask<PlayerTraits<P>::opponent>(p.ptype(), from, target);
 	liberty.andMask(shortMask);
@@ -78,7 +78,7 @@ namespace osl
 	 */
 	for(int i=0;i<8;i++){
 	  Direction dir=static_cast<Direction>(i);
-	  Position to=target-Board_Table.getOffset<P>(dir);
+	  Square to=target-Board_Table.getOffset<P>(dir);
 	  if(to.isOnBoard() && 
 	     state.hasEffectTo(p,to))
 	    liberty.andMask(~(1<<i));
@@ -113,7 +113,7 @@ namespace osl
       NearMask mask;
     
       template<Ptype T>
-      void addMaskPtype(NumEffectState const& state,Position target,NearMask nearMask){
+      void addMaskPtype(NumEffectState const& state,Square target,NearMask nearMask){
 	typedef AddMaskAction<Liberty8<P>,P,T> action_t;
 	action_t action(*this,state,target,nearMask);
 	state.template
@@ -121,18 +121,18 @@ namespace osl
       }
 
       template<typename U>
-      void addMask(NumEffectState const& state,Position target,NearMask nearMask,U);
+      void addMask(NumEffectState const& state,Square target,NearMask nearMask,U);
 
-      void addMask(NumEffectState const&, Position, NearMask, ptl::NullPtype){}
+      void addMask(NumEffectState const&, Square, NearMask, ptl::NullPtype){}
 
       template<Ptype T,typename Tail>
-      void addMask(NumEffectState const& state,Position target,NearMask nearMask,ptl::PtypeList<T,Tail>){
+      void addMask(NumEffectState const& state,Square target,NearMask nearMask,ptl::PtypeList<T,Tail>){
 	addMaskPtype<T>(state,target,nearMask);
 	addMask(state,target,nearMask,Tail());
       }
 
     public:
-      Liberty8(NumEffectState const& state,Position target);
+      Liberty8(NumEffectState const& state,Square target);
       void andMask(NearMask m){
 	mask&=m;
       }
@@ -157,7 +157,7 @@ namespace osl
 
 template<osl::Player P>
 osl::effect::
-Liberty8<P>::Liberty8(NumEffectState const& state, Position target)
+Liberty8<P>::Liberty8(NumEffectState const& state, Square target)
 {
   /**
    * targetには必ず P 側の駒があるべき

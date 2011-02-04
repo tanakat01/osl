@@ -51,7 +51,7 @@ void Neighboring8DirectTest::testBishop()
 			    "P-00HI00GI00FU00FU00FU00FU00FU00FU\n"
 			    "-\n").getInitialState());
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,PBISHOP), Position(7,2), Position(7,4)));
+		 (state, newPtypeO(BLACK,PBISHOP), Square(7,2), Square(7,4)));
   
 }
 
@@ -71,7 +71,7 @@ void Neighboring8DirectTest::testRook()
 				    "P+00GI\n"
 				    "+").getInitialState());
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,ROOK), Position(1,6), Position(1,9)));
+		 (state, newPtypeO(BLACK,ROOK), Square(1,6), Square(1,9)));
   
 }
 
@@ -92,7 +92,7 @@ void Neighboring8DirectTest::testLance()
 			      "P-00HI00GI00FU00FU00FU\n"
 			      "-\n").getInitialState());
     CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,3)));
+		   (state, newPtypeO(BLACK,LANCE), Square(1,5), Square(1,3)));
   }
   {
     const NumEffectState state(CsaString(
@@ -109,7 +109,7 @@ void Neighboring8DirectTest::testLance()
 			      "P-00HI00GI00FU00FU00FU\n"
 			      "-\n").getInitialState());
     CPPUNIT_ASSERT(! Neighboring8Direct::hasEffect
-		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,6)));
+		   (state, newPtypeO(BLACK,LANCE), Square(1,5), Square(1,6)));
   }
   {
     const NumEffectState state(CsaString(
@@ -126,7 +126,7 @@ void Neighboring8DirectTest::testLance()
 			      "P-00HI00GI00FU00FU00FU\n"
 			      "-\n").getInitialState());
     CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,2)));
+		   (state, newPtypeO(BLACK,LANCE), Square(1,5), Square(1,2)));
   }
   {
     const NumEffectState state(CsaString(
@@ -143,7 +143,7 @@ void Neighboring8DirectTest::testLance()
 			      "P-00HI00GI00FU00FU00FU\n"
 			      "-\n").getInitialState());
     CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(2,2)));
+		   (state, newPtypeO(BLACK,LANCE), Square(1,5), Square(2,2)));
   }
   
 }
@@ -164,12 +164,12 @@ void Neighboring8DirectTest::testFindNearest()
 			      "P+00KA00KI00GI00FU00FU00FU00FU00FU\n"
 			      "P-00HI00KE00KE00KY00FU\n"
 			      "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(Position(8,3),
+    CPPUNIT_ASSERT_EQUAL(Square(8,3),
 			 Neighboring8Direct::findNearest
-			 (state, newPtypeO(BLACK,BISHOP), Position(6,5), Position(8,2)));
-    CPPUNIT_ASSERT_EQUAL(Position::STAND(),
+			 (state, newPtypeO(BLACK,BISHOP), Square(6,5), Square(8,2)));
+    CPPUNIT_ASSERT_EQUAL(Square::STAND(),
 			 Neighboring8Direct::findNearest
-			 (state, newPtypeO(BLACK,BISHOP), Position(3,6), Position(8,2)));
+			 (state, newPtypeO(BLACK,BISHOP), Square(3,6), Square(8,2)));
   }
 }
 
@@ -178,56 +178,56 @@ void Neighboring8DirectTest::testTable()
   const NumEffectState state((SimpleState(HIRATE)));
   // gold
   // direct
-  const Position white_king = Position(5,1);
+  const Square white_king = Square(5,1);
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,GOLD), Position(4,2), white_king));
+		 (state, newPtypeO(BLACK,GOLD), Square(4,2), white_king));
   // 3x3
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,GOLD), Position(3,2), white_king));
+		 (state, newPtypeO(BLACK,GOLD), Square(3,2), white_king));
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(WHITE,GOLD), Position(4,2), white_king));
+		 (state, newPtypeO(WHITE,GOLD), Square(4,2), white_king));
   // out
   CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,GOLD), Position(2,2), white_king));
+		 (state, newPtypeO(BLACK,GOLD), Square(2,2), white_king));
   CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
-		 (state, newPtypeO(WHITE,GOLD), Position(3,3), white_king));
+		 (state, newPtypeO(WHITE,GOLD), Square(3,3), white_king));
 
   // black king
-  const Position black_king = Position(5,9);
+  const Square black_king = Square(5,9);
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,GOLD), Position(4,8), black_king));
+		 (state, newPtypeO(BLACK,GOLD), Square(4,8), black_king));
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(WHITE,GOLD), Position(3,8), black_king));
+		 (state, newPtypeO(WHITE,GOLD), Square(3,8), black_king));
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(WHITE,GOLD), Position(4,8), black_king));
+		 (state, newPtypeO(WHITE,GOLD), Square(4,8), black_king));
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(WHITE,GOLD), Position(3,7), black_king));
+		 (state, newPtypeO(WHITE,GOLD), Square(3,7), black_king));
   CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,GOLD), Position(3,7), black_king));
+		 (state, newPtypeO(BLACK,GOLD), Square(3,7), black_king));
   
   // lance
   CPPUNIT_ASSERT(! Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,LANCE), Position(4,7), black_king));
+		 (state, newPtypeO(BLACK,LANCE), Square(4,7), black_king));
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(WHITE,LANCE), Position(4,7), black_king));
+		 (state, newPtypeO(WHITE,LANCE), Square(4,7), black_king));
   CPPUNIT_ASSERT(! Neighboring8Direct::hasEffect
-		 (state, newPtypeO(WHITE,LANCE), Position(4,6), black_king));
+		 (state, newPtypeO(WHITE,LANCE), Square(4,6), black_king));
 
   // bishop
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,BISHOP), Position(6,3), white_king));
+		 (state, newPtypeO(BLACK,BISHOP), Square(6,3), white_king));
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,BISHOP), Position(8,3), white_king));
+		 (state, newPtypeO(BLACK,BISHOP), Square(8,3), white_king));
   CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,BISHOP), Position(9,4), white_king));
+		 (state, newPtypeO(BLACK,BISHOP), Square(9,4), white_king));
 
   // rook
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,ROOK), Position(1,4), Position(1,7)));
+		 (state, newPtypeO(BLACK,ROOK), Square(1,4), Square(1,7)));
 
   // nearestがはみだす
   CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
-		 (state, newPtypeO(BLACK,BISHOP), Position(8,8), black_king));
+		 (state, newPtypeO(BLACK,BISHOP), Square(8,8), black_king));
 }
 
 void Neighboring8DirectTest::testEqual()
@@ -249,8 +249,8 @@ void Neighboring8DirectTest::testEqual()
     for (size_t i=0; i<moves.size(); ++i)
     {
       const PtypeO ptypeo = moves[i].ptypeO();
-      const Position from = moves[i].to();
-      const Position to = state.getKingPosition(BLACK);
+      const Square from = moves[i].to();
+      const Square to = state.getKingSquare(BLACK);
 
       const bool stable 
 	= Neighboring8Direct::hasEffectNaive(state, ptypeo, from, to);
@@ -286,18 +286,18 @@ void Neighboring8DirectTest::testAdditional()
 				 "P+00KA\n"
 				 "+\n").getInitialState());
     CPPUNIT_ASSERT(Neighboring8Direct::hasEffectOrAdditional
-		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(4,4)));
+		   (state, newPtypeO(BLACK,BISHOP), Square(6,6), Square(4,4)));
     CPPUNIT_ASSERT(Neighboring8Direct::hasEffectOrAdditional
-		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(4,5)));
+		   (state, newPtypeO(BLACK,BISHOP), Square(6,6), Square(4,5)));
     CPPUNIT_ASSERT(Neighboring8Direct::hasEffectOrAdditional
-		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(8,8)));
+		   (state, newPtypeO(BLACK,BISHOP), Square(6,6), Square(8,8)));
 
     CPPUNIT_ASSERT(Neighboring8Direct::hasEffectOrAdditional
-		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(3,3)));
+		   (state, newPtypeO(BLACK,BISHOP), Square(6,6), Square(3,3)));
     CPPUNIT_ASSERT(! Neighboring8Direct::hasEffectOrAdditional
-		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(2,3)));
+		   (state, newPtypeO(BLACK,BISHOP), Square(6,6), Square(2,3)));
     CPPUNIT_ASSERT(! Neighboring8Direct::hasEffectOrAdditional
-		   (state, newPtypeO(BLACK,BISHOP), Position(6,6), Position(9,9)));
+		   (state, newPtypeO(BLACK,BISHOP), Square(6,6), Square(9,9)));
   }
 }
 

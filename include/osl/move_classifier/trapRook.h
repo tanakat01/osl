@@ -15,10 +15,10 @@ namespace osl
     struct TrapRook
     {
       static bool isMember(const NumEffectState& state, 
-			   Ptype ptype,Position from,Position to);
+			   Ptype ptype,Square from,Square to);
     private:
       template <Direction Dir>
-      static bool testDirection(const NumEffectState& state, Position initial);
+      static bool testDirection(const NumEffectState& state, Square initial);
     };
   } // namespace move_classifier
 } // namespace osl

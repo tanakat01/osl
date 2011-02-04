@@ -63,7 +63,7 @@ void CheckTest::testIsCheck(){
     "P-00KA\n"
     "+\n";
   NumEffectState state((CsaString(stateString).getInitialState()));
-  const Move m = Move(Position(7,1),GOLD,BLACK);
+  const Move m = Move(Square(7,1),GOLD,BLACK);
   using namespace move_classifier;
   CPPUNIT_ASSERT_EQUAL(false, PlayerMoveAdaptor<Check>::isMember(state, m));
 }
@@ -73,7 +73,7 @@ static bool isCheckDoUndo(const State& state_org,Move move)
 {
   State state = state_org;
   ApplyMoveOfTurn::doMove(state, move);
-  return state.hasEffectBy(move.player(),state.getKingPosition(alt(move.player())));
+  return state.hasEffectBy(move.player(),state.getKingSquare(alt(move.player())));
 }
 
 template<typename State> 

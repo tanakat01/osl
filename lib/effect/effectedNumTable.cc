@@ -23,7 +23,7 @@ osl::effect::EffectedNumTable::EffectedNumTable(SimpleState const& state)
       Direction longD=shortToLong(d);
       if((moveMask&dirToMask(longD))==0) continue;
       Offset o=Board_Table.getOffsetForBlack(static_cast<Direction>(i));
-      Position pos=p.position()+o;
+      Square pos=p.position()+o;
       Piece p1;
       for(;(p1=state.getPieceAt(pos)).isEmpty();pos+=o) ;
       if(pos.isEdge()) continue;

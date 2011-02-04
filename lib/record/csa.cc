@@ -20,14 +20,14 @@ charToPlayer(char c)
   throw CsaIOError("not a csa PlayerCharacter "+std::string(1,c));
 }
 
-const osl::Position osl::record::csa::
+const osl::Square osl::record::csa::
 strToPos(const std::string& s)
 {
   int x=s.at(0)-'0';
   int y=s.at(1)-'0';
   if(x==0 && y==0) 
-    return Position::STAND();
-  return Position(x,y);
+    return Square::STAND();
+  return Square(x,y);
 }
 
 osl::Ptype osl::record::csa::
@@ -51,10 +51,10 @@ strToMove(const std::string& s,const SimpleState& state)
     return Move::PASS(state.getTurn());
 
   Player pl=csa::charToPlayer(s.at(0));
-  Position fromPos=csa::strToPos(s.substr(1,2));
-  Position toPos=csa::strToPos(s.substr(3,2));
+  Square fromPos=csa::strToPos(s.substr(1,2));
+  Square toPos=csa::strToPos(s.substr(3,2));
   Ptype ptype=csa::strToPtype(s.substr(5,2));
-  if(fromPos==Position::STAND()){
+  if(fromPos==Square::STAND()){
     if (isPromoted(ptype))
       throw CsaIOError("drop with promote ?! in csa::strToMove "+s);
     return Move(toPos,ptype,pl);
@@ -99,7 +99,7 @@ show(Move move, std::string& buf)
 }
 
 const std::string osl::record::csa::
-show(Position pos, std::string& buf, size_t offset)
+show(Square pos, std::string& buf, size_t offset)
 {
   assert(buf.size() >= offset+2);
   if (pos.isPieceStand()) 
@@ -154,7 +154,7 @@ show(Player player)
 }
 
 const std::string osl::record::csa::
-show(Position position)
+show(Square position)
 {
   std::string buf("00");
   return show(position, buf);
@@ -183,7 +183,7 @@ show(Piece piece)
 
 /* ------------------------------------------------------------------------- */
 
-std::ostream& osl::csaShow(std::ostream& os,const Position pos)
+std::ostream& osl::csaShow(std::ostream& os,const Square pos)
 {
   return os << record::csa::show(pos);
 }

@@ -27,8 +27,8 @@ attackMayUnsafe(int depth, Move& best_move, PieceStand& proof_pieces)
 {
   NumEffectState* state= &states[depth];
   assert(state->getTurn() == P);
-  const Position target_king
-    = state->template getKingPosition<PlayerTraits<P>::opponent>();
+  const Square target_king
+    = state->template getKingSquare<PlayerTraits<P>::opponent>();
   if (state->hasEffectBy<P>(target_king))
     return ProofDisproof::NoEscape();
   return attack<P,SetPieces,HasGuide>(depth, best_move, proof_pieces);
@@ -47,8 +47,8 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
 	      Check<P>::isMember(*state, best_move.ptype(), best_move.from(), 
 				 best_move.to())));
   addCount();
-  const Position target_king
-    = state->template getKingPosition<PlayerTraits<P>::opponent>();
+  const Square target_king
+    = state->template getKingSquare<PlayerTraits<P>::opponent>();
   assert(! state->hasEffectBy<P>(target_king));
   const King8Info info(state->Iking8Info(alt(P)));
   if ((! state->inCheck())
@@ -86,8 +86,8 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
     sumDisproof += pdp.disproof();
   }
   
-  const Position targetKing
-    = state->template getKingPosition<PlayerTraits<P>::opponent>();
+  const Square targetKing
+    = state->template getKingSquare<PlayerTraits<P>::opponent>();
   MoveVector moves;
   bool has_pawn_checkmate=false;
   move_generator::GenerateAddEffectWithEffect::generate<true>
@@ -130,7 +130,7 @@ inline
 const osl::checkmate::ProofDisproof 
 osl::checkmate::FixedDepthSearcher2::
 defenseEstimation(int depth,Move last_move, PieceStand& proof_pieces,
-		  Piece attacker_piece, Position target_position) const
+		  Piece attacker_piece, Square target_position) const
 {
   const NumEffectState* state= &states[depth];
   assert(state->getTurn() == alt(P));
@@ -144,7 +144,7 @@ defenseEstimation(int depth,Move last_move, PieceStand& proof_pieces,
     }
     return ProofDisproof::NoEscape();
   }
-  const Position attack_from=attacker_piece.position();
+  const Square attack_from=attacker_piece.position();
   count += state->countEffect(alt(P), attack_from);
   if (Neighboring8::isNeighboring8(attack_from, target_position))
     --count;
@@ -172,7 +172,7 @@ defenseEstimation(int depth,Move last_move, PieceStand& proof_pieces,
 
 template <osl::Player Defense>
 void osl::checkmate::FixedDepthSearcher2::
-generateBlockingWhenLiberty0(int depth,Piece defense_king, Position attack_from,
+generateBlockingWhenLiberty0(int depth,Piece defense_king, Square attack_from,
 			     MoveVector& moves) const
 {
   const NumEffectState* state= &states[depth];
@@ -207,7 +207,7 @@ generateBlockingWhenLiberty0(int depth,Piece defense_king, Position attack_from,
 
 template <osl::Player Defense> inline
 int osl::checkmate::FixedDepthSearcher2::
-blockEstimation(Position /*attack_from*/, Position /*defense_king*/) const
+blockEstimation(Square /*attack_from*/, Square /*defense_king*/) const
 {
   // 利きのあるマスを数えようと思ったら効果がなかった
   return 1;
@@ -222,8 +222,8 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   assert(state->getTurn() == alt(P));
   addCount();
   const Player Defense = PlayerTraits<P>::opponent;
-  const Position attackerKing
-    = state->template getKingPosition<P>();
+  const Square attackerKing
+    = state->template getKingSquare<P>();
   /**
    * 直前の攻め方の手が自殺手
    */
@@ -231,7 +231,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
     return ProofDisproof::NoCheckmate();
   const Piece target_king
     = state->template getKingPiece<Defense>();
-  const Position target_position = target_king.position();
+  const Square target_position = target_king.position();
   assert(state->hasEffectBy<P>(target_position));
   Piece attacker_piece;
   state->template findCheckPiece<Defense>(attacker_piece);
@@ -257,7 +257,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
       nonblock_moves = moves.size();
     }
     else {
-      const Position attack_from=attacker_piece.position();
+      const Square attack_from=attacker_piece.position();
       {
 	move_action::Store store(moves);
 	Escape<Store>::
@@ -346,7 +346,7 @@ start_examine:
   {
     using namespace move_generator;
     using namespace move_action;
-    const Position attack_from=attacker_piece.position();
+    const Square attack_from=attacker_piece.position();
     {
       move_action::Store store(moves);
       Escape<Store>::

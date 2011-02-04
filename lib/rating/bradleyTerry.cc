@@ -25,7 +25,7 @@ osl::rating::BradleyTerry::~BradleyTerry()
 }
 
 bool osl::rating::
-BradleyTerry::addPosition(size_t g, const NumEffectState& state, 
+BradleyTerry::addSquare(size_t g, const NumEffectState& state, 
 			  const RatingEnv& env, Move selected,
 			  valarray_t& wins, std::valarray<long double>& denominator) const
 {
@@ -125,7 +125,7 @@ BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, 
 	    && ImmediateCheckmate::hasCheckmateMove(turn, state))
 	  break;
       }
-      if (! addPosition(g, state, env, moves[j], wins, denominator))
+      if (! addSquare(g, state, env, moves[j], wins, denominator))
 	break;
     next:
       ApplyMoveOfTurn::doMove(state, moves[j]);

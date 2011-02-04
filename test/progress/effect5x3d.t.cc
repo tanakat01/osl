@@ -36,9 +36,9 @@ void ProgressEffect5x3dTest::testConsistentUpdate()
 }
 
 static int slowMakeProgress(Player defense, const NumEffectState& state,
-				  Position king)
+				  Square king)
 {  
-  const Position center = Centering5x3::adjustCenter(king);
+  const Square center = Centering5x3::adjustCenter(king);
 
   const int min_x = center.x() - 2;
   const int max_x = center.x() + 2;
@@ -53,7 +53,7 @@ static int slowMakeProgress(Player defense, const NumEffectState& state,
     {
       for (int y=min_y; y<=max_y; ++y)
 	{
-	  const Position target(x,y);
+	  const Square target(x,y);
 	  sum_effect += state.countEffect(defense, target) * 16;
 	  sum_effect -= (state.countEffect(defense, target) *
 			 std::abs(king.x() - x));
@@ -83,8 +83,8 @@ void ProgressEffect5x3dTest::testMakeProgress()
     for (unsigned int i=0; i<moves.size(); i++){
       const Move m = moves[i];
       ApplyMoveOfTurn::doMove(state, m);
-      const Position bk=state.getKingPosition(BLACK);
-      const Position wk=state.getKingPosition(WHITE);
+      const Square bk=state.getKingSquare(BLACK);
+      const Square wk=state.getKingSquare(WHITE);
       int w0=osl::progress::Effect5x3d::makeProgress(WHITE,state,wk);
       int w1=slowMakeProgress(WHITE,state,wk);
       CPPUNIT_ASSERT_EQUAL(w0,w1);

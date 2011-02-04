@@ -12,7 +12,7 @@ osl::PtypeTable::PtypeTable()
     assert(&effect(newPtypeO(WHITE,ROOK), Offset32(2,8))
 	   == &getEffect(newPtypeO(WHITE,ROOK), Offset32(2,8)));
     assert(getEffect(newPtypeO(BLACK,PPAWN),
-		     Offset32(Position(7,1),Position(8,1)))
+		     Offset32(Square(7,1),Square(8,1)))
 	   == EffectContent::DIRECT());
   }
 }
@@ -30,7 +30,7 @@ void osl::PtypeTable::initPtypeSub(Int2Type<true> /*is_basic*/)
   /** 黒 */
   canDropLimit[0][static_cast<int>(T)]=PtypeTraits<T>::dropBlackFromY;
   /** 白 */
-  canDropLimit[1][static_cast<int>(T)]=Position::reverseY(PtypeTraits<T>::dropBlackFromY);
+  canDropLimit[1][static_cast<int>(T)]=Square::reverseY(PtypeTraits<T>::dropBlackFromY);
   indexMins[static_cast<int>(T)]=PtypeTraits<T>::indexMin;
   indexLimits[static_cast<int>(T)]=PtypeTraits<T>::indexLimit;
 }

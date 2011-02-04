@@ -3,7 +3,7 @@
 #ifndef _BOARDMASK_H
 #define _BOARDMASK_H
 
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/directionTraits.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/cstdint.h"
@@ -41,14 +41,14 @@ namespace osl
 	int j=(i>>6);
 	contents[j]|=(1ull<<(i&63));
       }
-      void set(Position pos) {
+      void set(Square pos) {
 	set(index(pos));
       }
       bool test(unsigned int i) const {
 	int j=(i>>6);
 	return (contents[j]&(1ull<<(i&63)))!=0;
       }
-      bool test(Position pos) const { return test(index(pos)); }
+      bool test(Square pos) const { return test(index(pos)); }
       bool anyInRange(const BoardMask& mask) const
       {
 	return (contents[0] & mask.contents[0]) 
@@ -61,7 +61,7 @@ namespace osl
 	return *this;
       }
       static int index(int x,int y){ return x*12+y+1; }
-      static int index(Position pos) {
+      static int index(Square pos) {
 	int v=pos.index();
 	return v-((v>>2)&0x3c);
       }
@@ -88,31 +88,31 @@ namespace osl
     }
     class BoardMaskTable5x5 
     {
-      CArray<BoardMask, Position::SIZE> data;
+      CArray<BoardMask, Square::SIZE> data;
     public:
       BoardMaskTable5x5();
       /** p中心の5x5 の範囲のbitを立てたもの, centeringなし*/
-      const BoardMask& mask(Position p) const { return data[p.index()]; }
+      const BoardMask& mask(Square p) const { return data[p.index()]; }
     };
     extern const BoardMaskTable5x5 Board_Mask_Table5x5;
 
     class BoardMaskTable3x3 
     {
-      CArray<BoardMask, Position::SIZE> data;
+      CArray<BoardMask, Square::SIZE> data;
     public:
       BoardMaskTable3x3();
       /** p中心の3x3 の範囲のbitを立てたもの, centeringなし*/
-      const BoardMask& mask(Position p) const { return data[p.index()]; }
+      const BoardMask& mask(Square p) const { return data[p.index()]; }
     };
     extern const BoardMaskTable3x3 Board_Mask_Table3x3;
 
     class BoardMaskTable5x3Center
     {
-      CArray<BoardMask, Position::SIZE> data;
+      CArray<BoardMask, Square::SIZE> data;
     public:
       BoardMaskTable5x3Center();
       /** p中心の5x3 の範囲のbitを立てたもの, centering*/
-      const BoardMask& mask(Position p) const { return data[p.index()]; }
+      const BoardMask& mask(Square p) const { return data[p.index()]; }
     };
     extern const BoardMaskTable5x3Center Board_Mask_Table5x3_Center;
   } // namespace container

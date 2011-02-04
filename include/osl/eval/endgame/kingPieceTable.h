@@ -26,22 +26,22 @@ namespace osl
       class KingPieceTable
       {
       protected:
-	CArray2d<int,Position::SIZE*2,Position::SIZE*PTYPE_SIZE> data;
+	CArray2d<int,Square::SIZE*2,Square::SIZE*PTYPE_SIZE> data;
 	KingPieceTable() {}
       public:
-	static int otherIndex(Position other, Ptype ptype)
+	static int otherIndex(Square other, Ptype ptype)
 	{
 	  return other.index()*PTYPE_SIZE + ptype;
 	}
-	static int kingIndex(Position king, Player defense)
+	static int kingIndex(Square king, Player defense)
 	{
 	  return king.index()*2+playerToIndex(defense);
 	}
-	int& valueOf(Position king, Player defense, Position other, Ptype ptype)
+	int& valueOf(Square king, Player defense, Square other, Ptype ptype)
 	{
 	  return data[kingIndex(king,defense)][otherIndex(other,ptype)];
 	}
-	int valueOf(Position king, Player defense, Position other, Ptype ptype) const
+	int valueOf(Square king, Player defense, Square other, Ptype ptype) const
 	{
 	  return data[kingIndex(king,defense)][otherIndex(other, ptype)];
 	}

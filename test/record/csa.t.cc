@@ -112,7 +112,7 @@ void CsaTest::testLoadKatagyoku(){
     "+\n");
   SimpleState sstate=csa.getInitialState();
   CPPUNIT_ASSERT_EQUAL(BLACK, sstate.getKingPiece(BLACK).owner());
-  CPPUNIT_ASSERT_EQUAL(Position::STAND(),
+  CPPUNIT_ASSERT_EQUAL(Square::STAND(),
 		       sstate.getKingPiece(BLACK).position());
 }
 
@@ -137,7 +137,7 @@ void CsaTest::testLoadKatagyokuFile(){
   osl::Record myrec=CsaFile(test_file_name).getRecord();
   osl::SimpleState mystate=myrec.getInitialState();
   CPPUNIT_ASSERT_EQUAL(BLACK, mystate.getKingPiece(BLACK).owner());
-  CPPUNIT_ASSERT_EQUAL(Position::STAND(),
+  CPPUNIT_ASSERT_EQUAL(Square::STAND(),
 		       mystate.getKingPiece(BLACK).position());
   unlink(test_file_name);
 }
@@ -168,20 +168,20 @@ void CsaTest::testSpeed(){
   //  std::cout << state0;
   // std::cout << "BitXmask" << std::endl;
   {
-    const Position pos0=csa::strToPos("55"),pos1=csa::strToPos("54");
+    const Square pos0=csa::strToPos("55"),pos1=csa::strToPos("54");
     const Move move=Move(pos0,pos1,
 			    PAWN,PTYPE_EMPTY,false,BLACK);
     const SimpleState stateCopy(state0);
     CPPUNIT_ASSERT_EQUAL(stateCopy, state0);
   }
   {
-    const Position pos1=csa::strToPos("99");
+    const Square pos1=csa::strToPos("99");
     const Move move=Move(pos1,PAWN,BLACK);
     const SimpleState stateCopy(state0);
     CPPUNIT_ASSERT_EQUAL(stateCopy, state0);
   }
   {
-    const Position pos0=csa::strToPos("53"),pos1=csa::strToPos("42");
+    const Square pos0=csa::strToPos("53"),pos1=csa::strToPos("42");
     const Move move=Move(pos0,pos1,
 			     PBISHOP,SILVER,false,BLACK);
     const SimpleState stateCopy(state0);

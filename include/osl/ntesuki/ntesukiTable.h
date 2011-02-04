@@ -16,8 +16,8 @@ namespace osl
   namespace stl
   {
     template <>
-    struct hash<Position>{
-      unsigned long operator()(const Position& p) const
+    struct hash<Square>{
+      unsigned long operator()(const Square& p) const
       {
 	return p.uintValue();
       }

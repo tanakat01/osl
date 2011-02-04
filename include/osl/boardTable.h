@@ -58,7 +58,7 @@ namespace osl
      * next position from pos for player P.
      * 答えが isOnBoard とは限らない
      */
-    const Position nextPosition(Player P, Position pos, Direction dr) const
+    const Square nextSquare(Player P, Square pos, Direction dr) const
     {
       assert(pos.isOnBoard());
       const Offset offset = getOffset(P, dr);
@@ -85,7 +85,7 @@ namespace osl
     }
     /** @param P どちらのPlayerにとっての方向かを指定 */
     template <Player P>
-    Direction getLongDirection(Position from, Position to) const
+    Direction getLongDirection(Square from, Square to) const
     {
       return getLongDirection<P>(Offset32(to,from));
     }
@@ -96,7 +96,7 @@ namespace osl
      * となりも0
      * 関係ない時は-1
      */
-    int spaceCounts(Position from,Position to) const
+    int spaceCounts(Square from,Square to) const
     {
       Offset32Wide offset32(from,to);
       return space_counts[offset32.index()];
@@ -123,7 +123,7 @@ namespace osl
     /**
      * 8方向にいない場合も適当なものを返す．
      */
-    Offset getShort8OffsetUnsafe(Position from,Position to) const{
+    Offset getShort8OffsetUnsafe(Square from,Square to) const{
       int i=(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN;
       return Offset::makeDirect(short8Offset[i]);
     }
@@ -131,14 +131,14 @@ namespace osl
      * 8方向にいない場合も適当なものを返す．
      */
     template<Player P>
-    Direction getShort8Unsafe(Position from,Position to) const{
+    Direction getShort8Unsafe(Square from,Square to) const{
       if(P==BLACK)
 	return static_cast<Direction>(short8Dir[(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
       else
 	return static_cast<Direction>(short8Dir[(int)(from.uintValue())-(int)(to.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
     }
     template<Player P>
-    Direction getShort8(Position from,Position to) const{
+    Direction getShort8(Square from,Square to) const{
       assert(from.isOnBoard() && to.isOnBoard());
       assert(from.x()==to.x() || from.y()==to.y() || 
 	     abs(from.x()-to.x())==abs(from.y()-to.y()));
@@ -146,7 +146,7 @@ namespace osl
     }
 
     template<Player P>
-    Direction getShort8(Position from,Position to,Offset& o) const{
+    Direction getShort8(Square from,Square to,Offset& o) const{
       assert(from.isOnBoard() && to.isOnBoard());
       assert(from.x()==to.x() || from.y()==to.y() || 
 	     abs(from.x()-to.x())==abs(from.y()-to.y()));
@@ -163,7 +163,7 @@ namespace osl
      * (t,p0), (t,p1)のどちらかが8方向である時にのみ呼び出すこと
      * 他方も8方向でないとしたらknightの関係
      */
-    bool isBetween(Position t,Position p0,Position p1) const
+    bool isBetween(Square t,Square p0,Square p1) const
     {
       int i1=(int)(t.uintValue())-(int)(p0.uintValue())-Offset::ONBOARD_OFFSET_MIN;
       int i2=(int)(p1.uintValue())-(int)(t.uintValue())-Offset::ONBOARD_OFFSET_MIN;

@@ -20,7 +20,7 @@ MiniBoardChar50::MiniBoardChar50(const SimpleState& org)
 {
   data.fill(0);
   SimpleState board = (org.getTurn() == BLACK) ? org : org.rotate180();
-  CArray<boost::tuple<int/* =Ptype*/,bool,int /* =Player*/,Position>, Piece::SIZE> pieces;
+  CArray<boost::tuple<int/* =Ptype*/,bool,int /* =Player*/,Square>, Piece::SIZE> pieces;
   for (int i=0; i<Piece::SIZE; ++i) 
   {
     const Piece p = board.getPieceOf(i);
@@ -52,7 +52,7 @@ MiniBoardChar50::toSimpleState(Player turn) const
 
   for (int i = 0; i<Piece::SIZE; i++)
   {
-    const Position position = OPiece::bits2Position(data[i]);
+    const Square position = OPiece::bits2Square(data[i]);
     const Player owner = indexToPlayer((data[40+i/8] >> (i%8)) & 1);
     const bool promoted = (data[40+i/8+5] >> (i%8)) & 1;
     Ptype ptype = Piece_Table.getPtypeOf(i);

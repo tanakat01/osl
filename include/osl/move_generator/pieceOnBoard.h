@@ -23,11 +23,11 @@ namespace osl
        * 駒pがマスtargetに利きをもっているとして，手を生成する．
        */
       template<Player P>
-      static void generatePieceUnsafe(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
+      static void generatePieceUnsafe(const NumEffectState& state,Piece p, Square target, Piece p1,Action& action)
       {
 	assert(state.hasEffectByPiece(p, target));
 	Ptype ptype=p.ptype();
-	Position from=p.position();
+	Square from=p.position();
 	if(canPromote(ptype)){
 	  if(target.canPromote<P>()){
 	    action.unknownMove(from,target,p1,promote(ptype),true,P);
@@ -50,7 +50,7 @@ namespace osl
 	}
       }
       template<Player P>
-      static void generatePiece(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
+      static void generatePiece(const NumEffectState& state,Piece p, Square target, Piece p1,Action& action)
       {
 	if(p.ptype()==KING){
 	  // 王手がかかっているときには自分の影になっている手も生成してしまう
@@ -71,12 +71,12 @@ namespace osl
        * p1 - targetにある駒
        */
       template<Player P,Ptype T>
-      static void generatePiecePtypeUnsafe(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
+      static void generatePiecePtypeUnsafe(const NumEffectState& state,Piece p, Square target, Piece p1,Action& action)
       {
 	assert(state.hasEffectByPiece(p, target));
 	assert(p.ptype()==T);
 //	Ptype ptype=p.ptype();
-	Position from=p.position();
+	Square from=p.position();
 	if(canPromote(T) & (target.canPromote<P>() || from.canPromote<P>())){
 	  action.unknownMove(from,target,p1,promote(T),true,P);
 	  if(((T==PAWN || T==LANCE) && 
@@ -90,7 +90,7 @@ namespace osl
 	action.unknownMove(from,target,p1,T,false,P);
       }
       template<Player P,Ptype T>
-      static void generatePiecePtype(const NumEffectState& state,Piece p, Position target, Piece p1,Action& action)
+      static void generatePiecePtype(const NumEffectState& state,Piece p, Square target, Piece p1,Action& action)
       {
 	if(T==KING){
 	  assert(!state.hasEffectBy(alt(P),p.position()));

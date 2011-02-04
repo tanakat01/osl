@@ -63,7 +63,7 @@ namespace osl
      * 利きがあるところは0でそうでないところは1とする
      */
      template<Player P>
-    NearMask getShortMask(Ptype ptype,Position from, Position to) const{
+    NearMask getShortMask(Ptype ptype,Square from, Square to) const{
       assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
       return NearMask::makeDirect(shortMask[ptype][offset32.index()]);
@@ -74,7 +74,7 @@ namespace osl
      * 伸ばせる場合を含む)を持つかを返す
      */
     template<Player P>
-    LongEffect8 getLongEffect(Ptype ptype,Position from, Position to) const{
+    LongEffect8 getLongEffect(Ptype ptype,Square from, Square to) const{
       assert(isValid(ptype) && from.isOnBoard() && to.isOnBoard());
       assert(Ptype_Table.hasLongMove(ptype));
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
@@ -85,7 +85,7 @@ namespace osl
      * テーブル
      */
     template<Player P>
-    LongEffect8 getLongEffect2(Position from, Position to) const{
+    LongEffect8 getLongEffect2(Square from, Square to) const{
       assert(from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from).blackOffset32<P>();
       return longEffect2[offset32.index()];

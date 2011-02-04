@@ -100,7 +100,7 @@ void run(const std::string& filename)
     for (size_t i=0; i<moves.size(); ++i) {
       if (! moves[i].isNormal() || ! state.isValidMove(moves[i]))
 	break;
-      const Position to = moves[i].to();
+      const Square to = moves[i].to();
       std::ostringstream ss;
       ss << std::setw(4) << std::setfill(' ') << i+1 << ' '
 	 << record::StandardCharacters::suji[to.x()]
@@ -108,7 +108,7 @@ void run(const std::string& filename)
       ss << record::ki2::show(moves[i].oldPtype());
       if (moves[i].isPromote())
 	ss << record::K_NARU;
-      const Position from = moves[i].from();
+      const Square from = moves[i].from();
       if (from.isPieceStand())
 	ss << record::K_UTSU;
       else

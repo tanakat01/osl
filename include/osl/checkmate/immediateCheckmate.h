@@ -14,24 +14,24 @@ namespace osl
     {
     private:
       template<Player P,bool setBestMove>
-      static bool hasCheckmateDrop(NumEffectState const& state,Position target,
+      static bool hasCheckmateDrop(NumEffectState const& state,Square target,
 				   King8Info mask,Move& bestMove);
 
     public:
       template<Player P,bool setBestMove>
-      static bool slowHasCheckmateMoveDirPiece(NumEffectState const& state,Position target,
-					       King8Info mask,Direction d,Position pos,Piece p,Ptype ptype,Move& bestMove);
+      static bool slowHasCheckmateMoveDirPiece(NumEffectState const& state,Square target,
+					       King8Info mask,Direction d,Square pos,Piece p,Ptype ptype,Move& bestMove);
 
       template<Player P,bool setBestMove>
-      static bool hasCheckmateMoveDirPiece(NumEffectState const& state,Position target,
-					   King8Info mask,Direction d,Position pos,Piece p,Move& bestMove);
+      static bool hasCheckmateMoveDirPiece(NumEffectState const& state,Square target,
+					   King8Info mask,Direction d,Square pos,Piece p,Move& bestMove);
 
       template<Player P,bool setBestMove>
-      static bool hasCheckmateMoveDir(NumEffectState const& state,Position target,
+      static bool hasCheckmateMoveDir(NumEffectState const& state,Square target,
 				      King8Info mask,Direction d,Move& bestMove);
 
       template<Player P,bool setBestMove>
-      static bool hasCheckmateMove(NumEffectState const& state,Position target,
+      static bool hasCheckmateMove(NumEffectState const& state,Square target,
 				   King8Info mask,Move& bestMove);
 
       /**
@@ -61,7 +61,7 @@ namespace osl
       template<Player P>
       static bool hasCheckmateMove(NumEffectState const& state, 
 				   King8Info canMoveMask,
-				   Position king, Move& bestMove);
+				   Square king, Move& bestMove);
       /**
        *
        */

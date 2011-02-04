@@ -41,7 +41,7 @@ namespace osl
       }
       static unsigned int toIndex(Move m)
       {
-	return m.to().index()-Position::onBoardMin().index();
+	return m.to().index()-Square::onBoardMin().index();
       }
       void registerMove(const NumEffectState& state, Move m)
       {
@@ -125,7 +125,7 @@ namespace osl
       const MoveLogProbVector& generated() const { return moves; }
       static int captureValue(Ptype);
       template <Player P>
-      void quiesceCapture(const NumEffectState&, Position);
+      void quiesceCapture(const NumEffectState&, Square);
     private:
       template <Player P>
       const MoveLogProb nextMoveWithGeneration(const SearchState2&) ;

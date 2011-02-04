@@ -4,7 +4,7 @@
 #include "osl/state/simpleState.h"
 
 const std::string osl::record::psn::
-show(Position pos)
+show(Square pos)
 {
   const int x = pos.x();
   const int y = pos.y();
@@ -36,8 +36,8 @@ show(Ptype ptype)
 const std::string osl::record::psn::
 show(Move m)
 {
-  const Position from = m.from();
-  const Position to = m.to();
+  const Square from = m.from();
+  const Square to = m.to();
   if (from.isPieceStand())
   {
     std::string result = "X*";
@@ -59,8 +59,8 @@ showXP(Move m)
     return "resign";  
   if (m.isPass())
     return "pass";
-  const Position from = m.from();
-  const Position to = m.to();
+  const Square from = m.from();
+  const Square to = m.to();
   if (from.isPieceStand())
   {
     std::string result = "X*";
@@ -85,14 +85,14 @@ const osl::Move osl::record::psn::
 strToMove(const std::string& str, const SimpleState& s)
 {
   assert(str.size() >= 4);
-  const Position to = strToPos(str.substr(2,2));
+  const Square to = strToPos(str.substr(2,2));
   if (str[1] == '*')
   {
     const Ptype ptype = charToPtype(str[0]);
     return Move(to, ptype, s.getTurn());
   }
 
-  const Position from = strToPos(str.substr(0,2));
+  const Square from = strToPos(str.substr(0,2));
   const Ptype ptype = s.getPieceOnBoard(from).ptype();
   const Ptype captured = s.getPieceOnBoard(to).ptype();
   bool promotion = false;
@@ -105,13 +105,13 @@ strToMove(const std::string& str, const SimpleState& s)
 	      captured, promotion, s.getTurn());
 }
 
-const osl::Position osl::record::psn::
+const osl::Square osl::record::psn::
 strToPos(const std::string& str)
 {
   assert(str.size() == 2);
   const int x = str[0] - '0';
   const int y = str[1] - 'a' + 1;
-  return Position(x, y);
+  return Square(x, y);
 }
 
 osl::Ptype osl::record::psn::

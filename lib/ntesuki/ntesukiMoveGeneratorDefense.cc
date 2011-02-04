@@ -41,7 +41,7 @@ namespace osl
     void GetAllDefenseMoves::
     generate(const NumEffectState& state,
 	     NtesukiMoveList& moves,
-	     const Position& last_to)
+	     const Square& last_to)
     {
       assert (state.getTurn() == P);
       MoveVector move_candidates;
@@ -50,10 +50,10 @@ namespace osl
     }
     template void GetAllDefenseMoves::generate<BLACK>(const NumEffectState& state,
 						      NtesukiMoveList& moves,
-						      const Position& last_to);
+						      const Square& last_to);
     template void GetAllDefenseMoves::generate<WHITE>(const NumEffectState& state,
 						      NtesukiMoveList& moves,
-						      const Position& last_to);
+						      const Square& last_to);
 
     /* GetDefenseMoves
      * - 実装済み
@@ -77,11 +77,11 @@ namespace osl
     void GetDefenseMoves::
     generate(const NumEffectState& state,
 	     NtesukiMoveList& moves,
-	     const Position& last_to)
+	     const Square& last_to)
     {
       MoveVector move_candidates;
 
-      const Position pos = state.template getKingPosition<P>();
+      const Square pos = state.template getKingSquare<P>();
       const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
 
       if (check)
@@ -131,10 +131,10 @@ namespace osl
     }
     template void GetDefenseMoves::generate<BLACK>(const NumEffectState& state,
 						   NtesukiMoveList& moves,
-						   const Position& last_to);
+						   const Square& last_to);
     template void GetDefenseMoves::generate<WHITE>(const NumEffectState& state,
 						   NtesukiMoveList& moves,
-						   const Position& last_to);
+						   const Square& last_to);
   }//ntesuki
 }//osl
 

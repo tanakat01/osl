@@ -189,7 +189,7 @@ setUpAttackNode()
   best_move<O>()[0] = pass;
 
   if (!values<T>()[0].isFinal() &&
-      state->template getKingPosition<O>().isOnBoard())
+      state->template getKingSquare<O>().isOnBoard())
   {
     /* 深さ固定 checkmate searcher を呼び出す */
     FixedDepthSearcher fixed_searcher(*state);
@@ -251,7 +251,7 @@ setUpDefenseNode()
 
   /* もし自玉が盤面上にあるのなら, fixed depth searcher を呼び出す */
   if (!values<O>()[0].isFinal() &&
-      state->template getKingPosition<T>().isOnBoard())
+      state->template getKingSquare<T>().isOnBoard())
   {
     /* 深さ固定 checkmate searcher を呼び出す */
     FixedDepthSearcher fixed_searcher(*state);
@@ -331,12 +331,12 @@ generateMoves(NtesukiMoveList& move_list,
 
     unsigned int p_a = 1, d_a = 1, p_d = 1, d_d = 1;
 #if 0
-    if (state->template getKingPosition<O>().isOnBoard())
+    if (state->template getKingSquare<O>().isOnBoard())
     {
       checkmate::LibertyEstimator::attackH(P, *state, move_it->getMove(),
 					   p_a, d_a);
     }
-    if (state->template getKingPosition<P>().isOnBoard())
+    if (state->template getKingSquare<P>().isOnBoard())
     {
       checkmate::LibertyEstimator::defenseH(P, *state, move_it->getMove(),
 					    p_d, d_d);
@@ -345,8 +345,8 @@ generateMoves(NtesukiMoveList& move_list,
 
     move_it->setHEstimates(p_a, d_a, p_d, d_d);
 
-    const Position from = move.from();
-    const Position to = move.to();
+    const Square from = move.from();
+    const Square to = move.to();
     const Ptype ptype = move.ptype();
 
     /* 駒のただ捨て(無駄合を含む)を記録 */
@@ -378,22 +378,22 @@ generateMoves(NtesukiMoveList& move_list,
 	(isMajor(ptype) || ptype == LANCE) &&
 	(! state->hasMultipleEffectBy(P, to)))
     {
-      const Position opKingPosition = state->template getKingPosition<O>();
-      const Position myKingPosition = state->template getKingPosition<P>();
+      const Square opKingSquare = state->template getKingSquare<O>();
+      const Square myKingSquare = state->template getKingSquare<P>();
       bool close_to_king = false;
-      if (opKingPosition.isOnBoard())
+      if (opKingSquare.isOnBoard())
       {
-	int distance = (opKingPosition.x() - to.x()) * (opKingPosition.x() - to.x()) +
-	  (opKingPosition.y() - to.y()) * (opKingPosition.y() - to.y());
+	int distance = (opKingSquare.x() - to.x()) * (opKingSquare.x() - to.x()) +
+	  (opKingSquare.y() - to.y()) * (opKingSquare.y() - to.y());
 	if (distance < 19)
 	{
 	  close_to_king = true;
 	}
       }
-      if (myKingPosition.isOnBoard())
+      if (myKingSquare.isOnBoard())
       {
-	int distance = (myKingPosition.x() - to.x()) * (myKingPosition.x() - to.x()) +
-	  (myKingPosition.y() - to.y()) * (myKingPosition.y() - to.y());
+	int distance = (myKingSquare.x() - to.x()) * (myKingSquare.x() - to.x()) +
+	  (myKingSquare.y() - to.y()) * (myKingSquare.y() - to.y());
 	if (distance < 19)
 	{
 	  close_to_king = true;

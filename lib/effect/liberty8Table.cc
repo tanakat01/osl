@@ -147,7 +147,7 @@ namespace effect
 #endif
 
       assert(Ptype_Table.getEffect(newPtypeO(BLACK,PPAWN),
-				   Offset32(Position(7,1), Position(8,1)))
+				   Offset32(Square(7,1), Square(8,1)))
 	     == EffectContent::DIRECT());
     }
     for (int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){

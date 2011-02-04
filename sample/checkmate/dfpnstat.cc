@@ -137,15 +137,15 @@ void analyzeCheckmate(DfpnSearch& searcher, const NumEffectState& state, Move ch
   {
     Dfpn::DfpnMoveVector moves;
     if (state.getTurn() == BLACK)
-      Dfpn::generateEscape<BLACK>(new_state, false, Position(), moves);
+      Dfpn::generateEscape<BLACK>(new_state, false, Square(), moves);
     else
-      Dfpn::generateEscape<WHITE>(new_state, false, Position(), moves);
+      Dfpn::generateEscape<WHITE>(new_state, false, Square(), moves);
     std::cerr << "Escape " << moves.size()<< "\n";
     moves.clear();
     if (state.getTurn() == BLACK)
-      Dfpn::generateEscape<BLACK>(new_state, true, Position(), moves);
+      Dfpn::generateEscape<BLACK>(new_state, true, Square(), moves);
     else
-      Dfpn::generateEscape<BLACK>(new_state, true, Position(), moves);
+      Dfpn::generateEscape<BLACK>(new_state, true, Square(), moves);
     std::cerr << "Escape full " << moves.size() << "\n";
   }
 }
@@ -160,7 +160,7 @@ void testWinOrLose(const char *filename,
   const Player P = sstate.getTurn();
   NumEffectState state(sstate);
   const PathEncoding path(state.getTurn());
-  const Position my_king = state.getKingPosition(P);
+  const Square my_king = state.getKingSquare(P);
   if ((! force_attack) 
       && ! my_king.isPieceStand() && state.inCheck(P))
   {
@@ -247,7 +247,7 @@ void search(DfpnSearch& searcher, const char *filename)
   
   // searcher.setBlockingVerify(blocking_verify);
   const bool attack = force_attack
-    || state.getKingPosition(state.getTurn()).isPieceStand()
+    || state.getKingSquare(state.getTurn()).isPieceStand()
     || ! state.inCheck(state.getTurn());
   DfpnTable table(attack ? state.getTurn() : alt(state.getTurn()));
   searcher.setTable(&table);

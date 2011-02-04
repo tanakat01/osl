@@ -36,14 +36,14 @@ BigramKillerMove::getMove(const NumEffectState& state, Move last_move,
     if (bigram_move.isInvalid())
       return;
     const Ptype ptype = bigram_move.oldPtype();
-    const Position from = bigram_move.from();
+    const Square from = bigram_move.from();
     if ((! from.isPieceStand())
 	&& (state.getPieceOnBoard(from).ptype() != ptype))
     {
       if (! Ptype_Table.hasLongMove(ptype))
 	return;
       assert(isPiece(ptype));
-      const Position to = bigram_move.to();
+      const Square to = bigram_move.to();
       const Player player = state.getTurn();
       const PieceMask pieces 
 	= state.getOnBoardMask(player) & state.getEffect(to);
@@ -57,7 +57,7 @@ BigramKillerMove::getMove(const NumEffectState& state, Move last_move,
 	  assert(moving.owner() == player);
 	  if (moving.ptype() != ptype)
 	    continue;
-	  const Position new_from = moving.position();
+	  const Square new_from = moving.position();
 	  const bool promote = (! isPromoted(ptype))
 	    && (to.canPromote(player) || new_from.canPromote(player));
 	  bigram_move = Move(new_from, to, 
@@ -82,7 +82,7 @@ BigramKillerMove::dump() const
   {
     for (int x=1; x<=9; ++x)
     {
-      const Position position(x,y);
+      const Square position(x,y);
       for (int p=PTYPEO_MIN; p<=PTYPEO_MAX; ++p)
       {
 	const PtypeO ptypeo = static_cast<PtypeO>(p);

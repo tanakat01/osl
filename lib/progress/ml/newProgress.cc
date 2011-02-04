@@ -190,9 +190,9 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
   }
   for(int king_x=1;king_x<=9;king_x++){
     for(int king_y=1;king_y<=9;king_y++){
-      Position king(king_x,king_y);
+      Square king(king_x,king_y);
       int king_index=(king_x-1)*9+king_y-1;
-      const Position center = Centering5x3::adjustCenter(king);
+      const Square center = Centering5x3::adjustCenter(king);
       const int min_x = center.x() - 2;
       const int min_y = center.y() - 1;
       int i=0;
@@ -200,7 +200,7 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
       {
 	for (int dy=0; dy<3; ++dy,++i)
 	{
-	  const Position target(min_x+dx,min_y+dy);
+	  const Square target(min_x+dx,min_y+dy);
 	  int index0=king_index*15+i;
 	  int index_a=index0*10;
 	  int index_d=index0*10;
@@ -258,13 +258,13 @@ template <osl::Player P>
 void osl::progress::ml::NewProgress::progressOne(
   const NumEffectState &state, int &attack, int &defense)
 {
-  const Position king = state.getKingPosition<P>();
-  const Position center = Centering5x3::adjustCenter(king);
+  const Square king = state.getKingSquare<P>();
+  const Square center = Centering5x3::adjustCenter(king);
   const int min_x = center.x() - 2;
   const int min_y = center.y() - 1;
 
   attack = defense = 0;
-  Position kingRel=king;
+  Square kingRel=king;
   if(P==WHITE){
     kingRel=kingRel.rotate180();
   }
@@ -274,7 +274,7 @@ void osl::progress::ml::NewProgress::progressOne(
   {
     for (int dy=0; dy<3; ++dy)
     {
-      const Position target(min_x+dx,min_y+dy);
+      const Square target(min_x+dx,min_y+dy);
       const int attack_count =
 	state.countEffect(alt(P), target);
       const int defense_count =
@@ -298,7 +298,7 @@ template <osl::Player P>
 void osl::progress::ml::NewProgress::updateAttack5x5PiecesAndState(
   const NumEffectState &state)
 {
-  const Position king = state.getKingPosition<P>();
+  const Square king = state.getKingSquare<P>();
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -310,7 +310,7 @@ void osl::progress::ml::NewProgress::updateAttack5x5PiecesAndState(
   {
     for (int x = min_x; x <= max_x; ++x)
     {
-      const Position target(x, y);
+      const Square target(x, y);
       const NumBitmapEffect effect = state.getEffect(target);
       const int effect_diff =
 	effect.countEffect(alt(P)) - effect.countEffect(P);
@@ -349,11 +349,11 @@ int osl::progress::ml::NewProgress::attack5x5Value(
   const NumEffectState &state) const
 {
   const Player attack = PlayerTraits<P>::opponent;
-  int king_x = state.getKingPosition<P>().x();
+  int king_x = state.getKingSquare<P>().x();
   if (king_x > 5)
     king_x = 10 - king_x;
-  const int king_y = (P == BLACK ? state.getKingPosition<P>().y() :
-		      10 - state.getKingPosition<P>().y());
+  const int king_y = (P == BLACK ? state.getKingSquare<P>().y() :
+		      10 - state.getKingSquare<P>().y());
   return (attack5x5_x_weight[index5x5x(
 	      rook[attack] + state.countPiecesOnStand<ROOK>(attack),
 	      bishop[attack] + state.countPiecesOnStand<BISHOP>(attack),
@@ -372,9 +372,9 @@ void
 osl::progress::ml::NewProgress::updatePieceKingRelativeBonus(
   const NumEffectState &state)
 {
-  const CArray<Position,2> kings = {{ 
-      state.getKingPosition(BLACK),
-      state.getKingPosition(WHITE),
+  const CArray<Square,2> kings = {{ 
+      state.getKingSquare(BLACK),
+      state.getKingSquare(WHITE),
     }};
   king_relative_attack.fill(0);
   king_relative_defense.fill(0);
@@ -481,7 +481,7 @@ void osl::progress::ml::NewProgress::updateMain(
   const Player altP=PlayerTraits<P>::opponent;
   assert(new_state.getTurn()==altP);
   assert(last_move.player()==P);
-  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
   const BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
   const bool king_move = last_move.ptype() == KING;
   if ((king_move && altP == BLACK) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kw)) || mw.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
@@ -518,9 +518,9 @@ void osl::progress::ml::NewProgress::updateMain(
   }
   else
   {
-    const CArray<Position,2> kings = {{ 
-	new_state.getKingPosition(BLACK),
-	new_state.getKingPosition(WHITE),
+    const CArray<Square,2> kings = {{ 
+	new_state.getKingSquare(BLACK),
+	new_state.getKingSquare(WHITE),
       }};
     if (!last_move.isDrop())
     {
@@ -573,7 +573,7 @@ void osl::progress::ml::NewProgress::updateSub(
   assert(new_state.getTurn()==altP);
   if (last_move.isPass())
     return;
-  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
   const BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
   const bool king_move = last_move.ptype() == KING;
   const Ptype captured = last_move.capturePtype();

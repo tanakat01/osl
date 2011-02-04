@@ -1,7 +1,7 @@
 #include "osl/rating/featureSet.h"
 #include "osl/rating/ratingEnv.h"
 #include "osl/eval/progressEval.h"
-#include "osl/effect_util/sendOffPosition.h"
+#include "osl/effect_util/sendOffSquare.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"

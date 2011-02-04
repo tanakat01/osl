@@ -22,7 +22,7 @@ namespace osl
        * 当然ながら，自分で動いてもとの位置に利きをつけるなどは考えない
        */
       template <Player P,Ptype T,class Action,bool isPromote>
-      void generateMove(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
+      void generateMove(const NumEffectState& state,Square from,Square target, NearMask nearMask,Action& action)
       {
 	NearMask target_mask = 
 	  (isPromote 
@@ -33,7 +33,7 @@ namespace osl
 	{
 	  const int n =target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
-	  Position to=target-Board_Table.template getOffset<P>(dir);
+	  Square to=target-Board_Table.template getOffset<P>(dir);
 	  if (!isPromote || 
 	      (from.canPromote<P>()||to.canPromote<P>()))
 	    action.unknownMove(from,to,state.getPieceAt(to),(isPromote ? PtypeFuns<T>::promotePtype : T) ,isPromote,P);
@@ -41,7 +41,7 @@ namespace osl
       }
 
       template <Player P,Ptype T,class Action>
-      void generateLongMoveDirectNoPromote(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
+      void generateLongMoveDirectNoPromote(const NumEffectState& state,Square from,Square target, NearMask nearMask,Action& action)
       {
 	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
 	NearMask target_mask=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
@@ -49,7 +49,7 @@ namespace osl
 	{
 	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
-	  Position to=target-Board_Table.template getOffset<P>(dir);
+	  Square to=target-Board_Table.template getOffset<P>(dir);
 	  /** 
 	   * 間がすべて空白
 	   */
@@ -59,7 +59,7 @@ namespace osl
       }
 
       template <Player P,Ptype T,class Action>
-      void generateLongMoveDirectCanPromote(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
+      void generateLongMoveDirectCanPromote(const NumEffectState& state,Square from,Square target, NearMask nearMask,Action& action)
       {
 	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
 	NearMask target_mask=Add_Effect_Table.getNearMaskWithPromote<P>(T,from,target) &nearMask;
@@ -68,7 +68,7 @@ namespace osl
 	{
 	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n);
-	  Position to=target-Board_Table.template getOffset<P>(dir);
+	  Square to=target-Board_Table.template getOffset<P>(dir);
 	  /** 
 	   * 間がすべて空白
 	   */
@@ -85,7 +85,7 @@ namespace osl
        *
        */
       template<bool isAttackToKing>
-      bool isEmptyOrAdditional(const NumEffectState& state,Position from,Position to,int& count)
+      bool isEmptyOrAdditional(const NumEffectState& state,Square from,Square to,int& count)
       {
 	count=0;
 	if(isAttackToKing){
@@ -94,7 +94,7 @@ namespace osl
 	Offset o=Board_Table.getShortOffset(Offset32(to,from));
 	assert(!o.zero());
 	Piece p;
-	Position pos;
+	Square pos;
 	for(pos=from+o;pos!=to && (p=state.getPieceAt(pos)).isEmpty();pos+=o)
 	  ;
 	if(pos==to) return true;
@@ -103,7 +103,7 @@ namespace osl
 	return state.hasEffectByPiece(p,to);
       }
       template <Player P,Ptype T,class Action,bool canPromote,bool isAttackToKing>
-      void generateLongMove(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action,int piece_num)
+      void generateLongMove(const NumEffectState& state,Square from,Square target, NearMask nearMask,Action& action,int piece_num)
       {
 	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
 	// static assert?
@@ -129,7 +129,7 @@ namespace osl
 	  Direction longD=Board_Table.getLongDirection<BLACK>(from,target);
 	  Direction shortD=longToShort(longD);
 	  Piece p;
-	  Position pos1;
+	  Square pos1;
 	  if(isAttackToKing){
 	    pos1=state.kingMobilityAbs(alt(P),shortD);
 	    if(state.getMobility(shortD,piece_num)!=pos1) return;
@@ -144,7 +144,7 @@ namespace osl
 	    assert(!p.isEdge());
 	    if(state.hasEffectByPiece(p,target)){
 	      Piece p1;
-	      Position pos3=pos1;
+	      Square pos3=pos1;
 	      for(pos1-=o1;(p1=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
 	      if(pos1==from){
 		if(p.isOnBoardByOwner<P>()) return;
@@ -205,7 +205,7 @@ namespace osl
 	      {
 		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetLong<P>(T,from,target,n&15);
-		Position mid=target+offset.blackOffset<P>();
+		Square mid=target+offset.blackOffset<P>();
 		/** 中間地点が範囲外のこともある */
 		if (! mid.isOnBoard()) 
 		  continue;
@@ -231,7 +231,7 @@ namespace osl
 	      {
 		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetPBISHOP<P>(from,target,n&15);
-		Position mid=target+offset.blackOffset<P>();
+		Square mid=target+offset.blackOffset<P>();
 		/** */
 		int count=0;
 		if (isEmptyOrAdditional<isAttackToKing>(state,mid,target,count))
@@ -262,7 +262,7 @@ namespace osl
 	      {
 		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetPROOK<P>(from,target,n&15);
-		Position mid=target+offset.blackOffset<P>();
+		Square mid=target+offset.blackOffset<P>();
 		/** */
 		int count=0;
 		if (isEmptyOrAdditional<isAttackToKing>(state,mid,target,count))
@@ -290,7 +290,7 @@ namespace osl
       }
 
       template <Player P,Ptype T,class Action,bool isLong,bool isAttackToKing>
-      void generateDrop(const NumEffectState& state,Position target, NearMask nearMask,Action& action)
+      void generateDrop(const NumEffectState& state,Square target, NearMask nearMask,Action& action)
       {
 	NearMask target_mask
 	  = (isLong ? NearMask::makeDirect(PtypeTraits<T>::moveMask>>10) :
@@ -301,11 +301,11 @@ namespace osl
 	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n&15);
 	  Offset offset=Board_Table.template getOffset<P>(dir);
-	  Position to=target-offset;
+	  Square to=target-offset;
 	  if (isLong)
 	  {
 	    Piece p;
-	    Position pos1;
+	    Square pos1;
 	    for(pos1=to;(p=state.getPieceAt(pos1)).isEmpty();pos1-=offset)
 	      action.dropMove(pos1,T,P);
 	    if(isAttackToKing || p.isEdge() || !state.hasEffectByPiece(p,target)) continue;
@@ -326,11 +326,11 @@ namespace osl
       class GoldKingAction
       {
 	const NumEffectState& state;
-	Position target;
+	Square target;
 	Action& action;
 	NearMask nearMask;
       public:
-	GoldKingAction(const NumEffectState& s,Position p,Action& a,NearMask n)
+	GoldKingAction(const NumEffectState& s,Square p,Action& a,NearMask n)
 	  :state(s),target(p),action(a),nearMask(n)
         {}
 	/**
@@ -338,7 +338,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
         {
-	  Position from=p.position();
+	  Square from=p.position();
 	  generateMove<P,T,Action,false>(state,from,target,nearMask,action);
 	}
       };
@@ -350,11 +350,11 @@ namespace osl
       class ShortPieceAction
       {
 	const NumEffectState& state;
-	Position target;
+	Square target;
 	Action& action;
 	NearMask nearMask;
       public:
-	ShortPieceAction(const NumEffectState& s,Position p,Action& a,NearMask n)
+	ShortPieceAction(const NumEffectState& s,Square p,Action& a,NearMask n)
 	  :state(s),target(p),action(a),nearMask(n)
 	{}
 	/**
@@ -362,7 +362,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
         {
-	  Position from=p.position();
+	  Square from=p.position();
 	  if (p.isPromotedNotKingGold())
 	  {
 	    generateMove<P,PtypeFuns<T>::promotePtype,Action,false>(state,from,target,nearMask,action);
@@ -382,11 +382,11 @@ namespace osl
       class LongPieceAction
       {
 	const NumEffectState& state;
-	Position target;
+	Square target;
 	Action& action;
 	NearMask nearMask;
       public:
-	LongPieceAction(const NumEffectState& s,Position p,Action& a,NearMask n)
+	LongPieceAction(const NumEffectState& s,Square p,Action& a,NearMask n)
 	  :state(s),target(p),action(a),nearMask(n)
         {}
 	/**
@@ -394,7 +394,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
 	{
-	  Position from=p.position();
+	  Square from=p.position();
 	  int num=p.number();
 	  if (p.isPromotedNotKingGold())
 	  {
@@ -419,7 +419,7 @@ namespace osl
 template <osl::Player P,osl::Ptype T,bool isAttackToKing>
 template <class Action>
 void osl::move_generator::AddEffectShort<P,T,isAttackToKing>::
-generate(const NumEffectState& state,Position target,Action& action,NearMask nearMask)
+generate(const NumEffectState& state,Square target,Action& action,NearMask nearMask)
 {
   BOOST_STATIC_ASSERT((PtypeTraits<T>::isBasic));
   BOOST_STATIC_ASSERT((PtypeTraits<T>::canPromote));
@@ -436,7 +436,7 @@ generate(const NumEffectState& state,Position target,Action& action,NearMask nea
 template <osl::Player P,osl::Ptype T,bool isAttackToKing>
 template <class Action>
 void osl::move_generator::AddEffectLong<P,T,isAttackToKing>::
-generate(const NumEffectState& state,Position target,Action& action,NearMask nearMask)
+generate(const NumEffectState& state,Square target,Action& action,NearMask nearMask)
 {
   typedef without_effect::LongPieceAction<P,T,Action,isAttackToKing> action_t;
   action_t gkAction(state,target,action,nearMask);
@@ -451,7 +451,7 @@ generate(const NumEffectState& state,Position target,Action& action,NearMask nea
 template <osl::Player P,bool isAttackToKing>
 template <class Action>
 void osl::move_generator::AddEffect<P,isAttackToKing>::
-generateKing(const NumEffectState& state,Position target,Action& action,NearMask nearMask)
+generateKing(const NumEffectState& state,Square target,Action& action,NearMask nearMask)
 {
   typedef without_effect::GoldKingAction<P,KING,Action> action_t;
   action_t gkAction(state,target,action,nearMask);
@@ -461,7 +461,7 @@ generateKing(const NumEffectState& state,Position target,Action& action,NearMask
 template <osl::Player P,bool isAttackToKing>
 template <class Action>
 void osl::move_generator::AddEffect<P,isAttackToKing>::
-generateGold(const NumEffectState& state,Position target,Action& action,NearMask nearMask)
+generateGold(const NumEffectState& state,Square target,Action& action,NearMask nearMask)
 {
   typedef without_effect::GoldKingAction<P,GOLD,Action> action_t;
   action_t gkAction(state,target,action,nearMask);
@@ -476,7 +476,7 @@ generateGold(const NumEffectState& state,Position target,Action& action,NearMask
 template <osl::Player P,bool isAttackToKing>
 template <class Action>
 void osl::move_generator::AddEffect<P,isAttackToKing>::
-generate(const NumEffectState& state,Position target,Action& action)
+generate(const NumEffectState& state,Square target,Action& action)
 {
 //  BOOST_STATIC_ASSERT(!isAttackToKing);
   NearMask nearMask=NearMask::make<P>(state,target);
@@ -494,7 +494,7 @@ generate(const NumEffectState& state,Position target,Action& action)
 
 template<bool isAttackToKing>
 void osl::move_generator::GenerateAddEffect<isAttackToKing>::
-generate(Player player, const NumEffectState& state, Position target, 
+generate(Player player, const NumEffectState& state, Square target, 
 	 move_action::Store& store)
 {
   using namespace osl::move_action;

@@ -8,7 +8,7 @@
 #include "osl/ptypeTraits.h"
 #include "osl/effectContent.h"
 #include "osl/direction.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
 #include "osl/offset32.h"
@@ -79,16 +79,16 @@ namespace osl
     }
 
   private:
-    bool canDropTo(Ptype ptype, Position pos, Int2Type<BLACK>) const
+    bool canDropTo(Ptype ptype, Square pos, Int2Type<BLACK>) const
     {
       return pos.y() >= getCanDropLimit(BLACK,ptype);
     }
-    bool canDropTo(Ptype ptype, Position pos, Int2Type<WHITE>) const
+    bool canDropTo(Ptype ptype, Square pos, Int2Type<WHITE>) const
     {
       return pos.y() <= getCanDropLimit(WHITE,ptype);
     }
   public:
-    bool canDropTo(Player pl, Ptype ptype, Position pos) const
+    bool canDropTo(Player pl, Ptype ptype, Square pos) const
     {
       if (pl == BLACK)
 	return canDropTo(ptype, pos, Int2Type<BLACK>());
@@ -132,7 +132,7 @@ namespace osl
      * @param from - 駒の位置
      * @param to - 利きをチェックするマスの位置
      */
-    const EffectContent getEffect(PtypeO ptypeo,Position from, Position to) const
+    const EffectContent getEffect(PtypeO ptypeo,Square from, Square to) const
     {
       assert(from.isOnBoard() && to.isOnBoard());
       return getEffect(ptypeo,Offset32(to,from));
@@ -153,14 +153,14 @@ namespace osl
   public:
     /** ptypeo が，自分から offset のところに効きを持つか? U除く */
     const EffectContent
-    getEffectNotLongU(PtypeO ptypeo, Position from, Position to) const
+    getEffectNotLongU(PtypeO ptypeo, Square from, Square to) const
     {
       assert(isValidPtypeO(ptypeo));
       assert(from.isOnBoard() && to.isOnBoard());
       Offset32 offset32=Offset32(to,from);
       return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset32.index()];
     }
-    bool hasUnblockableEffect(PtypeO attacker, Position from, Position to) const
+    bool hasUnblockableEffect(PtypeO attacker, Square from, Square to) const
     {
       const EffectContent effect = getEffect(attacker, from, to);
       return effect.hasUnblockableEffect();

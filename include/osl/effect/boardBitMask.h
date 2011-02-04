@@ -2,7 +2,7 @@
  */
 #ifndef _BOARD_BIT_MASK_H
 #define _BOARD_BIT_MASK_H
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
 #include <iosfwd>
@@ -41,7 +41,7 @@ namespace effect
       clearAll();
       for(int y=1;y<=9;y++){
 	for(int x=1;x<=9;x++){
-	  Position position(x,y);
+	  Square position(x,y);
 	  if (st.getPieceAt(position).isEmpty())
 	    setBit(positionToOffset(position));
 	}
@@ -59,7 +59,7 @@ namespace effect
      * でやってみる
      * 香車と角の利きをなんとかするアイデアもあったのだが
      */
-    static int positionToOffset(Position pos){
+    static int positionToOffset(Square pos){
       assert(pos.isOnBoard());
       const int x=pos.x();
       const int y=pos.y();
@@ -75,7 +75,7 @@ namespace effect
       assert((index == 0) || (index == 1));
       mask[index]|= tmpMask;
     }
-    void setBit(Position pos){
+    void setBit(Square pos){
       setBit(positionToOffset(pos));
     }
     /**
@@ -88,7 +88,7 @@ namespace effect
       assert((index == 0) || (index == 1));
       mask[index]&= ~tmpMask;
     }
-    void clearBit(Position pos){
+    void clearBit(Square pos){
       clearBit(positionToOffset(pos));
     }
     bool isZero() const{
@@ -135,35 +135,35 @@ namespace effect
   std::ostream& operator<<(std::ostream& os,BoardBitMask const& boardBitMask);
 
   class BoardBitMaskTable{
-    CArray<BoardBitMask, Position::SIZE> maskOfPosition;
+    CArray<BoardBitMask, Square::SIZE> maskOfSquare;
     /**
      * lanceに関しては作らなくても良いかも
      * lanceBetweenMask[from][to] が non all 0 なら黒からの利きがある
      */
-    CArray2d<BoardBitMask,Position::SIZE,Position::SIZE> rookBetweenMask;
+    CArray2d<BoardBitMask,Square::SIZE,Square::SIZE> rookBetweenMask;
     /**
      *
      */
-    CArray2d<BoardBitMask, Position::SIZE,Position::SIZE> lanceBetweenMask;
-    CArray2d<BoardBitMask, Position::SIZE,Position::SIZE> bishopBetweenMask;
+    CArray2d<BoardBitMask, Square::SIZE,Square::SIZE> lanceBetweenMask;
+    CArray2d<BoardBitMask, Square::SIZE,Square::SIZE> bishopBetweenMask;
   private:
-    void initMaskOfPosition();
+    void initMaskOfSquare();
     void initBetweenMask();
   public:
     BoardBitMaskTable();
-    const BoardBitMask& getMask(Position pos) const{
+    const BoardBitMask& getMask(Square pos) const{
       assert(pos.isOnBoard());
-      return maskOfPosition[pos.index()];
+      return maskOfSquare[pos.index()];
     }
-    const BoardBitMask& getRookMask(Position from,Position to) const{
+    const BoardBitMask& getRookMask(Square from,Square to) const{
       assert(from.isOnBoard() && to.isOnBoard());
       return rookBetweenMask[from.index()][to.index()];
     }
-    const BoardBitMask& getBishopMask(Position from,Position to) const{
+    const BoardBitMask& getBishopMask(Square from,Square to) const{
       assert(from.isOnBoard() && to.isOnBoard());
       return bishopBetweenMask[from.index()][to.index()];
     }
-    const BoardBitMask& getLanceMask(Position from,Position to) const{
+    const BoardBitMask& getLanceMask(Square from,Square to) const{
       assert(from.isOnBoard() && to.isOnBoard());
       return lanceBetweenMask[from.index()][to.index()];
     }

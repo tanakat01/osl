@@ -38,7 +38,7 @@ namespace osl
    *  - AddEffect<Player P,bool isAttackToKing=false>
    *  primary methodを
    *   template<Player P> 
-   *   static void generateMovesTarget(const NumEffectState& state, Position const& target, Action& action);
+   *   static void generateMovesTarget(const NumEffectState& state, Square const& target, Action& action);
    *  に決めうちした方が良い?
    *
    * カテゴリ+駒の指定
@@ -61,7 +61,7 @@ namespace osl
    *  - GenerateOpen
    *  primary methodを
    *   template<Player P> 
-   *   static void generateMovesPieceTarget(const NumEffectState& state, Piece const& piece, Position const& target,Action& action);
+   *   static void generateMovesPieceTarget(const NumEffectState& state, Piece const& piece, Square const& target,Action& action);
    *  に決めうちした方が良い?
    */
   namespace move_generator

@@ -235,14 +235,14 @@ int osl::eval::ppair::PiecePairEval<Eval,Table>::
 expect(const SimpleState& state, Move m) const
 {
   const Ptype ptype = m.ptype();
-  const Position to = m.to();
+  const Square to = m.to();
   const Player player = state.getTurn();
   if (m.isDrop()) {
     piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());    
     return roundUp(this->val + Eval::diffAfterDropMove(state, to, newPtypeO(player, ptype)));
   }
   
-  const Position from = m.from();
+  const Square from = m.from();
   piece_pair_assert(state.getPieceAt(from) != Piece::EMPTY());
   if (m.capturePtype() == PTYPE_EMPTY) {
     piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());

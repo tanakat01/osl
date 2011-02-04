@@ -106,11 +106,11 @@ void AddEffectWithEffectTest::testOne(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(3,5),store);
+	generate<true>(BLACK,state,Square(3,5),store);
     }
     // open move
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(4,4),SILVER,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(4,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,3),Square(4,4),SILVER,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(5,3),Square(4,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		   (std::cerr << moves << std::endl,0)
       );
   }
@@ -133,10 +133,10 @@ void AddEffectWithEffectTest::testOne(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(3,5),store);
+	generate<true>(BLACK,state,Square(3,5),store);
     }
     // open move
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(4,4),SILVER,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(5,3),Square(4,4),SILVER,PTYPE_EMPTY,false,BLACK)));
   }
 }
 void AddEffectWithEffectTest::testKnight(){
@@ -160,15 +160,15 @@ void AddEffectWithEffectTest::testKnight(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(3,2),store);
+	generate<true>(BLACK,state,Square(3,2),store);
     }
     // drop move
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,4),KNIGHT,BLACK)));
     // move
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,6),Position(2,4),KNIGHT,SILVER,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(2,4),KNIGHT,SILVER,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(4,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,5),Position(4,4),PKNIGHT,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(1,6),Square(2,4),KNIGHT,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,6),Square(2,4),KNIGHT,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,6),Square(4,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(4,5),Square(4,4),PKNIGHT,PTYPE_EMPTY,false,BLACK)));
   }
   {
     NumEffectState state(CsaString(
@@ -190,14 +190,14 @@ void AddEffectWithEffectTest::testKnight(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(3,2),store);
+	generate<true>(BLACK,state,Square(3,2),store);
     }
     // move
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,6),Position(2,4),KNIGHT,SILVER,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(2,4),KNIGHT,SILVER,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(4,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,6),Position(4,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,5),Position(4,4),PKNIGHT,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(1,6),Square(2,4),KNIGHT,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,6),Square(2,4),KNIGHT,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,6),Square(4,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,6),Square(4,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(4,5),Square(4,4),PKNIGHT,PTYPE_EMPTY,false,BLACK)));
   }
 }
 void AddEffectWithEffectTest::testDrop(){
@@ -220,9 +220,9 @@ void AddEffectWithEffectTest::testDrop(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(WHITE,state,Position(8,2),store);
+	generate<false>(WHITE,state,Square(8,2),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,1),BISHOP,WHITE)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(7,1),BISHOP,WHITE)));
   }
   {
     NumEffectState state(CsaString(
@@ -244,10 +244,10 @@ void AddEffectWithEffectTest::testDrop(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(3,2),store);
+	generate<true>(BLACK,state,Square(3,2),store);
     }
     // 22の利きをさえぎるので，打ち歩詰めでない
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),PAWN,BLACK)));
   }
   {
     NumEffectState state(CsaString(
@@ -268,10 +268,10 @@ void AddEffectWithEffectTest::testDrop(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(WHITE,state,Position(2,5),store);
+	generate<true>(WHITE,state,Square(2,5),store);
     }
     // drop rook
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,4),PAWN,WHITE)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(2,4),PAWN,WHITE)));
   }
   {
     NumEffectState state(CsaString(
@@ -292,10 +292,10 @@ void AddEffectWithEffectTest::testDrop(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(8,2),store);
+	generate<true>(BLACK,state,Square(8,2),store);
     }
     // drop rook
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(8,3),PAWN,BLACK)));
   }
   {
     NumEffectState state(CsaString(
@@ -316,10 +316,10 @@ void AddEffectWithEffectTest::testDrop(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(5,1),store);
+	generate<true>(BLACK,state,Square(5,1),store);
     }
     // drop rook
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,2),ROOK,BLACK)));
   }
   {
     NumEffectState state(CsaString(
@@ -341,42 +341,42 @@ void AddEffectWithEffectTest::testDrop(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(3,2),store);
+	generate<true>(BLACK,state,Square(3,2),store);
     }
     // 打ち歩詰めでない
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),PAWN,BLACK)));
     // 香車
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),LANCE,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),LANCE,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),LANCE,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,4),LANCE,BLACK)));
     // 桂馬
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,4),KNIGHT,BLACK)));
     // 銀
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),SILVER,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),SILVER,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),SILVER,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,3),SILVER,BLACK)));
     // 金
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),GOLD,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),GOLD,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),GOLD,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,2),GOLD,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,1),GOLD,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),GOLD,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,3),GOLD,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,2),GOLD,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,2),GOLD,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,1),GOLD,BLACK)));
     // 角
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,4),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,5),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,7),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,8),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,3),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,4),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,5),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(7,6),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(8,7),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(9,8),BISHOP,BLACK)));
     // 飛車
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,1),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,2),ROOK,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,1),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,4),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(7,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(8,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(9,2),ROOK,BLACK)));
   }
   {
     NumEffectState state(CsaString(
@@ -398,10 +398,10 @@ void AddEffectWithEffectTest::testDrop(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(3,2),store);
+	generate<true>(BLACK,state,Square(3,2),store);
     }
     // 打ち歩詰めは生成しない
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,3),PAWN,BLACK)));
     
     
   }
@@ -425,10 +425,10 @@ void AddEffectWithEffectTest::testDrop(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(3,2),store);
+	generate<true>(BLACK,state,Square(3,2),store);
     }
     // 取り返せるので，打ち歩詰めでない
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),PAWN,BLACK)));
   }
 }
 
@@ -453,9 +453,9 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(9,4),store);
+	generate<false>(BLACK,state,Square(9,4),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),Position(7,4),ROOK,ROOK,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,4),Square(7,4),ROOK,ROOK,false,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -480,21 +480,21 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(5,4),store);
+	generate<true>(BLACK,eState,Square(5,4),store);
     }
     // prook
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),Position(5,1),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),Position(5,2),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),Position(5,3),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),Position(6,3),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),Position(6,4),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),Position(6,5),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,2),Square(5,1),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,2),Square(5,2),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,2),Square(5,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,2),Square(6,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,2),Square(6,4),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,2),Square(6,5),PROOK,PTYPE_EMPTY,false,BLACK)));
     // BISHOP
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),Position(3,6),BISHOP,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(1,4),Square(3,6),BISHOP,PTYPE_EMPTY,false,BLACK)));
     // PBISHOP
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,8),Position(1,8),PBISHOP,SILVER,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,8),Position(2,7),PBISHOP,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,8),Position(5,5),PBISHOP,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,8),Square(1,8),PBISHOP,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,8),Square(2,7),PBISHOP,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,8),Square(5,5),PBISHOP,SILVER,false,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -516,9 +516,9 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(9,2),store);
+	generate<true>(BLACK,eState,Square(9,2),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,7),Position(7,4),PBISHOP,PAWN,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(5,7),Square(7,4),PBISHOP,PAWN,false,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -540,9 +540,9 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(7,2),store);
+	generate<true>(BLACK,eState,Square(7,2),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,6),Position(7,3),PLANCE,PAWN,true,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(7,6),Square(7,3),PLANCE,PAWN,true,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -564,9 +564,9 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(5,1),store);
+	generate<true>(BLACK,eState,Square(5,1),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,4),Position(2,3),PROOK,PTYPE_EMPTY,true,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(2,4),Square(2,3),PROOK,PTYPE_EMPTY,true,BLACK)));
   }
 
   {
@@ -593,12 +593,12 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(4,1),store);
+	generate<true>(BLACK,eState,Square(4,1),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),Position(4,3),PROOK,SILVER,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(4,3),PROOK,SILVER,true,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,6),Position(4,3),LANCE,SILVER,false,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,6),Position(4,3),PLANCE,SILVER,true,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,3),Square(4,3),PROOK,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,3),Square(4,3),PROOK,SILVER,true,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,6),Square(4,3),LANCE,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(4,6),Square(4,3),PLANCE,SILVER,true,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -625,9 +625,9 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,eState,Position(3,1),store);
+	generate<false>(BLACK,eState,Square(3,1),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),Position(2,2),PROOK,BISHOP,false,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,3),Square(2,2),PROOK,BISHOP,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -655,21 +655,21 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(4,1),store);
+	generate<true>(BLACK,eState,Square(4,1),store);
     }
     // pawn
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),Position(4,2),PPAWN,PTYPE_EMPTY,true,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,3),Square(4,2),PPAWN,PTYPE_EMPTY,true,BLACK)));
     // silver
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,1),Position(4,2),SILVER,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,1),Position(4,2),PSILVER,PTYPE_EMPTY,true,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,1),Square(4,2),SILVER,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,1),Square(4,2),PSILVER,PTYPE_EMPTY,true,BLACK)));
     // KNIGHT
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,4),Position(4,2),PKNIGHT,PTYPE_EMPTY,true,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,4),Square(4,2),PKNIGHT,PTYPE_EMPTY,true,BLACK)));
     // GOLD
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(4,2),GOLD,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,3),Square(4,2),GOLD,PTYPE_EMPTY,false,BLACK)));
     // ROOK
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,2),Position(4,2),PROOK,PTYPE_EMPTY,true,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,2),Square(4,2),PROOK,PTYPE_EMPTY,true,BLACK)));
     // PROOK
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,2),Position(4,2),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(7,2),Square(4,2),PROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -694,18 +694,18 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(5,4),store);
+	generate<true>(BLACK,eState,Square(5,4),store);
     }
     // 47 PROOK
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,7),Position(4,4),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,7),Position(4,5),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,7),Position(5,6),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,7),Position(5,7),PROOK,SILVER,false,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,7),Position(5,8),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,7),Square(4,4),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,7),Square(4,5),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,7),Square(5,6),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,7),Square(5,7),PROOK,SILVER,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(4,7),Square(5,8),PROOK,PTYPE_EMPTY,false,BLACK)));
 
     // 83 PROOK
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,3),Position(7,4),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,3),Position(9,4),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(8,3),Square(7,4),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,3),Square(9,4),PROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -733,9 +733,9 @@ void AddEffectWithEffectTest::testMove(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,eState,Position(4,1),store);
+	generate<false>(BLACK,eState,Square(4,1),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,1),Position(3,2),PROOK,GOLD,false,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,1),Square(3,2),PROOK,GOLD,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0));
   }
   NumEffectState eState(state);
@@ -744,27 +744,27 @@ void AddEffectWithEffectTest::testMove(){
   {
     Store store(moves);
     GenerateAddEffectWithEffect::
-      generate<false>(BLACK,eState,Position(9,2),store);
+      generate<false>(BLACK,eState,Square(9,2),store);
   }
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(9,6),Position(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(9,6),Square(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
 
   // promoteして利きをつける
   moves.clear();
   {
     Store store(moves);
     GenerateAddEffectWithEffect::
-      generate<false>(BLACK,eState,Position(6,2),store);
+      generate<false>(BLACK,eState,Square(6,2),store);
   }
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,4),Position(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(7,4),Square(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
 
   // 銀を取って王手
   moves.clear();
   {
     Store store(moves);
     GenerateAddEffectWithEffect::
-      generate<true>(BLACK,eState,Position(3,1),store);
+      generate<true>(BLACK,eState,Square(3,1),store);
   }
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(4,2),PBISHOP,SILVER,false,BLACK)) ||
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(5,3),Square(4,2),PBISHOP,SILVER,false,BLACK)) ||
 		 (std::cerr << moves << std::endl,0)
     );
 }
@@ -791,10 +791,10 @@ void AddEffectWithEffectTest::testOpen(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(7,1),store);
+	generate<true>(BLACK,state,Square(7,1),store);
     }
     // open move
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(5,2),PBISHOP,GOLD,true,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,1),Square(5,2),PBISHOP,GOLD,true,BLACK)) ||
 		   (std::cerr << moves << std::endl,0)
       );
   }
@@ -816,12 +816,12 @@ void AddEffectWithEffectTest::testOpen(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(5,4),store);
+	generate<true>(BLACK,eState,Square(5,4),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(4,3),KNIGHT,PAWN,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(4,3),PKNIGHT,PAWN,true,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(6,3),KNIGHT,PAWN,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(6,3),PKNIGHT,PAWN,true,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,5),Square(4,3),KNIGHT,PAWN,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,5),Square(4,3),PKNIGHT,PAWN,true,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,5),Square(6,3),KNIGHT,PAWN,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,5),Square(6,3),PKNIGHT,PAWN,true,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -841,10 +841,10 @@ void AddEffectWithEffectTest::testOpen(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,eState,Position(5,3),store);
+	generate<true>(BLACK,eState,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(4,3),KNIGHT,PAWN,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(6,3),KNIGHT,PAWN,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,5),Square(4,3),KNIGHT,PAWN,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,5),Square(6,3),KNIGHT,PAWN,false,BLACK)));
   }
   {
     SimpleState state1=CsaString(
@@ -864,9 +864,9 @@ void AddEffectWithEffectTest::testOpen(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(WHITE,eState,Position(5,5),store);
+	generate<false>(WHITE,eState,Square(5,5),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE))||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),Square(3,4),PAWN,PTYPE_EMPTY,false,WHITE))||
 		   (std::cerr << moves << std::endl,0));
   }
 }
@@ -892,10 +892,10 @@ void AddEffectWithEffectTest::testAdditional(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(2,1),store);
+	generate<false>(BLACK,state,Square(2,1),store);
     }
     // double count +6143UM
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(4,3),PBISHOP,PAWN,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,1),Square(4,3),PBISHOP,PAWN,false,BLACK)));
   }
   {
     NumEffectState state(CsaString(
@@ -915,9 +915,9 @@ void AddEffectWithEffectTest::testAdditional(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(6,9),store);
+	generate<false>(BLACK,state,Square(6,9),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(3,3),PROOK,PAWN,true,BLACK))||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,6),Square(3,3),PROOK,PAWN,true,BLACK))||
 		   (std::cerr << moves << std::endl,0));
   }
 }
@@ -943,9 +943,9 @@ void AddEffectWithEffectTest::testShadow(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(WHITE,state,Position(9,7),store);
+	generate<false>(WHITE,state,Square(9,7),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,9),BISHOP,WHITE))||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(7,9),BISHOP,WHITE))||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -967,9 +967,9 @@ void AddEffectWithEffectTest::testShadow(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(WHITE,state,Position(5,7),store);
+	generate<false>(WHITE,state,Square(5,7),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,8),Position(3,9),PBISHOP,PTYPE_EMPTY,false,WHITE)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,8),Square(3,9),PBISHOP,PTYPE_EMPTY,false,WHITE)) ||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -991,9 +991,9 @@ void AddEffectWithEffectTest::testShadow(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(4,2),store);
+	generate<false>(BLACK,state,Square(4,2),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,1),Position(1,2),PROOK,PTYPE_EMPTY,false,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,1),Square(1,2),PROOK,PTYPE_EMPTY,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -1015,9 +1015,9 @@ void AddEffectWithEffectTest::testShadow(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(WHITE,state,Position(1,1),store);
+	generate<false>(WHITE,state,Square(1,1),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,6),BISHOP,WHITE))||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,6),BISHOP,WHITE))||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -1038,9 +1038,9 @@ void AddEffectWithEffectTest::testShadow(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(6,9),store);
+	generate<false>(BLACK,state,Square(6,9),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(3,3),PROOK,PAWN,true,BLACK))||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,6),Square(3,3),PROOK,PAWN,true,BLACK))||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -1062,9 +1062,9 @@ void AddEffectWithEffectTest::testShadow(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(3,9),store);
+	generate<false>(BLACK,state,Square(3,9),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,1),Position(8,4),PBISHOP,PTYPE_EMPTY,true,BLACK))||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,1),Square(8,4),PBISHOP,PTYPE_EMPTY,true,BLACK))||
 		   (std::cerr << moves << std::endl,0));
   }
   {
@@ -1086,14 +1086,14 @@ void AddEffectWithEffectTest::testShadow(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(WHITE,state,Position(2,4),store);
+	generate<false>(WHITE,state,Square(2,4),store);
     }
     // shadow attackも生成する．
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,6),Position(8,4),ROOK,PTYPE_EMPTY,false,WHITE)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(8,6),Square(8,4),ROOK,PTYPE_EMPTY,false,WHITE)));
   }
 }
 
-static bool hasShadowEffect(NumEffectState const& state, PtypeO ptypeO,Position from, Position to)
+static bool hasShadowEffect(NumEffectState const& state, PtypeO ptypeO,Square from, Square to)
 {
   if(!from.isOnBoard()) return false;
   EffectContent ec=Ptype_Table.getEffect(ptypeO,from,to);
@@ -1128,9 +1128,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(9,1),store);
+	generate<false>(BLACK,state,Square(9,1),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,8),Position(9,7),LANCE,LANCE,false,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(9,8),Square(9,7),LANCE,LANCE,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0)
       );
   }
@@ -1154,9 +1154,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(8,1),store);
+	generate<false>(BLACK,state,Square(8,1),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,8),Position(8,7),LANCE,LANCE,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,8),Square(8,7),LANCE,LANCE,false,BLACK)));
   }
   {
     // 88KY is a pinned piece
@@ -1178,9 +1178,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(8,1),store);
+	generate<false>(BLACK,state,Square(8,1),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,8),Position(8,7),LANCE,LANCE,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,8),Square(8,7),LANCE,LANCE,false,BLACK)));
   }
   {
     // actually, 98KY is not a pinned piece
@@ -1202,9 +1202,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(9,1),store);
+	generate<true>(BLACK,state,Square(9,1),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(9,8),Position(9,7),LANCE,LANCE,false,BLACK)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(9,8),Square(9,7),LANCE,LANCE,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0)
       );
   }
@@ -1228,9 +1228,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(8,1),store);
+	generate<true>(BLACK,state,Square(8,1),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,8),Position(8,7),LANCE,LANCE,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,8),Square(8,7),LANCE,LANCE,false,BLACK)));
   }
   {
     // 88KY is a pinned piece
@@ -1252,9 +1252,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(8,1),store);
+	generate<true>(BLACK,state,Square(8,1),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,8),Position(8,7),LANCE,LANCE,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,8),Square(8,7),LANCE,LANCE,false,BLACK)));
   }
   // ROOK (attack king)
   {
@@ -1277,9 +1277,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(5,3),store);
+	generate<true>(BLACK,state,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,5),Square(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // 
@@ -1301,9 +1301,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(5,3),store);
+	generate<true>(BLACK,state,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,5),Square(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // 
@@ -1325,9 +1325,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(5,3),store);
+	generate<true>(BLACK,state,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,5),Square(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // 
@@ -1349,9 +1349,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(5,3),store);
+	generate<true>(BLACK,state,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),Position(5,5),ROOK,ROOK,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,5),Square(5,5),ROOK,ROOK,false,BLACK)));
   }
   {
     // 
@@ -1373,9 +1373,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(5,4),store);
+	generate<true>(BLACK,state,Square(5,4),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,6),Position(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,6),Square(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // 
@@ -1397,9 +1397,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(5,4),store);
+	generate<true>(BLACK,state,Square(5,4),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,6),Square(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   // ROOK (not attack king)
   {
@@ -1422,9 +1422,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(5,3),store);
+	generate<false>(BLACK,state,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,5),Square(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // 
@@ -1446,9 +1446,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(5,3),store);
+	generate<false>(BLACK,state,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,5),Square(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // 
@@ -1470,9 +1470,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(5,3),store);
+	generate<false>(BLACK,state,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),Position(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,5),Square(5,5),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // 
@@ -1494,9 +1494,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(5,3),store);
+	generate<false>(BLACK,state,Square(5,3),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),Position(5,5),ROOK,ROOK,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,5),Square(5,5),ROOK,ROOK,false,BLACK)));
   }
   {
     // 
@@ -1518,9 +1518,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(5,4),store);
+	generate<false>(BLACK,state,Square(5,4),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,6),Position(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,6),Square(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     // 
@@ -1542,9 +1542,9 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(5,4),store);
+	generate<false>(BLACK,state,Square(5,4),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,6),Square(3,4),ROOK,PTYPE_EMPTY,false,BLACK)));
   }
   // ROOK (attack king)
   {
@@ -1567,11 +1567,11 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(BLACK,state,Position(6,3),store);
+	generate<true>(BLACK,state,Square(6,3),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),Position(4,3),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),Position(3,3),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),Position(2,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,4),Square(4,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,4),Square(3,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,4),Square(2,3),PROOK,PTYPE_EMPTY,false,BLACK)));
   }
   // ROOK (not attack king)
   {
@@ -1594,11 +1594,11 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(BLACK,state,Position(6,3),store);
+	generate<false>(BLACK,state,Square(6,3),store);
     }
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),Position(4,3),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),Position(3,3),PROOK,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),Position(2,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,4),Square(4,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,4),Square(3,3),PROOK,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,4),Square(2,3),PROOK,PTYPE_EMPTY,false,BLACK)));
   }
   {
     NumEffectState state(CsaString(
@@ -1617,8 +1617,8 @@ void AddEffectWithEffectTest::testPinned(){
     MoveVector moves;
     Store store(moves);
     GenerateAddEffectWithEffect::
-      generate<false>(state.getTurn(),state,Position(3,1),store);
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,2),Position(4,1),ROOK,PTYPE_EMPTY,false,WHITE)));
+      generate<false>(state.getTurn(),state,Square(3,1),store);
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(4,2),Square(4,1),ROOK,PTYPE_EMPTY,false,WHITE)));
   }
   {
     NumEffectState state(CsaString(
@@ -1638,7 +1638,7 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(state.getTurn(),state,Position(6,1),store);
+	generate<false>(state.getTurn(),state,Square(6,1),store);
     }
     BOOST_FOREACH(Move move, moves) {
       if (! isSafeMove(state, move)) {
@@ -1649,7 +1649,7 @@ void AddEffectWithEffectTest::testPinned(){
   }
 }
 
-static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Position pos,Move move){
+static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Square pos,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
   if(move.from()==pos) return false;
   bool shadowFlag=hasShadowEffect(state_org,move.ptypeO(),move.from(),pos);
@@ -1669,12 +1669,12 @@ static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Position p
     if(!shadowFlag && hasShadowEffect(state,move.ptypeO(),move.to(),pos))
       flag=true;
     // check open
-    Position pos1=move.from();
+    Square pos1=move.from();
     if(pos1.isOnBoard()){
       Offset offset=Board_Table.getShortOffset(Offset32(pos1,pos));
       if(!offset.zero()){
 	Piece p;
-	Position pos2;
+	Square pos2;
 	for(pos2=pos+offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
 	  ;
 	if(!p.isEdge() && state.hasEffectByPiece(p,pos)){
@@ -1711,11 +1711,11 @@ static void testMoveFile(const std::string& fileName){
       }
       for(int y=1;y<=9;y++)
 	for(int x=9;x>0;x--){
-	  Position pos=Position(x,y);
+	  Square pos=Square(x,y);
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  MoveVector effectMoves;
-	  if(pos==state.getKingPosition(alt(state.getTurn()))){
+	  if(pos==state.getKingSquare(alt(state.getTurn()))){
 	    {
 	      Store storeEffect(effectMoves);
 	      GenerateAddEffectWithEffect::
@@ -1834,7 +1834,7 @@ void AddEffectWithEffectTest::testBug20110116()
   {
     Store store(moves);
     GenerateAddEffectWithEffect::
-      generate<false>(state.getTurn(),state,Position(6,1),store);
+      generate<false>(state.getTurn(),state,Square(6,1),store);
   }
   BOOST_FOREACH(Move move, moves) {
     if (! isSafeMove(state, move)) {
@@ -1864,11 +1864,11 @@ void AddEffectWithEffectTest::testBug20110121()
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<true>(WHITE,state,Position(1,9),store);
+	generate<true>(WHITE,state,Square(1,9),store);
     }
     // open move
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,5),Position(1,7),LANCE,ROOK,false,WHITE)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(1,5),Position(1,7),PLANCE,ROOK,true,WHITE)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(1,5),Square(1,7),LANCE,ROOK,false,WHITE)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(1,5),Square(1,7),PLANCE,ROOK,true,WHITE)) ||
 		   (std::cerr << moves << std::endl,0)
       );
   }
@@ -1891,11 +1891,11 @@ void AddEffectWithEffectTest::testBug20110121()
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(WHITE,state,Position(1,9),store);
+	generate<false>(WHITE,state,Square(1,9),store);
     }
     // open move
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,5),Position(1,7),LANCE,ROOK,false,WHITE)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(1,5),Position(1,7),PLANCE,ROOK,true,WHITE)) ||
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(1,5),Square(1,7),LANCE,ROOK,false,WHITE)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(1,5),Square(1,7),PLANCE,ROOK,true,WHITE)) ||
 		   (std::cerr << moves << std::endl,0)
       );
   }

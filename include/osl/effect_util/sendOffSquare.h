@@ -1,4 +1,4 @@
-/* sendOffPosition.h
+/* sendOffSquare.h
  */
 #ifndef OSL_SENDOFFPOSITION_H
 #define OSL_SENDOFFPOSITION_H
@@ -13,11 +13,11 @@ namespace osl
     {
     };
     /** 送り金のような玉で取ると利きがはずれる駒が発生するマスを調査 */
-    struct SendOffPosition
+    struct SendOffSquare
     {
       typedef uint8_t SendOff8;
       template <Player Attack>
-      static bool onlyOneSupport(const NumEffectState& state, Position target)
+      static bool onlyOneSupport(const NumEffectState& state, Square target)
       {
 	const Piece p = state.getPieceAt(target);
 	if (! p.isOnBoardByOwner<PlayerTraits<Attack>::opponent>())
@@ -26,13 +26,13 @@ namespace osl
 	  && (state.countEffect(alt(Attack), target) == 1);
       }
       template <Player Attack>
-      static SendOff8 find(const NumEffectState& state, Position king_position,
-			      Position8& out);
+      static SendOff8 find(const NumEffectState& state, Square king_position,
+			      Square8& out);
       static SendOff8 find(Player attack,
-			      const NumEffectState& state, Position king_position,
-			      Position8& out);
+			      const NumEffectState& state, Square king_position,
+			      Square8& out);
       static SendOff8 invalidData() { return 0xff; }
-      static void unpack(SendOff8, Position king, Position8& out);
+      static void unpack(SendOff8, Square king, Square8& out);
       struct Table
       {
 	CArray<Offset,8> normal;
@@ -43,7 +43,7 @@ namespace osl
     private:
       static const Table table;
       template <Player Attack>
-      static void testPosition(const NumEffectState& state, Position candidate,
+      static void testSquare(const NumEffectState& state, Square candidate,
 			       int id, int& out)
       {
 	if (onlyOneSupport<Attack>(state, candidate))
@@ -53,7 +53,7 @@ namespace osl
       }
     };
   } // namespace effect_util
-  using effect_util::SendOffPosition;
+  using effect_util::SendOffSquare;
 } // namespace osl
 
 #endif /* OSL_SENDOFFPOSITION_H */

@@ -29,7 +29,7 @@ namespace osl
 	}
       };
     private:
-      CArray<CArray2d<Entry,Position::SIZE, Position::SIZE>,2> table;
+      CArray<CArray2d<Entry,Square::SIZE, Square::SIZE>,2> table;
     public:
       uint64_t value(Move move) const 
       {
@@ -61,10 +61,10 @@ namespace osl
       struct OutputEntry
       {
 	int from_or_ptype;
-	Position to;
+	Square to;
 	uint64_t value;
 	explicit OutputEntry(int i=0, int j=0, uint64_t v=0) 
-	  : from_or_ptype(i), to(Position::makeDirect(j)), value(v)
+	  : from_or_ptype(i), to(Square::makeDirect(j)), value(v)
 	{
 	}
 	bool operator>(const OutputEntry& r) const

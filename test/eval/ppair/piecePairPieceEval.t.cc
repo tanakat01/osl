@@ -60,7 +60,7 @@ void PiecePairPieceEvalTest::testPieces()
   {
     for (int x=1; x<=9; ++x)
     {
-      const Position position(x,y);
+      const Square position(x,y);
       for (int p=PTYPEO_MIN; p<PTYPEO_MAX; ++p)
       {
 	const PtypeO ptypeo = static_cast<PtypeO>(p);

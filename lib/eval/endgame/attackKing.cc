@@ -77,8 +77,8 @@ namespace osl
 
 void osl::eval::endgame::AttackKing::
 Table::adhoc_edge_king_1(const Player player,
-			 const Position king,
-			 const Position attack)
+			 const Square king,
+			 const Square attack)
 {
   for (int ptype = PPAWN; ptype <= ROOK; ptype++)
   {
@@ -92,8 +92,8 @@ Table::adhoc_edge_king_1(const Player player,
 
 void osl::eval::endgame::AttackKing::
 Table::adhoc_edge_king_2(const Player player,
-			 const Position king,
-			 const Position attack)
+			 const Square king,
+			 const Square attack)
 {
   adhoc_adjust(valueOf(king, player, attack,
 		       GOLD), 1.25);
@@ -115,7 +115,7 @@ Table::Table()
   {
     for (int king_y=1; king_y<=9; ++king_y)
     {
-      const Position king(king_x, king_y);
+      const Square king(king_x, king_y);
       for (int p=PTYPE_PIECE_MIN; p<=PTYPE_MAX; ++p)
       {
 	const Ptype ptype = static_cast<Ptype>(p);
@@ -129,12 +129,12 @@ Table::Table()
 	  = (isMajorBasic(basic_type) 
 	     ? Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN))
 	     : 0);
-	valueOf(king, WHITE, Position::STAND(), ptype) = +ptype_value
+	valueOf(king, WHITE, Square::STAND(), ptype) = +ptype_value
 	  + stand_bonus;
 	if (ptype == KNIGHT || ptype == LANCE)
-	  adhoc_adjust(valueOf(king, WHITE, Position::STAND(), ptype), 0.85);
+	  adhoc_adjust(valueOf(king, WHITE, Square::STAND(), ptype), 0.85);
 	if (ptype == GOLD || ptype == SILVER)
-	  adhoc_adjust(valueOf(king, WHITE, Position::STAND(), ptype), 1.1);
+	  adhoc_adjust(valueOf(king, WHITE, Square::STAND(), ptype), 1.1);
 
 	// 盤上
 	for (int attack_x=1; attack_x<=9; ++attack_x)
@@ -142,7 +142,7 @@ Table::Table()
 	  const int relative_x = abs(king_x - attack_x);
 	  for (int attack_y=1; attack_y<=9; ++attack_y)
 	  {
-	    const Position attacker(attack_x, attack_y);
+	    const Square attacker(attack_x, attack_y);
 	    if (basic_type == KING)
 	    {
 	      // 玉はそのまま
@@ -209,22 +209,22 @@ Table::Table()
   {
     for (int king_y=1; king_y<=9; ++king_y)
     {
-      const Position king(king_x, king_y);
+      const Square king(king_x, king_y);
       // 1つしか動けない香は歩と同じ点数に
       for (int x=1; x<=9; ++x)
       {
-	const Position b(x,2);
+	const Square b(x,2);
 	valueOf(king, WHITE, b, LANCE) = valueOf(king, WHITE, b, PAWN);
       }
       if (king_y <= 7)
       {
-	adhoc_adjust(valueOf(king, WHITE, Position(king_x, king_y + 2), PAWN),
+	adhoc_adjust(valueOf(king, WHITE, Square(king_x, king_y + 2), PAWN),
 		     1.25);
       }
       // 1段目の金類は価値を半分に
       for (int x=1; x<=9; ++x)
       {
-	const Position b(x,1);
+	const Square b(x,1);
 	if (x <= 2 || x >= 8)
 	{
 	  adhoc_adjust(valueOf(king, WHITE, b, GOLD),    0.25);
@@ -243,7 +243,7 @@ Table::Table()
       if (king_y == 1)
       {
 	for (int x = 1; x <= 9; ++x) {
-	  const Position three(x, 3);
+	  const Square three(x, 3);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
 	    if (ptype != KING && ptype != ROOK && ptype != PROOK)
@@ -257,7 +257,7 @@ Table::Table()
 	for (int x = std::max(king_x - 1, 2);
 	     x <= std::min(king_x + 1, 8); x++)
 	{
-	  adhoc_adjust(valueOf(king, WHITE, Position(x, 4), PAWN),
+	  adhoc_adjust(valueOf(king, WHITE, Square(x, 4), PAWN),
 		       1.25);
 	}
       }
@@ -265,96 +265,96 @@ Table::Table()
       if (king_x == 1 || king_x == 9)
       {
 	int next = king_x == 1 ? 2 : 8;
-	adhoc_edge_king_1(WHITE, king, Position(next, king_y));
+	adhoc_edge_king_1(WHITE, king, Square(next, king_y));
 	if (king_y < 9)
 	{
-	  adhoc_edge_king_1(WHITE, king, Position(next, king_y + 1));
+	  adhoc_edge_king_1(WHITE, king, Square(next, king_y + 1));
 	}
 	if (king_y < 8)
 	{
 	  // 3段目は 1.25 * 1.25 倍されるけど気にしない
-	  adhoc_edge_king_1(WHITE, king, Position(next, king_y + 2));
+	  adhoc_edge_king_1(WHITE, king, Square(next, king_y + 2));
 	}
       }
       if (king_x < 6)
       {
-	valueOf(king, WHITE, Position(9, 9), LANCE) = 0;
-	valueOf(king, WHITE, Position(9, 8), LANCE) = 0;
-	valueOf(king, WHITE, Position(9, 7), LANCE) = 0;
-	valueOf(king, WHITE, Position(8, 9), KNIGHT) = 0;
+	valueOf(king, WHITE, Square(9, 9), LANCE) = 0;
+	valueOf(king, WHITE, Square(9, 8), LANCE) = 0;
+	valueOf(king, WHITE, Square(9, 7), LANCE) = 0;
+	valueOf(king, WHITE, Square(8, 9), KNIGHT) = 0;
 
-	valueOf(king, WHITE, Position(9, 1), GOLD) = 0;
-	valueOf(king, WHITE, Position(9, 1), SILVER) = 0;
-	valueOf(king, WHITE, Position(9, 1), PSILVER) = 0;
-	valueOf(king, WHITE, Position(8, 1), GOLD) = 0;
-	valueOf(king, WHITE, Position(8, 1), SILVER) = 0;
-	valueOf(king, WHITE, Position(8, 1), PSILVER) = 0;
+	valueOf(king, WHITE, Square(9, 1), GOLD) = 0;
+	valueOf(king, WHITE, Square(9, 1), SILVER) = 0;
+	valueOf(king, WHITE, Square(9, 1), PSILVER) = 0;
+	valueOf(king, WHITE, Square(8, 1), GOLD) = 0;
+	valueOf(king, WHITE, Square(8, 1), SILVER) = 0;
+	valueOf(king, WHITE, Square(8, 1), PSILVER) = 0;
       }
 
       if (king_x > 4)
       {
-	valueOf(king, WHITE, Position(1, 9), LANCE) = 0;
-	valueOf(king, WHITE, Position(1, 8), LANCE) = 0;
-	valueOf(king, WHITE, Position(1, 7), LANCE) = 0;
-	valueOf(king, WHITE, Position(2, 9), KNIGHT) = 0;
+	valueOf(king, WHITE, Square(1, 9), LANCE) = 0;
+	valueOf(king, WHITE, Square(1, 8), LANCE) = 0;
+	valueOf(king, WHITE, Square(1, 7), LANCE) = 0;
+	valueOf(king, WHITE, Square(2, 9), KNIGHT) = 0;
 
-	valueOf(king, WHITE, Position(1, 1), GOLD) = 0;
-	valueOf(king, WHITE, Position(1, 1), PSILVER) = 0;
-	valueOf(king, WHITE, Position(1, 1), SILVER) = 0;
-	valueOf(king, WHITE, Position(2, 1), GOLD) = 0;
-	valueOf(king, WHITE, Position(2, 1), SILVER) = 0;
-	valueOf(king, WHITE, Position(2, 1), PSILVER) = 0;
+	valueOf(king, WHITE, Square(1, 1), GOLD) = 0;
+	valueOf(king, WHITE, Square(1, 1), PSILVER) = 0;
+	valueOf(king, WHITE, Square(1, 1), SILVER) = 0;
+	valueOf(king, WHITE, Square(2, 1), GOLD) = 0;
+	valueOf(king, WHITE, Square(2, 1), SILVER) = 0;
+	valueOf(king, WHITE, Square(2, 1), PSILVER) = 0;
       }
     }
   }
-  adhoc_edge_king_2(WHITE, Position(1, 1), Position(3, 2));
-  adhoc_edge_king_2(WHITE, Position(1, 2), Position(3, 3));
-  adhoc_edge_king_2(WHITE, Position(9, 1), Position(7, 2));
-  adhoc_edge_king_2(WHITE, Position(9, 2), Position(7, 3));
+  adhoc_edge_king_2(WHITE, Square(1, 1), Square(3, 2));
+  adhoc_edge_king_2(WHITE, Square(1, 2), Square(3, 3));
+  adhoc_edge_king_2(WHITE, Square(9, 1), Square(7, 2));
+  adhoc_edge_king_2(WHITE, Square(9, 2), Square(7, 3));
 
   for (int x = 1; x <= 9; x++)
   {
     for (int y = 1; y <= 9; y++)
     {
-      adhoc_adjust(valueOf(Position(1,1), WHITE, Position(x, y), GOLD), 1.05);
-      adhoc_adjust(valueOf(Position(9,1), WHITE, Position(x, y), GOLD), 1.05);
-      adhoc_adjust(valueOf(Position(1,1), WHITE, Position(x, y), SILVER), 1.05);
-      adhoc_adjust(valueOf(Position(9,1), WHITE, Position(x, y), SILVER), 1.05);
-      adhoc_adjust(valueOf(Position(1,1), WHITE, Position(x, y), BISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(1,1), WHITE, Position(x, y), PBISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(9,1), WHITE, Position(x, y), BISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(9,1), WHITE, Position(x, y), PBISHOP), 0.95);
+      adhoc_adjust(valueOf(Square(1,1), WHITE, Square(x, y), GOLD), 1.05);
+      adhoc_adjust(valueOf(Square(9,1), WHITE, Square(x, y), GOLD), 1.05);
+      adhoc_adjust(valueOf(Square(1,1), WHITE, Square(x, y), SILVER), 1.05);
+      adhoc_adjust(valueOf(Square(9,1), WHITE, Square(x, y), SILVER), 1.05);
+      adhoc_adjust(valueOf(Square(1,1), WHITE, Square(x, y), BISHOP), 0.95);
+      adhoc_adjust(valueOf(Square(1,1), WHITE, Square(x, y), PBISHOP), 0.95);
+      adhoc_adjust(valueOf(Square(9,1), WHITE, Square(x, y), BISHOP), 0.95);
+      adhoc_adjust(valueOf(Square(9,1), WHITE, Square(x, y), PBISHOP), 0.95);
       for (int ptype = PPAWN; ptype <= PSILVER; ptype++)
       {
-	adhoc_adjust(valueOf(Position(1, 1), WHITE, Position(x,y),
+	adhoc_adjust(valueOf(Square(1, 1), WHITE, Square(x,y),
 			     static_cast<osl::Ptype>(ptype)), 1.05);
-	adhoc_adjust(valueOf(Position(9, 1), WHITE, Position(x,y),
+	adhoc_adjust(valueOf(Square(9, 1), WHITE, Square(x,y),
 			     static_cast<osl::Ptype>(ptype)), 1.05);
       }
     }
   }
-  adhoc_adjust(valueOf(Position(1,1), WHITE, Position::STAND(), BISHOP), 0.95);
-  adhoc_adjust(valueOf(Position(9,1), WHITE, Position::STAND(), BISHOP), 0.95);
+  adhoc_adjust(valueOf(Square(1,1), WHITE, Square::STAND(), BISHOP), 0.95);
+  adhoc_adjust(valueOf(Square(9,1), WHITE, Square::STAND(), BISHOP), 0.95);
 
   // BLACK/WHITE 反転
   for (int king_x=1; king_x<=9; ++king_x) {
     for (int king_y=1; king_y<=9; ++king_y) {
-      const Position king_b(king_x, king_y);
-      const Position king_w = king_b.rotate180();
+      const Square king_b(king_x, king_y);
+      const Square king_w = king_b.rotate180();
       
       for (int p=PTYPE_PIECE_MIN; p<=PTYPE_MAX; ++p) {
 	const Ptype ptype = static_cast<Ptype>(p);
 	assert(isPiece(ptype));
 
 	// 持駒
-	valueOf(king_b, BLACK, Position::STAND(), ptype) 
-	  = - valueOf(king_w, WHITE, Position::STAND(), ptype);
+	valueOf(king_b, BLACK, Square::STAND(), ptype) 
+	  = - valueOf(king_w, WHITE, Square::STAND(), ptype);
 
 	// 盤上
 	for (int attack_x=1; attack_x<=9; ++attack_x) {
 	  for (int attack_y=1; attack_y<=9; ++attack_y) {
-	    const Position attack_b(attack_x, attack_y); // white へのblackの攻撃
-	    const Position attack_w = attack_b.rotate180();
+	    const Square attack_b(attack_x, attack_y); // white へのblackの攻撃
+	    const Square attack_w = attack_b.rotate180();
 
 	    valueOf(king_b, BLACK, attack_w, ptype) 
 	      = - valueOf(king_w, WHITE, attack_b, ptype);

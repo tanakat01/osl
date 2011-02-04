@@ -29,20 +29,20 @@ namespace osl
 	static int evalOne(const NumEffectState&);
       private:
 	template <Player King>
-	static int add(const NumEffectState& state, Position to, Ptype ptype);
+	static int add(const NumEffectState& state, Square to, Ptype ptype);
 	template <Player King>
-	static int sub(const NumEffectState& state, Position from, Ptype ptype);
+	static int sub(const NumEffectState& state, Square from, Ptype ptype);
 	template <Player King>
-	static int addSub(const NumEffectState& state, Position to, Ptype ptype, Position from);
+	static int addSub(const NumEffectState& state, Square to, Ptype ptype, Square from);
 	static int composeIndex(int king, int i0, int i1)
 	{
 	  return king + i0*45*7 + i1;
 	}
-	static int indexWhite(Position p)
+	static int indexWhite(Square p)
 	{
 	  return p.x()-1 + (p.y()-1)*9;
 	}
-	static int indexKing(Player owner, Position king, bool& flipx)
+	static int indexKing(Player owner, Square king, bool& flipx)
 	{
 	  if (owner == BLACK)
 	    king = king.rotate180();
@@ -57,7 +57,7 @@ namespace osl
 	  return (king.x()-1 + (king.y()-1)*5)*45*7*45*7;
 	}
 	template <bool FlipX>
-	static int indexPiece(Player owner, Position position, Ptype ptype)
+	static int indexPiece(Player owner, Square position, Ptype ptype)
 	{
 	  assert(! isPromoted(ptype));
 	  if (owner == BLACK)

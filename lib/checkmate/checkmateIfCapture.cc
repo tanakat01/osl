@@ -18,7 +18,7 @@ struct osl::checkmate::CheckmateIfCapture::CallDefense
   NumEffectState *state;
   int depth;
   bool result;
-  void operator()(Position last_to)
+  void operator()(Square last_to)
   {
     result = cannotCapture(*state, last_to, depth);
   }
@@ -31,7 +31,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
   // depth 0 専用の枝刈
   const Player attacker = state.getTurn();
   const Player defender = alt(attacker);
-  const Position king = state.getKingPosition(defender);
+  const Square king = state.getKingSquare(defender);
   PieceMask pieces = state.getEffect(move.to())
     & state.getOnBoardMask(defender);
   if (pieces.none())
@@ -51,9 +51,9 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
     return true;
 
   const King8Info info = state.king8Info(defender);
-  const CArray<Position,2> knight_position = {{
-      Board_Table.nextPosition(defender, king, UUR),
-      Board_Table.nextPosition(defender, king, UUL)
+  const CArray<Square,2> knight_position = {{
+      Board_Table.nextSquare(defender, king, UUR),
+      Board_Table.nextSquare(defender, king, UUL)
     }};
   if (state.inCheck()
       && (info.dropCandidate() || info.moveCandidate2()
@@ -64,7 +64,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
       return true;
     if (info.liberty() == 0) {
       for (int i=0; i<2; ++i) {
-	const Position kp = knight_position[i];
+	const Square kp = knight_position[i];
 	const Piece kpp = state.getPieceAt(kp);
 	if (kpp.isEdge() || state.hasEffectNotBy(defender, captured, kp))
 	  continue;
@@ -80,7 +80,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
     }
   } else if (info.liberty() == 0 && state.hasPieceOnStand<KNIGHT>(attacker)) {
       for (int i=0; i<2; ++i) {
-	const Position kp = knight_position[i];
+	const Square kp = knight_position[i];
 	const Piece kpp = state.getPieceAt(kp);
 	if (! kpp.isOnBoardByOwner(defender))
 	  continue;
@@ -100,7 +100,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
     if (info.liberty() == 0) {
       int i=0;
       for (; i<2; ++i) {
-	const Position kp = knight_position[i];
+	const Square kp = knight_position[i];
 	const Piece kpp = state.getPieceAt(kp);
 	if (kpp.isEdge() || state.hasEffectNotBy(defender, p, kp))
 	  continue;
@@ -138,7 +138,7 @@ CheckmateIfCapture::effectiveAttack(NumEffectState& state, Move move, int depth)
 
 bool osl::checkmate::
 CheckmateIfCapture::cannotCapture(NumEffectState& state, 
-				  Position last_to, int depth)
+				  Square last_to, int depth)
 {
   if (state.inCheck(alt(state.getTurn())))
     return false;		// 前の手が自殺
@@ -152,7 +152,7 @@ CheckmateIfCapture::cannotCapture(NumEffectState& state,
     return false;
 
   FixedDepthSearcher searcher(state);
-  const Position king = state.getKingPosition(state.getTurn());
+  const Square king = state.getKingSquare(state.getTurn());
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     if (state.inCheck()) {

@@ -21,7 +21,7 @@ namespace osl
 #endif
     ;
     /**
-     * 駒毎に指定の方向の利きを持つ最後のPosition.
+     * 駒毎に指定の方向の利きを持つ最後のSquare.
      * 自分の駒への利きも含む
      * EDGEまでいく
      * 方向は「黒」から見た方向に固定
@@ -37,10 +37,10 @@ namespace osl
       void clear(){
 	v.lv=0u;
       }
-      const Position get(Direction d) const{
-	return Position::makeDirect(v.uc[((unsigned int)d)>>1]);
+      const Square get(Direction d) const{
+	return Square::makeDirect(v.uc[((unsigned int)d)>>1]);
       }
-      void set(Direction d,Position pos){
+      void set(Direction d,Square pos){
 	v.uc[((unsigned int)d)>>1]=static_cast<unsigned char>(pos.uintValue());
       }
     };
@@ -59,11 +59,11 @@ namespace osl
     public:
       MobilityTable(){}
       MobilityTable(SimpleState const& state);
-      void set(Direction d,int num,Position pos){
+      void set(Direction d,int num,Square pos){
 	assert(0<=(int)d && (int)d<=7);
 	return table[num-32].set(d,pos);
       }
-      const Position get(Direction d,int num) const{
+      const Square get(Direction d,int num) const{
 	assert(0<=(int)d && (int)d<=7);
 	return table[num-32].get(d);
       }

@@ -93,7 +93,7 @@ Table::Table()
   {
     for (int king_y=1; king_y<=9; ++king_y)
     {
-      const Position king(king_x, king_y);
+      const Square king(king_x, king_y);
       for (int p=PTYPE_PIECE_MIN; p<=PTYPE_MAX; ++p)
       {
 	const Ptype ptype = static_cast<Ptype>(p);
@@ -107,11 +107,11 @@ Table::Table()
 	  = (isMajorBasic(basic_type) 
 	     ? Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN)) 
 	     : 0);
-	valueOf(king, BLACK, Position::STAND(), ptype) = ptype_value
+	valueOf(king, BLACK, Square::STAND(), ptype) = ptype_value
 	  + stand_bonus;
 	if (ptype == KNIGHT || ptype == LANCE)
 	{
-	  adhoc_adjust(valueOf(king, BLACK, Position::STAND(), ptype), 0.85);
+	  adhoc_adjust(valueOf(king, BLACK, Square::STAND(), ptype), 0.85);
 	}
 	// 盤上
 	if (basic_type == KING)
@@ -130,7 +130,7 @@ Table::Table()
 	  const int relative_x = abs(king_x - defense_x);
 	  for (int defense_y=1; defense_y<=9; ++defense_y)
 	  {
-	    const Position defender(defense_x, defense_y);
+	    const Square defender(defense_x, defense_y);
 	    // 馬以外の大駒は0.9
 	    if (isMajorBasic(basic_type) && ptype != PBISHOP)
 	    {
@@ -217,70 +217,70 @@ Table::Table()
   {
     for (int king_y=1; king_y<=9; ++king_y)
     {
-      const Position king(king_x, king_y);
+      const Square king(king_x, king_y);
       for (int x=1; x<=9; ++x)
       {
-	const Position b(x,2);
+	const Square b(x,2);
 	valueOf(king, BLACK, b, LANCE) = valueOf(king, BLACK, b, PAWN);
-	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), GOLD), 0.5);
-	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), SILVER), 0.5);
-	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), PSILVER), 0.5);
+	adhoc_adjust(valueOf(king, BLACK, Square(x, 1), GOLD), 0.5);
+	adhoc_adjust(valueOf(king, BLACK, Square(x, 1), SILVER), 0.5);
+	adhoc_adjust(valueOf(king, BLACK, Square(x, 1), PSILVER), 0.5);
       }
 
       if (king_x < 6)
       {
-	valueOf(king, BLACK, Position(9, 9), LANCE) = 0;
-	valueOf(king, BLACK, Position(9, 8), LANCE) = 0;
-	valueOf(king, BLACK, Position(9, 7), LANCE) = 0;
-	valueOf(king, BLACK, Position(8, 9), KNIGHT) = 0;
+	valueOf(king, BLACK, Square(9, 9), LANCE) = 0;
+	valueOf(king, BLACK, Square(9, 8), LANCE) = 0;
+	valueOf(king, BLACK, Square(9, 7), LANCE) = 0;
+	valueOf(king, BLACK, Square(8, 9), KNIGHT) = 0;
 
-	valueOf(king, BLACK, Position(9, 1), GOLD) = 0;
-	valueOf(king, BLACK, Position(9, 1), SILVER) = 0;
-	valueOf(king, BLACK, Position(9, 1), PSILVER) = 0;
-	valueOf(king, BLACK, Position(8, 1), GOLD) = 0;
-	valueOf(king, BLACK, Position(8, 1), SILVER) = 0;
-	valueOf(king, BLACK, Position(8, 1), PSILVER) = 0;
+	valueOf(king, BLACK, Square(9, 1), GOLD) = 0;
+	valueOf(king, BLACK, Square(9, 1), SILVER) = 0;
+	valueOf(king, BLACK, Square(9, 1), PSILVER) = 0;
+	valueOf(king, BLACK, Square(8, 1), GOLD) = 0;
+	valueOf(king, BLACK, Square(8, 1), SILVER) = 0;
+	valueOf(king, BLACK, Square(8, 1), PSILVER) = 0;
       }
 
       if (king_x > 4)
       {
-	valueOf(king, BLACK, Position(1, 9), LANCE) = 0;
-	valueOf(king, BLACK, Position(1, 8), LANCE) = 0;
-	valueOf(king, BLACK, Position(1, 7), LANCE) = 0;
-	valueOf(king, BLACK, Position(2, 9), KNIGHT) = 0;
+	valueOf(king, BLACK, Square(1, 9), LANCE) = 0;
+	valueOf(king, BLACK, Square(1, 8), LANCE) = 0;
+	valueOf(king, BLACK, Square(1, 7), LANCE) = 0;
+	valueOf(king, BLACK, Square(2, 9), KNIGHT) = 0;
 
-	valueOf(king, BLACK, Position(1, 1), GOLD) = 0;
-	valueOf(king, BLACK, Position(1, 1), PSILVER) = 0;
-	valueOf(king, BLACK, Position(1, 1), SILVER) = 0;
-	valueOf(king, BLACK, Position(2, 1), GOLD) = 0;
-	valueOf(king, BLACK, Position(2, 1), SILVER) = 0;
-	valueOf(king, BLACK, Position(2, 1), PSILVER) = 0;
+	valueOf(king, BLACK, Square(1, 1), GOLD) = 0;
+	valueOf(king, BLACK, Square(1, 1), PSILVER) = 0;
+	valueOf(king, BLACK, Square(1, 1), SILVER) = 0;
+	valueOf(king, BLACK, Square(2, 1), GOLD) = 0;
+	valueOf(king, BLACK, Square(2, 1), SILVER) = 0;
+	valueOf(king, BLACK, Square(2, 1), PSILVER) = 0;
       }
     }
   }
 
-  adhoc_adjust(valueOf(Position(1,1), BLACK, Position::STAND(), BISHOP), 0.95);
-  adhoc_adjust(valueOf(Position(9,1), BLACK, Position::STAND(), BISHOP), 0.95);
+  adhoc_adjust(valueOf(Square(1,1), BLACK, Square::STAND(), BISHOP), 0.95);
+  adhoc_adjust(valueOf(Square(9,1), BLACK, Square::STAND(), BISHOP), 0.95);
 
   // BLACK/WHITE 反転
   for (int king_x=1; king_x<=9; ++king_x) {
     for (int king_y=1; king_y<=9; ++king_y) {
-      const Position king_b(king_x, king_y);
-      const Position king_w = king_b.rotate180();
+      const Square king_b(king_x, king_y);
+      const Square king_w = king_b.rotate180();
       
       for (int p=PTYPE_PIECE_MIN; p<=PTYPE_MAX; ++p) {
 	const Ptype ptype = static_cast<Ptype>(p);
 	assert(isPiece(ptype));
 
 	// 持駒
-	valueOf(king_w, WHITE, Position::STAND(), ptype)
-	  = - valueOf(king_b, BLACK, Position::STAND(), ptype);
+	valueOf(king_w, WHITE, Square::STAND(), ptype)
+	  = - valueOf(king_b, BLACK, Square::STAND(), ptype);
 
 	// 盤上
 	for (int defense_x=1; defense_x<=9; ++defense_x) {
 	  for (int defense_y=1; defense_y<=9; ++defense_y) {
-	    const Position defense_b(defense_x, defense_y); // blackへのblackの防御
-	    const Position defense_w = defense_b.rotate180();
+	    const Square defense_b(defense_x, defense_y); // blackへのblackの防御
+	    const Square defense_w = defense_b.rotate180();
 
 	    valueOf(king_w, WHITE, defense_w, ptype)
 	      = - valueOf(king_b, BLACK, defense_b, ptype);

@@ -60,26 +60,26 @@ ProofNumberTableTest::testCountLiberty()
 			   "P9 *  * +OU *  *  *  *  *  * \n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m42ki(Position(4,2),GOLD,BLACK);
-    const Move m42gi(Position(4,2),SILVER,BLACK);
+    const Move m42ki(Square(4,2),GOLD,BLACK);
+    const Move m42gi(Square(4,2),SILVER,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(3, table.countLiberty(state, m42gi));
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m42ki));
 
-    const Move m68ki(Position(6,8),GOLD,  WHITE);
-    const Move m68gi(Position(6,8),SILVER,WHITE);
+    const Move m68ki(Square(6,8),GOLD,  WHITE);
+    const Move m68gi(Square(6,8),SILVER,WHITE);
 
     CPPUNIT_ASSERT_EQUAL(3, table.countLiberty(state, m68gi));
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m68ki));
 
-    const Move m71hi(Position(7,1),ROOK,BLACK);
-    const Move m53ka(Position(5,3),BISHOP,BLACK);
+    const Move m71hi(Square(7,1),ROOK,BLACK);
+    const Move m53ka(Square(5,3),BISHOP,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(3, table.countLiberty(state, m71hi));
     CPPUNIT_ASSERT_EQUAL(4, table.countLiberty(state, m53ka));
 
-    const Move m39hi(Position(3,9),ROOK,  WHITE);
-    const Move m57ka(Position(5,7),BISHOP,WHITE);
+    const Move m39hi(Square(3,9),ROOK,  WHITE);
+    const Move m57ka(Square(5,7),BISHOP,WHITE);
 
     CPPUNIT_ASSERT_EQUAL(3, table.countLiberty(state, m39hi));
     CPPUNIT_ASSERT_EQUAL(4, table.countLiberty(state, m57ka));
@@ -97,26 +97,26 @@ ProofNumberTableTest::testCountLiberty()
 			   "P9 *  * +OU *  *  *  *  *  * \n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m42ng(Position(4,3),Position(4,2),PSILVER,PTYPE_EMPTY,true,BLACK);
-    const Move m42gi(Position(4,3),Position(4,2),SILVER,PTYPE_EMPTY,false,BLACK);
+    const Move m42ng(Square(4,3),Square(4,2),PSILVER,PTYPE_EMPTY,true,BLACK);
+    const Move m42gi(Square(4,3),Square(4,2),SILVER,PTYPE_EMPTY,false,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m42gi)); // 本当は3
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m42ng));
 
-    const Move m68ng(Position(6,7),Position(6,8),PSILVER,PTYPE_EMPTY,true,WHITE);
-    const Move m68gi(Position(6,7),Position(6,8),SILVER,PTYPE_EMPTY,false,WHITE);
+    const Move m68ng(Square(6,7),Square(6,8),PSILVER,PTYPE_EMPTY,true,WHITE);
+    const Move m68gi(Square(6,7),Square(6,8),SILVER,PTYPE_EMPTY,false,WHITE);
 
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m68gi));
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m68ng));
 
-    const Move m51ry(Position(5,4),Position(5,1),PROOK,PTYPE_EMPTY,true,BLACK);
-    const Move m53um(Position(3,5),Position(5,3),PBISHOP,PTYPE_EMPTY,true,BLACK);
+    const Move m51ry(Square(5,4),Square(5,1),PROOK,PTYPE_EMPTY,true,BLACK);
+    const Move m53um(Square(3,5),Square(5,3),PBISHOP,PTYPE_EMPTY,true,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m51ry));
     CPPUNIT_ASSERT_EQUAL(3, table.countLiberty(state, m53um));
 
-    const Move m59ry(Position(5,6),Position(5,9),PROOK,PTYPE_EMPTY,true,WHITE);
-    const Move m57um(Position(7,5),Position(5,7),PBISHOP,PTYPE_EMPTY,false,WHITE);
+    const Move m59ry(Square(5,6),Square(5,9),PROOK,PTYPE_EMPTY,true,WHITE);
+    const Move m57um(Square(7,5),Square(5,7),PBISHOP,PTYPE_EMPTY,false,WHITE);
 
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m59ry));
     CPPUNIT_ASSERT_EQUAL(3, table.countLiberty(state, m57um));
@@ -135,8 +135,8 @@ ProofNumberTableTest::testCountLiberty()
 			   "P9 *  * +OU *  *  *  *  *  * \n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m31ng(Position(2,2),Position(3,1),PSILVER,PTYPE_EMPTY,true,BLACK);
-    const Move m13gi(Position(2,2),Position(2,3),SILVER,PTYPE_EMPTY,false,BLACK);
+    const Move m31ng(Square(2,2),Square(3,1),PSILVER,PTYPE_EMPTY,true,BLACK);
+    const Move m13gi(Square(2,2),Square(2,3),SILVER,PTYPE_EMPTY,false,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(7, table.countLiberty(state, m31ng));
     CPPUNIT_ASSERT_EQUAL(7, table.countLiberty(state, m13gi));
@@ -155,8 +155,8 @@ ProofNumberTableTest::testCountLiberty()
 			   "P9 *  * +OU *  *  *  *  *  * \n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m54um(Position(3,2),Position(5,4),PBISHOP,PTYPE_EMPTY,true,BLACK);
-    const Move m65um(Position(3,2),Position(6,5),PBISHOP,PTYPE_EMPTY,true,BLACK);
+    const Move m54um(Square(3,2),Square(5,4),PBISHOP,PTYPE_EMPTY,true,BLACK);
+    const Move m65um(Square(3,2),Square(6,5),PBISHOP,PTYPE_EMPTY,true,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(4, table.countLiberty(state, m54um));
     CPPUNIT_ASSERT_EQUAL(5, table.countLiberty(state, m65um)); // XXX:今のliberty-1
@@ -175,8 +175,8 @@ ProofNumberTableTest::testCountLiberty()
 			   "P9 *  * +OU *  *  *  *  *  * \n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m32ky(Position(3,4),Position(3,2),LANCE,PTYPE_EMPTY,false,BLACK);
-    const Move m32ny(Position(3,4),Position(3,2),PLANCE,PTYPE_EMPTY,true,BLACK);
+    const Move m32ky(Square(3,4),Square(3,2),LANCE,PTYPE_EMPTY,false,BLACK);
+    const Move m32ny(Square(3,4),Square(3,2),PLANCE,PTYPE_EMPTY,true,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(8, table.countLiberty(state, m32ky));
     CPPUNIT_ASSERT_EQUAL(6, table.countLiberty(state, m32ny));
@@ -195,7 +195,7 @@ ProofNumberTableTest::testCountLiberty()
 			   "P9 *  * +OU *  *  *  *  *  * \n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m53ry(Position(5,5),Position(5,3),PROOK,PAWN,true,BLACK);
+    const Move m53ry(Square(5,5),Square(5,3),PROOK,PAWN,true,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m53ry));
   }

@@ -47,7 +47,7 @@ setUp(const char *filename) const
   {
     for (int x=1; x<=9; ++x)
     {
-      const Position position(x,y);
+      const Square position(x,y);
       for (int p=PTYPEO_MIN; p<=PTYPEO_MAX; ++p)
       {
 	const PtypeO ptypeo = static_cast<PtypeO>(p);
@@ -65,7 +65,7 @@ setUp(const char *filename) const
     const Ptype ptype = gold_silver[i];
     
     for (int y=7; y<=9; ++y) {
-      Position right(1,y), left(9,y);
+      Square right(1,y), left(9,y);
       unsigned int index_r = indexOf(right, newPtypeO(BLACK, ptype));
       unsigned int index_l = indexOf(left,  newPtypeO(BLACK, ptype));
       values[selfIndexOf(index_r)] = values[selfIndexOf(index_r)]*4/5;
@@ -79,7 +79,7 @@ setUp(const char *filename) const
       values[selfIndexOf(index_l)] = values[selfIndexOf(index_l)]*4/5;    
     }
     for (int x=1; x<=9; ++x) {
-      Position top(x,1);
+      Square top(x,1);
       unsigned int index = indexOf(top, newPtypeO(BLACK, ptype));
       values[selfIndexOf(index)] = values[selfIndexOf(index)] * 2/3;
 
@@ -90,7 +90,7 @@ setUp(const char *filename) const
   }
   for (int y=1; y<=6; ++y) {
     for (int x=1; x<=9; ++x) {
-      Position out(x,y);
+      Square out(x,y);
       unsigned int index = indexOf(out, newPtypeO(BLACK, GOLD));
       values[selfIndexOf(index)] = values[selfIndexOf(index)] * 6/7;
 
@@ -100,7 +100,7 @@ setUp(const char *filename) const
     }
   }
   for (int y=7; y<=9; ++y) {
-    Position right(2,y), left(8,y);
+    Square right(2,y), left(8,y);
     unsigned int index_r = indexOf(right, newPtypeO(BLACK, GOLD));
     unsigned int index_l = indexOf(left,  newPtypeO(BLACK, GOLD));
     values[selfIndexOf(index_r)] = values[selfIndexOf(index_r)]*7/8;

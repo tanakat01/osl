@@ -32,7 +32,7 @@ namespace osl
       PieceStand proof_pieces_candidate;
       unsigned int min_pdp;	// solved のmin
       uint32_t working_threads;
-      Position last_to;
+      Square last_to;
       enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
       int8_t proof_pieces_set;
       char need_full_width, false_branch;
@@ -67,7 +67,7 @@ namespace osl
 	static_cast<DfpnRecordBase*>(this)->operator=(src);
 	node_count = 0;
 	solved = 0;
-	last_to = Position();
+	last_to = Square();
 	need_full_width = false_branch = false;
 #ifdef NAGAI_DAG_TEST
 	dag_moves = 0;

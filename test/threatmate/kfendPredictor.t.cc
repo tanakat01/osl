@@ -34,7 +34,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(KfendPredictorTest);
 void KfendPredictorTest::testBeginning()
 {
   const NumEffectState state((SimpleState(HIRATE)));
-  const Move move = Move(Position(3,3), PAWN, WHITE);
+  const Move move = Move(Square(3,3), PAWN, WHITE);
   KfendPredictor Kfend;
   CPPUNIT_ASSERT( !Kfend.predict(state, move) );
 }
@@ -54,7 +54,7 @@ void KfendPredictorTest::testAddEffect()
 				       "P+00KI00FU\n"
 				       "P-00KA00GI00GI00GI00FU00FU\n"
 				       "-\n").getInitialState());
-  const Move move = Move(Position(5,2), ROOK, BLACK);
+  const Move move = Move(Square(5,2), ROOK, BLACK);
   KfendPredictor Kfend;
   CPPUNIT_ASSERT( Kfend.predict(state, move) );
 }
@@ -74,7 +74,7 @@ void KfendPredictorTest::testNotAddEffect()
 				       "P+00FU00FU00FU00FU00FU\n"
 				       "P-00FU00FU00FU00FU00FU00FU\n"
 				       "-\n").getInitialState());
-  const Move move = Move(Position(3,6), BISHOP, BLACK);
+  const Move move = Move(Square(3,6), BISHOP, BLACK);
   KfendPredictor Kfend;
   CPPUNIT_ASSERT( !Kfend.predict(state, move) );
 }
@@ -94,7 +94,7 @@ void KfendPredictorTest::testCheck()
 				       "P+00FU00FU00FU00FU00FU\n"
 				       "P-00KA00KY00FU00FU00FU00FU00FU00FU\n"
 				       "-\n").getInitialState());
-  const Move move = Move(Position(2,3), LANCE, BLACK);
+  const Move move = Move(Square(2,3), LANCE, BLACK);
   KfendPredictor Kfend;
   CPPUNIT_ASSERT( Kfend.predict(state, move) );
 }
@@ -114,7 +114,7 @@ void KfendPredictorTest::testChecked()
 				       "P+00FU00FU00FU00FU00FU\n"
 				       "P-00KA00KY00FU00FU00FU00FU00FU\n"
 				       "+\n").getInitialState());
-  const Move move = Move(Position(2,2), PAWN, BLACK);
+  const Move move = Move(Square(2,2), PAWN, BLACK);
   KfendPredictor Kfend;
   CPPUNIT_ASSERT( !Kfend.predict(state, move) );
 }

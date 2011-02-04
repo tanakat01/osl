@@ -63,14 +63,14 @@ void RepetitionCounterTest::testClone()
     "P-00KA\n"
     "+\n";
   NumEffectState state((CsaString(stateString).getInitialState()));
-  const Move m = Move(Position(7,1),GOLD,BLACK);
+  const Move m = Move(Square(7,1),GOLD,BLACK);
 
   RepetitionCounter counter;
   counter.push(state, m);
 
   ApplyMoveOfTurn::doMove(state, m);
 
-  const Move m2 = Move(Position(7,9),SILVER,WHITE);
+  const Move m2 = Move(Square(7,9),SILVER,WHITE);
   RepetitionCounter copy(counter);
   CPPUNIT_ASSERT(copy.isConsistent());
   copy.push(state,m2);
@@ -104,7 +104,7 @@ void RepetitionCounterTest::testEmpty()
     "P-00KA\n"
     "+\n";
   NumEffectState state((CsaString(stateString).getInitialState()));
-  const Move m = Move(Position(7,1),GOLD,BLACK);
+  const Move m = Move(Square(7,1),GOLD,BLACK);
   const HashKey new_key = HashKey(state).newHashWithMove(m);
 
   RepetitionCounter counter;

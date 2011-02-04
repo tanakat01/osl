@@ -9,7 +9,7 @@ PathEncodingTable()
 {
   for (size_t i=0; i<MaxEncodingLength; ++i)
   {
-    for (size_t j=0; j<Position::SIZE; ++j)
+    for (size_t j=0; j<Square::SIZE; ++j)
     {
       for (int k=0; k<PTYPE_SIZE; ++k)
       {

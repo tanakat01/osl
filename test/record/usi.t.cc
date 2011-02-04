@@ -16,7 +16,7 @@ class UsiTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testParseBoardError);
   CPPUNIT_TEST(testParseError);
   CPPUNIT_TEST(testKingAbsence);
-  CPPUNIT_TEST(testShowPosition);
+  CPPUNIT_TEST(testShowSquare);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMove();
@@ -26,7 +26,7 @@ public:
   void testParseBoardError();
   void testParseError();
   void testKingAbsence();
-  void testShowPosition();
+  void testShowSquare();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(UsiTest);
@@ -37,7 +37,7 @@ using namespace osl::record;
 void UsiTest::testMove()
 {
   SimpleState state(HIRATE);
-  const Move m76fu = Move(Position(7,7), Position(7,6), PAWN, 
+  const Move m76fu = Move(Square(7,7), Square(7,6), PAWN, 
 			  PTYPE_EMPTY, false, BLACK);
   const std::string usi76fu = "7g7f";
   const std::string usi76fu2 = usi::show(m76fu);
@@ -165,7 +165,7 @@ void UsiTest::testKingAbsence()
 #endif
 }
 
-void UsiTest::testShowPosition()
+void UsiTest::testShowSquare()
 {
   {
     SimpleState state(HIRATE);

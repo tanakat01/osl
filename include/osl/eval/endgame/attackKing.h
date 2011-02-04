@@ -23,11 +23,11 @@ namespace osl
 	  Table();
 	private:
 	  void adhoc_edge_king_1(const Player player,
-				 const Position king,
-				 const Position attack);
+				 const Square king,
+				 const Square attack);
 	  void adhoc_edge_king_2(const Player player,
-				 const Position king,
-				 const Position attack);
+				 const Square king,
+				 const Square attack);
 	};
 	static const Table table;
       public:
@@ -35,7 +35,7 @@ namespace osl
 	{
 	  return valueOf(king, attacker.ptypeO(), attacker.position());
 	}
-	static int valueOf(Piece king, PtypeO ptypeo, Position position)
+	static int valueOf(Piece king, PtypeO ptypeo, Square position)
 	{
 	  assert(king.ptype() == KING);
 	  if (getOwner(ptypeo) == king.owner())

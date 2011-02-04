@@ -354,7 +354,7 @@ struct osl::search::AlphaBeta3::CallSearch
 {
   AlphaBeta3 *search;
   explicit CallSearch(AlphaBeta3 *s) : search(s) {}
-  void operator()(Position) const { search->template presearch<P>(); }
+  void operator()(Square) const { search->template presearch<P>(); }
 };
 
 template <osl::Player P>
@@ -362,7 +362,7 @@ struct osl::search::AlphaBeta3::CallQuiesce
 {
   AlphaBeta3 *search;
   explicit CallQuiesce(AlphaBeta3 *s) : search(s) {}
-  void operator()(Position) const { search->template quiesce<PlayerTraits<P>::opponent>(); }
+  void operator()(Square) const { search->template quiesce<PlayerTraits<P>::opponent>(); }
 };
 
 template <osl::Player P>
@@ -424,11 +424,11 @@ presearch()
   SearchInfo& node = tree[depth];
   assert(state.getTurn() == alt(P));
   const Player turn = alt(P);
-  if (state.hasEffectBy(turn, state.getKingPosition(alt(turn)))) {
+  if (state.hasEffectBy(turn, state.getKingSquare(alt(turn)))) {
     node.search_value = winByFoul(turn);
     return;
   }
-  node.in_check = state.hasEffectBy(alt(turn), state.getKingPosition(turn));
+  node.in_check = state.hasEffectBy(alt(turn), state.getKingSquare(turn));
   node.eval.update(state, node.moved);
 
   // heuristic extension
@@ -866,8 +866,8 @@ void osl::search::AlphaBeta3::
 quiesceRoot()
 {
   SearchInfo& node = tree[depth];
-  assert(! state.hasEffectBy(P, state.getKingPosition(alt(P))));
-  assert(node.in_check == state.hasEffectBy(alt(P), state.getKingPosition(P)));
+  assert(! state.hasEffectBy(P, state.getKingSquare(alt(P))));
+  assert(node.in_check == state.hasEffectBy(alt(P), state.getKingSquare(P)));
 
   node.search_value = evalValue();
   const int static_value = node.search_value;
@@ -959,12 +959,12 @@ quiesce()
   assert(state.getTurn() == P);
   recorder.addQuiescenceCount();
   SearchInfo& node = tree[depth];
-  if (state.hasEffectBy(P, state.getKingPosition(alt(P)))) {
+  if (state.hasEffectBy(P, state.getKingSquare(alt(P)))) {
     node.search_value = winByFoul(P);
     return;
   }
   node.eval.update(state, node.moved);
-  node.in_check = state.hasEffectBy(alt(P), state.getKingPosition(P));
+  node.in_check = state.hasEffectBy(alt(P), state.getKingSquare(P));
 
   const int static_value = evalValue();
   int best_value = static_value;
