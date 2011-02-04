@@ -4,7 +4,7 @@
 #define OSL_SENDOFFPOSITION_H
 
 #include "osl/state/numEffectState.h"
-#include "osl/container/position8.h"
+#include "osl/container/square8.h"
 namespace osl
 {
   namespace effect_util

@@ -4,7 +4,7 @@
 #define _RATINGENV_H
 
 #include "osl/container/moveStack.h"
-#include "osl/container/position8.h"
+#include "osl/container/square8.h"
 #include "osl/container/pieceMask.h"
 #include "osl/state/numEffectState.h"
 #include "osl/progress/progress16.h"

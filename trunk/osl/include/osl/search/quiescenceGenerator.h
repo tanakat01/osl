@@ -14,7 +14,7 @@
 #include "osl/move_action/store.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
-#include "osl/container/position8.h"
+#include "osl/container/square8.h"
 #include <boost/foreach.hpp>
 
 namespace osl

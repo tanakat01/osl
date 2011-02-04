@@ -1,6 +1,6 @@
-/* position.cc
+/* square.cc
  */
-#include "osl/rating/feature/position.h"
+#include "osl/rating/feature/square.h"
 #include "osl/ptypeTable.h"
 #include <sstream>
 

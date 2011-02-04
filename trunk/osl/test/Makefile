@@ -29,7 +29,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o repetitionCounter.t.o \
 	container/pieceMask.t.o container/bitXmask.t.o \
 	container/moveStack.t.o \
-	container/moveLogProbVector.t.o container/ptypeOPositionVector.t.o \
+	container/moveLogProbVector.t.o container/ptypeOSquareVector.t.o \
 	container/boardMask.t.o container/tripleInt.t.o container/quadInt.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o misc/nonBlockDelete.t.o misc/reorder.t.o \
@@ -75,7 +75,7 @@ MOVE_CLASSIFIER_OBJS = check_.t.o kingOpenMove.t.o safeMove.t.o \
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
 	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
-	effectUtil.t.o sendOffPosition.t.o neighboring8Direct.t.o \
+	effectUtil.t.o sendOffSquare.t.o neighboring8Direct.t.o \
 	virtualPin.t.o
 MOBILITY_OBJS = countMobility.t.o rookMobility.t.o bishopMobility.t.o \
 	lanceMobility.t.o mobilityTable.t.o

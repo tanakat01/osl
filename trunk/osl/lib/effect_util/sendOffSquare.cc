@@ -21,14 +21,14 @@ Table::Table()
   const PtypeO king = newPtypeO(BLACK, KING);
   for (int i=0; i<8; ++i)
   {
-    const Offset king_position = normal[i];
+    const Offset king_square = normal[i];
     for (int j=0; j<8; ++j)
     {
       const Offset target = normal[j];
       if (i==j)
 	continue;
-      const int dx = king_position.dx() - target.dx();
-      const int dy = king_position.dy() - target.dy();
+      const int dx = king_square.dx() - target.dx();
+      const int dy = king_square.dy() - target.dy();
       const EffectContent effect
 	= Ptype_Table.getEffect(king, Offset32(dx, dy));
       if (! effect.hasEffect())
@@ -60,19 +60,19 @@ osl::effect_util::SendOffSquare::SendOff8
 __attribute__ ((used))
 #endif
   osl::effect_util::
-SendOffSquare::find(const NumEffectState& state, Square king_position,
+SendOffSquare::find(const NumEffectState& state, Square king_square,
 		      Square8& out)
 {
   assert(out.empty());
   int flags=0;
   for (int i=0; i<8; ++i)
   {
-    testSquare<Attack>(state, king_position+table.normal[i], i, flags);
+    testSquare<Attack>(state, king_square+table.normal[i], i, flags);
   }
   SendOff8 data = 0;
   BOOST_FOREACH(int i, table.reverse_all[flags])
   {
-    const Square candidate = king_position + table.normal[i];
+    const Square candidate = king_square + table.normal[i];
     if (! state.getPieceAt(candidate).isEdge()
 	&& state.countEffect(alt(Attack), candidate) == 1) {
       out.push_back(candidate);
@@ -83,27 +83,27 @@ SendOffSquare::find(const NumEffectState& state, Square king_position,
 }
 
 void osl::effect_util::
-SendOffSquare::unpack(SendOff8 flags8, Square king_position,
+SendOffSquare::unpack(SendOff8 flags8, Square king_square,
 			Square8& out)
 {
   assert(out.empty());
   unsigned int flags = flags8;
   while (flags) {
     const int i = misc::BitOp::takeOneBit(flags);
-    const Square candidate = king_position + table.normal[i];
+    const Square candidate = king_square + table.normal[i];
     out.push_back(candidate);
   }
 }
 
 osl::effect_util::SendOffSquare::SendOff8 osl::effect_util::
 SendOffSquare::find(Player attack, const NumEffectState& state, 
-		      Square king_position,
+		      Square king_square,
 		      Square8& out)
 {
   if (attack == BLACK)
-    return find<BLACK>(state, king_position, out);
+    return find<BLACK>(state, king_square, out);
   else
-    return find<WHITE>(state, king_position, out);
+    return find<WHITE>(state, king_square, out);
 }
 
 /* ------------------------------------------------------------------------- */

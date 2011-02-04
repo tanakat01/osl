@@ -1,6 +1,6 @@
 /* position8.cc
  */
-#include "osl/container/position8.h"
+#include "osl/container/square8.h"
 
 #ifndef MINIMAL
 std::ostream& osl::container::operator<<(std::ostream& os, const Square8& v)
