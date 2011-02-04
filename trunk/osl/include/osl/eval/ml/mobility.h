@@ -29,11 +29,11 @@ namespace osl
 	template<int Sign>
 	static void adjust(const NumEffectState&, bool promoted,
 			   int vertical, int horizontal,
-			   Position pos, 
+			   Square pos, 
 			   MultiInt& value);
 	static void eval(const NumEffectState&, MultiInt& out);
       private:
-	static int indexX(Position rook, bool promoted,
+	static int indexX(Square rook, bool promoted,
 			  int count, bool vertical)
 	{
 	  const int x = (rook.x() > 5 ?
@@ -42,7 +42,7 @@ namespace osl
 			      2 * ((vertical ? 1 : 0) + 2 * count));
 	}
 	template <int Sign>
-	static int indexY(Position rook, bool promoted,
+	static int indexY(Square rook, bool promoted,
 			  int count, bool vertical)
 	{
 	  const int y = (Sign > 0 ? rook.y() : 10 - rook.y());
@@ -50,10 +50,10 @@ namespace osl
 			      2 * ((vertical ? 1 : 0) + 2 * count));
 	}
 	template <int Sign>
-	static int indexXKingX(Position rook, Position king, int count, bool vertical)
+	static int indexXKingX(Square rook, Square king, int count, bool vertical)
 	{
-	  const Position r = (Sign > 0) ? rook : rook.rotate180();
-	  const Position k = (Sign > 0) ? king : king.rotate180();
+	  const Square r = (Sign > 0) ? rook : rook.rotate180();
+	  const Square k = (Sign > 0) ? king : king.rotate180();
 	  const bool flip = r.x() > 5;
 	  const int x = (flip ? 10 - r.x() : r.x());
 	  const int king_x = (flip ? 10 - k.x() : k.x());

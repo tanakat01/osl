@@ -91,7 +91,7 @@ struct osl::checkmate::DualDfpn::OraclePool
   }
 
   template <Direction DIR>
-  static void addKey(HashKey& key, const SimpleState& state, Position target)
+  static void addKey(HashKey& key, const SimpleState& state, Square target)
   {
     const Offset offset = DirectionTraits<DIR>::blackOffset();
     target += offset;	// 8 近傍全て試すなら手番による符合変換は不要
@@ -99,7 +99,7 @@ struct osl::checkmate::DualDfpn::OraclePool
     hash::Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }
   template <Direction DIR, Direction DIR2>
-  static void addKey(HashKey& key, const SimpleState& state, Position target)
+  static void addKey(HashKey& key, const SimpleState& state, Square target)
   {
     const Offset offset = DirectionTraits<DIR>::blackOffset()
       + DirectionTraits<DIR2>::blackOffset();
@@ -109,8 +109,8 @@ struct osl::checkmate::DualDfpn::OraclePool
   }
   const HashKey makeKey(const SimpleState& state) const
   {
-    const Position target_king=state.getKingPosition(defender);
-    const Position center = Centering3x3::adjustCenter(target_king);
+    const Square target_king=state.getKingSquare(defender);
+    const Square center = Centering3x3::adjustCenter(target_king);
     HashKey key;
     hash::Hash_Gen_Table.addHashKey(key, center, 
 				    state.getPieceOnBoard(center).ptypeO());
@@ -124,8 +124,8 @@ struct osl::checkmate::DualDfpn::OraclePool
   const std::pair<HashKey,HashKey> makeLargeKey(const SimpleState& state) const
   {
     HashKey key_small = makeKey(state), key_large;
-    const Position target_king=state.getKingPosition(defender);
-    const Position center = Centering5x3::adjustCenter(target_king);
+    const Square target_king=state.getKingSquare(defender);
+    const Square center = Centering5x3::adjustCenter(target_king);
     hash::Hash_Gen_Table.addHashKey(key_large, center, 
 				    state.getPieceOnBoard(center).ptypeO());
     addKey<UL>(key_large, state, center); addKey<U> (key_large, state, center);

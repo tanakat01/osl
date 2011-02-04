@@ -233,7 +233,7 @@ void OracleProverTest::testCheckLong()
 void OracleProverTest::testAdjustMove()
 {
   const Move m1 = 
-    Move(Position(8,9),Position(7,9),KING,PTYPE_EMPTY,false,BLACK);
+    Move(Square(8,9),Square(7,9),KING,PTYPE_EMPTY,false,BLACK);
   Move m2 = m1.newCapture(PAWN);
   CPPUNIT_ASSERT(m1 != m2);
   CPPUNIT_ASSERT_EQUAL(m1.from(), m2.from());

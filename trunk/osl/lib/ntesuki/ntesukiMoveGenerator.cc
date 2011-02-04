@@ -45,7 +45,7 @@ namespace osl
     bool
     hasEffectByBigPieces (const NumEffectState& state,
 			  const Player player,
-			  const Position pos)
+			  const Square pos)
     {
 #if OSL_WORDSIZE == 64
       const PieceMask bigPieceMask (container::PieceMaskBase(
@@ -148,8 +148,8 @@ namespace osl
       ntesuki_assert(record->turn() == T);
       const Player O = PlayerTraits<T>::opponent;
 
-      const Position targetKing
-	= state.getKingPosition<O>();
+      const Square targetKing
+	= state.getKingSquare<O>();
       if (state.inCheck(T))
       {
 	/* 自玉に王手がかかっている場合は，全合法手を生成 */
@@ -178,7 +178,7 @@ namespace osl
 	{
 	  /* 大駒のただ捨ては遅らせる */
 	  const Move m = move_it->getMove();
-	  const Position to = m.to();
+	  const Square to = m.to();
 	  const Piece atTo = state.getPieceOnBoard(to);
 	  if (m.isDrop() &&
 	      isMajor(m.ptype()) &&
@@ -235,7 +235,7 @@ namespace osl
 	  for (int y = 1; y <=9; ++y)
 	  {
 	    bool close_to_target = false;
-	    const Position pos(x,y);
+	    const Square pos(x,y);
 	    if (NtesukiRecord::use_9rzone == true)
 	    {
 	      for (int dx = -1; dx <=1; dx++)
@@ -248,7 +248,7 @@ namespace osl
 		  {
 		    ntesuki_assert(xx >= 1 && xx <= 9);
 		    ntesuki_assert(yy >= 1 && yy <= 9);
-		    const Position pos2(xx,yy);
+		    const Square pos2(xx,yy);
 		    close_to_target |= rzone_cur.test(pos2);
 		  }
 		}
@@ -306,20 +306,20 @@ namespace osl
     setOrder(const NumEffectState& state,
 	     NtesukiMoveList& moves)
     {
-      const Position opKingPosition =
-	state.getKingPosition (alt(state.getTurn ()));
+      const Square opKingSquare =
+	state.getKingSquare (alt(state.getTurn ()));
 
       for (NtesukiMoveList::iterator move_it = moves.begin();
 	   move_it != moves.end(); move_it++)
       {
-	if (!opKingPosition.isOnBoard())
+	if (!opKingSquare.isOnBoard())
 	{
 	  move_it->setOrder(3);
 	  continue;
 	}
 	const Move m = move_it->getMove();
-	const Position from = m.from();
-	const Position to = m.to();
+	const Square from = m.from();
+	const Square to = m.to();
 	const Piece atTo = state.getPieceOnBoard (to);
 
 	/* order == 0 : 王手 */
@@ -329,7 +329,7 @@ namespace osl
 	}
 	/* order == 1 : 王の近傍への利き, 大駒の道, 小駒以外を取る */
 	else if (Neighboring8Effect::hasEffect(state, m.ptypeO(), to,
-					       opKingPosition))
+					       opKingSquare))
 	{
 	  move_it->setOrder(1);
 	}
@@ -345,7 +345,7 @@ namespace osl
 	}
 	/* order == 2 : 王の25近傍，小駒を取る */
 	else if (Neighboring25Direct::hasEffect(state, m.ptypeO(), to,
-						opKingPosition))
+						opKingSquare))
 	{
 	  move_it->setOrder(2);
 	}

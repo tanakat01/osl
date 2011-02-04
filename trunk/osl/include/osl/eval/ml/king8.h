@@ -82,11 +82,11 @@ namespace osl
 	  return dir * 4 + state;
 	}
       };
-      class King8EffectEmptyPositionBoth;
+      class King8EffectEmptySquareBoth;
       template <bool Opening>
-      class King8EffectEmptyPosition : public King8EffectBase
+      class King8EffectEmptySquare : public King8EffectBase
       {
-	friend class King8EffectEmptyPositionBoth;
+	friend class King8EffectEmptySquareBoth;
 	static table_t table;
       public:
 	static void setUp(const Weights &weights);
@@ -95,28 +95,28 @@ namespace osl
 						  const CArray<int,2>& last_value);
       };
 
-      struct King8EffectEmptyPositionBoth : public King8EffectBase
+      struct King8EffectEmptySquareBoth : public King8EffectBase
       {
 	static std::pair<CArray<int,2>, CArray<int,2> >
 	evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
 		       const CArray<int,2>& last_value_opening,
 		       const CArray<int,2>& last_value_ending);
       };
-      struct King8EffectEmptyPositionOpening
-	: public King8EffectEmptyPosition<true>
+      struct King8EffectEmptySquareOpening
+	: public King8EffectEmptySquare<true>
       {
       };
-      struct King8EffectEmptyPositionEnding
-	: public King8EffectEmptyPosition<false>
+      struct King8EffectEmptySquareEnding
+	: public King8EffectEmptySquare<false>
       {
       };
 
-      class King8EffectDefensePositionBoth;
+      class King8EffectDefenseSquareBoth;
       template <bool Opening>
-      class King8EffectDefensePosition
+      class King8EffectDefenseSquare
 	: public King8EffectBase
       {
-	friend class King8EffectDefensePositionBoth;
+	friend class King8EffectDefenseSquareBoth;
 	static CArray<int, 32> table;
       public:
 	static void setUp(const Weights &weights);
@@ -124,7 +124,7 @@ namespace osl
 	static const CArray<int,2> evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
 						  const CArray<int,2>& last_value);
       };
-      struct King8EffectDefensePositionBoth : public King8EffectBase
+      struct King8EffectDefenseSquareBoth : public King8EffectBase
       {
 	static std::pair<CArray<int,2>, CArray<int,2> >
 	evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
@@ -132,12 +132,12 @@ namespace osl
 		       const CArray<int,2>& last_value_ending);
       };
 
-      struct King8EffectDefensePositionOpening
-	: public King8EffectDefensePosition<true>
+      struct King8EffectDefenseSquareOpening
+	: public King8EffectDefenseSquare<true>
       {
       };
-      struct King8EffectDefensePositionEnding
-	: public King8EffectDefensePosition<false>
+      struct King8EffectDefenseSquareEnding
+	: public King8EffectDefenseSquare<false>
       {
       };
 
@@ -184,7 +184,7 @@ namespace osl
 	static const MultiIntPair eval(const NumEffectState &state,
 					const table_t& table);
 	template <osl::Player P>
-	static int index(Position king, int diff);
+	static int index(Square king, int diff);
 	template <osl::Player P>
 	static bool isBlocked(const NumEffectState &state,
 			      int diff);
@@ -222,7 +222,7 @@ namespace osl
 	evalWithUpdateBang(const NumEffectState &state, Move laste_move,
 			   MultiIntPair &last_values_and_out);
 	template <osl::Player P>
-	static int index(Position king, int diff);
+	static int index(Square king, int diff);
       private:
 	template <int Sign>
 	static void adjust(int index, int index_y, MultiInt &out);
@@ -258,13 +258,13 @@ namespace osl
 	static MultiIntPair eval(const NumEffectState &state);
       private:
 	static CArray<MultiInt, ONE_DIM> table;
-	static int index(const Position king)
+	static int index(const Square king)
 	{
 	  const int x = king.x();
 	  return (x > 5 ? 9 - x : x - 1);;
 	}
 	template <Player P>
-	static int indexY(const Position king)
+	static int indexY(const Square king)
 	{
 	  const int x = king.x();
 	  const int y = (P == BLACK ? king.y() : 10 - king.y());
@@ -302,7 +302,7 @@ namespace osl
 	    result -= y_table[index_y];
 	}
 	template <Player P>
-	static int index(const Position king, bool is_l,
+	static int index(const Square king, bool is_l,
 		  bool u_blocked, bool opp_u_blocked, bool opp_blocked)
 	{
 	  int x = king.x();
@@ -321,7 +321,7 @@ namespace osl
 	  return x - 1 + 5 * ((is_l ? 1 : 0) + 2 * ((u_blocked ? 1 : 0) + 2 * ((opp_u_blocked ? 1  : 0) +2 * (opp_blocked ? 1 : 0))));
 	}
 	template <Player P>
-	static int indexY(const Position king, bool is_l,
+	static int indexY(const Square king, bool is_l,
 			  bool u_blocked, bool opp_u_blocked,
 			  bool opp_blocked)
 	{
@@ -358,7 +358,7 @@ namespace osl
 	enum { DIM = 4 };
 	static void setUp(const Weights &weights,int stage);
 	static MultiInt eval(const osl::state::NumEffectState &state);
-	static int index(Position king, Position target);
+	static int index(Square king, Square target);
 	template <osl::Player Defense>
 	static MultiInt evalOne(const NumEffectState &state);
       private:

@@ -95,7 +95,7 @@ namespace osl
 	    (rook.owner() == BLACK ? rook.position().y() : 10 - rook.position().y());
 	  return (rook_y - 1) * 10 + pawn_y + (rook.isPromoted() ? 90 : 0);
 	}
-	static int indexY(const Position king,
+	static int indexY(const Square king,
 			  const Piece rook, int pawn_y)
 	{
 	  const int x_diff = std::abs(rook.position().x() - king.x());
@@ -163,13 +163,13 @@ namespace osl
       protected:
 	template<Player P>
 	static MultiInt evalOne(const NumEffectState& state,
-				 Position rook,
-				 Position myKing,
-				 Position opKing,
-				 Position up,
-				 Position dp,
-				 Position rp,
-				 Position lp,
+				 Square rook,
+				 Square myKing,
+				 Square opKing,
+				 Square up,
+				 Square dp,
+				 Square rp,
+				 Square lp,
 				 bool isP);
 	/**
 	 * (abs_x_diff, y_diff) - 玉を原点とした時の空マスの相対位置
@@ -204,7 +204,7 @@ namespace osl
 	 *          (BLACK,PTYPE_EDGE)もあり得る
 	 * isP - 竜の場合
 	 */
-	static int index1(Position king,Position from,PtypeO ptypeO,bool isP)
+	static int index1(Square king,Square from,PtypeO ptypeO,bool isP)
 	{
 	  int y_diff=from.y()-king.y();
 	  int x_diff=from.x()-king.x();
@@ -233,7 +233,7 @@ namespace osl
 	 * from - 飛車(竜)の位置
 	 * isP - 竜の場合
 	 */
-        static int index2(Position king,Position from,bool isP)
+        static int index2(Square king,Square from,bool isP)
 	{
 	  int y_diff=from.y()-king.y();
 	  int x_diff=from.x()-king.x();
@@ -314,13 +314,13 @@ namespace osl
       protected:
 	template<Player P>
 	static MultiInt evalOne(const NumEffectState& state,
-				 Position bishop,
-				 Position myKing,
-				 Position opKing,
-				 Position ulp,
-				 Position urp,
-				 Position dlp,
-				 Position drp,
+				 Square bishop,
+				 Square myKing,
+				 Square opKing,
+				 Square ulp,
+				 Square urp,
+				 Square dlp,
+				 Square drp,
 				 bool isP);
 	static int index(int x_diff, int y_diff, bool ur, bool promoted)
 	{
@@ -344,7 +344,7 @@ namespace osl
 	 *          (BLACK,PTYPE_EDGE)もあり得る
 	 * isP - 馬の場合
 	 */
-	static int index1(Position king,Position from,PtypeO ptypeO,bool isP)
+	static int index1(Square king,Square from,PtypeO ptypeO,bool isP)
 	{
 	  int y_diff=from.y()-king.y();
 	  int x_diff=from.x()-king.x();
@@ -373,7 +373,7 @@ namespace osl
 	 * from - 角(馬)の位置
 	 * isP - 馬の場合
 	 */
-        static int index2(Position king,Position from,bool isP)
+        static int index2(Square king,Square from,bool isP)
 	{
 	  int y_diff=from.y()-king.y();
 	  int x_diff=from.x()-king.x();
@@ -487,7 +487,7 @@ namespace osl
       private:
 	static CArray<MultiInt, 374544> table;
 	template <Player King>
-	static int index(const Position king, const Piece rook, const Piece bishop)
+	static int index(const Square king, const Piece rook, const Piece bishop)
 	{
 	  const int rook_x = std::abs(king.x() - rook.position().x());
 	  const int bishop_x = std::abs(king.x() - bishop.position().x());
@@ -506,7 +506,7 @@ namespace osl
 	static MultiInt eval(const NumEffectState &state);
       private:
 	static void countBetween(const NumEffectState &state,
-				 Position king, Piece bishop,
+				 Square king, Piece bishop,
 				 int &self_count, int &opp_count,
 				 int &total_count);
 	static CArray<MultiInt, 9> self_table;

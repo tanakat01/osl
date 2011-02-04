@@ -21,17 +21,17 @@ namespace osl
        */
       template <Player P,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
       inline void 
-      generateLong(NumEffectState const& state,Piece p,const Piece *ptr,Position from,Action& action,Int2Type<true>,Move moveBase,Ptype ptype)
+      generateLong(NumEffectState const& state,Piece p,const Piece *ptr,Square from,Action& action,Int2Type<true>,Move moveBase,Ptype ptype)
       {
 	int num=p.number();
 	const Direction shortDir=longToShort(Dir);
-	Position limit=state.getMobility((P==BLACK ? shortDir : inverse(shortDir)),num);
+	Square limit=state.getMobility((P==BLACK ? shortDir : inverse(shortDir)),num);
 	const Piece *limitPtr=state.getPiecePtr(limit);
 	assert(ptype!=LANCE);
 	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	assert(!offset.zero());
 	ptr+=offset.intValue();
-	Position to=from+offset;
+	Square to=from+offset;
 	Move m=moveBase.newAddTo(offset);
 	if(CanP==CheckPromoteType || CanP==CanPromoteType){
 	  if(CanP==CheckPromoteType){
@@ -80,13 +80,13 @@ namespace osl
       }
       template <Player P,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
       inline void 
-      generateLong(NumEffectState const&,Piece,const Piece *, Position,Action&,Int2Type<false>,Move,Ptype)
+      generateLong(NumEffectState const&,Piece,const Piece *, Square,Action&,Int2Type<false>,Move,Ptype)
       {
       }
 
       template <Player P,Ptype T,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
       inline void
-      generateLong(NumEffectState const& state,Piece p,const Piece *ptr, Position pos,Action& action,Move moveBase,Ptype ptype)
+      generateLong(NumEffectState const& state,Piece p,const Piece *ptr, Square pos,Action& action,Move moveBase,Ptype ptype)
       {
 	generateLong<P,Action,
 	  (CanP != CheckPromoteType ? CanP : (DirectionTraits<Dir>::canPromoteTo ? CheckPromoteType : NoPromoteType)),
@@ -101,11 +101,11 @@ namespace osl
        */
       template <Player P,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
       void 
-      generateShort(const Piece *ptr,Position from,Action& action,Int2Type<true>,Move moveBase,Ptype ptype)
+      generateShort(const Piece *ptr,Square from,Action& action,Int2Type<true>,Move moveBase,Ptype ptype)
       {
 	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	Piece p1=ptr[offset.intValue()];	
-	Position to=from+offset;
+	Square to=from+offset;
 	Move m=moveBase.newAddTo(offset).newAddCapture(p1);
 	if ((notPromoteCapture ? p1.isEmpty() : p1.canMoveOn<P>())){
 	  if (!notPromoteCapture && (CanP==CanPromoteType || CanP==MustPromoteType))
@@ -117,13 +117,13 @@ namespace osl
 
       template <Player P,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
     void 
-      generateShort(const Piece */*ptr*/,Position /*from*/,Action& /*action*/,Int2Type<false>,Move /*moveBase*/,Ptype /*ptype*/)
+      generateShort(const Piece */*ptr*/,Square /*from*/,Action& /*action*/,Int2Type<false>,Move /*moveBase*/,Ptype /*ptype*/)
     {
     }
 
       template <Player P,Ptype T,class Action,PromoteType CanP,Direction Dir,bool notPromoteCapture>
     void 
-      generateShort(const Piece *ptr,Position from,Action& action,Move moveBase,Ptype /*ptype*/)
+      generateShort(const Piece *ptr,Square from,Action& action,Move moveBase,Ptype /*ptype*/)
     {
       generateShort<P,Action,
 	(CanP != CheckPromoteType ? CanP : (DirectionTraits<Dir>::canPromoteTo ? CanPromoteType : NoPromoteType)),
@@ -134,7 +134,7 @@ namespace osl
 
       template <Player P,Ptype T,class Action,PromoteType CanP,bool useDirMask,bool notPromoteCapture>
     inline void
-    generatePtypePromote(const NumEffectState& state,Piece p, Action& action,Position from,int dirMask)
+    generatePtypePromote(const NumEffectState& state,Piece p, Action& action,Square from,int dirMask)
     {
       const Ptype ptype=(T==GOLD ? p.ptype() : T);
       Move moveBase=Move(from,from,ptype,(Ptype)0,false,P);
@@ -169,12 +169,12 @@ namespace osl
       
       template <Player P,Direction Dir,class Action,bool notPromoteCapture>
   inline void
-  generateKingDir(const Piece *ptr, Position from,Action& action,unsigned int liberty,Move const& moveBase)
+  generateKingDir(const Piece *ptr, Square from,Action& action,unsigned int liberty,Move const& moveBase)
   {
     if((liberty&(1<<Dir))!=0){
       const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
       Move m=moveBase.newAddTo(offset);
-      Position to=from+offset;
+      Square to=from+offset;
       Piece p1=ptr[offset.intValue()];
       assert(p1.canMoveOn<P>());
       if(notPromoteCapture && !p1.isEmpty()) return;
@@ -185,7 +185,7 @@ namespace osl
 
       template <Player P,class Action,bool useDirMask,bool notPromoteCapture>
   inline void
-  generateKing(const NumEffectState& state, Action& action,Position pos,int dirMask)
+  generateKing(const NumEffectState& state, Action& action,Square pos,int dirMask)
   {
     King8Info king8info(state.Iking8Info(P));
     unsigned int liberty=king8info.liberty();
@@ -211,12 +211,12 @@ namespace osl
 
       template <Player P,class Action,bool useDirMask,bool notPromoteCapture>
   inline void
-  generateLance(const NumEffectState& state, Piece p,Action& action,Position from,int dirMask)
+  generateLance(const NumEffectState& state, Piece p,Action& action,Square from,int dirMask)
   {
     if(!useDirMask || (dirMask&(1<<U))==0){
       const Offset offset=DirectionPlayerTraits<U,P>::offset();
-      Position limit=state.getMobility((P==BLACK ? U : D),p.number());
-      Position to=limit;
+      Square limit=state.getMobility((P==BLACK ? U : D),p.number());
+      Square to=limit;
       Piece p1=state.getPieceAt(to);
       int limity=(P==BLACK ? to.y() : 10-to.y());
       int fromy=(P==BLACK ? from.y() : 10-from.y());
@@ -288,13 +288,13 @@ namespace osl
 
       template <Player P,class Action,bool useDirMask,bool notPromoteCapture>
   inline void
-  generatePawn(const NumEffectState& state, Piece p,Action& action,Position from,int dirMask)
+  generatePawn(const NumEffectState& state, Piece p,Action& action,Square from,int dirMask)
   {
     assert(from == p.position());
     if(!useDirMask || (dirMask&(1<<U))==0){
       if(notPromoteCapture && (P==BLACK ? from.yLe<4>() : from.yGe<6>())) return;
       const Offset offset=DirectionPlayerTraits<U,P>::offset();
-      Position to=from+offset;
+      Square to=from+offset;
       Piece p1=state.getPieceAt(to);
       if(notPromoteCapture){
 	if(p1.isEmpty())
@@ -325,7 +325,7 @@ namespace osl
     using piece_on_board::generateKing;
     using piece_on_board::generateLance;
     using piece_on_board::generatePawn;
-    const Position from=p.position();
+    const Square from=p.position();
     if(T==KING){
       generateKing<P,Action,useDirMask,notPromoteCapture>(state,action,from,dirMask);
     }

@@ -47,11 +47,11 @@ RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc csa-to-kisen.cc kisen-to-csa.cc \
 	      count-win-loss.cc win-rate-openingbook-weight-level.cc \
               all-states2.cc find-states.cc check-ki2.cc \
-	      kakinoki-to-csa.cc csa-to-kifu.cc kifu-to-myshogi.cc
+	      kakinoki-to-csa.cc csa-to-kifu.cc kifu-to-myshogi.cc showRecord.cc
 MISC_SRCS = showCores.cc showMemory.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
-	showRecord.cc show_repetition.cc show-effect.cc \
+	show_repetition.cc show-effect.cc \
 	progress/show-state.cc \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \

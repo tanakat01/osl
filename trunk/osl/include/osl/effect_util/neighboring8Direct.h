@@ -30,8 +30,8 @@ namespace osl
       public:
 	Table();
 	bool hasEffect(const NumEffectState& state,
-		       PtypeO ptypeo, Position from, 
-		       Position target) const
+		       PtypeO ptypeo, Square from, 
+		       Square target) const
 	{
 	  const Offset32 offset32 = Offset32(target, from);
 	  const Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
@@ -40,7 +40,7 @@ namespace osl
 	  if (e.nearest.zero())
 	    return false;
 	  assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
-	  const Position nearest = from+e.nearest;
+	  const Square nearest = from+e.nearest;
 	  if (nearest.isEdge())
 	  {
 	    return false;
@@ -48,8 +48,8 @@ namespace osl
 	  return state.isEmptyBetween(from, nearest, false);
 	}
 	bool hasEffectOrAdditional(const NumEffectState& state,
-				   PtypeO ptypeo, Position from, 
-				   Position target) const
+				   PtypeO ptypeo, Square from, 
+				   Square target) const
 	{
 	  const Offset32 offset32 = Offset32(target, from);
 	  const Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
@@ -58,14 +58,14 @@ namespace osl
 	  if (e.nearest.zero())
 	    return false;
 	  assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
-	  const Position nearest = from+e.nearest;
+	  const Square nearest = from+e.nearest;
 	  if (nearest.isEdge())
 	  {
 	    return false;
 	  }
 	  Offset offset=Board_Table.getShortOffset(Offset32(nearest,from));
 	  assert(! offset.zero());
-	  Position pos=from+offset;
+	  Square pos=from+offset;
 	  Piece p = state.getPieceAt(pos);
 	  for (; p.isEmpty(); pos+=offset, p=state.getPieceAt(pos)) {
 	    if (pos==nearest)
@@ -75,27 +75,27 @@ namespace osl
 	  if (pos == nearest || state.hasEffectByPiece(p, nearest))
 	    return true;
 	  const Player attack = getOwner(ptypeo);
-	  if (target != state.getKingPosition(alt(attack)))
+	  if (target != state.getKingSquare(alt(attack)))
 	    return false;
 	  // new pin?
 	  const Direction dir = longToShort(Board_Table.getLongDirection(attack,Offset32(nearest, from)));
 	  return pos == state.kingMobilityOfPlayer(alt(attack), dir);
 	}
-	Position findNearest(const NumEffectState& state,
-			     PtypeO ptypeo, Position from, 
-			     Position target) const
+	Square findNearest(const NumEffectState& state,
+			     PtypeO ptypeo, Square from, 
+			     Square target) const
 	{
 	  const Offset32 offset32 = Offset32(target, from);
 	  const Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
 	  if (e.has_unblockable_effect)
 	    return from;
 	  if (e.nearest.zero())
-	    return Position::STAND();
+	    return Square::STAND();
 	  assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
-	  const Position nearest = from+e.nearest;
+	  const Square nearest = from+e.nearest;
 	  if (!nearest.isEdge() && state.isEmptyBetween(from, nearest, false))
 	    return nearest;
-	  return Position::STAND();
+	  return Square::STAND();
 	}
       };
       static const Table table;
@@ -104,8 +104,8 @@ namespace osl
        * ptypeo の駒がfromからtargetの8近傍に直接の利きを持つか
        */
       static bool hasEffect(const NumEffectState& state,
-			    PtypeO ptypeo, Position from, 
-			    Position target)
+			    PtypeO ptypeo, Square from, 
+			    Square target)
       {
 	return table.hasEffect(state, ptypeo, from, target);
       }
@@ -114,25 +114,25 @@ namespace osl
        * そのような駒への追加/影利きになっている
        */
       static bool hasEffectOrAdditional(const NumEffectState& state,
-					PtypeO ptypeo, Position from, 
-					Position target)
+					PtypeO ptypeo, Square from, 
+					Square target)
       {
 	return table.hasEffectOrAdditional(state, ptypeo, from, target);
       }
-      static Position findNearest(const NumEffectState& state,
-				  PtypeO ptypeo, Position from, 
-				  Position target)
+      static Square findNearest(const NumEffectState& state,
+				  PtypeO ptypeo, Square from, 
+				  Square target)
       {
 	return table.findNearest(state, ptypeo, from, target);
       }
     private:
       static bool hasEffectFromTo(const NumEffectState& state,
-				  PtypeO ptypeo, Position from, 
-				  Position target, Direction d);
+				  PtypeO ptypeo, Square from, 
+				  Square target, Direction d);
     public:
       static bool hasEffectNaive(const NumEffectState& state,
-				 PtypeO ptypeo, Position from, 
-				 Position target);
+				 PtypeO ptypeo, Square from, 
+				 Square target);
     };
 
   } // namespace effect_util

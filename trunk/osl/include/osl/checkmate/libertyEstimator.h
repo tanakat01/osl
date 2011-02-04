@@ -19,7 +19,7 @@ namespace osl
 			  unsigned int& disproof_number)
       {
 	const Player defender = alt(attacker);
-	const Position king_position = state.getKingPosition(defender);
+	const Square king_position = state.getKingSquare(defender);
 	proof_number = Proof_Number_Table.countLiberty
 	  (state, info.libertyCount(), move, king_position, info);
 	disproof_number = 1;
@@ -69,8 +69,8 @@ attackH(Player attacker, const State& state, King8Info info, Move move,
   if (state.hasMultipleEffectBy(defender, move.to()))
     ++proof_number;
 
-  const Position from=move.from();
-  const Position to=move.to();
+  const Square from=move.from();
+  const Square to=move.to();
   const int attack_support = state.countEffect(attacker,to);
   const int defense_support = state.countEffect(defender,to);
   if ((attack_support + (from.isPieceStand() ? 1 : 0)) > defense_support)
@@ -118,7 +118,7 @@ defenseH(Player attacker, const State& state, Move move,
     disproof_number=1;
     return;
   }
-  const Position to = move.to();
+  const Square to = move.to();
   if ((state.countEffect(attacker,to) + (move.isDrop() ? 1 : 0))
       <= state.countEffect(alt(attacker),to))
   {

@@ -240,7 +240,7 @@ namespace osl
 	  : Updator(h, s), function(f)
 	{
 	}
-	void operator()(Position to)
+	void operator()(Square to)
 	{
 	  update();
 	  function(to);
@@ -430,7 +430,7 @@ namespace osl
 	const Move last_move = lastMove();
 	if (! last_move.isNormal())
 	  return false;
-	const Position king = state().getKingPosition(state().getTurn());
+	const Square king = state().getKingSquare(state().getTurn());
 	if (curDepth() == 1)
 	  return FirstMoveThreatmate::isMember(last_move, king);
 	return Neighboring8Direct::hasEffect

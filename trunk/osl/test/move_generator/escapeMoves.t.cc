@@ -79,28 +79,28 @@ void EscapeMovesTest::testBug()
 			 "P-00FU00FU00KE00GI00GI00KI\n"
 			 "+\n").getInitialState());
   test_state_t eState(state);
-  const Position kingPosition = Position(8,6);
+  const Square kingSquare = Square(8,6);
   {
-    effect::Liberty8<BLACK> liberty(eState, kingPosition);
+    effect::Liberty8<BLACK> liberty(eState, kingSquare);
     CPPUNIT_ASSERT_EQUAL(2, liberty.count());
   }
   {
-    effect::Liberty8<BLACK> liberty(state, kingPosition);
+    effect::Liberty8<BLACK> liberty(state, kingSquare);
     CPPUNIT_ASSERT_EQUAL(2, liberty.count());
   }
   
   MoveVector moves;
   {
     Store store(moves);
-    Escape<Store>::generateCaptureKing<BLACK>(eState,state.getPieceAt(kingPosition),
-			  Position(7,5), store);
+    Escape<Store>::generateCaptureKing<BLACK>(eState,state.getPieceAt(kingSquare),
+			  Square(7,5), store);
   }
   assertSafe(eState, moves);
   moves.clear();
   {
     Store store(moves);
     Escape<Store>::
-      generateEscape<BLACK,KING>(eState,state.getPieceAt(kingPosition),store);
+      generateEscape<BLACK,KING>(eState,state.getPieceAt(kingSquare),store);
   }
   assertSafe(eState, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
@@ -162,7 +162,7 @@ static void testValid(NumEffectState& state){
     {
       Store store(moves);
       Escape<Store >::
-	generateMoves<WHITE,false>(eState,eState.getPieceAt(Position(7,3)),eState.getPieceAt(Position(7,4)),store);
+	generateMoves<WHITE,false>(eState,eState.getPieceAt(Square(7,3)),eState.getPieceAt(Square(7,4)),store);
     }
     {
       size_t origSize=moves.size();
@@ -170,7 +170,7 @@ static void testValid(NumEffectState& state){
       CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
     }
     
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(7,4),PAWN,ROOK,false,WHITE)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(7,3),Square(7,4),PAWN,ROOK,false,WHITE)));
   }
   {
     NumEffectState state1=CsaString(
@@ -197,12 +197,12 @@ static void testValid(NumEffectState& state){
     {
       Store store(moves);
       Escape<Store >::
-	generateMoves<WHITE,false>(eState,eState.getPieceAt(Position(4,1)),eState.getPieceAt(Position(5,2)),store);
+	generateMoves<WHITE,false>(eState,eState.getPieceAt(Square(4,1)),eState.getPieceAt(Square(5,2)),store);
     }
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),Position(5,2),KING,SILVER,false,WHITE)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),Position(3,1),KING,PTYPE_EMPTY,false,WHITE)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,1),Square(5,2),KING,SILVER,false,WHITE)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,1),Square(3,1),KING,PTYPE_EMPTY,false,WHITE)));
     // 開き王手になっている
-    CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,1),Position(5,2),PAWN,SILVER,false,WHITE)));
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(5,1),Square(5,2),PAWN,SILVER,false,WHITE)));
   }
 
   test_state_t eState(state);
@@ -210,7 +210,7 @@ static void testValid(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<BLACK,false>(eState,eState.getPieceAt(Position(8,9)),eState.getPieceAt(Position(8,3)),store);
+      generateMoves<BLACK,false>(eState,eState.getPieceAt(Square(8,9)),eState.getPieceAt(Square(8,3)),store);
   }
     {
       size_t origSize=moves.size();
@@ -235,8 +235,8 @@ static void testCapture(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<BLACK,false>(eState,eState.getPieceAt(Position(8,9)),
-		    eState.getPieceAt(Position(8,3)),store);
+      generateMoves<BLACK,false>(eState,eState.getPieceAt(Square(8,9)),
+		    eState.getPieceAt(Square(8,3)),store);
   }
     {
       size_t origSize=moves.size();
@@ -244,9 +244,9 @@ static void testCapture(NumEffectState& state){
       CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
     }
   
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(9,5),Position(8,3),PKNIGHT,PROOK,true,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(9,5),Position(8,3),KNIGHT,PROOK,false,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,2),Position(8,3),PPAWN,PROOK,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(9,5),Square(8,3),PKNIGHT,PROOK,true,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(9,5),Square(8,3),KNIGHT,PROOK,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,2),Square(8,3),PPAWN,PROOK,false,BLACK)));
 }
 
 void EscapeMovesTest::testCapture(){
@@ -262,8 +262,8 @@ static void testEscape(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<BLACK,false>(eState,eState.getPieceAt(Position(8,9)),
-		    eState.getPieceAt(Position(8,3)),store);
+      generateMoves<BLACK,false>(eState,eState.getPieceAt(Square(8,9)),
+		    eState.getPieceAt(Square(8,3)),store);
   }
     {
       size_t origSize=moves.size();
@@ -272,14 +272,14 @@ static void testEscape(NumEffectState& state){
     }
   // std::cerr << moves << std::endl;
   // valid escape
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,9),Position(9,8),KING,PTYPE_EMPTY,false,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,9),Position(7,9),KING,PTYPE_EMPTY,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,9),Square(9,8),KING,PTYPE_EMPTY,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,9),Square(7,9),KING,PTYPE_EMPTY,false,BLACK)));
   // 
-  CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,9),Position(9,9),KING,PTYPE_EMPTY,false,BLACK)));
+  CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,9),Square(9,9),KING,PTYPE_EMPTY,false,BLACK)));
   //
-  CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,Position(8,8)));
-  CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,9),Position(8,8),KING,PTYPE_EMPTY,false,BLACK)));
-  CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,9),Position(7,8),KING,PTYPE_EMPTY,false,BLACK)));
+  CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,Square(8,8)));
+  CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,9),Square(8,8),KING,PTYPE_EMPTY,false,BLACK)));
+  CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,9),Square(7,8),KING,PTYPE_EMPTY,false,BLACK)));
 }
 
 void EscapeMovesTest::testEscape(){
@@ -293,8 +293,8 @@ static void testBlocking(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<BLACK,false>(eState,eState.getPieceAt(Position(8,9)),
-		    eState.getPieceAt(Position(8,3)),store);
+      generateMoves<BLACK,false>(eState,eState.getPieceAt(Square(8,9)),
+		    eState.getPieceAt(Square(8,3)),store);
   }
     {
       size_t origSize=moves.size();
@@ -302,29 +302,29 @@ static void testBlocking(NumEffectState& state){
       CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
     }
   
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(9,7),Position(8,5),KNIGHT,PTYPE_EMPTY,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(9,7),Square(8,5),KNIGHT,PTYPE_EMPTY,false,BLACK)));
   //
-  CPPUNIT_ASSERT(!moves.isMember(Move(Position(9,8),Position(8,8),KING,PTYPE_EMPTY,false,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,4),PAWN,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,5),PAWN,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,6),PAWN,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,7),PAWN,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,8),PAWN,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,4),LANCE,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,5),LANCE,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,6),LANCE,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,7),LANCE,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,8),LANCE,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,4),KNIGHT,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,5),KNIGHT,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,6),KNIGHT,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,7),KNIGHT,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,8),KNIGHT,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,4),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,5),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,6),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,7),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(8,8),GOLD,BLACK)));
+  CPPUNIT_ASSERT(!moves.isMember(Move(Square(9,8),Square(8,8),KING,PTYPE_EMPTY,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,4),PAWN,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,5),PAWN,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,6),PAWN,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,7),PAWN,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,8),PAWN,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,4),LANCE,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,5),LANCE,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,6),LANCE,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,7),LANCE,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,8),LANCE,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,4),KNIGHT,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,5),KNIGHT,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,6),KNIGHT,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,7),KNIGHT,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,8),KNIGHT,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,4),GOLD,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,5),GOLD,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,6),GOLD,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,7),GOLD,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(8,8),GOLD,BLACK)));
   {
   NumEffectState state1=CsaString(
 "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
@@ -348,15 +348,15 @@ static void testBlocking(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<WHITE,false>(eState1,eState1.getPieceAt(Position(3,2)),
-		    eState1.getPieceAt(Position(3,4)),store);
+      generateMoves<WHITE,false>(eState1,eState1.getPieceAt(Square(3,2)),
+		    eState1.getPieceAt(Square(3,4)),store);
   }
     {
       size_t origSize=moves.size();
       moves.unique();
       CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
     }
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),PAWN,WHITE)) ||
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),PAWN,WHITE)) ||
 		 (std::cerr << eState1 << moves << std::endl,0));
   }
 }
@@ -387,10 +387,10 @@ static void testMoveFile(const std::string& filename){
       Piece p=state.getPieceOf(num);
       const Player pl=state.getTurn();
       if (p.isOnBoard() && p.owner()==pl){
-	Position pos=p.position();
+	Square pos=p.position();
 	if (state.hasEffectBy(alt(pl),pos)){
 	  if(p.ptype()!=KING &&
-	     state.hasEffectBy(alt(pl),state.getKingPosition(pl)))
+	     state.hasEffectBy(alt(pl),state.getKingSquare(pl)))
 	    continue;
 	  //
 	  Piece attacker=state.findCheapThreat(alt(pl),pos);

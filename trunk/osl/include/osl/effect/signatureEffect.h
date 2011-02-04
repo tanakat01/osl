@@ -20,15 +20,15 @@ namespace osl
       std::fill(signatures.begin(),signatures.end(),signature_EDGE);
       for(int y=1;y<=9;y++)
 	for(int x=1;x<=9;x++){
-	  Position pos(x,y);
+	  Square pos(x,y);
 	  PtypeO ptypeO=getPtypeO(state.getPieceAt(pos));
 	  set(pos,Move_Signature_Table.getSignature(ptypeO));
 	}
     }
-    MoveSignature get(Position pos) const{
+    MoveSignature get(Square pos) const{
       return signatures[pos.index()];
     }
-    void set(Position pos,MoveSignature signature){ 
+    void set(Square pos,MoveSignature signature){ 
       signatures[pos.index()]=signature;
     }
   };
@@ -55,10 +55,10 @@ namespace osl
   public:
     template<typename OrigState>
     explicit SignatureEffect(OrigState const& st) :State(st),signatureTable(st){}
-    MoveSignature getSignature(Position pos) const{
+    MoveSignature getSignature(Square pos) const{
       return signatureTable.get(pos);
     }
-    void setSignature(Position pos,MoveSignature signature){ 
+    void setSignature(Square pos,MoveSignature signature){ 
       signatureTable.set(pos,signature);
     }
   };
@@ -69,7 +69,7 @@ namespace osl
     typedef SignatureEffect<BaseState> state_t;
     template <typename F>
     static void doUndoSimpleMove(state_t& s, 
-				 Position from, Position to, int promoteMask,F& func){
+				 Square from, Square to, int promoteMask,F& func){
       /* signatureのset */
       Piece oldPiece=s.getPieceAt(from);
       PtypeO ptypeO=oldPiece.promoteWithMask(promoteMask).ptypeO();
@@ -91,7 +91,7 @@ namespace osl
     typedef SignatureEffect<BaseState> state_t;
     template <typename F>
     static void doUndoDropMove(state_t& s, 
-			       Position to, Ptype ptype,F& func){
+			       Square to, Ptype ptype,F& func){
       /* signatureのset */
       PtypeO ptypeO=newPtypeO(P,ptype);
       s.setSignature(to,Move_Signature_Table.getSignature(ptypeO));
@@ -109,7 +109,7 @@ namespace osl
     typedef SignatureEffect<BaseState> state_t;
     template <typename F>
     static void doUndoCaptureMove(state_t& s,
-				  Position from,Position to, Piece p1, int promoteMask,F& func){
+				  Square from,Square to, Piece p1, int promoteMask,F& func){
       /* signatureのset */
       Piece oldPiece=s.getPieceAt(from);
       PtypeO ptypeO=oldPiece.promoteWithMask(promoteMask).ptypeO();

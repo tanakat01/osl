@@ -68,13 +68,13 @@ void TrapRookTest::testPawnDrop()
 			   "P-00FU00FU00FU00FU\n"
 			   "-\n").getInitialState());
     CPPUNIT_ASSERT(TrapRook<WHITE>::isMember
-		   (state, PAWN, Position::STAND(), Position(2,5)));
+		   (state, PAWN, Square::STAND(), Square(2,5)));
     CPPUNIT_ASSERT(! TrapRook<WHITE>::isMember
-		   (state, LANCE, Position::STAND(), Position(2,5)));
+		   (state, LANCE, Square::STAND(), Square(2,5)));
     CPPUNIT_ASSERT(! TrapRook<WHITE>::isMember
-		   (state, LANCE, Position::STAND(), Position(2,6)));
+		   (state, LANCE, Square::STAND(), Square(2,6)));
     CPPUNIT_ASSERT(! TrapRook<WHITE>::isMember
-		   (state, LANCE, Position::STAND(), Position(3,5)));
+		   (state, LANCE, Square::STAND(), Square(3,5)));
   }
   {
     NumEffectState state(CsaString(
@@ -91,7 +91,7 @@ void TrapRookTest::testPawnDrop()
 			   "P-00FU00FU00FU00FU00FU\n"
 			   "-\n").getInitialState());
     CPPUNIT_ASSERT(TrapRook<WHITE>::isMember
-		   (state, PAWN, Position::STAND(), Position(2,5)));
+		   (state, PAWN, Square::STAND(), Square(2,5)));
   }
   {
     NumEffectState state(CsaString(
@@ -108,7 +108,7 @@ void TrapRookTest::testPawnDrop()
 			   "P-00FU00FU00FU00FU00FU\n"
 			   "-\n").getInitialState());
     CPPUNIT_ASSERT(! TrapRook<WHITE>::isMember
-		   (state, PAWN, Position::STAND(), Position(2,5)));
+		   (state, PAWN, Square::STAND(), Square(2,5)));
   }
   {
     NumEffectState state(CsaString(
@@ -125,7 +125,7 @@ void TrapRookTest::testPawnDrop()
 			   "P-00FU00FU00FU00FU\n"
 			   "-\n").getInitialState());
     CPPUNIT_ASSERT(! TrapRook<WHITE>::isMember
-		   (state, PAWN, Position::STAND(), Position(2,5)));
+		   (state, PAWN, Square::STAND(), Square(2,5)));
   }
   {
     NumEffectState state(CsaString(
@@ -142,7 +142,7 @@ void TrapRookTest::testPawnDrop()
 			   "P-00FU00FU00FU00FU\n"
 			   "-\n").getInitialState());
     CPPUNIT_ASSERT(TrapRook<WHITE>::isMember
-		   (state, PAWN, Position::STAND(), Position(2,5)));
+		   (state, PAWN, Square::STAND(), Square(2,5)));
   }
 }
 

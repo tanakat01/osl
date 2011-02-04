@@ -69,16 +69,16 @@ void generateCaptureMovesTest::testMove(SimpleState& state)
   MoveVector moves;
   {
     Store store(moves);
-    GenerateCapture::generate(BLACK,eState,Position(6,4),store);
+    GenerateCapture::generate(BLACK,eState,Square(6,4),store);
   }
   moves.unique();
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,4),PROOK,PAWN,true,BLACK)) ||
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(6,1),Square(6,4),PROOK,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
   // the next move is not generated bacause the rook should promote
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,4),PSILVER,PAWN,true,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,4),SILVER,PAWN,false,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(6,5),Position(6,4),PAWN,PAWN,false,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(7,3),Square(6,4),PSILVER,PAWN,true,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(7,3),Square(6,4),SILVER,PAWN,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(6,5),Square(6,4),PAWN,PAWN,false,BLACK)));
+  CPPUNIT_ASSERT(moves.isMember(Move(Square(5,3),Square(6,4),PBISHOP,PAWN,false,BLACK)));
   CPPUNIT_ASSERT(moves.size()==5);
 
   for(size_t i=0;i<moves.size();i++)
@@ -107,12 +107,12 @@ static void testFile(const std::string& fileName)
 	generate(eState.getTurn(),eState,store);
     }
     // 王手がかかっているときはcaptureを呼ばない
-    if(eState.hasEffectBy(alt(eState.getTurn()),eState.getKingPosition(eState.getTurn())))
+    if(eState.hasEffectBy(alt(eState.getTurn()),eState.getKingSquare(eState.getTurn())))
       continue;
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--)
       {
-	Position pos=Position(x,y);
+	Square pos=Square(x,y);
 	Piece p=eState.getPieceAt(pos);
 	if(! p.isEmpty() && p.owner()==alt(eState.getTurn()))
 	{

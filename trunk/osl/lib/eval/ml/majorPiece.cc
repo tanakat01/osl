@@ -85,9 +85,9 @@ RookPawnY::eval(const NumEffectState &state,
 		const CArray2d<int, 2, 9> &pawns)
 {
   MultiInt result;
-  const CArray<Position,2> kings = {{
-    state.getKingPosition<BLACK>(),
-    state.getKingPosition<WHITE>(),
+  const CArray<Square,2> kings = {{
+    state.getKingSquare<BLACK>(),
+    state.getKingSquare<WHITE>(),
   }};
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit;
@@ -208,13 +208,13 @@ template<osl::Player P>
 inline
 MultiInt osl::eval::ml::RookEffectBase::evalOne(
  const NumEffectState& state,
- Position rook,
- Position myKing,
- Position opKing,
- Position up,
- Position dp,
- Position rp,
- Position lp,
+ Square rook,
+ Square myKing,
+ Square opKing,
+ Square up,
+ Square dp,
+ Square rp,
+ Square lp,
  bool isP)
 {
   MultiInt result;
@@ -253,9 +253,9 @@ MultiInt osl::eval::ml::RookEffectBase::evalOne(
 MultiInt osl::eval::ml::
 RookEffectBase::eval(const NumEffectState &state)
 {
-  const CArray<Position,2> kings = {{ 
-    state.getKingPosition(BLACK), 
-    state.getKingPosition(WHITE), 
+  const CArray<Square,2> kings = {{ 
+    state.getKingSquare(BLACK), 
+    state.getKingSquare(WHITE), 
   }};
   MultiInt result;
   for (int i = PtypeTraits<ROOK>::indexMin; i < PtypeTraits<ROOK>::indexLimit;
@@ -263,11 +263,11 @@ RookEffectBase::eval(const NumEffectState &state)
   {
     const Piece p = state.getPieceOf(i);
     if (! p.isOnBoard()) continue;
-    const Position pos=p.position();
-    Position up=state.getMobility(U,i);
-    Position dp=state.getMobility(D,i);
-    Position lp=state.getMobility(L,i);
-    Position rp=state.getMobility(R,i);
+    const Square pos=p.position();
+    Square up=state.getMobility(U,i);
+    Square dp=state.getMobility(D,i);
+    Square lp=state.getMobility(L,i);
+    Square rp=state.getMobility(R,i);
     const bool isP=p.isPromoted();
     if(p.owner()==BLACK)
       result+=evalOne<BLACK>(state,pos,kings[0],kings[1],up,dp,rp,lp,isP);
@@ -404,9 +404,9 @@ RookPromoteDefense::eval(const NumEffectState &state)
     const Piece rook = state.getPieceOf(i);
     if(rook.isOnBoardNotPromoted()){
       if(rook.owner()==BLACK){
-	Position rookPos=rook.position();
+	Square rookPos=rook.position();
 	if(rookPos.y()>=4){
-	  Position pos=state.getMobility(U,i);
+	  Square pos=state.getMobility(U,i);
 	  const Piece attacked = state.getPieceAt(pos);
 	  if (attacked.canMoveOn<BLACK>()){
 	    const NumBitmapEffect effect = state.getEffect(pos);
@@ -429,9 +429,9 @@ RookPromoteDefense::eval(const NumEffectState &state)
 	}
       }
       else{
-	Position rookPos=rook.position();
+	Square rookPos=rook.position();
 	if(rookPos.y()<=6){
-	  Position pos=state.getMobility(D,i);
+	  Square pos=state.getMobility(D,i);
 	  const Piece attacked = state.getPieceAt(pos);
 	  if (attacked.canMoveOn<WHITE>()){
 	    const NumBitmapEffect effect = state.getEffect(pos);
@@ -479,13 +479,13 @@ template<osl::Player P>
 inline
 MultiInt osl::eval::ml::BishopEffectBase::evalOne(
  const NumEffectState& state,
- Position bishop,
- Position myKing,
- Position opKing,
- Position ulp,
- Position urp,
- Position dlp,
- Position drp,
+ Square bishop,
+ Square myKing,
+ Square opKing,
+ Square ulp,
+ Square urp,
+ Square dlp,
+ Square drp,
  bool isP)
 {
   MultiInt result;
@@ -522,9 +522,9 @@ MultiInt osl::eval::ml::BishopEffectBase::evalOne(
 MultiInt osl::eval::ml::
 BishopEffectBase::eval(const NumEffectState &state)
 {
-  const CArray<Position,2> kings = {{ 
-    state.getKingPosition(BLACK), 
-    state.getKingPosition(WHITE), 
+  const CArray<Square,2> kings = {{ 
+    state.getKingSquare(BLACK), 
+    state.getKingSquare(WHITE), 
   }};
 
   MultiInt result;
@@ -533,11 +533,11 @@ BishopEffectBase::eval(const NumEffectState &state)
     {
       const Piece p = state.getPieceOf(i);
       if (! p.isOnBoard()) continue;
-      const Position pos=p.position();
-      Position ulp=state.getMobility(UL,i);
-      Position urp=state.getMobility(UR,i);
-      Position dlp=state.getMobility(DL,i);
-      Position drp=state.getMobility(DR,i);
+      const Square pos=p.position();
+      Square ulp=state.getMobility(UL,i);
+      Square urp=state.getMobility(UR,i);
+      Square dlp=state.getMobility(DL,i);
+      Square drp=state.getMobility(DR,i);
       const bool isP=p.isPromoted();
       if(p.owner()==BLACK)
 	result+=evalOne<BLACK>(state,pos,kings[0],kings[1],ulp,urp,dlp,drp,isP);
@@ -712,12 +712,12 @@ BishopHead::eval(const NumEffectState &state)
        ++i){
     const Piece p = state.getPieceOf(i);
     if (p.isOnBoardNotPromoted()){
-      const Position pos=p.position();
+      const Square pos=p.position();
       if (p.owner() == BLACK){
 	if(pos.y()>=2){
-	  const Position up = pos+DirectionPlayerTraits<U,BLACK>::offset();
+	  const Square up = pos+DirectionPlayerTraits<U,BLACK>::offset();
 	  if (!state.hasEffectBy(BLACK, up)){
-	    const Position king = state.getKingPosition(BLACK);
+	    const Square king = state.getKingSquare(BLACK);
 	    const PtypeO ptypeo = state.getPieceAt(up).ptypeO();
 	    const int index_k = indexK(BLACK, ptypeo,
 				       std::abs(pos.x() - king.x()),
@@ -728,9 +728,9 @@ BishopHead::eval(const NumEffectState &state)
 	}
       }
       else if(pos.y()<=8) {
-	const Position up = pos+DirectionPlayerTraits<U,WHITE>::offset();
+	const Square up = pos+DirectionPlayerTraits<U,WHITE>::offset();
 	if (!state.hasEffectBy(WHITE, up)){
-	  const Position king = state.getKingPosition(WHITE);
+	  const Square king = state.getKingSquare(WHITE);
 	  const PtypeO ptypeo = state.getPieceAt(up).ptypeO();
 	  const int index_k = indexK(WHITE, ptypeo,
 				     std::abs(pos.x() - king.x()),
@@ -760,7 +760,7 @@ template<osl::Player P>
 MultiInt osl::eval::ml::
 KingRookBishop::evalOne(const NumEffectState &state)
 {
-  const Position king=state.getKingPosition(P);
+  const Square king=state.getKingSquare(P);
   MultiInt result;
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit;
@@ -845,7 +845,7 @@ NumPiecesBetweenBishopAndKing::eval(const NumEffectState &state)
     }
     int self, opp, all;
     countBetween(state,
-		 state.getKingPosition(alt(bishop.owner())),
+		 state.getKingSquare(alt(bishop.owner())),
 		 bishop, self, opp, all);
     if (bishop.owner() == BLACK)
     {
@@ -861,7 +861,7 @@ NumPiecesBetweenBishopAndKing::eval(const NumEffectState &state)
 
 void osl::eval::ml::
 NumPiecesBetweenBishopAndKing::countBetween(
-  const NumEffectState &state, Position king, Piece bishop,
+  const NumEffectState &state, Square king, Piece bishop,
   int &self_count, int &opp_count, int &total_count)
 {
   assert(bishop.isOnBoard());
@@ -899,8 +899,8 @@ NumPiecesBetweenBishopAndKing::countBetween(
   const Player player = bishop.owner();
   const Direction move_dir = (player == BLACK ? dir : inverse(dir));
   self_count = opp_count = total_count = 0;
-  for (Position pos = state.getMobility(dir, bishop.number());
-	 pos != king; pos = Board_Table.nextPosition(player, pos, move_dir))
+  for (Square pos = state.getMobility(dir, bishop.number());
+	 pos != king; pos = Board_Table.nextSquare(player, pos, move_dir))
   {
     assert(pos.isOnBoard());
     const Piece piece = state.getPieceAt(pos);
@@ -970,8 +970,8 @@ BishopBishopPiece::eval(const NumEffectState &state)
 	dir = DL;
     }
   }
-  Position p1 = state.getMobility(inverse(dir), bishop1.number());
-  Position p2 = state.getMobility(dir, bishop2.number());
+  Square p1 = state.getMobility(inverse(dir), bishop1.number());
+  Square p2 = state.getMobility(dir, bishop2.number());
   if (p1 == p2)
   {
     const Piece p = state.getPieceAt(p1);
@@ -1143,8 +1143,8 @@ RookRookPiece::eval(const NumEffectState &state)
     return result;
   }
 
-  Position p1 = state.getMobility(dir, rook1.number());
-  Position p2 = state.getMobility(inverse(dir), rook2.number());
+  Square p1 = state.getMobility(dir, rook1.number());
+  Square p2 = state.getMobility(inverse(dir), rook2.number());
   assert(p1.isOnBoard() && p2.isOnBoard());
   if (p1 == p2)
   {
@@ -1189,11 +1189,11 @@ BishopStandFile5::eval(const NumEffectState &state)
   MultiInt result;
   if (state.hasPieceOnStand<BISHOP>(BLACK))
   {
-    result += table[ptypeOIndex(state.getPieceAt(Position(5, 3)).ptypeO())];
+    result += table[ptypeOIndex(state.getPieceAt(Square(5, 3)).ptypeO())];
   }
   if (state.hasPieceOnStand<BISHOP>(WHITE))
   {
-    PtypeO ptypeO = state.getPieceAt(Position(5, 7)).ptypeO();
+    PtypeO ptypeO = state.getPieceAt(Square(5, 7)).ptypeO();
     ptypeO = altIfPiece(ptypeO);
     result -= table[ptypeOIndex(ptypeO)];
   }

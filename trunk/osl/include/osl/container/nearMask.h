@@ -37,9 +37,9 @@ namespace osl
      * 上位16ビット(中の10ビット) は空白の時に1, それ以外で0
      */
     template<Player P,Direction Dir>
-    static const NearMask make(NumEffectState const& state,Position target) {
+    static const NearMask make(NumEffectState const& state,Square target) {
       /** 攻撃する側のマス */
-      Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
+      Square pos=target-DirectionPlayerTraits<Dir,P>::offset();
       Piece p=state.getPieceAt(pos);
       if(p.canMoveOn<P>()){
 	if(p.isEmpty()) 
@@ -49,7 +49,7 @@ namespace osl
       return NearMask(0);
     }
     template<Player P>
-    static const NearMask make(NumEffectState const& state,Position target) {
+    static const NearMask make(NumEffectState const& state,Square target) {
       NearMask nearMask;
       /**
        * 10近傍の駒の状態をチェック

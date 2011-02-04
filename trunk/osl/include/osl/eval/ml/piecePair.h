@@ -28,10 +28,10 @@ namespace osl
 	static int eval(const NumEffectState&, const Weights&);
 	template<int Direction, int Offset>
 	static int sum12One(const Piece *basePtr,const int *xbase, const int *ybase);
-	static int sum12(NumEffectState const& state,Position base,PtypeO ptypeO);
+	static int sum12(NumEffectState const& state,Square base,PtypeO ptypeO);
  	template<int Direction, int Offset>
 	static int adjust12One(const Piece *basePtr,const int *xbase1, const int *ybase1,const int *xbase2, const int *ybase2);
-	static int adjust12(NumEffectState const& state,Position base,PtypeO pos,PtypeO neg);
+	static int adjust12(NumEffectState const& state,Square base,PtypeO pos,PtypeO neg);
 
 	static int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values);
 	static int evalWithUpdateCompiled(const NumEffectState& state, Move moved, int last_value);
@@ -44,18 +44,18 @@ namespace osl
 	}
 	typedef CArray<int,3> index_t;
 	static index_t index(int offset_id, Piece p, Piece q);
-	static index_t index(int offset_id, Position p0, PtypeO o0, Position p1, PtypeO o1);
+	static index_t index(int offset_id, Square p0, PtypeO o0, Square p1, PtypeO o1);
 	
 	static int value(int offset_id, Piece p, Piece q, const Weights& values)
 	{
 	  assert(p.isOnBoard() && q.isOnBoard());
 	  return value(offset_id, p.position(), p.ptypeO(), q.position(), q.ptypeO(), values);
 	}
-	static int value(int offset_id, Piece p, Position p1, PtypeO o1, const Weights& values)
+	static int value(int offset_id, Piece p, Square p1, PtypeO o1, const Weights& values)
 	{
 	  return value(offset_id, p.position(), p.ptypeO(), p1, o1, values);
 	}
-	static int value(int offset_id, Position p0, PtypeO o0, Position p1, PtypeO o1, const Weights& values)
+	static int value(int offset_id, Square p0, PtypeO o0, Square p1, PtypeO o1, const Weights& values)
 	{
 	  assert(p0 != p1);
 	  index_t idx = index(offset_id, p0, o0, p1, o1);
@@ -70,11 +70,11 @@ namespace osl
 	static void sanitize(Weights& values);
 	/** values を展開してクラス全体で使う */
 	static void compile(const Weights& values);
-	static int valueCompiled(int offset_id, Piece p, Position p1, PtypeO o1)
+	static int valueCompiled(int offset_id, Piece p, Square p1, PtypeO o1)
 	{
 	  return valueCompiled(offset_id, p.position(), p.ptypeO(), p1, o1);
 	}
-	static int valueCompiled(int offset_id, Position p0, PtypeO o0, Position p1, PtypeO o1);
+	static int valueCompiled(int offset_id, Square p0, PtypeO o0, Square p1, PtypeO o1);
 
 	// 内部用
 	struct IndexTable : public CArray3d<signed short, 12, PTYPEO_SIZE, PTYPEO_SIZE>

@@ -22,7 +22,7 @@ namespace osl
     {
       template <class Action>
       static void generateTo(const NumEffectState& state,
-			     Position p,
+			     Square p,
 			     Action& action)
       {
 	typedef move_action::CaptureFrom<P, Action>
@@ -38,8 +38,8 @@ namespace osl
 
       static void generate(const NumEffectState& state, MoveVector& moves)
       {
-	const Position position_king = 
-	  Centering3x3::adjustCenter(state.template getKingPosition<P>());
+	const Square position_king = 
+	  Centering3x3::adjustCenter(state.template getKingSquare<P>());
 	{
 	move_action::Store action(moves);
 	generateTo(state,

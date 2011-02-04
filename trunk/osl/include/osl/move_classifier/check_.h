@@ -19,7 +19,7 @@ namespace osl
        */
       template<class State>
       static bool isMember(const State& state, 
-			   Ptype ptype,Position from,Position to){
+			   Ptype ptype,Square from,Square to){
 	if (DirectCheck<P>::isMember(state,ptype,to)) 
 	  return true;
 	if (from.isPieceStand()) 

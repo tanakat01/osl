@@ -18,15 +18,15 @@ namespace osl
     struct OnBoardElement {
       short posPtypeO;
       OnBoardElement() {}
-      OnBoardElement(Position pos_,PtypeO ptypeO_){
+      OnBoardElement(Square pos_,PtypeO ptypeO_){
 	posPtypeO=makePosPtypeO(pos_,ptypeO_);
       }
-      static short makePosPtypeO(Position pos,PtypeO ptypeO)
+      static short makePosPtypeO(Square pos,PtypeO ptypeO)
       {
 	return static_cast<short>(pos.uintValue()+(ptypeO<<8));
       }
-      Position pos() const{
-	return Position::makeDirect(posPtypeO&0xff);
+      Square pos() const{
+	return Square::makeDirect(posPtypeO&0xff);
       }
       PtypeO ptypeO() const{
 	return static_cast<PtypeO>(posPtypeO>>8);
@@ -101,10 +101,10 @@ namespace osl
       /**
        * 
        */
-      void addMyBoard(Position pos,PtypeO ptypeO);
-      void subMyBoard(Position pos,PtypeO ptypeO);
-      void addOpBoard(Position pos,PtypeO ptypeO);
-      void subOpBoard(Position pos,PtypeO ptypeO);
+      void addMyBoard(Square pos,PtypeO ptypeO);
+      void subMyBoard(Square pos,PtypeO ptypeO);
+      void addOpBoard(Square pos,PtypeO ptypeO);
+      void subOpBoard(Square pos,PtypeO ptypeO);
       /**
        * 自分のmoveに従って更新　
        */

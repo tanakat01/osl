@@ -15,7 +15,7 @@
 
 void osl::search::
 BreakThreatmate::generateBreakDrop(int limit,
-				   const NumEffectState& state, Position to,
+				   const NumEffectState& state, Square to,
 				   int default_prob,
 				   MoveLogProbVector& out)
 {
@@ -53,7 +53,7 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
 {
   const Player Turn = alt(threatmate_move.player());
   const Piece my_king = state.getKingPiece(Turn);
-  const Position target = threatmate_move.to();
+  const Square target = threatmate_move.to();
   out.clear();
   move_action::Store store(out);
   // block additional
@@ -61,7 +61,7 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
       && threatmate_move.oldPtype() != KNIGHT)
   {
     const Offset step = Board_Table.getShortOffsetNotKnight(Offset32(threatmate_move.from(), target));
-    Position p=threatmate_move.from()+step;
+    Square p=threatmate_move.from()+step;
     Piece piece=state.getPieceAt(p);
     for (; piece.isEmpty(); p+=step, piece=state.getPieceAt(p))
       ;
@@ -93,7 +93,7 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
 }
 
 void osl::search::BreakThreatmate::
-generateAddEffect(int limit, const NumEffectState& state, Position target,
+generateAddEffect(int limit, const NumEffectState& state, Square target,
 		  const MoveVector& all_moves, MoveLogProbVector& out)
 {
   const Player Turn = state.getTurn();
@@ -109,7 +109,7 @@ generateAddEffect(int limit, const NumEffectState& state, Position target,
 	  && state.hasEffectByPiece(state.getPieceOnBoard(move.from()), target))
 	continue;			// already have effect
     }
-    const Position to = move.to();
+    const Square to = move.to();
     const int me = state.countEffect(Turn, to) + (move.isDrop() ? 1 : 0);
     const int op = state.countEffect(alt(Turn), to);
     int prob = (move.isDrop() ? 100 : 100); // delay drop
@@ -146,7 +146,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   
   MoveVector all_moves;
   assert(threatmate_move.isNormal());
-  const Position target = threatmate_move.to();
+  const Square target = threatmate_move.to();
   move_generator::GenerateAddEffectWithEffect::generate<false>
       (Turn, state, target, all_moves);
   generateAddEffect(limit, state, target, all_moves, out);
@@ -159,12 +159,12 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   else
   {
     // not drop
-    const Position from = threatmate_move.from();
+    const Square from = threatmate_move.from();
     const Offset offset
       = Board_Table.getShortOffsetNotKnight(Offset32(target, from));
     if (! offset.zero())
     {
-      for (Position to = from + offset; to != target; to += offset) 
+      for (Square to = from + offset; to != target; to += offset) 
       {
 	assert(to.isOnBoard());
 	assert(state.getPieceOnBoard(to) == Piece::EMPTY());
@@ -192,7 +192,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
     unsigned int drop_candidate = king8info.dropCandidate();
     if (drop_candidate) {
       const int d = misc::BitOp::bsf(drop_candidate);
-      const Position to = my_king.position()
+      const Square to = my_king.position()
 	+ Board_Table.getOffset(Turn, static_cast<Direction>(d));
       if (to != target) {
 	all_moves.clear();
@@ -219,7 +219,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   }
   
   // open king road
-  const Position center = my_king.position();
+  const Square center = my_king.position();
   generateOpenRoad(limit, state, center + DirectionTraits<U>::blackOffset(), out);
   generateOpenRoad(limit, state, center + DirectionTraits<UL>::blackOffset(), out);
   generateOpenRoad(limit, state, center + DirectionTraits<UR>::blackOffset(), out);
@@ -275,7 +275,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 
 void osl::search::BreakThreatmate::
 generateOpenRoad(int limit, const NumEffectState& state, 
-		 Position from, MoveLogProbVector& out)
+		 Square from, MoveLogProbVector& out)
 {
   const Piece target = state.getPieceAt(from);
   if (! target.isPiece())

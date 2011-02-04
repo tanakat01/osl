@@ -53,20 +53,20 @@ void AttackToPinnedTest::testSimple()
       GenerateAttackToPinned::generate(BLACK,eState,store);
     }
     // 歩を攻める手も生成する
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),PAWN,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(1,2),GOLD,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(1,4),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(1,2),GOLD,BLACK)));
     // 金を攻める
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),KNIGHT,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),GOLD,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,4),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,3),GOLD,BLACK)));
     // 利きをふさいでいる
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),PAWN,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),GOLD,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(3,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,3),GOLD,BLACK)));
     // 銀を攻める
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,3),PAWN,BLACK)));
     // 金を攻める
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,2),PAWN,BLACK)));
-    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,4),Position(7,3),PBISHOP,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(5,2),PAWN,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(6,4),Square(7,3),PBISHOP,PTYPE_EMPTY,false,BLACK)));
   }
 }
 

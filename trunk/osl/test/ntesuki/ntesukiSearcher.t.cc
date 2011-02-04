@@ -351,7 +351,7 @@ void NtesukiSearcherTest::testRecognizeAttackBack1()
 
   const NtesukiTable& table = searcher.getTable();
   const HashKey key = HashKey(state).
-    newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
+    newHashWithMove(Move(Square(6,2), BISHOP, BLACK));
   const NtesukiRecord *record = table.find(key);
   if (record)
   {

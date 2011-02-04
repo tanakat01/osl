@@ -17,12 +17,12 @@ namespace osl
     {
     private:
       CArray<int,PTYPE_SIZE> ptype2Val;
-      CArray2d<int,PTYPEO_SIZE,Position::SIZE> pos2Val;
+      CArray2d<int,PTYPEO_SIZE,Square::SIZE> pos2Val;
       static const CArray<int,10> yVals;
     public:
       PtypeProgressTable();
       ~PtypeProgressTable();
-      int progress(PtypeO ptypeo,Position pos) const{
+      int progress(PtypeO ptypeo,Square pos) const{
 	return pos2Val[ptypeo-PTYPEO_MIN][pos.index()];
       }
     };
@@ -48,14 +48,14 @@ namespace osl
 	const PtypeO ptypeo = last_move.ptypeO();
 	if (last_move.isDrop()) {
 	  val += Ptype_Progress_Table.progress(ptypeo,last_move.to())
-	    - Ptype_Progress_Table.progress(ptypeo,Position::STAND());
+	    - Ptype_Progress_Table.progress(ptypeo,Square::STAND());
 	  return;
 	}
 	val += Ptype_Progress_Table.progress(ptypeo,last_move.to())
 	  - Ptype_Progress_Table.progress(ptypeo,last_move.from());
 	Ptype ptype = last_move.capturePtype();
 	if (ptype != PTYPE_EMPTY) 
-	  val += Ptype_Progress_Table.progress(last_move.capturePtypeO(), Position::STAND())
+	  val += Ptype_Progress_Table.progress(last_move.capturePtypeO(), Square::STAND())
 	    - Ptype_Progress_Table.progress(last_move.capturePtypeO(), last_move.to());
       }
 
@@ -71,4 +71,5 @@ namespace osl
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

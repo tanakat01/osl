@@ -28,7 +28,7 @@ namespace osl
 	{
 	  return valueOf(king, defender.ptypeO(), defender.position());
 	}
-	static int valueOf(Piece king, PtypeO ptypeo, Position position)
+	static int valueOf(Piece king, PtypeO ptypeo, Square position)
 	{
 	  assert(king.ptype() == KING);
 	  if (getOwner(ptypeo) != king.owner())

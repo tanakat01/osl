@@ -51,7 +51,7 @@ struct DoUndoHelper{
   int level;
     
   DoUndoHelper(State& s, int level) : state(s), level(level){}
-  void operator()(Position p){
+  void operator()(Square p){
     nextMoves<P,State,isMoveEval>(state,level);
   }
 };
@@ -103,7 +103,7 @@ struct CallNextMoves{
   int level;
   CallNextMoves(State& s, int level) : state(s), level(level){}
 
-  void operator()(Position p){
+  void operator()(Square p){
     nextMovesDirect<P,State,isMoveEval>(state,level);
   }
 };
@@ -114,14 +114,14 @@ struct DirectCallAction{
   int level;
   DirectCallAction(State& s, int level) : state(s), level(level){}
   typedef CallNextMoves<State,PlayerTraits<P>::opponent,isMoveEval> next_t;
-  void receiveSimpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
+  void receiveSimpleMove(Square from,Square to,Ptype ptype, bool isPromote,Player p){
 
     moveCount++;
     next_t caller(state,level);
     ApplyDoUndoSimpleMove<P,State>::template doUndoSimpleMove<next_t>
       (state,from,to,promoteMask(isPromote),caller);
   }
-  void receiveUnknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
+  void receiveUnknownMove(Square from,Square to,Piece p1,Ptype ptype,bool isPromote,Player p){
     next_t  caller(state,level);
     moveCount++;
     if(p1==PIECE_EMPTY)
@@ -131,7 +131,7 @@ struct DirectCallAction{
       ApplyDoUndoCaptureMove<P,State>::template doUndoCaptureMove<next_t>
 	(state,from,to,p1,promoteMask(isPromote),caller);
   }
-  void receiveDropMove(Position to,Ptype ptype,Player p){
+  void receiveDropMove(Square to,Ptype ptype,Player p){
     moveCount++;
     next_t  caller(state, level);
     ApplyDoUndoDropMove<P,State>::template doUndoDropMove<next_t>(state,to,ptype,caller);

@@ -194,9 +194,9 @@ ProofTreeDepthDfpn::andNode(const HashKey& key, Move& best_move, int height) con
   int result = 0;	// and node で指手がなくて詰 => 逃げられない
   boost::scoped_ptr<Dfpn::DfpnMoveVector> moves(new Dfpn::DfpnMoveVector);
   if (table->state[height].getTurn() == BLACK)
-    Dfpn::generateEscape<WHITE>(table->state[height], true, Position(), *moves);
+    Dfpn::generateEscape<WHITE>(table->state[height], true, Square(), *moves);
   else
-    Dfpn::generateEscape<BLACK>(table->state[height], true, Position(), *moves);
+    Dfpn::generateEscape<BLACK>(table->state[height], true, Square(), *moves);
 
   for (size_t i=0; i<moves->size(); ++i)
   {

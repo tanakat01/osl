@@ -51,11 +51,11 @@ void PathEncodingTest::testTurn()
 
 void PathEncodingTest::testDag()
 {
-  const Move m76fu = Move(Position(7,7), Position(7,6), PAWN, 
+  const Move m76fu = Move(Square(7,7), Square(7,6), PAWN, 
 			     PTYPE_EMPTY, false, BLACK);
-  const Move m26fu = Move(Position(2,7), Position(2,6), PAWN, 
+  const Move m26fu = Move(Square(2,7), Square(2,6), PAWN, 
 			     PTYPE_EMPTY, false, BLACK);
-  const Move m34fu = Move(Position(3,3), Position(3,4), PAWN, 
+  const Move m34fu = Move(Square(3,3), Square(3,4), PAWN, 
 			     PTYPE_EMPTY, false, WHITE);
   PathEncoding path1, path2;
   CPPUNIT_ASSERT_EQUAL(BLACK, path1.turn());
@@ -89,9 +89,9 @@ void PathEncodingTest::testDag()
 
 void PathEncodingTest::testPop()
 {
-  const Move m76fu = Move(Position(7,7), Position(7,6), PAWN, 
+  const Move m76fu = Move(Square(7,7), Square(7,6), PAWN, 
 			     PTYPE_EMPTY, false, BLACK);
-  const Move m34fu = Move(Position(3,3), Position(3,4), PAWN, 
+  const Move m34fu = Move(Square(3,3), Square(3,4), PAWN, 
 			     PTYPE_EMPTY, false, WHITE);
   PathEncoding path1, path2;
   CPPUNIT_ASSERT(path1 == path2);
@@ -134,12 +134,12 @@ void PathEncodingTest::testUniq()
       continue;
     if (i % 16==0)
       std::cerr << '.';
-    for (size_t j=0; j<Position::SIZE; ++j)
+    for (size_t j=0; j<Square::SIZE; ++j)
     {
       for (int k=0; k<PTYPE_SIZE; ++k)
       {
 	const unsigned long long value
-	  = Path_Encoding_Table.get(i, Position::nth(j), (Ptype)(k+PTYPE_MIN));
+	  = Path_Encoding_Table.get(i, Square::nth(j), (Ptype)(k+PTYPE_MIN));
 	const unsigned int h = value >> 32;
 	const unsigned int l = (unsigned int)value;
 	CPPUNIT_ASSERT(l);

@@ -64,72 +64,72 @@ AttackDefenceAroundKingTest::test25White ()
   // Attack to Black King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, PBISHOP),
-				  Position(7,7),Position(9,9)));
+				  Square(7,7),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, BISHOP),
-				   Position(6,7),Position(9,9)));
+				   Square(6,7),Square(9,9)));
   CPPUNIT_ASSERT (!Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, BISHOP),
-				   Position(4,9),Position(9,9)));
+				   Square(4,9),Square(9,9)));
   CPPUNIT_ASSERT (!Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, ROOK),
-				   Position(5,9),Position(9,9)));
+				   Square(5,9),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(8,7),Position(9,9)));
+				   Square(8,7),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(7,6),Position(9,9)));
+				   Square(7,6),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(7,5),Position(9,9)));
+				   Square(7,5),Square(9,9)));
   CPPUNIT_ASSERT (!Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(7,4),Position(9,9)));
+				   Square(7,4),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(7,5),Position(9,9)));
+				   Square(7,5),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-				   Position(8,7),Position(9,9)));
+				   Square(8,7),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-				   Position(8,6),Position(9,9)));
+				   Square(8,6),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-		  Position(8,6),Position(9,9)));
+		  Square(8,6),Square(9,9)));
 
   // Defence for White King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-		  Position(2,2),Position(4,1)));
+		  Square(2,2),Square(4,1)));
 
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-		  Position(2,2),Position(4,1)));
+		  Square(2,2),Square(4,1)));
 
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-		  Position(4,4),Position(4,1)));
+		  Square(4,4),Square(4,1)));
   
   // Defence for Black King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, GOLD),
-				   Position(8,7),Position(9,9)));
+				   Square(8,7),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, GOLD),
-				   Position(8,6),Position(9,9)));
+				   Square(8,6),Square(9,9)));
   CPPUNIT_ASSERT (!Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, GOLD),
-				   Position(6,6),Position(9,9)));
+				   Square(6,6),Square(9,9)));
   
   // Attack for White King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, GOLD),
-				  Position(4,4),Position(4,1)));
+				  Square(4,4),Square(4,1)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, BISHOP),
-				  Position(6,5),Position(4,1)));
+				  Square(6,5),Square(4,1)));
 }
 
 void
@@ -153,72 +153,72 @@ AttackDefenceAroundKingTest::test25Black ()
   // Attack to Black King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, PBISHOP),
-				  Position(7,7),Position(9,9)));
+				  Square(7,7),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, BISHOP),
-				   Position(6,7),Position(9,9)));
+				   Square(6,7),Square(9,9)));
   CPPUNIT_ASSERT (!Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, BISHOP),
-				   Position(4,9),Position(9,9)));
+				   Square(4,9),Square(9,9)));
   CPPUNIT_ASSERT (!Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, ROOK),
-				   Position(5,9),Position(9,9)));
+				   Square(5,9),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(8,7),Position(9,9)));
+				   Square(8,7),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(7,6),Position(9,9)));
+				   Square(7,6),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(7,5),Position(9,9)));
+				   Square(7,5),Square(9,9)));
   CPPUNIT_ASSERT (!Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(7,4),Position(9,9)));
+				   Square(7,4),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, KNIGHT),
-				   Position(7,5),Position(9,9)));
+				   Square(7,5),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-				   Position(8,7),Position(9,9)));
+				   Square(8,7),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-				   Position(8,6),Position(9,9)));
+				   Square(8,6),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-		  Position(8,6),Position(9,9)));
+		  Square(8,6),Square(9,9)));
 
   // Defence for White King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-		  Position(2,2),Position(4,1)));
+		  Square(2,2),Square(4,1)));
 
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-		  Position(2,2),Position(4,1)));
+		  Square(2,2),Square(4,1)));
 
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (WHITE, GOLD),
-		  Position(4,4),Position(4,1)));
+		  Square(4,4),Square(4,1)));
   
   // Defence for Black King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, GOLD),
-				   Position(8,7),Position(9,9)));
+				   Square(8,7),Square(9,9)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, GOLD),
-				   Position(8,6),Position(9,9)));
+				   Square(8,6),Square(9,9)));
   CPPUNIT_ASSERT (!Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, GOLD),
-				   Position(6,6),Position(9,9)));
+				   Square(6,6),Square(9,9)));
   
   // Attack for White King
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, GOLD),
-				  Position(4,4),Position(4,1)));
+				  Square(4,4),Square(4,1)));
   CPPUNIT_ASSERT (Neighboring25Direct::
 		  hasEffect (state,newPtypeO (BLACK, BISHOP),
-				  Position(6,5),Position(4,1)));
+				  Square(6,5),Square(4,1)));
 }
 
 using namespace osl::move_classifier;
@@ -241,22 +241,22 @@ AttackDefenceAroundKingTest::testAttackBlackKing ()
 "-\n"
 ).getInitialState();
 
-  Move move1 = Move (Position (6,7),Position (7,7),
+  Move move1 = Move (Square (6,7),Square (7,7),
 			PBISHOP, PTYPE_EMPTY, false, WHITE);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<BLACK>::isMember(state, move1));
 
-  Move move2 = Move (Position (6,6),Position (6,7),
+  Move move2 = Move (Square (6,6),Square (6,7),
 			PAWN, PTYPE_EMPTY, true, WHITE);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<BLACK>::isMember(state, move2));
 
-  Move move3 = Move (Position (1,9),Position (2,9),
+  Move move3 = Move (Square (1,9),Square (2,9),
 			PSILVER, PTYPE_EMPTY, false, WHITE);
   CPPUNIT_ASSERT(!AttackDefenceAroundKing<BLACK>::isMember(state, move3));
 
-  Move move4 = Move (Position (8,6), GOLD, WHITE);
+  Move move4 = Move (Square (8,6), GOLD, WHITE);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<BLACK>::isMember(state, move4));
 
-  Move move5 = Move (Position (8,5), GOLD, WHITE);
+  Move move5 = Move (Square (8,5), GOLD, WHITE);
   CPPUNIT_ASSERT(!AttackDefenceAroundKing<BLACK>::isMember(state, move5));
 }
 
@@ -278,22 +278,22 @@ AttackDefenceAroundKingTest::testAttackWhiteKing ()
 "+\n"
 ).getInitialState();
 
-  Move move1 = Move (Position (2,5),Position (2,4),
+  Move move1 = Move (Square (2,5),Square (2,4),
 			PAWN, PTYPE_EMPTY, false, BLACK);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move1));
 
-  Move move2 = Move (Position (8,1),Position (4,1),
+  Move move2 = Move (Square (8,1),Square (4,1),
 			PROOK, PAWN, false, BLACK);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move2));
 
-  Move move3 = Move (Position (5,6),Position (4,5),
+  Move move3 = Move (Square (5,6),Square (4,5),
 			SILVER, PTYPE_EMPTY, false, BLACK);
   CPPUNIT_ASSERT(!AttackDefenceAroundKing<WHITE>::isMember(state, move3));
 
-  Move move4 = Move (Position (2,2), GOLD, BLACK);
+  Move move4 = Move (Square (2,2), GOLD, BLACK);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move4));
 
-  Move move5 = Move (Position (1,8), ROOK, BLACK);
+  Move move5 = Move (Square (1,8), ROOK, BLACK);
   CPPUNIT_ASSERT(!AttackDefenceAroundKing<WHITE>::isMember(state, move5));
 
 }
@@ -316,21 +316,21 @@ AttackDefenceAroundKingTest::testDefenceBlackKing ()
 "+\n"
 ).getInitialState();
 
-  Move move1 = Move (Position (5,6),Position (6,7),
+  Move move1 = Move (Square (5,6),Square (6,7),
 			SILVER, PTYPE_EMPTY, false, BLACK);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<BLACK>::isMember(state, move1));
 
-  Move move2 = Move (Position (6,6),Position (6,7),
+  Move move2 = Move (Square (6,6),Square (6,7),
 			PAWN, PTYPE_EMPTY, false, BLACK);
   CPPUNIT_ASSERT(!AttackDefenceAroundKing<BLACK>::isMember(state, move2));
 
-  Move move3 = Move (Position (8,8), GOLD, BLACK);
+  Move move3 = Move (Square (8,8), GOLD, BLACK);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<BLACK>::isMember(state, move3));
 
-  Move move4 = Move (Position (8,8), LANCE, BLACK);
+  Move move4 = Move (Square (8,8), LANCE, BLACK);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<BLACK>::isMember(state, move4));
 
-  Move move5 = Move (Position (9,7), LANCE, BLACK);
+  Move move5 = Move (Square (9,7), LANCE, BLACK);
   CPPUNIT_ASSERT(!AttackDefenceAroundKing<BLACK>::isMember(state, move5));
 }
 
@@ -352,23 +352,23 @@ AttackDefenceAroundKingTest::testDefenceWhiteKing ()
 "-\n"
 ).getInitialState();
 
-  Move move1 = Move (Position (1,1),Position (1,2),
+  Move move1 = Move (Square (1,1),Square (1,2),
 			LANCE, PTYPE_EMPTY, false, WHITE);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move1));
 
-  Move move2 = Move (Position (3,3),Position (4,3),
+  Move move2 = Move (Square (3,3),Square (4,3),
 			GOLD, PTYPE_EMPTY, false, WHITE);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move2));
 
-  Move move3 = Move (Position (1,3),Position (1,4),
+  Move move3 = Move (Square (1,3),Square (1,4),
 			PAWN, PTYPE_EMPTY, false, WHITE);
   CPPUNIT_ASSERT(!AttackDefenceAroundKing<WHITE>::isMember(state, move3));
 
-  Move move4 = Move (Position (4,3), GOLD, WHITE);
+  Move move4 = Move (Square (4,3), GOLD, WHITE);
   CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move4));
 
   // for open moves
-  //Move move5 = Move (Position (7,1), GOLD, WHITE);
+  //Move move5 = Move (Square (7,1), GOLD, WHITE);
   //CPPUNIT_ASSERT(AttackDefenceAroundKing<WHITE>::isMember(state, move5));
 }
 

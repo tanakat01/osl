@@ -78,7 +78,7 @@ namespace osl
       template <Player P, bool SetPieces>
       const ProofDisproof defenseEstimation(int depth,Move last_move, PieceStand& proof_pieces,
 					    Piece attacker_piece,
-					    Position target_position) const;
+					    Square target_position) const;
     public:      
       /**
        * stateがPから詰む局面かを返す.
@@ -158,10 +158,10 @@ namespace osl
        * 無駄合をなるべく生成しない，合駒生成
        */
       template <Player Defense>
-      void generateBlockingWhenLiberty0(int depth,Piece defense_king, Position attack_from,
+      void generateBlockingWhenLiberty0(int depth,Piece defense_king, Square attack_from,
 					container::MoveVector& moves) const;
       template <Player Defense>
-      int blockEstimation(Position attack_from, Position defense_king) const;
+      int blockEstimation(Square attack_from, Square defense_king) const;
     };
   } // namespace checkmate
 } // namespace osl

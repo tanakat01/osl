@@ -76,7 +76,7 @@ void HistoryToTableTest::testBestMoveInWin()
   CPPUNIT_ASSERT_EQUAL(WHITE_WIN, record->lowerBound());
   CPPUNIT_ASSERT_EQUAL(WHITE_WIN, record->upperBound());
   CPPUNIT_ASSERT(record->bestMove().getMove().isValid());
-  CPPUNIT_ASSERT_EQUAL(Move(Position(7,4),Position(8,3),
+  CPPUNIT_ASSERT_EQUAL(Move(Square(7,4),Square(8,3),
 			    SILVER,PPAWN,false,WHITE),
 		       record->bestMove().getMove());
 }
@@ -228,7 +228,7 @@ void HistoryToTableTest::testLose()
   HistoryToTable::adjustTable(state, table, BLACK_WIN, DRAW, WHITE_WIN);
 
   HashKey key = HashKey(state.state());
-  key = key.newHashWithMove(Move(Position(3,5),Position(4,6), SILVER, PTYPE_EMPTY, false, WHITE));
+  key = key.newHashWithMove(Move(Square(3,5),Square(4,6), SILVER, PTYPE_EMPTY, false, WHITE));
   const SimpleHashRecord *record = table.find(key);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(record->hasLowerBound(limit));

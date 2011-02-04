@@ -42,7 +42,7 @@ namespace osl
       typedef BoardBitEffect<BaseState> state_t;
       template <typename F>
       static void doUndoSimpleMove(state_t& s, 
-				   Position from, Position to, int promoteMask,F& func){
+				   Square from, Square to, int promoteMask,F& func){
 	BoardBitMask oldMask=s.emptyMask;
 	s.emptyMask^=(boardBitMaskTable.getMask(from)^boardBitMaskTable.getMask(to));
 	ApplyDoUndoSimpleMove<P,BaseState>::doUndoSimpleMove(s,from,to,promoteMask,func);
@@ -56,7 +56,7 @@ namespace osl
       typedef BoardBitEffect<BaseState> state_t;
       template <typename F>
       static void doUndoDropMove(state_t& s, 
-				 Position to, Ptype ptype,F& func){
+				 Square to, Ptype ptype,F& func){
 	BoardBitMask oldMask=s.emptyMask;
 	s.emptyMask^=boardBitMaskTable.getMask(to);
 	ApplyDoUndoDropMove<P,BaseState>::doUndoDropMove(s,to,ptype,func);
@@ -70,7 +70,7 @@ namespace osl
       typedef BoardBitEffect<BaseState> state_t;
       template <typename F>
       static void doUndoCaptureMove(state_t& s,
-				    Position from,Position to, Piece p1, int promoteMask,F& func){
+				    Square from,Square to, Piece p1, int promoteMask,F& func){
 	BoardBitMask oldMask=s.emptyMask;
 	s.emptyMask^=boardBitMaskTable.getMask(from);
 	ApplyDoUndoCaptureMove<P,BaseState>::doUndoCaptureMove(s,from,to,p1,promoteMask,func);

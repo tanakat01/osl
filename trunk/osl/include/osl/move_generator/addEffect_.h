@@ -28,7 +28,7 @@ namespace osl
        * @param nearMask - targetの10近傍のマスク
        */
       template<class Action>
-      static void generate(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
+      static void generate(const NumEffectState& state,Square target,Action& action,NearMask nearMask);
     };
     
     /**
@@ -42,7 +42,7 @@ namespace osl
        * 長い利きを持つもの
        */
       template<class Action>
-      static void generate(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
+      static void generate(const NumEffectState& state,Square target,Action& action,NearMask nearMask);
     };
     
 
@@ -72,9 +72,9 @@ namespace osl
        * promoteとは関係ないやつ
        */
       template<class Action>
-      static void generateKing(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
+      static void generateKing(const NumEffectState& state,Square target,Action& action,NearMask nearMask);
       template<class Action>
-      static void generateGold(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
+      static void generateGold(const NumEffectState& state,Square target,Action& action,NearMask nearMask);
       /**
        * 対象とするマスに利きを付ける手を生成する
        * @param P(template) - 手番のプレイヤー
@@ -83,8 +83,8 @@ namespace osl
        * @param action - 手が存在した時に呼び出すコールバック関数
        */
       template<class Action>
-      static void generate(const NumEffectState& state,Position target,Action& action);
-      static void generate(const NumEffectState& state,Position target,MoveVector& out)
+      static void generate(const NumEffectState& state,Square target,Action& action);
+      static void generate(const NumEffectState& state,Square target,MoveVector& out)
       {
 	move_action::Store store(out);
 	generate(state, target, store);
@@ -99,9 +99,9 @@ namespace osl
        * 内部でSafeFilter をかける．
        * Note: Action がPlayerで型付けされていると，無駄があるのでStore限定に
        */
-      static void generate(Player player, const NumEffectState& state, Position target, 
+      static void generate(Player player, const NumEffectState& state, Square target, 
 			   move_action::Store& store);
-      static void generate(Player player, const NumEffectState& state, Position target, 
+      static void generate(Player player, const NumEffectState& state, Square target, 
 			   MoveVector& out)
       {
 	move_action::Store store(out);

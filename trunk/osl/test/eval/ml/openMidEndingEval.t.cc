@@ -19,7 +19,7 @@ class OpenMidEndingEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testSymmetry);
   CPPUNIT_TEST(testIcc);
-  CPPUNIT_TEST(testKing25EmptyPositionNoEffect);
+  CPPUNIT_TEST(testKing25EmptySquareNoEffect);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testInit();
@@ -27,7 +27,7 @@ public:
   void testSymmetry();
   void testIcc();
   void testBasic();
-  void testKing25EmptyPositionNoEffect();
+  void testKing25EmptySquareNoEffect();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(OpenMidEndingEvalTest);
@@ -166,7 +166,7 @@ void OpenMidEndingEvalTest::testBasic()
   }
 }
 
-void OpenMidEndingEvalTest::testKing25EmptyPositionNoEffect()
+void OpenMidEndingEvalTest::testKing25EmptySquareNoEffect()
 {
   OpenMidEndingEval::setUp();
   
@@ -190,23 +190,23 @@ void OpenMidEndingEvalTest::testKing25EmptyPositionNoEffect()
 
       if (i == 0) 
       {
-	std::pair<CArray<int,2>, CArray<int,2> > oe = King25EmptyPositionNoEffect::eval
-	  (state, King25EmptyPositionNoEffectOpening::weights(),
-	   King25EmptyPositionNoEffectEnding::weights());
-	CPPUNIT_ASSERT(oe.first == King25EmptyPositionNoEffectOpening::eval(state));
-	CPPUNIT_ASSERT(oe.second == King25EmptyPositionNoEffectEnding::eval(state));
+	std::pair<CArray<int,2>, CArray<int,2> > oe = King25EmptySquareNoEffect::eval
+	  (state, King25EmptySquareNoEffectOpening::weights(),
+	   King25EmptySquareNoEffectEnding::weights());
+	CPPUNIT_ASSERT(oe.first == King25EmptySquareNoEffectOpening::eval(state));
+	CPPUNIT_ASSERT(oe.second == King25EmptySquareNoEffectEnding::eval(state));
 	last_opening = oe.first;
 	last_ending = oe.second;
       } 
       else 
       {
-	std::pair<CArray<int,2>, CArray<int,2> > oe = King25EmptyPositionNoEffect::evalWithUpdate
+	std::pair<CArray<int,2>, CArray<int,2> > oe = King25EmptySquareNoEffect::evalWithUpdate
 	  (state, m, 
-	   King25EmptyPositionNoEffectOpening::weights(),
-	   King25EmptyPositionNoEffectEnding::weights(),
+	   King25EmptySquareNoEffectOpening::weights(),
+	   King25EmptySquareNoEffectEnding::weights(),
 	   last_opening, last_ending);
-	CPPUNIT_ASSERT(oe.first == King25EmptyPositionNoEffectOpening::eval(state));
-	CPPUNIT_ASSERT(oe.second == King25EmptyPositionNoEffectEnding::eval(state));
+	CPPUNIT_ASSERT(oe.first == King25EmptySquareNoEffectOpening::eval(state));
+	CPPUNIT_ASSERT(oe.second == King25EmptySquareNoEffectEnding::eval(state));
 	last_opening = oe.first;
 	last_ending = oe.second;
       }

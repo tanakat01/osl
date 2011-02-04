@@ -20,21 +20,21 @@ public:
   void testXY();
   void test11();
   void test22();
-  bool inSafeRegion5x3(Position) const;
+  bool inSafeRegion5x3(Square) const;
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(Centering5x3Test);
 
-bool Centering5x3Test::inSafeRegion5x3(Position center) const
+bool Centering5x3Test::inSafeRegion5x3(Square center) const
 {
   if (! center.isOnBoard())
     return false;
   if (center != Centering3x3::adjustCenter(center))
     return false;
-  const Position tl(center.x()+2, center.y()-1);
-  const Position tr(center.x()-2, center.y()-1);
-  const Position bl(center.x()+2, center.y()+1);
-  const Position br(center.x()-2, center.y()+1);
+  const Square tl(center.x()+2, center.y()-1);
+  const Square tr(center.x()-2, center.y()-1);
+  const Square bl(center.x()+2, center.y()+1);
+  const Square br(center.x()-2, center.y()+1);
   return tl.isOnBoard()
     && tr.isOnBoard()
     && bl.isOnBoard()
@@ -43,13 +43,13 @@ bool Centering5x3Test::inSafeRegion5x3(Position center) const
 
 void Centering5x3Test::test11()
 {
-  CPPUNIT_ASSERT_EQUAL(Position(3,2), 
-		       Centering5x3::adjustCenter(Position(1,1)));
+  CPPUNIT_ASSERT_EQUAL(Square(3,2), 
+		       Centering5x3::adjustCenter(Square(1,1)));
 }
 void Centering5x3Test::test22()
 {
-  CPPUNIT_ASSERT_EQUAL(Position(3,2), 
-		       Centering5x3::adjustCenter(Position(2,2)));
+  CPPUNIT_ASSERT_EQUAL(Square(3,2), 
+		       Centering5x3::adjustCenter(Square(2,2)));
 }
 
 
@@ -59,10 +59,10 @@ void Centering5x3Test::testXY()
   {
     for (int x=0; x<=10; ++x)
     {
-      const Position target = Position(x,y);
+      const Square target = Square(x,y);
       if (target.isOnBoard())
       {
-	const Position center = Centering5x3::adjustCenter(target);
+	const Square center = Centering5x3::adjustCenter(target);
 	CPPUNIT_ASSERT_EQUAL(Centering5x3::adjustCenterNaive(target),
 			     center);
 	CPPUNIT_ASSERT(inSafeRegion5x3(center));

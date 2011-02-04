@@ -77,8 +77,8 @@ newMakeMove(Move move) const
   if (! move.isPass())
   {
     assert(move.isValid());
-    Position from=move.from();
-    Position to=move.to();
+    Square from=move.from();
+    Square to=move.to();
     Ptype capturePtype=move.capturePtype();
     PtypeO ptypeO=move.ptypeO();
     PtypeO oldPtypeO=move.oldPtypeO();
@@ -88,7 +88,7 @@ newMakeMove(Move move) const
       PtypeO capturedPtypeO=captured(capturePtypeO);
 
       Hash_Gen_Table.subHashKey(ret,to,capturePtypeO);
-      Hash_Gen_Table.addHashKey(ret,Position::STAND(),capturedPtypeO);
+      Hash_Gen_Table.addHashKey(ret,Square::STAND(),capturedPtypeO);
     }
     Hash_Gen_Table.subHashKey(ret,from,oldPtypeO);
     Hash_Gen_Table.addHashKey(ret,to,ptypeO);
@@ -104,8 +104,8 @@ newUnmakeMove(Move move) const
   if (! move.isPass())
   {
     assert(move.isValid());
-    Position from=move.from();
-    Position to=move.to();
+    Square from=move.from();
+    Square to=move.to();
     Ptype capturePtype=move.capturePtype();
     PtypeO ptypeO=move.ptypeO();
     PtypeO oldPtypeO=move.oldPtypeO();
@@ -115,7 +115,7 @@ newUnmakeMove(Move move) const
       PtypeO capturedPtypeO=captured(capturePtypeO);
 
       Hash_Gen_Table.addHashKey(ret,to,capturePtypeO);
-      Hash_Gen_Table.subHashKey(ret,Position::STAND(),capturedPtypeO);
+      Hash_Gen_Table.subHashKey(ret,Square::STAND(),capturedPtypeO);
     }
     Hash_Gen_Table.addHashKey(ret,from,oldPtypeO);
     Hash_Gen_Table.subHashKey(ret,to,ptypeO);
@@ -130,9 +130,9 @@ osl::hash::HashGenTable::HashGenTable()
   for(int j=0;j<PTYPEO_SIZE;j++)
   {
     const PtypeO pjo = (PtypeO)(j+PTYPEO_MIN);
-    for(int i=0;i<Position::SIZE;i++)
+    for(int i=0;i<Square::SIZE;i++)
     {
-      if (Position::nth(i) == Position::STAND())
+      if (Square::nth(i) == Square::STAND())
       {
 	const Ptype pj = getPtype(pjo);
 	if (isBasic(pj) && (getOwner(pjo) == BLACK))

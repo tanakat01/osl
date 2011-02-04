@@ -1,20 +1,20 @@
-/* storePtypeOPosition.h
+/* storePtypeOSquare.h
  */
 #ifndef _STORE_PTYPEO_POSITION_H
 #define _STORE_PTYPEO_POSITION_H
-#include "osl/container/ptypeOPositionVector.h"
+#include "osl/container/ptypeOSquareVector.h"
 namespace osl
 {
   namespace effect_action
   {
     /**
-     * PtypeOPositionVector に格納
+     * PtypeOSquareVector に格納
      */
-    struct StorePtypeOPosition
+    struct StorePtypeOSquare
     {
-      container::PtypeOPositionVector *out;
-      Position target;
-      StorePtypeOPosition(container::PtypeOPositionVector *s, Position t) 
+      container::PtypeOSquareVector *out;
+      Square target;
+      StorePtypeOSquare(container::PtypeOSquareVector *s, Square t) 
 	: out(s), target(t)
       {
       }
@@ -24,7 +24,7 @@ namespace osl
 	store(p);
       }
       template<Player P>
-      void doAction(Piece p, Position)
+      void doAction(Piece p, Square)
       {
 	store(p);
       }

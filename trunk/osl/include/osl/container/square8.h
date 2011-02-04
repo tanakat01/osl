@@ -3,7 +3,7 @@
 #ifndef OSL_POSITION8_H
 #define OSL_POSITION8_H
 
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/misc/fixedCapacityVector.h"
 #include "osl/misc/cstdint.h"
 #include <iosfwd>
@@ -12,25 +12,25 @@ namespace osl
 {
   namespace container
   {
-    struct Position8 : public FixedCapacityVector<uint8_t,8>
+    struct Square8 : public FixedCapacityVector<uint8_t,8>
     {
       typedef FixedCapacityVector<uint8_t,8> base_t;
-      void push_back(Position position)
+      void push_back(Square position)
       {
 	base_t::push_back(position.uintValue());
       }
-      bool isMember(Position position) const
+      bool isMember(Square position) const
       {
 	return base_t::isMember(position.uintValue());
       }
-      const Position operator[](size_t i) const
+      const Square operator[](size_t i) const
       {
-	return Position::makeDirect(base_t::operator[](i));
+	return Square::makeDirect(base_t::operator[](i));
       }
     };
-    std::ostream& operator<<(std::ostream&, const Position8&);
+    std::ostream& operator<<(std::ostream&, const Square8&);
   } // namespace container
-  using container::Position8;
+  using container::Square8;
 } // namespace osl
 
 #endif /* OSL_POSITION8_H */

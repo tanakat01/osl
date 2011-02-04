@@ -26,7 +26,7 @@ namespace osl
 	assert(p.ptype()==LANCE);
 	assert(p.isOnBoard());
 	assert(p.owner()==P);
-	const Position pos=p.position();
+	const Square pos=p.position();
 	countMobilityBoth(P,state,pos,DirectionPlayerTraits<U,P>::offset(),countAll,countSafe);
       }
       static void countBoth(Player pl,const NumEffectState& state,Piece p,int& countAll,int &countSafe){
@@ -39,8 +39,8 @@ namespace osl
        * 縦方向，利きに関係なく動けるマスの数
        */
       template<Player P>
-      static int countAll(const NumEffectState& state,Position pos,int num){
-	const Position pos1=state.getMobility(DirectionPlayerTraits<U,P>::directionByBlack,num);
+      static int countAll(const NumEffectState& state,Square pos,int num){
+	const Square pos1=state.getMobility(DirectionPlayerTraits<U,P>::directionByBlack,num);
 	int count=(P==BLACK ? pos.y()-pos1.y() : pos1.y()- pos.y())-1+
 	  (state.getPieceAt(pos1).template canMoveOn<P>() ? 1 : 0);
 	return count;
@@ -66,7 +66,7 @@ namespace osl
 	assert(p.ptype()==LANCE);
 	assert(p.isOnBoard());
 	assert(p.owner()==P);
-	const Position pos=p.position();
+	const Square pos=p.position();
 	return 
 	  countMobilitySafe(P,state,pos,DirectionPlayerTraits<U,P>::offset());
       }

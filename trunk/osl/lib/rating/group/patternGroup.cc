@@ -21,9 +21,9 @@ osl::rating::PatternGroup::PatternGroup(Direction d, Direction d2)
   target_table.fill(0);
   for (int x=1; x<=9; ++x) {
     for (int y=1; y<=9; ++y) {
-      const Position src(x,y);
-      const Position target_b = Pattern::nextPosition(BLACK, src, direction, direction2);
-      const Position target_w = Pattern::nextPosition(WHITE, src, direction, direction2);
+      const Square src(x,y);
+      const Square target_b = Pattern::nextSquare(BLACK, src, direction, direction2);
+      const Square target_w = Pattern::nextSquare(WHITE, src, direction, direction2);
       target_table[playerToIndex(BLACK)][src.index()] = target_b.uintValue();
       target_table[playerToIndex(WHITE)][src.index()] = target_w.uintValue();
     }
@@ -33,9 +33,9 @@ osl::rating::PatternGroup::PatternGroup(Direction d, Direction d2)
 int osl::rating::PatternGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
 {
   const Ptype self = move.ptype();
-  const Position position
-    = Position::makeDirect(target_table[playerToIndex(move.player())][move.to().index()]);
-  assert(position == Pattern::nextPosition(move, direction, direction2));
+  const Square position
+    = Square::makeDirect(target_table[playerToIndex(move.player())][move.to().index()]);
+  assert(position == Pattern::nextSquare(move, direction, direction2));
   const Piece p = (position == move.from()) ? Piece::EMPTY() : state.getPieceAt(position);
   const Ptype target = p.ptype();
   if (env.pattern_cache[position.index()] < 0)
@@ -117,7 +117,7 @@ int osl::rating::PatternLongGroup::findMatch(const NumEffectState& state, Move m
     return -1;
   }
   const Direction direction = makeDirection(self);
-  const PiecePosition pp = PatternLong::find(state, move, direction);
+  const PieceSquare pp = PatternLong::find(state, move, direction);
 
   int index = base;
   if (pp.first.isEdge()) {
@@ -221,7 +221,7 @@ int osl::rating::
 PatternBlockGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
 {  
   const size_t unit = ((PTYPE_MAX+1-PTYPE_PIECE_MIN)*4+2)*9;
-  const PiecePosition pp = PatternBlock::find(state, move, attacker);
+  const PieceSquare pp = PatternBlock::find(state, move, attacker);
   if (pp.first.isEdge())
     return -1;
 

@@ -27,12 +27,12 @@ CPPUNIT_TEST_SUITE_REGISTRATION(EffectUtilTest);
 
 using namespace osl;
 
-struct PositionVector : public FixedCapacityVector<Position,81>
+struct SquareVector : public FixedCapacityVector<Square,81>
 {
   
 };
 
-std::ostream& operator<<(std::ostream& os, const PositionVector& vec)
+std::ostream& operator<<(std::ostream& os, const SquareVector& vec)
 {
   for (size_t i=0; i<vec.size(); ++i)
   {
@@ -41,13 +41,13 @@ std::ostream& operator<<(std::ostream& os, const PositionVector& vec)
   return os;
 }
 
-struct StorePosition
+struct StoreSquare
 {
-  PositionVector& out;
-  StorePosition(PositionVector& o) : out(o)
+  SquareVector& out;
+  StoreSquare(SquareVector& o) : out(o)
   {
   }
-  void operator()(Position pos)
+  void operator()(Square pos)
   {
     out.push_back(pos);
   }
@@ -73,18 +73,18 @@ void EffectUtilTest::testCheapest()
   "P-00AL\n"
   "+\n";
   const NumEffectState state(CsaString(endGameState).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(8,3)),
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Square(8,3)),
 		       state.findCheapThreat
-		       (BLACK, Position(9,3)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(9,6)),
+		       (BLACK, Square(9,3)));
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Square(9,6)),
 		       state.findCheapThreat
-		       (WHITE, Position(8,8)));
+		       (WHITE, Square(8,8)));
   CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(),
 		       state.findCheapThreat
-		       (BLACK, Position(2,8)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(3,2)),
+		       (BLACK, Square(2,8)));
+  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Square(3,2)),
 		       state.findCheapThreat
-		       (WHITE, Position(2,2)));
+		       (WHITE, Square(2,2)));
 }
 
 void EffectUtilTest::testCheapestPtype()
@@ -104,10 +104,10 @@ void EffectUtilTest::testCheapestPtype()
   "P-00AL\n"
   "+\n";
   const NumEffectState state(CsaString(endGameState).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(PROOK, state.findCheapThreat(BLACK, Position(9,3)).ptype());
-  CPPUNIT_ASSERT_EQUAL(KNIGHT, state.findCheapThreat(WHITE, Position(8,8)).ptype());
-  CPPUNIT_ASSERT_EQUAL(PTYPE_EMPTY, state.findCheapThreat(BLACK, Position(2,8)).ptype());
-  CPPUNIT_ASSERT_EQUAL(GOLD, state.findCheapThreat(WHITE, Position(2,2)).ptype());
+  CPPUNIT_ASSERT_EQUAL(PROOK, state.findCheapThreat(BLACK, Square(9,3)).ptype());
+  CPPUNIT_ASSERT_EQUAL(KNIGHT, state.findCheapThreat(WHITE, Square(8,8)).ptype());
+  CPPUNIT_ASSERT_EQUAL(PTYPE_EMPTY, state.findCheapThreat(BLACK, Square(2,8)).ptype());
+  CPPUNIT_ASSERT_EQUAL(GOLD, state.findCheapThreat(WHITE, Square(2,2)).ptype());
 }
 
 
@@ -127,7 +127,7 @@ void EffectUtilTest::testSafeCaptureNotByKing()
     "P-00AL\n"
     "-\n";
   const NumEffectState state_false(CsaString(state_false_string).getInitialState());
-  const Position target = Position(9,2);
+  const Square target = Square(9,2);
   CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), EffectUtil::safeCaptureNotByKing
 		       (WHITE, state_false, target));
   
@@ -145,7 +145,7 @@ void EffectUtilTest::testSafeCaptureNotByKing()
     "P-00AL\n"
     "-\n";
   const NumEffectState state_true(CsaString(state_true_string).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(state_true.getPieceOnBoard(Position(8,1)), 
+  CPPUNIT_ASSERT_EQUAL(state_true.getPieceOnBoard(Square(8,1)), 
 		       EffectUtil::safeCaptureNotByKing
 		       (WHITE, state_true, target));
 }

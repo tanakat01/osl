@@ -2,7 +2,7 @@
  */
 #ifndef _MOVE_ACTION_NOT_KING_OPEN_FILTER_H
 #define _MOVE_ACTION_NOT_KING_OPEN_FILTER_H
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/move_action/concept.h"
@@ -26,11 +26,11 @@ namespace osl
       NotKingOpenFilter(const NumEffectState& s, OrigAction & action) 
 	: state(s), action(action) {
       }
-      bool isNotKingOpenMove(Ptype ptype,Position from,Position to)
+      bool isNotKingOpenMove(Ptype ptype,Square from,Square to)
       {
 	return !move_classifier::KingOpenMove<P>::isMember(state, ptype, from, to);
       }
-      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player 
+      void simpleMove(Square from,Square to,Ptype ptype, bool isPromote,Player 
 #ifndef NDEBUG
 		      p
 #endif
@@ -41,7 +41,7 @@ namespace osl
 	  action.simpleMove(from,to,ptype,isPromote,P,m);
       
       }
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player 
+      void unknownMove(Square from,Square to,Piece p1,Ptype ptype,bool isPromote,Player 
 #ifndef NDEBUG
 		       p
 #endif
@@ -54,7 +54,7 @@ namespace osl
       /**
        * dropMoveが自殺手になることはない
        */
-      void dropMove(Position to,Ptype ptype,Player 
+      void dropMove(Square to,Ptype ptype,Player 
 #ifndef NDEBUG
 		    p
 #endif
@@ -64,19 +64,19 @@ namespace osl
 	action.dropMove(to,ptype,P,m);
       }
       // old interfaces
-      void simpleMove(Position from,Position to,Ptype ptype, 
+      void simpleMove(Square from,Square to,Ptype ptype, 
 		      bool isPromote,Player p)
       {
 	simpleMove(from,to,ptype,isPromote,p,
 		   Move(from,to,ptype,PTYPE_EMPTY,isPromote,p));
       }
-      void unknownMove(Position from,Position to,Piece captured,
+      void unknownMove(Square from,Square to,Piece captured,
 		       Ptype ptype,bool isPromote,Player p)
       {
 	unknownMove(from,to,captured,ptype,isPromote,p,
 		    Move(from,to,ptype,captured.ptype(),isPromote,p));
       }
-      void dropMove(Position to,Ptype ptype,Player p)
+      void dropMove(Square to,Ptype ptype,Player p)
       {
 	dropMove(to,ptype,p,
 		 Move(to,ptype,p));

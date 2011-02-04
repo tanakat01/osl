@@ -27,7 +27,7 @@ void DoUndoMoveLockTest::testLock()
 {
   HistoryState state, state2;
   {
-    DoUndoMoveLock lk(state, Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, BLACK));
+    DoUndoMoveLock lk(state, Move(Square(7,7), Square(7,6), PAWN, PTYPE_EMPTY, false, BLACK));
     CPPUNIT_ASSERT(state.isConsistent());
   }
   CPPUNIT_ASSERT_EQUAL(state, state2);

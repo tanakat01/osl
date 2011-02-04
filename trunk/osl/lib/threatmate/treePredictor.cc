@@ -8,7 +8,7 @@ bool osl::threatmate::TreePredictor::predict(const NumEffectState& state,
   osl::progress::ml::NewProgress tprogress(state);
   const int progress = (tprogress.progressAttack(alt(turn)).value());
 
-  if (Neighboring8Direct::hasEffect(state, newPtypeO(turn, move.ptype()), move.to(), state.getKingPosition(alt(turn)))){
+  if (Neighboring8Direct::hasEffect(state, newPtypeO(turn, move.ptype()), move.to(), state.getKingSquare(alt(turn)))){
     King8Info K(state.Iking8Info(alt(turn)));
     if(progress>=5 || K.dropCandidate()) return true;
     if(turn==BLACK)
@@ -32,7 +32,7 @@ double osl::threatmate::TreePredictor::probability(const NumEffectState& state,
   const Player turn = alt(state.getTurn());
   osl::progress::ml::NewProgress tprogress(state);
   const int progress = (tprogress.progressAttack(alt(turn)).value());
-  if (Neighboring8Direct::hasEffect(state, newPtypeO(turn, move.ptype()), move.to(), state.getKingPosition(alt(turn)))){
+  if (Neighboring8Direct::hasEffect(state, newPtypeO(turn, move.ptype()), move.to(), state.getKingSquare(alt(turn)))){
     if (progress > 4) {
       if (progress > 5)
 	return 0.87601;

@@ -4,7 +4,7 @@
 #define _MOVE_CLASSIFIER_DIRECTCHECK_H
 
 #include "osl/ptype.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/player.h"
 namespace osl
 {
@@ -14,12 +14,12 @@ namespace osl
     struct DirectCheck
     {
       template<class State>
-      static bool isMember(const State& state, Ptype ptype, Position to)
+      static bool isMember(const State& state, Ptype ptype, Square to)
       {
 	/**
 	 * 最初から王手ということはない．
 	 */
-	assert(!state.template hasEffectBy<P>(state.template getKingPosition<PlayerTraits<P>::opponent>()));
+	assert(!state.template hasEffectBy<P>(state.template getKingSquare<PlayerTraits<P>::opponent>()));
 	/**
 	 * stateを動かしていないので，fromにある駒がtoからの利きを
 	 * blockすることは
@@ -27,11 +27,11 @@ namespace osl
 	 * だったとして矛盾するのでOK
 	 */
 	return state.hasEffectFromTo(newPtypeO(P,ptype),to,
-				     state.template getKingPosition<PlayerTraits<P>::opponent>());
+				     state.template getKingSquare<PlayerTraits<P>::opponent>());
       }
 
       template<class State>
-      static bool isMember(const State& state, Ptype ptype, Position /*from*/, Position to)
+      static bool isMember(const State& state, Ptype ptype, Square /*from*/, Square to)
       {
 	return isMember(state, ptype, to);
       }

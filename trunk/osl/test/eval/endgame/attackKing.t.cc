@@ -39,7 +39,7 @@ void EndgameAttackKingTest::testSymmetry()
 {
   for (int king_x=1; king_x <= 9; ++king_x) {
     for (int king_y=1; king_y <= 9; ++king_y) {
-      const Position bkp(king_x, king_y);
+      const Square bkp(king_x, king_y);
       const Piece king_b = Piece::makeKing(BLACK, bkp);
       const Piece king_w = Piece::makeKing(WHITE, bkp.rotate180());
 
@@ -48,8 +48,8 @@ void EndgameAttackKingTest::testSymmetry()
 	const PtypeO ptypeo_w = newPtypeO(WHITE, static_cast<Ptype>(ptype));
 	for (int x=1; x <= 9; ++x) {
 	  for (int y=1; y <= 9; ++y) {
-	    const Position position_b(x,y);
-	    const Position position_w = position_b.rotate180();
+	    const Square position_b(x,y);
+	    const Square position_w = position_b.rotate180();
 
 	    if (king_w.position() == position_b)
 	      continue;
@@ -72,12 +72,12 @@ void EndgameAttackKingTest::testSymmetry()
 
 void EndgameAttackKingTest::testPawnLance()
 {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
 
-  const Position p58(5,8);
-  const Position p52(5,2);
+  const Square p58(5,8);
+  const Square p52(5,2);
   // 1つしか動けない香は歩と同じ点数
   CPPUNIT_ASSERT_EQUAL(AttackKing::valueOf(black_king, newPtypeO(WHITE,PAWN), 
 					   p58),
@@ -109,14 +109,14 @@ void EndgameAttackKingTest::testPawnLance()
 
 void EndgameAttackKingTest::testGold()
 {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
 
-  const Position p51(5,1);
-  const Position p52(5,2);
-  const Position p58(5,8);
-  const Position p59(5,9);
+  const Square p51(5,1);
+  const Square p52(5,2);
+  const Square p58(5,8);
+  const Square p59(5,9);
   // 1段目減点
   CPPUNIT_ASSERT(AttackKing::valueOf(black_king, newPtypeO(WHITE,GOLD), p58)
 		 < AttackKing::valueOf(black_king, newPtypeO(WHITE,GOLD), p59));
@@ -126,12 +126,12 @@ void EndgameAttackKingTest::testGold()
 
 void EndgameAttackKingTest::testDirection(Ptype ptype)
 {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
 
-  const Position up(4,4);
-  const Position down(4,6);
+  const Square up(4,4);
+  const Square down(4,6);
 
   // 上から抑える方が点数が高い
   const int white_attack_front
@@ -153,19 +153,19 @@ void EndgameAttackKingTest::testDirection(Ptype ptype)
 }
 
 void EndgameAttackKingTest::testStand() {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
 
   const int black_attack
     = AttackKing::valueOf(white_king, newPtypeO(BLACK,GOLD), 
-			  Position::STAND());
+			  Square::STAND());
   CPPUNIT_ASSERT_EQUAL(static_cast<int>(Ptype_Eval_Table.value(GOLD) * 1.1),
 		       black_attack);
 
   const int white_attack
     = AttackKing::valueOf(black_king, newPtypeO(WHITE,GOLD), 
-			  Position::STAND());
+			  Square::STAND());
   CPPUNIT_ASSERT_EQUAL(static_cast<int>(-Ptype_Eval_Table.value(GOLD) * 1.1),
 		       white_attack);
 }
@@ -173,7 +173,7 @@ void EndgameAttackKingTest::testStand() {
 
 void EndgameAttackKingTest::testShow()
 {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
   // debug 用
@@ -183,7 +183,7 @@ void EndgameAttackKingTest::testShow()
     {
       std::cerr << std::setw(4) 
 		<< AttackKing::valueOf(black_king, newPtypeO(WHITE,PAWN), 
-				       Position(x,y));
+				       Square(x,y));
     }
     std::cerr << "\n";
   }    
@@ -195,7 +195,7 @@ void EndgameAttackKingTest::testShow()
     {
       std::cerr << std::setw(4) 
 		<< AttackKing::valueOf(white_king, newPtypeO(BLACK,PAWN), 
-				       Position(x,y));
+				       Square(x,y));
     }
     std::cerr << "\n";
   }    

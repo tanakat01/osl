@@ -124,7 +124,7 @@ void QuiescenceSearchTest::test050313()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int result = searcher.search(WHITE, ev, 
-				       Move(Position(8,1),ROOK,BLACK));
+				       Move(Square(8,1),ROOK,BLACK));
     CPPUNIT_ASSERT(result < 1000000);
   }
   {
@@ -146,7 +146,7 @@ void QuiescenceSearchTest::test050313()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int result = searcher.search(WHITE, ev, 
-				       Move(Position(8,6),GOLD,BLACK));
+				       Move(Square(8,6),GOLD,BLACK));
     CPPUNIT_ASSERT(result < -5000000);
     CPPUNIT_ASSERT(searcher.nodeCount() < 5000); // 1手詰なんだけど...
   }
@@ -169,7 +169,7 @@ void QuiescenceSearchTest::test050313()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int result = searcher.search(BLACK, ev, 
-				       Move(Position(8,8),SILVER,WHITE));
+				       Move(Square(8,8),SILVER,WHITE));
     CPPUNIT_ASSERT(result < 0);
   }
 }
@@ -195,7 +195,7 @@ void QuiescenceSearchTest::testLose2()
   SimpleHashTable table(1000,-6);
   qsearch_t searcher(sstate, table);
   PieceEval ev(state);
-  const int result = searcher.search<BLACK>(ev, Move(Position(9,7),PAWN,WHITE));
+  const int result = searcher.search<BLACK>(ev, Move(Square(9,7),PAWN,WHITE));
   CPPUNIT_ASSERT(result < -100000);
 }
 
@@ -217,7 +217,7 @@ void QuiescenceSearchTest::testLose()
   SimpleHashTable table(0);
   qsearch_t searcher(sstate, table);
   PieceEval ev(state);
-  const int val1 = searcher.search(BLACK, ev, Move(Position(5,7),PAWN,WHITE));
+  const int val1 = searcher.search(BLACK, ev, Move(Square(5,7),PAWN,WHITE));
   // TODO: まだ必死は認識できない
   // CPPUNIT_ASSERT_EQUAL(FixedEval::winValue(WHITE), val1);
   // std::cerr << val1 << "\n";
@@ -241,7 +241,7 @@ void QuiescenceSearchTest::testForcedEscape()
   SimpleHashTable table(0);
   qsearch_t searcher(sstate, table);
   PieceEval ev(state);
-  const int val1 = searcher.search(BLACK, ev, Move(Position(5,7),PAWN,WHITE));
+  const int val1 = searcher.search(BLACK, ev, Move(Square(5,7),PAWN,WHITE));
   CPPUNIT_ASSERT(val1 <= -PtypeEvalTraits<KNIGHT>::val*2);
 }
 
@@ -265,7 +265,7 @@ void QuiescenceSearchTest::testKnightAttack()
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(BLACK, ev, Move(Position(3,4),KNIGHT,WHITE));
+    const int val1 = searcher.search(BLACK, ev, Move(Square(3,4),KNIGHT,WHITE));
     CPPUNIT_ASSERT(val1 > 0);
   }
   {
@@ -285,7 +285,7 @@ void QuiescenceSearchTest::testKnightAttack()
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(BLACK, ev, Move(Position(1,6),PAWN,WHITE));
+    const int val1 = searcher.search(BLACK, ev, Move(Square(1,6),PAWN,WHITE));
     CPPUNIT_ASSERT(val1 < 0);
   }
 #endif
@@ -310,7 +310,7 @@ void QuiescenceSearchTest::testNoCapture()
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(BLACK, ev, Move(Position(8,2),ROOK,WHITE));
+    const int val1 = searcher.search(BLACK, ev, Move(Square(8,2),ROOK,WHITE));
     CPPUNIT_ASSERT_EQUAL(0, val1);
   }
   {
@@ -329,7 +329,7 @@ void QuiescenceSearchTest::testNoCapture()
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(WHITE, ev, Move(Position(5,6),PAWN,BLACK));
+    const int val1 = searcher.search(WHITE, ev, Move(Square(5,6),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(0, val1);
   }
 }
@@ -353,7 +353,7 @@ void QuiescenceSearchTest::testCaptureBlack()
     SearchState2Core sstate(state1, checkmate_searcher);
     qsearch_t searcher1(sstate, table);
     PieceEval ev(state1);
-    const int val1 = searcher1.search(BLACK, ev, Move(Position(8,6),ROOK,WHITE));
+    const int val1 = searcher1.search(BLACK, ev, Move(Square(8,6),ROOK,WHITE));
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<ROOK>::val*2, val1);
   }
   {    
@@ -373,7 +373,7 @@ void QuiescenceSearchTest::testCaptureBlack()
     qsearch_t searcher2(sstate, table);
     PieceEval ev2(state2);
     const int val2 = searcher2.search(BLACK, ev2, 
-				      Move(Position(8,6),ROOK,WHITE));
+				      Move(Square(8,6),ROOK,WHITE));
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2); //  + 脅威
   }
 }
@@ -397,7 +397,7 @@ void QuiescenceSearchTest::testCaptureWhite()
     SearchState2Core sstate(state1, checkmate_searcher);
     qsearch_t searcher1(sstate, table);
     PieceEval ev(state1);
-    const int val1 = searcher1.search(WHITE, ev, Move(Position(8,7),PAWN,BLACK));
+    const int val1 = searcher1.search(WHITE, ev, Move(Square(8,7),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<PROOK>::val
 			 -PtypeEvalTraits<PAWN>::val*2
 			 +PtypeEvalTraits<ROOK>::val,
@@ -419,7 +419,7 @@ void QuiescenceSearchTest::testCaptureWhite()
     SearchState2Core sstate(state2, checkmate_searcher);
     qsearch_t searcher2(sstate, table);
     PieceEval ev2(state2);
-    const int val2 = searcher2.search(WHITE, ev2, Move(Position(7,8),SILVER,BLACK));
+    const int val2 = searcher2.search(WHITE, ev2, Move(Square(7,8),SILVER,BLACK));
     CPPUNIT_ASSERT_EQUAL(0, val2); // 0 + 脅威
   }
 }
@@ -445,7 +445,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     SearchState2Core sstate(state0, checkmate_searcher);
     qsearch_t searcher0(sstate, table);
     PieceEval ev0(state0);
-    const int val0 = searcher0.search(WHITE, ev0, Move(Position(3,2),SILVER,BLACK));
+    const int val0 = searcher0.search(WHITE, ev0, Move(Square(3,2),SILVER,BLACK));
     CPPUNIT_ASSERT_EQUAL(-Pawn*2+Psilver-Silver, val0);
   }
   {
@@ -466,7 +466,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     CPPUNIT_ASSERT_EQUAL(0, PieceEval(state1).value());
     qsearch_t searcher1(sstate, table);
     PieceEval ev(state1);
-    const int val1 = searcher1.search(WHITE, ev, Move(Position(3,2),GOLD,BLACK));
+    const int val1 = searcher1.search(WHITE, ev, Move(Square(3,2),GOLD,BLACK));
     CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<PAWN>::val*2, val1);
   }
   {
@@ -490,7 +490,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     PieceEval ev(state2);
     if (OslConfig::verbose())
       std::cerr << ev.value() << "\n";
-    const Move last_move = Move(Position(3,9),SILVER,WHITE);
+    const Move last_move = Move(Square(3,9),SILVER,WHITE);
     const int val2 = searcher2.search(BLACK, ev, last_move);
     const int val2n = searcher2.search<BLACK>(-899, -895, ev, last_move);
     CPPUNIT_ASSERT_EQUAL(val2, val2n);
@@ -516,7 +516,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     if (OslConfig::verbose())
       std::cerr << ev.value() << "\n";
     // +2818OU -4938NG PASS
-    const Move last_move = Move(Position(3,9),BISHOP,WHITE);
+    const Move last_move = Move(Square(3,9),BISHOP,WHITE);
     const int val3  = searcher3.search(BLACK, ev, last_move);
     const int val3n = searcher3.search<BLACK>(val3-1, val3+1, 
 					      ev, last_move);
@@ -545,7 +545,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(BLACK, ev, Move(Position(2,3),PAWN,WHITE));
+    const int val1 = searcher.search(BLACK, ev, Move(Square(2,3),PAWN,WHITE));
     CPPUNIT_ASSERT_EQUAL(FixedEval::winByCheckmate(BLACK), val1);
   }
   {
@@ -564,7 +564,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(WHITE, ev, Move(Position(7,6),PAWN,BLACK));
+    const int val1 = searcher.search(WHITE, ev, Move(Square(7,6),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(Pawn*2, val1);
   }
   {
@@ -583,7 +583,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(WHITE, ev, Move(Position(7,6),PAWN,BLACK));
+    const int val1 = searcher.search(WHITE, ev, Move(Square(7,6),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<ROOK>::val*2, val1);
   }
   {
@@ -603,7 +603,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const int val1 = searcher.search(WHITE, ev, Move(Position(8,2),GOLD,BLACK));
+    const int val1 = searcher.search(WHITE, ev, Move(Square(8,2),GOLD,BLACK));
     CPPUNIT_ASSERT_EQUAL(Pawn*2, val1);
   }
   {
@@ -627,7 +627,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int val1 = searcher.search(WHITE, ev, 
-				     Move(Position(5,1),Position(4,1),
+				     Move(Square(5,1),Square(4,1),
 					     PKNIGHT,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT(eval::isConsistentValueForNormalState<PieceEval>(val1));
     CPPUNIT_ASSERT(! FixedEval::isWinValue(BLACK, val1));
@@ -742,7 +742,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<WHITE>
-      (1001, -1001, ev, Move(Position(2,6),PAWN,BLACK));
+      (1001, -1001, ev, Move(Square(2,6),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(0, value);
   }
   {
@@ -762,7 +762,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<WHITE>
-      (1001, -1001, ev, Move(Position(2,4),PAWN,BLACK));
+      (1001, -1001, ev, Move(Square(2,4),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(0, value);
   }
   {
@@ -782,7 +782,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<WHITE>
-      (1001, -1001, ev, Move(Position(2,4),PAWN,BLACK));
+      (1001, -1001, ev, Move(Square(2,4),PAWN,BLACK));
     CPPUNIT_ASSERT_EQUAL(-Pawn*2, value);
   }
   {
@@ -802,7 +802,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<BLACK>
-      (-1001, 1001, ev, Move(Position(4,7),KNIGHT,WHITE));
+      (-1001, 1001, ev, Move(Square(4,7),KNIGHT,WHITE));
     CPPUNIT_ASSERT_EQUAL(0, value);
   }
   {				// 詰
@@ -825,7 +825,7 @@ void QuiescenceSearchTest::testTakeBack()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int value = searcher.takeBackValue<BLACK>
-      (-10001,+10001,ev,Move(Position(3,8),Position(3,7),PSILVER,GOLD,false,WHITE));
+      (-10001,+10001,ev,Move(Square(3,8),Square(3,7),PSILVER,GOLD,false,WHITE));
     CPPUNIT_ASSERT_EQUAL(FixedEval::winByCheckmate(WHITE), value);
   }
 }
@@ -1144,7 +1144,7 @@ void QuiescenceSearchTest::testFocalPawn()
     SimpleHashTable table(10000,-6);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const Move m24fu(Position(2,5),Position(2,4),PAWN,PTYPE_EMPTY,false,BLACK);
+    const Move m24fu(Square(2,5),Square(2,4),PAWN,PTYPE_EMPTY,false,BLACK);
     const int val = searcher.search(WHITE, ev, m24fu);
     CPPUNIT_ASSERT(val > 0);	// 先手有利!
   }
@@ -1166,7 +1166,7 @@ void QuiescenceSearchTest::testFocalPawn()
     SimpleHashTable table(10000,-6);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
-    const Move m24fu(Position(2,5),Position(2,4),PAWN,PTYPE_EMPTY,false,BLACK);
+    const Move m24fu(Square(2,5),Square(2,4),PAWN,PTYPE_EMPTY,false,BLACK);
     const int val = searcher.search(WHITE, ev, m24fu);
     CPPUNIT_ASSERT(val > 0);	// 先手有利!
   }

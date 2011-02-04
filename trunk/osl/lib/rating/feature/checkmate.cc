@@ -9,7 +9,7 @@ struct osl::rating::Threatmate::Helper
 {
   bool *result;
   NumEffectState *state;
-  void operator()(Position) 
+  void operator()(Square) 
   {
     if (state->inCheck(state->getTurn())
 	|| state->inCheck(alt(state->getTurn()))) {
@@ -23,7 +23,7 @@ struct osl::rating::Threatmate::Helper
 };
 
 bool osl::rating::
-Threatmate::knight2Step(const NumEffectState& state, Move move, Position king) 
+Threatmate::knight2Step(const NumEffectState& state, Move move, Square king) 
 {
   if (move.ptype() != KNIGHT)
     return false;
@@ -34,17 +34,17 @@ Threatmate::knight2Step(const NumEffectState& state, Move move, Position king)
   return (x == king.x() || abs(king.x() - x) == 2);
 }
 bool osl::rating::
-Threatmate::captureForKnightCheck(const NumEffectState& state, Move move, Position king)
+Threatmate::captureForKnightCheck(const NumEffectState& state, Move move, Square king)
 {
   const Player defender = alt(state.getTurn());
-  const CArray<Position,2> knight_position = {{
-      Board_Table.nextPosition(defender, king, UUR),
-      Board_Table.nextPosition(defender, king, UUL)
+  const CArray<Square,2> knight_position = {{
+      Board_Table.nextSquare(defender, king, UUR),
+      Board_Table.nextSquare(defender, king, UUL)
     }};
   const Piece captured = state.getPieceOnBoard(move.to());
   assert(captured.isPiece());
   for (int i=0; i<2; ++i) {
-    const Position kp = knight_position[i];
+    const Square kp = knight_position[i];
     const Piece p = state.getPieceAt(kp);
     if (state.hasEffectNotBy(defender, captured, kp))
       continue;
@@ -62,7 +62,7 @@ Threatmate::captureForKnightCheck(const NumEffectState& state, Move move, Positi
 bool osl::rating::Threatmate::isCandidate(const NumEffectState& state, Move move) 
 {
   const Player defender = alt(state.getTurn());
-  const Position king = state.getKingPosition(defender);
+  const Square king = state.getKingSquare(defender);
   if (Neighboring8Direct::hasEffectOrAdditional(state, move.ptypeO(), move.to(), king)
       || Neighboring8::isNeighboring8(move.to(), king)
       || state.selectLong(move.to(), alt(state.getTurn())).any() // todo: refinement

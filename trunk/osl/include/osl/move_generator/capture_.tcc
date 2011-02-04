@@ -17,7 +17,7 @@ namespace osl
     namespace capture
     {
       template<Player P,class Action>
-      void generate(const NumEffectState& state,Position target,Action& action,PieceMask pieces)
+      void generate(const NumEffectState& state,Square target,Action& action,PieceMask pieces)
       {
 	Piece p1=state.getPieceAt(target);
 	while(pieces.any()){
@@ -33,7 +33,7 @@ namespace osl
     template<class Action>
     template<Player P>
     void Capture<Action>::
-    generate(const NumEffectState& state,Position target,Action& action)
+    generate(const NumEffectState& state,Square target,Action& action)
     {
       assert(target.isOnBoard());
       PieceMask pieces=state.getOnBoardMask(P)&state.getEffect(target);
@@ -43,7 +43,7 @@ namespace osl
     template<class Action>
     template<Player P>
     void Capture<Action>::
-    escapeByCapture(const NumEffectState& state,Position target,Piece piece,Action& action)
+    escapeByCapture(const NumEffectState& state,Square target,Piece piece,Action& action)
     {
       PieceMask pieces=state.getOnBoardMask(P)&state.getEffect(target);
       pieces.reset(piece.number());
@@ -56,7 +56,7 @@ namespace osl
 template<class Action>
 template<osl::Player P>
 void osl::move_generator::Capture<Action>::
-generate1(const NumEffectState& state,Position target,
+generate1(const NumEffectState& state,Square target,
 	  Action& action)
 {
   Piece move = state.findCheapThreatNotBy(P, target, state.pinOrOpen(P));

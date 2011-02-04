@@ -16,36 +16,36 @@ namespace osl
     struct AdditionalEffect
     {
     private:
-      static void find(const NumEffectState&, Position target, 
+      static void find(const NumEffectState&, Square target, 
 		       const PieceVector& direct_effects,
 		       PieceVector& black, PieceVector& white);
       template <int count_max>
-      static int count(const NumEffectState&, Position target, 
+      static int count(const NumEffectState&, Square target, 
 		       Player attack);
     public:
       /**
        * target に attack の追加利きが一つでもあるか．
        * 相手の影利きが先にある場合は対象としない．
        */
-      static bool hasEffect(const NumEffectState&, Position target, 
+      static bool hasEffect(const NumEffectState&, Square target, 
 			    Player attack);
-      static bool hasEffectStable(const NumEffectState&, Position target, 
+      static bool hasEffectStable(const NumEffectState&, Square target, 
 				  Player attack);
       /**
        * target に attack の追加利きを二つまで数える.
        * 相手の影利きの駒以降は対象としない．
        */
-      static int count2(const NumEffectState&, Position target, 
+      static int count2(const NumEffectState&, Square target, 
 			      Player attack);
       /**
        * target に対する追加利きのある Piece を black, white に求める.
        * [*] +KI -HI +HI の場合，-HIも+HIもカウント.
        */
-      static void find(const NumEffectState&, Position target, 
+      static void find(const NumEffectState&, Square target, 
 		       PieceVector& black, PieceVector& white);
-      static void count(const NumEffectState&, Position target,
+      static void count(const NumEffectState&, Square target,
 			int& black, int& white);
-      static int count(const NumEffectState& state, Player pl, Position target)
+      static int count(const NumEffectState& state, Player pl, Square target)
       {
 	int black, white;
 	count(state, target, black, white);

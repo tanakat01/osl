@@ -7,8 +7,8 @@ namespace osl
 {
   namespace container
   {
-  class PtypeOPositionVector
-    : public FixedCapacityVector<std::pair<PtypeO,Position>,Piece::SIZE>
+  class PtypeOSquareVector
+    : public FixedCapacityVector<std::pair<PtypeO,Square>,Piece::SIZE>
   {
   public:
     /**
@@ -17,7 +17,7 @@ namespace osl
     void sort();
   };
   } // namespace container
-  using container::PtypeOPositionVector;
+  using container::PtypeOSquareVector;
 } // namespace osl
 #endif // OSL_PTYPEOPOSITIONVECTOR_H
 // ;;; Local Variables:

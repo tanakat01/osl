@@ -5,10 +5,10 @@
 double osl::threatmate::RichPredictor::predict(const NumEffectState& state, 
 					       const Move move){
   const Player turn = alt(state.getTurn());
-  const Position opKingPosition = state.getKingPosition(alt(turn));
-  const int x = opKingPosition.x();
-  const int y = opKingPosition.y();
-  const Position to = move.to();
+  const Square opKingSquare = state.getKingSquare(alt(turn));
+  const int x = opKingSquare.x();
+  const int y = opKingSquare.y();
+  const Square to = move.to();
   const int distance_m = abs(x - to.x()) + abs(y - to.y());
   const int sign = -1 + 2 * (turn == BLACK);
   const int min = -1;
@@ -22,7 +22,7 @@ double osl::threatmate::RichPredictor::predict(const NumEffectState& state,
 
   for (int i=min; i<=max; i++)
     for (int j=min; j<=max; j++){
-      Position pos(x+j, y+i);
+      Square pos(x+j, y+i);
       if (pos.isOnBoard()){
 	int eff_w   = state.countEffect(alt(turn),pos);
 	effect_w   += eff_w;
@@ -37,7 +37,7 @@ double osl::threatmate::RichPredictor::predict(const NumEffectState& state,
   int escapeKing = 0;
   for (int i=min; i<=max; i++)
     for (int j=min; j<=max; j++){
-      Position pos(x+j, y+i);
+      Square pos(x+j, y+i);
       if (pos.isOnBoard()){
 	Piece pieceOnBoard = state.getPieceOnBoard(pos);
 	if ((pieceOnBoard == Piece::EMPTY()) || (pieceOnBoard.owner() != alt(turn)))
@@ -58,7 +58,7 @@ double osl::threatmate::RichPredictor::predict(const NumEffectState& state,
   double neigh8 = 0.0;
   for (int i=min; i<=max; i++)
     for (int j=min; j<=max; j++){
-      Position pos(x+sign*j, y+sign*i);
+      Square pos(x+sign*j, y+sign*i);
       if (pos.isOnBoard())
 	neigh8 += neigh[3*(i+1)+j+1]*state.hasEffectByPiece(state.getPieceOnBoard(to), pos);
     }

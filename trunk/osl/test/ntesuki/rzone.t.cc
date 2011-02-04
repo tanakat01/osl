@@ -59,7 +59,7 @@ namespace osl
       {
 	for (int y = 1; y <= 9; ++y)
 	{
-	  Position pos(x, y);
+	  Square pos(x, y);
 	  if (x ==5 && y == 9)
 	  {
 	    CPPUNIT_ASSERT(rzone.test(pos));
@@ -74,23 +74,23 @@ namespace osl
 
     void testAdd()
     {
-      Rzone rzone1(Position(5,9));
-      Rzone rzone2(Position(5,8));
+      Rzone rzone1(Square(5,9));
+      Rzone rzone2(Square(5,8));
       Rzone rzone = rzone1 + rzone2;
 
-      CPPUNIT_ASSERT(rzone.test(Position(5,8)));
-      CPPUNIT_ASSERT(rzone.test(Position(5,9)));
-      CPPUNIT_ASSERT(!rzone.test(Position(4,8)));
-      CPPUNIT_ASSERT(!rzone.test(Position(4,9)));
-      CPPUNIT_ASSERT(!rzone.test(Position(6,8)));
-      CPPUNIT_ASSERT(!rzone.test(Position(6,9)));
-      CPPUNIT_ASSERT(!rzone.test(Position(5,7)));
+      CPPUNIT_ASSERT(rzone.test(Square(5,8)));
+      CPPUNIT_ASSERT(rzone.test(Square(5,9)));
+      CPPUNIT_ASSERT(!rzone.test(Square(4,8)));
+      CPPUNIT_ASSERT(!rzone.test(Square(4,9)));
+      CPPUNIT_ASSERT(!rzone.test(Square(6,8)));
+      CPPUNIT_ASSERT(!rzone.test(Square(6,9)));
+      CPPUNIT_ASSERT(!rzone.test(Square(5,7)));
     }
 
     void testSub()
     {
-      Rzone rzone1(Position(5,9));
-      Rzone rzone2(Position(5,8));
+      Rzone rzone1(Square(5,9));
+      Rzone rzone2(Square(5,8));
       Rzone rzone = rzone1 + rzone2;
 
       bool exception_handled = false;
@@ -110,20 +110,20 @@ namespace osl
 
     void testUpdate()
     {
-      Rzone rzone1(Position(5,9));
-      Rzone rzone2(Position(5,8));
-      Rzone rzone3(Position(5,7));
+      Rzone rzone1(Square(5,9));
+      Rzone rzone2(Square(5,8));
+      Rzone rzone3(Square(5,7));
 
       rzone1 = rzone1 + rzone3;
       rzone2 = rzone2 + rzone3;
       Rzone rzone = rzone1.update(rzone2);
 
-      CPPUNIT_ASSERT(!rzone.test(Position(5,7)));
-      CPPUNIT_ASSERT(rzone.test(Position(5,8)));
-      CPPUNIT_ASSERT(!rzone.test(Position(5,9)));
-      CPPUNIT_ASSERT(rzone1.test(Position(5,7)));
-      CPPUNIT_ASSERT(rzone1.test(Position(5,8)));
-      CPPUNIT_ASSERT(rzone1.test(Position(5,9)));
+      CPPUNIT_ASSERT(!rzone.test(Square(5,7)));
+      CPPUNIT_ASSERT(rzone.test(Square(5,8)));
+      CPPUNIT_ASSERT(!rzone.test(Square(5,9)));
+      CPPUNIT_ASSERT(rzone1.test(Square(5,7)));
+      CPPUNIT_ASSERT(rzone1.test(Square(5,8)));
+      CPPUNIT_ASSERT(rzone1.test(Square(5,9)));
     }
   };
 } // namespace osl

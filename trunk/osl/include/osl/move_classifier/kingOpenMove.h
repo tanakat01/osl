@@ -31,13 +31,13 @@ namespace osl
        * 59 - 51はpinにはならないし，今は U -> DはopenではないとしているのでOK
        */
       static bool isMember(const NumEffectState& state, 
-			   Ptype /*ptype*/,Position from,Position to)
+			   Ptype /*ptype*/,Square from,Square to)
       {
 	int num=state.getPieceAt(from).number();
 	assert(Piece::isPieceNum(num));
 	if(!state.pinOrOpen(P).test(num)) return false;
 	// from to kingが一直線に並べば false
-	Position king=state.getKingPosition<P>();
+	Square king=state.getKingSquare<P>();
 	return Board_Table.getShort8Unsafe<P>(king,to)
 	  != Board_Table.getShort8<P>(king,from);
       }
@@ -45,16 +45,16 @@ namespace osl
        * @param exceptFor ここからの利きは除外
        */
       static bool isMember(const NumEffectState& state, 
-			   Ptype ptype,Position from,Position to,
-			   Position exceptFor)
+			   Ptype ptype,Square from,Square to,
+			   Square exceptFor)
       {
 	return isMemberMain<true>(state, ptype, from, to, exceptFor);
       }
     private:
       template <bool hasException>
       static bool isMemberMain(const NumEffectState& state, 
-			       Ptype ptype,Position from,Position to,
-			       Position exceptFor);
+			       Ptype ptype,Square from,Square to,
+			       Square exceptFor);
     };
 
     template <Player P> struct ClassifierTraits<KingOpenMove<P> >

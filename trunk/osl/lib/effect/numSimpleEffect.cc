@@ -22,7 +22,7 @@ bool osl::effect::operator==(const NumSimpleEffectTable& et1,const NumSimpleEffe
 {
   for(int y=1;y<=9;y++)
     for(int x=9;x>0;x--){
-      Position pos(x,y);
+      Square pos(x,y);
       if (!(et1.getEffect(pos)==et2.getEffect(pos))) return false;
     }
   if (! (et1.effected_mask == et2.effected_mask))
@@ -39,7 +39,7 @@ std::ostream& osl::effect::operator<<(std::ostream& os,const NumSimpleEffectTabl
   os << "Effect" << std::endl;
   for(int y=1;y<=9;y++){
     for(int x=9;x>0;x--){
-      Position pos(x,y);
+      Square pos(x,y);
       os << effectTable.getEffect(pos) << " ";
     }
     os << std::endl;
@@ -47,7 +47,7 @@ std::ostream& osl::effect::operator<<(std::ostream& os,const NumSimpleEffectTabl
   os << "Effect" << std::endl;
   for(int y=1;y<=9;y++){
     for(int x=9;x>0;x--){
-      Position pos(x,y);
+      Square pos(x,y);
       os << effectTable.getEffect(pos) << " ";
     }
     os << std::endl;

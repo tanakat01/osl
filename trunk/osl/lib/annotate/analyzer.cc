@@ -114,7 +114,7 @@ EscapeFromCheck::matchMain(const NumEffectState& src, const vector<Move>& moves,
   {
     const PtypeO captured = moves[last_move].capturePtypeO();
     if (src.hasEffectFromTo(captured, moves[last_move].to(),
-			    src.getKingPosition(alt(src.getTurn()))))
+			    src.getKingSquare(alt(src.getTurn()))))
       return true;
   }
   return false;
@@ -145,7 +145,7 @@ CheckmateForCapture::match(AnalysesResult& shared,
 {
   if (last_move < 0 || shared.escape_from_check == True)
     return;
-  const Position last_to = history[last_move].to();
+  const Square last_to = history[last_move].to();
   if (! src.hasEffectBy(src.getTurn(), last_to))
     return;
   MoveVector all, moves;
@@ -187,7 +187,7 @@ CheckmateForEscape::match(AnalysesResult& shared,
 {
   if (last_move < 0)
     return;
-  const Position last_to = history[last_move].to();
+  const Square last_to = history[last_move].to();
   if (! src.inCheck() || src.hasEffectBy(src.getTurn(), last_to))
     return;
   // 取れない王手
@@ -198,7 +198,7 @@ CheckmateForEscape::match(AnalysesResult& shared,
   BOOST_FOREACH (Move move, moves) 
   {
     // treat chuai as safe
-    const Position to = move.to();
+    const Square to = move.to();
     if (src.hasEffectBy(alt(src.getTurn()), to)
 	&& (src.countEffect(src.getTurn(), to)
 	    - (move.isDrop() ? 0 : 1) == 0))
@@ -237,7 +237,7 @@ ThreatmateIfMorePieces::suitable(const NumEffectState& state, Piece p)
     if (state.selectLong(p.position(), alt(p.owner())).any())
       return false;
     if (Neighboring8Direct::hasEffect
-	(state, p.ptypeO(), p.position(), state.getKingPosition(p.owner())))
+	(state, p.ptypeO(), p.position(), state.getKingSquare(p.owner())))
       return false;
   }
   return true;

@@ -20,8 +20,8 @@ public:
   }
   void testTransition() {
     DualThreatmateState t;
-    const Move bmove(Position(5,2),GOLD,BLACK);
-    const Move wmove(Position(5,8),GOLD,WHITE);
+    const Move bmove(Square(5,2),GOLD,BLACK);
+    const Move wmove(Square(5,8),GOLD,WHITE);
 
     t.setThreatmate(BLACK, bmove); // 先手番、先手玉に詰めろ
     CPPUNIT_ASSERT(t.isThreatmate(BLACK));

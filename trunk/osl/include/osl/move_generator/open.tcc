@@ -8,7 +8,7 @@
 template<class Action>
 template<osl::Player P>
 void osl::move_generator::Open<Action>::
-generate(const NumEffectState& state,Piece p,Action& action,Position to,Direction dir)
+generate(const NumEffectState& state,Piece p,Action& action,Square to,Direction dir)
 {
   typedef move_action::NoAddEffectFilter<Action> action_t;
   action_t newAction(state,action,to);

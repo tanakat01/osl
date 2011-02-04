@@ -9,7 +9,7 @@
 
 void
 osl::effect_util::EffectUtil::
-findEffect(Player P, const NumEffectState& state, Position target,
+findEffect(Player P, const NumEffectState& state, Square target,
 	   PieceVector& out)
 {
   effect_action::StorePiece store(&out);
@@ -21,25 +21,25 @@ namespace osl
 #ifndef MINIMAL
   template void
   EffectUtil::findThreat<PieceEval>(const NumEffectState& state,
-				    Position position,
+				    Square position,
 				    PtypeO ptypeo,
 				    PieceVector& out);
   template void
   EffectUtil::findThreat<osl::eval::ProgressEval>(const NumEffectState& state,
-						  Position position,
+						  Square position,
 						  PtypeO ptypeo,
 						  PieceVector& out);
 #endif
   template void
   EffectUtil::findThreat<osl::eval::ml::OpenMidEndingEval>(
     const NumEffectState& state,
-    Position position,
+    Square position,
     PtypeO ptypeo,
     PieceVector& out);
   template Piece 
-  EffectUtil::safeCaptureNotByKing<BLACK>(NumEffectState const&, Position, Piece);
+  EffectUtil::safeCaptureNotByKing<BLACK>(NumEffectState const&, Square, Piece);
   template Piece 
-  EffectUtil::safeCaptureNotByKing<WHITE>(NumEffectState const&, Position, Piece);
+  EffectUtil::safeCaptureNotByKing<WHITE>(NumEffectState const&, Square, Piece);
 }
 
 template <class EvalT>
@@ -54,7 +54,7 @@ struct osl::effect_util::EffectUtil::FindThreat
     : state(st), target(t), attacker_value(a), supported(s), unsupported(u)
   {
   }
-  void operator()(Position pos)
+  void operator()(Square pos)
   {
     const Piece cur = state.getPieceOnBoard(pos);
     assert(cur.isPiece());
@@ -75,7 +75,7 @@ struct osl::effect_util::EffectUtil::FindThreat
 
 template <class EvalT>
 void osl::EffectUtil::
-findThreat(const NumEffectState& state, Position position,
+findThreat(const NumEffectState& state, Square position,
 	   PtypeO ptypeo, PieceVector& out)
 {
   PieceVector supported, unsupported;

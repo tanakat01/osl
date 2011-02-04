@@ -160,50 +160,50 @@ void PiecePairTest::testCover()
 void PiecePairTest::testIndex()
 {
   PiecePair::init();
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Position(7,7), newPtypeO(BLACK,PAWN), 
-					Position(8,6), newPtypeO(BLACK,GOLD)),
-		       PiecePair::index(3, Position(3,7), newPtypeO(BLACK,PAWN), 
-					Position(2,6), newPtypeO(BLACK,GOLD)));
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Position(7,7), newPtypeO(BLACK,PAWN), 
-					Position(8,6), newPtypeO(BLACK,GOLD)),
-		       PiecePair::index(9, Position(2,6), newPtypeO(BLACK,GOLD),
-					Position(3,7), newPtypeO(BLACK,PAWN)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Square(7,7), newPtypeO(BLACK,PAWN), 
+					Square(8,6), newPtypeO(BLACK,GOLD)),
+		       PiecePair::index(3, Square(3,7), newPtypeO(BLACK,PAWN), 
+					Square(2,6), newPtypeO(BLACK,GOLD)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Square(7,7), newPtypeO(BLACK,PAWN), 
+					Square(8,6), newPtypeO(BLACK,GOLD)),
+		       PiecePair::index(9, Square(2,6), newPtypeO(BLACK,GOLD),
+					Square(3,7), newPtypeO(BLACK,PAWN)));
 
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Position(7,7), newPtypeO(BLACK,PAWN), 
-					Position(8,6), newPtypeO(BLACK,GOLD))[1],
-		       PiecePair::index(3, Position(3,7), newPtypeO(BLACK,PAWN), 
-					Position(2,6), newPtypeO(BLACK,GOLD))[1]);
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Position(7,7), newPtypeO(BLACK,PAWN), 
-					Position(8,6), newPtypeO(BLACK,GOLD)),
-		       -PiecePair::index(1, Position(3,3), newPtypeO(WHITE,PAWN), 
-					 Position(2,4), newPtypeO(WHITE,GOLD)));
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Position(7,7), newPtypeO(BLACK,PAWN), 
-					Position(8,6), newPtypeO(BLACK,GOLD)),
-		       -PiecePair::index(9, Position(7,3), newPtypeO(WHITE,PAWN), 
-					 Position(8,4), newPtypeO(WHITE,GOLD)));
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Position(7,7), newPtypeO(BLACK,PAWN), 
-					Position(8,6), newPtypeO(BLACK,GOLD)),
-		       -PiecePair::index(3, Position(8,4), newPtypeO(WHITE,GOLD), 
-					 Position(7,3), newPtypeO(WHITE,PAWN)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Square(7,7), newPtypeO(BLACK,PAWN), 
+					Square(8,6), newPtypeO(BLACK,GOLD))[1],
+		       PiecePair::index(3, Square(3,7), newPtypeO(BLACK,PAWN), 
+					Square(2,6), newPtypeO(BLACK,GOLD))[1]);
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Square(7,7), newPtypeO(BLACK,PAWN), 
+					Square(8,6), newPtypeO(BLACK,GOLD)),
+		       -PiecePair::index(1, Square(3,3), newPtypeO(WHITE,PAWN), 
+					 Square(2,4), newPtypeO(WHITE,GOLD)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Square(7,7), newPtypeO(BLACK,PAWN), 
+					Square(8,6), newPtypeO(BLACK,GOLD)),
+		       -PiecePair::index(9, Square(7,3), newPtypeO(WHITE,PAWN), 
+					 Square(8,4), newPtypeO(WHITE,GOLD)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Square(7,7), newPtypeO(BLACK,PAWN), 
+					Square(8,6), newPtypeO(BLACK,GOLD)),
+		       -PiecePair::index(3, Square(8,4), newPtypeO(WHITE,GOLD), 
+					 Square(7,3), newPtypeO(WHITE,PAWN)));
 
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Position(7,7), newPtypeO(BLACK,PAWN), 
-					Position(8,6), newPtypeO(WHITE,GOLD)),
-		       PiecePair::index(1, Position(8,6), newPtypeO(WHITE,GOLD),
-					Position(7,7), newPtypeO(BLACK,PAWN)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(7, Square(7,7), newPtypeO(BLACK,PAWN), 
+					Square(8,6), newPtypeO(WHITE,GOLD)),
+		       PiecePair::index(1, Square(8,6), newPtypeO(WHITE,GOLD),
+					Square(7,7), newPtypeO(BLACK,PAWN)));
 
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(11, Position(8,6), newPtypeO(WHITE,PAWN), 
-					Position(8,7), newPtypeO(BLACK,PAWN)),
-		       PiecePair::index(11, Position(2,3), newPtypeO(WHITE,PAWN),
-					Position(2,4), newPtypeO(BLACK,PAWN)));
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(11, Position(8,6), newPtypeO(WHITE,PAWN), 
-					Position(8,7), newPtypeO(BLACK,PAWN)),
-		       PiecePair::index(5, Position(2,4), newPtypeO(BLACK,PAWN),
-					Position(2,3), newPtypeO(WHITE,PAWN)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(11, Square(8,6), newPtypeO(WHITE,PAWN), 
+					Square(8,7), newPtypeO(BLACK,PAWN)),
+		       PiecePair::index(11, Square(2,3), newPtypeO(WHITE,PAWN),
+					Square(2,4), newPtypeO(BLACK,PAWN)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(11, Square(8,6), newPtypeO(WHITE,PAWN), 
+					Square(8,7), newPtypeO(BLACK,PAWN)),
+		       PiecePair::index(5, Square(2,4), newPtypeO(BLACK,PAWN),
+					Square(2,3), newPtypeO(WHITE,PAWN)));
 
-  CPPUNIT_ASSERT_EQUAL(PiecePair::index(6, Position(7,8), newPtypeO(BLACK,GOLD), 
-					Position(8,6), newPtypeO(WHITE,PAWN)),
-		       -PiecePair::index(6, Position(2,4), newPtypeO(BLACK,PAWN),
-					Position(3,2), newPtypeO(WHITE,GOLD)));
+  CPPUNIT_ASSERT_EQUAL(PiecePair::index(6, Square(7,8), newPtypeO(BLACK,GOLD), 
+					Square(8,6), newPtypeO(WHITE,PAWN)),
+		       -PiecePair::index(6, Square(2,4), newPtypeO(BLACK,PAWN),
+					Square(3,2), newPtypeO(WHITE,GOLD)));
 }
 
 void PiecePairTest::testSymmetry()
@@ -225,8 +225,8 @@ void PiecePairTest::testSymmetry()
 			   "P8 * +KA *  *  *  *  * +HI * \n"
 			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			   "-\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Position(7,6)), values),
-			 - PiecePair::pieceValue(state, state.getPieceAt(Position(3,4)), values));
+    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Square(7,6)), values),
+			 - PiecePair::pieceValue(state, state.getPieceAt(Square(3,4)), values));
   }
   {
     NumEffectState state(CsaString(
@@ -241,8 +241,8 @@ void PiecePairTest::testSymmetry()
 			   "P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
 			   "-\n").getInitialState());
     NumEffectState state_h(state.flipHorizontal());
-    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Position(2,4)), values),
-			 PiecePair::pieceValue(state_h, state_h.getPieceAt(Position(8,4)), values));    
+    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Square(2,4)), values),
+			 PiecePair::pieceValue(state_h, state_h.getPieceAt(Square(8,4)), values));    
   }
 
   {
@@ -268,8 +268,8 @@ void PiecePairTest::testSymmetry()
 			     "P8 * +KA *  *  *  *  * +HI * \n"
 			     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			     "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Position(3,4)), values),
-			 - PiecePair::pieceValue(state_r, state.getPieceAt(Position(7,6)), values));
+    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Square(3,4)), values),
+			 - PiecePair::pieceValue(state_r, state.getPieceAt(Square(7,6)), values));
   }
   {
     NumEffectState state(CsaString(
@@ -294,8 +294,8 @@ void PiecePairTest::testSymmetry()
 			     "P8 * +KA+KI *  *  *  * +HI * \n"
 			     "P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
 			     "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Position(2,4)), values),
-			 - PiecePair::pieceValue(state_r, state_r.getPieceAt(Position(8,6)), values));
+    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Square(2,4)), values),
+			 - PiecePair::pieceValue(state_r, state_r.getPieceAt(Square(8,6)), values));
   }
   
 }
@@ -304,7 +304,7 @@ void showEvalSummary(const NumEffectState& state, const Weights& values)
 {
   for (int y=1; y<=9; ++y) {
     for (int x=9; x>=1; --x) {
-      const Position position(x,y);
+      const Square position(x,y);
       const Piece piece = state.getPieceOnBoard(position);
       std::cerr << std::setw(4) << PiecePair::pieceValue(state, piece, values);
     }

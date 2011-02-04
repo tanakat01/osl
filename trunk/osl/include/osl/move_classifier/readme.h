@@ -15,7 +15,7 @@ namespace osl
    * {
    *   template <class State>
    *   static bool isMember(const State& state, 
-   *                        Ptype ptype,Position from,Position to)
+   *                        Ptype ptype,Square from,Square to)
    * };
    * @endcode
    * 

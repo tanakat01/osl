@@ -102,14 +102,14 @@ template <int Sign> inline
 void osl::eval::ml::
 RookMobilityAll::adjust(const NumEffectState& state,
 			bool promoted, int vertical, int horizontal,
-			Position position, MultiInt& value)
+			Square position, MultiInt& value)
 {
   int offset=0;
   if(promoted) offset=9;
   if(Sign>0)
   {
     if (! promoted) {
-      const Position king = state.getKingPosition<BLACK>();
+      const Square king = state.getKingSquare<BLACK>();
       value += (xkingx_table[indexXKingX<Sign>(position, king, vertical, true)]
 		+ xkingx_table[indexXKingX<Sign>(position, king, horizontal, false)]
 		+ sumkingx_table[vertical + horizontal + 17*std::abs(king.x()-position.x())]
@@ -125,7 +125,7 @@ RookMobilityAll::adjust(const NumEffectState& state,
   }
   else{ // Sign<0
     if (! promoted) {
-      const Position king = state.getKingPosition<WHITE>();
+      const Square king = state.getKingSquare<WHITE>();
       value -= (xkingx_table[indexXKingX<Sign>(position, king, vertical, true)]
 		+ xkingx_table[indexXKingX<Sign>(position, king, horizontal, false)]
 		+ sumkingx_table[vertical + horizontal + 17*std::abs(king.x()-position.x())]

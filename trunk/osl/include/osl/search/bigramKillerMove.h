@@ -19,7 +19,7 @@ namespace osl
     class BigramKillerMove
     {
     private:
-      CArray2d<LRUMoves,Position::SIZE,PTYPEO_SIZE> killer_moves;
+      CArray2d<LRUMoves,Square::SIZE,PTYPEO_SIZE> killer_moves;
     public:
       BigramKillerMove();
       ~BigramKillerMove();

@@ -9,7 +9,7 @@ namespace osl
 {
   struct Neighboring8
   {
-    static bool isNeighboring8(Position from,Position to)
+    static bool isNeighboring8(Square from,Square to)
     {
       return (from != to)
 	&& (to == from+Board_Table.getShortOffsetNotKnight(Offset32(to,from)));

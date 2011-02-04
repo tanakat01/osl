@@ -39,8 +39,8 @@ void VirtualPinTest::testFind()
 			   "P+00FU00FU\n"
 			   "P-00FU\n"
 			   "+\n").getInitialState());
-    CPPUNIT_ASSERT(VirtualPin::find(state, WHITE, Position(5,1)));
-    CPPUNIT_ASSERT(! VirtualPin::find(state, WHITE, Position(7,4)));
+    CPPUNIT_ASSERT(VirtualPin::find(state, WHITE, Square(5,1)));
+    CPPUNIT_ASSERT(! VirtualPin::find(state, WHITE, Square(7,4)));
   }
 }
 

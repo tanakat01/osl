@@ -35,11 +35,11 @@ namespace osl
       return false;
     if (std::max(progress_b, progress_w) > 10 && m.capturePtype() != PTYPE_EMPTY)
       return false;
-    const Position black_king = Centering3x3::adjustCenter(state.getKingPosition<BLACK>());
-    const Position white_king = Centering3x3::adjustCenter(state.getKingPosition<WHITE>());
-    const Position black_king_c = Centering5x3::adjustCenter(black_king);
-    const Position white_king_c = Centering5x3::adjustCenter(white_king);
-    const Position to = m.to();
+    const Square black_king = Centering3x3::adjustCenter(state.getKingSquare<BLACK>());
+    const Square white_king = Centering3x3::adjustCenter(state.getKingSquare<WHITE>());
+    const Square black_king_c = Centering5x3::adjustCenter(black_king);
+    const Square white_king_c = Centering5x3::adjustCenter(white_king);
+    const Square to = m.to();
     if (abs(black_king_c.x() - to.x()) < 4
 	&& abs(black_king_c.y() - to.y()) < 3)
       return false;

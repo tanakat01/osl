@@ -183,7 +183,7 @@ Ki2File::getInitialState() const
   return rec.getInitialState();
 }
 
-const std::string osl::record::ki2::show(Position position)
+const std::string osl::record::ki2::show(Square position)
 {
   if (position.isPieceStand())
     return "";
@@ -208,7 +208,7 @@ const std::string osl::record::ki2::showPromote(bool promote)
   return promote ? K_NARU : K_FUNARI;
 }
 
-const std::string osl::record::ki2::show(Position cur, Position prev)
+const std::string osl::record::ki2::show(Square cur, Square prev)
 {
   if (cur == prev)
     return K_ONAZI;
@@ -223,7 +223,7 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
     ret += K_PASS;
     return ret;
   }
-  const Position from = m.from(), to = m.to();
+  const Square from = m.from(), to = m.to();
   const Ptype ptype = m.oldPtype();
   const Player player = m.player();
   mask_t pieces = state.effectBit(player, ptype, to);
@@ -280,7 +280,7 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
       if (from.x() == to.x()) {
 	if (isPromoted(ptype) && isMajor(ptype)) {
 	  const Piece l = state.getPieceAt
-	    (Position(from.x() - playerToMul(player), from.y()));
+	    (Square(from.x() - playerToMul(player), from.y()));
 	  if (l.isOnBoardByOwner(player) && l.ptype() == ptype)
 	    ret += K_HIDARI;
 	  else

@@ -96,7 +96,7 @@ void AlphaBeta2Test::testRootIgnore()
   CountRecorder recorder;
   AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);
 
-  const Move best_move(Position(1,6),Position(2,4),KNIGHT,PBISHOP,false,BLACK);
+  const Move best_move(Square(1,6),Square(2,4),KNIGHT,PBISHOP,false,BLACK);
   {
     const Move move = searcher.computeBestMoveIteratively(1000, 200);
     table.clear();
@@ -114,7 +114,7 @@ void AlphaBeta2Test::testRootIgnore()
 
   ignores.push_back(best_move);
 
-  const Move best_move2(Position(4,6),Position(4,5),LANCE,ROOK,false,BLACK);
+  const Move best_move2(Square(4,6),Square(4,5),LANCE,ROOK,false,BLACK);
   {
     const Move move = searcher.computeBestMoveIteratively(1000, 200);
     table.clear();
@@ -123,7 +123,7 @@ void AlphaBeta2Test::testRootIgnore()
 
   ignores.push_back(best_move2);
 
-  const Move best_move3(Position(7,6),Position(8,4),KNIGHT,LANCE,false,BLACK);
+  const Move best_move3(Square(7,6),Square(8,4),KNIGHT,LANCE,false,BLACK);
   {
     const Move move = searcher.computeBestMoveIteratively(1000, 200);
     table.clear();

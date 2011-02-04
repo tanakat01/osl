@@ -52,9 +52,9 @@ void find_all(const int num_ply, const int threshold,
       size_t j = 0;
       for (; j < moves.size() && (int)j < num_ply; j++)
       {
-	const osl::Position opKingPosition 
-	  = state.getKingPosition(alt(state.getTurn()));
-	if (state.hasEffectBy(state.getTurn(), opKingPosition))
+	const osl::Square opKingSquare 
+	  = state.getKingSquare(alt(state.getTurn()));
+	if (state.hasEffectBy(state.getTurn(), opKingSquare))
 	{
 	  break;
 	}

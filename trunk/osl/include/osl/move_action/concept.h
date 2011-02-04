@@ -1,7 +1,7 @@
 #ifndef _MOVE_ACTION_CONCEPT_H
 #define _MOVE_ACTION_CONCEPT_H
 
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/player.h"
 #include "osl/piece.h"
 #include "osl/ptype.h"
@@ -19,14 +19,14 @@ namespace osl
     {
     public:
       /** コマをとらないMove */
-      void simpleMove(Position from,Position to,Ptype ptype, 
+      void simpleMove(Square from,Square to,Ptype ptype, 
 		      bool isPromote,Player p,Move move);
 
       /** コマを取るかもしれない Move */
-      void unknownMove(Position from,Position to,Piece captured,
+      void unknownMove(Square from,Square to,Piece captured,
 		       Ptype ptype,bool isPromote,Player p,Move move);
       /** コマを打つMove */
-      void dropMove(Position to,Ptype ptype,Player p,Move move);
+      void dropMove(Square to,Ptype ptype,Player p,Move move);
     };
 
     /**
@@ -48,9 +48,9 @@ namespace osl
 	unknown = &T::unknownMove;
 	drop    = &T::dropMove;
       }
-      void (T::*simple)(Position, Position, Ptype, bool, Player,Move);
-      void (T::*unknown)(Position, Position, Piece, Ptype, bool, Player,Move);
-      void (T::*drop)(Position, Ptype, Player,Move);
+      void (T::*simple)(Square, Square, Ptype, bool, Player,Move);
+      void (T::*unknown)(Square, Square, Piece, Ptype, bool, Player,Move);
+      void (T::*drop)(Square, Ptype, Player,Move);
     };
   } // namespace move_action
 } // namespace osl

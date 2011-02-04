@@ -19,13 +19,13 @@ class ThreatmateTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE_END();
 public:
   void testFile();
-  static void testPosition(const NumEffectState& state);
+  static void testSquare(const NumEffectState& state);
 };
 
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ThreatmateTest);
 
-void ThreatmateTest::testPosition(const NumEffectState& state)
+void ThreatmateTest::testSquare(const NumEffectState& state)
 {
   if (state.inCheck())
     return;
@@ -62,7 +62,7 @@ void ThreatmateTest::testFile()
 			   "P+00KI00KE00FU\n"
 			   "P-00KA00KI00KE00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testPosition(state);
+    testSquare(state);
   }
   {
     NumEffectState state(CsaString(
@@ -78,7 +78,7 @@ void ThreatmateTest::testFile()
 			   "P+00FU00FU\n"
 			   "P-00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testPosition(state);
+    testSquare(state);
   }
   {
     NumEffectState state(CsaString(
@@ -94,7 +94,7 @@ void ThreatmateTest::testFile()
 			   "P+00KI00KE00FU00FU\n"
 			   "P-00KA00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testPosition(state); // 62um
+    testSquare(state); // 62um
   }
   {
     NumEffectState state(CsaString(
@@ -110,7 +110,7 @@ void ThreatmateTest::testFile()
 			   "P+00GI00FU00FU\n"
 			   "P-00KA00KI00KI00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testPosition(state); // 68gi
+    testSquare(state); // 68gi
   }
   {
     NumEffectState state(CsaString(
@@ -126,7 +126,7 @@ void ThreatmateTest::testFile()
 			   "P+00KI00GI00FU\n"
 			   "P-00KI00GI00FU\n"
 			   "-\n").getInitialState());
-    testPosition(state);// 88um
+    testSquare(state);// 88um
   }
   {
     NumEffectState state(CsaString(
@@ -142,7 +142,7 @@ void ThreatmateTest::testFile()
 			   "P+00GI00FU\n"
 			   "P-00KI00KI00GI00KE00FU00FU\n"
 			   "+\n").getInitialState());
-    testPosition(state);	// 44ry
+    testSquare(state);	// 44ry
   }
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
@@ -152,7 +152,7 @@ void ThreatmateTest::testFile()
     NumEffectState state(record.getInitialState());
     const vector<Move> moves=record.getMoves();
     for (size_t i=0; i<moves.size(); ++i) {
-      testPosition(state);
+      testSquare(state);
       ApplyMoveOfTurn::doMove(state, moves[i]);
     }
   }

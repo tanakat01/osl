@@ -28,12 +28,12 @@ namespace osl
        * 呼び出す時はpinnedの場合のunsafeなdirectionは排除済み
        */
       template<osl::Player P,class Action>
-      void generateMovePiecePtypeMask(const NumEffectState& state,Piece p,Position to,Piece toP,Action& action,unsigned int ptypeMask)
+      void generateMovePiecePtypeMask(const NumEffectState& state,Piece p,Square to,Piece toP,Action& action,unsigned int ptypeMask)
       {
 	assert(p.isOnBoardByOwner<P>());
 	assert(toP==state.getPieceAt(to));
 	Ptype ptype=p.ptype();
-	Position from=p.position();
+	Square from=p.position();
 	if(canPromote(ptype) &&
 	   (to.canPromote<P>() || from.canPromote<P>())){
 	  Ptype pptype=osl::promote(ptype);
@@ -56,12 +56,12 @@ namespace osl
        * pinnedの場合は移動する手が1手もない場合もある．
        */
       template<osl::Player P,class Action>
-      void generateMoveToPtypeMaskWithPieceMask(const NumEffectState& state,Position to,Piece toP,Action& action,unsigned int ptypeMask,PieceMask pieceMask)
+      void generateMoveToPtypeMaskWithPieceMask(const NumEffectState& state,Square to,Piece toP,Action& action,unsigned int ptypeMask,PieceMask pieceMask)
       {
 	if(pieceMask.test(KingTraits<P>::index)){
 	  const Player altP=PlayerTraits<P>::opponent;
 	  if(!state.hasEffectBy<altP>(to)){
-	    action.unknownMove(state.getKingPosition<P>(),to,toP,KING,false,P);
+	    action.unknownMove(state.getKingSquare<P>(),to,toP,KING,false,P);
 	  }
 	  pieceMask.reset(KingTraits<P>::index);
 	}
@@ -77,7 +77,7 @@ namespace osl
 	}
       }
       template<osl::Player P,class Action>
-      void generateMoveToPtypeMask(const NumEffectState& state,Position to,Piece toP,Action& action,unsigned int ptypeMask)
+      void generateMoveToPtypeMask(const NumEffectState& state,Square to,Piece toP,Action& action,unsigned int ptypeMask)
       {
 	PieceMask pieceMask=state.getOnBoardMask(P)&state.getEffect(to);
 	const Player altP=PlayerTraits<P>::opponent;
@@ -90,7 +90,7 @@ namespace osl
        * 敵玉の前に歩を置いた場合に遮った利きで敵玉にlibertyが生まれるかどうか?
        */
       template<osl::Player P>
-      bool blockingU(const NumEffectState& state,Position pos)
+      bool blockingU(const NumEffectState& state,Square pos)
       {
 	const osl::Player altP=PlayerTraits<P>::opponent;
 	NumBitmapEffect effect=state.getEffect(pos);
@@ -98,9 +98,9 @@ namespace osl
 	mask&=state.getOnBoardMask(P).getMask(1)<<8; // ROOK, BISHOPの利きのみのはず
 	while(mask.any()){
 	  int num=mask.takeOneBit()+NumBitmapEffect::longToNumOffset;
-	  Position from=state.getPieceOf(num).position();
+	  Square from=state.getPieceOf(num).position();
 	  if( (P==BLACK ? from.y()>=pos.y() : pos.y()>=from.y()) ){
-	    Position shadowPos=pos+Board_Table.getShortOffset(Offset32(pos,from));
+	    Square shadowPos=pos+Board_Table.getShortOffset(Offset32(pos,from));
 	    assert((P==BLACK ? shadowPos.y()<=pos.y() : pos.y()<=shadowPos.y()) );
 	    Piece p=state.getPieceAt(shadowPos);
 	    if(p.canMoveOn<altP>() && !state.hasMultipleEffectBy(P,shadowPos)){
@@ -118,10 +118,10 @@ namespace osl
        * dirOffset = DirectionPlayerTraits<Dir,P>::offset()
        */
       template<osl::Player P,int DirType,class Action>
-      void generateDir(const NumEffectState& state,Position target,Action& action,bool& hasPawnCheckmate,Offset dirOffset,Direction Dir,Direction primDir,int ptypeMaskNotKing)
+      void generateDir(const NumEffectState& state,Square target,Action& action,bool& hasPawnCheckmate,Offset dirOffset,Direction Dir,Direction primDir,int ptypeMaskNotKing)
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Position pos=target-dirOffset;
+	Square pos=target-dirOffset;
 	if(!pos.isOnBoard()) return;
 	Piece p=state.getPieceAt(pos);
 	if(p.isOnBoardByOwner<P>()){
@@ -138,7 +138,7 @@ namespace osl
 	}
 	if(DirType !=0) return;
 	if(p.isEmpty()){
-	  Position pos1=state.kingMobilityOfPlayer(altP,Dir);
+	  Square pos1=state.kingMobilityOfPlayer(altP,Dir);
 	  mask_t lance_mask=state.selectLong<LANCE>(pos1,P);
 	  if(lance_mask.any()){
 	    Piece p1=state.getPieceAt(pos1);
@@ -154,7 +154,7 @@ namespace osl
 	      int num=lance_mask.bsf()+PtypeFuns<LANCE>::indexNum*32;
 	      Piece p2=state.getPieceOf(num);
 	      if(!state.pinOrOpen(P).test(num) ||
-		 state.getKingPosition<P>().isUD(p2.position())){
+		 state.getKingSquare<P>().isUD(p2.position())){
 		action.unknownMove(p2.position(),pos1,p1,LANCE,false,P);
 	      }
 	    }
@@ -184,7 +184,7 @@ namespace osl
       }
 
       template<osl::Player P,int DirType,class Action,Direction Dir>
-      void generateDir(const NumEffectState& state,Position target,Action& action,bool& hasPawnCheckmate)
+      void generateDir(const NumEffectState& state,Square target,Action& action,bool& hasPawnCheckmate)
       {
 	generateDir<P,DirType,Action>(state,target,action,hasPawnCheckmate,
 				      DirectionPlayerTraits<Dir,P>::offset(),Dir,DirectionTraits<Dir>::primDir,DirectionTraits<Dir>::ptypeMaskNotKing);
@@ -196,11 +196,11 @@ namespace osl
        * dirOffset = DirectionPlayerTraits<Dir,P>::offset()
        */
       template<osl::Player P,int DirType,class Action>
-      void generateDirNotKing(const NumEffectState& state,Position target,Action& action,CArray<unsigned char,8>& pieceMobility, int& spaces, PieceMask const& notPieceMask,Offset dirOffset,Direction Dir,Direction primDir,int ptypeMask,Direction dirByBlack
+      void generateDirNotKing(const NumEffectState& state,Square target,Action& action,CArray<unsigned char,8>& pieceMobility, int& spaces, PieceMask const& notPieceMask,Offset dirOffset,Direction Dir,Direction primDir,int ptypeMask,Direction dirByBlack
 	)
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Position pos=target-dirOffset;
+	Square pos=target-dirOffset;
 	if(!pos.isOnBoard()){
 	  pieceMobility[dirByBlack]=pos.uintValue();
 	  return;
@@ -213,7 +213,7 @@ namespace osl
 	    detail:: template generateMoveToPtypeMaskWithPieceMask<P,Action>(state,pos,p,action,
 									     ptypeMask,pieceMask);
 	}
-	Position nextPosition=pos;
+	Square nextSquare=pos;
 	if(p.isEmpty()){
 	  spaces|=(1u<<Dir);
 	  if(DirType==0 && ! state.isPawnMaskSet<P>(target.x()) &&
@@ -240,12 +240,12 @@ namespace osl
 	  // shadowは1つだけ見る
 	  Piece p1=state.longEffectOfDirection(altP,p,Dir);
 	  if(p1.isOnBoardByOwner<P>()){
-	    if(pos!=nextPosition){
-	      Position from=p1.position();
+	    if(pos!=nextSquare){
+	      Square from=p1.position();
 	      if(p1.ptype()==LANCE){
 		int num=p1.number();
 		if(!state.pinOrOpen(P).test(num) ||
-		   p1.position().isUD(state.getKingPosition<P>())){
+		   p1.position().isUD(state.getKingSquare<P>())){
 		  action.unknownMove(p1.position(),pos,p,LANCE,false,P);
 		}
 	      }
@@ -268,7 +268,7 @@ namespace osl
 	    Open<Action>::template generate<P>(state,p,action,target,primDir);
 	  }
 	}
-	else if(p.isOnBoardByOwner<altP>() && pos!=nextPosition){
+	else if(p.isOnBoardByOwner<altP>() && pos!=nextSquare){
 	  if(DirType==0){
 	    mask_t lance_mask=state.selectLong<LANCE>(pos,P);
 	    if(lance_mask.any()){
@@ -276,7 +276,7 @@ namespace osl
 	      int num=lance_mask.bsf()+PtypeFuns<LANCE>::indexNum*32;
 	      Piece p2=state.getPieceOf(num);
 	      if(!state.pinOrOpen(P).test(num) || 
-		 state.getKingPosition<P>().isUD(p2.position())){
+		 state.getKingSquare<P>().isUD(p2.position())){
 		action.unknownMove(p2.position(),pos,p,LANCE,false,P);
 	      }
 	    }
@@ -316,16 +316,16 @@ namespace osl
       }
 
       template<osl::Player P,int DirType,class Action,Direction Dir>
-      void generateDirNotKing(const NumEffectState& state,Position target,Action& action,CArray<unsigned char,8>& pieceMobility, int& spaces, PieceMask const& notPieceMask)
+      void generateDirNotKing(const NumEffectState& state,Square target,Action& action,CArray<unsigned char,8>& pieceMobility, int& spaces, PieceMask const& notPieceMask)
       {
 	generateDirNotKing<P,DirType,Action>(state,target,action,pieceMobility,spaces,notPieceMask,
 					     DirectionPlayerTraits<Dir,P>::offset(),Dir,DirectionTraits<Dir>::primDir,DirectionTraits<Dir>::ptypeMask,DirectionPlayerTraits<Dir,P>::directionByBlack);
 	
       }
       template<osl::Player P,osl::Direction Dir,class Action,bool hasKnight>
-      void generateKnightDir(const NumEffectState& state,Position target,Action& action)
+      void generateKnightDir(const NumEffectState& state,Square target,Action& action)
       {
-	Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
+	Square pos=target-DirectionPlayerTraits<Dir,P>::offset();
 	if(!pos.isOnBoard()) return;
 	Piece p=state.getPieceAt(pos);
 	if(!p.canMoveOn<P>()) return;
@@ -343,7 +343,7 @@ namespace osl
 	}
       }
       template<osl::Player P,class Action>
-      void generateKnightAll(const NumEffectState& state,Position target,Action& action)
+      void generateKnightAll(const NumEffectState& state,Square target,Action& action)
       {
 	if(state.hasPieceOnStand<KNIGHT>(P)){
 	  detail::generateKnightDir<P,UUL,Action,true>(state,target,action);
@@ -355,31 +355,31 @@ namespace osl
 	}
       }
       template <osl::Player P,class Action>
-      void generateDrop(Position target,Action& action,int spaceMask,osl::Ptype T,int dirMask,Offset offset)
+      void generateDrop(Square target,Action& action,int spaceMask,osl::Ptype T,int dirMask,Offset offset)
       {
 	if((spaceMask&dirMask)!=0){
-	  Position pos=target-offset;
+	  Square pos=target-offset;
 	  action.dropMove(pos,T,P);
 	}
       }
       template <osl::Player P,class Action,Direction Dir>
-      void generateDropDir(Position target,Action& action,int spaceMask,osl::Ptype T)
+      void generateDropDir(Square target,Action& action,int spaceMask,osl::Ptype T)
       {
 	generateDrop<P,Action>(target,action,spaceMask,T,(1<<Dir),DirectionPlayerTraits<Dir,P>::offset());
       }
       template<Player P,class Action,bool mustCareSilver>
-      void generateOpenOrCapture(const NumEffectState& state,Position target,Piece p,int num,Action& action)
+      void generateOpenOrCapture(const NumEffectState& state,Square target,Piece p,int num,Action& action)
       {
 	// TODO: pin, captureを作る
 	Direction d=Board_Table.template getShort8<P>(p.position(),target);
-	Position mid=state.getMobility((P==BLACK ? d : inverse(d)),num);
+	Square mid=state.getMobility((P==BLACK ? d : inverse(d)),num);
 	assert(mid.isOnBoard());
 	const Player altP=PlayerTraits<P>::opponent;
-	Position mid1=state.kingMobilityOfPlayer(altP,d);
+	Square mid1=state.kingMobilityOfPlayer(altP,d);
 	if(mid==mid1){
 	  Piece p1=state.getPieceAt(mid);
 	  assert(p1.isPiece());
-	  Position target_next=target-Board_Table.getShort8OffsetUnsafe(p.position(),target);
+	  Square target_next=target-Board_Table.getShort8OffsetUnsafe(p.position(),target);
 	  if((P==BLACK ? p1.pieceIsBlack() : !p1.pieceIsBlack())){
 	    // open attack
 	    PieceOnBoard<Action>::template generate<P,true>(state,p1,action,(1<<primDir(d)));
@@ -407,7 +407,7 @@ namespace osl
       }
 
       template<osl::Player P,class Action>
-      void generateRookLongMove(const NumEffectState& state,Position target,Action& action)
+      void generateRookLongMove(const NumEffectState& state,Square target,Action& action)
       {
 	const Player altP=PlayerTraits<P>::opponent;
 	for(int num=PtypeTraits<ROOK>::indexMin;num<PtypeTraits<ROOK>::indexLimit;num++){
@@ -427,27 +427,27 @@ namespace osl
 	    if((unsigned int)(target_x-rook_x+1)>2u){ // abs(target_x-rook_x)>1
 	      if((unsigned int)(target_y-rook_y+1)>2u){ // abs(target_y-rook_y)>1
 		{
-		  Position pos(rook_x,target_y);
+		  Square pos(rook_x,target_y);
 		  Piece p1=state.getPieceAt(pos);
 		  if(state.getEffect(pos).test(num) &&
 		     p1.canMoveOn<P>() &&
 		     state.kingMobilityAbs(altP,R).uintValue() >= pos.uintValue() &&
 		     pos.uintValue() >= state.kingMobilityAbs(altP,L).uintValue() &&
 		     (!state.pinOrOpen(P).test(num) ||
-		      p.position().isUD(state.getKingPosition<P>()))
+		      p.position().isUD(state.getKingSquare<P>()))
 		    ){
 		    action.unknownMove(p.position(),pos,p1,PROOK,false,P);
 		  }
 		}
 		{
-		  Position pos(target_x,rook_y);
+		  Square pos(target_x,rook_y);
 		  Piece p1=state.getPieceAt(pos);
 		  if(state.getEffect(pos).test(num) &&
 		     p1.canMoveOn<P>() &&
 		     state.kingMobilityAbs(altP,U).uintValue() >= pos.uintValue() &&
 		     pos.uintValue() >= state.kingMobilityAbs(altP,D).uintValue() &&
 		     (!state.pinOrOpen(P).test(num) ||
-		      p.position().isLR(state.getKingPosition<P>()))
+		      p.position().isLR(state.getKingSquare<P>()))
 		    ){
 		    action.unknownMove(p.position(),pos,p1,PROOK,false,P);
 		  }
@@ -461,7 +461,7 @@ namespace osl
 		min_x=std::max(min_x,rook_x-1);
 		max_x=std::min(max_x,rook_x+1);
 		for(int x=min_x;x<=max_x;x++){
-		  Position pos=Position::makeNoCheck(x,target_y);
+		  Square pos=Square::makeNoCheck(x,target_y);
 		  Piece p1=state.getPieceAt(pos);
 		  if(p1.canMoveOn<P>())
 		    PieceOnBoard<Action>::template generatePiecePtype<P,PROOK>(state,p,pos,p1,action);
@@ -476,7 +476,7 @@ namespace osl
 	      min_y=std::max(min_y,rook_y-1);
 	      max_y=std::min(max_y,rook_y+1);
 	      for(int y=min_y;y<=max_y;y++){
-		Position pos=Position::makeNoCheck(target_x,y);
+		Square pos=Square::makeNoCheck(target_x,y);
 		Piece p1=state.getPieceAt(pos);
 		if(p1.canMoveOn<P>())
 		  PieceOnBoard<Action>::template generatePiecePtype<P,PROOK>(state,p,pos,p1,action);
@@ -486,16 +486,16 @@ namespace osl
 	  else{ // ROOK
 	    // vertical move
 	    if((unsigned int)(target_x-rook_x+1)>2u){ // abs(target_x-rook_x)>1
-	      Position pos(rook_x,target_y);
+	      Square pos(rook_x,target_y);
 	      Piece p1=state.getPieceAt(pos);
 	      if(state.getEffect(pos).test(num) &&
 		 p1.canMoveOn<P>() &&
 		 state.kingMobilityAbs(altP,R).uintValue() >= pos.uintValue() &&
 		 pos.uintValue() >= state.kingMobilityAbs(altP,L).uintValue() &&
 		 (!state.pinOrOpen(P).test(num) ||
-		  p.position().isUD(state.getKingPosition<P>()))
+		  p.position().isUD(state.getKingSquare<P>()))
 		){
-		if(Position::canPromoteY<P>(rook_y) || Position::canPromoteY<P>(target_y)){
+		if(Square::canPromoteY<P>(rook_y) || Square::canPromoteY<P>(target_y)){
 		  action.unknownMove(p.position(),pos,p1,PROOK,true,P);
 		}
 		else action.unknownMove(p.position(),pos,p1,ROOK,false,P);
@@ -503,16 +503,16 @@ namespace osl
 	    }
 	    // horizontal move
 	    if((unsigned int)(target_y-rook_y+1)>2u){ // abs(target_y-rook_y)>1
-	      Position pos(target_x,rook_y);
+	      Square pos(target_x,rook_y);
 	      Piece p1=state.getPieceAt(pos);
 	      if(state.getEffect(pos).test(num) &&
 		 p1.canMoveOn<P>() &&
 		 state.kingMobilityAbs(altP,U).uintValue() >= pos.uintValue() &&
 		 pos.uintValue() >= state.kingMobilityAbs(altP,D).uintValue() &&
 		 (!state.pinOrOpen(P).test(num) ||
-		  p.position().isLR(state.getKingPosition<P>()))
+		  p.position().isLR(state.getKingSquare<P>()))
 		){
-		if(Position::canPromoteY<P>(rook_y)){
+		if(Square::canPromoteY<P>(rook_y)){
 		  action.unknownMove(p.position(),pos,p1,PROOK,true,P);
 		}
 		else
@@ -523,7 +523,7 @@ namespace osl
 	}
       }
       template<osl::Player P,class Action>
-      void generateRookLongMoveNotKing(const NumEffectState& state,Position target,Action& action,CArray<unsigned char,8> const& pieceMobility)
+      void generateRookLongMoveNotKing(const NumEffectState& state,Square target,Action& action,CArray<unsigned char,8> const& pieceMobility)
       {
 	for(int num=PtypeTraits<ROOK>::indexMin;num<PtypeTraits<ROOK>::indexLimit;num++){
 	  Piece p=state.getPieceOf(num);
@@ -544,7 +544,7 @@ namespace osl
 	    if((unsigned int)(target_x-rook_x+1)>2u){ // abs(target_x-rook_x)>1
 	      if((unsigned int)(target_y-rook_y+1)>2u){ // abs(target_y-rook_y)>1
 		{
-		  Position pos(rook_x,target_y);
+		  Square pos(rook_x,target_y);
 		  Piece p1=state.getPieceAt(pos);
 		  if(p1.canMoveOn<P>() &&
 		     pieceMobility[R] > pos.uintValue() &&
@@ -556,7 +556,7 @@ namespace osl
 		  }
 		}
 		{
-		  Position pos(target_x,rook_y);
+		  Square pos(target_x,rook_y);
 		  Piece p1=state.getPieceAt(pos);
 		  if(p1.canMoveOn<P>() &&
 		     pieceMobility[U] > pos.uintValue() &&
@@ -568,14 +568,14 @@ namespace osl
 		}
 	      }
 	      else{ // (abs(target_x-rook_x)>1 && abs(target_y-rook_y)==1
-		int min_x=Position::makeDirect(pieceMobility[L]).x()+1;
-		int max_x=Position::makeDirect(pieceMobility[R]).x()-1;
+		int min_x=Square::makeDirect(pieceMobility[L]).x()+1;
+		int max_x=Square::makeDirect(pieceMobility[R]).x()-1;
 		if(target_x>rook_x) max_x=target_x-2;
 		else min_x=target_x+2;
 		min_x=std::max(min_x,rook_x-1);
 		max_x=std::min(max_x,rook_x+1);
 		for(int x=min_x;x<=max_x;x++){
-		  Position pos=Position::makeNoCheck(x,target_y);
+		  Square pos=Square::makeNoCheck(x,target_y);
 		  if(((1<<primDirUnsafe(Board_Table.getShort8Unsafe<P>(p.position(),pos)))&dirMask)!=0) continue;
 		  Piece p1=state.getPieceAt(pos);
 		  if(p1.canMoveOn<P>())
@@ -584,14 +584,14 @@ namespace osl
 	      }
 	    }
 	    else if((unsigned int)(target_y-rook_y+1)>2u){ // abs(target_y-rook_y)>1, abs(target_x-rook_x)==1
-	      int min_y=Position::makeDirect(pieceMobility[D]).y()+1;
-	      int max_y=Position::makeDirect(pieceMobility[U]).y()-1;
+	      int min_y=Square::makeDirect(pieceMobility[D]).y()+1;
+	      int max_y=Square::makeDirect(pieceMobility[U]).y()-1;
 	      if(target_y>rook_y) max_y=target_y-2;
 	      else min_y=target_y+2;
 	      min_y=std::max(min_y,rook_y-1);
 	      max_y=std::min(max_y,rook_y+1);
 	      for(int y=min_y;y<=max_y;y++){
-		Position pos=Position::makeNoCheck(target_x,y);
+		Square pos=Square::makeNoCheck(target_x,y);
 		if(((1<<primDirUnsafe(Board_Table.getShort8Unsafe<P>(p.position(),pos)))&dirMask)!=0) continue;
 		Piece p1=state.getPieceAt(pos);
 		if(p1.canMoveOn<P>())
@@ -602,7 +602,7 @@ namespace osl
 	  else{ // ROOK
 	    // vertical move
 	    if((unsigned int)(target_x-rook_x+1)>2u){ // abs(target_x-rook_x)>1
-	      Position pos(rook_x,target_y);
+	      Square pos(rook_x,target_y);
 	      Piece p1=state.getPieceAt(pos);
 	      if(p1.canMoveOn<P>() &&
 		 pieceMobility[R] > pos.uintValue() &&
@@ -610,7 +610,7 @@ namespace osl
 		 (dirMask&(1<<U))==0 &&
 		 state.getEffect(pos).test(num)
 		){
-		if(Position::canPromoteY<P>(rook_y) || Position::canPromoteY<P>(target_y)){
+		if(Square::canPromoteY<P>(rook_y) || Square::canPromoteY<P>(target_y)){
 		  action.unknownMove(p.position(),pos,p1,PROOK,true,P);
 		}
 		else
@@ -619,7 +619,7 @@ namespace osl
 	    }
 	    // horizontal move
 	    if((unsigned int)(target_y-rook_y+1)>2u){ // abs(target_y-rook_y)>1
-	      Position pos(target_x,rook_y);
+	      Square pos(target_x,rook_y);
 	      Piece p1=state.getPieceAt(pos);
 	      if(p1.template canMoveOn<P>() &&
 		 pieceMobility[U] > pos.uintValue() &&
@@ -627,7 +627,7 @@ namespace osl
 		 (dirMask&(1<<L))==0 &&
 		 state.getEffect(pos).test(num)
 		){
-		if(Position::canPromoteY<P>(rook_y)){
+		if(Square::canPromoteY<P>(rook_y)){
 		  action.unknownMove(p.position(),pos,p1,PROOK,true,P);
 		}
 		else
@@ -638,7 +638,7 @@ namespace osl
 	}
       }
       template<Player P,Ptype T,class Action>
-      void generateBishopLongMove(const NumEffectState& state,Position target,Action& action,Piece p,int num)
+      void generateBishopLongMove(const NumEffectState& state,Square target,Action& action,Piece p,int num)
       {
 	const Player altP=PlayerTraits<P>::opponent;
 	int target_x=target.x();
@@ -653,8 +653,8 @@ namespace osl
 	  if(T==BISHOP) return;
 	  // 市松模様のparityの違う場合も，隣ならOK?
 	  if((unsigned int)(target_xPy-bishop_xPy+1)<=2u){ // abs(target_xPy-bishop_xPy)==1
-	    Position ul=state.kingMobilityAbs(altP,UL);
-	    Position dr=state.kingMobilityAbs(altP,DR);
+	    Square ul=state.kingMobilityAbs(altP,UL);
+	    Square dr=state.kingMobilityAbs(altP,DR);
 	    int min_xMy=ul.x()-ul.y();
 	    int max_xMy=dr.x()-dr.y();
 	    if(target_xMy>bishop_xMy) max_xMy=target_xMy-4;
@@ -664,15 +664,15 @@ namespace osl
 	    for(int xMy=min_xMy;xMy<=max_xMy;xMy+=2){
 	      int pos_x=(target_xPy+xMy)>>1;
 	      int pos_y=(target_xPy-xMy)>>1;
-	      Position pos=Position::makeNoCheck(pos_x,pos_y);
+	      Square pos=Square::makeNoCheck(pos_x,pos_y);
 	      Piece p1=state.getPieceAt(pos);
 	      if(p1.canMoveOn<P>())
 		PieceOnBoard<Action>::template generatePiecePtype<P,T>(state,p,pos,p1,action);
 	    }
 	  }
 	  else if((unsigned int)(target_xMy-bishop_xMy+1)<=2u){ // abs(target_xMy-bishop_xMy)==1
-	    Position dl=state.kingMobilityAbs(altP,DL);
-	    Position ur=state.kingMobilityAbs(altP,UR);
+	    Square dl=state.kingMobilityAbs(altP,DL);
+	    Square ur=state.kingMobilityAbs(altP,UR);
 	    int min_xPy=dl.x()+dl.y();
 	    int max_xPy=ur.x()+ur.y();
 	    if(target_xPy>bishop_xPy) max_xPy=target_xPy-4;
@@ -682,7 +682,7 @@ namespace osl
 	    for(int xPy=min_xPy;xPy<=max_xPy;xPy+=2){
 	      int pos_x=(xPy+target_xMy)>>1;
 	      int pos_y=(xPy-target_xMy)>>1;
-	      Position pos=Position::makeNoCheck(pos_x,pos_y);
+	      Square pos=Square::makeNoCheck(pos_x,pos_y);
 	      Piece p1=state.getPieceAt(pos);
 	      if(p1.canMoveOn<P>())
 		PieceOnBoard<Action>::template generatePiecePtype<P,T>(state,p,pos,p1,action);
@@ -694,7 +694,7 @@ namespace osl
 	if((unsigned int)(target_xPy-bishop_xPy+2)>4u){ // abs(target_xPy-bishop_xPy)>2
 	  int pos_x=(bishop_xPy+target_xMy)>>1;
 	  int pos_y=(bishop_xPy-target_xMy)>>1;
-	  Position pos=Position::makeNoCheck(pos_x,pos_y);
+	  Square pos=Square::makeNoCheck(pos_x,pos_y);
 	  if(pos.isOnBoard()){
 	    Piece p1=state.getPieceAt(pos);
 	    if(state.getEffect(pos).test(num) &&
@@ -714,7 +714,7 @@ namespace osl
 	if((unsigned int)(target_xMy-bishop_xMy+2)>4u){ // abs(target_xMy-bishop_xMy)>2
 	  int pos_x=(target_xPy+bishop_xMy)>>1;
 	  int pos_y=(target_xPy-bishop_xMy)>>1;
-	  Position pos=Position::makeNoCheck(pos_x,pos_y);
+	  Square pos=Square::makeNoCheck(pos_x,pos_y);
 	  if(pos.isOnBoard()){
 	    Piece p1=state.getPieceAt(pos);
 	    if(state.getEffect(pos).test(num) &&
@@ -733,7 +733,7 @@ namespace osl
 
       }
       template<osl::Player P,Ptype T,class Action>
-      void generateBishopLongMoveNotKing(const NumEffectState& state,Position target,Action& action,CArray<unsigned char,8> const& pieceMobility,Piece p,int num)
+      void generateBishopLongMoveNotKing(const NumEffectState& state,Square target,Action& action,CArray<unsigned char,8> const& pieceMobility,Piece p,int num)
       {
 	int target_x=target.x();
 	int target_y=target.y();
@@ -747,8 +747,8 @@ namespace osl
 	  if(T!=PBISHOP) return;
 	  // 市松模様のparityの違う場合も，隣ならOK?
 	  if((unsigned int)(target_xPy-bishop_xPy+1)<=2u){ // abs(target_xPy-bishop_xPy)==1
-	    Position ul=Position::makeDirect(pieceMobility[UL]);
-	    Position dr=Position::makeDirect(pieceMobility[DR]);
+	    Square ul=Square::makeDirect(pieceMobility[UL]);
+	    Square dr=Square::makeDirect(pieceMobility[DR]);
 	    int min_xMy=ul.x()-ul.y()+2;
 	    int max_xMy=dr.x()-dr.y()-2;
 	    if(target_xMy>bishop_xMy) max_xMy=target_xMy-4;
@@ -758,7 +758,7 @@ namespace osl
 	    for(int xMy=min_xMy;xMy<=max_xMy;xMy+=2){
 	      int pos_x=(target_xPy+xMy)>>1;
 	      int pos_y=(target_xPy-xMy)>>1;
-	      Position pos=Position::makeNoCheck(pos_x,pos_y);
+	      Square pos=Square::makeNoCheck(pos_x,pos_y);
 	      Piece p1=state.getPieceAt(pos);
 	      if(p1.canMoveOn<P>())
 		PieceOnBoard<Action>::template generatePiecePtype<P,T>(state,p,pos,p1,action);
@@ -766,8 +766,8 @@ namespace osl
 	    return;
 	  }
 	  else if((unsigned int)(target_xMy-bishop_xMy+1)<=2u){ // abs(target_xMy-bishop_xMy)==1
-	    Position dl=Position::makeDirect(pieceMobility[DL]);
-	    Position ur=Position::makeDirect(pieceMobility[UR]);
+	    Square dl=Square::makeDirect(pieceMobility[DL]);
+	    Square ur=Square::makeDirect(pieceMobility[UR]);
 	    int min_xPy=dl.x()+dl.y()+2;
 	    int max_xPy=ur.x()+ur.y()-2;
 	    if(target_xPy>bishop_xPy) max_xPy=target_xPy-4;
@@ -777,7 +777,7 @@ namespace osl
 	    for(int xPy=min_xPy;xPy<=max_xPy;xPy+=2){
 	      int pos_x=(xPy+target_xMy)>>1;
 	      int pos_y=(xPy-target_xMy)>>1;
-	      Position pos=Position::makeNoCheck(pos_x,pos_y);
+	      Square pos=Square::makeNoCheck(pos_x,pos_y);
 	      Piece p1=state.getPieceAt(pos);
 	      if(p1.canMoveOn<P>())
 		PieceOnBoard<Action>::template generatePiecePtype<P,T>(state,p,pos,p1,action);
@@ -789,7 +789,7 @@ namespace osl
 	if((unsigned int)(target_xPy-bishop_xPy+2)>4u){ // abs(target_xPy-bishop_xPy)>2
 	  int pos_x=(bishop_xPy+target_xMy)>>1;
 	  int pos_y=(bishop_xPy-target_xMy)>>1;
-	  Position pos=Position::makeNoCheck(pos_x,pos_y);
+	  Square pos=Square::makeNoCheck(pos_x,pos_y);
 	  if(pos.isOnBoard()){
 	    if(pieceMobility[UR] > pos.uintValue() &&
 	       pos.uintValue() > pieceMobility[DL] &&
@@ -804,7 +804,7 @@ namespace osl
 	if((unsigned int)(target_xMy-bishop_xMy+2)>4u){ // abs(target_xMy-bishop_xMy)>2
 	  int pos_x=(target_xPy+bishop_xMy)>>1;
 	  int pos_y=(target_xPy-bishop_xMy)>>1;
-	  Position pos=Position::makeNoCheck(pos_x,pos_y);
+	  Square pos=Square::makeNoCheck(pos_x,pos_y);
 	  if(pos.isOnBoard()){
 	    if(pieceMobility[DR] > pos.uintValue() &&
 	       pos.uintValue() > pieceMobility[UL] &&
@@ -819,7 +819,7 @@ namespace osl
       }
     
       template<Player P,class Action>
-      void generateDropGold(const NumEffectState& state,Position target,Action& action,int spaces)
+      void generateDropGold(const NumEffectState& state,Square target,Action& action,int spaces)
       {
 	if(!state.hasPieceOnStand<GOLD>(P)) return;
 	unsigned int gold_mask=spaces&((1<<U)|(1<<UR)|(1<<UL)|(1<<L)|(1<<R)|(1<<D));
@@ -832,7 +832,7 @@ namespace osl
 	generateDropDir<P,Action,D>(target,action,gold_mask,GOLD);
       }
       template<Player P,class Action>
-      void generateDropSilver(const NumEffectState& state,Position target,Action& action,int spaces)
+      void generateDropSilver(const NumEffectState& state,Square target,Action& action,int spaces)
       {
 	if(!state.hasPieceOnStand<SILVER>(P)) return;
 	unsigned int silver_mask=spaces&((1<<U)|(1<<UR)|(1<<UL)|(1<<DL)|(1<<DR));
@@ -848,52 +848,52 @@ namespace osl
        * allEmpty - shadow attackを生成する場合は，posがemptyでないこともある．
        */
       template<Player P,class Action,bool allEmpty>
-      void generateDropBishop(const NumEffectState& state,Position target,Action& action,Position ul,Position dr,Position ur,Position dl)
+      void generateDropBishop(const NumEffectState& state,Square target,Action& action,Square ul,Square dr,Square ur,Square dl)
       {
-	for(Position pos=dl+DirectionPlayerTraits<DL,P>::offset();
+	for(Square pos=dl+DirectionPlayerTraits<DL,P>::offset();
 	    pos!=target;pos+=DirectionPlayerTraits<DL,P>::offset())
 	  if(allEmpty || state.getPieceAt(pos).isEmpty())
 	    action.dropMove(pos,BISHOP,P);
-	for(Position pos=dr-DirectionPlayerTraits<UL,P>::offset();
+	for(Square pos=dr-DirectionPlayerTraits<UL,P>::offset();
 	    pos!=target;pos-=DirectionPlayerTraits<UL,P>::offset())
 	  if(allEmpty || state.getPieceAt(pos).isEmpty())
 	    action.dropMove(pos,BISHOP,P);
-	for(Position pos=ul+DirectionPlayerTraits<UL,P>::offset();
+	for(Square pos=ul+DirectionPlayerTraits<UL,P>::offset();
 	    pos!=target;pos+=DirectionPlayerTraits<UL,P>::offset())
 	  if(allEmpty || state.getPieceAt(pos).isEmpty())
 	    action.dropMove(pos,BISHOP,P);
-	for(Position pos=ur-DirectionPlayerTraits<DL,P>::offset();
+	for(Square pos=ur-DirectionPlayerTraits<DL,P>::offset();
 	    pos!=target;pos-=DirectionPlayerTraits<DL,P>::offset())
 	  if(allEmpty || state.getPieceAt(pos).isEmpty())
 	    action.dropMove(pos,BISHOP,P);
       }
 
       template<Player P,class Action,bool allEmpty>
-      void generateDropRook(const NumEffectState& state,Position target,Action& action,Position l,Position r,Position d,Position u)
+      void generateDropRook(const NumEffectState& state,Square target,Action& action,Square l,Square r,Square d,Square u)
       {
-	for(Position pos=u-DirectionPlayerTraits<D,P>::offset();
+	for(Square pos=u-DirectionPlayerTraits<D,P>::offset();
 	    pos!=target;pos-=DirectionPlayerTraits<D,P>::offset())
 	  if(allEmpty || state.getPieceAt(pos).isEmpty())
 	    action.dropMove(pos,ROOK,P);
-	for(Position pos=l+DirectionPlayerTraits<L,P>::offset();
+	for(Square pos=l+DirectionPlayerTraits<L,P>::offset();
 	    pos!=target;pos+=DirectionPlayerTraits<L,P>::offset())
 	  if(allEmpty || state.getPieceAt(pos).isEmpty())
 	    action.dropMove(pos,ROOK,P);
-	for(Position pos=r-DirectionPlayerTraits<L,P>::offset();
+	for(Square pos=r-DirectionPlayerTraits<L,P>::offset();
 	    pos!=target;pos-=DirectionPlayerTraits<L,P>::offset())
 	  if(allEmpty || state.getPieceAt(pos).isEmpty())
 	    action.dropMove(pos,ROOK,P);
-	for(Position pos=d+DirectionPlayerTraits<D,P>::offset();
+	for(Square pos=d+DirectionPlayerTraits<D,P>::offset();
 	    pos!=target;pos+=DirectionPlayerTraits<D,P>::offset())
 	  if(allEmpty || state.getPieceAt(pos).isEmpty())
 	    action.dropMove(pos,ROOK,P);
       }
       template<osl::Player P,class Action>
-      void generateKing(const NumEffectState& state,Position target,Action& action,bool &hasPawnCheckmate)
+      void generateKing(const NumEffectState& state,Square target,Action& action,bool &hasPawnCheckmate)
       {
 	
 	const Player altP=PlayerTraits<P>::opponent;
-	assert(target==state.getKingPosition(altP));
+	assert(target==state.getKingSquare(altP));
 	generateDir<P,0,Action,U>(state,target,action,hasPawnCheckmate);
 	generateKnightAll<P,Action>(state,target,action);
 	generateDir<P,2,Action,UL>(state,target,action,hasPawnCheckmate);
@@ -926,7 +926,7 @@ namespace osl
 					    state.kingMobilityOfPlayer(altP,DL));
 	}
 	if(state.hasPieceOnStand<ROOK>(P)){
-	  Position l,r,d,u;
+	  Square l,r,d,u;
 	  l=state.kingMobilityOfPlayer(altP,L);
 	  r=state.kingMobilityOfPlayer(altP,R);
 	  d=state.kingMobilityOfPlayer(altP,D);
@@ -935,7 +935,7 @@ namespace osl
 	}
       }
       template<osl::Player P,class Action>
-      void generateNotKing(const NumEffectState& state,Position target,Action& action)
+      void generateNotKing(const NumEffectState& state,Square target,Action& action)
       {
 	int spaces=0;
 	CArray<unsigned char,8> pieceMobility;
@@ -968,19 +968,19 @@ namespace osl
 	generateDropGold<P,Action>(state,target,action,spaces);
 	generateDropSilver<P,Action>(state,target,action,spaces);
 	if(state.hasPieceOnStand<BISHOP>(P)){
-	  Position ul,dr,dl,ur;
-	  ul=Position::makeDirect(pieceMobility[P==BLACK ? UL : DR]);
-	  dr=Position::makeDirect(pieceMobility[P==BLACK ? DR : UL]);
-	  ur=Position::makeDirect(pieceMobility[P==BLACK ? UR : DL]);
-	  dl=Position::makeDirect(pieceMobility[P==BLACK ? DL : UR]);
+	  Square ul,dr,dl,ur;
+	  ul=Square::makeDirect(pieceMobility[P==BLACK ? UL : DR]);
+	  dr=Square::makeDirect(pieceMobility[P==BLACK ? DR : UL]);
+	  ur=Square::makeDirect(pieceMobility[P==BLACK ? UR : DL]);
+	  dl=Square::makeDirect(pieceMobility[P==BLACK ? DL : UR]);
 	  generateDropBishop<P,Action,false>(state,target,action,ul,dr,ur,dl);
 	}
 	if(state.hasPieceOnStand<ROOK>(P)){
-	  Position l,r,d,u;
-	  l=Position::makeDirect(pieceMobility[P==BLACK ? L : R]);
-	  r=Position::makeDirect(pieceMobility[P==BLACK ? R : L]);
-	  d=Position::makeDirect(pieceMobility[P==BLACK ? D : U]);
-	  u=Position::makeDirect(pieceMobility[P==BLACK ? U : D]);
+	  Square l,r,d,u;
+	  l=Square::makeDirect(pieceMobility[P==BLACK ? L : R]);
+	  r=Square::makeDirect(pieceMobility[P==BLACK ? R : L]);
+	  d=Square::makeDirect(pieceMobility[P==BLACK ? D : U]);
+	  u=Square::makeDirect(pieceMobility[P==BLACK ? U : D]);
 	  generateDropRook<P,Action,false>(state,target,action,l,r,d,u);
 	}
       }
@@ -988,7 +988,7 @@ namespace osl
     template <class Action>
     template <osl::Player P,bool isAttackToKing>
     void osl::move_generator::AddEffectWithEffect<Action>::
-    generate(const NumEffectState& state,Position target,Action& action,bool &hasPawnCheckmate)
+    generate(const NumEffectState& state,Square target,Action& action,bool &hasPawnCheckmate)
     {
       if(!isAttackToKing){
 	detail::template generateNotKing<P,Action>(state,target,action);
@@ -999,7 +999,7 @@ namespace osl
     }
     template<bool isAttackToKing>
     void osl::move_generator::GenerateAddEffectWithEffect::
-    generate(Player player, const NumEffectState& state, Position target, 
+    generate(Player player, const NumEffectState& state, Square target, 
 	     move_action::Store& store)
     {
       using namespace osl::move_action;

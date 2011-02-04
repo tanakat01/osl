@@ -62,7 +62,7 @@ void SimpleStateTest::testEmulateCapture()
 			      "+\n"
 			      ).getInitialState());
   {
-    SimpleState state1=state.emulateCapture(state.getPieceAt(Position(5,3)),WHITE);
+    SimpleState state1=state.emulateCapture(state.getPieceAt(Square(5,3)),WHITE);
     CPPUNIT_ASSERT(state1.isConsistent());
     CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
     SimpleState state2(CsaString(
@@ -95,7 +95,7 @@ void SimpleStateTest::testEmulateCapture()
   }
   state.changeTurn();
   {
-    SimpleState state1=state.emulateCapture(state.getPieceAt(Position(5,3)),WHITE);
+    SimpleState state1=state.emulateCapture(state.getPieceAt(Square(5,3)),WHITE);
     CPPUNIT_ASSERT(state1.isConsistent());
     CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
   }
@@ -202,8 +202,8 @@ void SimpleStateTest::testRotate180()
 void SimpleStateTest::testBoard0()
 {
   SimpleState state(HIRATE);
-  CPPUNIT_ASSERT(state.getPieceAt(Position::STAND()).isEdge());
-  CPPUNIT_ASSERT(state.getPieceAt(Position::makeDirect(0)).isEdge());
+  CPPUNIT_ASSERT(state.getPieceAt(Square::STAND()).isEdge());
+  CPPUNIT_ASSERT(state.getPieceAt(Square::makeDirect(0)).isEdge());
 }
 
 // ;;; Local Variables:

@@ -35,9 +35,9 @@ namespace osl
       }
 
       template<Player P>
-      static const King8Info make(NumEffectState const& state,Position king, PieceMask pinned);
+      static const King8Info make(NumEffectState const& state,Square king, PieceMask pinned);
       template<Player P>
-      static const King8Info make(NumEffectState const& state,Position king);
+      static const King8Info make(NumEffectState const& state,Square king);
 
       /** alt(attack) のking について計算 */
       static const King8Info make(Player attack, NumEffectState const& state);
@@ -84,9 +84,9 @@ namespace osl
 	return (unsigned int)((value>>48)&0xfull);
       }
       template<Player P,Direction Dir>
-      unsigned int moveCandidateDir(NumEffectState const& state,Position target) const{
+      unsigned int moveCandidateDir(NumEffectState const& state,Square target) const{
 	if((value & (1ull<<(24+Dir)))==0) return 0;
-	Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
+	Square pos=target-DirectionPlayerTraits<Dir,P>::offset();
 	if(state.countEffect(P,pos)<2 &&
 	   !effect_util::AdditionalEffect::hasEffect(state,pos,P)) return 0;
 	return 1;
@@ -95,7 +95,7 @@ namespace osl
       unsigned int countMoveCandidate(NumEffectState const& state) const
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Position king=state.getKingPosition<altP>();
+	Square king=state.getKingSquare<altP>();
 	return moveCandidateDir<P,UL>(state,king)+
 	  moveCandidateDir<P,U>(state,king)+
 	  moveCandidateDir<P,UR>(state,king)+
@@ -114,7 +114,7 @@ namespace osl
       unsigned int moveCandidateMask(NumEffectState const& state) const
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Position king=state.getKingPosition<altP>();
+	Square king=state.getKingSquare<altP>();
 	return (moveCandidateDir<P,UL>(state,king)<<UL)+
 	  (moveCandidateDir<P,U>(state,king)<<U)+
 	  (moveCandidateDir<P,UR>(state,king)<<UR)+
@@ -128,7 +128,7 @@ namespace osl
       bool hasMoveCandidate(NumEffectState const& state) const
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Position king=state.getKingPosition<altP>();
+	Square king=state.getKingSquare<altP>();
 	if(moveCandidateDir<P,U>(state,king)!=0) return true;
 	if(moveCandidateDir<P,UL>(state,king)!=0) return true;
 	if(moveCandidateDir<P,UR>(state,king)!=0) return true;
@@ -148,17 +148,17 @@ namespace osl
        * @param target - alt(P)の玉があるpotision
        */
       template<Player P,Direction Dir>
-      static uint64_t hasEffectMask(NumEffectState const& state,Position target, PieceMask pinned,
+      static uint64_t hasEffectMask(NumEffectState const& state,Square target, PieceMask pinned,
 					PieceMask on_board_defense);
     };
 
     class EdgeTable
     {
-      CArray2d<uint64_t, 2, Position::SIZE> edge_mask;
+      CArray2d<uint64_t, 2, Square::SIZE> edge_mask;
     public:
       EdgeTable();
       /** liberty から盤の淵(xかyが1か9)を取り除く.  libertyCount()==0になっても詰みとは限らない */
-      const King8Info resetEdgeFromLiberty(Player king_player, Position king, King8Info info) const
+      const King8Info resetEdgeFromLiberty(Player king_player, Square king, King8Info info) const
       {
 	uint64_t ret = info.value;
 	ret &= edge_mask[king_player][king.index()];

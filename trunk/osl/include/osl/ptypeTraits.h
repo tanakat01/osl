@@ -7,7 +7,7 @@
 #include "osl/misc/loki.h"
 #include "osl/ptype.h"
 #include "osl/directionTraits.h"
-#include "osl/position.h"
+#include "osl/square.h"
 
 namespace osl
 {
@@ -368,12 +368,12 @@ namespace osl
   template<Ptype T,Player P>
   struct PtypePlayerTraits
   {
-    static bool canDropTo(Position /*pos*/,Int2Type<false>)
+    static bool canDropTo(Square /*pos*/,Int2Type<false>)
     {
       assert(0);
       return false;
     }
-    static bool canDropTo(Position pos,Int2Type<true>)
+    static bool canDropTo(Square pos,Int2Type<true>)
     {
       if (PtypeTraits<T>::dropBlackFromY == 1)
 	return true; 
@@ -381,9 +381,9 @@ namespace osl
       if (P==BLACK)
 	return pos.y() >= PtypeTraits<T>::dropBlackFromY;
       else
-	return pos.y() <= Position::reverseY(PtypeTraits<T>::dropBlackFromY);
+	return pos.y() <= Square::reverseY(PtypeTraits<T>::dropBlackFromY);
     }
-    static bool canDropTo(Position pos)
+    static bool canDropTo(Square pos)
     {
       return canDropTo(pos,Int2Type<PtypeTraits<T>::isBasic>());
     }
@@ -391,7 +391,7 @@ namespace osl
      * posにある駒がpromoteする可能性があるか?
      * 先手BISHOPが49,58,59,69などにいる場合は可能性がないが，この時点では排除しない
      */
-    static bool mayPromote(Position pos,Int2Type<true>)
+    static bool mayPromote(Square pos,Int2Type<true>)
     {
       if (PtypeTraits<T>::mayPromoteToY == 9)
 	return true; 
@@ -399,9 +399,9 @@ namespace osl
       if (P==BLACK)
 	return pos.y() <= PtypeTraits<T>::mayPromoteToY;
       else
-	return pos.y() >= Position::reverseY(PtypeTraits<T>::mayPromoteToY);
+	return pos.y() >= Square::reverseY(PtypeTraits<T>::mayPromoteToY);
     }
-    static bool mayPromote(Position pos)
+    static bool mayPromote(Square pos)
     {
       return mayPromote(pos,Int2Type<PtypeTraits<T>::isBasic &&
 			PtypeTraits<T>::canPromote>());
@@ -409,7 +409,7 @@ namespace osl
     /**
      * posにあるTの駒がpromoteする手しかない
      */
-    static bool mustPromote(Position pos)
+    static bool mustPromote(Square pos)
     {
       if(P==BLACK){
 	if(T==PAWN || T==LANCE) return pos.yEq<2>();
@@ -425,7 +425,7 @@ namespace osl
     /**
      * posにあるTの駒がどの方向に動いてもpromote可能
      */
-    static bool canPromote(Position pos)
+    static bool canPromote(Square pos)
     {
       if(P==BLACK){
 	if(T==PAWN || T==LANCE) return pos.yLe<4>();
@@ -442,7 +442,7 @@ namespace osl
      * posにあるTの駒がpromote可能なdirectionに動く時だけpromote可能
      * shortの時はその時のみYES
      */
-    static bool checkPromote(Position pos)
+    static bool checkPromote(Square pos)
     {
       if(P==BLACK){
 	if(T==SILVER) return pos.yEq<4>();
@@ -460,7 +460,7 @@ namespace osl
     /**
      * posにあるTの駒は次に絶対にpromoteできない
      */
-    static bool noPromote(Position pos)
+    static bool noPromote(Square pos)
     {
       if(P==BLACK){
 	if(T==PAWN || T==SILVER) return pos.yGe<5>();

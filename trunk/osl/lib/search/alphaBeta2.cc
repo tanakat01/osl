@@ -263,7 +263,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
       consumption_here = re_search;
     else if (consumption > 150
 	     && ((parent && parent->inCheck())
-		 || state().hasEffectBy(P, state().getKingPosition(alt(P)))))
+		 || state().hasEffectBy(P, state().getKingSquare(alt(P)))))
       consumption_here = 150;
     if (consumption_here <= consumption) {
       node_type[this->curDepth()] = PvNode;
@@ -1010,7 +1010,7 @@ struct osl::search::AlphaBeta2Tree<EvalT>::NextQMove
 	    DualThreatmateState t)
     : searcher(s), window(w), depth(d), result(r), threatmate(t) {
   }
-  void operator()(Position /*last_to*/) {
+  void operator()(Square /*last_to*/) {
     searcher->eval.update(searcher->state(), searcher->lastMove());
     *result = 
       searcher->quiesce<P>(window, depth, threatmate);
@@ -1443,7 +1443,7 @@ public:
     : searcher(s), moved(md), window(w), result(r), in_pv(p) {
     assert(P == md.getMove().player());
   }
-  void operator()(Position /*last_to*/) {
+  void operator()(Square /*last_to*/) {
 #ifndef NDEBUG
     const int cur_limit = searcher->curLimit();
 #endif
@@ -1507,7 +1507,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
       const int sacrifice_count = countSacrificeCheck2(this->curDepth());
       if (sacrifice_count == 2) {
 	// 3回目は指さない
-	const Position to = move.to();
+	const Square to = move.to();
 	int offence = state().countEffect(P, to) + (move.isDrop() ? 1 : 0);
 	const int deffense = state().hasEffectBy(alt(P), to); // max1
 	if (offence <= deffense)
@@ -2202,7 +2202,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (checkmate_node > 0)
   {
     const bool my_king_in_check
-      = this->state().hasEffectBy(alt(P),this->state().getKingPosition(P));
+      = this->state().hasEffectBy(alt(P),this->state().getKingSquare(P));
     if (my_king_in_check)
     {
       // 相手から王手がかかっている

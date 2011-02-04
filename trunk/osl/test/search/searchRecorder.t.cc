@@ -22,7 +22,7 @@ void SearchRecorderTest::testWrite()
   const bool verbose = OslConfig::verbose();
 
   SearchRecorder recorder("SearchRecorderTest.log");
-  MoveLogProb m(Move(Position(6,5),Position(2,1),PBISHOP,KNIGHT,true,BLACK),
+  MoveLogProb m(Move(Square(6,5),Square(2,1),PBISHOP,KNIGHT,true,BLACK),
 		7777777);
   recorder.tryMove(m, 111, 11111);
   recorder.recordValue(m, 222, true, 22222);

@@ -11,19 +11,19 @@ namespace osl
   namespace record
   {
     /**
-     * Position, Owner: 9 bits. For GOLD.
+     * Square, Owner: 9 bits. For GOLD.
      *   1: Owner 0:Black; 1:WHITE
-     *   2345: Position x
-     *   6789: Position y
+     *   2345: Square x
+     *   6789: Square y
      */
-    class OPosition
+    class OSquare
     {
     public:
       static const size_t total_bits;
-      OPosition() : value(0) {}
-      OPosition(const Piece& p)
+      OSquare() : value(0) {}
+      OSquare(const Piece& p)
       {
-	const Position pos = p.position();
+	const Square pos = p.position();
 	const int bitPos = OPiece::position2Bits(pos); // 8 bits
         int owner = 0;
         if (p.owner() == BLACK)
@@ -32,13 +32,13 @@ namespace osl
           owner = 1;
 	value = owner << 8 | bitPos; // 9 bits
       }
-      OPosition(const int i)
+      OSquare(const int i)
       {
 	value = i;
       }
-      Position getPosition() const
+      Square getSquare() const
       {
-        return OPiece::bits2Position(value);
+        return OPiece::bits2Square(value);
       }
       Player getOwner() const
       {
@@ -54,28 +54,28 @@ namespace osl
     };
 
     /**
-     * Position, Owner, Promoted : 10 bits. 
+     * Square, Owner, Promoted : 10 bits. 
      * For PAWN, LANCE, KNIGHT, SILVER, BISHOP and ROOK.
      *   1: Promote 0:unpromoted; 1:promoted
      *   2: Owner 0:Black; 1:WHITE
-     *   3456: Position x
-     *   789A: Position y
+     *   3456: Square x
+     *   789A: Square y
      */
-    class OPPosition : public OPosition
+    class OPSquare : public OSquare
     {
     public:
       static const size_t total_bits;
-      OPPosition() : OPosition() {}
-      OPPosition(const Piece& p)
-        : OPosition(p)
+      OPSquare() : OSquare() {}
+      OPSquare(const Piece& p)
+        : OSquare(p)
       {
         int is_promoted = 0;
         if (p.isPromoted())
           is_promoted = 1;
 	value = is_promoted << 9 | value; // 10 bits
       }
-      OPPosition(const int i)
-        : OPosition(i) {}
+      OPSquare(const int i)
+        : OSquare(i) {}
       bool isPromoted() const
       {
         const int is_promoted = value >> 9 & 1;
@@ -110,13 +110,13 @@ namespace osl
       boost::dynamic_bitset<> toBits() const;
       std::string toBase64() const;
     private:
-      typedef osl::vector<OPPosition> PawnArray;   // 10 bits x 18 = 180
-      typedef osl::vector<OPPosition> LanceArray;  // 10      x  4 =  40
-      typedef osl::vector<OPPosition> KnightArray; // 10      x  4 =  40
-      typedef osl::vector<OPPosition> SilverArray; // 10      x  4 =  40
-      typedef osl::vector<OPPosition> BishopArray; // 10      x  2 =  20
-      typedef osl::vector<OPPosition> RookArray;   // 10      x  2 =  20
-      typedef osl::vector<OPosition>  GoldArray;   //  9      x  4 =  36
+      typedef osl::vector<OPSquare> PawnArray;   // 10 bits x 18 = 180
+      typedef osl::vector<OPSquare> LanceArray;  // 10      x  4 =  40
+      typedef osl::vector<OPSquare> KnightArray; // 10      x  4 =  40
+      typedef osl::vector<OPSquare> SilverArray; // 10      x  4 =  40
+      typedef osl::vector<OPSquare> BishopArray; // 10      x  2 =  20
+      typedef osl::vector<OPSquare> RookArray;   // 10      x  2 =  20
+      typedef osl::vector<OSquare>  GoldArray;   //  9      x  4 =  36
       typedef osl::CArray<char, 2>    KingArray;   //  8      x  2 =  16 
                                                        // ------------------
                                                        //                392

@@ -44,8 +44,8 @@ void generateLegalMovesTest::testGenerate()
 {
   MoveVector moves;
   LegalMoves::generate(osl::NumEffectState(state), moves);
-  Move m22UM = Move(Position(7,7), Position(2,2), PBISHOP, BISHOP, true,  BLACK);
-  Move m22KA = Move(Position(7,7), Position(2,2), BISHOP,  BISHOP, false, BLACK);
+  Move m22UM = Move(Square(7,7), Square(2,2), PBISHOP, BISHOP, true,  BLACK);
+  Move m22KA = Move(Square(7,7), Square(2,2), BISHOP,  BISHOP, false, BLACK);
   CPPUNIT_ASSERT(moves.isMember(m22UM));
   CPPUNIT_ASSERT(!moves.isMember(m22KA));
 }
@@ -54,8 +54,8 @@ void generateLegalMovesTest::testGenerateWithFullUnpromotions()
 {
   MoveVector moves;
   LegalMoves::generateWithFullUnpromotions(osl::NumEffectState(state), moves);
-  Move m22UM = Move(Position(7,7), Position(2,2), PBISHOP, BISHOP, true,  BLACK);
-  Move m22KA = Move(Position(7,7), Position(2,2), BISHOP,  BISHOP, false, BLACK);
+  Move m22UM = Move(Square(7,7), Square(2,2), PBISHOP, BISHOP, true,  BLACK);
+  Move m22KA = Move(Square(7,7), Square(2,2), BISHOP,  BISHOP, false, BLACK);
   CPPUNIT_ASSERT(moves.isMember(m22UM));
   CPPUNIT_ASSERT(moves.isMember(m22KA));
 }

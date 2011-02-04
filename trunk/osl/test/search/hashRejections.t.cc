@@ -24,8 +24,8 @@ void HashRejectionsTest::testProbe()
   HashRejections table;
   NumEffectState state;
   HashKey key(state);
-  Move good_move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, BLACK);
-  Move another_move(Position(1,9), Position(1,8), LANCE, PTYPE_EMPTY, false, BLACK);
+  Move good_move(Square(7,7), Square(7,6), PAWN, PTYPE_EMPTY, false, BLACK);
+  Move another_move(Square(1,9), Square(1,8), LANCE, PTYPE_EMPTY, false, BLACK);
 
   table.addRejectionRoot(state, key, good_move);
   CPPUNIT_ASSERT(! table.rejectionProbe(key.newHashWithMove(good_move), key));
@@ -53,8 +53,8 @@ void HashRejectionsTest::testCopy()
   HashRejections table;
   NumEffectState state;
   HashKey key(state);
-  Move good_move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, BLACK);
-  Move another_move(Position(1,9), Position(1,8), LANCE, PTYPE_EMPTY, false, BLACK);
+  Move good_move(Square(7,7), Square(7,6), PAWN, PTYPE_EMPTY, false, BLACK);
+  Move another_move(Square(1,9), Square(1,8), LANCE, PTYPE_EMPTY, false, BLACK);
   table.addRejectionRoot(state, key, good_move);
 
   HashRejections table2 = table;

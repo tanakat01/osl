@@ -16,17 +16,17 @@ osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
 {
   //手番, 持時間は省略
   assert(Turn == state.getTurn());
-  const Position myKingPosition
-    = state.getKingPosition(Turn);
+  const Square myKingSquare
+    = state.getKingSquare(Turn);
 
   //王手がかかっていないか
-  if ( state.hasEffectBy(alt(Turn), myKingPosition) )
+  if ( state.hasEffectBy(alt(Turn), myKingSquare) )
     return false;
 
   //自玉が敵陣にいるか
   //先手なら1~3
   //後手なら7~9
-  const int y = myKingPosition.y();
+  const int y = myKingSquare.y();
   const int enemyCampMin = (Turn==BLACK) ? 1 : 7;
   const int enemyCampMax = enemyCampMin + 2;
 
@@ -41,7 +41,7 @@ osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
 
   for (int i = enemyCampMin; i <= enemyCampMax; i++)
     for (int j=1; j<=9; j++){
-      Piece pieceOnEnemyCamp = state.getPieceOnBoard(Position(j,i));
+      Piece pieceOnEnemyCamp = state.getPieceOnBoard(Square(j,i));
       if (pieceOnEnemyCamp.isOnBoardByOwner<Turn>()) {
 	++countPiece;
 	onEnemyCamp += 1 + 4 * isMajor(pieceOnEnemyCamp.ptype());

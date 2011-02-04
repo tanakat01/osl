@@ -8,8 +8,8 @@
 osl::progress::
 Effect5x3::Effect5x3(const NumEffectState& state)
 {
-  area_progresses[BLACK]=makeProgressArea(WHITE, state, state.getKingPosition(BLACK));
-  area_progresses[WHITE]=makeProgressArea(BLACK, state, state.getKingPosition(WHITE));
+  area_progresses[BLACK]=makeProgressArea(WHITE, state, state.getKingSquare(BLACK));
+  area_progresses[WHITE]=makeProgressArea(BLACK, state, state.getKingSquare(WHITE));
   stand_progresses[WHITE]=makeProgressStand(BLACK, state);
   stand_progresses[BLACK]=makeProgressStand(WHITE, state);
   progresses[BLACK]=area_progresses[BLACK]+stand_progresses[BLACK];
@@ -18,7 +18,7 @@ Effect5x3::Effect5x3(const NumEffectState& state)
 
 int osl::progress::
 Effect5x3::makeProgressAll(Player defense, const NumEffectState& state,
-			   Position king)
+			   Square king)
 {  
   return makeProgressArea(alt(defense), state, king) 
     + makeProgressStand(alt(defense), state);
@@ -26,9 +26,9 @@ Effect5x3::makeProgressAll(Player defense, const NumEffectState& state,
 
 int osl::progress::
 Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
-			    Position king)
+			    Square king)
 {  
-  const Position center = Centering5x3::adjustCenter(king);
+  const Square center = Centering5x3::adjustCenter(king);
 
   const int min_x = center.x() - 2;
   const int min_y = center.y() - 1;
@@ -40,7 +40,7 @@ Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
     {
       for (int dy=0; dy<3; ++dy)
 	{
-	  const Position target(min_x+dx,min_y+dy);
+	  const Square target(min_x+dx,min_y+dy);
 	  sum_effect += state.countEffect(attack, target) *
 	    Effect5x3_Table.getAttackEffect(attack,king,dx,dy);
 	}
@@ -84,7 +84,7 @@ Effect5x3::update(const NumEffectState& new_state, Move last_move)
   const Player pl = last_move.player();
   updateStand(stand_progresses[alt(pl)], last_move);
 
-  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
   BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
   bool king_move = last_move.ptype() == KING;
   if ((king_move && new_state.getTurn() == BLACK) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
@@ -114,8 +114,8 @@ Effect5x3::expect(const NumEffectState&, Move move) const
 osl::progress::
 Effect5x3WithBonus::Effect5x3WithBonus(const NumEffectState& state) : Effect5x3(state)
 {
-  progress_bonuses[BLACK]=makeProgressAreaBonus<WHITE>(state, state.getKingPosition<BLACK>());
-  progress_bonuses[WHITE]=makeProgressAreaBonus<BLACK>(state, state.getKingPosition<WHITE>());
+  progress_bonuses[BLACK]=makeProgressAreaBonus<WHITE>(state, state.getKingSquare<BLACK>());
+  progress_bonuses[WHITE]=makeProgressAreaBonus<BLACK>(state, state.getKingSquare<WHITE>());
   effect_mask[BLACK] = makeEffectMask<BLACK>(state);
   effect_mask[WHITE] = makeEffectMask<WHITE>(state);
   updateProgressBonuses(state);
@@ -125,9 +125,9 @@ template <osl::Player Defense>
 osl::container::PieceMask osl::progress::
 Effect5x3WithBonus::makeEffectMask(const NumEffectState &state)
 {
-  const Position king =
-    state.getKingPosition<Defense>();
-  const Position center =
+  const Square king =
+    state.getKingSquare<Defense>();
+  const Square center =
     Centering5x3::adjustCenter(king);
 
   const int min_x = center.x() - 2;
@@ -138,7 +138,7 @@ Effect5x3WithBonus::makeEffectMask(const NumEffectState &state)
   {
     for (int dy = 0; dy < 3; ++dy)
     {
-      const Position target(min_x+dx, min_y+dy);
+      const Square target(min_x+dx, min_y+dy);
       mask = mask | state.getEffect(target);
     }
   }
@@ -147,7 +147,7 @@ Effect5x3WithBonus::makeEffectMask(const NumEffectState &state)
 
 inline
 int osl::progress::
-Effect5x3WithBonus::attackEffect3(const NumEffectState& state, Player attack, Position target)
+Effect5x3WithBonus::attackEffect3(const NumEffectState& state, Player attack, Square target)
 {
   const int a = state.countEffect(attack, target);
   if (a <= 1)
@@ -163,11 +163,11 @@ namespace osl
   namespace
   {
     template <Player P>
-    int countPawnLanceKnight(const NumEffectState& state, Position target) 
+    int countPawnLanceKnight(const NumEffectState& state, Square target) 
     {
       // effect is max 2, pawn and lance cannot have the effect
       // to a position at the same time so this is OK
-      const Position d = target+DirectionPlayerTraits<D,P>::offset();
+      const Square d = target+DirectionPlayerTraits<D,P>::offset();
       const Piece pd = state.getPieceAt(d);
 
       // pawn and lance
@@ -198,8 +198,8 @@ namespace osl
 
 template <osl::Player Attack, bool AlwaysPromotable, bool AlwaysNotPromotable>
 int osl::progress::
-Effect5x3WithBonus::makeProgressAreaBonus(const NumEffectState& state, Position king,
-				 Position center)
+Effect5x3WithBonus::makeProgressAreaBonus(const NumEffectState& state, Square king,
+				 Square center)
 {  
   const int min_x = center.x() - 2;
   const int min_y = center.y() - 1;
@@ -209,7 +209,7 @@ Effect5x3WithBonus::makeProgressAreaBonus(const NumEffectState& state, Position 
 
   for (int dy = 0; dy < 3; ++dy)
   {
-    const Position target(king.x(), min_y + dy);
+    const Square target(king.x(), min_y + dy);
     int effect = attackEffect3(state, Attack, target) * 2;
     if (effect > 0)
     {
@@ -230,7 +230,7 @@ Effect5x3WithBonus::makeProgressAreaBonus(const NumEffectState& state, Position 
     int sum = 0;
     for (int dy = 0; dy < 3; ++dy)
     {
-      const Position target(x, min_y + dy);
+      const Square target(x, min_y + dy);
       int effect = attackEffect3(state, Attack, target) * 2;
       if (effect > 0)
       {
@@ -261,7 +261,7 @@ Effect5x3WithBonus::makeProgressAreaBonus(const NumEffectState& state, Position 
     int sum = 0;
     for (int dy = 0; dy < 3; ++dy)
     {
-      const Position target(x, min_y + dy);
+      const Square target(x, min_y + dy);
       int effect = attackEffect3(state, Attack, target) * 2;
       if (effect > 0)
       {
@@ -292,14 +292,14 @@ Effect5x3WithBonus::makeProgressAreaBonus(const NumEffectState& state, Position 
 template <osl::Player Attack>
 int osl::progress::
 Effect5x3WithBonus::makeProgressAreaBonus(const NumEffectState& state,
-					  Position king)
+					  Square king)
 {  
-  const Position center = Centering5x3::adjustCenter(king);
+  const Square center = Centering5x3::adjustCenter(king);
 
-  const bool always_promotable = center.positionForBlack<Attack>().y() <= 2;
+  const bool always_promotable = center.squareForBlack<Attack>().y() <= 2;
   if (always_promotable)
     return makeProgressAreaBonus<Attack,true,false>(state, king, center);
-  const bool always_notpromotable = center.positionForBlack<Attack>().y() >= 5;
+  const bool always_notpromotable = center.squareForBlack<Attack>().y() >= 5;
   if (always_notpromotable)
     return makeProgressAreaBonus<Attack,false,true>(state, king, center);
   return makeProgressAreaBonus<Attack,false,false>(state, king, center);
@@ -310,7 +310,7 @@ Effect5x3WithBonus::update(const NumEffectState& new_state, Move last_move)
 {
   Effect5x3::update(new_state, last_move);
 
-  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
   BoardMask mask = new_state.changedEffects();
   mask.set(last_move.to()); mask.set(last_move.from());
 

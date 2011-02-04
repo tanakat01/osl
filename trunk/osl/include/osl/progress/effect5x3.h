@@ -28,9 +28,9 @@ namespace osl
     public:
       static void updateStand(int& old_stand, Move last_move);
       static int makeProgressAll(Player defense, const NumEffectState& state,
-				 Position king);
+				 Square king);
       static int makeProgressArea(Player attack, const NumEffectState& state,
-				  Position king);
+				  Square king);
     public:
       static int makeProgressStand(Player attack, const NumEffectState& state);
       /**
@@ -42,7 +42,7 @@ namespace osl
        * 一致しないとして呼び出すことがある．
        */
       static int makeProgress(Player defense, const NumEffectState& state){
-	return makeProgressAll(defense,state,state.getKingPosition(defense));
+	return makeProgressAll(defense,state,state.getKingSquare(defense));
       }
       static int makeProgress(const NumEffectState& state)
       {
@@ -90,10 +90,10 @@ namespace osl
       explicit Effect5x3WithBonus(const NumEffectState& state);
       template <Player Attack>
       static int makeProgressAreaBonus(const NumEffectState& state,
-				       Position king);
+				       Square king);
       template <Player Attack, bool AlwaysPromotable, bool AlwaysNotPromotable>
       static int makeProgressAreaBonus(const NumEffectState& state, 
-				       Position king, Position center);
+				       Square king, Square center);
       const Progress16 progress16bonus(Player p) const
       {
 	return progress16each(progress_bonuses[p] +
@@ -107,7 +107,7 @@ namespace osl
       const PieceMask effect5x3Mask(Player p) const { return effect_mask[p]; }
     private:
       void updateProgressBonuses(const NumEffectState& state, bool black=true, bool white=true);
-      static int attackEffect3(const NumEffectState& state, Player attack, Position target);
+      static int attackEffect3(const NumEffectState& state, Player attack, Square target);
       template <Player Defense>
       static PieceMask makeEffectMask(const NumEffectState& state);
       void updateStand(Player pl, Move m) { Effect5x3::updateStand(stand_progresses[pl], m); }

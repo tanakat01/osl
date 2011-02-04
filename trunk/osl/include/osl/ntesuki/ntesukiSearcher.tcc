@@ -126,7 +126,7 @@ public:
   {
   }
 	
-  void operator()(Position last_to)
+  void operator()(Square last_to)
   {
     result = (*searcher).template defense<PlayerTraits<T>::opponent>
       (record, oracle_attack, oracle_defense,
@@ -166,7 +166,7 @@ public:
   {
   }
 	
-  void operator()(Position last_to)
+  void operator()(Square last_to)
   {
     LockGC glock(table);
     simulation_result = simulator.template
@@ -208,7 +208,7 @@ public:
   {
   }
 
-  void operator()(Position p)
+  void operator()(Square p)
   {
     (*searcher).template attack<PlayerTraits<T>::opponent>
       (record,  oracle_attack, oracle_defense,
@@ -248,7 +248,7 @@ public:
   {
   }
 	
-  void operator()(Position last_to)
+  void operator()(Square last_to)
   {
     LockGC glock(table);
     simulation_result = simulator.template
@@ -288,7 +288,7 @@ public:
   {
   }
 	
-  void operator()(Position last_to)
+  void operator()(Square last_to)
   {
     LockGC glock(table);
     simulation_result = simulator.template

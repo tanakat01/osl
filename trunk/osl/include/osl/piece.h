@@ -2,7 +2,7 @@
 #define OSL_PIECE_H
 #include "osl/misc/loki.h"
 #include "osl/player.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/ptype.h"
 
 #include <iosfwd>
@@ -29,13 +29,13 @@ namespace osl
     static const int SIZE=40;
     static const Piece makeDirect(int value) { return Piece(value); }
     int intValue() const { return piece; }
-    static const Piece EMPTY()  { return Piece(BLACK,PTYPE_EMPTY,EMPTY_NUM,Position::STAND()); }
-    static const Piece EDGE() { return Piece(WHITE,PTYPE_EDGE,EDGE_NUM,Position::STAND()); }
+    static const Piece EMPTY()  { return Piece(BLACK,PTYPE_EMPTY,EMPTY_NUM,Square::STAND()); }
+    static const Piece EDGE() { return Piece(WHITE,PTYPE_EDGE,EDGE_NUM,Square::STAND()); }
     static const int BitOffsetPtype=16;
     static const int BitOffsetPromote=BitOffsetPtype+3;
     static const int BitOffsetMovePromote=BitOffsetPromote+4;
     
-    Piece(Player owner, Ptype ptype, int num, Position position)
+    Piece(Player owner, Ptype ptype, int num, Square position)
       : piece((static_cast<int>(owner)<<20)
 	      +(static_cast<int>(ptype)<<BitOffsetPtype)
 	      +((num)<<8)+ position.uintValue())
@@ -47,7 +47,7 @@ namespace osl
     /**
      * 玉を作る
      */
-    static const Piece makeKing(Player owner, Position position);
+    static const Piece makeKing(Player owner, Square position);
 
     Ptype ptype() const {
       return static_cast<Ptype>((piece>>BitOffsetPtype)&0xf);
@@ -60,8 +60,8 @@ namespace osl
       return ((piece&0xff00)>>8);
     }
 
-    const Position position() const {
-      return Position::makeDirect(piece&0xff);
+    const Square position() const {
+      return Square::makeDirect(piece&0xff);
     }
 
     Piece& operator+=(Offset offset) {
@@ -69,7 +69,7 @@ namespace osl
       return *this;
     }
 
-    void setPosition(Position position) {
+    void setSquare(Square position) {
       piece = (piece&0xffffff00)+position.uintValue();
     }
   private:
@@ -116,7 +116,7 @@ namespace osl
     }
 
     /**
-     * 取られたpieceを作成. unpromoteして，Positionは0に
+     * 取られたpieceを作成. unpromoteして，Squareは0に
      * 相手の持ちものにする
      */
     const Piece captured() const {

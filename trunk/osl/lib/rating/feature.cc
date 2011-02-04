@@ -55,7 +55,7 @@ struct osl::rating::ImmediateAddSupport::Test
   {
   }
   template <Player P>
-  void doAction(Piece /*piece*/, Position last_attack)
+  void doAction(Piece /*piece*/, Square last_attack)
   {
     const Piece attacked = state.getPieceAt(last_attack);
     if (attacked.isOnBoardByOwner(state.getTurn())
@@ -81,7 +81,7 @@ ImmediateAddSupport::match(const NumEffectState& state, Move move, const RatingE
     return false;
   if (last_move.ptype() != attack)
     return false;
-  const Position last_to = last_move.to();
+  const Square last_to = last_move.to();
   if (last_to==move.to())
     return false;		// TakeBack は除く
   bool result = false;
@@ -96,7 +96,7 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
   const Move last_move=env.history.lastMove();
   if (! last_move.isNormal()) 
     return -1;
-  const Position last_to = last_move.to();
+  const Square last_to = last_move.to();
   if (last_to==move.to())
     return -1;		// TakeBack は除く
   bool result = false;

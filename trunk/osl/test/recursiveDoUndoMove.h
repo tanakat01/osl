@@ -3,7 +3,7 @@
 #ifndef _RECURSIVEDOUNDOMOVE_H
 #define _RECURSIVEDOUNDOMOVE_H
 
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/move.h"
 #include "osl/apply_move/applyMove.h"
 #include <cppunit/extensions/HelperMacros.h>
@@ -24,11 +24,11 @@ namespace osl
     {
       *depth+=1;
     }
-    void operator()(Position lastTo);
+    void operator()(Square lastTo);
   };
 
   template <Player P,class State>
-  void RecursiveDoUndoMove<P,State>::operator()(Position lastTo)
+  void RecursiveDoUndoMove<P,State>::operator()(Square lastTo)
   {
     CPPUNIT_ASSERT_EQUAL(cur->to(), lastTo);
     CPPUNIT_ASSERT(state.isConsistent(true) ||

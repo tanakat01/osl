@@ -17,7 +17,7 @@ namespace osl
     struct SafeMove
     {
       static bool isMember(const NumEffectState& state, 
-			   Ptype ptype,Position from,Position to)
+			   Ptype ptype,Square from,Square to)
       {
 	assert(! from.isPieceStand());
 	assert(state.getPieceOnBoard(from).owner() == P);

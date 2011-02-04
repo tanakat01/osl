@@ -29,7 +29,7 @@ namespace osl
 	{
 	  for (int y = start_y; y < start_y + 3; y++)
 	  {
-	    Position position(x, y);
+	    Square position(x, y);
 	    if (state.getPieceOnBoard(position).isEmpty()
 		&& !state.hasEffectBy(alt(P), position))
 	    {

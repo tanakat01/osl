@@ -38,12 +38,12 @@ namespace osl
        * P が敵の target を取る手を生成する．
        */
       static void capture(const NumEffectState&,
-			  Position target, MoveVector& moves);
+			  Square target, MoveVector& moves);
       /**
        * P が敵の target を取る手を最大1手生成する．
        */
       static void capture1(const NumEffectState& state,
-			   Position target, MoveVector& moves)
+			   Square target, MoveVector& moves)
       {
 	move_generator::GenerateCapture::generate1(P, state, target, moves);
       }
@@ -57,7 +57,7 @@ namespace osl
       static void check(const NumEffectState&, PieceMask pins,
 			MoveVector& moves, bool no_liberty=false);
       static void check(const NumEffectState&, PieceMask pins, bool no_liberty,
-			const Position8& sendoffs, MoveVector& moves);
+			const Square8& sendoffs, MoveVector& moves);
       static void escapeKing(const NumEffectState& state, MoveVector& moves); 
       /**
        * @return existance of safe (in takeback) move
@@ -93,7 +93,7 @@ namespace osl
       static void attackGoldWithPawn(const NumEffectState& state,
 				     PieceMask pins, MoveVector& moves); 
       static void attackWithKnight(const NumEffectState& state,
-				       PieceMask pins, Position attack_from, 
+				       PieceMask pins, Square attack_from, 
 				       bool has_knight, MoveVector& moves); 
       static void attackSilverWithPawn(const NumEffectState& state,
 				       PieceMask pins, MoveVector& moves); 
@@ -106,7 +106,7 @@ namespace osl
 				MoveVector& moves); 
       template <Direction DIR>
       static void advanceBishop(const NumEffectState& state, 
-				const Position from, MoveVector& moves); 
+				const Square from, MoveVector& moves); 
       static void attackKing8(const NumEffectState& state, PieceMask pins,
 			      MoveVector& moves); 
       static void attackToPinned(const NumEffectState& state, PieceMask pins,
@@ -132,7 +132,7 @@ namespace osl
 						 MoveVector& expensive_drops);
       static void attackMajorPieceZerothSelection(const NumEffectState& state,
 						  const MoveVector& src,
-						  Position target,
+						  Square target,
 						  MoveVector& open_out,
 						  MoveVector& out);
     };
@@ -145,7 +145,7 @@ namespace osl
 template <osl::Player P>
 inline
 void osl::search::QuiescenceGenerator<P>::
-capture(const NumEffectState& state, Position target, MoveVector& moves)
+capture(const NumEffectState& state, Square target, MoveVector& moves)
 {
   move_generator::GenerateCapture::generate(P,state, target, moves);
 #ifndef NDEBUG

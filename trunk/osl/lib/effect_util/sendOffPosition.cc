@@ -1,11 +1,11 @@
-/* sendOffPosition.cc
+/* sendOffSquare.cc
  */
-#include "osl/effect_util/sendOffPosition.h"
+#include "osl/effect_util/sendOffSquare.h"
 #include "osl/ptypeTable.h"
 #include "osl/misc/bitOp.h"
 #include <boost/foreach.hpp>
 
-osl::effect_util::SendOffPosition::
+osl::effect_util::SendOffSquare::
 Table::Table()
 {
   normal[0] = Offset( 1, 1);
@@ -17,7 +17,7 @@ Table::Table()
   normal[6] = Offset(-1, 0);
   normal[7] = Offset(-1,-1);
 
-  const Position center(5,5);
+  const Square center(5,5);
   const PtypeO king = newPtypeO(BLACK, KING);
   for (int i=0; i<8; ++i)
   {
@@ -55,24 +55,24 @@ Table::Table()
 }
 
 template <osl::Player Attack>
-osl::effect_util::SendOffPosition::SendOff8
+osl::effect_util::SendOffSquare::SendOff8
 #if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((used))
 #endif
   osl::effect_util::
-SendOffPosition::find(const NumEffectState& state, Position king_position,
-		      Position8& out)
+SendOffSquare::find(const NumEffectState& state, Square king_position,
+		      Square8& out)
 {
   assert(out.empty());
   int flags=0;
   for (int i=0; i<8; ++i)
   {
-    testPosition<Attack>(state, king_position+table.normal[i], i, flags);
+    testSquare<Attack>(state, king_position+table.normal[i], i, flags);
   }
   SendOff8 data = 0;
   BOOST_FOREACH(int i, table.reverse_all[flags])
   {
-    const Position candidate = king_position + table.normal[i];
+    const Square candidate = king_position + table.normal[i];
     if (! state.getPieceAt(candidate).isEdge()
 	&& state.countEffect(alt(Attack), candidate) == 1) {
       out.push_back(candidate);
@@ -83,22 +83,22 @@ SendOffPosition::find(const NumEffectState& state, Position king_position,
 }
 
 void osl::effect_util::
-SendOffPosition::unpack(SendOff8 flags8, Position king_position,
-			Position8& out)
+SendOffSquare::unpack(SendOff8 flags8, Square king_position,
+			Square8& out)
 {
   assert(out.empty());
   unsigned int flags = flags8;
   while (flags) {
     const int i = misc::BitOp::takeOneBit(flags);
-    const Position candidate = king_position + table.normal[i];
+    const Square candidate = king_position + table.normal[i];
     out.push_back(candidate);
   }
 }
 
-osl::effect_util::SendOffPosition::SendOff8 osl::effect_util::
-SendOffPosition::find(Player attack, const NumEffectState& state, 
-		      Position king_position,
-		      Position8& out)
+osl::effect_util::SendOffSquare::SendOff8 osl::effect_util::
+SendOffSquare::find(Player attack, const NumEffectState& state, 
+		      Square king_position,
+		      Square8& out)
 {
   if (attack == BLACK)
     return find<BLACK>(state, king_position, out);

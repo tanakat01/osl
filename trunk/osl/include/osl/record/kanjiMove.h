@@ -4,7 +4,7 @@
 #define OSL_RECORD_KANJIMOVE_H
 
 #include "osl/ptype.h"
-#include "osl/position.h"
+#include "osl/square.h"
 #include "osl/move.h"
 #include "osl/stl/hash_map.h"
 #include "osl/state/numEffectState.h"
@@ -38,15 +38,15 @@ namespace osl
                                 const Move& last_move) const;
       void setVerbose(bool verbose) {this->verbose = verbose;}
 
-      Position toPosition(const std::string&) const;
+      Square toSquare(const std::string&) const;
       Ptype toPtype(const std::string&) const;
     private:
       typedef std::list<Move> found_moves_t;
       void selectCandidates(found_moves_t& found, 
                             std::string& str, 
-                            const Position& to_pos,
+                            const Square& to_pos,
                             const Player& player) const;
-      typedef hash_map<std::string, Position, boost::hash<std::string> >
+      typedef hash_map<std::string, Square, boost::hash<std::string> >
       str2position_t;
       str2position_t str2position;
       typedef hash_map<std::string, Ptype, boost::hash<std::string> > str2piece_t;

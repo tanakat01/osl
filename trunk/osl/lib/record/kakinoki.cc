@@ -93,12 +93,12 @@ kakinoki::strToMove(const std::string& s, const SimpleState& state, Move last_mo
   std::string move_string;
   is >> move_number >> move_string;
 
-  Position to, from;
+  Square to, from;
   if (move_string.substr(0,2) == K_ONAZI)
     to = last_move.to();
   else
-    to = Kanji_Move.toPosition(move_string.substr(0,4));
-  if (to == Position())		// resign?
+    to = Kanji_Move.toSquare(move_string.substr(0,4));
+  if (to == Square())		// resign?
     return Move();
   
   Ptype ptype;
@@ -116,12 +116,12 @@ kakinoki::strToMove(const std::string& s, const SimpleState& state, Move last_mo
   }
   if (move_string.size() >= cur+2 && move_string.substr(cur,2)
       == K_UTSU)
-    from = Position();
+    from = Square();
   else 
   {
     if (! (is >> from_number))
       throw KakinokiIOError("error in move from");
-    from = Position(from_number / 10, from_number % 10);
+    from = Square(from_number / 10, from_number % 10);
   }
   
   bool is_promote = false;

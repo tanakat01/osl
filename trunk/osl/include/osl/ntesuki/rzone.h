@@ -28,19 +28,19 @@ namespace osl
       Rzone (NumEffectState state,
 	     Player p)
       {
-	const Position pos = state.getKingPosition(p);
+	const Square pos = state.getKingSquare(p);
 	if (!pos.isOnBoard()) return;
 	unsigned int index = pos.index();
-	ntesuki_assert(index < Position::indexMax());
+	ntesuki_assert(index < Square::indexMax());
 	mask.set(index);
       }
 
       Rzone() {}
 
-      Rzone (const Position pos)
+      Rzone (const Square pos)
       {
 	unsigned int index = pos.index();
-	ntesuki_assert(index < Position::indexMax());
+	ntesuki_assert(index < Square::indexMax());
 	mask.set(index);
       }
 
@@ -51,7 +51,7 @@ namespace osl
       }
 
       /** pos に rzone が set されているか調べる. */
-      bool test(Position pos) const
+      bool test(Square pos) const
       {
 	return mask.test(pos.index());
       }

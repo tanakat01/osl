@@ -16,7 +16,7 @@ osl::mobility::MobilityTable::MobilityTable(osl::state::SimpleState const& state
       d=shortToLong(d);
       if((moveMask&dirToMask(d))==0) continue;
       Offset o=Board_Table.getOffsetForBlack(static_cast<Direction>(i));
-      Position pos=p.position()+o;
+      Square pos=p.position()+o;
       for(;state.getPieceAt(pos).isEmpty();pos+=o) ;
       if(state.getPieceAt(pos)==Piece::EDGE()) pos-=o;
       this->set(static_cast<Direction>(i),num,pos);

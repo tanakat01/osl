@@ -37,9 +37,9 @@ void check_all(const char*filename, const char *output)
       moves = kisen.getMoves(i);
       for (; j < moves.size(); j++)
       {
-	const osl::Position opKingPosition 
-	  = state.getKingPosition(alt(state.getTurn()));
-	if (state.hasEffectBy(state.getTurn(), opKingPosition))
+	const osl::Square opKingSquare 
+	  = state.getKingSquare(alt(state.getTurn()));
+	if (state.hasEffectBy(state.getTurn(), opKingSquare))
 	{
 	  if (j)
 	    --j;

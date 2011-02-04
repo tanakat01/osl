@@ -38,9 +38,9 @@ void OracleAdjustTest::testPromote()
 			   "P+00KA00KI00GI00GI00KE00FU00FU00FU00FU00FU00FU00FU\n"
 			   "P-00KI\n"
 			   "-\n").getInitialState());
-    const Move oracle(Position(7,5),Position(7,7),PROOK,GOLD,true,WHITE);
+    const Move oracle(Square(7,5),Square(7,7),PROOK,GOLD,true,WHITE);
     const Move adjusted = OracleAdjust::attack(state, oracle);
-    const Move expected(Position(6,6),Position(7,7),PROOK,GOLD,false,WHITE);
+    const Move expected(Square(6,6),Square(7,7),PROOK,GOLD,false,WHITE);
     CPPUNIT_ASSERT_EQUAL(expected, adjusted);
   }
 }
@@ -62,10 +62,10 @@ void OracleAdjustTest::testSelection()
 			   "P-00GI00FU00FU\n"
 			   "+\n"
 			   ).getInitialState());
-    const Move oracle(Position(3,5),Position(6,2),PBISHOP,PTYPE_EMPTY,false,BLACK);
+    const Move oracle(Square(3,5),Square(6,2),PBISHOP,PTYPE_EMPTY,false,BLACK);
     const Move adjusted = OracleAdjust::attack(state, oracle);
     // 7,1 の方を動かすと無限ループ
-    const Move expected(Position(4,4),Position(6,2),PBISHOP,PTYPE_EMPTY,false,BLACK);
+    const Move expected(Square(4,4),Square(6,2),PBISHOP,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT_EQUAL(expected, adjusted);
   }
 }

@@ -100,31 +100,31 @@ void EndgameAttackDeffenseTest::testMax()
 
 void EndgameAttackDeffenseTest::testStand() 
 {
-  const Position king_position(5,5);
+  const Square king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
 
   const int black_value
     = AttackDefense::valueOf(black_king, white_king, newPtypeO(BLACK,GOLD), 
-			     Position::STAND());
+			     Square::STAND());
   CPPUNIT_ASSERT_EQUAL(static_cast<int>(Ptype_Eval_Table.value(GOLD) * 1.1),
 		       black_value);
 
   const int white_value
     = AttackDefense::valueOf(black_king, white_king, newPtypeO(WHITE,GOLD), 
-			     Position::STAND());
+			     Square::STAND());
   CPPUNIT_ASSERT_EQUAL(static_cast<int>(-Ptype_Eval_Table.value(GOLD) * 1.1),
 		       white_value);
 
   const int black_rook
     = AttackDefense::valueOf(black_king, white_king, newPtypeO(BLACK,ROOK), 
-			     Position::STAND());
+			     Square::STAND());
   CPPUNIT_ASSERT_EQUAL(Ptype_Eval_Table.value(ROOK) +
 		       Ptype_Eval_Table.value(PAWN), black_rook);
 
   const int white_rook
     = AttackDefense::valueOf(black_king, white_king, newPtypeO(WHITE,ROOK), 
-			     Position::STAND());
+			     Square::STAND());
   CPPUNIT_ASSERT_EQUAL(-Ptype_Eval_Table.value(ROOK) -
 		       Ptype_Eval_Table.value(PAWN), white_rook);
 }

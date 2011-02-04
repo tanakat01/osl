@@ -1,28 +1,28 @@
-/* ptypeOPositionVector.t.cc
+/* ptypeOSquareVector.t.cc
  */
-#include "osl/container/ptypeOPositionVector.h"
+#include "osl/container/ptypeOSquareVector.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
 
-class PtypeOPositionVectorTest : public CppUnit::TestFixture 
+class PtypeOSquareVectorTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(PtypeOPositionVectorTest);
+  CPPUNIT_TEST_SUITE(PtypeOSquareVectorTest);
   CPPUNIT_TEST(testSort);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testSort();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(PtypeOPositionVectorTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PtypeOSquareVectorTest);
 
-void PtypeOPositionVectorTest::testSort()
+void PtypeOSquareVectorTest::testSort()
 {
-  Position dummy(1,1);
+  Square dummy(1,1);
   {
-    PtypeOPositionVector v;
+    PtypeOSquareVector v;
     v.push_back(std::make_pair(newPtypeO(BLACK, PAWN), dummy));
     v.push_back(std::make_pair(newPtypeO(BLACK, PPAWN), dummy));
     v.push_back(std::make_pair(newPtypeO(BLACK, PAWN), dummy));
@@ -30,7 +30,7 @@ void PtypeOPositionVectorTest::testSort()
     CPPUNIT_ASSERT_EQUAL(PPAWN, getPtype(v[2].first));
   }
   {
-    PtypeOPositionVector v;
+    PtypeOSquareVector v;
     v.push_back(std::make_pair(newPtypeO(BLACK, PPAWN), dummy));
     v.push_back(std::make_pair(newPtypeO(BLACK, PPAWN), dummy));
     v.push_back(std::make_pair(newPtypeO(BLACK, PAWN), dummy));

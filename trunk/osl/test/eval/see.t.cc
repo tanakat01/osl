@@ -52,35 +52,35 @@ void SeeTest::testSee()
 			       "+\n").getInitialState());
   {
     int ret=See::see
-      (state, Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK));
+      (state, Move(Square(1,5),Square(1,4),PAWN,PAWN,false,BLACK));
     /** 相手が取り替えさないのが最善 */
     CPPUNIT_ASSERT_EQUAL(+Pawn*2, ret);
   }
   {
     int ret=See::see
-      (state, Move(Position(6,5),Position(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK));
+      (state, Move(Square(6,5),Square(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK));
     /** 香車取り返し only */
     CPPUNIT_ASSERT_EQUAL(-Bishop*2, ret);
   }
   {
     int ret=See::see
-      (state, Move(Position(6,5),Position(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK));
+      (state, Move(Square(6,5),Square(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK));
     /** 成り得 */
     CPPUNIT_ASSERT_EQUAL(+Pbishop-Bishop, ret);
   }
   {
     int ret=See::see
-      (state, Move(Position(6,5),Position(2,1),PBISHOP,KNIGHT,true,BLACK));
+      (state, Move(Square(6,5),Square(2,1),PBISHOP,KNIGHT,true,BLACK));
     CPPUNIT_ASSERT_EQUAL(+Knight*2-Bishop*2, ret);
   }
   {
     int ret=See::see
-      (state, Move(Position(8,4),Position(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK));
+      (state, Move(Square(8,4),Square(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK));
     CPPUNIT_ASSERT_EQUAL(-Knight*2, ret);
   }
   {
     int ret1=See::see
-      (state, Move(Position(6,5),Position(5,4),BISHOP,PTYPE_EMPTY,false,BLACK));
+      (state, Move(Square(6,5),Square(5,4),BISHOP,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT_EQUAL(-Bishop*2, ret1);
   }
   
@@ -97,7 +97,7 @@ void SeeTest::testSee()
 				 "P9+KY+KE * +KI *  *  * +KE+KY\n"
 				 "P-00FU00FU\n"
 				 "+\n").getInitialState());
-    int ret=See::see(state, Move(Position(5,6),Position(5,5),PAWN,PTYPE_EMPTY,false,BLACK));
+    int ret=See::see(state, Move(Square(5,6),Square(5,5),PAWN,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT_EQUAL(0, ret);
   }
   {
@@ -116,7 +116,7 @@ void SeeTest::testSee()
 			   "P-00AL\n"
 			   "+\n").getInitialState());
     {
-      Move m = Move(Position(6,3),GOLD,BLACK);
+      Move m = Move(Square(6,3),GOLD,BLACK);
       const int ret = See::see(state, m, PieceMask(), 
 			       effect_util::Pin::make(state, WHITE));
       // 相手は取れない
@@ -139,26 +139,26 @@ void SeeTest::testSee()
 			   "P+00KI\n"
 			   "+\n").getInitialState());
     {
-      Move m = Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK);
+      Move m = Move(Square(1,5),Square(1,4),PAWN,PAWN,false,BLACK);
       const int ret = See::see(state, m);
       // 相手が取り替えさないのが最善
       CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
     }
     {
-      Move m = Move(Position(8,4),Position(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK);
+      Move m = Move(Square(8,4),Square(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK);
       const int ret = See::see(state, m);
       // ただ捨て
       CPPUNIT_ASSERT_EQUAL(-Knight*2, ret);
     }
     state.changeTurn();
     {
-      Move m = Move(Position(8,5),Position(8,6),PAWN,PTYPE_EMPTY,false,WHITE);
+      Move m = Move(Square(8,5),Square(8,6),PAWN,PTYPE_EMPTY,false,WHITE);
       const int ret = See::see(state, m);
       // ただ捨て
       CPPUNIT_ASSERT_EQUAL(-Pawn*2, ret);
     }
     {
-      Move m = Move(Position(8,2),Position(8,4),ROOK,KNIGHT,false,WHITE);
+      Move m = Move(Square(8,2),Square(8,4),ROOK,KNIGHT,false,WHITE);
       const int ret = See::see(state, m);
       // ただ取り
       CPPUNIT_ASSERT_EQUAL(Knight*2, ret);
@@ -181,15 +181,15 @@ void SeeTest::testSee()
 			   "P+00KA\n"
 			   "-\n").getInitialState());
     {
-      const Position p86 = Position(8,6);
-      Move m = Move(Position(8,5),p86,PAWN,PAWN,false,WHITE);
+      const Square p86 = Square(8,6);
+      Move m = Move(Square(8,5),p86,PAWN,PAWN,false,WHITE);
       const int ret = See::see(state, m);
       CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
 
     }
     {
-      const Position p36 = Position(3,6);
-      Move m = Move(Position(3,5),p36,PAWN,PAWN,false,WHITE);
+      const Square p36 = Square(3,6);
+      Move m = Move(Square(3,5),p36,PAWN,PAWN,false,WHITE);
       const int ret = See::see(state, m);
       // ただ取りなので得するはず
       CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
@@ -209,7 +209,7 @@ void SeeTest::testSee()
 			   "P+00AL\n"
 			   "+\n").getInitialState());
     // 追加効き
-    Move m = Move(Position(3,3),SILVER,BLACK);
+    Move m = Move(Square(3,3),SILVER,BLACK);
     const int ret = See::see(state, m);
     CPPUNIT_ASSERT(ret > -Silver*2);
   }
@@ -227,7 +227,7 @@ void SeeTest::testSee()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     // 影効き
-    Move m = Move(Position(3,9),BISHOP,WHITE);
+    Move m = Move(Square(3,9),BISHOP,WHITE);
     const int ret = See::see(state, m);
     CPPUNIT_ASSERT(ret > -Bishop*2);
   }

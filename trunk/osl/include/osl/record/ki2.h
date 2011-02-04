@@ -47,8 +47,8 @@ namespace osl
         const NumEffectState getInitialState() const;
       };
 
-      const std::string show(Position);
-      const std::string show(Position cur, Position prev);
+      const std::string show(Square);
+      const std::string show(Square cur, Square prev);
       const std::string show(Ptype);
       const std::string showPromote(bool);
       const std::string show(Move move, const NumEffectState& state, Move prev=Move());

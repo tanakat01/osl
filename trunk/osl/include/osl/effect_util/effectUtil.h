@@ -25,15 +25,15 @@ namespace osl
   struct EffectUtil
   {
     /**
-     * PtypeO が Position にいると仮定した時にの利きを列挙.
+     * PtypeO が Square にいると仮定した時にの利きを列挙.
      * 盤面が実際と違うと長い利きが不正確になる
      * @param InterestEmpty 空白のマスに興味があるか
      */
     template <class Function, bool InterestEmpty>
-    static void forEachEffectOfPtypeO(const NumEffectState& state, Position, PtypeO,
+    static void forEachEffectOfPtypeO(const NumEffectState& state, Square, PtypeO,
 				      Function& f);
     template <Player P, class Function, bool InterestEmpty>
-    static void forEachEffectOfPtypeO(const NumEffectState& state, Position, Ptype,
+    static void forEachEffectOfPtypeO(const NumEffectState& state, Square, Ptype,
 				      Function& f);
     
     /**
@@ -43,10 +43,10 @@ namespace osl
      * @see osl::move_classifier::PawnDropCheckmate
      */
     template <Player P>
-    static Piece safeCaptureNotByKing(const NumEffectState& state, Position target,
+    static Piece safeCaptureNotByKing(const NumEffectState& state, Square target,
 				    Piece king);
     static Piece safeCaptureNotByKing(Player P, const NumEffectState& state, 
-				      Position target)
+				      Square target)
     {
       const Piece king = state.getKingPiece(P);
       if (P == BLACK)
@@ -60,7 +60,7 @@ namespace osl
      * @param pos に利きのある駒を探す
      */
     template <class Action>
-    static void forEachEffect(Player P, const NumEffectState& state, Position pos, 
+    static void forEachEffect(Player P, const NumEffectState& state, Square pos, 
 			      Action& a)
     {
       if (P == BLACK)
@@ -71,14 +71,14 @@ namespace osl
     /**
      * target に利きのあるPieceをoutに格納する
      */
-    static void findEffect(Player P, const NumEffectState& state, Position target,
+    static void findEffect(Player P, const NumEffectState& state, Square target,
 			   container::PieceVector& out);
 
     /**
      * state の position に ptypeo があった場合を仮定して，脅威をoutに集める
      */
     template <class EvalT>
-    static void findThreat(const NumEffectState& state, Position position,
+    static void findThreat(const NumEffectState& state, Square position,
 			   PtypeO ptypeo, PieceVector& out);
 
     template <class EvalT>

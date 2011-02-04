@@ -51,7 +51,7 @@ namespace osl
 	template <Player P>
 	int attack5x5Value(const NumEffectState &state) const;
 	template <Player P>
-	static int index(Position king, Position target)
+	static int index(Square king, Square target)
 	{
 	  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
 	  const int y_diff = (P == BLACK ? king.y() - target.y() :
@@ -59,7 +59,7 @@ namespace osl
 	  return x_diff * 5 + y_diff;
 	}
 	template <Player P>
-	static int indexX(Position king, Position target)
+	static int indexX(Square king, Square target)
 	{
 	  int target_x = (king.x() > 5 ? 10 - king.x() : king.x()); // [1, 5]
 	  int x_diff = king.x() - target.x(); // [-4, 4]
@@ -76,7 +76,7 @@ namespace osl
 	  return ((x_diff + 4) * 5 + y_diff) * 5 + target_x - 1;
 	}
 	template <Player P>
-	static int indexY(Position king, Position target)
+	static int indexY(Square king, Square target)
 	{
 	  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
 	  const int y_diff = (P == BLACK ? king.y() - target.y() :
@@ -105,7 +105,7 @@ namespace osl
 	    9 * (promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook))));
 	}
 	template <Player P>
-	static int indexPerEffect(Position king, Position target,
+	static int indexPerEffect(Square king, Square target,
 				  int count)
 	{
 	  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
@@ -115,7 +115,7 @@ namespace osl
 	}
 
 	template <Player P>
-	static int indexPerEffectY(Position king, Position target,
+	static int indexPerEffectY(Square king, Square target,
 				   int count)
 	{
 	  const int king_y = (P == BLACK ? king.y() : 10 - king.y());
@@ -125,7 +125,7 @@ namespace osl
 	  return king_y - 1 + 9 * (x_diff * 5 + y_diff + std::min(8, count) * 25);
 	}
 	template <Player P>
-	static int indexPerEffectX(Position king, Position target,
+	static int indexPerEffectX(Square king, Square target,
 				   int count)
 	{
 	  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
@@ -139,15 +139,15 @@ namespace osl
 				   9 * (y_diff + 5 *  std::min(8, count)));
 	}
 	template <Player P>
-	static int indexRelative(const Position king,
-				 const Ptype ptype, const Position pos)
+	static int indexRelative(const Square king,
+				 const Ptype ptype, const Square pos)
 	{
 	  const int x = std::abs(pos.x() - king.x());
 	  const int y = (king.y() - pos.y()) *
 	    (P == osl::BLACK ? 1 : -1) + 8;
 	  return (ptype - osl::PTYPE_PIECE_MIN) * 17 * 9 + (x * 17 + y);
 	}
-	static int indexRelative(const Player player, const Position king,
+	static int indexRelative(const Player player, const Square king,
 				 const Piece piece)
 	{
 	  if (player == BLACK)

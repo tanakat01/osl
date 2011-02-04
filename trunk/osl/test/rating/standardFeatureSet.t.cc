@@ -188,7 +188,7 @@ void StandardFeatureSetTest::testKingEscape()
   env.make(state);
   MoveLogProbVector all_moves;
   feature_set.generateLogProb(state, env, 1200, all_moves);
-  const Move m25hi(Position(2,1), Position(2,5), ROOK, KNIGHT, false, BLACK);
+  const Move m25hi(Square(2,1), Square(2,5), ROOK, KNIGHT, false, BLACK);
   // 成ると詰み 第33期朝日アマ名人戦三番勝負第3局より
   CPPUNIT_ASSERT(all_moves.find(m25hi));
 }

@@ -1,4 +1,4 @@
-#include "osl/effect_util/sendOffPosition.h"
+#include "osl/effect_util/sendOffSquare.h"
 #include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>
@@ -7,9 +7,9 @@
 using namespace osl;
 using namespace osl::effect_util;
 
-class SendOffPositionTest : public CppUnit::TestFixture 
+class SendOffSquareTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(SendOffPositionTest);
+  CPPUNIT_TEST_SUITE(SendOffSquareTest);
   CPPUNIT_TEST(testSimple);
   CPPUNIT_TEST(testDefense);
   CPPUNIT_TEST(testEdge);
@@ -20,11 +20,11 @@ public:
   void testEdge();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(SendOffPositionTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(SendOffSquareTest);
 
-typedef osl::effect_util::SendOffPosition::SendOff8 SendOff8;
+typedef osl::effect_util::SendOffSquare::SendOff8 SendOff8;
 
-void SendOffPositionTest::testSimple()
+void SendOffSquareTest::testSimple()
 {
   {
     NumEffectState state(CsaString(
@@ -39,11 +39,11 @@ void SendOffPositionTest::testSimple()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs, sendoffs2;
-    Position king(7,2);
-    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
+    Square8 sendoffs, sendoffs2;
+    Square king(7,2);
+    SendOff8 data = SendOffSquare::find<BLACK>(state, king, sendoffs);
     CPPUNIT_ASSERT(sendoffs.empty());
-    SendOffPosition::unpack(data, king, sendoffs2);
+    SendOffSquare::unpack(data, king, sendoffs2);
     CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
   {
@@ -59,11 +59,11 @@ void SendOffPositionTest::testSimple()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs, sendoffs2;
-    Position king(7,2);
-    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
+    Square8 sendoffs, sendoffs2;
+    Square king(7,2);
+    SendOff8 data = SendOffSquare::find<BLACK>(state, king, sendoffs);
     CPPUNIT_ASSERT_EQUAL((size_t)3, sendoffs.size());
-    SendOffPosition::unpack(data, king, sendoffs2);
+    SendOffSquare::unpack(data, king, sendoffs2);
     CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
   {
@@ -79,15 +79,15 @@ void SendOffPositionTest::testSimple()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs, sendoffs2;
-    Position king(7,3);
-    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
+    Square8 sendoffs, sendoffs2;
+    Square king(7,3);
+    SendOff8 data = SendOffSquare::find<BLACK>(state, king, sendoffs);
     CPPUNIT_ASSERT_EQUAL((size_t)5, sendoffs.size());
-    SendOffPosition::unpack(data, king, sendoffs2);
+    SendOffSquare::unpack(data, king, sendoffs2);
     CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
 }
-void SendOffPositionTest::testDefense()
+void SendOffSquareTest::testDefense()
 {
   {
     NumEffectState state(CsaString(
@@ -102,22 +102,22 @@ void SendOffPositionTest::testDefense()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs, sendoffs2;
-    Position king(7,3);
-    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
+    Square8 sendoffs, sendoffs2;
+    Square king(7,3);
+    SendOff8 data = SendOffSquare::find<BLACK>(state, king, sendoffs);
 #if 0
-    for (Position8::const_iterator p=sendoffs.begin(); p!=sendoffs.end(); ++p)
+    for (Square8::const_iterator p=sendoffs.begin(); p!=sendoffs.end(); ++p)
     {
       std::cerr << *p << "\n";
     }
 #endif
     CPPUNIT_ASSERT_EQUAL((size_t)3, sendoffs.size()); // 82, 83, 72
-    SendOffPosition::unpack(data, king, sendoffs2);
+    SendOffSquare::unpack(data, king, sendoffs2);
     CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
 }
 
-void SendOffPositionTest::testEdge()
+void SendOffSquareTest::testEdge()
 {
   {
     NumEffectState state(CsaString(
@@ -132,11 +132,11 @@ void SendOffPositionTest::testEdge()
 			   "P9+OU *  *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    Position8 sendoffs, sendoffs2;
-    Position king(9,2);
-    SendOff8 data = SendOffPosition::find<BLACK>(state, king, sendoffs);
+    Square8 sendoffs, sendoffs2;
+    Square king(9,2);
+    SendOff8 data = SendOffSquare::find<BLACK>(state, king, sendoffs);
     CPPUNIT_ASSERT_EQUAL((size_t)2, sendoffs.size()); // 93, 83
-    SendOffPosition::unpack(data, king, sendoffs2);
+    SendOffSquare::unpack(data, king, sendoffs2);
     CPPUNIT_ASSERT_EQUAL(sendoffs, sendoffs2);
   }
 }

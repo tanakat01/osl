@@ -30,22 +30,22 @@ namespace osl
 	  direction(d), direction2(d2), self(s), target(t), same(ss)
       {
       }
-      static Position nextPosition(Player player, Position start, Direction direction, Direction direction2)
+      static Square nextSquare(Player player, Square start, Direction direction, Direction direction2)
       {
-	const Position p = Board_Table.nextPosition(player, start, direction);
+	const Square p = Board_Table.nextSquare(player, start, direction);
 	if (direction2 == INVALID || ! p.isOnBoard())
 	  return p;
-	return Board_Table.nextPosition(player, p, direction2);
+	return Board_Table.nextSquare(player, p, direction2);
       }
-      static Position nextPosition(Move move, Direction direction, Direction direction2)
+      static Square nextSquare(Move move, Direction direction, Direction direction2)
       {
-	return nextPosition(move.player(), move.to(), direction, direction2);
+	return nextSquare(move.player(), move.to(), direction, direction2);
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (move.ptype() != self)
 	  return false;
-	const Position position = nextPosition(move, direction, direction2);
+	const Square position = nextSquare(move, direction, direction2);
 	const Piece p = (position == move.from()) ? Piece::EMPTY() : state.getPieceAt(position);
 	if (p.ptype() != target)
 	  return false;
@@ -57,7 +57,7 @@ namespace osl
       }
     };
 
-    typedef std::pair<Piece,Position> PiecePosition;
+    typedef std::pair<Piece,Square> PieceSquare;
     struct LongTarget : CountEffect2
     {
       Ptype target;
@@ -66,12 +66,12 @@ namespace osl
 	: CountEffect2(attack, defense), target(t), promotable(p), same(s)
       {
       }
-      static bool isPromotable(Move move, Position position) 
+      static bool isPromotable(Move move, Square position) 
       {
 	assert(position.isOnBoard());
 	return position.canPromote(move.player()) || (! move.isDrop() && move.to().canPromote(move.player()));
       }
-      bool match(const NumEffectState& state, Move move, PiecePosition p, const RatingEnv& env) const
+      bool match(const NumEffectState& state, Move move, PieceSquare p, const RatingEnv& env) const
       {
 	if (p.first.ptype() != target)
 	  return false;
@@ -85,7 +85,7 @@ namespace osl
 	  return true;
 	return same == (p.first.owner() == move.player());
       }
-      bool matchOtherThanPromotable(const NumEffectState& state, Move move, PiecePosition p, const RatingEnv& env) const
+      bool matchOtherThanPromotable(const NumEffectState& state, Move move, PieceSquare p, const RatingEnv& env) const
       {
 	if (p.first.ptype() != target)
 	  return false;
@@ -134,14 +134,14 @@ namespace osl
        * -- その手前が空白 -> その空白
        * -- その手前がスタート地点 -> PTYPE_EDGE
        */
-      static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction);
-      static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Offset);
-      static const PiecePosition find(const NumEffectState& state, Move move, Direction direction);
+      static const PieceSquare nextPieceOrEnd(const SimpleState& state, Square start, Player player, Direction direction);
+      static const PieceSquare nextPieceOrEnd(const SimpleState& state, Square start, Offset);
+      static const PieceSquare find(const NumEffectState& state, Move move, Direction direction);
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (move.ptype() != self)
 	  return false;
-	PiecePosition pp = find(state, move, direction);
+	PieceSquare pp = find(state, move, direction);
 	return target.match(state, move, pp, env);
       }
     };
@@ -176,12 +176,12 @@ namespace osl
       LongTarget target;
     public:
       PatternBlock(Ptype s, Ptype a, LongTarget t);
-      static const PiecePosition find(const NumEffectState& state, Move move, Ptype attacker_ptype);
+      static const PieceSquare find(const NumEffectState& state, Move move, Ptype attacker_ptype);
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (move.ptype() != self)
 	  return false;
-	PiecePosition pp = find(state, move, attack);
+	PieceSquare pp = find(state, move, attack);
 	return ! pp.first.isEdge() && target.matchOtherThanPromotable(state, move, pp, env)
 	  && pp.second.canPromote(pp.first.isPiece() ? alt(pp.first.owner()) : alt(move.player()))
 	  == target.promotable;

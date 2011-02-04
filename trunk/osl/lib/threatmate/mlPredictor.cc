@@ -29,7 +29,7 @@ const double predictor_coef[5][9] =
 double osl::threatmate::MlPredictor::predict(const NumEffectState& state, 
 					     const Move move, size_t index){
   const Player turn = alt(state.getTurn());
-  const Position oking = state.getKingPosition(alt(turn));
+  const Square oking = state.getKingSquare(alt(turn));
   King8Info K(state.Iking8Info(alt(turn)));
   osl::progress::ml::NewProgress tprogress(state);
 

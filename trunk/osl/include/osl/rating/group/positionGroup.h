@@ -46,9 +46,9 @@ namespace osl
       bool effectiveInCheck() const { return true; }
     };
 
-    struct PositionXGroup : public Group
+    struct SquareXGroup : public Group
     {
-      PositionXGroup();
+      SquareXGroup();
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
       {
@@ -57,16 +57,16 @@ namespace osl
       int findMatch(const NumEffectState& , Move move, const RatingEnv& env) const
       {
 	const int progress8 = env.progress.value()/2;
-	int index = DropPtype::UNIT*(PositionX::makeX(move)-1);
+	int index = DropPtype::UNIT*(SquareX::makeX(move)-1);
 	index += DropPtype::index(move);
 	return index*8+progress8;
       }
       bool effectiveInCheck() const { return true; }
     };
 
-    struct PositionYGroup : public Group
+    struct SquareYGroup : public Group
     {
-      PositionYGroup();
+      SquareYGroup();
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
       {
@@ -75,7 +75,7 @@ namespace osl
       int findMatch(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	const int progress8 = env.progress.value()/2;
-	int index = DropPtype::UNIT*(PositionY::makeY(move)-1);
+	int index = DropPtype::UNIT*(SquareY::makeY(move)-1);
 	index += DropPtype::index(move);
 	return index*8+progress8;
       }

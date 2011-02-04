@@ -97,28 +97,28 @@ namespace osl
       explicit NumEffectState(const state::SimpleState& st=SimpleState(HIRATE));
       ~NumEffectState();
       
-      NumBitmapEffect getEffect(Position pos) const
+      NumBitmapEffect getEffect(Square pos) const
       {
 	return effects.getEffect(pos);
       }
-      Position getMobility(Direction d,int num) const
+      Square getMobility(Direction d,int num) const
       {
 	return effects.mobilityTable.get(d,num);
       }
-      Position getMobility(Direction d, Piece p) const 
+      Square getMobility(Direction d, Piece p) const 
       {
 	return getMobility(d, p.number());
       }
-      Position kingMobilityAbs(Player p, Direction d) const
+      Square kingMobilityAbs(Player p, Direction d) const
       {
-	return Position::makeDirect(king_mobility[p][d]);
+	return Square::makeDirect(king_mobility[p][d]);
       }
       /** 
        * 玉がd方向にどこまで動けるかを返す
        * @param p 注目する玉のプレイヤ
        * @param d piece からみた向き
        */
-      Position kingMobilityOfPlayer(Player p, Direction d) const
+      Square kingMobilityOfPlayer(Player p, Direction d) const
       {
 	if (p == BLACK)
 	  d = inverse(d);
@@ -153,25 +153,25 @@ namespace osl
 	assert(piece.isPiece());
 	return longEffectOfDirection(piece.owner(), piece, d);
       }
-      const Piece longEffectOfDirection(Position square, Direction d) const
+      const Piece longEffectOfDirection(Square square, Direction d) const
       {
 	return longEffectOfDirection(getPieceOnBoard(square), d);
       }
       template <Ptype PTYPE>
-      const mask_t effectBit(Player P, Position target) const 
+      const mask_t effectBit(Player P, Square target) const 
       {
 	return getEffect(target).template selectBit<PTYPE>() & getOnBoardMask(P).template getMask<PTYPE>();
       }
-      const mask_t effectBit(Player P, Ptype ptype, Position target) const;
-      template <Ptype PTYPE> const mask_t selectLong(Position target) const 
+      const mask_t effectBit(Player P, Ptype ptype, Square target) const;
+      template <Ptype PTYPE> const mask_t selectLong(Square target) const 
       {
 	return getEffect(target).selectLong<PTYPE>() >> 8;
       }
-      template <Ptype PTYPE> const mask_t selectLong(Position target, Player owner) const 
+      template <Ptype PTYPE> const mask_t selectLong(Square target, Player owner) const 
       {
 	return selectLong<PTYPE>(target) & getOnBoardMask(owner).getMask(1);
       }
-      const mask_t selectLong(Position target, Player owner) const 
+      const mask_t selectLong(Square target, Player owner) const 
       {
 	return (getEffect(target).selectLong() >> 8)
 	  & getOnBoardMask(owner).getMask(1);
@@ -212,11 +212,11 @@ namespace osl
       const PieceMask promotedPieces() const { return promoted; }
     private:
       template<Direction DIR>
-      void makePinOpenDir(Position target,
+      void makePinOpenDir(Square target,
 			  PieceMask& pins, PieceMask const& onBoard,Player defense)
       {
 	const Offset offset = DirectionTraits<DIR>::blackOffset();
-	Position pos=target-offset;
+	Square pos=target-offset;
 	int num;
 	while(Piece::isEmptyNum(num=getPieceAt(pos).number()))
 	  pos-=offset;
@@ -227,9 +227,9 @@ namespace osl
 	  pins.set(num);
 	}
       }
-      void recalcPinOpen(Position changed, Direction &lastDir, Player defense)
+      void recalcPinOpen(Square changed, Direction &lastDir, Player defense)
       {
-	Position target=getKingPosition(defense);
+	Square target=getKingSquare(defense);
 #ifdef ALLOW_KING_ABSENCE
 	if (target.isPieceStand())
 	  return;
@@ -240,13 +240,13 @@ namespace osl
 	Direction shortD=longToShort(longD);
 	{
 	  // reset old pins
-	  Position oldPos=Position::makeDirect(king_mobility[defense][shortD]);
+	  Square oldPos=Square::makeDirect(king_mobility[defense][shortD]);
 	  int oldNum=getPieceAt(oldPos).number();
 	  if(Piece::isPieceNum(oldNum))
 	    pin_or_open[defense].reset(oldNum);
 	}
 	const Offset offset = Board_Table.getOffsetForBlack(longD);
-	Position pos=target-offset;
+	Square pos=target-offset;
 	int num;
 	while(Piece::isEmptyNum(num=getPieceAt(pos).number()))
 	  pos-=offset;
@@ -257,7 +257,7 @@ namespace osl
 	  pin_or_open[defense].set(num);
 	}
       }
-      PieceMask makePinOpen(Position target,Player defense);
+      PieceMask makePinOpen(Square target,Player defense);
     public:
       void makePinOpen(Player defense);
       template<Player P>
@@ -267,15 +267,15 @@ namespace osl
       /** 局面更新に関する一貫性をテスト */
       bool isConsistent(const NumEffectState& prev, Move moved, bool show_error=true) const;
       // move methods
-      void doSimpleMove(Position from, Position to, int promoteMask);
-      void doDropMove(Position to,Ptype ptype);
-      void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
+      void doSimpleMove(Square from, Square to, int promoteMask);
+      void doDropMove(Square to,Ptype ptype);
+      void doCaptureMove(Square from, Square to, Piece target,int promoteMask);
       /**
        * あるマスにあるDirectionでの長い利きがあるかどうか.
        * 64bit版対応済み
        */
       template<Direction Dir,Player P>
-      bool hasEffectDir(Position to) const {
+      bool hasEffectDir(Square to) const {
 	BOOST_STATIC_ASSERT( (DirectionTraits<Dir>::isLong) );
 	const PieceMask& onBoardMask=getOnBoardMask(P);
 	mask_t mask1=onBoardMask.getMask(1);
@@ -294,7 +294,7 @@ namespace osl
 	while (mask1.any())
 	{
 	  int num=mask1.takeOneBit()+NumBitmapEffect::longToNumOffset;
-	  Position from = getPieceOf(num).position();
+	  Square from = getPieceOf(num).position();
 	  Direction dir=Board_Table.getLongDirection<BLACK>(Offset32(to,from));
 	  if (dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
 	    return true;
@@ -305,7 +305,7 @@ namespace osl
        * あるマスにPTYPEの長い利きがあるかどうか.
        */
       template <Ptype PTYPE>
-      bool hasEffectLong(Player P, Position to) const {
+      bool hasEffectLong(Player P, Square to) const {
 	BOOST_STATIC_ASSERT( (PTYPE == LANCE || PTYPE == BISHOP || PTYPE == ROOK) );
 	const PieceMask& onBoardMask=getOnBoardMask(P);
 	mask_t mask1=onBoardMask.getMask(1);
@@ -320,7 +320,7 @@ namespace osl
        * @param player 攻撃側
        * @param target 対象のマス
        */
-      bool hasEffectBy(Player player,Position target) const {
+      bool hasEffectBy(Player player,Square target) const {
 	assert(target.isOnBoard());
 	mask_t mask=getEffect(target).getMask(1);
 	mask&=NumBitmapEffect::playerEffectMask(player);
@@ -330,7 +330,7 @@ namespace osl
        * pinされている駒以外からの利きがない
        */
       template<Player P>
-      bool hasEffectByNotPinned(Position target) const{
+      bool hasEffectByNotPinned(Square target) const{
 	assert(target.isOnBoard());
 	PieceMask m=getOnBoardMask(P)& ~pinOrOpen(alt(P)) & getEffect(target);
 	return m.any();
@@ -342,7 +342,7 @@ namespace osl
        * @param piece 攻撃側の駒
        * @param target 対象のマス
        */
-      bool hasEffectNotBy(Player player,Piece piece,Position target) const {
+      bool hasEffectNotBy(Player player,Piece piece,Square target) const {
 	assert(piece.owner()==player);
 	PieceMask onBoardMask=getOnBoardMask(player);
 	int num=piece.number();
@@ -356,7 +356,7 @@ namespace osl
        * @param piece 攻撃側の駒
        * @param target 対象のマス
        */
-      bool hasEffectNotMask(Player player,Position target,PieceMask const& notMask) const {
+      bool hasEffectNotMask(Player player,Square target,PieceMask const& notMask) const {
 	PieceMask onBoardMask=getOnBoardMask(player);
 	return (onBoardMask&getEffect(target)&notMask).any();
       }
@@ -366,7 +366,7 @@ namespace osl
        * @param player 攻撃側
        * @param target 対象のマス
        */
-      bool hasMultipleEffectBy(Player player,Position target) const 
+      bool hasMultipleEffectBy(Player player,Square target) const 
       {
 	mask_t mask=getEffect(target).getMask(1);
 	mask&=NumBitmapEffect::playerEffectMask(player);
@@ -377,7 +377,7 @@ namespace osl
        * 駒attack が target に利きを持つか (旧hasEffectToと統合)
        * @param target 対象のマス
        */
-      bool hasEffectByPiece(Piece attack, Position target) const 
+      bool hasEffectByPiece(Piece attack, Square target) const 
       {
 	assert(attack.isPiece());
 	assert(target.isOnBoard());
@@ -388,7 +388,7 @@ namespace osl
        * target に ptype の利きがあるか? 成不成を区別しない
        */
       template <Ptype PTYPE>
-      bool hasEffectByPtype(Player attack, Position target) const
+      bool hasEffectByPtype(Player attack, Square target) const
       {
 	return effectBit<PTYPE>(attack, target).any();
       }
@@ -396,7 +396,7 @@ namespace osl
        * target に ptype の利きがあるか? 成不成を区別
        */
       template <Ptype PTYPE>
-      bool hasEffectByPtypeStrict(Player attack, Position target) const
+      bool hasEffectByPtypeStrict(Player attack, Square target) const
       {
 	mask_t mask=effectBit<PTYPE>(attack, target);
 	if (isPromoted(PTYPE)) 
@@ -407,7 +407,7 @@ namespace osl
       }
       /** return a piece s.t. owner == attack, ptype == PTYPE, has effect on target.  return Piece::EMPTY() otherwise */
       template <Ptype PTYPE>
-      const Piece effectPtype(Player attack, Position target) const
+      const Piece effectPtype(Player attack, Square target) const
       {
 	mask_t mask=effectBit<PTYPE>(attack, target);
 	if (mask.none())
@@ -415,7 +415,7 @@ namespace osl
 	return getPieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       }
       template <Ptype PTYPE>
-      const Piece effectPtypeStrict(Player attack, Position target) const
+      const Piece effectPtypeStrict(Player attack, Square target) const
       {
 	mask_t mask=effectBit<PTYPE>(attack, target);
 	if (isPromoted(PTYPE)) 
@@ -431,7 +431,7 @@ namespace osl
        * 利きの数を数える. 
        * targetが盤をはみ出してはいけない
        */
-      int countEffect(Player player,Position target) const 
+      int countEffect(Player player,Square target) const 
       {
 	assert(target.isOnBoard());
 	return getEffect(target).countEffect(player);
@@ -441,7 +441,7 @@ namespace osl
        * targetが盤をはみ出してはいけない
        * @param pins この駒の利きは数えない
        */
-      int countEffect(Player player,Position target, PieceMask pins) const 
+      int countEffect(Player player,Square target, PieceMask pins) const 
       {
 	assert(target.isOnBoard());
 	const NumBitmapEffect effect = getEffect(target);
@@ -454,7 +454,7 @@ namespace osl
        * @param Type 攻撃駒
        */
       template<Player P,Ptype Type,class Action>
-      void forEachEffectPtype(Position pos,Action & action) const {
+      void forEachEffectPtype(Square pos,Action & action) const {
 	mask_t mask=effectBit<Type>(P, pos);
 	while (mask.any())
 	{
@@ -465,7 +465,7 @@ namespace osl
 
     private:
       template<Player P,class Action>
-      void forEachEffect(const PieceMask& pieces, Position pos,Action & action) const
+      void forEachEffect(const PieceMask& pieces, Square pos,Action & action) const
       {
 #if OSL_WORDSIZE == 64
 	mask_t mask=pieces.getMask(0);
@@ -495,7 +495,7 @@ namespace osl
        * @param action たとえば AlwaysMoveAction
        */
       template<Player P,class Action>
-      void forEachEffect(Position pos,Action & action) const
+      void forEachEffect(Square pos,Action & action) const
       {
 	const PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
 	forEachEffect<P,Action>(pieceMask, pos, action);
@@ -506,7 +506,7 @@ namespace osl
        * @param action たとえば AlwaysMoveAction
        */
       template<Player P,class Action>
-      void forEachEffect(Position pos,Action & action,const PieceMask& pin) const
+      void forEachEffect(Square pos,Action & action,const PieceMask& pin) const
       {
 	PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
 	pieceMask &= ~pin;
@@ -519,7 +519,7 @@ namespace osl
        * @param piece  これ以外の駒を使う
        */
       template<Player P,class Action>
-      void forEachEffectNotBy(Position pos,Piece piece,Action & action) const {
+      void forEachEffectNotBy(Square pos,Piece piece,Action & action) const {
 	PieceMask pieces=getOnBoardMask(P)&getEffect(pos);
 	pieces.reset(piece.number());
 	forEachEffect<P,Action>(pieces, pos, action);
@@ -531,14 +531,14 @@ namespace osl
        * @param target 対象のマス
        */
       template<Player P>
-      bool hasEffectBy(Position target) const {
+      bool hasEffectBy(Square target) const {
 	assert(target.isOnBoard());
 	mask_t mask=getEffect(target).getMask(1);
 	mask&=NumBitmapEffect::playerEffectMask<P>();
 	return !mask.none();
       }
     
-      bool hasEffectBy(Player P, Position target,Piece& attackerPiece) const 
+      bool hasEffectBy(Player P, Square target,Piece& attackerPiece) const 
       {
 	if (P == BLACK)
 	  return hasEffectBy<BLACK>(target, attackerPiece);
@@ -552,7 +552,7 @@ namespace osl
        *        そうでないなら利きをつけている駒を返す
        */
       template<Player P>
-      bool hasEffectBy(Position target,Piece& attackerPiece) const {
+      bool hasEffectBy(Square target,Piece& attackerPiece) const {
 	attackerPiece=Piece::EMPTY();
 	const PieceMask& pieceMask=getOnBoardMask(P)&getEffect(target);
 #if OSL_WORDSIZE == 64
@@ -599,7 +599,7 @@ namespace osl
        * @param square - 調査する場所
        * @return 利きを付けている中で安そうな駒 (複数の場合でもEMPTYにはしない)
        */
-      const Piece findCheapThreat(Player P, Position square) const 
+      const Piece findCheapThreat(Player P, Square square) const 
       {
 	return selectCheapPiece(getOnBoardMask(P) & getEffect(square));
       }
@@ -608,13 +608,13 @@ namespace osl
        * @param square - 調査する場所
        * @return 利きを付けている中で安そうな駒 (複数の場合でもEMPTYにはしない)
        */
-      const Piece findCheapThreatNotBy(Player P, Position square, const PieceMask& ignore) const 
+      const Piece findCheapThreatNotBy(Player P, Square square, const PieceMask& ignore) const 
       {
 	PieceMask pieces = getOnBoardMask(P);
 	pieces &= ~ignore;
 	return selectCheapPiece(pieces & getEffect(square));
       }
-      const Piece findThreatNotBy(Player P, Position square, const PieceMask& ignore) const 
+      const Piece findThreatNotBy(Player P, Square square, const PieceMask& ignore) const 
       {
 	PieceMask pieces = getOnBoardMask(P);
 	pieces &= ~ignore;
@@ -630,7 +630,7 @@ namespace osl
       /** Pの玉が王手状態 */
       bool inCheck(Player P) const 
       {
-	const Position king = getKingPosition(P);
+	const Square king = getKingSquare(P);
 #ifdef ALLOW_KING_ABSENCE
 	if (king.isPieceStand())
 	  return false;
@@ -650,7 +650,7 @@ namespace osl
       template<Player P>
       bool findCheckPiece(Piece& attack_piece) const
       {
-	return hasEffectBy<PlayerTraits<P>::opponent>(getKingPosition(P),attack_piece);
+	return hasEffectBy<PlayerTraits<P>::opponent>(getKingSquare(P),attack_piece);
       }
       /**
        * 合法手かどうかを簡単に検査する．局面に依存するチェックのみ．
@@ -668,56 +668,56 @@ namespace osl
 
     private:
       template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Position, Action&, Int2Type<false>) const {}
+      void forEachEffectOfPieceDir(Square, Action&, Int2Type<false>) const {}
       template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Position piecePosition,Action & action,Int2Type<true>) const {
+      void forEachEffectOfPieceDir(Square pieceSquare,Action & action,Int2Type<true>) const {
 	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	action.template doAction<P>(this->getPieceAt(piecePosition),piecePosition+offset);
+	action.template doAction<P>(this->getPieceAt(pieceSquare),pieceSquare+offset);
       }
 
       template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Position piecePosition,Action & action) const {
-	forEachEffectOfPieceDir<P,Type,Action,Dir>(piecePosition,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
+      void forEachEffectOfPieceDir(Square pieceSquare,Action & action) const {
+	forEachEffectOfPieceDir<P,Type,Action,Dir>(pieceSquare,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
       }
       template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Position, Action&, Int2Type<false>) const {}
+      void forEachEffectOfPieceLongDir(Square, Action&, Int2Type<false>) const {}
       template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Position piecePosition,Action & action,Int2Type<true>) const {
-	Piece piece=this->getPieceAt(piecePosition);
+      void forEachEffectOfPieceLongDir(Square pieceSquare,Action & action,Int2Type<true>) const {
+	Piece piece=this->getPieceAt(pieceSquare);
 	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	assert(offset.intValue() != 35);
-	Position pos=piecePosition+offset;
+	Square pos=pieceSquare+offset;
 	for (;this->getPieceAt(pos).isEmpty();pos+=offset)
 	  action.template doAction<P>(piece,pos);
 	action.template doAction<P>(piece,pos);
       }
 
       template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Position piecePosition,Action & action) const {
-	forEachEffectOfPieceLongDir<P,Type,Action,Dir>(piecePosition,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
+      void forEachEffectOfPieceLongDir(Square pieceSquare,Action & action) const {
+	forEachEffectOfPieceLongDir<P,Type,Action,Dir>(pieceSquare,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
       }
     public:
       /**
-       * piecePositionにある駒によって利きを受けるすべてのposition
+       * pieceSquareにある駒によって利きを受けるすべてのposition
        * (空白含む)について
        * actionを実行する
        *
        * SimpleState より移植: ImmediateAddSupportがなければ消せる
        */
       template<Player P,Ptype Type,class Action>
-      void forEachEffectOfPiece(Position piecePosition,Action & action) const;
+      void forEachEffectOfPiece(Square pieceSquare,Action & action) const;
       template<class Action>
       void forEachEffectOfPiece(Piece piece,Action & action) const;
 
       /**
        * attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか
        * を stateをupdateしないで確かめる.
-       * targetPositionは空白でも良い
+       * targetSquareは空白でも良い
        * 盤上の駒を動かす事を検討しているときはに，
        * 自分自身の陰に入って利かないと見なされることがある
        */
-      bool hasEffectFromTo(PtypeO ptypeo,Position attacker,
-			   Position target) const
+      bool hasEffectFromTo(PtypeO ptypeo,Square attacker,
+			   Square target) const
       {
 	Offset32 offset32=Offset32(target,attacker);
 	EffectContent effect=Ptype_Table.getEffect(ptypeo,offset32);
@@ -732,9 +732,9 @@ namespace osl
        * 
        */
       template<Player P>
-      bool hasEffectByWithRemove(Position target,Position removed) const;
+      bool hasEffectByWithRemove(Square target,Square removed) const;
     
-      bool hasEffectByWithRemove(Player player, Position target,Position removed) const{
+      bool hasEffectByWithRemove(Player player, Square target,Square removed) const{
 	if (player==BLACK)
 	  return hasEffectByWithRemove<BLACK>(target,removed);
 	else
@@ -769,7 +769,7 @@ namespace osl
       Direction pinnedDir(Piece p) const
       {
 	assert(pinOrOpen(P).test(p.number()));
-	Position king=getKingPosition<P>();
+	Square king=getKingSquare<P>();
 	return Board_Table.getShort8<P>(p.position(),king);
       }
       /**
@@ -777,10 +777,10 @@ namespace osl
        * pinに関係がなければtoへ動けるという前提
        */
       template<Player P>
-      bool pinnedCanMoveTo(Piece p,Position to) const
+      bool pinnedCanMoveTo(Piece p,Square to) const
       {
 	Direction d=pinnedDir<P>(p);
-	Position from=p.position();
+	Square from=p.position();
 	assert(hasEffectFromTo(p.ptypeO(),from,to));
 	return primDir(d)==primDirUnsafe(Board_Table.getShort8Unsafe<P>(from,to));
       }
@@ -802,10 +802,10 @@ namespace osl
       typedef NumEffectState state_t;
       template <typename F>
       static void doUndoSimpleMove(state_t& s, 
-				   Position from, Position to, int promoteMask,F& func);
+				   Square from, Square to, int promoteMask,F& func);
 
       static 
-      void prologue(state_t& s, Position from, Position to, int promoteMask,
+      void prologue(state_t& s, Square from, Square to, int promoteMask,
 		    Piece& oldPiece, int& num, 
 		    PtypeO& oldPtypeO, PtypeO& new_ptypeo,
 		    CArray<PieceMask,2>& pin_or_open_backup,
@@ -817,7 +817,7 @@ namespace osl
 		    MobilityTable &mobility_backup
 		    );
       static 
-      void epilogue(state_t& s, Position from, Position to, Piece oldPiece, 
+      void epilogue(state_t& s, Square from, Square to, Piece oldPiece, 
 		    int num, PtypeO oldPtypeO, PtypeO newPtypeO,
 		    const CArray<PieceMask,2>& pin_or_open_backup,
 		    const KingMobility& king_mobility_backup,
@@ -834,7 +834,7 @@ namespace osl
     template <typename F>
     void ApplyDoUndoSimpleMove<P,NumEffectState>::
     doUndoSimpleMove(state_t& s, 
-		     Position from, Position to, int promoteMask,F& func)
+		     Square from, Square to, int promoteMask,F& func)
     {
       Piece oldPiece;
       int num;
@@ -883,9 +883,9 @@ namespace osl
       typedef NumEffectState state_t;
       template <typename F>
       static void doUndoDropMove(state_t& s, 
-				 Position to, Ptype ptype,F& func);
+				 Square to, Ptype ptype,F& func);
       static 
-      void prologue(state_t& s, Position to, Ptype ptype,
+      void prologue(state_t& s, Square to, Ptype ptype,
 		    Piece& oldPiece, int& num, PtypeO& ptypeO, 
 		    int& numIndex, mask_t& numMask,
 		    CArray<PieceMask,2>& pin_or_open_backup,
@@ -896,7 +896,7 @@ namespace osl
  		    MobilityTable &mobility_backup
 		    );
       static 
-      void epilogue(state_t& s, Position to, Ptype ptype, Piece oldPiece, 
+      void epilogue(state_t& s, Square to, Ptype ptype, Piece oldPiece, 
 		    int num, PtypeO ptypeO, int numIndex, mask_t numMask,
 		    const CArray<PieceMask,2>& pin_or_open_backup,
 		    const KingMobility& king_mobility_backup,
@@ -911,7 +911,7 @@ namespace osl
     template <typename F>
     void ApplyDoUndoDropMove<P,NumEffectState>::
     doUndoDropMove(state_t& s, 
-		   Position to, Ptype ptype,F& func)
+		   Square to, Ptype ptype,F& func)
     {
       Piece oldPiece;
       PtypeO ptypeO;
@@ -955,10 +955,10 @@ namespace osl
     {
       typedef NumEffectState state_t;
       template <typename F>
-      static void doUndoCaptureMove(state_t& s, Position from,Position to, 
+      static void doUndoCaptureMove(state_t& s, Square from,Square to, 
 				    Piece target, int promoteMask,F& func);
       static
-      void prologue(state_t& s, Position from, Position to, Piece target, 
+      void prologue(state_t& s, Square from, Square to, Piece target, 
 		    int promoteMask,
 		    Piece& oldPiece, PtypeO& oldPtypeO, PtypeO& capturePtypeO, 
 		    PtypeO& new_ptypeo, int& num0, int& num1, 
@@ -972,7 +972,7 @@ namespace osl
 		    MobilityTable &mobility_backup
 );
       static
-      void epilogue(state_t& s, Position from, Position to, Piece target, 
+      void epilogue(state_t& s, Square from, Square to, Piece target, 
 		    Piece oldPiece, PtypeO oldPtypeO, PtypeO capturePtypeO, 
 		    PtypeO newPtypeO, int num0, int num1, 
 		    int num1Index, mask_t num1Mask,
@@ -989,7 +989,7 @@ namespace osl
     template<Player P>
     template <typename F>
     void ApplyDoUndoCaptureMove<P,NumEffectState>::
-    doUndoCaptureMove(state_t& s, Position from,Position to, Piece target, 
+    doUndoCaptureMove(state_t& s, Square from,Square to, Piece target, 
 		      int promoteMask,F& func)
     {
       Piece oldPiece;
@@ -1055,67 +1055,67 @@ template <class Action>
 void osl::NumEffectState::
 forEachEffectOfPiece(Piece piece,Action & action) const 
 {
-  Position piecePosition = piece.position();
+  Square pieceSquare = piece.position();
   switch (piece.ptypeO()) {
-  case NEW_PTYPEO(WHITE,PAWN): forEachEffectOfPiece<WHITE,PAWN,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,LANCE): forEachEffectOfPiece<WHITE,LANCE,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,KNIGHT): forEachEffectOfPiece<WHITE,KNIGHT,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,SILVER): forEachEffectOfPiece<WHITE,SILVER,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,PPAWN): forEachEffectOfPiece<WHITE,PPAWN,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,PLANCE): forEachEffectOfPiece<WHITE,PLANCE,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,PKNIGHT): forEachEffectOfPiece<WHITE,PKNIGHT,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,PSILVER): forEachEffectOfPiece<WHITE,PSILVER,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,GOLD): forEachEffectOfPiece<WHITE,GOLD,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,BISHOP): forEachEffectOfPiece<WHITE,BISHOP,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,PBISHOP): forEachEffectOfPiece<WHITE,PBISHOP,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,ROOK): forEachEffectOfPiece<WHITE,ROOK,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,PROOK): forEachEffectOfPiece<WHITE,PROOK,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(WHITE,KING): forEachEffectOfPiece<WHITE,KING,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,PAWN): forEachEffectOfPiece<BLACK,PAWN,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,LANCE): forEachEffectOfPiece<BLACK,LANCE,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,KNIGHT): forEachEffectOfPiece<BLACK,KNIGHT,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,SILVER): forEachEffectOfPiece<BLACK,SILVER,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,PPAWN): forEachEffectOfPiece<BLACK,PPAWN,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,PLANCE): forEachEffectOfPiece<BLACK,PLANCE,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,PKNIGHT): forEachEffectOfPiece<BLACK,PKNIGHT,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,PSILVER): forEachEffectOfPiece<BLACK,PSILVER,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,GOLD): forEachEffectOfPiece<BLACK,GOLD,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,BISHOP): forEachEffectOfPiece<BLACK,BISHOP,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,PBISHOP): forEachEffectOfPiece<BLACK,PBISHOP,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,ROOK): forEachEffectOfPiece<BLACK,ROOK,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,PROOK): forEachEffectOfPiece<BLACK,PROOK,Action>(piecePosition,action); break;
-  case NEW_PTYPEO(BLACK,KING): forEachEffectOfPiece<BLACK,KING,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,PAWN): forEachEffectOfPiece<WHITE,PAWN,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,LANCE): forEachEffectOfPiece<WHITE,LANCE,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,KNIGHT): forEachEffectOfPiece<WHITE,KNIGHT,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,SILVER): forEachEffectOfPiece<WHITE,SILVER,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,PPAWN): forEachEffectOfPiece<WHITE,PPAWN,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,PLANCE): forEachEffectOfPiece<WHITE,PLANCE,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,PKNIGHT): forEachEffectOfPiece<WHITE,PKNIGHT,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,PSILVER): forEachEffectOfPiece<WHITE,PSILVER,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,GOLD): forEachEffectOfPiece<WHITE,GOLD,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,BISHOP): forEachEffectOfPiece<WHITE,BISHOP,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,PBISHOP): forEachEffectOfPiece<WHITE,PBISHOP,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,ROOK): forEachEffectOfPiece<WHITE,ROOK,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,PROOK): forEachEffectOfPiece<WHITE,PROOK,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(WHITE,KING): forEachEffectOfPiece<WHITE,KING,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,PAWN): forEachEffectOfPiece<BLACK,PAWN,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,LANCE): forEachEffectOfPiece<BLACK,LANCE,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,KNIGHT): forEachEffectOfPiece<BLACK,KNIGHT,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,SILVER): forEachEffectOfPiece<BLACK,SILVER,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,PPAWN): forEachEffectOfPiece<BLACK,PPAWN,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,PLANCE): forEachEffectOfPiece<BLACK,PLANCE,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,PKNIGHT): forEachEffectOfPiece<BLACK,PKNIGHT,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,PSILVER): forEachEffectOfPiece<BLACK,PSILVER,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,GOLD): forEachEffectOfPiece<BLACK,GOLD,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,BISHOP): forEachEffectOfPiece<BLACK,BISHOP,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,PBISHOP): forEachEffectOfPiece<BLACK,PBISHOP,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,ROOK): forEachEffectOfPiece<BLACK,ROOK,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,PROOK): forEachEffectOfPiece<BLACK,PROOK,Action>(pieceSquare,action); break;
+  case NEW_PTYPEO(BLACK,KING): forEachEffectOfPiece<BLACK,KING,Action>(pieceSquare,action); break;
   default: assert(0);
   }
 }
 
 template <osl::Player P, osl::Ptype Type, class Action>
 void osl::NumEffectState::
-forEachEffectOfPiece(Position piecePosition,Action & action) const 
+forEachEffectOfPiece(Square pieceSquare,Action & action) const 
 {
-  forEachEffectOfPieceDir<P,Type,Action,UL>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,U>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,UR>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,L>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,R>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,DL>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,D>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,DR>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,UUL>(piecePosition,action);
-  forEachEffectOfPieceDir<P,Type,Action,UUR>(piecePosition,action);
-  forEachEffectOfPieceLongDir<P,Type,Action,LONG_UL>(piecePosition,action);
-  forEachEffectOfPieceLongDir<P,Type,Action,LONG_U>(piecePosition,action);
-  forEachEffectOfPieceLongDir<P,Type,Action,LONG_UR>(piecePosition,action);
-  forEachEffectOfPieceLongDir<P,Type,Action,LONG_L>(piecePosition,action);
-  forEachEffectOfPieceLongDir<P,Type,Action,LONG_R>(piecePosition,action);
-  forEachEffectOfPieceLongDir<P,Type,Action,LONG_DL>(piecePosition,action);
-  forEachEffectOfPieceLongDir<P,Type,Action,LONG_D>(piecePosition,action);
-  forEachEffectOfPieceLongDir<P,Type,Action,LONG_DR>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,UL>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,U>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,UR>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,L>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,R>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,DL>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,D>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,DR>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,UUL>(pieceSquare,action);
+  forEachEffectOfPieceDir<P,Type,Action,UUR>(pieceSquare,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_UL>(pieceSquare,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_U>(pieceSquare,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_UR>(pieceSquare,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_L>(pieceSquare,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_R>(pieceSquare,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_DL>(pieceSquare,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_D>(pieceSquare,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_DR>(pieceSquare,action);
 }
 
 template<osl::Player P>
 void osl::apply_move::ApplyDoUndoSimpleMove<P,osl::state::NumEffectState>::
-prologue(state_t& s, Position from, Position to, int promoteMask,
+prologue(state_t& s, Square from, Square to, int promoteMask,
 	      Piece& oldPiece, int& num, 
 	      PtypeO& oldPtypeO, PtypeO& new_ptypeo,
 	 CArray<PieceMask,2>& pin_or_open_backup,
@@ -1185,10 +1185,10 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
     BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
     changed.set(from);
     changed.set(to);
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<BLACK>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<BLACK>()))
        || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
       s.makeKing8Info<BLACK>();
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<WHITE>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<WHITE>()))
        || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
       s.makeKing8Info<WHITE>();
   }
@@ -1196,7 +1196,7 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
 
 template<osl::Player P>
 void osl::apply_move::ApplyDoUndoSimpleMove<P,osl::state::NumEffectState>::
-epilogue(state_t& s, Position from, Position to, Piece oldPiece, 
+epilogue(state_t& s, Square from, Square to, Piece oldPiece, 
 	      int num, PtypeO oldPtypeO, PtypeO newPtypeO,
 	      const CArray<PieceMask,2>& pin_or_open_backup,
 	 const KingMobility& king_mobility_backup,
@@ -1227,7 +1227,7 @@ epilogue(state_t& s, Position from, Position to, Piece oldPiece,
 
 template<osl::Player P>
 void osl::apply_move::ApplyDoUndoDropMove<P,osl::state::NumEffectState>::
-prologue(state_t& s, Position to, Ptype ptype,
+prologue(state_t& s, Square to, Ptype ptype,
 	      Piece& oldPiece, int& num, PtypeO& ptypeO, 
 	      int& numIndex, mask_t& numMask,
 	      CArray<PieceMask,2>& pin_or_open_backup,
@@ -1256,7 +1256,7 @@ prologue(state_t& s, Position to, Ptype ptype,
   num = numLow|(numIndex<<5);
   oldPiece=s.getPieceOf(num);
   Piece newPiece=oldPiece;
-  newPiece+=to-Position::STAND();
+  newPiece+=to-Square::STAND();
   ptypeO=newPiece.ptypeO();
   s.setPieceOf(num,newPiece);
   s.effects.clearChangedEffects();
@@ -1288,10 +1288,10 @@ prologue(state_t& s, Position to, Ptype ptype,
   {
     BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
     changed.set(to);
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<BLACK>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<BLACK>()))
        || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
       s.makeKing8Info<BLACK>();
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<WHITE>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<WHITE>()))
        || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
       s.makeKing8Info<WHITE>();
   }
@@ -1299,7 +1299,7 @@ prologue(state_t& s, Position to, Ptype ptype,
 
 template<osl::Player P>
 void osl::apply_move::ApplyDoUndoDropMove<P,osl::state::NumEffectState>::
-epilogue(state_t& s, Position to, Ptype ptype, Piece oldPiece, 
+epilogue(state_t& s, Square to, Ptype ptype, Piece oldPiece, 
 	      int num, PtypeO ptypeO, int numIndex, mask_t numMask,
 	      const CArray<PieceMask,2>& pin_or_open_backup,
 	 const KingMobility& king_mobility_backup,
@@ -1328,7 +1328,7 @@ epilogue(state_t& s, Position to, Ptype ptype, Piece oldPiece,
 
 template<osl::Player P>
 void osl::apply_move::ApplyDoUndoCaptureMove<P,osl::state::NumEffectState>::
-prologue(state_t& s, Position from, Position to, Piece target, 
+prologue(state_t& s, Square from, Square to, Piece target, 
 	 int promoteMask,
 	 Piece& oldPiece, PtypeO& oldPtypeO, PtypeO& capturePtypeO, 
 	 PtypeO& new_ptypeo, int& num0, int& num1, 
@@ -1412,10 +1412,10 @@ prologue(state_t& s, Position from, Position to, Piece target,
     BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
     changed.set(from);
     changed.set(to);
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<BLACK>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<BLACK>()))
        || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
       s.makeKing8Info<BLACK>();
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<WHITE>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<WHITE>()))
        || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
       s.makeKing8Info<WHITE>();
   }
@@ -1423,7 +1423,7 @@ prologue(state_t& s, Position from, Position to, Piece target,
 
 template<osl::Player P>
 void osl::apply_move::ApplyDoUndoCaptureMove<P,osl::state::NumEffectState>::
-epilogue(state_t& s, Position from, Position to, Piece target, 
+epilogue(state_t& s, Square from, Square to, Piece target, 
 	      Piece oldPiece, PtypeO oldPtypeO, PtypeO capturePtypeO, 
 	      PtypeO newPtypeO, int num0, int num1, 
 	      int num1Index, mask_t num1Mask,

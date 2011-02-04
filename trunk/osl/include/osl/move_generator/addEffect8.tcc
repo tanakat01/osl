@@ -25,13 +25,13 @@ namespace osl
        * @param action - 手生成のcallback
        */
       template <Player P,Ptype T,class Action>
-      void generateShortDrop(NumEffectState const& state,Position target,Action& action)
+      void generateShortDrop(NumEffectState const& state,Square target,Action& action)
       {
-	Position targetForP=target.positionForBlack(P);
+	Square targetForP=target.squareForBlack(P);
 	for(int i=0;;i++){
-	  Position pos=Add_Effect8_Table.getDropPosition(T,targetForP,i);
+	  Square pos=Add_Effect8_Table.getDropSquare(T,targetForP,i);
 	  if(pos.isPieceStand()) break;
-	  pos=pos.positionForBlack<P>();
+	  pos=pos.squareForBlack<P>();
 	  if(state.getPieceAt(pos).isEmpty() &&
 	     (T!=PAWN || !state.isPawnMaskSet<P>(pos.x()))){
 	    if((T==BISHOP || T==ROOK) && 
@@ -52,7 +52,7 @@ namespace osl
        * @param action - 手生成のcallback
        */
       template <Player P,Ptype T,class Action>
-      void generateLongDropWithOffset(NumEffectState const& state,Position to,Position from, Offset offset,int countMax,Action& action){
+      void generateLongDropWithOffset(NumEffectState const& state,Square to,Square from, Offset offset,int countMax,Action& action){
 	const Player altP=PlayerTraits<P>::opponent;
 	int count=0;
 	for(;;){
@@ -81,20 +81,20 @@ namespace osl
        * @param action - 手生成のcallback
        */
       template <Player P,Ptype T,class Action>
-      void generateLongDrop(NumEffectState const& state,Position target,Action& action)
+      void generateLongDrop(NumEffectState const& state,Square target,Action& action)
       {
 	BOOST_STATIC_ASSERT(T==ROOK || T==BISHOP || T==LANCE);
 	// 8近傍以内へのdropはshort扱いで作る．
 	generateShortDrop<P,T,Action>(state,target,action);
-	Position targetForP=target.positionForBlack(P);
+	Square targetForP=target.squareForBlack(P);
 	// 8近傍に駒がある時(王手にならない)に直接方向の利き
 	for(int i=0;;i++){
 	  Offset offset=Add_Effect8_Table.getLongDropDirect(T,targetForP,i);
 	  if(offset.zero()) break;
 	  offset=offset.blackOffset<P>();
-	  Position pos=target+offset;
+	  Square pos=target+offset;
 	  assert(pos.isOnBoard());
-	  Position from=pos+offset;
+	  Square from=pos+offset;
 	  if(state.getPieceAt(pos).isEmpty()){
 	    Piece p=state.getPieceAt(from);
 	    // 一つ置いて短い利きの時のみOK
@@ -105,18 +105,18 @@ namespace osl
 	  generateLongDropWithOffset<P,T,Action>(state,pos,from,offset,2,action);
 	}
 	for(int i=0;;i++){
-	  PO po=Add_Effect8_Table.getLongDropPosition(T,targetForP,i);
+	  PO po=Add_Effect8_Table.getLongDropSquare(T,targetForP,i);
 	  if(po.first.isPieceStand()) break;
-	  Position pos=po.first.positionForBlack<P>();
+	  Square pos=po.first.squareForBlack<P>();
 	  Offset offset=po.second.blackOffset<P>();
 	  assert(!offset.zero());
 	  generateLongDropWithOffset<P,T,Action>(state,pos-offset,pos,offset,2,action);
 	}
 	if(T==BISHOP){
 	  for(int i=0;;i++){
-	    POO poo=Add_Effect8_Table.getLongDrop2Position(T,targetForP,i);
+	    POO poo=Add_Effect8_Table.getLongDrop2Square(T,targetForP,i);
 	    if(poo.first.isPieceStand()) break;
-	    Position pos=poo.first.positionForBlack<P>();
+	    Square pos=poo.first.squareForBlack<P>();
 	    Offset offset1=poo.second.first.blackOffset<P>();
 	    assert(!offset1.zero());
 	    Offset offset2=poo.second.second.blackOffset<P>();
@@ -155,14 +155,14 @@ namespace osl
        */
       template <Player P,Ptype T,class Action>
       void generateShortMove(NumEffectState const& state,Piece attacker,
-			     Position target, Action& action)
+			     Square target, Action& action)
       {
-	Position from=attacker.position();
+	Square from=attacker.position();
 	Offset32 o32=Offset32(from,target).blackOffset32<P>();
 	for(int i=0;;i++){
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(false,T,o32,i);
 	  if(o.zero()) break;
-	  Position pos=target+o.blackOffset<P>();
+	  Square pos=target+o.blackOffset<P>();
 	  if((T!=KNIGHT && pos.isEdge()) ||
 	     (T==KNIGHT && !pos.isOnBoard())) continue;
 	  if((T==PAWN ? pos.canPromote<P>() :
@@ -185,7 +185,7 @@ namespace osl
        * あるならblockerに入れてtrueを返す
        */
       template<Player P>
-      bool findBlocker(NumEffectState const& state,Piece attacker, Position target, Position from,Position& pos,Piece& blocker, Offset offset)
+      bool findBlocker(NumEffectState const& state,Piece attacker, Square target, Square from,Square& pos,Piece& blocker, Offset offset)
       {
 	if(state.hasEffectByPiece(attacker,pos)){
 	  blocker=state.getPieceAt(pos);
@@ -198,7 +198,7 @@ namespace osl
 	}
 	else{
 	  // TODO effectedNumTableを使える?
-	  for(Position pos1=from+offset;pos1!=pos;pos1+=offset){
+	  for(Square pos1=from+offset;pos1!=pos;pos1+=offset){
 	    Piece p=state.getPieceAt(pos1);
 	    if(!p.isEmpty()){
 	      if(!p.isOnBoardByOwner<P>()) return false;
@@ -240,10 +240,10 @@ namespace osl
        * @param offset - toからfromへのoffset(redundant)
        */
       template<Player P,Ptype T>
-      bool canAddLongEffect(NumEffectState const& state,Position from,Position to,Piece& blocker,Offset offset)
+      bool canAddLongEffect(NumEffectState const& state,Square from,Square to,Piece& blocker,Offset offset)
       {
 	Piece p;
-	for(Position pos=to+offset;pos!=from;pos+=offset){
+	for(Square pos=to+offset;pos!=from;pos+=offset){
 	  Piece p=state.getPieceAt(pos);
 	  if(!p.isEmpty()){
 	    if(!p.isOnBoardByOwner<P>() ||
@@ -268,7 +268,7 @@ namespace osl
        * @param blocker - 利きがない時にブロックしている駒を返す
        */
       template<Player P,Ptype T>
-      bool canAddLongEffect(NumEffectState const& state,Position from,Position to,Piece& blocker)
+      bool canAddLongEffect(NumEffectState const& state,Square from,Square to,Piece& blocker)
       {
 	Offset offset=Board_Table.getShortOffset(Offset32(from,to));
 	return canAddLongEffect<P,T>(state,from,to,blocker,offset);
@@ -285,9 +285,9 @@ namespace osl
        */
       template <Player P,Ptype T,class Action>
       void generateLongMove(NumEffectState const& state,Piece attacker,
-			    Position target, Action& action)
+			    Square target, Action& action)
       {
-	Position from=attacker.position();
+	Square from=attacker.position();
 	// 飛車，角はpromoteできる時はpromoteする手を生成済み
 	if((T==ROOK || T==BISHOP) && from.canPromote<P>())
 	  return;
@@ -295,7 +295,7 @@ namespace osl
 	// 間の味方の駒のopen
 	OffsetPair op=Add_Effect8_Table.getBetweenOffset(T,o32);
 	if(!op.first.zero()){
-	  Position pos=target+op.first.blackOffset<P>();
+	  Square pos=target+op.first.blackOffset<P>();
 	  Offset offset=op.second.blackOffset<P>();
 	  if(pos.isOnBoard()){
 	    Piece blocker=Piece::EMPTY();
@@ -313,7 +313,7 @@ namespace osl
 	for(int i=0;;i++){
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(false,T,o32,i);
 	  if(o.zero()) break;
-	  Position pos=target+o.blackOffset<P>();
+	  Square pos=target+o.blackOffset<P>();
 	  if(!pos.isOnBoard()) continue;
 	  if ((!canPromote(T) || !pos.canPromote<P>()) &&
 	      state.hasEffectByPiece(attacker,pos) &&
@@ -327,8 +327,8 @@ namespace osl
 	for(int i=0;;i++){
 	  OffsetPair op=Add_Effect8_Table.getLongMoveOffset(T,o32,i);
 	  if(op.first.zero()) break;
-	  Position pos1=target+op.first.blackOffset<P>();
-	  Position pos2=target+op.second.blackOffset<P>();
+	  Square pos1=target+op.first.blackOffset<P>();
+	  Square pos2=target+op.second.blackOffset<P>();
 	  Piece blocker=Piece::EMPTY();
 	  if(pos1.isOnBoard() && pos2.isOnBoard() &&
 	     state.getPieceAt(pos1).isEmpty() &&
@@ -349,10 +349,10 @@ namespace osl
       class ShortPieceAction
       {
 	NumEffectState const& state;
-	Position target;
+	Square target;
 	Action& action;
       public:
-	ShortPieceAction(NumEffectState const& s,Position p,Action& a)
+	ShortPieceAction(NumEffectState const& s,Square p,Action& a)
 	  :state(s),target(p),action(a)
 	{}
 	/**
@@ -378,10 +378,10 @@ namespace osl
       class GoldAction
       {
 	NumEffectState const& state;
-	Position target;
+	Square target;
 	Action& action;
       public:
-	GoldAction(NumEffectState const& s,Position p,Action& a)
+	GoldAction(NumEffectState const& s,Square p,Action& a)
 	  :state(s),target(p),action(a)
 	{}
 	/**
@@ -400,10 +400,10 @@ namespace osl
       class LongPieceAction
       {
 	NumEffectState const& state;
-	Position target;
+	Square target;
 	Action& action;
       public:
-	LongPieceAction(NumEffectState const& s,Position p,Action& a)
+	LongPieceAction(NumEffectState const& s,Square p,Action& a)
 	  :state(s),target(p),action(a)
 	{}
 	/**
@@ -411,7 +411,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
 	{
-	  Position from=p.position();
+	  Square from=p.position();
 	  if (p.isPromotedNotKingGold())
 	  {
 	    if (T==LANCE)
@@ -427,7 +427,7 @@ namespace osl
       };
 
       template<Player P,Ptype T,class Action>
-      void generateShort(const NumEffectState& state,Position target,
+      void generateShort(const NumEffectState& state,Square target,
 			 Action& action)
       {
 	BOOST_STATIC_ASSERT((PtypeTraits<T>::isBasic));
@@ -442,7 +442,7 @@ namespace osl
       }
 
       template<Player P,Ptype T,class Action>
-      void generateLong(const NumEffectState& state,Position target,
+      void generateLong(const NumEffectState& state,Square target,
 			Action& action)
       {
 	BOOST_STATIC_ASSERT((PtypeTraits<T>::isBasic));
@@ -453,7 +453,7 @@ namespace osl
       }
 
       template<Player P,class Action>
-      void generateGold(const NumEffectState& state,Position target,
+      void generateGold(const NumEffectState& state,Square target,
 			Action& action)
       {
 	typedef GoldAction<P,Action> action_t;
@@ -472,7 +472,7 @@ namespace osl
     generateBigDrop(const NumEffectState& state,Action& action)
     {
       using namespace addeffect8;
-      Position target=state.getKingPosition<PlayerTraits<P>::opponent>();
+      Square target=state.getKingSquare<PlayerTraits<P>::opponent>();
       if (state.template hasPieceOnStand<BISHOP>(P)){
 	generateLongDrop<P,BISHOP,Action>(state,target,action);
       }
@@ -487,7 +487,7 @@ namespace osl
     generateNotBigDrop(const NumEffectState& state,Action& action)
     {
       using namespace addeffect8;
-      Position target=state.getKingPosition<PlayerTraits<P>::opponent>();
+      Square target=state.getKingSquare<PlayerTraits<P>::opponent>();
       generateShort<P,PAWN,Action>(state,target,action);
       generateLong<P,LANCE,Action>(state,target,action);
       if (state.template hasPieceOnStand<LANCE>(P)){

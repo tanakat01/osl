@@ -23,13 +23,13 @@ namespace osl
       //      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     public:
       /**
-       * Position toにある玉以外の駒pにfromにある駒から王手がかかってい
+       * Square toにある玉以外の駒pにfromにある駒から王手がかかってい
        * る時に，長い利きの途中に入る手を
        * 生成する(合駒，駒移動)．
        * breakThreatmateから直接呼ばれる．
        */
       template<Player P,bool CheapOnly>
-      static void generateBlocking(const NumEffectState& state,Piece p,Position to,Position from,Action &action);
+      static void generateBlocking(const NumEffectState& state,Piece p,Square to,Square from,Action &action);
       /**
        * 玉pにfromにある駒から王手がかかってい
        * る時に，長い利きの途中に入る手を
@@ -37,18 +37,18 @@ namespace osl
        * breakThreatmateから直接呼ばれる．
        */
       template<Player P,bool CheapOnly>
-      static void generateBlockingKing(const NumEffectState& state,Piece p,Position from,Action &action);
+      static void generateBlockingKing(const NumEffectState& state,Piece p,Square from,Action &action);
       /**
        * 相手の駒を取ることによって利きを逃れる.
        * 逃げ出す駒で取る手は生成しない（2003/5/12）
        * @param target toru koma no pos
        */
       template<Player P>
-      static void generateCaptureKing(const NumEffectState& state,Piece p,Position target,Action& action) {
+      static void generateCaptureKing(const NumEffectState& state,Piece p,Square target,Action& action) {
 	Capture<Action>::template escapeByCapture<P>(state,target,p,action);
       }
       template<Player P>
-      static void generateCapture(const NumEffectState& state,Piece p,Position target,Action& action) {
+      static void generateCapture(const NumEffectState& state,Piece p,Square target,Action& action) {
 	Capture<Action>::template escapeByCapture<P>(state,target,p,action);
       }
       template<Player P,Ptype Type>

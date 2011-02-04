@@ -53,8 +53,8 @@ namespace osl
       CArray2d<unsigned int,PTYPEO_SIZE,Offset32::SIZE> shortEffect;
       CArray2d<LongEffect4,PTYPEO_SIZE,Offset32::SIZE> longEffect;
       CArray2d<LongEffect,8,Offset32::SIZE> blockEffect;
-      CArray3d<unsigned int,2,Position::SIZE,5*3> attackEffect;
-      CArray3d<unsigned int,2,Position::SIZE,5*3> defenseEffect;
+      CArray3d<unsigned int,2,Square::SIZE,5*3> attackEffect;
+      CArray3d<unsigned int,2,Square::SIZE,5*3> defenseEffect;
       void setupOnStand();
       void setupShortEffect();
       void setupLongEffect();
@@ -106,12 +106,12 @@ namespace osl
 	assert(d<8);
 	return blockEffect[d][offset32.index()];
       }
-      unsigned int getAttackEffect(Player pl,Position pos,int x,int y) const
+      unsigned int getAttackEffect(Player pl,Square pos,int x,int y) const
       {
 	assert(pos.isOnBoard() && 0<=x && x<5 && 0<= y && y<3);
 	return attackEffect[pl][pos.index()][x*3+y];
       }
-      unsigned int getDefenseEffect(Player pl,Position pos,int x,int y) const
+      unsigned int getDefenseEffect(Player pl,Square pos,int x,int y) const
       {
 	assert(pos.isOnBoard() && 0<=x && x<5 && 0<= y && y<3);
 	return defenseEffect[pl][pos.index()][x*3+y];

@@ -26,7 +26,7 @@ namespace osl
       void testAttack();
       void testCandidate();
 
-      static void testCandidatePosition(NumEffectState& state);
+      static void testCandidateSquare(NumEffectState& state);
     };
   }
 } // namespace osl
@@ -49,14 +49,14 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
 			   "P+00GI\n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m83(Position(8,3), SILVER, BLACK);
+    const Move m83(Square(8,3), SILVER, BLACK);
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m83, 0));
 
-    const Move m73(Position(7,3), SILVER, BLACK);
+    const Move m73(Square(7,3), SILVER, BLACK);
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m73, 0));
 
     // 除きたい?
-    const Move m84(Position(8,4), SILVER, BLACK);
+    const Move m84(Square(8,4), SILVER, BLACK);
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m84, 0));
   }
   {
@@ -73,7 +73,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
 			   "P+00GI\n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m83(Position(8,3), SILVER, BLACK);
+    const Move m83(Square(8,3), SILVER, BLACK);
     // 取ると王手
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m83, 0));
   }
@@ -91,17 +91,17 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
 			   "P+00GI00GI\n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m83(Position(8,3), SILVER, BLACK);
+    const Move m83(Square(8,3), SILVER, BLACK);
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m83, 0));
 
     // 3手詰
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m83, 2));
 
-    const Move m73(Position(7,3), SILVER, BLACK);
+    const Move m73(Square(7,3), SILVER, BLACK);
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m73, 0));
 
     // 除きたい?
-    const Move m84(Position(8,4), SILVER, BLACK);
+    const Move m84(Square(8,4), SILVER, BLACK);
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m84, 2));
   }
   {
@@ -118,7 +118,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
 			   "P+00KA00KI\n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m31(Position(3,1), BISHOP, BLACK);
+    const Move m31(Square(3,1), BISHOP, BLACK);
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m31, 0));
   }
   {
@@ -134,7 +134,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
 			   "P9 *  *  *  *  *  *  *  *  * \n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    const Move m47(Position(4,8), Position(4,7), KING, PTYPE_EMPTY, false, BLACK);
+    const Move m47(Square(4,8), Square(4,7), KING, PTYPE_EMPTY, false, BLACK);
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m47, 0));
   }
   {
@@ -151,13 +151,13 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
 			   "P+00KI\n"
 			   "P-00HI00KA00GI00GI00GI00KE00KY00KY00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    const Move m52(Position(5,2), GOLD, BLACK);
+    const Move m52(Square(5,2), GOLD, BLACK);
     // 金ではとれない．玉で取ると詰
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m52, 0));
   }
 }
 
-void osl::checkmate::CheckmateIfCaptureTest::testCandidatePosition(NumEffectState& state)
+void osl::checkmate::CheckmateIfCaptureTest::testCandidateSquare(NumEffectState& state)
 {
   if (! state.inCheck() 
       && ImmediateCheckmate::hasCheckmateMove(state.getTurn(), state))
@@ -191,7 +191,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidate()
 			   "P+00FU\n"
 			   "P-00KI00KE00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testCandidatePosition(state);
+    testCandidateSquare(state);
   }
   {
     NumEffectState state(CsaString(
@@ -207,7 +207,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidate()
 			   "P+00KE00FU\n"
 			   "P-00KI00KE00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testCandidatePosition(state);
+    testCandidateSquare(state);
   }
   {
     NumEffectState state(CsaString(
@@ -223,7 +223,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidate()
 			   "P+00KE00KY00FU\n"
 			   "P-00KI00KE00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testCandidatePosition(state);
+    testCandidateSquare(state);
   }
   {
     NumEffectState state(CsaString(
@@ -239,7 +239,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidate()
 			   "P+00KI00KI00KE00FU\n"
 			   "P-00KA00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testCandidatePosition(state);
+    testCandidateSquare(state);
   }
   {
     NumEffectState state(CsaString(
@@ -255,7 +255,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidate()
 			   "P+00KI00KI00KE00FU\n"
 			   "P-00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testCandidatePosition(state); // 43um
+    testCandidateSquare(state); // 43um
   }
   {
     NumEffectState state(CsaString(
@@ -271,7 +271,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidate()
 			   "P+00GI00FU00FU\n"
 			   "P-00KE00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    testCandidatePosition(state); // 52gi
+    testCandidateSquare(state); // 52gi
   }
   {
     NumEffectState state(CsaString(
@@ -287,7 +287,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidate()
 			   "P+00KI\n"
 			   "P-00KE00KE00KY00FU00FU\n"
 			   "+\n").getInitialState());
-    testCandidatePosition(state); // 15ka
+    testCandidateSquare(state); // 15ka
   }
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
@@ -299,7 +299,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidate()
       std::cerr << '.';
     const vector<Move> moves=record.getMoves();
     for (size_t i=0; i<moves.size(); ++i) {
-      testCandidatePosition(state);
+      testCandidateSquare(state);
       ApplyMoveOfTurn::doMove(state, moves[i]);
     }
   }

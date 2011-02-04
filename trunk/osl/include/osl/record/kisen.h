@@ -14,9 +14,9 @@ namespace osl
   {
     class KisenUtils{
     public:
-      static Position convertPosition( int pos );
+      static Square convertSquare( int pos );
       static Move convertMove(state::SimpleState const& state,int c0,int c1 );
-      static int convertPosition(Position pos);
+      static int convertSquare(Square pos);
     };
 
     class IKisenStream : public IRecordStream{

@@ -181,7 +181,7 @@ namespace osl
 			const Move *first, const Move *last, 
 			int& alpha, int beta, eval_t const& ev,
 			int additional_depth,
-			Position dont_capture=Position::STAND());
+			Square dont_capture=Square::STAND());
       /**
        * 単純な取り返しの探索.
        * PieceEval::computeDiffAfterMoveForRP と異なり，盤面を動かす．

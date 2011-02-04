@@ -41,7 +41,7 @@ void visitRelation(size_t index)
     size_t i1, i2;
     PiecePairIndex::meltIndex(i, i1, i2);
     std::cerr << i1 << " " << i2 << "\n";
-    Position pos;
+    Square pos;
     PtypeO ptypeo;
     PiecePairIndex::meltIndex(i1, pos, ptypeo);
     std::cerr << pos << " " << ptypeo << "\n";
@@ -59,7 +59,7 @@ void PiecePairIndexTest::testForEachRelation()
   for (size_t i=0; i<PiecePairIndex::maxPairIndex; ++i)
   {
     size_t i1, i2;
-    Position pos1, pos2;
+    Square pos1, pos2;
     PtypeO ptypeo1=PTYPEO_MIN, ptypeo2=PTYPEO_MIN;
 
     PiecePairIndex::meltIndex(i, i1, i2);
@@ -110,14 +110,14 @@ void PiecePairIndexTest::testForEachRelation()
 void PiecePairIndexTest::testUniqIndex()
 {
   set_t s;
-  s.flip(PiecePairIndex::positionIndexOf(Position::STAND()));
+  s.flip(PiecePairIndex::positionIndexOf(Square::STAND()));
   for (int x=1; x<=9; ++x)
   {
     for (int y=1; y<=9; ++y)
     {
-      const Position pos1 = Position(x,y);
+      const Square pos1 = Square(x,y);
       const unsigned int index = PiecePairIndex::positionIndexOf(pos1);
-      CPPUNIT_ASSERT(index < PiecePairIndex::maxPositionIndex);
+      CPPUNIT_ASSERT(index < PiecePairIndex::maxSquareIndex);
       CPPUNIT_ASSERT(! s.test(index));
       s.flip(index);
     }
@@ -168,7 +168,7 @@ void PiecePairIndexTest::testIndex()
     std::cerr << x << " ";
     for (int y=1; y<=9; ++y)
     {
-      const Position pos1 = Position(x,y);
+      const Square pos1 = Square(x,y);
       for (int ptype=PPAWN; ptype<=PTYPE_MAX; ++ptype)
       {
 	const Piece p1 = Piece(BLACK, static_cast<Ptype>(ptype), 0/*?*/, pos1);
@@ -177,7 +177,7 @@ void PiecePairIndexTest::testIndex()
 		       || (std::cerr << p1 << "\n" << index << "\n" << PiecePairIndex::maxPieceIndex << "\n", 0));
 	{
 	  PtypeO ptypeo;
-	  Position pos;
+	  Square pos;
 	  PiecePairIndex::meltIndex(index, pos, ptypeo);
 	  CPPUNIT_ASSERT_EQUAL(newPtypeO(BLACK, static_cast<Ptype>(ptype)),
 			       ptypeo);
@@ -187,7 +187,7 @@ void PiecePairIndexTest::testIndex()
 	CPPUNIT_ASSERT(PiecePairIndex::indexOf(p1w) < PiecePairIndex::maxPieceIndex);
 	{
 	  PtypeO ptypeo;
-	  Position pos;
+	  Square pos;
 	  PiecePairIndex::meltIndex(PiecePairIndex::indexOf(p1w),
 					pos, ptypeo);
 	  CPPUNIT_ASSERT_EQUAL(newPtypeO(WHITE, static_cast<Ptype>(ptype)),
@@ -203,7 +203,7 @@ void PiecePairIndexTest::testIndex()
 	{
 	  for (int y2=y; y2<=9; ++y2)
 	  {
-	    Position pos2 = Position(x2,y2);
+	    Square pos2 = Square(x2,y2);
 	    if (pos1 == pos2)
 	      continue;
 	    
@@ -226,11 +226,11 @@ void PiecePairIndexTest::testIndex()
 
 	for (int ptype2=KING; ptype2<=PTYPE_MAX; ++ptype2)
 	{
-	  const Piece p2 = Piece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());
+	  const Piece p2 = Piece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, Square::STAND());
 	  const unsigned int index2 = PiecePairIndex::indexOf(p2);
 	  CPPUNIT_ASSERT(index2 < PiecePairIndex::maxPieceIndex
 			 || (std::cerr << p1 << "\n" << index << "\n" << PiecePairIndex::maxPieceIndex << "\n", 0));
-	  const Piece p2w = Piece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());
+	  const Piece p2w = Piece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, Square::STAND());
 	  CPPUNIT_ASSERT(PiecePairIndex::indexOf(p2w) < PiecePairIndex::maxPieceIndex);
 
 	  testPieces(p1, p2);
@@ -245,10 +245,10 @@ void PiecePairIndexTest::testIndex()
   // 持駒同士は最後に
   for (int ptype2=KING; ptype2<=PTYPE_MAX; ++ptype2)
   {
-    const Piece p2 = Piece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());
+    const Piece p2 = Piece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, Square::STAND());
     const unsigned int index2 = PiecePairIndex::indexOf(p2);
     CPPUNIT_ASSERT(index2 < PiecePairIndex::maxPieceIndex);
-    const Piece p2w = Piece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());
+    const Piece p2w = Piece(WHITE, static_cast<Ptype>(ptype2), 0/*?*/, Square::STAND());
     CPPUNIT_ASSERT(PiecePairIndex::indexOf(p2w) < PiecePairIndex::maxPieceIndex);
     testPieces(p2, p2);
     testPieces(p2, p2w);

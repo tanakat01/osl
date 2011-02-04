@@ -32,7 +32,7 @@ namespace osl
     class NumSimpleEffectTable
     {
     protected:
-      CArray<NumBitmapEffect, Position::SIZE> effects
+      CArray<NumBitmapEffect, Square::SIZE> effects
 #ifdef __GNUC__
       __attribute__((aligned(16)))
 #endif
@@ -57,11 +57,11 @@ namespace osl
        * @param num - 駒番号
        */
       template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP,bool UC>
-      void doEffectShort(const SimpleState& state,Position pos,int num)
+      void doEffectShort(const SimpleState& state,Square pos,int num)
       {
 	if ((PtypeTraits<T>::moveMask & DirectionTraits<Dir>::mask)!=0)
 	  {
-	    const Position target = pos+DirectionPlayerTraits<Dir,P>::offset();
+	    const Square target = pos+DirectionPlayerTraits<Dir,P>::offset();
 	    effects[target.index()].template opEqual<OP>(NumBitmapEffect::makeEffect<P>(num));
 	    if(UC){
 	      int posIndex=BoardMask::index(pos);
@@ -92,7 +92,7 @@ namespace osl
        * @param num - 駒番号
        */
       template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP,bool UC>
-      void doEffectLong(const SimpleState& state,Position pos,int num)
+      void doEffectLong(const SimpleState& state,Square pos,int num)
       {
 	if ((PtypeTraits<T>::moveMask & DirectionTraits<DirectionPlayerTraits<Dir,P>::directionByBlack>::mask)!=0)
 	  {
@@ -106,7 +106,7 @@ namespace osl
 
 	    const Direction SD=longToShort(Dir);
 	    if(OP==NumBitmapEffect::Sub){
-	      Position ePos=mobilityTable.get(longToShort(Dir),num);
+	      Square ePos=mobilityTable.get(longToShort(Dir),num);
 	      int count=((SD==D || SD==DL || SD==DR) ? ePos.y()-pos.y() :
 			 ( (SD==U || SD==UL || SD==UR) ? pos.y()-ePos.y() :
 			   ( SD==L ? ePos.x()-pos.x() : pos.x()-ePos.x())));
@@ -119,7 +119,7 @@ namespace osl
 		  changed_effects[P].set(posIndex);
 		}
 		Piece p;
-		mobilityTable.set(longToShort(Dir),num,Position::STAND());
+		mobilityTable.set(longToShort(Dir),num,Square::STAND());
 		int num1=state.getPieceAt(ePos).number();
 		if (!Piece::isEdgeNum(num1)){
 		  effectedNumTable[num1][SD]=EMPTY_NUM;
@@ -182,7 +182,7 @@ namespace osl
        * @param num - 駒番号
        */
       template<Player P,Ptype T,NumBitmapEffect::Op OP,bool UC>
-      void doEffectBy(const SimpleState& state,Position pos,int num);
+      void doEffectBy(const SimpleState& state,Square pos,int num);
       /**
        * ある種類の駒が持つ利きを更新する.
        * @param OP(template) - 利きを足すか，減らすか
@@ -192,7 +192,7 @@ namespace osl
        * @param num - 駒番号
        */
       template<NumBitmapEffect::Op OP,bool UC>
-      void doEffect(const SimpleState& state,PtypeO ptypeo,Position pos,int num);
+      void doEffect(const SimpleState& state,PtypeO ptypeo,Square pos,int num);
 
       /**
        * ある駒が持つ利きを更新する.
@@ -222,7 +222,7 @@ namespace osl
        * ある位置の利きデータを取り出す.
        * @param pos - 位置
        */
-      const NumBitmapEffect getEffect(Position pos) const
+      const NumBitmapEffect getEffect(Square pos) const
       {
 	return effects[pos.index()];
       }
@@ -233,7 +233,7 @@ namespace osl
        * @param pos - 変化する位置
        */
       template<NumBitmapEffect::Op OP,bool UC>
-      void doBlockAt(const SimpleState& state,Position pos,int piece_num);
+      void doBlockAt(const SimpleState& state,Square pos,int piece_num);
       friend bool operator==(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2);
       /*
        *
@@ -288,7 +288,7 @@ namespace osl
  */
 template<osl::effect::NumBitmapEffect::Op OP,bool UC>
 void osl::effect::
-NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_num)
+NumSimpleEffectTable::doBlockAt(const SimpleState& state,Square pos,int piece_num)
 {
   if(UC){
     setChangedPieces(effects[pos.index()]);
@@ -301,21 +301,21 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_
     Piece p1=state.getPieceOf(num);
     Player pl1=p1.owner();
     assert(p1.ptype()!=PPAWN);
-    Position pos1=p1.position();
+    Square pos1=p1.position();
     Offset offset0;
     Direction d=Board_Table.getShort8<BLACK>(pos1,pos,offset0);
     if(OP==NumBitmapEffect::Sub){
-      Position endPosition=mobilityTable.get(d,num);
+      Square endSquare=mobilityTable.get(d,num);
       NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
       Piece p;
-      Position pos2=pos+offset0;
+      Square pos2=pos+offset0;
       int pos2Index, offset81;
       if(UC){
 	int posIndex=BoardMask::index(pos);
 	pos2Index=BoardMask::index(pos2);
 	offset81=pos2Index-posIndex;
       }
-      for(;pos2!=endPosition;pos2+=offset0){
+      for(;pos2!=endSquare;pos2+=offset0){
  	if(UC){
 	  changed_effects[pl1].set(pos2Index);
 	  pos2Index+=offset81;
@@ -323,12 +323,12 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_
 	effects[pos2.index()].template opEqual<OP>(effect);
       }
       effects[pos2.index()].template opEqual<OP>(effect);
-      int num1=state.getPieceAt(endPosition).number();
+      int num1=state.getPieceAt(endSquare).number();
       if (!Piece::isEdgeNum(num1)){
 	effectedNumTable[num1][d]=EMPTY_NUM;
 	if(UC){
 	  changed_effects[pl1].set(pos2Index);
-	  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
+	  if((effects[endSquare.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
 	    effected_mask[pl1].reset(num1);
 	  }
 	  effected_changed_mask[pl1].set(num1);
@@ -341,7 +341,7 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_
     }
     else{
       NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
-      Position pos2=pos+offset0;
+      Square pos2=pos+offset0;
       int pos2Index, offset81;
       if(UC){
 	int posIndex=BoardMask::index(pos);

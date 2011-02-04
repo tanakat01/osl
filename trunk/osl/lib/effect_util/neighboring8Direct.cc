@@ -80,8 +80,8 @@ Table::init(const Player player)
 }
 
 bool osl::effect_util::Neighboring8Direct::
-hasEffectFromTo(const NumEffectState& state, PtypeO ptypeo, Position from, 
-		Position target, Direction d)
+hasEffectFromTo(const NumEffectState& state, PtypeO ptypeo, Square from, 
+		Square target, Direction d)
 {
   target += Board_Table.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
   return target.isOnBoard()
@@ -89,8 +89,8 @@ hasEffectFromTo(const NumEffectState& state, PtypeO ptypeo, Position from,
 }
 
 bool osl::effect_util::Neighboring8Direct::
-hasEffectNaive(const NumEffectState& state, PtypeO ptypeo, Position from, 
-	       Position target)
+hasEffectNaive(const NumEffectState& state, PtypeO ptypeo, Square from, 
+	       Square target)
 {
   const Ptype ptype = getPtype(ptypeo);
   if (! Ptype_Table.hasLongMove(ptype))

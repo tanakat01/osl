@@ -4,11 +4,11 @@
 template <osl::Player P>
 template <bool hasException>
 bool osl::move_classifier::KingOpenMove<P>::
-isMemberMain(const NumEffectState& state, Ptype, Position from, Position to,
-	     Position exceptFor)
+isMemberMain(const NumEffectState& state, Ptype, Square from, Square to,
+	     Square exceptFor)
 {
   assert(! from.isPieceStand());
-  Position king_position=state.template getKingPosition<P>();
+  Square king_position=state.template getKingSquare<P>();
   if (king_position.isPieceStand())
     return false;
   /**
@@ -27,7 +27,7 @@ isMemberMain(const NumEffectState& state, Ptype, Position from, Position to,
      offset==Board_Table.getShortOffsetNotKnight(Offset32(king_position,to)))
     return false;
   if(!state.isEmptyBetween(from,king_position,offset,true)) return false;
-  Position pos=from;
+  Square pos=from;
   Piece p;
   for(pos-=offset;;pos-=offset){
     // TODO: exceptFor を毎回チェックする必要があるのはoffset方向の時だけ
@@ -51,10 +51,10 @@ namespace osl
   template struct move_classifier::KingOpenMove<BLACK>;
   template struct move_classifier::KingOpenMove<WHITE>;
 
-  template bool move_classifier::KingOpenMove<BLACK>::isMemberMain<true>(const NumEffectState&, Ptype,Position,Position,Position);
-  template bool move_classifier::KingOpenMove<BLACK>::isMemberMain<false>(const NumEffectState&, Ptype,Position,Position,Position);
-  template bool move_classifier::KingOpenMove<WHITE>::isMemberMain<true>(const NumEffectState&, Ptype,Position,Position,Position);
-  template bool move_classifier::KingOpenMove<WHITE>::isMemberMain<false>(const NumEffectState&, Ptype,Position,Position,Position);
+  template bool move_classifier::KingOpenMove<BLACK>::isMemberMain<true>(const NumEffectState&, Ptype,Square,Square,Square);
+  template bool move_classifier::KingOpenMove<BLACK>::isMemberMain<false>(const NumEffectState&, Ptype,Square,Square,Square);
+  template bool move_classifier::KingOpenMove<WHITE>::isMemberMain<true>(const NumEffectState&, Ptype,Square,Square,Square);
+  template bool move_classifier::KingOpenMove<WHITE>::isMemberMain<false>(const NumEffectState&, Ptype,Square,Square,Square);
 }
 
 // ;;; Local Variables:

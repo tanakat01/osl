@@ -4,7 +4,7 @@
 #define EVAL_PIECEPAIRINDEX_H
 
 #include "osl/state/simpleState.h"
-#include "osl/positionCompressor.h"
+#include "osl/squareCompressor.h"
 
 namespace osl
 {
@@ -15,14 +15,14 @@ namespace osl
       /**
        * PiecePairEvalTable の添字計算.
        * キャッシュのヒット率を上げるために，r2246から計算を変更する．
-       * r2246以降では片方あるいは両方がPosition::STAND()の場合は
+       * r2246以降では片方あるいは両方がSquare::STAND()の場合は
        * tableの中身が0であるとして，差分計算の対象から外す．
        */
       struct PiecePairIndex
       {
-	static const unsigned int maxPositionIndex = 82;
+	static const unsigned int maxSquareIndex = 82;
 	static const unsigned int maxPtypeOIndex = PTYPEO_SIZE;
-	static const unsigned int maxPieceIndex = maxPositionIndex*maxPtypeOIndex;
+	static const unsigned int maxPieceIndex = maxSquareIndex*maxPtypeOIndex;
 	static const unsigned int maxPairIndex = maxPieceIndex*maxPieceIndex;
 
 	static unsigned int selfIndexOf(unsigned int i) 
@@ -49,27 +49,27 @@ namespace osl
 	  i1 = index / maxPieceIndex;
 	  i2 = index % maxPieceIndex;
 	}
-	static unsigned int positionIndexOf(Position pos)
+	static unsigned int positionIndexOf(Square pos)
 	{
-	  unsigned int result = PositionCompressor::compress(pos);
-	  assert(result < maxPositionIndex);
+	  unsigned int result = SquareCompressor::compress(pos);
+	  assert(result < maxSquareIndex);
 	  return result;
 	}
 	static unsigned int ptypeOIndexOf(PtypeO ptypeo)
 	{
 	  return ptypeo - PTYPEO_MIN;
 	}
-	static unsigned int indexOf(Position pos, PtypeO ptypeo)
+	static unsigned int indexOf(Square pos, PtypeO ptypeo)
 	{
-	  const int result = maxPositionIndex*ptypeOIndexOf(ptypeo)
+	  const int result = maxSquareIndex*ptypeOIndexOf(ptypeo)
 	    + positionIndexOf(pos);
 	  return result;
 	}
 	/** 逆変換 */
-	static void meltIndex(size_t index, Position& pos, PtypeO& ptypeo)
+	static void meltIndex(size_t index, Square& pos, PtypeO& ptypeo)
 	{
-	  ptypeo = static_cast<PtypeO>(static_cast<int>(index / maxPositionIndex)+PTYPEO_MIN);
-	  pos    = PositionCompressor::melt(index % maxPositionIndex);
+	  ptypeo = static_cast<PtypeO>(static_cast<int>(index / maxSquareIndex)+PTYPEO_MIN);
+	  pos    = SquareCompressor::melt(index % maxSquareIndex);
 	}
 
 	static unsigned int indexOf(Piece piece)
@@ -106,7 +106,7 @@ PiecePairIndex::forEachRelation(F f)
   {
     for (int y=1; y<=9; ++y)
     {
-      const Position pos1(x,y);
+      const Square pos1(x,y);
       for (int ptype=PPAWN; ptype<=PTYPE_MAX; ++ptype)
       {
 	const Ptype p1 = static_cast<Ptype>(ptype);
@@ -121,7 +121,7 @@ PiecePairIndex::forEachRelation(F f)
 	{
 	  for (int y2=((x2 == x) ? y+1 : 1); y2<=9; ++y2)
 	  {
-	    const Position pos2(x2,y2);
+	    const Square pos2(x2,y2);
 	    
 	    for (int ptype2=PPAWN; ptype2<=PTYPE_MAX; ++ptype2)
 	    {
@@ -143,9 +143,9 @@ PiecePairIndex::forEachRelation(F f)
 	{
 	  const Ptype p2 = static_cast<Ptype>(ptype2);
 	  const unsigned int i2 = 
-	    indexOf(Position::STAND(), newPtypeO(BLACK, p2));
+	    indexOf(Square::STAND(), newPtypeO(BLACK, p2));
 	  const unsigned int i2w = 
-	    indexOf(Position::STAND(), newPtypeO(WHITE, p2));
+	    indexOf(Square::STAND(), newPtypeO(WHITE, p2));
 
 	  f(indexOf(i1, i2));
 	  f(indexOf(i1, i2w));
@@ -161,9 +161,9 @@ PiecePairIndex::forEachRelation(F f)
   {
     const Ptype p1 = static_cast<Ptype>(ptype);
     const unsigned int i1 = 
-      indexOf(Position::STAND(), newPtypeO(BLACK, p1));
+      indexOf(Square::STAND(), newPtypeO(BLACK, p1));
     const unsigned int i1w = 
-      indexOf(Position::STAND(), newPtypeO(WHITE, p1));
+      indexOf(Square::STAND(), newPtypeO(WHITE, p1));
     f(indexOf(i1, i1));
     f(indexOf(i1, i1w));
     f(indexOf(i1w, i1w));
@@ -171,9 +171,9 @@ PiecePairIndex::forEachRelation(F f)
     {
       const Ptype p2 = static_cast<Ptype>(ptype2);
       const unsigned int i2 = 
-	indexOf(Position::STAND(), newPtypeO(BLACK, p2));
+	indexOf(Square::STAND(), newPtypeO(BLACK, p2));
       const unsigned int i2w = 
-	indexOf(Position::STAND(), newPtypeO(WHITE, p2));
+	indexOf(Square::STAND(), newPtypeO(WHITE, p2));
 
       f(indexOf(i1, i2));
       f(indexOf(i1, i2w));

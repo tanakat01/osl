@@ -1,7 +1,7 @@
-/* position.h
+/* square.h
  */
-#ifndef OSL_POSITION_H
-#define OSL_POSITION_H
+#ifndef OSL_SQUARE_H
+#define OSL_SQUARE_H
 
 #include "osl/misc/loki.h"
 #include "osl/offset.h"
@@ -34,64 +34,64 @@ namespace osl
    * (AF) ...........................(0F) 
    * </pre>
    */
-  class Position;
-  bool operator==(Position l, Position r);
+  class Square;
+  bool operator==(Square l, Square r);
 
-  class Position
+  class Square
   {
-    unsigned int position;
-    explicit Position(int p) : position(p)
+    unsigned int square;
+    explicit Square(int p) : square(p)
     {
     }
   public:
-    static const Position makeDirect(int value) { return Position(value); }
-    unsigned int uintValue() const { return position; }
+    static const Square makeDirect(int value) { return Square(value); }
+    unsigned int uintValue() const { return square; }
     enum {
       PIECE_STAND=0,
       MIN=0,
       SIZE=0x100
     };
-    Position() : position(PIECE_STAND)
+    Square() : square(PIECE_STAND)
     {
     }
-    static const Position STAND() { return Position(PIECE_STAND); }
-    Position(int x, int y) : position((x*Offset::BOARD_HEIGHT)+y+1)
+    static const Square STAND() { return Square(PIECE_STAND); }
+    Square(int x, int y) : square((x*Offset::BOARD_HEIGHT)+y+1)
     {
-      assert(position < SIZE);
+      assert(square < SIZE);
     }
     /**
      * assertなしに作る
      */
-    static const Position makeNoCheck(int x, int y) { 
-      return Position((x*Offset::BOARD_HEIGHT)+y+1); 
+    static const Square makeNoCheck(int x, int y) { 
+      return Square((x*Offset::BOARD_HEIGHT)+y+1); 
     }
-    static const Position nth(unsigned int i) { return Position(i+MIN); }
+    static const Square nth(unsigned int i) { return Square(i+MIN); }
     /**
-     * 将棋としてのX座標を返す. Positionの内部表現に依存しない．
+     * 将棋としてのX座標を返す. Squareの内部表現に依存しない．
      */
-    int x() const { return position >> 4; }
+    int x() const { return square >> 4; }
     /**
-     * 将棋としてのY座標を返す. Positionの内部表現に依存しない．
+     * 将棋としてのY座標を返す. Squareの内部表現に依存しない．
      */
-    int y() const { return (position&0xf)-1; }
+    int y() const { return (square&0xf)-1; }
     /**
      * y+1を返す
      */
-    int y1() const { return position&0xf; }
-    unsigned int index() const { return position - MIN; }
+    int y1() const { return square&0xf; }
+    unsigned int index() const { return square - MIN; }
     static unsigned int indexMax() { return SIZE - MIN; }
-    int indexForOffset32() const { return position + (position&0xf0); }
+    int indexForOffset32() const { return square + (square&0xf0); }
 
-    bool isPieceStand() const { return position == PIECE_STAND; }
+    bool isPieceStand() const { return square == PIECE_STAND; }
     bool isOnBoardSlow() const;
     /**
      * 盤面上を表すかどうかの判定．
      * 1<=x() && x()<=9 && 1<=y() && y()<=9
-     * Positionの内部表現に依存する．
+     * Squareの内部表現に依存する．
      */
     bool isOnBoard() const { 
-      return (0xffffff88&(position-0x12)&
-	      ((unsigned int)((position&0x77)^0x12)+0xffffff77))==0;
+      return (0xffffff88&(square-0x12)&
+	      ((unsigned int)((square&0x77)^0x12)+0xffffff77))==0;
     }
     /**
      * onBoardから8近傍のオフセットを足した点がedgeかどうかの判定
@@ -99,22 +99,22 @@ namespace osl
      */
     bool isEdge() const { 
       assert(!isPieceStand() && 0<=x() && x()<=10 && 0<=y() && y()<=10);
-      return (0x88&(position-0x12)&((position&0x11)+0xf7))!=0;
+      return (0x88&(square-0x12)&((square&0x11)+0xf7))!=0;
     }
     bool isValid() const;
 
 
-    const Position positionForBlackSlow(Player player) const;
+    const Square squareForBlackSlow(Player player) const;
 
-    const Position positionForBlack(Int2Type<BLACK>) const{
+    const Square squareForBlack(Int2Type<BLACK>) const{
       assert(isOnBoard());
-      Position ret=*this;
+      Square ret=*this;
       return ret;
     }
 
-    const Position positionForBlack(Int2Type<WHITE>) const{
+    const Square squareForBlack(Int2Type<WHITE>) const{
       assert(isOnBoard());
-      Position ret=makeDirect(Position(9,9).uintValue()+Position(1,1).uintValue()-uintValue());
+      Square ret=makeDirect(Square(9,9).uintValue()+Square(1,1).uintValue()-uintValue());
       return ret;
     }
     /** 
@@ -122,51 +122,51 @@ namespace osl
      * PIECE_STANDの場合は扱えない．
      */
     template<Player P>
-    const Position positionForBlack() const{
-      return positionForBlack(Int2Type<P>());
+    const Square squareForBlack() const{
+      return squareForBlack(Int2Type<P>());
     }
-    const Position positionForBlack(Player player) const{
+    const Square squareForBlack(Player player) const{
       if(player==BLACK)
-	return positionForBlack<BLACK>();
+	return squareForBlack<BLACK>();
       else
-	return positionForBlack<WHITE>();
+	return squareForBlack<WHITE>();
     }
 
-    const Position rotate180() const 
+    const Square rotate180() const 
     {
-      return positionForBlack<WHITE>();
+      return squareForBlack<WHITE>();
     }
-    const Position rotate180EdgeOK() const 
+    const Square rotate180EdgeOK() const 
     {
-      Position ret=makeDirect(Position(9,9).uintValue()+Position(1,1).uintValue()-uintValue());
+      Square ret=makeDirect(Square(9,9).uintValue()+Square(1,1).uintValue()-uintValue());
       return ret;
     }
-    const Position rotate180Safe() const 
+    const Square rotate180Safe() const 
     {
       if (isPieceStand())
 	return *this;
-      return positionForBlack<WHITE>();
+      return squareForBlack<WHITE>();
     }
-    const Position flipHorizontal() const
+    const Square flipHorizontal() const
     {
       if (isPieceStand())
 	return *this;
-      return Position(10-x(), y());
+      return Square(10-x(), y());
     }
 
-    static const Position onBoardMax(){ return Position(9,9); }
-    static const Position onBoardMin(){ return Position(1,1); }
+    static const Square onBoardMax(){ return Square(9,9); }
+    static const Square onBoardMin(){ return Square(1,1); }
   
     /**
-     * posがONBOARD_MINとONBOARD_MAXの間にある
+     * squareがONBOARD_MINとONBOARD_MAXの間にある
      */
     bool isOnBoardRegion() const {
       return static_cast<unsigned int>(index()-onBoardMin().index()) 
 	<= static_cast<unsigned int>(onBoardMax().index()-onBoardMin().index());
     }
 
-    Position& operator++() {
-      position += 1;
+    Square& operator++() {
+      square += 1;
       return *this;
     }
 
@@ -204,60 +204,60 @@ namespace osl
 	return canPromote<WHITE>();
     }
     /**
-     * 2つのPosition(onBoardであることが前提)が，
+     * 2つのSquare(onBoardであることが前提)が，
      * xが等しいかyが等しい
      */
-    bool isULRD(Position pos) const{
-      assert(isOnBoard() && pos.isOnBoard());
-      unsigned int v=uintValue() ^ pos.uintValue();
+    bool isULRD(Square sq) const{
+      assert(isOnBoard() && sq.isOnBoard());
+      unsigned int v=uintValue() ^ sq.uintValue();
       return (((v+0xefull)^v)&0x110ull)!=0x110ull;
     }
     /**
-     * 2つのPosition(onBoardであることが前提)のxが等しい
+     * 2つのSquare(onBoardであることが前提)のxが等しい
      */
-    bool isUD(Position pos) const{
-      assert(isOnBoard() && pos.isOnBoard());
-      unsigned int v=uintValue() ^ pos.uintValue();
+    bool isUD(Square sq) const{
+      assert(isOnBoard() && sq.isOnBoard());
+      unsigned int v=uintValue() ^ sq.uintValue();
       return (v&0xf0)==0;
     }
     /**
-     * posがPlayer Pにとって上
+     * sqがPlayer Pにとって上
      */
     template<Player P>
-    bool isU(Position pos) const{
-      assert(isOnBoard() && pos.isOnBoard());
-      unsigned int v=uintValue() ^ pos.uintValue();
+    bool isU(Square sq) const{
+      assert(isOnBoard() && sq.isOnBoard());
+      unsigned int v=uintValue() ^ sq.uintValue();
       if(P==BLACK)
-	return ((v|(uintValue()-pos.uintValue()))&0xf0)==0;
+	return ((v|(uintValue()-sq.uintValue()))&0xf0)==0;
       else
-	return ((v|(pos.uintValue()-uintValue()))&0xf0)==0;
+	return ((v|(sq.uintValue()-uintValue()))&0xf0)==0;
     }
     /**
-     * 2つのPosition(onBoardであることが前提)のyが等しい
+     * 2つのSquare(onBoardであることが前提)のyが等しい
      */
-    bool isLR(Position pos) const{
-      assert(isOnBoard() && pos.isOnBoard());
-      unsigned int v=uintValue() ^ pos.uintValue();
+    bool isLR(Square sq) const{
+      assert(isOnBoard() && sq.isOnBoard());
+      unsigned int v=uintValue() ^ sq.uintValue();
       return (v&0xf)==0;
     }
-    Position& operator+=(Offset offset) {
-      position += offset.intValue();
+    Square& operator+=(Offset offset) {
+      square += offset.intValue();
       return *this;
     }
-    Position& operator-=(Offset offset) {
-      position -= offset.intValue();
+    Square& operator-=(Offset offset) {
+      square -= offset.intValue();
       return *this;
     }
-    const Position operator+(Offset offset) const {
-      Position result(*this);
+    const Square operator+(Offset offset) const {
+      Square result(*this);
       return result+=offset;
     }
-    const Position operator-(Offset offset) const {
-      Position result(*this);
+    const Square operator-(Offset offset) const {
+      Square result(*this);
       return result-=offset;
     }
-    const Offset operator-(Position other) const {
-      return Offset::makeDirect(position - other.position);
+    const Offset operator-(Square other) const {
+      return Offset::makeDirect(square - other.square);
     }
     template<int Y>
     bool yEq() {
@@ -281,23 +281,23 @@ namespace osl
     }
   };
 
-  inline bool operator==(Position l, Position r)
+  inline bool operator==(Square l, Square r)
   {
     return l.uintValue() == r.uintValue();
   }
-  inline bool operator!=(Position l, Position r)
+  inline bool operator!=(Square l, Square r)
   {
     return ! (l == r);
   }
-  inline bool operator<(Position l, Position r)
+  inline bool operator<(Square l, Square r)
   {
     return l.uintValue() < r.uintValue();
   }
-  inline bool operator>(Position l, Position r)
+  inline bool operator>(Square l, Square r)
   {
     return l.uintValue() > r.uintValue();
   }
-  std::ostream& operator<<(std::ostream&, Position);
+  std::ostream& operator<<(std::ostream&, Square);
 
 } // namespace osl
 

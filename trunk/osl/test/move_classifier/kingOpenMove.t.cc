@@ -53,9 +53,9 @@ void KingOpenMoveTest::testIsKingOpenMove(){
 "-\n"
 ).getInitialState();
     // 開き王手ではない
-    CPPUNIT_ASSERT(!(KingOpenMove<WHITE>::isMember(state,GOLD,Position(3,2),Position(4,2))));
+    CPPUNIT_ASSERT(!(KingOpenMove<WHITE>::isMember(state,GOLD,Square(3,2),Square(4,2))));
     // 開き王手
-    CPPUNIT_ASSERT((KingOpenMove<WHITE>::isMember(state,PAWN,Position(4,1),Position(4,2))));
+    CPPUNIT_ASSERT((KingOpenMove<WHITE>::isMember(state,PAWN,Square(4,1),Square(4,2))));
   }
   {
     // 
@@ -75,14 +75,14 @@ void KingOpenMoveTest::testIsKingOpenMove(){
 "+\n"
 ).getInitialState();
     // 開き王手ではない
-    CPPUNIT_ASSERT(!(KingOpenMove<BLACK>::isMember(state,SILVER,Position(5,6),Position(6,7))));
+    CPPUNIT_ASSERT(!(KingOpenMove<BLACK>::isMember(state,SILVER,Square(5,6),Square(6,7))));
   }
 }
 template<typename State> 
 static bool isKingOpenMove(const State& state_org,Move move){
   State state = state_org;
   ApplyMoveOfTurn::doMove(state, move);  
-  return state.hasEffectBy(alt(move.player()),state.getKingPosition(move.player()));
+  return state.hasEffectBy(alt(move.player()),state.getKingSquare(move.player()));
 }
 
 template<class State>
@@ -96,7 +96,7 @@ static void testMoveFile(const std::string& fileName){
     Player turn=state.getTurn();
     // 敵から王手がかかっている時は扱わない
     // 本当は扱った方が良いが
-    if(state.hasEffectBy(alt(turn),state.getKingPosition(turn)))
+    if(state.hasEffectBy(alt(turn),state.getKingSquare(turn)))
       continue;
     {
       Store store(allMoves);

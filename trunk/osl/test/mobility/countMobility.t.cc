@@ -43,7 +43,7 @@ void CountMobilityTest::testCount()
     NumEffectState state(sState);
     // 83 飛車 
     {
-      const Position pos(8,3);
+      const Square pos(8,3);
       {
 	const Offset o(0,-1);
 	CPPUNIT_ASSERT_EQUAL(1,countMobilitySafe(BLACK,state,pos,o));
@@ -83,7 +83,7 @@ void CountMobilityTest::testCount()
     }
     // 53 馬
     {
-      const Position pos(5,3);
+      const Square pos(5,3);
       {
 	const Offset o(-1,-1);
 	CPPUNIT_ASSERT_EQUAL(1,countMobilityAll(BLACK,state,pos,o));
@@ -123,7 +123,7 @@ void CountMobilityTest::testCount()
     }
     // 77 馬
     {
-      const Position pos(7,7);
+      const Square pos(7,7);
       {
 	const Offset o(-1,-1);
 	CPPUNIT_ASSERT_EQUAL(1,countMobilityAll(WHITE,state,pos,o));
@@ -163,7 +163,7 @@ void CountMobilityTest::testCount()
     }
     // 11 香車
     {
-      const Position pos(1,1);
+      const Square pos(1,1);
       {
 	const Offset o(0,1);
 	CPPUNIT_ASSERT_EQUAL(1,countMobilityAll(WHITE,state,pos,o));

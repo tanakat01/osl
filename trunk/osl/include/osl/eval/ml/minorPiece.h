@@ -60,7 +60,7 @@ namespace osl
 			      king.position().y() : 10 - king.position().y());
 	  return std::abs(x - king.position().x()) * 9 + king_y - 1;
 	}
-	static int index(const Position king, int x)
+	static int index(const Square king, int x)
 	{
 	  return std::abs(x - king.x());
 	}
@@ -117,8 +117,8 @@ namespace osl
 	  }
 
 	  MultiInt result(last_value);
-	  const CArray<Position, 2> king_bw = {{ state.getKingPosition<BLACK>(), state.getKingPosition<WHITE>() }};
-	  const CArray<Position, 2> kings = {{ king_bw[playerToIndex(P)], king_bw[playerToIndex(alt(P))] }};
+	  const CArray<Square, 2> king_bw = {{ state.getKingSquare<BLACK>(), state.getKingSquare<WHITE>() }};
+	  const CArray<Square, 2> kings = {{ king_bw[playerToIndex(P)], king_bw[playerToIndex(alt(P))] }};
 	  const CArray<Piece, 2> king_piece = {{ state.getKingPiece(P),
 						 state.getKingPiece(alt(P)) }};
 	  if (moved.oldPtype() == PAWN) 
@@ -501,7 +501,7 @@ namespace osl
 
       struct PawnAdvanceUtil
       {
-	static int index(Player P, Position pos)
+	static int index(Player P, Square pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
@@ -510,10 +510,10 @@ namespace osl
 	  return cantAdvance(state, pawn.ptypeO(), pawn.position());
 	}
 	static bool cantAdvance(const NumEffectState &state,
-				const PtypeO ptypeO, const Position position)
+				const PtypeO ptypeO, const Square position)
 	{
 	  assert(getPtype(ptypeO) == PAWN);
-	  return state.getPieceAt(Board_Table.nextPosition(getOwner(ptypeO),
+	  return state.getPieceAt(Board_Table.nextSquare(getOwner(ptypeO),
 							   position,
 							   U)).isOnBoardByOwner(getOwner(ptypeO));
 	}
@@ -545,7 +545,7 @@ namespace osl
 	static MultiInt eval(const NumEffectState &state);
       protected:
 	template <Player P>
-	static int indexRetreat(Position pos)
+	static int indexRetreat(Square pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
@@ -555,14 +555,14 @@ namespace osl
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state,
 				const Piece silver,
-				const CArray<Position, 2> &kings)
+				const CArray<Square, 2> &kings)
 	{
 	  MultiInt result;
 	  if (!canRetreat<P>(state,silver))
 	  {
 	    result += retreat_table[indexRetreat<P>(silver.position())];
 	  }
-	  const Position up =
+	  const Square up =
 	    silver.position() + DirectionPlayerTraits<U, P>::offset();
 	  if (up.isOnBoard())
 	  {
@@ -605,16 +605,16 @@ namespace osl
 	static MultiInt eval(const NumEffectState &state);
       protected:
 	template <Player P>
-	static int indexRetreat(Position pos)
+	static int indexRetreat(Square pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
-	static int indexSideX(Position pos)
+	static int indexSideX(Square pos)
 	{
 	  return (pos.x() > 5 ? 9 - pos.x() : pos.x() - 1);
 	}
 	template <Player P>
-	static int indexSideY(Position pos)
+	static int indexSideY(Square pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y())) + 5;
 	}
@@ -625,8 +625,8 @@ namespace osl
 	static bool canMoveToSide(const NumEffectState &state,
 				  const Piece gold)
 	{
-	  Position r = gold.position() + DirectionPlayerTraits<R, P>::offset();
-	  Position l = gold.position() + DirectionPlayerTraits<L, P>::offset();
+	  Square r = gold.position() + DirectionPlayerTraits<R, P>::offset();
+	  Square l = gold.position() + DirectionPlayerTraits<L, P>::offset();
 	  // check effect is from lesser pieces?
 	  if ((!r.isOnBoard() ||
 	       state.getPieceAt(r).isOnBoardByOwner(gold.owner()) ||
@@ -642,7 +642,7 @@ namespace osl
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state,
 				const Piece gold,
-				const CArray<Position, 2> &kings)
+				const CArray<Square, 2> &kings)
 	{
 	  MultiInt result;
 	  if (!canRetreat<P>(state, gold))
@@ -654,17 +654,17 @@ namespace osl
 	    result += side_table[indexSideX(gold.position())] +
 	      side_table[indexSideY<P>(gold.position())];
 	  }
-	  const Position uur =
-	    Board_Table.nextPosition(gold.owner(), gold.position(), UUR);
-	  const Position uul =
-	    Board_Table.nextPosition(gold.owner(), gold.position(), UUL);
+	  const Square uur =
+	    Board_Table.nextSquare(gold.owner(), gold.position(), UUR);
+	  const Square uul =
+	    Board_Table.nextSquare(gold.owner(), gold.position(), UUL);
 	  if ((uul.isOnBoard() && state.getPieceAt(uul).isEmpty() &&
 	       !state.hasEffectBy(gold.owner(), uul)) ||
 	      (uur.isOnBoard() && state.getPieceAt(uur).isEmpty() &&
 	       !state.hasEffectBy(gold.owner(), uur)))
 	  {
-	    assert(state.getKingPosition(gold.owner()) == kings[gold.owner()]);
-	    const Position king = kings[gold.owner()];
+	    assert(state.getKingSquare(gold.owner()) == kings[gold.owner()]);
+	    const Square king = kings[gold.owner()];
 	    const int x_diff = std::abs(king.x() - gold.position().x());
 	    const int y_diff = (gold.owner() == BLACK ?
 				gold.position().y() - king.y() :
@@ -705,7 +705,7 @@ namespace osl
 	enum { DIM = 9 };
       private:
 	static CArray<MultiInt, 9> table;
-	static int index(Player P, Position pos)
+	static int index(Player P, Square pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
@@ -750,7 +750,7 @@ namespace osl
 	{
 	  return index(piece.owner(), piece.ptype(), piece.position());
 	}
-	static int index(const Player player, const Ptype ptype, const Position pos)
+	static int index(const Player player, const Ptype ptype, const Square pos)
 	{
 	  const int y = (player == BLACK ? pos.y() : 10 - pos.y()) - 1;
 	  return ptype * 9 + y;
@@ -772,7 +772,7 @@ namespace osl
 	{
 	  return index(piece.owner(), piece.ptype(), piece.position());
 	}
-	static int index(const Player, const Ptype ptype, const Position pos)
+	static int index(const Player, const Ptype ptype, const Square pos)
 	{
 	  const int x = (pos.x() > 5 ? 10 - pos.x() : pos.x()) - 1;
 	  return ptype * 5 + x;
@@ -789,11 +789,11 @@ namespace osl
 	template <Player Defense>
 	static bool canCheck(const NumEffectState &state)
 	{
-	  const Position king = state.getKingPosition<Defense>();
+	  const Square king = state.getKingSquare<Defense>();
 	  const Player offense = PlayerTraits<Defense>::opponent;
-	  const Position ul =
+	  const Square ul =
 	    king + DirectionPlayerTraits<UUL, Defense>::offset();
-	  const Position ur =
+	  const Square ur =
 	    king + DirectionPlayerTraits<UUR, Defense>::offset();
 	  if (ul.isOnBoard())
 	  {
@@ -904,7 +904,7 @@ namespace osl
 			    const PieceMask promoted,
 			    MultiInt &result);
 	template <bool attack, Player owner>
-	static int indexY(const Position king, int x_diff)
+	static int indexY(const Square king, int x_diff)
 	{
 	  const int y = (owner == BLACK ? king.y() : 10 - king.y());
 	  return x_diff + (y - 1) * 9 + (attack ? 0 : 81);
@@ -938,8 +938,8 @@ namespace osl
 	    (has_support ? 0 : PTYPE_SIZE * 2);
 	}
 	template <bool Attack>
-	static int indexK(Position king, bool same_turn, bool has_support,
-			  Position position, Player owner, Ptype ptype)
+	static int indexK(Square king, bool same_turn, bool has_support,
+			  Square position, Player owner, Ptype ptype)
 	{
 	  const int x_diff = std::abs(position.x() - king.x());
 	  const int y_diff = (owner == BLACK ?
@@ -950,7 +950,7 @@ namespace osl
 	    y_diff + 8 + (Attack ? 0 : 9792);
 	}
 	template <bool Attack>
-	static int indexK(Position king, bool same_turn, bool has_support,
+	static int indexK(Square king, bool same_turn, bool has_support,
 			  Piece piece)
 	{
 	  return indexK<Attack>(king, same_turn, has_support,
@@ -966,8 +966,8 @@ namespace osl
 	  int moved_piece_number,
 	  MultiIntPair &result)
 	{
-	  CArray<Position, 2> kings = {{ state.getKingPosition<BLACK>(),
-					 state.getKingPosition<WHITE>() }};
+	  CArray<Square, 2> kings = {{ state.getKingSquare<BLACK>(),
+					 state.getKingSquare<WHITE>() }};
 	  // old without, new with
 	  PieceMask black_old = (~effected_mask[alt(Attacked)]) & new_mask[alt(Attacked)] & state.getOnBoardMask(Attacked);
 	  black_old.reset(moved_piece_number);
@@ -1526,7 +1526,7 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static MultiInt eval(const NumEffectState &state);
       private:
-	static int index(Player p, Position pos, Position king,
+	static int index(Player p, Square pos, Square king,
 			 PtypeO ptypeO, bool attack)
 	{
 	  const int y_diff = (p == BLACK ? king.y() - pos.y() : pos.y() - king.y());
@@ -1576,7 +1576,7 @@ namespace osl
 			      const CArray2d<int, 2, 3> &gs_count);
       private:
 	template <Player Defense>
-	static int index(const Position king, int distance0, int count)
+	static int index(const Square king, int distance0, int count)
 	{
 	  int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
 	  int king_y = (Defense == WHITE ? 10 - king.y() : king.y());
@@ -1586,7 +1586,7 @@ namespace osl
 	static MultiInt evalOne(const NumEffectState &state,
 				 const CArray2d<int, 2, 3> &gs_count);
 	template <Player Defense>
-	static int indexCombination(const Position king, int count0,
+	static int indexCombination(const Square king, int count0,
 			     int count1, int count2)
 	{
 	  int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
@@ -1630,15 +1630,15 @@ namespace osl
       {
 	static std::pair<int,int> matchRook(const NumEffectState& state, Piece rook,
 					    const CArray<bool,2>& has_silver,
-					    Position& silver_drop);
+					    Square& silver_drop);
 	static std::pair<int,int> matchGold(const NumEffectState& state, Piece gold, 
 					    const CArray<bool,2>& has_silver,
-					    Position& silver_drop);
+					    Square& silver_drop);
       public:
 	enum { ONE_DIM = 5*2, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
 	static MultiIntPair eval(const NumEffectState& state,
-				 CArray<std::pair<Position,int>,2>& silver_drop);
+				 CArray<std::pair<Square,int>,2>& silver_drop);
 	static CArray<MultiInt, ONE_DIM> table;
       };
       class BishopRookFork
@@ -1648,26 +1648,26 @@ namespace osl
 	  DROP_DIM = PTYPE_SIZE*PTYPE_SIZE, 
 	  ONE_DIM = 2*DROP_DIM*2, DIM = ONE_DIM * EvalStages 
 	};
-	static const Position isBishopForkPosition(const NumEffectState& state, Player defense, const Position a, const Position b);
-	static const Position isRookForkPosition(const NumEffectState& state, Player defense, const Position a, const Position b);
+	static const Square isBishopForkSquare(const NumEffectState& state, Player defense, const Square a, const Square b);
+	static const Square isRookForkSquare(const NumEffectState& state, Player defense, const Square a, const Square b);
 	static int bishopIndex(Ptype a, Ptype b) { return a * PTYPE_SIZE + b; }
 	static int rookIndex(Ptype a, Ptype b) { return bishopIndex(a,b) + DROP_DIM; }
 	static void setUp(const Weights &weights);
 	template <Player Defense>
 	static MultiIntPair evalOne(const NumEffectState& state, const PieceVector& target,
-				    std::pair<Position,int>& bishop_drop,
-				    std::pair<Position,int>& rook_drop);
+				    std::pair<Square,int>& bishop_drop,
+				    std::pair<Square,int>& rook_drop);
 	static MultiIntPair eval(const NumEffectState& state,
-				 CArray<std::pair<Position,int>,2>& bishop_drop,
-				 CArray<std::pair<Position,int>,2>& rook_drop);
+				 CArray<std::pair<Square,int>,2>& bishop_drop,
+				 CArray<std::pair<Square,int>,2>& rook_drop);
 	static CArray<MultiInt, ONE_DIM> table;
       private:
-	static const Position findDropInLine
+	static const Square findDropInLine
 	(const NumEffectState& state, Player defense, 
-	 const Position a, const Position b, Piece king);
+	 const Square a, const Square b, Piece king);
 	static bool testCenter(const NumEffectState& state, Player defense, 
-			       const Position a, const Position b, Piece king,
-			       Position center);
+			       const Square a, const Square b, Piece king,
+			       Square center);
       };
 
       class KnightFork
@@ -1681,12 +1681,12 @@ namespace osl
 	template <Player Defense>
 	static MultiIntPair evalOne(const NumEffectState& state,
 				    const CArray<PieceVector,10>& pieces, bool has_knight,
-				    std::pair<Position,int>& knight_drop);
+				    std::pair<Square,int>& knight_drop);
 	static MultiIntPair eval(const NumEffectState& state, 
-				 CArray<std::pair<Position,int>,2>& knight_drop);
+				 CArray<std::pair<Square,int>,2>& knight_drop);
 	static CArray<MultiInt, ONE_DIM> table;
 
-	static bool isForkPosition(const NumEffectState& state, Player defense, 
+	static bool isForkSquare(const NumEffectState& state, Player defense, 
 				   int y, int x0, int x1);
 	static int index(Ptype a, Ptype b)
 	{

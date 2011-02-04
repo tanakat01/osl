@@ -22,30 +22,30 @@ namespace effect
   }
   
 
-  void BoardBitMaskTable::initMaskOfPosition(){
-    for(int i=0;i<Position::SIZE;i++){
-      maskOfPosition[i].clearAll();
+  void BoardBitMaskTable::initMaskOfSquare(){
+    for(int i=0;i<Square::SIZE;i++){
+      maskOfSquare[i].clearAll();
     }
     for(int y=1;y<=9;y++)
       for(int x=1;x<=9;x++){
-	Position pos(x,y);
-	maskOfPosition[pos.index()].setBit(BoardBitMask::positionToOffset(pos));
+	Square pos(x,y);
+	maskOfSquare[pos.index()].setBit(BoardBitMask::positionToOffset(pos));
       }
   }
 
-  static void setBetweenMask(BoardBitMask& mask,Position from,Position to,
+  static void setBetweenMask(BoardBitMask& mask,Square from,Square to,
 			     Ptype ptype){
     const EffectContent effect=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(to,from));
     if(!effect.hasBlockableEffect()) return;
     const Offset offset=effect.offset();
     mask.clearAll();
-    for(Position pos=from+offset;pos!=to;pos+=offset){
+    for(Square pos=from+offset;pos!=to;pos+=offset){
       mask.setBit(pos);
     }
   }
   void BoardBitMaskTable::initBetweenMask(){
-    for(int j=0;j<Position::SIZE;j++){
-      for(int i=0;i<Position::SIZE;i++){
+    for(int j=0;j<Square::SIZE;j++){
+      for(int i=0;i<Square::SIZE;i++){
 	rookBetweenMask[i][j].setAll();
 	lanceBetweenMask[i][j].setAll();
 	bishopBetweenMask[i][j].setAll();
@@ -53,10 +53,10 @@ namespace effect
     }
     for(int y1=1;y1<=9;y1++)
       for(int x1=1;x1<=9;x1++){
-	Position from(x1,y1);
+	Square from(x1,y1);
 	for(int y2=1;y2<=9;y2++)
 	  for(int x2=1;x2<=9;x2++){
-	    Position to(x2,y2);
+	    Square to(x2,y2);
 	    /**
 	     * 利きがあったら対応するビットを立てる
 	     */
@@ -68,7 +68,7 @@ namespace effect
   }
 
   BoardBitMaskTable::BoardBitMaskTable(){
-    initMaskOfPosition();
+    initMaskOfSquare();
     initBetweenMask();
   }
 } // namespace effect

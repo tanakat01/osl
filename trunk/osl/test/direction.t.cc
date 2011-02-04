@@ -64,10 +64,10 @@ void directionTest::testPrimDir(){
     CPPUNIT_ASSERT((DirectionPlayerTraits<LONG_D,BLACK>::offset())!=Offset::ZERO());
     for(int x0=1;x0<=9;x0++)
       for(int y0=1;y0<=9;y0++){
-	Position pos0(x0,y0);
+	Square pos0(x0,y0);
 	for(int x1=1;x1<=9;x1++)
 	  for(int y1=1;y1<=9;y1++){
-	    Position pos1(x1,y1);
+	    Square pos1(x1,y1);
 	    if(x0==x1 && y0==y1) continue;
 	    if(x0==x1 || y0==y1 || abs(x0-x1)==abs(y0-y1)){
 	      CPPUNIT_ASSERT_EQUAL(longToShort(Board_Table.getLongDirection<BLACK>(pos0,pos1)),

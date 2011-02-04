@@ -154,9 +154,9 @@ int main(int argc, char **argv)
     osl::state::NumEffectState state = kisen.getInitialState();
     for (size_t j = 0; j < moves.size(); j++)
     {
-      const osl::Position opKingPosition 
-	= state.getKingPosition(alt(state.getTurn()));
-      if (state.hasEffectBy(state.getTurn(), opKingPosition))
+      const osl::Square opKingSquare 
+	= state.getKingSquare(alt(state.getTurn()));
+      if (state.hasEffectBy(state.getTurn(), opKingSquare))
       {
 	break;
       }

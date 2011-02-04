@@ -24,7 +24,7 @@ namespace osl
        * @param target 取る駒の位置 (can be empty)
        */
       template<Player P>
-      static void generate(const NumEffectState& state,Position target,
+      static void generate(const NumEffectState& state,Square target,
 			   Action& action);
       /**
        * @param target 取る駒の位置 (can be empty)
@@ -32,14 +32,14 @@ namespace osl
        * before 2009/12/20 pinを考慮していなかった
        */
       template<Player P>
-      static void escapeByCapture(const NumEffectState& state,Position target,
+      static void escapeByCapture(const NumEffectState& state,Square target,
 				  Piece piece,Action& action);
       /**
        * 取る手を1手だけ作る
        * @param target 取る駒の位置 (can be empty)
        */
       template<Player P>
-      static void generate1(const NumEffectState& state,Position target,
+      static void generate1(const NumEffectState& state,Square target,
 			   Action& action);
     };
 
@@ -49,7 +49,7 @@ namespace osl
     struct GenerateCapture
     {
       template<class Action>
-      static void generate(Player p, const NumEffectState& state,Position target,
+      static void generate(Player p, const NumEffectState& state,Square target,
 			   Action& action)
       {
 	if (p == BLACK)
@@ -57,20 +57,20 @@ namespace osl
 	else
 	  Capture<Action>::template generate<WHITE>(state,target,action);
       }
-      static void generate(Player P, const NumEffectState& state,Position target,
+      static void generate(Player P, const NumEffectState& state,Square target,
 			   MoveVector& out)
       {
 	using move_action::Store;
 	Store store(out);
 	generate(P, state, target, store);
       }
-      static void generate(const NumEffectState& state,Position target,
+      static void generate(const NumEffectState& state,Square target,
 			   MoveVector& out)
       {
 	generate(state.getTurn(), state, target, out);
       }
       template<class Action>
-      static void generate1(Player p, const NumEffectState& state,Position target,
+      static void generate1(Player p, const NumEffectState& state,Square target,
 			    Action& action)
       {
 	if (p == BLACK)
@@ -78,7 +78,7 @@ namespace osl
 	else
 	  Capture<Action>::template generate1<WHITE>(state,target,action);
       }
-      static void generate1(Player P, const NumEffectState& state,Position target,
+      static void generate1(Player P, const NumEffectState& state,Square target,
 			   MoveVector& out)
       {
 	using move_action::Store;
@@ -87,7 +87,7 @@ namespace osl
       }
 
       template<class Action>
-      static void escapeByCapture(Player p, const NumEffectState& state,Position target,
+      static void escapeByCapture(Player p, const NumEffectState& state,Square target,
 				  Piece piece,Action& action)
       {
 	if (p == BLACK)

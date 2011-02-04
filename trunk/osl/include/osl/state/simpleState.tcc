@@ -10,7 +10,7 @@ template <bool show_error>
 bool osl::SimpleState::isAlmostValidDrop(Move move) const
 {
   assert(move.from().isPieceStand());
-  const Position to=move.to();
+  const Square to=move.to();
   const Piece to_piece=getPieceAt(to);
   const Ptype ptype=move.ptype();
   const Player turn = move.player();
@@ -36,9 +36,9 @@ template <bool show_error>
 bool
 osl::SimpleState::testValidityOtherThanEffect(Move move) const
 {
-  const Position from=move.from();
+  const Square from=move.from();
   const Piece from_piece = getPieceAt(from);
-  const Position to=move.to();
+  const Square to=move.to();
   const Piece to_piece=getPieceAt(to);
   // fromにあるのがその駒か
   if (from_piece.isEmpty() 

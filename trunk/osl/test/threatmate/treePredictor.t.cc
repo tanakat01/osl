@@ -38,7 +38,7 @@ void TreePredictorTest::setUp()
 void TreePredictorTest::testBeginning()
 {
   const NumEffectState state((SimpleState(HIRATE)));
-  const Move move = Move(Position(3,3), PAWN, WHITE);
+  const Move move = Move(Square(3,3), PAWN, WHITE);
   TreePredictor Tree;
   CPPUNIT_ASSERT(! Tree.predict(state, move) ); 
   CPPUNIT_ASSERT(Tree.probability(state, move) < 0.5);
@@ -59,7 +59,7 @@ void TreePredictorTest::testAddEffect()
 				       "P+00KI00FU\n"
 				       "P-00KA00GI00GI00GI00FU00FU\n"
 				       "-\n").getInitialState());
-  const Move move = Move(Position(5,2), ROOK, BLACK);
+  const Move move = Move(Square(5,2), ROOK, BLACK);
   TreePredictor Tree;
   CPPUNIT_ASSERT( Tree.predict(state, move) );
   CPPUNIT_ASSERT(Tree.probability(state, move) > 0.5);
@@ -81,7 +81,7 @@ void TreePredictorTest::testNotAddEffect()
 				       "P-00FU00FU00FU00FU00FU00FU\n"
 				       "-\n").getInitialState());
 
-  const Move move = Move(Position(3,6), BISHOP, BLACK);
+  const Move move = Move(Square(3,6), BISHOP, BLACK);
   TreePredictor Tree;
   CPPUNIT_ASSERT(! Tree.predict(state, move) );
   CPPUNIT_ASSERT(Tree.probability(state, move) < 0.5);
@@ -103,7 +103,7 @@ void TreePredictorTest::testCheck()
 				       "P-00KA00KY00FU00FU00FU00FU00FU00FU\n"
 				       "-\n").getInitialState());
 
-  const Move move = Move(Position(2,3), LANCE, BLACK);
+  const Move move = Move(Square(2,3), LANCE, BLACK);
   TreePredictor Tree;
   CPPUNIT_ASSERT( Tree.predict(state, move) );
   CPPUNIT_ASSERT(Tree.probability(state, move) > 0.5);

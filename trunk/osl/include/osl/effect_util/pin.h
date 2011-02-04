@@ -18,11 +18,11 @@ namespace osl
        * 駒から8近傍をサーチしていって，その方向の利きがあるか?
        */
       template <Player Defense,Direction DIR>
-      static void findDirectionStep(const NumEffectState& state, Position target,
+      static void findDirectionStep(const NumEffectState& state, Square target,
 				    PieceMask& pins, PieceMask const& onBoard)
       {
 	const Offset offset = DirectionTraits<DIR>::blackOffset();
-	Position pos=target-offset;
+	Square pos=target-offset;
 	int num;
 	while(Piece::isEmptyNum(num=state.getPieceAt(pos).number()))
 	  pos-=offset;
@@ -34,7 +34,7 @@ namespace osl
       }
     public:
       template<Player Defense>
-      static PieceMask makeStep(const NumEffectState& state, Position target)
+      static PieceMask makeStep(const NumEffectState& state, Square target)
       {
 	PieceMask pins;
 	PieceMask mask=state.getOnBoardMask(alt(Defense));
@@ -49,7 +49,7 @@ namespace osl
 	return pins;
       }
 
-      static PieceMask makeStep(const NumEffectState& state, Position target, 
+      static PieceMask makeStep(const NumEffectState& state, Square target, 
 				       Player defense)
       {
 	if(defense==BLACK)
@@ -59,7 +59,7 @@ namespace osl
       }
       static PieceMask make(const NumEffectState& state,Player defense)
       {
-	return makeStep(state,state.getKingPosition<BLACK>(),defense);
+	return makeStep(state,state.getKingSquare<BLACK>(),defense);
       }
     };
     /**
@@ -70,7 +70,7 @@ namespace osl
     {
     private:
       template <Direction DIR>
-      static void findDirection(const SimpleState& state, Position target,
+      static void findDirection(const SimpleState& state, Square target,
 				Player defense, PieceMask& pins)
       {
 	const Offset diff = Board_Table.getOffset(defense, DIR);
@@ -88,12 +88,12 @@ namespace osl
        * targetにdefenseのlanceがあると働かない．
        */
       template<Player P>
-      static void findLance(const NumEffectState& state, Position target,
+      static void findLance(const NumEffectState& state, Square target,
 			    PieceMask& pins)
       {
-	assert(target==state.getKingPosition<P>());
+	assert(target==state.getKingSquare<P>());
 	const Offset diff = DirectionPlayerTraits<U,P>::offset();
-	Position pos = target+diff;
+	Square pos = target+diff;
 	Piece pin;
 	while ((pin=state.getPieceAt(pos)) == Piece::EMPTY())
 	  pos += diff;
@@ -110,7 +110,7 @@ namespace osl
        * 8方向計算する方法
        * @see make, makeByPiece
        */
-      static PieceMask makeNaive(const SimpleState& state, Position target, 
+      static PieceMask makeNaive(const SimpleState& state, Square target, 
 				 Player defense);
     private:
       static bool hasEffectWithOffset(const SimpleState& state, 
@@ -125,7 +125,7 @@ namespace osl
 	return state.hasEffectByPiece(attack_piece, pin.position());
       }
       static void findOffset(const NumEffectState& state, 
-			     Piece attack_piece, Position target, 
+			     Piece attack_piece, Square target, 
 			     Player defense, Offset diff, PieceMask& pins)
       {
 	const Piece pin = state.nextPiece(target, diff);
@@ -137,7 +137,7 @@ namespace osl
 	pins.set(pin.number());
       }
       template <Ptype PTYPE>
-      static void findPtype(const NumEffectState& state, Position target, 
+      static void findPtype(const NumEffectState& state, Square target, 
 			    Player attack, Player defense, PieceMask& result)
       {
 	BOOST_STATIC_ASSERT((PTYPE == ROOK) || (PTYPE == BISHOP));
@@ -148,7 +148,7 @@ namespace osl
 	  const Piece attack_piece = state.getPieceOf(i);
 	  if (attack_piece.isOnBoardByOwner(attack))
 	  {
-	    const Position attack_position = attack_piece.position();
+	    const Square attack_position = attack_piece.position();
 	    const Offset32 diff(attack_position, target);
 	    const EffectContent effect 
 	      = Ptype_Table.getEffect(attack_ptypeo, diff);
@@ -169,25 +169,25 @@ namespace osl
        * 飛車角は駒の位置から判断する計算方法.
        * @see make, makeNaive
        */
-      static PieceMask makeByPiece(const NumEffectState& state, Position target, 
+      static PieceMask makeByPiece(const NumEffectState& state, Square target, 
 				   Player defense);
 
       /**
        * 飛車角は駒の位置から判断, KINGに特化
        * @see make, makeNaive
        */
-      static PieceMask makeByPieceKing(const NumEffectState& state, Position target, 
+      static PieceMask makeByPieceKing(const NumEffectState& state, Square target, 
 				       Player defense);
 
       /**
        * 駒から8近傍をサーチしていって，その方向の利きがあるか?
        */
       template <Player Defense,Direction DIR>
-      static void findDirectionStep(const NumEffectState& state, Position target,
+      static void findDirectionStep(const NumEffectState& state, Square target,
 				    PieceMask& pins)
       {
 	const Offset offset = DirectionTraits<DIR>::blackOffset();
-	Position pos=target-offset;
+	Square pos=target-offset;
 	int num;
 	while(Piece::isEmptyNum(num=state.getPieceAt(pos).number()))
 	  pos-=offset;
@@ -210,7 +210,7 @@ namespace osl
 	}
       }
       template<Player Defense>
-      static PieceMask makeStep(const NumEffectState& state, Position target)
+      static PieceMask makeStep(const NumEffectState& state, Square target)
       {
 	PieceMask pins;
 	findDirectionStep<Defense,UL>(state,target,pins);
@@ -224,7 +224,7 @@ namespace osl
 	return pins;
       }
 
-      static PieceMask makeStep(const NumEffectState& state, Position target, 
+      static PieceMask makeStep(const NumEffectState& state, Square target, 
 				       Player defense)
       {
 	if(defense==BLACK)
@@ -233,14 +233,14 @@ namespace osl
 	  return makeStep<WHITE>(state,target);
       }
       template<Player Defense>
-      static PieceMask makeStep1(const NumEffectState& state, Position target)
+      static PieceMask makeStep1(const NumEffectState& state, Square target)
       {
 	PieceMask pins=PinOrOpen::makeStep<Defense>(state,target);;
 	pins &= state.getOnBoardMask(Defense);
 	return pins;
       }
 
-      static PieceMask makeStep1(const NumEffectState& state, Position target, 
+      static PieceMask makeStep1(const NumEffectState& state, Square target, 
 				       Player defense)
       {
 	if(defense==BLACK)
@@ -254,7 +254,7 @@ namespace osl
        * @param defense pin されている駒の所有者
        * @see makeByPiece, makeNaive
        */
-      static PieceMask make(const NumEffectState& state, Position target, 
+      static PieceMask make(const NumEffectState& state, Square target, 
 			    Player defense)
       {
 	return makeByPiece(state, target, defense);
@@ -268,11 +268,11 @@ namespace osl
       }
       static PieceMask makeNaive(const SimpleState& state, Player defense)
       {
-	return makeNaive(state, state.getKingPosition(defense), defense);
+	return makeNaive(state, state.getKingSquare(defense), defense);
       }
       static PieceMask makeByPiece(const NumEffectState& state, Player defense)
       {
-	return makeByPieceKing(state, state.getKingPosition(defense), defense);
+	return makeByPieceKing(state, state.getKingSquare(defense), defense);
       }
       /**
        * defense の王について pin されている駒を計算する
@@ -282,7 +282,7 @@ namespace osl
 	const PieceMask pins = make(state, defense);
 	return pins.countBit();
       }
-      static int count(const NumEffectState& state, Position target, 
+      static int count(const NumEffectState& state, Square target, 
 		       Player defense)
       {
 	const PieceMask pins = make(state, target, defense);

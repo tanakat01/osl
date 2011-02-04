@@ -210,12 +210,12 @@ print(const osl::state::SimpleState& state,
     os << '|';  
     for(int x=9;x>0;x--)
     {
-      const PtypeO ptypeo = state.getPieceOnBoard(Position(x,y)).ptypeO();
+      const PtypeO ptypeo = state.getPieceOnBoard(Square(x,y)).ptypeO();
       const std::string piece =
 	IconvConvert::eucToLang(pieces->kanji(ptypeo));
       if (last_move && 
           !last_move->isInvalid() && 
-          last_move->to() == Position(x,y))
+          last_move->to() == Square(x,y))
       {
         ChangeShellColor csc(os, last_move_color);
         os << piece;

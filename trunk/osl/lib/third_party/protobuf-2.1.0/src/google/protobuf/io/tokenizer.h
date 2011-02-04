@@ -189,7 +189,7 @@ class LIBPROTOBUF_EXPORT Tokenizer {
   int line_;
   int column_;
 
-  // Position in buffer_ where StartToken() was called.  If the token
+  // Square in buffer_ where StartToken() was called.  If the token
   // started in the previous buffer, this is zero, and current_.text already
   // contains the part of the token from the previous buffer.  If not
   // currently parsing a token, this is -1.

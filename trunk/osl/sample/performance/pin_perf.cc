@@ -87,12 +87,12 @@ void run(const char *filename)
       const PieceMask white_pins_naive = Pin::makeNaive(state, WHITE);
       total_cycles_naive += clock.stop();
       clock.restart();
-      const PieceMask black_pins_step = Pin::makeStep(state, state.getKingPosition<BLACK>(),BLACK);
-      const PieceMask white_pins_step = Pin::makeStep(state, state.getKingPosition<WHITE>(),WHITE);
+      const PieceMask black_pins_step = Pin::makeStep(state, state.getKingSquare<BLACK>(),BLACK);
+      const PieceMask white_pins_step = Pin::makeStep(state, state.getKingSquare<WHITE>(),WHITE);
       total_cycles_step += clock.stop();
       clock.restart();
-      const PieceMask black_pins_step1 = Pin::makeStep1(state, state.getKingPosition<BLACK>(),BLACK);
-      const PieceMask white_pins_step1 = Pin::makeStep1(state, state.getKingPosition<WHITE>(),WHITE);
+      const PieceMask black_pins_step1 = Pin::makeStep1(state, state.getKingSquare<BLACK>(),BLACK);
+      const PieceMask white_pins_step1 = Pin::makeStep1(state, state.getKingSquare<WHITE>(),WHITE);
       total_cycles_step1 += clock.stop();
       ++positions;
     }

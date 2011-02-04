@@ -19,7 +19,7 @@ namespace osl
 	assert(hasPawn || hasLance || hasKnight || N>0);
 	if(P==BLACK){
 	  if(N>0){
-	    Position pos(x,1);
+	    Square pos(x,1);
 	    Piece p=state.getPieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
@@ -36,7 +36,7 @@ namespace osl
 	    }
 	  }
 	  if(hasPawn || hasLance || N>0){
-	    Position pos(x,2);
+	    Square pos(x,2);
 	    Piece p=state.getPieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
@@ -57,7 +57,7 @@ namespace osl
 	    }
 	  }
 	  for(int y=3;y<=9;y++){
-	    Position pos(x,y);
+	    Square pos(x,y);
 	    Piece p=state.getPieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
@@ -82,7 +82,7 @@ namespace osl
 	}
 	else{
 	  if(N>0){
-	    Position pos(x,9);
+	    Square pos(x,9);
 	    Piece p=state.getPieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
@@ -99,7 +99,7 @@ namespace osl
 	    }
 	  }
 	  if(hasPawn || hasLance || N>0){
-	    Position pos(x,8);
+	    Square pos(x,8);
 	    Piece p=state.getPieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
@@ -120,7 +120,7 @@ namespace osl
 	    }
 	  }
 	  for(int y=7;y>=1;y--){
-	    Position pos(x,y);
+	    Square pos(x,y);
 	    Piece p=state.getPieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
@@ -189,23 +189,23 @@ namespace osl
 	      else
 		generate<P,Action,hasPawn,hasLance,hasKnight,3>(
 		  state,action,
-		  Move(Position::STAND(),BISHOP,P),
-		  Move(Position::STAND(),GOLD,P),
-		  Move(Position::STAND(),SILVER,P),
+		  Move(Square::STAND(),BISHOP,P),
+		  Move(Square::STAND(),GOLD,P),
+		  Move(Square::STAND(),SILVER,P),
 		  BISHOP,GOLD,SILVER);
 	    }
 	    else if(state.template hasPieceOnStand<ROOK>(P))
 	      generate<P,Action,hasPawn,hasLance,hasKnight,3>(
 		state,action,
-		Move(Position::STAND(),ROOK,P),
-		Move(Position::STAND(),GOLD,P),
-		Move(Position::STAND(),SILVER,P),
+		Move(Square::STAND(),ROOK,P),
+		Move(Square::STAND(),GOLD,P),
+		Move(Square::STAND(),SILVER,P),
 		ROOK,GOLD,SILVER);
 	    else
 	      generate<P,Action,hasPawn,hasLance,hasKnight,2>(
 		state,action,
-		Move(Position::STAND(),GOLD,P),
-		Move(Position::STAND(),SILVER,P),
+		Move(Square::STAND(),GOLD,P),
+		Move(Square::STAND(),SILVER,P),
 		Move::makeDirect(0),
 		GOLD,SILVER,PTYPE_EMPTY);
 	  } 
@@ -213,29 +213,29 @@ namespace osl
 	    if(state.template hasPieceOnStand<ROOK>(P))
 	      generate<P,Action,hasPawn,hasLance,hasKnight,3>(
 		state,action,
-		Move(Position::STAND(),ROOK,P),
-		Move(Position::STAND(),BISHOP,P),
-		Move(Position::STAND(),SILVER,P),
+		Move(Square::STAND(),ROOK,P),
+		Move(Square::STAND(),BISHOP,P),
+		Move(Square::STAND(),SILVER,P),
 		ROOK,BISHOP,SILVER);
 	    else
 	      generate<P,Action,hasPawn,hasLance,hasKnight,2>(
 		state,action,
-		Move(Position::STAND(),BISHOP,P),
-		Move(Position::STAND(),SILVER,P),
+		Move(Square::STAND(),BISHOP,P),
+		Move(Square::STAND(),SILVER,P),
 		Move::makeDirect(0),
 		BISHOP,SILVER,PTYPE_EMPTY);
 	    }
 	  else if(state.template hasPieceOnStand<ROOK>(P))
 	    generate<P,Action,hasPawn,hasLance,hasKnight,2>(
 	      state,action,
-	      Move(Position::STAND(),ROOK,P),
-	      Move(Position::STAND(),SILVER,P),
+	      Move(Square::STAND(),ROOK,P),
+	      Move(Square::STAND(),SILVER,P),
 	      Move::makeDirect(0),
 	      ROOK,SILVER,PTYPE_EMPTY);
 	  else
 	    generate<P,Action,hasPawn,hasLance,hasKnight,1>(
 	      state,action,
-	      Move(Position::STAND(),SILVER,P),
+	      Move(Square::STAND(),SILVER,P),
 	      Move::makeDirect(0),
 	      Move::makeDirect(0),
 	      SILVER,PTYPE_EMPTY,PTYPE_EMPTY);
@@ -245,29 +245,29 @@ namespace osl
 	    if(state.template hasPieceOnStand<ROOK>(P))
 	      generate<P,Action,hasPawn,hasLance,hasKnight,3>(
 		state,action,
-		Move(Position::STAND(),ROOK,P),
-		Move(Position::STAND(),BISHOP,P),
-		Move(Position::STAND(),GOLD,P),
+		Move(Square::STAND(),ROOK,P),
+		Move(Square::STAND(),BISHOP,P),
+		Move(Square::STAND(),GOLD,P),
 		ROOK,BISHOP,GOLD);
 	    else
 	      generate<P,Action,hasPawn,hasLance,hasKnight,2>(
 		state,action,
-		Move(Position::STAND(),BISHOP,P),
-		Move(Position::STAND(),GOLD,P),
+		Move(Square::STAND(),BISHOP,P),
+		Move(Square::STAND(),GOLD,P),
 		Move::makeDirect(0),
 		BISHOP,GOLD,PTYPE_EMPTY);
 	  }
 	  else if(state.template hasPieceOnStand<ROOK>(P))
 	    generate<P,Action,hasPawn,hasLance,hasKnight,2>(
 	      state,action,
-	      Move(Position::STAND(),ROOK,P),
-	      Move(Position::STAND(),GOLD,P),
+	      Move(Square::STAND(),ROOK,P),
+	      Move(Square::STAND(),GOLD,P),
 	      Move::makeDirect(0),
 	      ROOK,GOLD,PTYPE_EMPTY);
 	  else
 	    generate<P,Action,hasPawn,hasLance,hasKnight,1>(
 	      state,action,
-	      Move(Position::STAND(),GOLD,P),
+	      Move(Square::STAND(),GOLD,P),
 	      Move::makeDirect(0),
 	      Move::makeDirect(0),
 	      GOLD,PTYPE_EMPTY,PTYPE_EMPTY);
@@ -276,14 +276,14 @@ namespace osl
 	  if(state.template hasPieceOnStand<ROOK>(P))
 	    generate<P,Action,hasPawn,hasLance,hasKnight,2>(
 	      state,action,
-	      Move(Position::STAND(),ROOK,P),
-	      Move(Position::STAND(),BISHOP,P),
+	      Move(Square::STAND(),ROOK,P),
+	      Move(Square::STAND(),BISHOP,P),
 	      Move::makeDirect(0),
 	      ROOK,BISHOP,PTYPE_EMPTY);
 	  else
 	    generate<P,Action,hasPawn,hasLance,hasKnight,1>(
 	      state,action,
-	      Move(Position::STAND(),BISHOP,P),
+	      Move(Square::STAND(),BISHOP,P),
 	      Move::makeDirect(0),
 	      Move::makeDirect(0),
 	      BISHOP,PTYPE_EMPTY,PTYPE_EMPTY);
@@ -291,7 +291,7 @@ namespace osl
 	else if(state.template hasPieceOnStand<ROOK>(P))
 	  generate<P,Action,hasPawn,hasLance,hasKnight,1>(
 	    state,action,
-	    Move(Position::STAND(),ROOK,P),
+	    Move(Square::STAND(),ROOK,P),
 	    Move::makeDirect(0),
 	    Move::makeDirect(0),
 	    ROOK,PTYPE_EMPTY,PTYPE_EMPTY);

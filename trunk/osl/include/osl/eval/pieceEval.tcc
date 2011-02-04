@@ -2,7 +2,7 @@
  */
 #ifndef OSL_PIECEEVAL_TCC
 #define OSL_PIECEEVAL_TCC
-#include "osl/effect_action/storePtypeOPosition.h"
+#include "osl/effect_action/storePtypeOSquare.h"
 #include "osl/move_classifier/kingOpenMove.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/container/pieceVector.h"
@@ -11,7 +11,7 @@ namespace osl
 {
   namespace eval
   {
-    using container::PtypeOPositionVector;
+    using container::PtypeOSquareVector;
   /**
    * 安全な指手を選ぶ.
    * 単純な素抜きは考慮するが正確ではない
@@ -20,15 +20,15 @@ namespace osl
   template <Player P>
   struct SelectSafePieces
   {
-    static void select(const NumEffectState& state, Position target,
-		       const PtypeOPositionVector& src,
-		       PtypeOPositionVector& out)
+    static void select(const NumEffectState& state, Square target,
+		       const PtypeOSquareVector& src,
+		       PtypeOSquareVector& out)
     {
       for (size_t i=0; i<src.size(); ++i)
       {
 	assert(P == getOwner(src[i].first));
 	const Ptype ptype = getPtype(src[i].first);
-	const Position from = src[i].second;
+	const Square from = src[i].second;
 	if ((ptype == KING)	// 王は無条件でいれておく
 	    || (! move_classifier::KingOpenMove<P>::
 		isMember(state,ptype,from,target)))
@@ -40,15 +40,15 @@ namespace osl
     /**
      * @param exceptFor ここからの利きは除外
      */
-    static void select(const NumEffectState& state, Position target,
-		       const PtypeOPositionVector& src,
-		       PtypeOPositionVector& out, Position except_for)
+    static void select(const NumEffectState& state, Square target,
+		       const PtypeOSquareVector& src,
+		       PtypeOSquareVector& out, Square except_for)
     {
       for (size_t i=0; i<src.size(); ++i)
       {
 	assert(P == getOwner(src[i].first));
 	const Ptype ptype = getPtype(src[i].first);
-	const Position from = src[i].second;
+	const Square from = src[i].second;
 	if ((ptype == KING)	// 王は無条件でいれておく
 	    || (! move_classifier::KingOpenMove<P>::
 		isMember(state,ptype,from,target,except_for)))
@@ -63,11 +63,11 @@ namespace osl
   {
     /** effectTo に利きのある駒を全て集める */
     template <Player P>
-    static void findEffectPieces(const NumEffectState& state, Position effect_to,
-				 PtypeOPositionVector& my_pieces, 
-				 PtypeOPositionVector& op_pieces)
+    static void findEffectPieces(const NumEffectState& state, Square effect_to,
+				 PtypeOSquareVector& my_pieces, 
+				 PtypeOSquareVector& op_pieces)
     {
-      typedef effect_action::StorePtypeOPosition store_t;
+      typedef effect_action::StorePtypeOSquare store_t;
       store_t op_pieces_store(&op_pieces, effect_to);
       state.template forEachEffect<PlayerTraits<P>::opponent,store_t>
 	(effect_to, op_pieces_store);
@@ -80,16 +80,16 @@ namespace osl
     /** move 後に move.to() に利きのある駒を全て集める */
     template <Player P>
     static void findEffectPiecesAfterMove(const NumEffectState& state, Move move, 
-					  PtypeOPositionVector& my_pieces, 
-					  PtypeOPositionVector& op_pieces)
+					  PtypeOSquareVector& my_pieces, 
+					  PtypeOSquareVector& op_pieces)
     {
       using namespace effect_action;
       
-      const Position from=move.from();
-      const Position to=move.to();
+      const Square from=move.from();
+      const Square to=move.to();
       const Player Opponent = PlayerTraits<P>::opponent;
-      StorePtypeOPosition my_pieces_store(&my_pieces, to);
-      StorePtypeOPosition op_pieces_store(&op_pieces, to);
+      StorePtypeOSquare my_pieces_store(&my_pieces, to);
+      StorePtypeOSquare op_pieces_store(&op_pieces, to);
       {
 	// moveの結果目的のマスの利きが変わるのを調節
 	/** この部分は effectの種類によっては高速に求まるかもしれない */
@@ -99,7 +99,7 @@ namespace osl
 	// knightの場合は変わらない
 	if (! shortOffset.zero()){
 	  Piece p;
-	  for (Position pos=from-shortOffset; (p=state.getPieceAt(pos)).isEmpty();
+	  for (Square pos=from-shortOffset; (p=state.getPieceAt(pos)).isEmpty();
 	       pos-=shortOffset)
 	    ;
 	  if (p.isOnBoardByOwner<P>()){
@@ -120,21 +120,21 @@ namespace osl
 	  }
 	}
       }
-      state.template forEachEffect<PlayerTraits<P>::opponent,StorePtypeOPosition>
+      state.template forEachEffect<PlayerTraits<P>::opponent,StorePtypeOSquare>
 	(to, op_pieces_store);
       if (! op_pieces.empty())
       {
 	const Piece movePiece=state.getPieceAt(from);
-	state.template forEachEffectNotBy<P,StorePtypeOPosition>
+	state.template forEachEffectNotBy<P,StorePtypeOSquare>
 	  (to, movePiece,my_pieces_store);
       }
     }
     
     /**
-     * PtypeOPositionVector をもとに取り返し値を計算する
+     * PtypeOSquareVector をもとに取り返し値を計算する
      * 
-     * FIXME: 利きを延ばすコードを入れる前に PtypeOPositionVector を 
-     * PtypeO,Position のベクタに変更する必要がある． 
+     * FIXME: 利きを延ばすコードを入れる前に PtypeOSquareVector を 
+     * PtypeO,Square のベクタに変更する必要がある． 
      * computeDiffAfterMoveMulti などで駒を動かさずに，
      * move 後の取り合いを考えている時に，piece.position() が必ずしも
      * 取り合いのためのposition ではないため．
@@ -144,9 +144,9 @@ namespace osl
      * @param ptypeo target にあると想定される駒
      */
     template <Player P>
-    static int computeValue(Position target, PtypeO ptypeO, 
-			    const PtypeOPositionVector& my_pieces, 
-			    const PtypeOPositionVector& op_pieces)
+    static int computeValue(Square target, PtypeO ptypeO, 
+			    const PtypeOSquareVector& my_pieces, 
+			    const PtypeOSquareVector& op_pieces)
     {
       int val = 0;
       CArray<int,Piece::SIZE> vals;
@@ -212,12 +212,12 @@ computeDiffAfterMove(const NumEffectState& state, Move move)
   assert(state.isAlmostValidMove(move));
 
   /** move.to() に利きのある駒を集める */
-  PtypeOPositionVector my_pieces,op_pieces;
+  PtypeOSquareVector my_pieces,op_pieces;
   /**
    * moveの結果, 延びる効きがあるか
    */ 
-  const Position from=move.from();
-  const Position to=move.to();
+  const Square from=move.from();
+  const Square to=move.to();
   int val=0; 
   /**
    * 現状で自分を除くすべての駒
@@ -237,7 +237,7 @@ computeDiffAfterMove(const NumEffectState& state, Move move)
   if (op_pieces.empty())
     return val;
 
-  PtypeOPositionVector my_safe_pieces, op_safe_pieces;
+  PtypeOSquareVector my_safe_pieces, op_safe_pieces;
   if (from.isPieceStand())
   {
     SelectSafePieces<P>::

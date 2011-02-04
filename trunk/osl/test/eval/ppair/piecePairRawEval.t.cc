@@ -40,13 +40,13 @@ void PiecePairRawEvalTest::testEval()
   HistoryState state;
   const int start_value = PiecePairRawEval(state).value();
   int value1, value12, value2;
-  const Move m1 = Move(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m1 = Move(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
   {
     DoUndoMoveLock lock1(state, m1);
     CPPUNIT_ASSERT(state.isConsistent());
 
     value1 = PiecePairRawEval(state).value();
-    const Move m12 = Move(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
+    const Move m12 = Move(Square(3,3),Square(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
     {
       DoUndoMoveLock lock12(state, m12);
       CPPUNIT_ASSERT(state.isConsistent());
@@ -61,7 +61,7 @@ void PiecePairRawEvalTest::testEval()
   } // state.undoMove(m1);
   CPPUNIT_ASSERT(state.isConsistent());
 
-  const Move m2 = Move(Position(2,7),Position(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m2 = Move(Square(2,7),Square(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
   {
     DoUndoMoveLock lock2(state, m2);
     CPPUNIT_ASSERT(state.isConsistent());
@@ -71,7 +71,7 @@ void PiecePairRawEvalTest::testEval()
   } //  state.undoMove(m2);
   CPPUNIT_ASSERT(state.isConsistent());
 
-  const Move m3 = Move(Position(8,7),Position(8,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m3 = Move(Square(8,7),Square(8,6),PAWN,PTYPE_EMPTY,false,BLACK);
   {
     DoUndoMoveLock lock2(state, m3);
     CPPUNIT_ASSERT(state.isConsistent());

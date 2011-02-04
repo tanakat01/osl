@@ -1,13 +1,13 @@
-/* positionCompressor.cc
+/* squareCompressor.cc
  */
-#include "osl/positionCompressor.h"
-#include "osl/position.h"
+#include "osl/squareCompressor.h"
+#include "osl/square.h"
 #include <algorithm>
 namespace osl
 {
-  CArray<signed char, Position::SIZE> PositionCompressor::positionToIndex;
+  CArray<signed char, Square::SIZE> SquareCompressor::positionToIndex;
 
-  struct PositionCompressor::Initializer
+  struct SquareCompressor::Initializer
   {
     Initializer()
     {
@@ -19,7 +19,7 @@ namespace osl
       {
 	for (int y=1; y<=9; ++y)
 	{
-	  positionToIndex[Position(x,y).index()] = cur++;
+	  positionToIndex[Square(x,y).index()] = cur++;
 	}
       }
       assert(cur == 82);
@@ -28,7 +28,7 @@ namespace osl
     
   namespace 
   {
-    PositionCompressor::Initializer init;
+    SquareCompressor::Initializer init;
   } // anonymous namespace
 }
 

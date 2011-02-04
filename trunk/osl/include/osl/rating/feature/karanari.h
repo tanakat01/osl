@@ -20,7 +20,7 @@ namespace osl
 	if (! (move.isPromote() && move.capturePtype() == PTYPE_EMPTY
 	       && move.from().canPromote(state.getTurn())))
 	  return false;
-	const Position op_king = state.getKingPosition(alt(state.getTurn()));
+	const Square op_king = state.getKingSquare(alt(state.getTurn()));
 	if (! Neighboring8Direct::hasEffect(state, move.oldPtypeO(), move.from(), op_king)
 	    && Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), op_king))
 	  return false;
@@ -33,7 +33,7 @@ namespace osl
 	  return false;
 	if (can_promote_area)
 	  return move.to().canPromote(move.player());
-	const Position my_king = state.getKingPosition(state.getTurn());
+	const Square my_king = state.getKingSquare(state.getTurn());
 	if (bishop && Neighboring8::isNeighboring8(move.to(), my_king))
 	  return false;
 	return true;
@@ -55,7 +55,7 @@ namespace osl
 	  return -1;
 	if (move.to().canPromote(move.player()))
 	  return base;
-	const Position my_king = state.getKingPosition(state.getTurn());
+	const Square my_king = state.getKingSquare(state.getTurn());
 	if (/*bishop*/ base && Neighboring8::isNeighboring8(move.to(), my_king))
 	  return -1;
 	return base + 1;

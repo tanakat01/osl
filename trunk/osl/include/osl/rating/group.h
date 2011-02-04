@@ -54,7 +54,7 @@ namespace osl
 #endif
       int findMatch(const NumEffectState&, Move move, const RatingEnv& env) const
       {
-	const Position to = move.to();
+	const Square to = move.to();
 	if (! env.history.hasLastMove() || env.history.lastMove().to() != to)
 	  return -1;
 	if (! env.history.hasLastMove(2) || env.history.lastMove(2).to() != to)
@@ -214,7 +214,7 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	const Position front = Board_Table.nextPosition(move.player(), move.to(), U);
+	const Square front = Board_Table.nextSquare(move.player(), move.to(), U);
 	if (! BadLance::basicMatch(state, move, front))
 	  return -1;
 	const int index = state.hasEffectBy(alt(move.player()), front);

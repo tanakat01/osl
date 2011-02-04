@@ -14,13 +14,13 @@ namespace osl
   public:
     static const size_t MaxEncodingLength = 256;
   private:
-    typedef CArray<CArray2d<unsigned long long, Position::SIZE, PTYPE_SIZE>, 
+    typedef CArray<CArray2d<unsigned long long, Square::SIZE, PTYPE_SIZE>, 
 		   MaxEncodingLength> array_t;
     array_t values;
   public:
     PathEncodingTable();
     ~PathEncodingTable();
-    unsigned long long get(size_t depth, Position pos, Ptype ptype) const
+    unsigned long long get(size_t depth, Square pos, Ptype ptype) const
     {
       return values[depth](pos.index(), ptype-PTYPE_MIN);
     }
@@ -29,8 +29,8 @@ namespace osl
      */
     unsigned long long get(size_t depth, Move m) const
     {
-      const Position from = m.from();
-      const Position to = m.to();
+      const Square from = m.from();
+      const Square to = m.to();
       const Ptype fromPtype = m.oldPtype();
       const Ptype toPtype = m.ptype();
       depth %= 256;

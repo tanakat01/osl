@@ -122,8 +122,8 @@ void ImmediateCheckmateTest::testMoveShort()
     // +0027KE or +5528UM
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
-    CPPUNIT_ASSERT(Move(Position(2,7),KNIGHT,WHITE) ==  bestMove ||
-		   Move(Position(5,5),Position(2,8),PBISHOP,ROOK,true,WHITE) ==  bestMove);
+    CPPUNIT_ASSERT(Move(Square(2,7),KNIGHT,WHITE) ==  bestMove ||
+		   Move(Square(5,5),Square(2,8),PBISHOP,ROOK,true,WHITE) ==  bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -145,7 +145,7 @@ void ImmediateCheckmateTest::testMoveShort()
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
 
-    CPPUNIT_ASSERT_EQUAL(Move(Position(2,5),Position(6,5),PROOK,PTYPE_EMPTY,false,WHITE),bestMove);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(2,5),Square(6,5),PROOK,PTYPE_EMPTY,false,WHITE),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -166,7 +166,7 @@ void ImmediateCheckmateTest::testMoveShort()
     Move bestMove;
     // +0052KIは普通のpinned
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT(bestMove == Move(Position(5,2),GOLD,BLACK));
+    CPPUNIT_ASSERT(bestMove == Move(Square(5,2),GOLD,BLACK));
   }
   {
     SimpleState sstate=CsaString(
@@ -227,7 +227,7 @@ void ImmediateCheckmateTest::testMoveShort()
     Move bestMove;
     // +4434KI
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT(bestMove == Move(Position(4,4),Position(3,4),GOLD,PAWN,false,BLACK));
+    CPPUNIT_ASSERT(bestMove == Move(Square(4,4),Square(3,4),GOLD,PAWN,false,BLACK));
   }
   {
     SimpleState sstate=CsaString(
@@ -248,7 +248,7 @@ void ImmediateCheckmateTest::testMoveShort()
     Move bestMove;
     // +6553KE
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT(bestMove == Move(Position(6,5),Position(5,3),KNIGHT,GOLD,false,BLACK));
+    CPPUNIT_ASSERT(bestMove == Move(Square(6,5),Square(5,3),KNIGHT,GOLD,false,BLACK));
   }
   {
     SimpleState sstate=CsaString(
@@ -330,7 +330,7 @@ void ImmediateCheckmateTest::testMoveShort()
     // 
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
     // open moveでも詰みだが，見つけられるのは寄る手
-    CPPUNIT_ASSERT(bestMove == Move(Position(3,9),Position(2,9),GOLD,PTYPE_EMPTY,false,WHITE));
+    CPPUNIT_ASSERT(bestMove == Move(Square(3,9),Square(2,9),GOLD,PTYPE_EMPTY,false,WHITE));
   }
   {
     SimpleState sstate=CsaString(
@@ -351,7 +351,7 @@ void ImmediateCheckmateTest::testMoveShort()
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
     // +7766OU などという王手をしてはいけない
-    CPPUNIT_ASSERT(bestMove != Move(Position(7,7),Position(6,6),KING,PAWN,false,BLACK));
+    CPPUNIT_ASSERT(bestMove != Move(Square(7,7),Square(6,6),KING,PAWN,false,BLACK));
   }
   {
     SimpleState sstate=CsaString(
@@ -458,7 +458,7 @@ void ImmediateCheckmateTest::testMoveShort()
     // 
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT(bestMove == Move(Position(9,4),Position(9,3),PPAWN,KNIGHT,true,BLACK));
+    CPPUNIT_ASSERT(bestMove == Move(Square(9,4),Square(9,3),PPAWN,KNIGHT,true,BLACK));
   }
   {
     SimpleState sstate=CsaString(
@@ -479,7 +479,7 @@ void ImmediateCheckmateTest::testMoveShort()
     // 
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(1,9),Position(2,8),PBISHOP,PTYPE_EMPTY,false,WHITE),bestMove);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(1,9),Square(2,8),PBISHOP,PTYPE_EMPTY,false,WHITE),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -500,8 +500,8 @@ void ImmediateCheckmateTest::testMoveShort()
     // 
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
-    CPPUNIT_ASSERT(bestMove == Move(Position(7,6),Position(7,7),PPAWN,PTYPE_EMPTY,true,WHITE) ||
-		   bestMove == Move(Position(9,5),Position(7,7),PBISHOP,PTYPE_EMPTY,true,WHITE));
+    CPPUNIT_ASSERT(bestMove == Move(Square(7,6),Square(7,7),PPAWN,PTYPE_EMPTY,true,WHITE) ||
+		   bestMove == Move(Square(9,5),Square(7,7),PBISHOP,PTYPE_EMPTY,true,WHITE));
   }
   {
     SimpleState sstate=CsaString(
@@ -622,9 +622,9 @@ static bool noEscape(const NumEffectState &state)
 {
   Player pl=state.getTurn();
   // 自殺手
-  if(state.hasEffectBy(pl,state.getKingPosition(alt(pl)))) return false;
+  if(state.hasEffectBy(pl,state.getKingSquare(alt(pl)))) return false;
   // not 王手
-  if(!state.hasEffectBy(alt(pl),state.getKingPosition(pl))) return false;
+  if(!state.hasEffectBy(alt(pl),state.getKingSquare(pl))) return false;
   MoveVector moves;
   {
     Store action(moves);
@@ -635,7 +635,7 @@ static bool noEscape(const NumEffectState &state)
     ApplyMoveOfTurn::doMove(next_state, moves[i]);
     Player pl=next_state.getTurn();
     // 王手をのがれた
-    if(!next_state.hasEffectBy(pl,next_state.getKingPosition(alt(pl)))) return false;
+    if(!next_state.hasEffectBy(pl,next_state.getKingSquare(alt(pl)))) return false;
   }
   return true;
 }
@@ -692,7 +692,7 @@ void ImmediateCheckmateTest::testDropShort()
     // 
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT(bestMove==Move(Position(2,9),KNIGHT,BLACK));
+    CPPUNIT_ASSERT(bestMove==Move(Square(2,9),KNIGHT,BLACK));
   }
   {
     NumEffectState state(CsaString(
@@ -711,9 +711,9 @@ void ImmediateCheckmateTest::testDropShort()
 			 ).getInitialState());
     // 
     Move bestMove;
-    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(8,5),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Square(8,5),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT(bestMove==Move(Position(8,5),KNIGHT,BLACK));
+    CPPUNIT_ASSERT(bestMove==Move(Square(8,5),KNIGHT,BLACK));
   }
   {
     NumEffectState state(CsaString(
@@ -732,9 +732,9 @@ void ImmediateCheckmateTest::testDropShort()
 			 ).getInitialState());
     // 
     Move bestMove;
-    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(8,5),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Square(8,5),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT(bestMove==Move(Position(8,5),KNIGHT,BLACK));
+    CPPUNIT_ASSERT(bestMove==Move(Square(8,5),KNIGHT,BLACK));
   }
   {
     NumEffectState state(CsaString(
@@ -753,7 +753,7 @@ void ImmediateCheckmateTest::testDropShort()
 			 ).getInitialState());
     // 
     Move bestMove;
-    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(3,6),GOLD,WHITE)));
+    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Square(3,6),GOLD,WHITE)));
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
   }
   {
@@ -797,7 +797,7 @@ void ImmediateCheckmateTest::testDropShort()
     // 22KI
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK),bestMove);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(2,2),GOLD,BLACK),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -817,7 +817,7 @@ void ImmediateCheckmateTest::testDropShort()
     // -0049KI!!
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(4,9),GOLD,WHITE),bestMove);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(4,9),GOLD,WHITE),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -857,7 +857,7 @@ void ImmediateCheckmateTest::testDropShort()
     // 31HI
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(3,1),ROOK,BLACK),bestMove);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(3,1),ROOK,BLACK),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -878,7 +878,7 @@ void ImmediateCheckmateTest::testDropShort()
     // 68KA
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(6,8),BISHOP,WHITE),bestMove);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(6,8),BISHOP,WHITE),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -899,7 +899,7 @@ void ImmediateCheckmateTest::testDropShort()
     // 82HI
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(8,2),ROOK,BLACK),bestMove);
+    CPPUNIT_ASSERT_EQUAL(Move(Square(8,2),ROOK,BLACK),bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -1146,7 +1146,7 @@ void ImmediateCheckmateTest::testCheckmate()
     const bool is_checkmate
       = ImmediateCheckmate::hasCheckmateMove<BLACK>(state, check_move);
     // +6574TOは -5372OUで後1000手くらい詰まない
-    CPPUNIT_ASSERT(check_move != Move(Position(6,5),Position(7,4),PPAWN,PTYPE_EMPTY,false,BLACK));
+    CPPUNIT_ASSERT(check_move != Move(Square(6,5),Square(7,4),PPAWN,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT(! is_checkmate);
   }
 }
@@ -1164,8 +1164,8 @@ static void level1(const NumEffectState &state_org)
     ApplyMoveOfTurn::doMove(state, moves[i]);
     Player pl=state.getTurn();
     state1Count++;
-    if(!state.hasEffectBy(pl,state.getKingPosition(alt(pl))) &&
-       !state.hasEffectBy(alt(pl),state.getKingPosition(pl))
+    if(!state.hasEffectBy(pl,state.getKingSquare(alt(pl))) &&
+       !state.hasEffectBy(alt(pl),state.getKingSquare(pl))
        ){
       stateCount++;
       Move bestMove1;
@@ -1247,7 +1247,7 @@ static void testFile(std::string filename)
     NumEffectState new_state = state;
     ApplyMoveOfTurn::doMove(new_state, moves[i]);
     Player pl=new_state.getTurn();
-    if(!new_state.hasEffectBy(pl,new_state.getKingPosition(alt(pl)))){
+    if(!new_state.hasEffectBy(pl,new_state.getKingSquare(alt(pl)))){
       level1(new_state);
     }
   }

@@ -39,14 +39,14 @@ void GameStateTest::testCanPopMove()
   SimpleState initialState(HIRATE);
   GameState state(initialState);
   CPPUNIT_ASSERT(! state.canPopMove());
-  const Move m76(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move m76(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
   state.pushMove(m76);
   CPPUNIT_ASSERT(state.canPopMove());
   CPPUNIT_ASSERT_EQUAL(initialState, state.getInitialState());
   
   boost::shared_ptr<GameState> state_clone = state.clone();
   CPPUNIT_ASSERT(state_clone->canPopMove());
-  const Move m84(Position(8,3),Position(8,4),PAWN,PTYPE_EMPTY,false,WHITE);
+  const Move m84(Square(8,3),Square(8,4),PAWN,PTYPE_EMPTY,false,WHITE);
   state_clone->pushMove(m84);
   CPPUNIT_ASSERT(state_clone->canPopMove());
 
@@ -58,10 +58,10 @@ void GameStateTest::testCanPopMove()
 void GameStateTest::testRepetition()
 {
   GameState state((SimpleState(HIRATE)));
-  const Move m48(Position(3,9),Position(4,8),SILVER,PTYPE_EMPTY,false,BLACK);
-  const Move m39(Position(4,8),Position(3,9),SILVER,PTYPE_EMPTY,false,BLACK);
-  const Move m42(Position(3,1),Position(4,2),SILVER,PTYPE_EMPTY,false,WHITE);
-  const Move m31(Position(4,2),Position(3,1),SILVER,PTYPE_EMPTY,false,WHITE);
+  const Move m48(Square(3,9),Square(4,8),SILVER,PTYPE_EMPTY,false,BLACK);
+  const Move m39(Square(4,8),Square(3,9),SILVER,PTYPE_EMPTY,false,BLACK);
+  const Move m42(Square(3,1),Square(4,2),SILVER,PTYPE_EMPTY,false,WHITE);
+  const Move m31(Square(4,2),Square(3,1),SILVER,PTYPE_EMPTY,false,WHITE);
 
   CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), state.pushMove(m48));
   CPPUNIT_ASSERT_EQUAL(Sennichite::NORMAL(), state.pushMove(m42));
@@ -111,11 +111,11 @@ void GameStateTest::testRootHistoryImmediateUse()
 		      "P-00FU00FU00FU00FU00FU00FU00FU00FU\n"
 		      "-\n").getInitialState());
   vector<Move> moves;
-  moves.push_back(Move(Position(1,5),PAWN,WHITE));
-  moves.push_back(Move(Position(1,7),SILVER,BLACK));
-  moves.push_back(Move(Position(1,6),Position(1,7),KING,SILVER,false,WHITE));
-  moves.push_back(Move(Position(1,3),Position(1,5),PROOK,PAWN,true,BLACK));
-  moves.push_back(Move(Position(1,6),SILVER,WHITE));
+  moves.push_back(Move(Square(1,5),PAWN,WHITE));
+  moves.push_back(Move(Square(1,7),SILVER,BLACK));
+  moves.push_back(Move(Square(1,6),Square(1,7),KING,SILVER,false,WHITE));
+  moves.push_back(Move(Square(1,3),Square(1,5),PROOK,PAWN,true,BLACK));
+  moves.push_back(Move(Square(1,6),SILVER,WHITE));
 
   testRootHistoryRecord(state, moves);
 
@@ -154,7 +154,7 @@ void GameStateTest::testGenerateNotLosingMoves()
 		    "+\n").getInitialState());
   MoveVector normal_or_win_or_draw, loss;
   state.generateNotLosingMoves(normal_or_win_or_draw, loss);
-  const Move m12fu(Position(1,2),PAWN,BLACK);
+  const Move m12fu(Square(1,2),PAWN,BLACK);
   CPPUNIT_ASSERT(! normal_or_win_or_draw.isMember(m12fu));
 }
 

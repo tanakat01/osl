@@ -13,7 +13,7 @@ namespace osl
     {
       /**
        * 駒の関係毎の評価値を格納した表.
-       * [Position*(Player*Ptype==PtypeO)] ^2
+       * [Square*(Player*Ptype==PtypeO)] ^2
        *
        * @param T signed な char, int などが想定されている
        */

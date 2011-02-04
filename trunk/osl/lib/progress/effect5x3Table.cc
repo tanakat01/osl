@@ -176,11 +176,11 @@ void osl::progress::Effect5x3Table::setupAttackEffect()
   // 玉は白
   for(int x=1;x<=9;x++)
     for(int y=1;y<=9;y++){
-      const Position king(x,y);
-      const Position center = Centering5x3::adjustCenter(king);
+      const Square king(x,y);
+      const Square center = Centering5x3::adjustCenter(king);
       for(int dx=0;dx<5;dx++){
 	for(int dy=0;dy<3;dy++){
-	  const Position p(center.x()+dx-2,center.y()+dy-1);
+	  const Square p(center.x()+dx-2,center.y()+dy-1);
 	  int val=16-std::abs(p.x()-king.x());
 	  attackEffect[BLACK][king.index()][dx*3+dy]=val;
 	}
@@ -188,8 +188,8 @@ void osl::progress::Effect5x3Table::setupAttackEffect()
     }
   for(int x=1;x<=9;x++)
     for(int y=1;y<=9;y++){
-      const Position king(x,y);
-      const Position r_king=king.rotate180();
+      const Square king(x,y);
+      const Square r_king=king.rotate180();
       for(int dx=0;dx<5;dx++){
 	for(int dy=0;dy<3;dy++){
 	  int r_dx=4-dx,r_dy=2-dy;
@@ -205,11 +205,11 @@ void osl::progress::Effect5x3Table::setupDefenseEffect()
   // 玉は白
   for(int x=1;x<=9;x++)
     for(int y=1;y<=9;y++){
-      const Position king(x,y);
-      const Position center = Centering5x3::adjustCenter(king);
+      const Square king(x,y);
+      const Square center = Centering5x3::adjustCenter(king);
       for(int dx=0;dx<5;dx++){
 	for(int dy=0;dy<3;dy++){
-	  const Position p(center.x()+dx-2,center.y()+dy-1);
+	  const Square p(center.x()+dx-2,center.y()+dy-1);
 	  int val=16-std::abs(p.x()-king.x());
 	  defenseEffect[WHITE][king.index()][dx*3+dy]=val;
 	}
@@ -217,8 +217,8 @@ void osl::progress::Effect5x3Table::setupDefenseEffect()
     }
   for(int x=1;x<=9;x++)
     for(int y=1;y<=9;y++){
-      const Position king(x,y);
-      const Position r_king=king.rotate180();
+      const Square king(x,y);
+      const Square r_king=king.rotate180();
       for(int dx=0;dx<5;dx++){
 	for(int dy=0;dy<3;dy++){
 	  int r_dx=4-dx,r_dy=2-dy;

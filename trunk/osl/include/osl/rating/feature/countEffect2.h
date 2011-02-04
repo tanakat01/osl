@@ -18,7 +18,7 @@ namespace osl
       CountEffect2(int a, int d) : attack(a), defense(d)
       {
       }
-      static std::pair<int,int> count(const NumEffectState& state, Position position,
+      static std::pair<int,int> count(const NumEffectState& state, Square position,
 				      const RatingEnv& env) 
       {
 	int attack = 0, defense = 0;
@@ -34,13 +34,13 @@ namespace osl
 	}
 	return std::make_pair(attack, defense);
       }
-      bool match(const NumEffectState& state, Position position, const RatingEnv& env) const
+      bool match(const NumEffectState& state, Square position, const RatingEnv& env) const
       {
 	std::pair<int,int> ad = count(state, position, env);
 	return attack == ad.first && defense == ad.second;
       }
       static std::string name(int attack, int defense);
-      static int index(const NumEffectState& state, Position position, const RatingEnv& env) 
+      static int index(const NumEffectState& state, Square position, const RatingEnv& env) 
       {
 	if (! position.isOnBoard())
 	  return 0;

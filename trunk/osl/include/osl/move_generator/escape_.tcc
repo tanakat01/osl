@@ -17,7 +17,7 @@ namespace osl
        * 生成できたらtrueを返す．
        */
       template<Player P,class Action,Ptype Type>
-      bool generateDrop(const NumEffectState& state,Position to,Action& action){
+      bool generateDrop(const NumEffectState& state,Square to,Action& action){
 	if(state.template hasPieceOnStand<Type>(P)){
 	  if((Type!=PAWN || !state.isPawnMaskSet(P,to.x())) &&
 	     PtypePlayerTraits<Type,P>::canDropTo(to)){
@@ -32,7 +32,7 @@ namespace osl
        * CheapOnlyの時は最も価値の低い駒を打つ手のみ生成する．
        */
       template<Player P,class Action,bool CheapOnly>
-      void generateDropAll(const NumEffectState& state,Position to,Action& action)
+      void generateDropAll(const NumEffectState& state,Square to,Action& action)
       {
 	bool gen = generateDrop<P,Action,PAWN>(state,to,action); if (CheapOnly && gen) return;
 	gen = generateDrop<P,Action,LANCE>(state,to,action);     if (CheapOnly && gen) return;
@@ -50,7 +50,7 @@ namespace osl
        */
       template<Player P,class Action,bool CheapOnly>
       void
-      blockByMoveOne(const NumEffectState& state, Position pos, Action &action)
+      blockByMoveOne(const NumEffectState& state, Square pos, Action &action)
       {
 	const PieceMask pieces = state.getEffect(pos) & state.getOnBoardMask(P);
 	int offset = 0;
@@ -89,7 +89,7 @@ namespace osl
     using escape::blockByMoveOne;
 
     /**
-     * Position toにある玉以外の駒にfromにある駒から王手がかかっている時に，長い利きの途中に入る手を
+     * Square toにある玉以外の駒にfromにある駒から王手がかかっている時に，長い利きの途中に入る手を
      * 生成する(合駒，駒移動)．
      * pが動く手は生成しない
      * CheapOnlyの時は
@@ -99,12 +99,12 @@ namespace osl
     template<class Action>
     template<Player P,bool CheapOnly>
     void Escape<Action>::
-    generateBlocking(const NumEffectState& state,Piece p,Position to,Position from,Action &action)
+    generateBlocking(const NumEffectState& state,Piece p,Square to,Square from,Action &action)
     {
       assert(from.isOnBoard());
       Offset offset=Board_Table.getShortOffset(Offset32(from,to));
       assert(!offset.zero());
-      for(Position pos=to+offset;pos!=from;pos+=offset){
+      for(Square pos=to+offset;pos!=from;pos+=offset){
 	assert(state.getPieceAt(pos).isEmpty());
 	if (! CheapOnly) {
 	  Capture<Action>::template escapeByCapture<P>(state,pos,p,action);
@@ -130,12 +130,12 @@ namespace osl
     template<class Action>
     template<Player P,bool CheapOnly>
     void Escape<Action>::
-    generateBlockingKing(const NumEffectState& state,Piece p,Position from,Action &action)
+    generateBlockingKing(const NumEffectState& state,Piece p,Square from,Action &action)
     {
-      Position to=p.position();
+      Square to=p.position();
       Offset offset=Board_Table.getShortOffset(Offset32(from,to));
       assert(!offset.zero());
-      for(Position pos=to+offset;pos!=from;pos+=offset){
+      for(Square pos=to+offset;pos!=from;pos+=offset){
 	assert(state.getPieceAt(pos).isEmpty()); 
 	Capture<Action>::template escapeByCapture<P>(state,pos,p,action);
 	// 駒を置いて
@@ -159,7 +159,7 @@ namespace osl
 	  assert(attacker == attack_by_position);
 	}
 #endif
-	Position attackFrom=attacker.position();
+	Square attackFrom=attacker.position();
 
 	generateCaptureKing<P>( state, p, attackFrom, action );
 	/** escape */
@@ -168,7 +168,7 @@ namespace osl
 	generateBlockingKing<P,CheapOnly>(state,p,attackFrom,action);
       }
       else{
-	Position attackFrom=attacker.position();
+	Square attackFrom=attacker.position();
 	generateCapture<P>( state, p, attackFrom, action );
 	/** escape */
 	generateEscape<P,Type>( state,p,action);
@@ -196,7 +196,7 @@ namespace osl
     void Escape<Action>::
     generateMovesBy(const NumEffectState& state,Piece p,Action& action)
     {
-      Position target=p.position();
+      Square target=p.position();
       Piece attacker;
 #ifndef NDEBUG
       const bool is_attacked=
@@ -236,7 +236,7 @@ namespace osl
     generate(const NumEffectState& state,Piece piece,Action& action)
     {
       assert(piece.owner() == P);
-      Position target=piece.position();
+      Square target=piece.position();
       Piece attacker;
       state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attacker);
       generateMoves<P,CheapOnly>(state,piece,attacker,action);

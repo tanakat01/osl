@@ -37,13 +37,13 @@ namespace osl
       protected:
 	~PiecePairWithStand() {}
       public:
-	static int diffAfterDropMove(const SimpleState& state,Position to,PtypeO ptypeo)
+	static int diffAfterDropMove(const SimpleState& state,Square to,PtypeO ptypeo)
 	{
 	  const int bonus = standBonus(ptypeo);
 	  return base_t::diffAfterDropMove(state,to,ptypeo) - Ptype_Eval_Table.value(ptypeo) - bonus;
 	}
 	static int diffAfterCaptureMove(const SimpleState& state,
-					Position from, Position to, 
+					Square from, Square to, 
 					PtypeO victim,int promote_mask)
 	{
 	  const PtypeO captured = osl::captured(victim);

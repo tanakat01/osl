@@ -16,13 +16,13 @@ namespace osl
        */
       template <Player P>
       static bool effectiveOnlyIfPawnCheckmate(Ptype ptype, 
-					       Position from, Position to)
+					       Square from, Square to)
       {
 	return ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
 	  && (from.canPromote<P>() || to.canPromote<P>());
       }
       static bool effectiveOnlyIfPawnCheckmate(Player a, Ptype ptype, 
-					       Position from, Position to)
+					       Square from, Square to)
       {
 	return ((ptype == PAWN) || (ptype == ROOK) || (ptype == BISHOP))
 	  && (from.canPromote(a) || to.canPromote(a));

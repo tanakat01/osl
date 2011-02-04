@@ -4,7 +4,7 @@
 
 #ifndef MINIMAL
 osl::PieceMask osl::effect_util::
-Pin::makeNaive(const SimpleState& state, Position target, 
+Pin::makeNaive(const SimpleState& state, Square target, 
 	       Player defense)
 {
   assert(target.isOnBoard());
@@ -21,7 +21,7 @@ Pin::makeNaive(const SimpleState& state, Position target,
 }
 
 osl::PieceMask osl::effect_util::
-Pin::makeByPiece(const NumEffectState& state, Position target, 
+Pin::makeByPiece(const NumEffectState& state, Square target, 
 		 Player defense)
 {
   assert(target.isOnBoard());
@@ -36,7 +36,7 @@ Pin::makeByPiece(const NumEffectState& state, Position target,
 }
 
 osl::PieceMask osl::effect_util::
-Pin::makeByPieceKing(const NumEffectState& state, Position target, 
+Pin::makeByPieceKing(const NumEffectState& state, Square target, 
 		     Player defense)
 {
   assert(target.isOnBoard());

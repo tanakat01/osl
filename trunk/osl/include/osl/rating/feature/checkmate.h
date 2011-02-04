@@ -32,8 +32,8 @@ namespace osl
       struct Helper;
 
       static bool isCandidate(const NumEffectState& state, Move move);
-      static bool knight2Step(const NumEffectState& state, Move move, Position king);
-      static bool captureForKnightCheck(const NumEffectState& state, Move move, Position king);
+      static bool knight2Step(const NumEffectState& state, Move move, Square king);
+      static bool captureForKnightCheck(const NumEffectState& state, Move move, Square king);
     };
 
   }

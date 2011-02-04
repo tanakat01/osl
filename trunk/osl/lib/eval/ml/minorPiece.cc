@@ -97,8 +97,8 @@ osl::MultiInt osl::eval::ml::PawnDropBoth::eval(
   const NumEffectState &state)
 {
   osl::MultiInt result;
-  CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
-			       state.getKingPosition<WHITE>()}};
+  CArray<Square, 2> kings = {{state.getKingSquare<BLACK>(),
+			       state.getKingSquare<WHITE>()}};
   CArray<Piece, 2> king_piece = {{state.getKingPiece<BLACK>(),
 				  state.getKingPiece<WHITE>()}};
   CArray<bool, 2> has_pawn = {{state.hasPieceOnStand<PAWN>(BLACK),
@@ -311,8 +311,8 @@ osl::MultiInt osl::eval::ml::
 SilverFeatures::eval(const NumEffectState &state)
 {
   MultiInt result;
-  CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
-				state.getKingPosition<WHITE>()}};
+  CArray<Square, 2> kings = {{state.getKingSquare<BLACK>(),
+				state.getKingSquare<WHITE>()}};
   for (int i = PtypeTraits<SILVER>::indexMin;
        i < PtypeTraits<SILVER>::indexLimit; ++i)
   {
@@ -339,12 +339,12 @@ SilverFeatures::canRetreat(const osl::state::NumEffectState &state,
   if ((P == BLACK && silver.position().y() != 9) ||
       (P == WHITE && silver.position().y() != 1))
   {
-    Position dl = silver.position()+DirectionPlayerTraits<DL,P>::offset();
+    Square dl = silver.position()+DirectionPlayerTraits<DL,P>::offset();
     Piece pdl = state.getPieceAt(dl);
     if (!pdl.canMoveOn<P>() ||
 	state.hasEffectBy(alt(P), dl))
     {
-    Position dr = silver.position()+DirectionPlayerTraits<DR,P>::offset();
+    Square dr = silver.position()+DirectionPlayerTraits<DR,P>::offset();
       Piece pdr = state.getPieceAt(dr);
       if (!pdr.canMoveOn<P>() ||
 	  state.hasEffectBy(alt(P), dr))
@@ -396,8 +396,8 @@ osl::MultiInt osl::eval::ml::
 GoldFeatures::eval(const NumEffectState &state)
 {
   MultiInt result;
-  CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
-				state.getKingPosition<WHITE>()}};
+  CArray<Square, 2> kings = {{state.getKingSquare<BLACK>(),
+				state.getKingSquare<WHITE>()}};
   for (int i = PtypeTraits<GOLD>::indexMin;
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
@@ -428,7 +428,7 @@ GoldFeatures::canRetreat(const osl::state::NumEffectState &state,
   if ((P == BLACK && gold.position().y() != 9) ||
       (P == WHITE && gold.position().y() != 1))
   {
-    Position d = gold.position()+DirectionPlayerTraits<D,P>::offset();
+    Square d = gold.position()+DirectionPlayerTraits<D,P>::offset();
     if ((state.getPieceAt(d).isOnBoardByOwner(P) ||
 	 state.hasEffectBy(alt(P), d)))
     {
@@ -457,13 +457,13 @@ KnightAdvance::cantAdvance(const osl::state::NumEffectState &state,
 				  const osl::Piece knight)
 {
   // knight が敵陣一段目にいないと仮定
-  // もしいる場合はPosition(1,1)のUURが駒台に衝突
+  // もしいる場合はSquare(1,1)のUURが駒台に衝突
   assert(P==knight.owner());
-  Position uul = knight.position()+DirectionPlayerTraits<UUL,P>::offset();
+  Square uul = knight.position()+DirectionPlayerTraits<UUL,P>::offset();
   const Piece puul = state.getPieceAt(uul);
   if (!puul.canMoveOn<P>())
   {
-    Position uur = knight.position()+DirectionPlayerTraits<UUR,P>::offset();
+    Square uur = knight.position()+DirectionPlayerTraits<UUR,P>::offset();
     const Piece puur = state.getPieceAt(uur);
     if (!puur.canMoveOn<P>())
       return true;
@@ -653,12 +653,12 @@ KnightCheck::eval(const NumEffectState &state)
   MultiInt result;
   if (canCheck<BLACK>(state))
   {
-    const int index_y = indexY<BLACK>(state.getKingPosition<BLACK>().y());
+    const int index_y = indexY<BLACK>(state.getKingSquare<BLACK>().y());
     result += value(index_y);
   }
   if (canCheck<WHITE>(state))
   {
-    const int index_y = indexY<WHITE>(state.getKingPosition<WHITE>().y());
+    const int index_y = indexY<WHITE>(state.getKingSquare<WHITE>().y());
     result -= value(index_y);
   }
   return result;
@@ -697,9 +697,9 @@ PawnPtypeOPtypeO::eval(const NumEffectState &state)
     Piece pawn = state.getPieceOf(i);
     if (pawn.isOnBoard() && !pawn.isPromoted())
     {
-      const Position up = Board_Table.nextPosition(pawn.owner(),
+      const Square up = Board_Table.nextSquare(pawn.owner(),
 						   pawn.position(), U);
-      const Position up_up = Board_Table.nextPosition(pawn.owner(),
+      const Square up_up = Board_Table.nextSquare(pawn.owner(),
 						      up, U);
       PtypeO up_p =
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
@@ -733,7 +733,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
   {
     if (moved.oldPtype() == PAWN)
     {
-      const Position up_up = moved.to() + DirectionPlayerTraits<U,P>::offset();
+      const Square up_up = moved.to() + DirectionPlayerTraits<U,P>::offset();
       const PtypeO up_up_p =
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() : PTYPEO_EDGE);
       const int i = index(P, moved.capturePtypeOSafe(), up_up_p);
@@ -749,7 +749,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       if (pawns[BLACK][moved.from().x() - 1] ==
 	  moved.from().y() + 1)
       {
-	const Position up_up = moved.from() + DirectionPlayerTraits<U,BLACK>::offset();
+	const Square up_up = moved.from() + DirectionPlayerTraits<U,BLACK>::offset();
 	const PtypeO up_up_p =
 	  (up_up.isOnBoard() ? (up_up == moved.to() ? moved.capturePtypeOSafe() :
 				state.getPieceAt(up_up).ptypeO()) :
@@ -769,7 +769,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       if (pawns[BLACK][moved.from().x() - 1] ==
 	  moved.from().y() + 2)
       {
-	const Position up = moved.from() + DirectionPlayerTraits<D,BLACK>::offset();
+	const Square up = moved.from() + DirectionPlayerTraits<D,BLACK>::offset();
 	const PtypeO up_p =
 	  (up.isOnBoard() ? (up == moved.to() ? moved.capturePtypeOSafe() :
 			     state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
@@ -791,7 +791,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       if (pawns[WHITE][moved.from().x() - 1] ==
 	  moved.from().y() - 1)
       {
-	const Position up_up = moved.from() + DirectionPlayerTraits<U,WHITE>::offset(); 	
+	const Square up_up = moved.from() + DirectionPlayerTraits<U,WHITE>::offset(); 	
 	const PtypeO up_up_p =
 	  (up_up.isOnBoard() ? (up_up == moved.to() ? moved.capturePtypeOSafe() :
 				state.getPieceAt(up_up).ptypeO()) :
@@ -811,7 +811,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       if (pawns[WHITE][moved.from().x() - 1] ==
 	  moved.from().y() - 2)
       {
-	const Position up = moved.from() + DirectionPlayerTraits<D,WHITE>::offset(); 	
+	const Square up = moved.from() + DirectionPlayerTraits<D,WHITE>::offset(); 	
 	const PtypeO up_p =
 	  (up.isOnBoard() ? (up == moved.to() ? moved.capturePtypeOSafe() :
 			     state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
@@ -832,8 +832,8 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
   Ptype captured = moved.capturePtype();
   if (captured == PAWN)
   {
-    const Position up = moved.to() + DirectionPlayerTraits<D,P>::offset(); 	
-    const Position up_up = up + DirectionPlayerTraits<D,P>::offset(); 	
+    const Square up = moved.to() + DirectionPlayerTraits<D,P>::offset(); 	
+    const Square up_up = up + DirectionPlayerTraits<D,P>::offset(); 	
     const PtypeO up_p =
       (up.isOnBoard() ? (up == moved.from() ? moved.oldPtypeO() :
 			 state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
@@ -854,8 +854,8 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
   }
   if (moved.ptype() == PAWN)
   {
-    const Position up = moved.to() + DirectionPlayerTraits<U,P>::offset();
-    const Position up_up = up + DirectionPlayerTraits<U,P>::offset();
+    const Square up = moved.to() + DirectionPlayerTraits<U,P>::offset();
+    const Square up_up = up + DirectionPlayerTraits<U,P>::offset();
     const PtypeO up_p =
       (up.isOnBoard() ? (up == moved.from() ? moved.oldPtypeO() :
 			 state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
@@ -878,7 +878,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     if (pawns[BLACK][moved.to().x() - 1] ==
 	moved.to().y() + 1)
     {
-      const Position up_up = moved.to() + DirectionPlayerTraits<U,BLACK>::offset();
+      const Square up_up = moved.to() + DirectionPlayerTraits<U,BLACK>::offset();
       const PtypeO up_up_p =
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() :
 	 PTYPEO_EDGE);
@@ -897,7 +897,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     if (pawns[BLACK][moved.to().x() - 1] ==
 	moved.to().y() + 2)
     {
-      const Position up = moved.to() + DirectionPlayerTraits<D,BLACK>::offset();
+      const Square up = moved.to() + DirectionPlayerTraits<D,BLACK>::offset();
       const PtypeO up_p =
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
       const int i = index(BLACK, up_p, moved.ptypeO());
@@ -917,7 +917,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     if (pawns[WHITE][moved.to().x() - 1] ==
 	moved.to().y() - 1)
     {
-      const Position up_up = moved.to() + DirectionPlayerTraits<U,WHITE>::offset();
+      const Square up_up = moved.to() + DirectionPlayerTraits<U,WHITE>::offset();
       const PtypeO up_up_p =
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() :
 	 PTYPEO_EDGE);
@@ -936,7 +936,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     if (pawns[WHITE][moved.to().x() - 1] ==
 	moved.to().y() - 2)
     {
-      const Position up = moved.to() + DirectionPlayerTraits<D,WHITE>::offset();
+      const Square up = moved.to() + DirectionPlayerTraits<D,WHITE>::offset();
       const PtypeO up_p =
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
       const int i = index(WHITE, up_p, moved.ptypeO());
@@ -996,8 +996,8 @@ PromotedMinorPieces::evalOne(const NumEffectState &state,
 			     MultiInt &result)
 {
   PieceMask attack = promoted & state.getOnBoardMask(P);
-  const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
-  const Position self_king = state.getKingPosition<P>();
+  const Square king = state.getKingSquare<PlayerTraits<P>::opponent>();
+  const Square self_king = state.getKingSquare<P>();
   int min_left = -10;
   int min_right = 10;
   while (attack.any())
@@ -1155,8 +1155,8 @@ void osl::eval::ml::
 NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
 {
   result = MultiIntPair();
-  CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
-				state.getKingPosition<WHITE>()}};
+  CArray<Square, 2> kings = {{state.getKingSquare<BLACK>(),
+				state.getKingSquare<WHITE>()}};
   PieceMask black_attacked = state.effectedMask(WHITE) & state.getOnBoardMask(BLACK);
   black_attacked.reset(KingTraits<BLACK>::index);
   mask_t black_ppawn = state.promotedPieces().getMask<PAWN>() & black_attacked.selectBit<PAWN>();
@@ -1266,8 +1266,8 @@ NonPawnAttacked::evalWithUpdateBang(
   new_mask[1].orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
   new_mask[0].clearBit<KING>();
   new_mask[1].clearBit<KING>();
-  CArray<Position, 2> kings = {{ state.getKingPosition<BLACK>(),
-				 state.getKingPosition<WHITE>() }};
+  CArray<Square, 2> kings = {{ state.getKingSquare<BLACK>(),
+				 state.getKingSquare<WHITE>() }};
   const Piece p = state.getPieceAt(moved.to());
   assert(p.owner()==P);
   if (!moved.isDrop())
@@ -1392,7 +1392,7 @@ KnightHead::eval(const NumEffectState &state)
     const Piece knight = state.getPieceOf(i);
     if (knight.isOnBoard() && !knight.isPromoted())
     {
-      const Position up = Board_Table.nextPosition(knight.owner(),
+      const Square up = Board_Table.nextSquare(knight.owner(),
 						   knight.position(), U);
       const Piece up_piece = state.getPieceAt(up);
       if ((up_piece.isEmpty() && state.hasPieceOnStand<PAWN>(knight.owner()) &&
@@ -1846,10 +1846,10 @@ void
   MultiInt &out)
 {
   out.clear();
-  CArray<int, 2> kings_x = {{ state.getKingPosition<BLACK>().x(),
-			      state.getKingPosition<WHITE>().x() }};
-  CArray<int, 2> kings_y = {{ state.getKingPosition<BLACK>().y(),
-			      10 - state.getKingPosition<WHITE>().y() }};
+  CArray<int, 2> kings_x = {{ state.getKingSquare<BLACK>().x(),
+			      state.getKingSquare<WHITE>().x() }};
+  CArray<int, 2> kings_y = {{ state.getKingSquare<BLACK>().y(),
+			      10 - state.getKingSquare<WHITE>().y() }};
   if (kings_x[0] > 5)
     kings_x[0] = 10 - kings_x[0];
   if (kings_x[1] > 5)
@@ -1894,10 +1894,10 @@ void osl::eval::ml::PtypeCount::evalWithUpdateBang(
 {
   assert(last_move.player()==P);
   const Player altP=PlayerTraits<P>::opponent;
-  CArray<int, 2> kings_x = {{ state.getKingPosition<BLACK>().x(),
-			      state.getKingPosition<WHITE>().x() }};
-  CArray<int, 2> kings_y = {{ state.getKingPosition<BLACK>().y(),
-			      10 - state.getKingPosition<WHITE>().y() }};
+  CArray<int, 2> kings_x = {{ state.getKingSquare<BLACK>().x(),
+			      state.getKingSquare<WHITE>().x() }};
+  CArray<int, 2> kings_y = {{ state.getKingSquare<BLACK>().y(),
+			      10 - state.getKingSquare<WHITE>().y() }};
   if (kings_x[0] > 5)
     kings_x[0] = 10 - kings_x[0];
   if (kings_x[1] > 5)
@@ -1986,9 +1986,9 @@ LanceEffectPieceKingRelative::eval(const NumEffectState &state)
     const Piece lance = state.getPieceOf(i);
     if (lance.isOnBoard() && !lance.isPromoted())
     {
-      const Position self_king = state.getKingPosition(lance.owner());
-      const Position opp_king = state.getKingPosition(alt(lance.owner()));
-      Position p = state.getMobility(lance.owner() == BLACK ? U : D,
+      const Square self_king = state.getKingSquare(lance.owner());
+      const Square opp_king = state.getKingSquare(alt(lance.owner()));
+      Square p = state.getMobility(lance.owner() == BLACK ? U : D,
 				     lance.number());
       if (!p.isOnBoard())
       {
@@ -2087,7 +2087,7 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
     const int new_pawn_y = pawns[P][moved.to().x() - 1];
     for (int y = 1; y <= 9; ++y)
     {
-      const Piece p = state.getPieceAt(Position(x, y));
+      const Piece p = state.getPieceAt(Square(x, y));
       if (y == moved.to().y())
       {
 	if (p.ptype() == PPAWN)
@@ -2160,7 +2160,7 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
       const int x = moved.to().x();
       for (int y = 1; y <= 9; ++y)
       {
-	const Piece p = state.getPieceAt(Position(x, y));
+	const Piece p = state.getPieceAt(Square(x, y));
 	if (!p.isEmpty() && p.owner() == alt(P))
 	{
 	  const int idx_old = index(alt(P), p.ptype(), y,
@@ -2230,7 +2230,7 @@ GoldAndSilverNearKing::evalOne(const NumEffectState &state,
 {
   MultiInt result;
   int total = 0;
-  const Position king = state.getKingPosition<P>();
+  const Square king = state.getKingSquare<P>();
   for (size_t i = 0; i < gs_count.size2(); ++i)
   {
     total += gs_count[P][i];
@@ -2301,9 +2301,9 @@ inline
 std::pair<int,int> osl::eval::ml::
 SilverFork::matchRook(const NumEffectState& state, Piece rook,
 		      const CArray<bool,2>& has_silver,
-		      Position& silver_drop)
+		      Square& silver_drop)
 {
-  const Position sq = rook.position();
+  const Square sq = rook.position();
   if (rook.isPromoted() || sq.isPieceStand())
     return std::make_pair(0,0);
   const Player owner = rook.owner();
@@ -2313,7 +2313,7 @@ SilverFork::matchRook(const NumEffectState& state, Piece rook,
       Board_Table.getOffset(owner, UL), Board_Table.getOffset(owner, UR)
     }};
   for (size_t i=0; i<offset.size(); ++i) {
-    const Position next = sq+offset[i], next2 = next+offset[i];
+    const Square next = sq+offset[i], next2 = next+offset[i];
     if (! state.getPieceAt(next).isEmpty() || state.hasEffectBy(owner, next))
       continue;
     const Piece p = state.getPieceAt(next2);
@@ -2330,9 +2330,9 @@ SilverFork::matchRook(const NumEffectState& state, Piece rook,
 inline
 std::pair<int,int> osl::eval::ml::
 SilverFork::matchGold(const NumEffectState& state, Piece gold,
-		      const CArray<bool,2>& has_silver, Position& silver_drop)
+		      const CArray<bool,2>& has_silver, Square& silver_drop)
 {
-  const Position sq = gold.position();
+  const Square sq = gold.position();
   if (sq.isPieceStand())
     return std::make_pair(0,0);
   const Player owner = gold.owner();
@@ -2343,11 +2343,11 @@ SilverFork::matchGold(const NumEffectState& state, Piece gold,
     }};
   const bool guarded = state.hasEffectBy(owner, sq);
   for (size_t i=0; i<offset.size(); ++i) {
-    const Position next = sq+offset[i], next2 = next+offset[i];
+    const Square next = sq+offset[i], next2 = next+offset[i];
     const Piece np = state.getPieceAt(next);
     if (np.isEdge())
       continue;
-    const Position next_down = next + Board_Table.getOffset(owner, D);
+    const Square next_down = next + Board_Table.getOffset(owner, D);
     if (! state.getPieceAt(next_down).isEmpty() || state.hasEffectBy(owner, next_down))
       continue;
     const Piece p = state.getPieceAt(next2);
@@ -2365,9 +2365,9 @@ SilverFork::matchGold(const NumEffectState& state, Piece gold,
 }
 
 osl::MultiIntPair osl::eval::ml::
-SilverFork::eval(const NumEffectState& state, CArray<std::pair<Position,int>,2>& silver_drop)
+SilverFork::eval(const NumEffectState& state, CArray<std::pair<Square,int>,2>& silver_drop)
 {
-  silver_drop.fill(std::make_pair(Position(),0));
+  silver_drop.fill(std::make_pair(Square(),0));
   MultiIntPair result;		// by turn
   const CArray<bool,2> has_silver = {{ 
       state.hasPieceOnStand<SILVER>(BLACK), 
@@ -2375,7 +2375,7 @@ SilverFork::eval(const NumEffectState& state, CArray<std::pair<Position,int>,2>&
     }};
   if (! has_silver[BLACK] && ! has_silver[WHITE])
     return result;
-  Position drop;
+  Square drop;
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; ++i) 
   {
@@ -2456,13 +2456,13 @@ void osl::eval::ml::BishopRookFork::setUp(const Weights &weights)
     }
 }
 inline
-const osl::Position osl::eval::ml::BishopRookFork::
+const osl::Square osl::eval::ml::BishopRookFork::
 findDropInLine(const NumEffectState& state, Player defense, 
-	       const Position a, const Position b, Piece king)
+	       const Square a, const Square b, Piece king)
 {
   Offset offset = Board_Table.getShortOffset(Offset32(b,a));
-  Position drop_position;
-  Position sq=a+offset;
+  Square drop_position;
+  Square sq=a+offset;
   for (Piece p=state.getPieceAt(sq); p.isEmpty(); sq+=offset, p=state.getPieceAt(sq))
   {
     if (! drop_position.isPieceStand())
@@ -2472,13 +2472,13 @@ findDropInLine(const NumEffectState& state, Player defense,
 	    && ! state.hasEffectNotBy(defense, king, sq)))
       drop_position = sq;
   }
-  return (sq == b) ? drop_position : Position();
+  return (sq == b) ? drop_position : Square();
 }
 inline
 bool osl::eval::ml::BishopRookFork::
 testCenter(const NumEffectState& state, Player defense, 
-	   const Position a, const Position b, Piece king,
-	   Position center)
+	   const Square a, const Square b, Piece king,
+	   Square center)
 {
   const Piece p = state.getPieceAt(center);
   if (! p.isEmpty() 
@@ -2490,19 +2490,19 @@ testCenter(const NumEffectState& state, Player defense,
     && state.isEmptyBetween(center, b, true);
 }
 inline
-const osl::Position osl::eval::ml::
-BishopRookFork::isBishopForkPosition(const NumEffectState& state, Player defense, 
-				     const Position a, const Position b)
+const osl::Square osl::eval::ml::
+BishopRookFork::isBishopForkSquare(const NumEffectState& state, Player defense, 
+				     const Square a, const Square b)
 {
   const Piece king = state.getKingPiece(defense);
   const int cx = b.x() - a.x(), cy = b.y() - a.y();
   if ((cx + cy) % 2)
-    return Position();
+    return Square();
   const int p = (cx+cy)/2, q = (cx-cy)/2;
   if (p == 0 || q == 0)
     return findDropInLine(state, defense, a, b, king);
 
-  const CArray<Position,2> centers = {{
+  const CArray<Square,2> centers = {{
       b + Offset(-p,-p), b + Offset(-q,q)
     }};
   
@@ -2512,17 +2512,17 @@ BishopRookFork::isBishopForkPosition(const NumEffectState& state, Player defense
     if (testCenter(state, defense, a, b, king, centers[i]))
       return centers[i];
   }
-  return Position();
+  return Square();
 }
 
 inline
-const osl::Position osl::eval::ml::
-BishopRookFork::isRookForkPosition(const NumEffectState& state, Player defense, 
-				   const Position a, const Position b)
+const osl::Square osl::eval::ml::
+BishopRookFork::isRookForkSquare(const NumEffectState& state, Player defense, 
+				   const Square a, const Square b)
 {
   const Piece king = state.getKingPiece(defense);
-  const CArray<Position,2> centers = {{
-      Position(a.x(), b.y()), Position(b.x(), a.y())
+  const CArray<Square,2> centers = {{
+      Square(a.x(), b.y()), Square(b.x(), a.y())
     }};
   if (centers[0] == a || centers[0] == b)
     return findDropInLine(state, defense, a, b, king);
@@ -2532,14 +2532,14 @@ BishopRookFork::isRookForkPosition(const NumEffectState& state, Player defense,
     if (testCenter(state, defense, a, b, king, centers[i])) 
       return centers[i];
   }
-  return Position();
+  return Square();
 }
 
 template <osl::Player Defense>
 osl::MultiIntPair osl::eval::ml::
 BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
-			std::pair<Position,int>& bishop_drop,
-			std::pair<Position,int>& rook_drop)
+			std::pair<Square,int>& bishop_drop,
+			std::pair<Square,int>& rook_drop)
 {
   MultiIntPair result;
   for (size_t i=0; i<target.size(); ++i) 
@@ -2552,8 +2552,8 @@ BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
       assert(pj.isOnBoardByOwner(Defense));
       if (state.hasPieceOnStand<BISHOP>(alt(Defense)))
       {
-	const Position center
-	  = isBishopForkPosition(state, Defense, pi.position(), pj.position());
+	const Square center
+	  = isBishopForkSquare(state, Defense, pi.position(), pj.position());
 	if (! center.isPieceStand()) {
 	  const int index = bishopIndex(pi.ptype(), pj.ptype())*2;
 	  const MultiInt value_attack = table[index];
@@ -2575,8 +2575,8 @@ BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
       }
       if (state.hasPieceOnStand<ROOK>(alt(Defense)))
       {
-	const Position center
-	  = isRookForkPosition(state, Defense, pi.position(), pj.position());
+	const Square center
+	  = isRookForkSquare(state, Defense, pi.position(), pj.position());
 	if (! center.isPieceStand()) {
 	  const int index = rookIndex(pi.ptype(), pj.ptype())*2;
 	  const MultiInt value_attack = table[index];
@@ -2604,11 +2604,11 @@ BishopRookFork::evalOne(const NumEffectState &state, const PieceVector& target,
 
 osl::MultiIntPair osl::eval::ml::
 BishopRookFork::eval(const NumEffectState &state, 
-		     CArray<std::pair<Position,int>,2>& bishop_drop,
-		     CArray<std::pair<Position,int>,2>& rook_drop)
+		     CArray<std::pair<Square,int>,2>& bishop_drop,
+		     CArray<std::pair<Square,int>,2>& rook_drop)
 {
-  bishop_drop.fill(std::make_pair(Position(),0));
-  rook_drop.fill(std::make_pair(Position(),0));
+  bishop_drop.fill(std::make_pair(Square(),0));
+  rook_drop.fill(std::make_pair(Square(),0));
   MultiIntPair result;
   const CArray<bool,2> has_bishop = {{ 
       state.hasPieceOnStand<BISHOP>(BLACK), 
@@ -2664,7 +2664,7 @@ void osl::eval::ml::KnightFork::setUp(const Weights &weights)
 template <osl::Player Defense>
 osl::MultiIntPair osl::eval::ml::
 KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& pieces,
-		    bool has_knight, std::pair<Position,int>& knight_drop)
+		    bool has_knight, std::pair<Square,int>& knight_drop)
 {
   MultiIntPair result;
   const int z = playerToIndex(Defense);
@@ -2680,7 +2680,7 @@ KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& p
 	const Piece pj = pieces[y][j];
 	assert(pj.isOnBoardByOwner(Defense));
 	assert(pj.position().y() == y);
-	if (! isForkPosition(state, Defense, y_drop,
+	if (! isForkSquare(state, Defense, y_drop,
 			     pi.position().x(), pj.position().x()))
 	  continue;
  	int found = index(pi.ptype(), pj.ptype());
@@ -2700,7 +2700,7 @@ KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& p
 	}
 	if (has_knight && -value_attack[0] > knight_drop.second) {
 	  knight_drop.second = -value_attack[0];
-	  knight_drop.first = Position((pi.position().x()+pj.position().x())/2, y_drop);
+	  knight_drop.first = Square((pi.position().x()+pj.position().x())/2, y_drop);
 	}
       }
     }
@@ -2709,19 +2709,19 @@ KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& p
 }
 
 inline bool osl::eval::ml::
-KnightFork::isForkPosition(const NumEffectState& state, Player defense, 
+KnightFork::isForkSquare(const NumEffectState& state, Player defense, 
 			   int y, int x0, int x1)
 {
   if (abs(x0 -x1) != 2)
     return false;
-  const Position drop = Position((x0+x1)/2, y);
+  const Square drop = Square((x0+x1)/2, y);
   return state.getPieceAt(drop).isEmpty() && ! state.hasEffectBy(defense, drop);
 }
 
 osl::MultiIntPair osl::eval::ml::
-KnightFork::eval(const NumEffectState &state, CArray<std::pair<Position,int>,2>& knight_drop)
+KnightFork::eval(const NumEffectState &state, CArray<std::pair<Square,int>,2>& knight_drop)
 {
-  knight_drop.fill(std::make_pair(Position(),0));
+  knight_drop.fill(std::make_pair(Square(),0));
   MultiIntPair result;
   const CArray<bool,2> has_knight = {{ 
       state.hasPieceOnStand<KNIGHT>(BLACK), 

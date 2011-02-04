@@ -66,38 +66,38 @@ void pawnMaskStateTest::testShow(){
 
 void pawnMaskStateTest::testIsValid(){
   // 後手の手
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(6,9),Position(7,8),SILVER,PTYPE_EMPTY,false,WHITE),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(6,9),Square(7,8),SILVER,PTYPE_EMPTY,false,WHITE),false)==false);
   // 空白以外へのput
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(2,1),PAWN,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(2,1),PAWN,BLACK),false)==false);
   // 持っていない駒
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(9,9),SILVER,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(9,9),SILVER,BLACK),false)==false);
   // 二歩
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(7,1),PAWN,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(7,1),PAWN,BLACK),false)==false);
   // 二歩ではない
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,2),PAWN,BLACK),false)==true);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,2),PAWN,BLACK),false)==true);
   // 動けない場所
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(4,1),PAWN,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(4,1),PAWN,BLACK),false)==false);
   // fromにあるのがその駒か
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,2),Position(7,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,2),Square(7,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==false);
   // toにあるのが，相手の駒か空白か?
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,1),Position(9,1),PPAWN,PLANCE,false,BLACK),false)==false);
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,1),Position(7,1),PPAWN,PTYPE_EMPTY,false,BLACK),false)==true);
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(5,3),Position(4,2),PBISHOP,SILVER,false,BLACK),false)==true);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,1),Square(9,1),PPAWN,PLANCE,false,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,1),Square(7,1),PPAWN,PTYPE_EMPTY,false,BLACK),false)==true);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(5,3),Square(4,2),PBISHOP,SILVER,false,BLACK),false)==true);
 
       // その offsetの動きがptypeに関してvalidか?
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,1),Position(9,2),PPAWN,PTYPE_EMPTY,false,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,1),Square(9,2),PPAWN,PTYPE_EMPTY,false,BLACK),false)==false);
       // 離れた動きの時に間が全部空いているか?
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,3),Position(6,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==true);
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,3),Position(4,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,3),Square(6,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==true);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,3),Square(4,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==false);
       // capturePtypeが一致しているか?
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(5,3),Position(4,2),PBISHOP,PTYPE_EMPTY,false,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(5,3),Square(4,2),PBISHOP,PTYPE_EMPTY,false,BLACK),false)==false);
       // promoteしている時にpromote可能か
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,1),Position(7,1),PPAWN,PTYPE_EMPTY,true,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,1),Square(7,1),PPAWN,PTYPE_EMPTY,true,BLACK),false)==false);
       // promoteしていない時に強制promoteでないか?
 #if 0
   // 王手をかけられる
   // 現在のpawnMaskStateは判断できない
-  CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,9),Position(8,8),KING,PTYPE_EMPTY,false,BLACK),false)==false);
+  CPPUNIT_ASSERT(state.isValidMove(Move(Square(8,9),Square(8,8),KING,PTYPE_EMPTY,false,BLACK),false)==false);
 #endif
 
   const SimpleState s2(CsaString(
@@ -113,7 +113,7 @@ void pawnMaskStateTest::testIsValid(){
 "P+00FU00FU00FU00KE00KI\n"
 "P-00KE00GI00KA\n"
 "+\n").getInitialState());
-  const Move illegal = Move(Position(2,5),Position(2,4),PPAWN,PAWN,true,BLACK);
+  const Move illegal = Move(Square(2,5),Square(2,4),PPAWN,PAWN,true,BLACK);
   CPPUNIT_ASSERT(! s2.isValidMove(illegal,false));
 }
 
@@ -127,7 +127,7 @@ struct CheckOnBoard{
   CheckOnBoard(State& s) : state(s)
   {
   }
-  void operator()(Position /*to*/){
+  void operator()(Square /*to*/){
     CPPUNIT_ASSERT(state.isConsistent());
     int count=0;
     for(int num=0;num<40;num++)
@@ -136,7 +136,7 @@ struct CheckOnBoard{
   }
 };
 
-const Move b5364uma = Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK);
+const Move b5364uma = Move(Square(5,3),Square(6,4),PBISHOP,PAWN,false,BLACK);
 void pawnMaskStateTest::testDoUndoMove(){
   CheckOnBoard<SimpleState> checkOnBoard(state);
   ApplyMoveOfTurn::doUndoMove(state, b5364uma, checkOnBoard);
@@ -187,7 +187,7 @@ void pieceNumConsistentBeforeCapture(SimpleState& state)
     CPPUNIT_ASSERT(! state.isOffBoard(i));
 
     const Piece target = state.getPieceOf(i);
-    const Position pos = target.position();
+    const Square pos = target.position();
     const Piece pieceOfSameLocation = state.getPieceAt(pos);
     CPPUNIT_ASSERT_EQUAL(target, pieceOfSameLocation);
   }
@@ -212,13 +212,13 @@ void pawnMaskStateTest::testPieceConsistent()
   pieceNumConsistentBeforeCapture(s);
   ApplyMoveOfTurn::doMove
     (s,
-     Move(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
+     Move(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
   pieceNumConsistentBeforeCapture(s);
   ApplyMoveOfTurn::doMove
     (s,
-     Move(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
+     Move(Square(3,3),Square(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
   pieceNumConsistentBeforeCapture(s);
-  const Move move = Move(Position(7,6),Position(7,5),PAWN,PTYPE_EMPTY,false,BLACK);
+  const Move move = Move(Square(7,6),Square(7,5),PAWN,PTYPE_EMPTY,false,BLACK);
   ApplyMoveOfTurn::doMove(s,move);
   const Piece expected = s.getPieceAt(move.to());
   pieceNumConsistentBeforeCapture(s);
@@ -248,14 +248,14 @@ void pawnMaskStateTest::testCaptureBug()
     "+\n").getInitialState());
   ApplyMoveOfTurn::doMove
     (s,
-     Move(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
+     Move(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
   ApplyMoveOfTurn::doMove
     (s,
-     Move(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
+     Move(Square(3,3),Square(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
   CPPUNIT_ASSERT(s.isConsistent());
 
-  const Position from = Position(8,8);
-  const Position to = Position(2,2);
+  const Square from = Square(8,8);
+  const Square to = Square(2,2);
   const Move move = Move(from,to,PBISHOP,BISHOP,true,BLACK);
   CPPUNIT_ASSERT(s.isValidMove(move,true));
   ApplyMoveOfTurn::doMove(s, move);

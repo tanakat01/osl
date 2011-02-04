@@ -27,8 +27,8 @@ namespace osl
       {
 	if (move.ptype() != self)
 	  return false;
-	const Position position
-	  = Neighboring8Direct::findNearest(state, move.ptypeO(), move.to(), state.getKingPosition(alt(state.getTurn())));
+	const Square position
+	  = Neighboring8Direct::findNearest(state, move.ptypeO(), move.to(), state.getKingSquare(alt(state.getTurn())));
 	if (position.isPieceStand() || position == move.from())
 	  return false;
 	if (! move.isDrop() && state.hasEffectByPiece(state.getPieceOnBoard(move.from()), position))
@@ -58,13 +58,13 @@ namespace osl
       static int count(const NumEffectState& state) 
       {
 	const Player attack = alt(state.getTurn());
-	const Position king = state.getKingPosition(alt(attack));
+	const Square king = state.getKingSquare(alt(attack));
 	int count = 0;
 	for (int dx=-1; dx<=1; ++dx) {
 	  for (int dy=-1; dy<=1; ++dy) {
 	    if (dx == 0 && dy ==0)
 	      continue;
-	    Position p = king + Offset(dx,dy);
+	    Square p = king + Offset(dx,dy);
 	    if (! state.getPieceAt(p).isEdge()
 		&& state.hasEffectBy(attack, p))
 	      ++count;
@@ -74,7 +74,7 @@ namespace osl
 	  ++count;
 	return std::min(3, count);
       }
-      static bool blocking(const NumEffectState& state, Position king, Position to)
+      static bool blocking(const NumEffectState& state, Square king, Square to)
       {
 	const Player attacker = alt(state.getTurn());
 	Piece attack = state.effectPtype<BISHOP>(attacker, to);
@@ -93,7 +93,7 @@ namespace osl
       {
 	if (! move.isDrop())
 	  return false;
-	const Position king = state.getKingPosition(state.getTurn());
+	const Square king = state.getKingSquare(state.getTurn());
 	if (Neighboring8::isNeighboring8(king, move.to())
 	    || Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), king))
 	  return true;
@@ -105,7 +105,7 @@ namespace osl
 	  return false;
 	if (move.ptype() == KING)
 	  return true;
-	const Position king = state.getKingPosition(state.getTurn());
+	const Square king = state.getKingSquare(state.getTurn());
 	if (Neighboring8::isNeighboring8(king, move.to())
 	    || Neighboring8::isNeighboring8(king, move.from())
 	    || Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), king))

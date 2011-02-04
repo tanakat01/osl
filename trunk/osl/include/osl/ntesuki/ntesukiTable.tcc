@@ -24,7 +24,7 @@ public:
   {
   }
 	
-  void operator()(Position last_to)
+  void operator()(Square last_to)
   {
     (*searcher).template forEachRecordFrom<F>(func, state, child);
   }

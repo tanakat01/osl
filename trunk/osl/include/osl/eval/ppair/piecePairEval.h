@@ -80,7 +80,7 @@ namespace osl
 			       unsigned int old_index, unsigned int old_index2, 
 			       unsigned int new_index);
 	static int diffAfterSimpleMove(const SimpleState& state,
-				       Position from, Position to, 
+				       Square from, Square to, 
 				       int promote_mask)
 	{
 	  const Piece old_piece=state.getPieceAt(from);
@@ -89,13 +89,13 @@ namespace osl
 	  const unsigned int new_index = PiecePairIndex::indexOf(to, newPtypeO);
 	  return adjustPairs(state, old_index, new_index);
 	}
-	static int diffAfterDropMove(const SimpleState& state,Position to,PtypeO ptypeo)
+	static int diffAfterDropMove(const SimpleState& state,Square to,PtypeO ptypeo)
 	{
 	  const unsigned int new_index = PiecePairIndex::indexOf(to, ptypeo);
 	  return adjustPairs(state, new_index);
 	}
 	static int diffAfterCaptureMove(const SimpleState& state,
-					Position from, Position to, 
+					Square from, Square to, 
 					PtypeO victim,int promote_mask)
 	{
 	  const Piece old_piece=state.getPieceAt(from);
@@ -172,8 +172,8 @@ namespace osl
 	static int diffWithMove(const SimpleState& state, Move move)
 	{
 	  // TRICK: Eval::diffXXX とすることでsubclassによるoverrideを可能にする
-	  const Position from=move.from();
-	  const Position to=move.to();
+	  const Square from=move.from();
+	  const Square to=move.to();
 	  if (from.isPieceStand())
 	    return Eval::diffAfterDropMove(state, to, move.ptypeO());
 

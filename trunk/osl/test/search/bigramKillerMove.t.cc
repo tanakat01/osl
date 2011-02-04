@@ -21,8 +21,8 @@ CPPUNIT_TEST_SUITE_REGISTRATION(BigramKillerMoveTest);
 void BigramKillerMoveTest::testAdust()
 {
   BigramKillerMove bigrams;
-  const Move m68b(Position(2,8),Position(6,8),ROOK,PTYPE_EMPTY,false,BLACK);
-  const Move m26w(Position(2,3),Position(2,6),ROOK,GOLD,false,WHITE);
+  const Move m68b(Square(2,8),Square(6,8),ROOK,PTYPE_EMPTY,false,BLACK);
+  const Move m26w(Square(2,3),Square(2,6),ROOK,GOLD,false,WHITE);
   // 先手の飛車が動いたら，後手が26の金を取る
   bigrams.setMove(m68b, m26w);
   CPPUNIT_ASSERT_EQUAL(m26w, bigrams[m68b][0]);
@@ -61,7 +61,7 @@ void BigramKillerMoveTest::testAdust()
 			 "-\n").getInitialState());
   bigrams.getMove(state2, m68b, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
-  const Move m26w_from24(Position(2,4),Position(2,6),ROOK,GOLD,false,WHITE);
+  const Move m26w_from24(Square(2,4),Square(2,6),ROOK,GOLD,false,WHITE);
   CPPUNIT_ASSERT_EQUAL(m26w_from24, *moves.begin());
 
   moves.clear();

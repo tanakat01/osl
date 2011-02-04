@@ -45,7 +45,7 @@ namespace osl
     public:
       static const bool hasPawnMask=true;
     protected:
-      CArray<Piece,Position::SIZE> board
+      CArray<Piece,Square::SIZE> board
 #ifdef __GNUC__
       __attribute__((aligned(16)))
 #endif
@@ -104,18 +104,18 @@ namespace osl
 	  return getKingPiece<WHITE>();
       }
       template<Player P>
-      Position getKingPosition() const{
+      Square getKingSquare() const{
 	return getKingPiece<P>().position();
       }
-      Position getKingPosition(Player player) const{
+      Square getKingSquare(Player player) const{
 	assert(isValid(player));
 	if (player==BLACK)
-	  return getKingPosition<BLACK>();
+	  return getKingSquare<BLACK>();
 	else
-	  return getKingPosition<WHITE>();
+	  return getKingSquare<WHITE>();
       }
 
-      void setBoard(Position pos,Piece piece)
+      void setBoard(Square pos,Piece piece)
       {
 	board[pos.index()]=piece;
       }
@@ -134,11 +134,11 @@ namespace osl
       }
       // protected:
       /** (internal) */
-      void clearPawn(Player pl,Position pos){
+      void clearPawn(Player pl,Square pos){
 	pawnMask[pl].clear(pos);
       }
       /** (internal) */
-      void setPawn(Player pl,Position pos){
+      void setPawn(Player pl,Square pos){
 	pawnMask[pl].set(pos);
       }
     public:      
@@ -150,16 +150,16 @@ namespace osl
       template<Player P>
       bool isPawnMaskSet(int x)const {return isPawnMaskSet(P,x); }
 
-      void setPiece(Player player,Position pos,Ptype ptype);
+      void setPiece(Player player,Square pos,Ptype ptype);
       void setPieceAll(Player player);
 
       /**
-       * @param pos は isOnboardを満たす Position の12近傍(8近傍+桂馬の利き)
+       * @param pos は isOnboardを満たす Square の12近傍(8近傍+桂馬の利き)
        * ! isOnBoard(pos) の場合は PIECE_EDGE を返す
        */
-      const Piece getPieceAt(Position pos) const { return board[pos.index()];}
-      const Piece* getPiecePtr(Position pos) const { return &board[pos.index()];}
-      const Piece getPieceOnBoard(Position pos) const
+      const Piece getPieceAt(Square pos) const { return board[pos.index()];}
+      const Piece* getPiecePtr(Square pos) const { return &board[pos.index()];}
+      const Piece getPieceOnBoard(Square pos) const
       {
 	assert(pos.isOnBoard());
 	return getPieceAt(pos);
@@ -197,7 +197,7 @@ namespace osl
        * diff方向にあるPiece を求める. 
        * @return 盤外ならPTYPE_EDGE
        */
-      Piece nextPiece(Position cur, Offset diff) const
+      Piece nextPiece(Square cur, Offset diff) const
       {
 	assert(! diff.zero());
 	cur += diff;
@@ -258,12 +258,12 @@ namespace osl
        * で，間が全部空白かをチェック
        * @param pieceExistsAtTo - toに必ず駒がある (toが空白でも動く)
        */
-      bool isEmptyBetween(Position from, Position to,Offset offset,bool pieceExistsAtTo=false) const
+      bool isEmptyBetween(Square from, Square to,Offset offset,bool pieceExistsAtTo=false) const
       {
 	assert(from.isOnBoard());
 	assert(! offset.zero());
 	assert(offset==Board_Table.getShortOffset(Offset32(to,from)));
-	Position pos=from+offset;
+	Square pos=from+offset;
 	for (; getPieceAt(pos).isEmpty(); pos+=offset) {
 	  if (!pieceExistsAtTo && pos==to) 
 	    return true;
@@ -277,7 +277,7 @@ namespace osl
        * fromとtoがクイーンで利きがある位置関係にあるという前提
        * で，間が全部空白かをチェック
        */
-      bool isEmptyBetween(Position from, Position to,bool noSpaceAtTo=false) const{
+      bool isEmptyBetween(Square from, Square to,bool noSpaceAtTo=false) const{
 	assert(from.isOnBoard());
 	Offset offset=Board_Table.getShortOffset(Offset32(to,from));
 	assert(! offset.zero());
@@ -286,9 +286,9 @@ namespace osl
 
       /** dump: 自分を cerr に表示する。abort 前などにデバッグに使う */
       bool dump() const;
-      void doSimpleMove(Position from, Position to, int promoteMask);
-      void doDropMove(Position to,Ptype ptype);
-      void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
+      void doSimpleMove(Square from, Square to, int promoteMask);
+      void doDropMove(Square to,Ptype ptype);
+      void doCaptureMove(Square from, Square to, Piece target,int promoteMask);
       /**
        * from で表現されたPieceをnew_ownerの持駒にした局面を作る.
        */
@@ -310,7 +310,7 @@ namespace osl
     struct ApplyDoUndoSimpleMove<P,state::SimpleState>
     {
       static void prologue(state::SimpleState& s, 
-			   Position from, Position to, int promoteMask,
+			   Square from, Square to, int promoteMask,
 			   Piece& oldPiece, int& num)
       {
 	oldPiece=s.getPieceAt(from);
@@ -321,7 +321,7 @@ namespace osl
 	s.setBoard(to,newPiece);
 	s.setBoard(from,Piece::EMPTY());
       }
-      static void epilogue(state::SimpleState& s, Position from, Position to,
+      static void epilogue(state::SimpleState& s, Square from, Square to,
 			   Piece oldPiece, int num)
       {
 	// 自分自身の効きを外す
@@ -331,14 +331,14 @@ namespace osl
       }
       template <typename F>
       static void doUndoSimpleMove(state::SimpleState& s, 
-				   Position from, Position to, int promoteMask,F& func);
+				   Square from, Square to, int promoteMask,F& func);
     };
   
     template<Player P>
     template <typename F>
     void ApplyDoUndoSimpleMove<P,state::SimpleState>::
     doUndoSimpleMove(state::SimpleState& s, 
-		     Position from, Position to, int promoteMask,F& func)
+		     Square from, Square to, int promoteMask,F& func)
     {
       Piece oldPiece;
       int num;
@@ -368,7 +368,7 @@ namespace osl
        * OSL_WORDSIZE == 64の時は，numIndex, numLowよりも
        * standMaskの方を保存した方が良い
        */
-      static void prologue(state::SimpleState& s, Ptype ptype, Position to,
+      static void prologue(state::SimpleState& s, Ptype ptype, Square to,
 			   Piece& oldPiece, int& num, int& numIndex, int& numLow)
       {
 #if OSL_WORDSIZE == 64
@@ -387,7 +387,7 @@ namespace osl
 #endif
 	oldPiece=s.getPieceOf(num);
 	Piece p=oldPiece;
-	p += to-Position::STAND();
+	p += to-Square::STAND();
 
 	s.setPieceOf(num,p);
 	s.setBoard(to,p);
@@ -395,7 +395,7 @@ namespace osl
 	s.stand_count[P][ptype-PTYPE_BASIC_MIN]--;
       }
 
-      static void epilogue(state::SimpleState& s, Ptype ptype, Position to,
+      static void epilogue(state::SimpleState& s, Ptype ptype, Square to,
 			   Piece oldPiece, int num,
 			   int numIndex, int numLow)
       {
@@ -406,7 +406,7 @@ namespace osl
       }
       template <typename F>
       static void doUndoDropMove(state::SimpleState& s, 
-				 Position to, Ptype ptype,F& func);
+				 Square to, Ptype ptype,F& func);
     };
   
   
@@ -414,7 +414,7 @@ namespace osl
     template <typename F>
     void ApplyDoUndoDropMove<P,state::SimpleState>::
     doUndoDropMove(state::SimpleState& s, 
-		   Position to, Ptype ptype,F& func)
+		   Square to, Ptype ptype,F& func)
     {
       Piece oldPiece;
       int num, numIndex, numLow;
@@ -443,11 +443,11 @@ namespace osl
       typedef state::SimpleState state_t;
       template <typename F>
       static void doUndoCaptureMove(state_t& s,
-				    Position from,Position to, Piece p1, int promoteMask,F& func);
+				    Square from,Square to, Piece p1, int promoteMask,F& func);
 
       static
       void prologue(state::SimpleState& s, 
-		    Position from, Position to, Piece target, int promoteMask,
+		    Square from, Square to, Piece target, int promoteMask,
 		    Ptype& capturePtype, Piece& oldPiece, int& num0, 
 		    int& num1, int& num1Index, mask_t& num1Mask)
       {
@@ -469,7 +469,7 @@ namespace osl
       }
 
       static 
-      void epilogue(state::SimpleState& s, Position from, Position to, Piece target, 
+      void epilogue(state::SimpleState& s, Square from, Square to, Piece target, 
 		    Ptype capturePtype, Piece oldPiece, int num0, 
 		    int num1, int num1Index, mask_t num1Mask)
       {
@@ -487,7 +487,7 @@ namespace osl
     template <typename F>
     void ApplyDoUndoCaptureMove<P,state::SimpleState>::
     doUndoCaptureMove(state_t& s,
-		      Position from,Position to, Piece target, int promoteMask,F& func)
+		      Square from,Square to, Piece target, int promoteMask,F& func)
     {
       Piece oldPiece;
       int num0, num1;

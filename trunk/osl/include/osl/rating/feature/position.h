@@ -52,7 +52,7 @@ namespace osl
       // [0,8]
       static int makeX(bool attack, const NumEffectState& state, Move move) 
       {
-	const Position king = state.getKingPosition(attack ? alt(move.player()) : move.player());
+	const Square king = state.getKingSquare(attack ? alt(move.player()) : move.player());
 	return abs(move.to().x() - king.x());
       }
       // [0,9]
@@ -60,7 +60,7 @@ namespace osl
       {
 	if (move.isDrop())
 	  return 9;
-	const Position king = state.getKingPosition(attack ? alt(move.player()) : move.player());
+	const Square king = state.getKingSquare(attack ? alt(move.player()) : move.player());
 	return abs(move.from().x() - king.x());
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
@@ -89,7 +89,7 @@ namespace osl
       // [-8,8]
       static int makeY(bool attack, const NumEffectState& state, Move move)
       {
-	const Position king = state.getKingPosition(attack ? alt(move.player()) : move.player());
+	const Square king = state.getKingSquare(attack ? alt(move.player()) : move.player());
 	int diff = move.to().y() - king.y();
 	if (move.player() == WHITE)
 	  diff = -diff;
@@ -100,7 +100,7 @@ namespace osl
       {
 	if (move.isDrop())
 	  return 9;
-	const Position king = state.getKingPosition(attack ? alt(move.player()) : move.player());
+	const Square king = state.getKingSquare(attack ? alt(move.player()) : move.player());
 	int diff = move.from().y() - king.y();
 	if (move.player() == WHITE)
 	  diff = -diff;
@@ -121,12 +121,12 @@ namespace osl
       }
     };
 
-    class PositionX : public Feature, DropPtype
+    class SquareX : public Feature, DropPtype
     {
       int x;
       static const std::string name(int x);
     public:
-      PositionX(int ix, Ptype ptype, bool drop) 
+      SquareX(int ix, Ptype ptype, bool drop) 
 	: Feature(name(ix)+DropPtype::name(ptype, drop)), DropPtype(ptype, drop), x(ix) {}
       static int makeX(Move move)
       {
@@ -143,12 +143,12 @@ namespace osl
       }
     };
 
-    class PositionY : public Feature, DropPtype
+    class SquareY : public Feature, DropPtype
     {
       int y;
       static const std::string name(int y);
     public:
-      PositionY(int iy, Ptype ptype, bool drop) 
+      SquareY(int iy, Ptype ptype, bool drop) 
 	: Feature(name(iy)+DropPtype::name(ptype, drop)), DropPtype(ptype, drop), y(iy) {}
       static int makeY(Move move) 
       {

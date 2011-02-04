@@ -17,7 +17,7 @@ namespace osl
      * 両方を求める
      */
     template<Player P,bool All,bool Safe>
-    inline void countMobilityBoth(const NumEffectState& state,Position pos,Offset o,int& countAll,int& countSafe){
+    inline void countMobilityBoth(const NumEffectState& state,Square pos,Offset o,int& countAll,int& countSafe){
       assert(pos.isOnBoard());
       assert(!o.zero());
       Piece p;
@@ -32,7 +32,7 @@ namespace osl
 	  countSafe++;
       }
     }
-    inline void countMobilityBoth(Player P,const NumEffectState& state,Position pos,Offset o,int& countAll,int& countSafe){
+    inline void countMobilityBoth(Player P,const NumEffectState& state,Square pos,Offset o,int& countAll,int& countSafe){
       if(P==BLACK)
 	countMobilityBoth<BLACK,true,true>(state,pos,o,countAll,countSafe);
       else
@@ -41,7 +41,7 @@ namespace osl
     /**
      * 利きに関係なく動けるマスの数
      */
-    inline int countMobilityAll(Player pl,const NumEffectState& state,Position pos,Offset o)
+    inline int countMobilityAll(Player pl,const NumEffectState& state,Square pos,Offset o)
     {
       int ret=0,dummy=0;
       if(pl==BLACK) 
@@ -53,7 +53,7 @@ namespace osl
     /**
      * 相手の利きがない動けるマスを求める
      */
-    inline int countMobilitySafe(Player pl,const NumEffectState& state,Position pos,Offset o)
+    inline int countMobilitySafe(Player pl,const NumEffectState& state,Square pos,Offset o)
     {
       int ret=0,dummy=0;
       if(pl==BLACK) 

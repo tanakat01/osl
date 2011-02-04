@@ -105,7 +105,7 @@ namespace osl
 	CArray<PieceMask, 2> effected_mask_for_attacked;
 	CArray<PieceMask, 40> attacked_mask;
 	CArray2d<int, 2, PTYPE_SIZE> ptype_count, ptype_board_count;
-	CArray<std::pair<Position,int>, 2> knight_drop, silver_drop, bishop_drop, rook_drop;
+	CArray<std::pair<Square,int>, 2> knight_drop, silver_drop, bishop_drop, rook_drop;
 	CArray2d<int, 2, 9> pawns;
 	Player turn;
 	unsigned int ptypeo_mask;
@@ -117,9 +117,9 @@ namespace osl
 	}
 	void updateGoldSilverNearKing(const NumEffectState &state)
 	{
-	  const CArray<Position,2> kings = {{ 
-	      state.getKingPosition(BLACK),
-	      state.getKingPosition(WHITE),
+	  const CArray<Square,2> kings = {{ 
+	      state.getKingSquare(BLACK),
+	      state.getKingSquare(WHITE),
 	    }};
 	  gs_near_king_count.fill(0);
 	  for (int i = PtypeTraits<GOLD>::indexMin;
@@ -128,7 +128,7 @@ namespace osl
 	    const Piece p = state.getPieceOf(i);
 	    if (p.isOnBoard())
 	    {
-	      const Position pos = p.position();
+	      const Square pos = p.position();
 	      const int y_diff = std::abs(pos.y() - kings[p.owner()].y());
 	      const int x_diff = std::abs(pos.x() - kings[p.owner()].x());
 	      if (y_diff <= 2 && x_diff <= 3)
@@ -143,7 +143,7 @@ namespace osl
 	    const Piece p = state.getPieceOf(i);
 	    if (p.isOnBoard())
 	    {
-	      const Position pos = p.position();
+	      const Square pos = p.position();
 	      const int y_diff = std::abs(pos.y() - kings[p.owner()].y());
 	      const int x_diff = std::abs(pos.x() - kings[p.owner()].x());
 	      if (y_diff <= 2 && x_diff <= 3)
