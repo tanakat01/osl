@@ -1,6 +1,6 @@
 /* positionGroup.cc
  */
-#include "osl/rating/group/positionGroup.h"
+#include "osl/rating/group/squareGroup.h"
 
 osl::rating::
 RelativeKingXGroup::RelativeKingXGroup(bool a) : Group(a ? "KingRelAX" : "KingRelDX"), attack(a)

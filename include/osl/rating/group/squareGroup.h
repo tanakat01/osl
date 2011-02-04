@@ -1,10 +1,10 @@
-/* positionGroup.h
+/* squareGroup.h
  */
 #ifndef _POSITIONGROUP_H
 #define _POSITIONGROUP_H
 
 #include "osl/rating/group.h"
-#include "osl/rating/feature/position.h"
+#include "osl/rating/feature/square.h"
 
 namespace osl
 {

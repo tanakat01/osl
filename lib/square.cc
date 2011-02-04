@@ -1,4 +1,4 @@
-/* position.cc
+/* square.cc
  */
 #include "osl/square.h"
 #include <boost/static_assert.hpp>
@@ -25,11 +25,11 @@ Square::squareForBlackSlow(Player player) const
   return Square(reverseX(x()),reverseY(y()));
 }
 
-std::ostream& osl::operator<<(std::ostream& os, Square position)
+std::ostream& osl::operator<<(std::ostream& os, Square square)
 {
-  if (position.isPieceStand())
+  if (square.isPieceStand())
     return os << "OFF";
-  return os << "Square(" << position.x() << position.y() << ")";
+  return os << "Square(" << square.x() << square.y() << ")";
 }
 
 /* ------------------------------------------------------------------------- */

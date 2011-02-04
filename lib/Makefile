@@ -72,8 +72,8 @@ BASIC_OBJS = stl/pool_allocator.o \
 	mobility/mobilityTable.o \
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
-	container/pieceVector.o container/ptypeOPositionVector.o \
-	container/nearMask.o container/pieceValues.o container/position8.o \
+	container/pieceVector.o container/ptypeOSquareVector.o \
+	container/nearMask.o container/pieceValues.o container/square8.o \
 	container/boardMask.o container/tripleInt.o \
 	eval/pieceEval.o eval/progressEval.o eval/see.o \
 	eval/endgame/attackKing.o eval/endgame/defenseKing.o \
@@ -92,9 +92,9 @@ BASIC_OBJS = stl/pool_allocator.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \
 	progress/ml/newProgress.o \
-	ptypeList.o ptype.o position.o player.o piece.o \
+	ptypeList.o ptype.o square.o player.o piece.o \
 	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \
-	move.o direction.o  positionCompressor.o sennichite.o \
+	move.o direction.o  squareCompressor.o sennichite.o \
 	centering3x3.o centering5x3.o \
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
 	tables.o repetitionCounter.o oslConfig.o \
@@ -144,13 +144,13 @@ NTESUKI_OBJS = ntesukiRecord.o ntesukiTable.o ntesukiMove.o ntesukiMoveList.o nt
 	ntesukiMoveGenerator.o
 RATING_OBJS = feature.o group.o featureSet.o \
 	ratedMove.o ratedMoveVector.o ratingEnv.o \
-	feature/pattern.o feature/capture.o feature/checkmate.o feature/position.o \
+	feature/pattern.o feature/capture.o feature/checkmate.o feature/square.o \
 	feature/countEffect2.o feature/bigramAttack.o feature/king8.o \
-	group/bigramGroup.o group/captureGroup.o group/positionGroup.o \
+	group/bigramGroup.o group/captureGroup.o group/squareGroup.o \
 	group/patternGroup.o group/escape.o group/king8Group.o bradleyTerry.o 
 STAT_OBJS = twoDimensionalStatistics.o histogram.o ratio.o 
 EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o shadowEffect.o \
-	neighboring8Direct.o neighboring25Direct.o sendOffPosition.o \
+	neighboring8Direct.o neighboring25Direct.o sendOffSquare.o \
 	neighboring8Effect.o pin.o virtualPin.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \

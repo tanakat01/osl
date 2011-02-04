@@ -1,4 +1,4 @@
-/* position.h
+/* square.h
  */
 #ifndef FEATURE_POSITION_H
 #define FEATURE_POSITION_H

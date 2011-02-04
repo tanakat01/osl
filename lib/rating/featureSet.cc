@@ -5,7 +5,7 @@
 #include "osl/rating/group.h"
 #include "osl/rating/group/captureGroup.h"
 #include "osl/rating/group/escape.h"
-#include "osl/rating/group/positionGroup.h"
+#include "osl/rating/group/squareGroup.h"
 #include "osl/rating/group/patternGroup.h"
 #include "osl/rating/group/bigramGroup.h"
 #include "osl/rating/group/king8Group.h"
