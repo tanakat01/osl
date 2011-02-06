@@ -49,8 +49,8 @@ namespace osl
 							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
 							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
       
-      const PieceMask pieceMask = (state.getOnBoardMask (player)
-				   & state.getEffect (pos)
+      const PieceMask pieceMask = (state.piecesOnBoard (player)
+				   & state.effectAt (pos)
 				   & bigPieceMask);
       return pieceMask.any();
 #elif OSL_WORDSIZE == 32
@@ -61,8 +61,8 @@ namespace osl
       bigPieceMask.set(PtypeTraits<ROOK>::indexMin + 1);
       bigPieceMask.set(PtypeTraits<BISHOP>::indexMin);
       bigPieceMask.set(PtypeTraits<BISHOP>::indexMin + 1);
-      const PieceMask pieceMask = (state.getOnBoardMask (player)
-				   & state.getEffect (pos)
+      const PieceMask pieceMask = (state.piecesOnBoard (player)
+				   & state.effectAt (pos)
 				   & bigPieceMask);
       return pieceMask.any();
 #endif
@@ -76,7 +76,7 @@ namespace osl
       using namespace move_classifier;
 
       const Square targetKing
-	= state.getKingSquare<PlayerTraits<P>::opponent>();
+	= state.kingSquare<PlayerTraits<P>::opponent>();
 
       move_action::Store store(moves);
       move_action::SafeFilter<P, state::NumEffectState, move_action::Store> store_safe(state, store);
@@ -94,7 +94,7 @@ namespace osl
 
       void operator()(Piece p)
       {
-        move_generator::GenerateCapture::generate(P,state, p.position(), action);
+        move_generator::GenerateCapture::generate(P,state, p.square(), action);
       }
     private:
       const NumEffectState& state;
@@ -144,7 +144,7 @@ namespace osl
 	     NtesukiMoveList& moves)
     {
 #if 0
-      const Square pos = state.template getKingSquare<P>();
+      const Square pos = state.template kingSquare<P>();
       const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
       
       if (check)
@@ -214,7 +214,7 @@ namespace osl
       LegalMoves::generate(state, all_moves);
       
       const Square opKingSquare =
-	state.getKingSquare (alt(state.getTurn ()));
+	state.kingSquare (alt(state.turn ()));
 
       for (unsigned int i=0; i<all_moves.size(); ++i)
       {
@@ -233,17 +233,17 @@ namespace osl
 	{
 	  move_candidates.push_back(m);
 	}
-	else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	else if (hasEffectByBigPieces (state, state.turn (), from))
 	{
 	  move_candidates.push_back(m);
 	}
 	else
 	{
 	  const Square to = m.to();
-	  const Piece atTo = state.getPieceOnBoard (to);
+	  const Piece atTo = state.pieceOnBoard (to);
 	    
 	  if ((atTo.isPiece())
-	      && (atTo.owner() == alt (state.getTurn ())))
+	      && (atTo.owner() == alt (state.turn ())))
 	  {
 	    move_candidates.push_back(m);
 	  }
@@ -267,13 +267,13 @@ namespace osl
     generate(const NumEffectState& state,
 	     NtesukiMoveList& moves)
     {
-      assert (state.getTurn() == P);
+      assert (state.turn() == P);
       MoveVector all_moves;
       MoveVector move_candidates;
       LegalMoves::generate(state, all_moves);
 
       const Square opKingSquare =
-	state.getKingSquare (alt(state.getTurn ()));
+	state.kingSquare (alt(state.turn ()));
 
       for (unsigned int i=0; i<all_moves.size(); ++i)
       {
@@ -287,16 +287,16 @@ namespace osl
 	{
 	  move_candidates.push_back(m);
 	}
-	else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	else if (hasEffectByBigPieces (state, state.turn (), from))
 	{
 	  move_candidates.push_back(m);
 	}
 	else
 	{
 	  const Square to = m.to();
-	  const Piece atTo = state.getPieceOnBoard (to);
+	  const Piece atTo = state.pieceOnBoard (to);
 	  if (atTo.isPiece()
-	      && (atTo.owner() == alt (state.getTurn ())))
+	      && (atTo.owner() == alt (state.turn ())))
 	  {
 	    move_candidates.push_back(m);
 	  }

@@ -31,9 +31,9 @@ namespace osl
 	static int index(const Square king,
 			 const Piece piece)
 	{
-	  return std::abs(piece.position().x() - king.x()) * 17 +
-	    (piece.owner() == BLACK ? (king.y() - piece.position().y()) :
-	     (piece.position().y() - king.y())) + 8;
+	  return std::abs(piece.square().x() - king.x()) * 17 +
+	    (piece.owner() == BLACK ? (king.y() - piece.square().y()) :
+	     (piece.square().y() - king.y())) + 8;
 	}
 	static CArray2d<MultiInt, PTYPE_SIZE, 17 * 9> table;
       public:
@@ -55,12 +55,12 @@ namespace osl
 	static bool pawnAttack(const NumEffectState &state, Piece piece)
 	{
 	  const Square up =
-	    piece.position() + DirectionPlayerTraits<U, Defense>::offset();
+	    piece.square() + DirectionPlayerTraits<U, Defense>::offset();
 	  return (up.isOnBoard() &&
 		  (state.hasEffectByPtypeStrict<PAWN>(alt(Defense), up) 
 		   || (!state.isPawnMaskSet(alt(Defense),
-					    piece.position().x()) 
-		       && state.getPieceAt(up).isEmpty())));
+					    piece.square().x()) 
+		       && state.pieceAt(up).isEmpty())));
 	}
       protected:
 	static CArray<MultiInt, 80> table;

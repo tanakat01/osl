@@ -29,16 +29,16 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
 {
   using namespace move_classifier;
   // depth 0 専用の枝刈
-  const Player attacker = state.getTurn();
+  const Player attacker = state.turn();
   const Player defender = alt(attacker);
-  const Square king = state.getKingSquare(defender);
-  PieceMask pieces = state.getEffect(move.to())
-    & state.getOnBoardMask(defender);
+  const Square king = state.kingSquare(defender);
+  PieceMask pieces = state.effectAt(move.to())
+    & state.piecesOnBoard(defender);
   if (pieces.none())
     return false;
   if (Neighboring8::isNeighboring8(move.to(), king))
     return true;
-  const Piece captured = state.getPieceOnBoard(move.to());
+  const Piece captured = state.pieceOnBoard(move.to());
   if (move.capturePtype() != PTYPE_EMPTY) {
     if (Neighboring8Direct::hasEffect(state, captured.ptypeO(), 
 				      move.to(), king))
@@ -65,7 +65,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
     if (info.liberty() == 0) {
       for (int i=0; i<2; ++i) {
 	const Square kp = knight_position[i];
-	const Piece kpp = state.getPieceAt(kp);
+	const Piece kpp = state.pieceAt(kp);
 	if (kpp.isEdge() || state.hasEffectNotBy(defender, captured, kp))
 	  continue;
 	if (kpp.isEmpty()
@@ -81,7 +81,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
   } else if (info.liberty() == 0 && state.hasPieceOnStand<KNIGHT>(attacker)) {
       for (int i=0; i<2; ++i) {
 	const Square kp = knight_position[i];
-	const Piece kpp = state.getPieceAt(kp);
+	const Piece kpp = state.pieceAt(kp);
 	if (! kpp.isOnBoardByOwner(defender))
 	  continue;
 	if (state.hasEffectByPiece(kpp, move.to()))
@@ -91,20 +91,20 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
   // テストでは出てこないが焦点もあるか?
   while (pieces.any())
   {
-    const Piece p=state.getPieceOf(pieces.takeOneBit());
-    if (Neighboring8Direct::hasEffectOrAdditional(state, p.ptypeO(), p.position(), king)
-	|| Neighboring8::isNeighboring8(p.position(), king))
+    const Piece p=state.pieceOf(pieces.takeOneBit());
+    if (Neighboring8Direct::hasEffectOrAdditional(state, p.ptypeO(), p.square(), king)
+	|| Neighboring8::isNeighboring8(p.square(), king))
       continue;		// i.e., need analyses
-    if (state.selectLong(p.position(), attacker).any()) // todo: refinement
+    if (state.selectLong(p.square(), attacker).any()) // todo: refinement
       continue;
     if (info.liberty() == 0) {
       int i=0;
       for (; i<2; ++i) {
 	const Square kp = knight_position[i];
-	const Piece kpp = state.getPieceAt(kp);
+	const Piece kpp = state.pieceAt(kp);
 	if (kpp.isEdge() || state.hasEffectNotBy(defender, p, kp))
 	  continue;
-	if (p.position() == kp
+	if (p.square() == kp
 	    && state.hasPieceOnStand<KNIGHT>(attacker))
 	  break;
 	if (state.countEffect(defender, kp) == 1)
@@ -126,7 +126,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
 bool osl::checkmate::
 CheckmateIfCapture::effectiveAttack(NumEffectState& state, Move move, int depth)
 {
-  assert(move.player() == state.getTurn());
+  assert(move.player() == state.turn());
   CallDefense defense = { &state, depth, false };
   ApplyMoveOfTurn::doUndoMove(state, move, defense);
 #ifdef OSL_DEBUG
@@ -140,7 +140,7 @@ bool osl::checkmate::
 CheckmateIfCapture::cannotCapture(NumEffectState& state, 
 				  Square last_to, int depth)
 {
-  if (state.inCheck(alt(state.getTurn())))
+  if (state.inCheck(alt(state.turn())))
     return false;		// 前の手が自殺
 
   using namespace move_generator;
@@ -152,12 +152,12 @@ CheckmateIfCapture::cannotCapture(NumEffectState& state,
     return false;
 
   FixedDepthSearcher searcher(state);
-  const Square king = state.getKingSquare(state.getTurn());
+  const Square king = state.kingSquare(state.turn());
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     if (state.inCheck()) {
-      if (state.countEffect(alt(state.getTurn()), king) > 1
-	  || ! state.hasEffectByPiece(state.getPieceOnBoard(last_to), king))
+      if (state.countEffect(alt(state.turn()), king) > 1
+	  || ! state.hasEffectByPiece(state.pieceOnBoard(last_to), king))
 	if (p->ptype() != KING)
 	  continue;
     }

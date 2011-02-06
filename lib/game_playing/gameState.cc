@@ -71,7 +71,7 @@ GameState::isIllegal(Move m) const
     return PAWN_DROP_FOUL;
 
   stack->state.makeMove(m);
-  const bool unsafe_king = state().inCheck(alt(state().getTurn()));
+  const bool unsafe_king = state().inCheck(alt(state().turn()));
   stack->state.unmakeMove();
   
   if (unsafe_king)
@@ -161,7 +161,7 @@ GameState::generateNotLosingMoves(MoveVector& normal_or_win_or_draw,
     const Sennichite result
       = counter().isSennichite(state(), m);
     if (result.hasWinner()
-	&& result.winner() == alt(state().getTurn())) {
+	&& result.winner() == alt(state().turn())) {
       loss.push_back(m);
       continue;
     } 

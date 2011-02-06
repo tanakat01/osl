@@ -25,7 +25,7 @@ namespace osl
       {
 	int num=p.number();
 	const Direction shortDir=longToShort(Dir);
-	Square limit=state.getMobility((P==BLACK ? shortDir : inverse(shortDir)),num);
+	Square limit=state.mobilityOf((P==BLACK ? shortDir : inverse(shortDir)),num);
 	const Piece *limitPtr=state.getPiecePtr(limit);
 	assert(ptype!=LANCE);
 	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
@@ -215,9 +215,9 @@ namespace osl
   {
     if(!useDirMask || (dirMask&(1<<U))==0){
       const Offset offset=DirectionPlayerTraits<U,P>::offset();
-      Square limit=state.getMobility((P==BLACK ? U : D),p.number());
+      Square limit=state.mobilityOf((P==BLACK ? U : D),p.number());
       Square to=limit;
-      Piece p1=state.getPieceAt(to);
+      Piece p1=state.pieceAt(to);
       int limity=(P==BLACK ? to.y() : 10-to.y());
       int fromy=(P==BLACK ? from.y() : 10-from.y());
       int ycount=fromy-limity-1;
@@ -290,12 +290,12 @@ namespace osl
   inline void
   generatePawn(const NumEffectState& state, Piece p,Action& action,Square from,int dirMask)
   {
-    assert(from == p.position());
+    assert(from == p.square());
     if(!useDirMask || (dirMask&(1<<U))==0){
       if(notPromoteCapture && (P==BLACK ? from.yLe<4>() : from.yGe<6>())) return;
       const Offset offset=DirectionPlayerTraits<U,P>::offset();
       Square to=from+offset;
-      Piece p1=state.getPieceAt(to);
+      Piece p1=state.pieceAt(to);
       if(notPromoteCapture){
 	if(p1.isEmpty())
 	  action.simpleMove(from,to,PAWN,false,P);
@@ -325,7 +325,7 @@ namespace osl
     using piece_on_board::generateKing;
     using piece_on_board::generateLance;
     using piece_on_board::generatePawn;
-    const Square from=p.position();
+    const Square from=p.square();
     if(T==KING){
       generateKing<P,Action,useDirMask,notPromoteCapture>(state,action,from,dirMask);
     }

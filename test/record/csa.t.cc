@@ -111,9 +111,9 @@ void CsaTest::testLoadKatagyoku(){
     "P-00AL\n"
     "+\n");
   SimpleState sstate=csa.getInitialState();
-  CPPUNIT_ASSERT_EQUAL(BLACK, sstate.getKingPiece(BLACK).owner());
+  CPPUNIT_ASSERT_EQUAL(BLACK, sstate.kingPiece(BLACK).owner());
   CPPUNIT_ASSERT_EQUAL(Square::STAND(),
-		       sstate.getKingPiece(BLACK).position());
+		       sstate.kingPiece(BLACK).square());
 }
 
 void CsaTest::testLoadKatagyokuFile(){
@@ -136,9 +136,9 @@ void CsaTest::testLoadKatagyokuFile(){
 
   osl::Record myrec=CsaFile(test_file_name).getRecord();
   osl::SimpleState mystate=myrec.getInitialState();
-  CPPUNIT_ASSERT_EQUAL(BLACK, mystate.getKingPiece(BLACK).owner());
+  CPPUNIT_ASSERT_EQUAL(BLACK, mystate.kingPiece(BLACK).owner());
   CPPUNIT_ASSERT_EQUAL(Square::STAND(),
-		       mystate.getKingPiece(BLACK).position());
+		       mystate.kingPiece(BLACK).square());
   unlink(test_file_name);
 }
 

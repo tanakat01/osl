@@ -97,7 +97,7 @@ void qsearch(const char *filename)
   SearchState2Core::checkmate_t  checkmate_searcher;
   eval::ml::OpenMidEndingEval ev(state);
   size_t i=0;
-  Player initial_turn = state.getTurn();
+  Player initial_turn = state.turn();
   while (true)
   {
     if (i >= skip_first)
@@ -113,7 +113,7 @@ void qsearch(const char *filename)
 	table.allocate(HashKey(state), 1000);
       }
       PerfMon clock;
-      const int val = qs.search(state.getTurn(), ev, last_move, 4);
+      const int val = qs.search(state.turn(), ev, last_move, 4);
       total_cycles += clock.stop();
       positions += qs.nodeCount();
 

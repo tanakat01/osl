@@ -52,7 +52,7 @@ namespace osl
       void
       blockByMoveOne(const NumEffectState& state, Square pos, Action &action)
       {
-	const PieceMask pieces = state.getEffect(pos) & state.getOnBoardMask(P);
+	const PieceMask pieces = state.effectAt(pos) & state.piecesOnBoard(P);
 	int offset = 0;
 	mask_t m = pieces.selectBit<PAWN>();
 	if (m.none()) { 
@@ -81,7 +81,7 @@ namespace osl
 	    }
 	  }
 	}
-	const Piece p = state.getPieceOf(m.takeOneBit() + offset);
+	const Piece p = state.pieceOf(m.takeOneBit() + offset);
 	PieceOnBoard<Action>::template generatePiece<P>(state,p,pos,Piece::EMPTY(),action);
       }
     } // end of namespace escape
@@ -105,7 +105,7 @@ namespace osl
       Offset offset=Board_Table.getShortOffset(Offset32(from,to));
       assert(!offset.zero());
       for(Square pos=to+offset;pos!=from;pos+=offset){
-	assert(state.getPieceAt(pos).isEmpty());
+	assert(state.pieceAt(pos).isEmpty());
 	if (! CheapOnly) {
 	  Capture<Action>::template escapeByCapture<P>(state,pos,p,action);
 	  // 駒を置いて
@@ -132,11 +132,11 @@ namespace osl
     void Escape<Action>::
     generateBlockingKing(const NumEffectState& state,Piece p,Square from,Action &action)
     {
-      Square to=p.position();
+      Square to=p.square();
       Offset offset=Board_Table.getShortOffset(Offset32(from,to));
       assert(!offset.zero());
       for(Square pos=to+offset;pos!=from;pos+=offset){
-	assert(state.getPieceAt(pos).isEmpty()); 
+	assert(state.pieceAt(pos).isEmpty()); 
 	Capture<Action>::template escapeByCapture<P>(state,pos,p,action);
 	// 駒を置いて
 	generateDropAll<P,Action,CheapOnly>(state,pos,action);
@@ -159,7 +159,7 @@ namespace osl
 	  assert(attacker == attack_by_position);
 	}
 #endif
-	Square attackFrom=attacker.position();
+	Square attackFrom=attacker.square();
 
 	generateCaptureKing<P>( state, p, attackFrom, action );
 	/** escape */
@@ -168,12 +168,12 @@ namespace osl
 	generateBlockingKing<P,CheapOnly>(state,p,attackFrom,action);
       }
       else{
-	Square attackFrom=attacker.position();
+	Square attackFrom=attacker.square();
 	generateCapture<P>( state, p, attackFrom, action );
 	/** escape */
 	generateEscape<P,Type>( state,p,action);
 	/** 合い駒 */
-	generateBlocking<P,CheapOnly>(state,p,p.position(),attackFrom,action);
+	generateBlocking<P,CheapOnly>(state,p,p.square(),attackFrom,action);
       }
     }
 
@@ -181,7 +181,7 @@ namespace osl
     template<Player P,bool CheapOnly>
     void Escape<Action>::
     generateKingEscape(const NumEffectState& state,Action& action){
-      Piece kingPiece=state.getPieceOf(KingTraits<P>::index);
+      Piece kingPiece=state.pieceOf(KingTraits<P>::index);
       Piece attacker;
 #ifndef NDEBUG
       const bool is_attacked=
@@ -196,7 +196,7 @@ namespace osl
     void Escape<Action>::
     generateMovesBy(const NumEffectState& state,Piece p,Action& action)
     {
-      Square target=p.position();
+      Square target=p.square();
       Piece attacker;
 #ifndef NDEBUG
       const bool is_attacked=
@@ -236,7 +236,7 @@ namespace osl
     generate(const NumEffectState& state,Piece piece,Action& action)
     {
       assert(piece.owner() == P);
-      Square target=piece.position();
+      Square target=piece.square();
       Piece attacker;
       state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attacker);
       generateMoves<P,CheapOnly>(state,piece,attacker,action);

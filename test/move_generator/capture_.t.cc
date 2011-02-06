@@ -104,22 +104,22 @@ static void testFile(const std::string& fileName)
     {
       Store store(allMoves);
       AllMoves<Store>::
-	generate(eState.getTurn(),eState,store);
+	generate(eState.turn(),eState,store);
     }
     // 王手がかかっているときはcaptureを呼ばない
-    if(eState.hasEffectBy(alt(eState.getTurn()),eState.getKingSquare(eState.getTurn())))
+    if(eState.hasEffectBy(alt(eState.turn()),eState.kingSquare(eState.turn())))
       continue;
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--)
       {
 	Square pos=Square(x,y);
-	Piece p=eState.getPieceAt(pos);
-	if(! p.isEmpty() && p.owner()==alt(eState.getTurn()))
+	Piece p=eState.pieceAt(pos);
+	if(! p.isEmpty() && p.owner()==alt(eState.turn()))
 	{
 	  MoveVector captureMoves;
 	  {
 	    Store storeCapture(captureMoves);
-	    GenerateCapture::generate(eState.getTurn(),eState,pos,storeCapture);
+	    GenerateCapture::generate(eState.turn(),eState,pos,storeCapture);
 	  }
 	  captureMoves.unique();
 	  for(size_t j=0;j<captureMoves.size();j++)
@@ -128,7 +128,7 @@ static void testFile(const std::string& fileName)
 			     captureMoves[j].to()==pos ) ||
 			    (std::cerr << eState << captureMoves[j] << std::endl,0)
 	      );
-	    CPPUNIT_ASSERT( !captureMoves[j].ignoreUnpromote(eState.getTurn()));
+	    CPPUNIT_ASSERT( !captureMoves[j].ignoreUnpromote(eState.turn()));
 	    CPPUNIT_ASSERT( isSafeMove(eState,captureMoves[j]));
 	  }
 	  for(size_t j=0;j<allMoves.size();j++)

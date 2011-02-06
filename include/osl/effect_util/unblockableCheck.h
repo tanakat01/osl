@@ -20,7 +20,7 @@ namespace osl
        */
       static bool isMember(Player target, const NumEffectState& state)
       {
-	const Square king_position = state.getKingSquare(target);
+	const Square king_position = state.kingSquare(target);
 	Piece attacker_piece;
 	if (state.hasEffectBy(alt(target), king_position, attacker_piece))
 	{
@@ -28,7 +28,7 @@ namespace osl
 	    return true;	// multiple pieces
 
 	  // sigle check
-	  const Square from = attacker_piece.position();
+	  const Square from = attacker_piece.square();
 	  const EffectContent effect
 	    = Ptype_Table.getEffect(attacker_piece.ptypeO(), 
 				   from, king_position);

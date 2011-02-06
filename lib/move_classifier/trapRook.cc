@@ -12,7 +12,7 @@ TrapRook<P>::testDirection(const NumEffectState& state, Square initial)
   for (Square p=initial+DirectionPlayerTraits<Dir,P>::offset();; 
        p+=DirectionPlayerTraits<Dir,P>::offset())
   {
-    const Piece focus = state.getPieceAt(p);
+    const Piece focus = state.pieceAt(p);
     if (! focus.canMoveOn<Opponent>())
       break;
 
@@ -40,7 +40,7 @@ TrapRook<P>::isMember(const NumEffectState& state,
   if (! state.hasEffectBy<P>(to))
     return false;
   const Square back_position = to + DirectionPlayerTraits<D,P>::offset();
-  const Piece rook = state.getPieceAt(back_position);
+  const Piece rook = state.pieceAt(back_position);
   if (rook.ptypeO() != newPtypeO(alt(P), ROOK))
     return false;  
   if (! testDirection<R>(state, back_position))
@@ -52,7 +52,7 @@ TrapRook<P>::isMember(const NumEffectState& state,
   for (Square p=back_position+DirectionPlayerTraits<D,P>::offset();;
        p+=DirectionPlayerTraits<D,P>::offset())
   {
-    const Piece focus = state.getPieceAt(p);
+    const Piece focus = state.pieceAt(p);
     if (! focus.canMoveOn<Opponent>())
       break;
 

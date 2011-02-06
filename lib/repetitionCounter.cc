@@ -112,7 +112,7 @@ void osl::RepetitionCounter::
 push(const NumEffectState& state, Move move)
 {
   assert(move.isValidOrPass());
-  assert(state.getTurn() == move.player());
+  assert(state.turn() == move.player());
   
   HashKey key(state);
   key = key.newHashWithMove(move);

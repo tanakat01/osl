@@ -58,16 +58,16 @@ static void convert(const std::vector<std::string> &input_filename,
       for (size_t k=0; k<moves.size(); ++k) 
       {
 	const int see = osl::See::see
-	  (state, moves[k], state.pin(state.getTurn()), state.pin(alt(state.getTurn())));
+	  (state, moves[k], state.pin(state.turn()), state.pin(alt(state.turn())));
 	visitor.addMoveAndAdvance(moves[k]);
 	new_moves.push_back(moves[k]);
 	osl::ApplyMoveOfTurn::doMove(state, moves[k]);
 	if (state.inCheck() && see < 0
 	    && dfpn.isLosingState(checkmate_limit, state, 
-				  osl::HashKey(state), osl::PathEncoding(state.getTurn())))
+				  osl::HashKey(state), osl::PathEncoding(state.turn())))
 	  break;
       }
-      new_record.setResult(state.getTurn() == osl::BLACK
+      new_record.setResult(state.turn() == osl::BLACK
 			   ? osl::Record::WHITE_WIN : osl::Record::BLACK_WIN);
       accumulator(moves.size() - new_record.getMoves().size());
       if (new_record.getMoves().size() >= 256)

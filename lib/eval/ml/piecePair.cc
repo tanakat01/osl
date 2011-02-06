@@ -444,7 +444,7 @@ PiecePair::index(int offset_id, Piece p, Piece q)
   assert(q.isPiece());
   assert(p != q);
   assert(p.isOnBoard() && q.isOnBoard());
-  return index(offset_id, p.position(), p.ptypeO(), q.position(), q.ptypeO());
+  return index(offset_id, p.square(), p.ptypeO(), q.square(), q.ptypeO());
 }
 
 int osl::eval::ml::
@@ -452,7 +452,7 @@ PiecePair::eval(const NumEffectState& state, const Weights& values)
 {
   int ret = 0;
   for (int i=0; i<Piece::SIZE; i++) {
-    const Piece p = state.getPieceOf(i);
+    const Piece p = state.pieceOf(i);
     ret += pieceValueDouble(state, p, values);
   }
   return ret/2;
@@ -472,8 +472,8 @@ PiecePair::evalWithUpdate(const NumEffectState& state, Move moved, int last_valu
   if (! from.isPieceStand()) {
     for (size_t i=0; i<offsets.size(); ++i) {
       const Square target = from + offsets[i];
-      const Piece p = state.getPieceAt(target);
-      if (! p.isPiece() || p.position() == to)
+      const Piece p = state.pieceAt(target);
+      if (! p.isPiece() || p.square() == to)
 	continue;
       assert(!target.isPieceStand());
       ret -= value(i, p, from, moved.oldPtypeO(), values);      
@@ -485,7 +485,7 @@ PiecePair::evalWithUpdate(const NumEffectState& state, Move moved, int last_valu
   {  
     for (size_t i=0; i<offsets.size(); ++i) {
       const Square target = to + offsets[i];
-      const Piece p = state.getPieceAt(target);
+      const Piece p = state.pieceAt(target);
       if (! p.isPiece())
 	continue;
       assert(!target.isPieceStand());
@@ -497,12 +497,12 @@ PiecePair::evalWithUpdate(const NumEffectState& state, Move moved, int last_valu
   // adjust with capture
   for (size_t i=0; i<offsets.size(); ++i) {
     const Square target = to + offsets[i];
-    const Piece p = state.getPieceAt(target);
+    const Piece p = state.pieceAt(target);
     if (! p.isPiece())
       continue;
     assert(!target.isPieceStand());
     ret += value(i, p, to, moved.ptypeO(), values);      
-    if (p.position() == to)
+    if (p.square() == to)
       continue;
     ret -= value(i, p, to, moved.capturePtypeO(), values);      
   }
@@ -654,8 +654,8 @@ PiecePair::pieceValueDouble(const NumEffectState& state, Piece p, const Weights&
     return 0;
   int ret = 0;
   for (size_t i=0; i<offsets.size(); ++i) {
-    const Square target = p.position() + offsets[i];
-    const Piece q = state.getPieceAt(target);
+    const Square target = p.square() + offsets[i];
+    const Piece q = state.pieceAt(target);
     if (! q.isPiece()|| p == q)
       continue;
     assert(!target.isPieceStand()); 

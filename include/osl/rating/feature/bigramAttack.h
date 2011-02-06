@@ -54,7 +54,7 @@ namespace osl
 	const Move prev = env.history.lastMove(same+1);
 	if (! prev.isNormal())
 	  return -1;
-	const Square king = state.getKingSquare(alt(state.getTurn()));
+	const Square king = state.kingSquare(alt(state.turn()));
 	const int index1 = indexOfMove(king, prev);
 	if (index1 < 0)
 	  return -1;

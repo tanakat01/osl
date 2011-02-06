@@ -75,12 +75,12 @@ void MoveGeneratorTest::testCopy()
       gen.init(limit, &record, eval, sstate.state(), true, Move());
       MoveGenerator gen2(gen);
       MoveLogProbVector search_moves;
-      gen.generateAll(sstate.state().getTurn(), sstate, search_moves);
+      gen.generateAll(sstate.state().turn(), sstate, search_moves);
 
       // generate all by copy
       SearchState2 sstate_copy(sstate);
       MoveLogProbVector search_moves2;
-      gen2.generateAll(sstate_copy.state().getTurn(), sstate_copy, search_moves2);
+      gen2.generateAll(sstate_copy.state().turn(), sstate_copy, search_moves2);
 
       CPPUNIT_ASSERT_EQUAL(search_moves, search_moves2);
 
@@ -123,14 +123,14 @@ void MoveGeneratorTest::testAllMoves()
       SearchState2 sstate(state, checkmate);
       gen.init(2000, &record, eval, state, true, Move());
       MoveLogProbVector search_moves;
-      gen.generateAll(state.getTurn(), sstate, search_moves);
+      gen.generateAll(state.turn(), sstate, search_moves);
       if (search_moves.size() > all_moves.size()) {
 	typedef std::set<Move> set_t;
 	set_t s, t;
 	for (size_t j=0; j<search_moves.size(); ++j) {
-	  if (! s.insert(search_moves[j].getMove()).second) {
+	  if (! s.insert(search_moves[j].move()).second) {
 	    std::cerr << "\n" << state;
-	    std::cerr << "dup " << search_moves[j].getMove() << "\n";
+	    std::cerr << "dup " << search_moves[j].move() << "\n";
 	    CPPUNIT_ASSERT(search_moves.size() <= all_moves.size());
 	  }
 	}
@@ -150,7 +150,7 @@ void MoveGeneratorTest::testAllMoves()
 	  MoveGenerator g2;
 	  eval::ProgressEval eval(state);
 	  gen.init(400, &record, eval, state, true, Move());
-	  gen.generateAll(state.getTurn(), sstate, a);
+	  gen.generateAll(state.turn(), sstate, a);
 	  for (analyzer::CategoryMoveVector::const_iterator p=a.begin(); p!=a.end(); ++p) {
 	    std::cerr << p->category << "\n";
 	    std::cerr << p->moves << "\n";

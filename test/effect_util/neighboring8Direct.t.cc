@@ -250,7 +250,7 @@ void Neighboring8DirectTest::testEqual()
     {
       const PtypeO ptypeo = moves[i].ptypeO();
       const Square from = moves[i].to();
-      const Square to = state.getKingSquare(BLACK);
+      const Square to = state.kingSquare(BLACK);
 
       const bool stable 
 	= Neighboring8Direct::hasEffectNaive(state, ptypeo, from, to);

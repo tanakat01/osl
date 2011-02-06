@@ -151,7 +151,7 @@ attackForProof(NtesukiRecord* record,
   const Player O = PlayerTraits<P>::opponent;
 #endif
   ++node_count;
-  ntesuki_assert(P == state.getTurn());
+  ntesuki_assert(P == state.turn());
 
   ntesuki_assert(record);
   ntesuki_assert(!record->getValueWithPath<A>(pass_left, path).isFinal());
@@ -311,7 +311,7 @@ defenseForProof(NtesukiRecord* record,
   const Player O = PlayerTraits<P>::opponent;
 
   ++node_count;
-  ntesuki_assert(P == state.getTurn());
+  ntesuki_assert(P == state.turn());
 
   ntesuki_assert(record);
   if (!record_orig)
@@ -496,7 +496,7 @@ startFromAttackProof(NtesukiRecord* record,
 		     const unsigned int pass_left,
 		     const Move last_move)
 {
-  assert(P == state.getTurn());
+  assert(P == state.turn());
 
   const Player A = P;
   ntesuki_assert(record);
@@ -575,7 +575,7 @@ startFromDefenseProof(NtesukiRecord* record,
 		      const unsigned int pass_left,
 		      const Move last_move)
 {
-  assert(P == state.getTurn());
+  assert(P == state.turn());
 
   const Player A = PlayerTraits<P>::opponent;
   ntesuki_assert(record);

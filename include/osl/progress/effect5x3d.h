@@ -31,7 +31,7 @@ namespace osl
       static int makeProgress(Player defense, const NumEffectState& state,
 			      Square king);
       static int makeProgress(Player defense, const NumEffectState& state){
-	return makeProgress(defense,state,state.getKingSquare(defense));
+	return makeProgress(defense,state,state.kingSquare(defense));
       }
       static int makeProgress(const NumEffectState& state)
       {

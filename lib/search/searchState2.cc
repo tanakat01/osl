@@ -53,7 +53,7 @@ osl::search::SearchState2Core::depth_node_count_quiesce;
 osl::search::
 SearchState2Core::SearchState2Core(const NumEffectState& s, checkmate_t& c)
   : current_state(s), checkmate_searcher(&c), 
-    current_path(s.getTurn()), root_depth(0), 
+    current_path(s.turn()), root_depth(0), 
     stop_tree(false)
 {
   setState(s);			// initialize shared
@@ -85,7 +85,7 @@ void osl::search::
 SearchState2Core::restoreRootState()
 {
   current_state = root_state;
-  current_path = PathEncoding(current_state.getTurn(), move_history.size());
+  current_path = PathEncoding(current_state.turn(), move_history.size());
   repetition_counter.clear();
   const HashKey key(current_state);
   repetition_counter.push(key, current_state);

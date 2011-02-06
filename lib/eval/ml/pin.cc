@@ -24,12 +24,12 @@ SimplePin::eval(const NumEffectState &state,
   int value = 0;
   while (black_mask.any())
   {
-    const osl::Piece piece = state.getPieceOf(black_mask.takeOneBit());
+    const osl::Piece piece = state.pieceOf(black_mask.takeOneBit());
     value += table[piece.ptype()];
   }
   while (white_mask.any())
   {
-    const osl::Piece piece = state.getPieceOf(white_mask.takeOneBit());
+    const osl::Piece piece = state.pieceOf(white_mask.takeOneBit());
     value -= table[piece.ptype()];
   }
   return value;
@@ -59,16 +59,16 @@ Pin::eval(const NumEffectState &state,
 	  PieceMask black_mask, PieceMask white_mask)
 {
   MultiInt value;
-  const Square black_king = state.getKingSquare<BLACK>();
-  const Square white_king = state.getKingSquare<WHITE>();
+  const Square black_king = state.kingSquare<BLACK>();
+  const Square white_king = state.kingSquare<WHITE>();
   while (black_mask.any())
   {
-    const osl::Piece piece = state.getPieceOf(black_mask.takeOneBit());
+    const osl::Piece piece = state.pieceOf(black_mask.takeOneBit());
     value += table[piece.ptype()][index(black_king, piece)];
   }
   while (white_mask.any())
   {
-    const osl::Piece piece = state.getPieceOf(white_mask.takeOneBit());
+    const osl::Piece piece = state.pieceOf(white_mask.takeOneBit());
     value -= table[piece.ptype()][index(white_king, piece)];
   }
   return value;
@@ -116,50 +116,50 @@ osl::MultiInt osl::eval::ml::
 PinPtypeAll::evalOne(const NumEffectState &state)
 {
   MultiInt result;
-  const Square king = state.getKingSquare<Defense>();
+  const Square king = state.kingSquare<Defense>();
   osl::container::PieceMask pin_mask = state.pin(Defense);
   while (pin_mask.any())
   {
-    const Piece piece = state.getPieceOf(pin_mask.takeOneBit());
-    if (!state.hasEffectBy<Defense>(piece.position()))
+    const Piece piece = state.pieceOf(pin_mask.takeOneBit());
+    if (!state.hasEffectBy<Defense>(piece.square()))
       continue;
-    if (king.y() == piece.position().y()) // rook h
+    if (king.y() == piece.square().y()) // rook h
     {
       result +=
 	(distance_table[(piece.ptype() + PTYPE_SIZE * 1) * 7 +
-			std::abs(king.x() - piece.position().x()) - 1] +
+			std::abs(king.x() - piece.square().x()) - 1] +
 	 table[(piece.ptype() + PTYPE_SIZE * 1)]);
       if (pawnAttack<Defense>(state, piece))
       {
 	result += pawn_table[(piece.ptype() + PTYPE_SIZE * 0)];
       }
     }
-    else if (king.x() == piece.position().x())
+    else if (king.x() == piece.square().x())
     {
       if (state.hasEffectByPtypeStrict<LANCE>(alt(Defense),
-					      piece.position())) // lance
+					      piece.square())) // lance
       {
 	result +=
 	  (distance_table[(piece.ptype() + PTYPE_SIZE * 4) * 7 +
-			  std::abs(king.y() - piece.position().y()) - 1] +
+			  std::abs(king.y() - piece.square().y()) - 1] +
 	   table[piece.ptype() + PTYPE_SIZE * 4]);
       }
       else // rook v
       {
 	result +=
 	  (distance_table[(piece.ptype() + PTYPE_SIZE * 0) * 7 +
-			  std::abs(king.y() - piece.position().y()) - 1] +
+			  std::abs(king.y() - piece.square().y()) - 1] +
 	   table[piece.ptype() + PTYPE_SIZE * 0]);
       }
     }
     else // bishop
     {
-      if ((Defense == BLACK && piece.position().y() < king.y()) ||
-	  (Defense == WHITE && piece.position().y() > king.y())) // u
+      if ((Defense == BLACK && piece.square().y() < king.y()) ||
+	  (Defense == WHITE && piece.square().y() > king.y())) // u
       {
 	result +=
 	  (distance_table[(piece.ptype() + PTYPE_SIZE * 2) * 7 +
-			  std::abs(king.x() - piece.position().x()) - 1] +
+			  std::abs(king.x() - piece.square().x()) - 1] +
 	   table[piece.ptype() + PTYPE_SIZE * 2]);
 	if (pawnAttack<Defense>(state, piece))
 	{
@@ -170,7 +170,7 @@ PinPtypeAll::evalOne(const NumEffectState &state)
       {
 	result +=
 	  (distance_table[(piece.ptype() + PTYPE_SIZE * 3) * 7 +
-			  std::abs(king.x() - piece.position().x()) - 1] +
+			  std::abs(king.x() - piece.square().x()) - 1] +
 	   table[piece.ptype() + PTYPE_SIZE * 3]);
 	if (pawnAttack<Defense>(state, piece))
 	{

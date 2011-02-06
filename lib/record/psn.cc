@@ -89,12 +89,12 @@ strToMove(const std::string& str, const SimpleState& s)
   if (str[1] == '*')
   {
     const Ptype ptype = charToPtype(str[0]);
-    return Move(to, ptype, s.getTurn());
+    return Move(to, ptype, s.turn());
   }
 
   const Square from = strToPos(str.substr(0,2));
-  const Ptype ptype = s.getPieceOnBoard(from).ptype();
-  const Ptype captured = s.getPieceOnBoard(to).ptype();
+  const Ptype ptype = s.pieceOnBoard(from).ptype();
+  const Ptype captured = s.pieceOnBoard(to).ptype();
   bool promotion = false;
   if (str.size() > 4)
   {
@@ -102,7 +102,7 @@ strToMove(const std::string& str, const SimpleState& s)
     promotion = true;
   }
   return Move(from, to, (promotion ? promote(ptype) : ptype), 
-	      captured, promotion, s.getTurn());
+	      captured, promotion, s.turn());
 }
 
 const osl::Square osl::record::psn::

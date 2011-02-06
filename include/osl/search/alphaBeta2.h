@@ -307,7 +307,7 @@ namespace osl
       }
       int alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       {
-	const Player P = this->state().getTurn();
+	const Player P = this->state().turn();
 	if (P == BLACK)
 	  return alphaBetaSearchRoot<BLACK>(window, best_move, limit);
 	else

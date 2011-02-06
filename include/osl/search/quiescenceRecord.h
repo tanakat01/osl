@@ -169,9 +169,9 @@ namespace osl
 #ifdef OSL_SMP
 	SCOPED_LOCK_CHAR(lk,mutex);
 #endif
-	assert(Turn == state.getTurn());
+	assert(Turn == state.turn());
 	Square8 ret;
-	const Square king_position = state.getKingSquare(alt(Turn));
+	const Square king_position = state.kingSquare(alt(Turn));
 	if (threatmate.sendoffs == SendOffSquare::invalidData())
 	  threatmate.sendoffs = SendOffSquare::find<Turn>(state, king_position, ret);
 	else

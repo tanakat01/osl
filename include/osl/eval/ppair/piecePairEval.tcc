@@ -56,7 +56,7 @@ adjustPairs(const SimpleState& state,
   int diff = 0;
   for (int i=0; i<Piece::SIZE; i++) 
   {
-    const Piece p=state.getPieceOf(i);
+    const Piece p=state.pieceOf(i);
     if(p.isOnBoard()){
       const unsigned int target = 
 	PiecePairIndex::indexOf(p);
@@ -76,7 +76,7 @@ adjustPairs(const SimpleState& state,
   int diff = 0;
   for (int i=0; i<Piece::SIZE; i++) 
   {
-    const Piece p=state.getPieceOf(i);
+    const Piece p=state.pieceOf(i);
     if(p.isOnBoard()){
       const unsigned int target = 
 	PiecePairIndex::indexOf(p);
@@ -99,7 +99,7 @@ adjustPairs(const SimpleState& state,
   int diff = 0;
   for (int i=0;i<Piece::SIZE; i++) 
   {
-    const Piece p=state.getPieceOf(i);
+    const Piece p=state.pieceOf(i);
     if(p.isOnBoard()){
       const unsigned int target = 
 	PiecePairIndex::indexOf(p);
@@ -126,7 +126,7 @@ adjustPairsAfterMove(const SimpleState& state,
   int diff = 0;
   for (int i=0; i<Piece::SIZE; i++) 
   {
-    const Piece p=state.getPieceOf(i);
+    const Piece p=state.pieceOf(i);
     if (p.isOnBoard()) {
       const unsigned int target = 
 	PiecePairIndex::indexOf(p);
@@ -144,7 +144,7 @@ adjustPairsAfterMove(const SimpleState& state,
   int diff = 0;
   for (int i=0; i<Piece::SIZE; i++) 
   {
-    const Piece p=state.getPieceOf(i);
+    const Piece p=state.pieceOf(i);
     if(p.isOnBoard()){
       const unsigned int target = 
 	PiecePairIndex::indexOf(p);
@@ -166,7 +166,7 @@ adjustPairsAfterMove(const SimpleState& state,
   int diff = 0;
   for (int i=0;i<Piece::SIZE; i++) 
   {
-    const Piece p=state.getPieceOf(i);
+    const Piece p=state.pieceOf(i);
     if(p.isOnBoard()){
       const unsigned int target = 
 	PiecePairIndex::indexOf(p);
@@ -236,19 +236,19 @@ expect(const SimpleState& state, Move m) const
 {
   const Ptype ptype = m.ptype();
   const Square to = m.to();
-  const Player player = state.getTurn();
+  const Player player = state.turn();
   if (m.isDrop()) {
-    piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());    
+    piece_pair_assert(state.pieceAt(to) == Piece::EMPTY());    
     return roundUp(this->val + Eval::diffAfterDropMove(state, to, newPtypeO(player, ptype)));
   }
   
   const Square from = m.from();
-  piece_pair_assert(state.getPieceAt(from) != Piece::EMPTY());
+  piece_pair_assert(state.pieceAt(from) != Piece::EMPTY());
   if (m.capturePtype() == PTYPE_EMPTY) {
-    piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
+    piece_pair_assert(state.pieceAt(to) == Piece::EMPTY());
     return roundUp(this->val + Eval::diffAfterSimpleMove(state, from, to, m.promoteMask()));
   }
-  piece_pair_assert(state.getPieceAt(to) != Piece::EMPTY());
+  piece_pair_assert(state.pieceAt(to) != Piece::EMPTY());
   return roundUp(this->val + Eval::diffAfterCaptureMove(state, from, to, m.capturePtypeO(), m.promoteMask()));
 }
 

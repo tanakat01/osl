@@ -9,7 +9,7 @@ osl::checkmate::FixedDepthSearcher2::
 hasCheckmateMoveOfTurn(int depth, Move& best_move, PieceStand& proof_pieces)
 {
   NumEffectState* state= &states[depth];
-  if (state->getTurn() == BLACK)
+  if (state->turn() == BLACK)
     return hasCheckmateMove<BLACK>(depth, best_move, proof_pieces);
   else
     return hasCheckmateMove<WHITE>(depth, best_move, proof_pieces);
@@ -20,7 +20,7 @@ osl::checkmate::FixedDepthSearcher2::
 hasCheckmateMoveOfTurn(int depth, Move& best_move)
 {
   NumEffectState* state= &states[depth];
-  if (state->getTurn() == BLACK)
+  if (state->turn() == BLACK)
     return hasCheckmateMove<BLACK>(depth, best_move);
   else
     return hasCheckmateMove<WHITE>(depth, best_move);
@@ -31,7 +31,7 @@ osl::checkmate::FixedDepthSearcher2::
 hasCheckmateWithGuideOfTurn(int depth, Move& guide, PieceStand& proof_pieces)
 {
   NumEffectState* state= &states[depth];
-  if (state->getTurn() == BLACK)
+  if (state->turn() == BLACK)
     return hasCheckmateWithGuide<BLACK>(depth, guide, proof_pieces);
   else
     return hasCheckmateWithGuide<WHITE>(depth, guide, proof_pieces);
@@ -42,7 +42,7 @@ osl::checkmate::FixedDepthSearcher2::
 hasEscapeMoveOfTurn(Move last_move, int depth)
 {
   NumEffectState* state= &states[depth];
-  if (state->getTurn() == BLACK)
+  if (state->turn() == BLACK)
     return hasEscapeMove<BLACK>(last_move, depth);
   else
     return hasEscapeMove<WHITE>(last_move, depth);
@@ -54,7 +54,7 @@ hasEscapeByMoveOfTurn(Move next_move, int depth,
 		      Move& check_move, PieceStand& proof_pieces)
 {
   NumEffectState* state= &states[depth];
-  if (state->getTurn() == BLACK)
+  if (state->turn() == BLACK)
     return hasEscapeByMove<WHITE>(next_move, depth, check_move, proof_pieces);
   else
     return hasEscapeByMove<BLACK>(next_move, depth, check_move, proof_pieces);
@@ -65,7 +65,7 @@ osl::checkmate::FixedDepthSearcher2::
 hasEscapeByMoveOfTurn(Move next_move, int depth)
 {
   NumEffectState* state= &states[depth];
-  if (state->getTurn() == BLACK)
+  if (state->turn() == BLACK)
     return hasEscapeByMove<WHITE>(next_move, depth);
   else
     return hasEscapeByMove<BLACK>(next_move, depth);

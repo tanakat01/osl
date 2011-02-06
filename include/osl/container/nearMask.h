@@ -40,7 +40,7 @@ namespace osl
     static const NearMask make(NumEffectState const& state,Square target) {
       /** 攻撃する側のマス */
       Square pos=target-DirectionPlayerTraits<Dir,P>::offset();
-      Piece p=state.getPieceAt(pos);
+      Piece p=state.pieceAt(pos);
       if(p.canMoveOn<P>()){
 	if(p.isEmpty()) 
 	  return NearMask(0x10001<<static_cast<int>(Dir));

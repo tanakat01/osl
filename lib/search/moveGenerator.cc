@@ -180,7 +180,7 @@ MoveGenerator::init(int l, const SimpleHashRecord *r,
   eval_suggestion = eval.suggestMove(state);
 
   marker.clear();
-  env.make(state, eval.pins(state.getTurn()), eval.pins(alt(state.getTurn())),
+  env.make(state, eval.pins(state.turn()), eval.pins(alt(state.turn())),
 	   eval.progress16());
   if (hash_move.isNormal())
     marker.registerMove(state, hash_move);
@@ -255,8 +255,8 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
     return;
 
   const NumEffectState& state = sstate.state();
-  const Piece king = state.getKingPiece<P>();
-  assert(state.hasEffectBy(alt(P), king.position()));
+  const Piece king = state.kingPiece<P>();
+  assert(state.hasEffectBy(alt(P), king.square()));
 
   MoveVector src;
   move_generator::GenerateEscape<P>::generate(state,king,src);
@@ -284,12 +284,12 @@ void osl::search::
 MoveGenerator::generateBreakThreatmate(const SearchState2& sstate)
 {
   const NumEffectState& state = sstate.state();
-  const Move threatmate_move = record->threatmate().threatmateMove(state.getTurn());
+  const Move threatmate_move = record->threatmate().threatmateMove(state.turn());
   if (! threatmate_move.isNormal())
     return;
   BreakThreatmate::generate(limit, state, threatmate_move, moves);
   BOOST_FOREACH(const MoveLogProb& move, moves)
-    marker.registerMove(state, move.getMove());
+    marker.registerMove(state, move.move());
 }
 
 template <osl::Player P>
@@ -316,7 +316,7 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
     const int prob = feature_set().logProbTakeBack(state, env, move);
 #ifdef OSL_SMP
     if (! move.isDrop() && move.ptype() != KING
-	&& env.my_pin.test(state.getPieceOnBoard(move.from()).number())) {
+	&& env.my_pin.test(state.pieceOnBoard(move.from()).number())) {
       if (move_classifier::KingOpenMove<P>::isMember(state, move.ptype(), move.from(), move.to()))
 	continue;
     }
@@ -334,13 +334,13 @@ namespace osl
 				       MoveVector& out)
   {
     move_action::Store store(out);
-    mask_t pieces = state.getOnBoardMask(alt(P)).template selectBit<PTYPE>() 
+    mask_t pieces = state.piecesOnBoard(alt(P)).template selectBit<PTYPE>() 
       & state.effectedMask(P).getMask(PtypeFuns<PTYPE>::indexNum);
     while (pieces.any())
     {
-      const Piece p = state.getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+      const Piece p = state.pieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       assert(p.isOnBoardByOwner<PlayerTraits<P>::opponent>());
-      move_generator::GenerateCapture::generate(P,state, p.position(), store);
+      move_generator::GenerateCapture::generate(P,state, p.square(), store);
     }
   }
 }
@@ -365,7 +365,7 @@ MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, con
     assert(! ShouldPromoteCut::canIgnoreMove<P>(move));
 #ifdef SAFE_MOVE_ONLY
     if (! move.isDrop() && move.ptype() != KING
-	&& env.my_pin.test(state.getPieceOnBoard(move.from()).number())) {
+	&& env.my_pin.test(state.pieceOnBoard(move.from()).number())) {
       if (move_classifier::KingOpenMove<P>::isMember(state, move.ptype(), move.from(), move.to()))
 	continue;
     }
@@ -456,26 +456,26 @@ MoveGenerator::generateAll(const SearchState2& sstate)
   const size_t moves_size_before = moves.size();
 #endif
   BOOST_FOREACH(const MoveLogProb& move, all) {
-    assert(!ShouldPromoteCut::canIgnoreAndNotDrop<P>(move.getMove()));
-    const Move m = move.getMove();
-    int limit = move.getLogProb();
+    assert(!ShouldPromoteCut::canIgnoreAndNotDrop<P>(move.move()));
+    const Move m = move.move();
+    int limit = move.logProb();
     if (this->limit >= 400) {
       using namespace move_classifier;
       if (m.capturePtype() != PTYPE_EMPTY
 	  || m.isPromote()
-	  || (in_pv && MoveAdaptor<Check<P> >::isMember(state, move.getMove())))
+	  || (in_pv && MoveAdaptor<Check<P> >::isMember(state, move.move())))
 	limit = std::min(limit, 400);
     }
     if (limit <= this->limit
-	&& marker.registerIfNew(state, move.getMove())) {
+	&& marker.registerIfNew(state, move.move())) {
 #ifndef NDEBUG
       if (! m.isDrop()) {
-	assert(! (env.my_pin.test(state.getPieceOnBoard(m.from()).number())
+	assert(! (env.my_pin.test(state.pieceOnBoard(m.from()).number())
 		  && move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to())));
 	assert(! (m.ptype() == KING && state.hasEffectBy(alt(P), m.to())));
       }
 #endif
-      moves.push_back(MoveLogProb(move.getMove(), limit));
+      moves.push_back(MoveLogProb(move.move(), limit));
     }
   }
 #ifdef STAT_WIDTH_VS_LIMIT
@@ -515,14 +515,14 @@ MoveGenerator::generateAll(const SearchState2& state, MoveLogProbVector& out)
   using namespace move_classifier;
   for (MoveLogProb m = nextTacticalMove<P>(state);
        m.validMove(); m = nextTacticalMove<P>(state)) {
-    assert(state.state().isValidMove(m.getMove()));
-    if (ConditionAdaptor<SafeMove>::isMember(state.state(), m.getMove()))
+    assert(state.state().isValidMove(m.move()));
+    if (ConditionAdaptor<SafeMove>::isMember(state.state(), m.move()))
       out.push_back(m);
   }
   for (MoveLogProb m = nextMove<P>(state); m.validMove(); 
        m = nextMove<P>(state)) {
-    assert(state.state().isValidMove(m.getMove()));
-    if (ConditionAdaptor<SafeMove>::isMember(state.state(), m.getMove()))
+    assert(state.state().isValidMove(m.move()));
+    if (ConditionAdaptor<SafeMove>::isMember(state.state(), m.move()))
       out.push_back(m);
   }
 }

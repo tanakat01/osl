@@ -68,7 +68,7 @@ void CaptureSortTest::testOrder(const std::string& fileName)
     MoveVector curMoves;
     {
       Store action(curMoves);
-      AllMoves<Store>::generate(state.getTurn(),state,action);
+      AllMoves<Store>::generate(state.turn(),state,action);
     }
     curMoves.unique();
 

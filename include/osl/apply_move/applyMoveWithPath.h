@@ -19,7 +19,7 @@ namespace osl
       static 
       void doUndoMove(State& state, PathEncoding& path, Move move, Function& h)
       {
-	assert(state.getTurn() == move.player());
+	assert(state.turn() == move.player());
 	const PathEncoding old_path = path;
 	path.pushMove(move);
 	ApplyMove<P>::doUndoMove(state,move,h);
@@ -29,7 +29,7 @@ namespace osl
       static 
       void doUndoMoveOrPass(State& state, PathEncoding& path, Move move, Function& h)
       {
-	assert(state.getTurn() == move.player());
+	assert(state.turn() == move.player());
 	const PathEncoding old_path = path;
 	path.pushMove(move);
 	ApplyMove<P>::doUndoMoveOrPass(state,move,h);

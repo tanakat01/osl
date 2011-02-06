@@ -148,7 +148,7 @@ void testPieces(Piece p1, Piece p2)
   CPPUNIT_ASSERT(! dejavu.test(index12)
 		 || (std::cerr << p1 << p2, 0));
   dejavu.flip(index12);
-  if ((p1.position() == p2.position())
+  if ((p1.square() == p2.square())
       && (p1.ptype() == p2.ptype())
       && (p1.owner() == p2.owner()))
     return;

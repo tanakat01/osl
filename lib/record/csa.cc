@@ -48,7 +48,7 @@ strToMove(const std::string& s,const SimpleState& state)
   if (s == "%TORYO")
     return Move::INVALID();
   if (s == "%PASS")		// FIXME: not in CSA protocol
-    return Move::PASS(state.getTurn());
+    return Move::PASS(state.turn());
 
   Player pl=csa::charToPlayer(s.at(0));
   Square fromPos=csa::strToPos(s.substr(1,2));
@@ -60,8 +60,8 @@ strToMove(const std::string& s,const SimpleState& state)
     return Move(toPos,ptype,pl);
   }
   else{
-    Piece p0=state.getPieceAt(fromPos);
-    Piece p1=state.getPieceAt(toPos);
+    Piece p0=state.pieceAt(fromPos);
+    Piece p1=state.pieceAt(toPos);
     Ptype capturePtype=p1.ptype();
     bool isPromote=(p0.ptype()!=ptype);
     if (! ((p0.ptype()==ptype)||(p0.ptype()==unpromote(ptype))))

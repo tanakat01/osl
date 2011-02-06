@@ -63,7 +63,7 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p57fu = state.getPieceOnBoard(Square(5,7));
+      const Piece p57fu = state.pieceOnBoard(Square(5,7));
       CPPUNIT_ASSERT(pins.test(p57fu.number()));
     }
     {
@@ -80,7 +80,7 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p57fu = state.getPieceOnBoard(Square(5,7));
+      const Piece p57fu = state.pieceOnBoard(Square(5,7));
       CPPUNIT_ASSERT(pins.test(p57fu.number()));
     }
   }
@@ -100,7 +100,7 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p53fu = state.getPieceOnBoard(Square(5,3));
+      const Piece p53fu = state.pieceOnBoard(Square(5,3));
       CPPUNIT_ASSERT(pins.test(p53fu.number()));
     }
   }
@@ -121,7 +121,7 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p45fu = state.getPieceOnBoard(Square(4,5));
+      const Piece p45fu = state.pieceOnBoard(Square(4,5));
       CPPUNIT_ASSERT(pins.test(p45fu.number()));
     }
     {
@@ -138,7 +138,7 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p45fu = state.getPieceOnBoard(Square(4,5));
+      const Piece p45fu = state.pieceOnBoard(Square(4,5));
       CPPUNIT_ASSERT(pins.test(p45fu.number()));
     }
     {
@@ -155,7 +155,7 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece p45fu = state.getPieceOnBoard(Square(4,5));
+      const Piece p45fu = state.pieceOnBoard(Square(4,5));
       CPPUNIT_ASSERT(pins.test(p45fu.number()));
     }
   }
@@ -175,7 +175,7 @@ public:
 			  "+\n").getInitialState());
       const PieceMask pins = Pin::make(state, BLACK);
       CPPUNIT_ASSERT_EQUAL(1, pins.countBit2());
-      const Piece pin = state.getPieceOnBoard(Square(7,7));
+      const Piece pin = state.pieceOnBoard(Square(7,7));
       CPPUNIT_ASSERT(pins.test(pin.number()));
     }
   }
@@ -193,7 +193,7 @@ public:
       if (black_pins != black_pins2)
 	std::cerr << state;
       CPPUNIT_ASSERT_EQUAL(black_pins, black_pins2);
-      const PieceMask black_pins3 = Pin::makeStep(state, state.getKingSquare<BLACK>(), BLACK);
+      const PieceMask black_pins3 = Pin::makeStep(state, state.kingSquare<BLACK>(), BLACK);
       if (black_pins != black_pins3)
 	std::cerr << state;
       CPPUNIT_ASSERT_EQUAL(black_pins, black_pins3);
@@ -204,7 +204,7 @@ public:
 	std::cerr << state;
       CPPUNIT_ASSERT_EQUAL(white_pins, white_pins2);
 
-      const PieceMask white_pins3 = Pin::makeStep(state, state.getKingSquare<WHITE>(), WHITE);
+      const PieceMask white_pins3 = Pin::makeStep(state, state.kingSquare<WHITE>(), WHITE);
       if (white_pins != white_pins3)
 	std::cerr << state;
       CPPUNIT_ASSERT_EQUAL(white_pins, white_pins3);

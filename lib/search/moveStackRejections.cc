@@ -172,12 +172,12 @@ validSimpleMove(osl::state::NumEffectState const& state,
   for (;; pos+=o) {
     if(pos==to) return true;
     if(pos==moveTo) return false;
-    if(!state.getPieceAt(pos).isEmpty()){
+    if(!state.pieceAt(pos).isEmpty()){
       if(pos==moveFrom){
 	for (pos+=o;; pos+=o) {
 	  if(pos==to) return true;
 	  if(pos==moveTo) return false;
-	  if(!state.getPieceAt(pos).isEmpty()){
+	  if(!state.pieceAt(pos).isEmpty()){
 	    break;
 	  }
 	}
@@ -236,12 +236,12 @@ validCaptureMove(osl::state::NumEffectState const& state,
   for (;; pos+=o) {
     if(pos==to) return true;
     if(pos==moveTo) return false;
-    if(!state.getPieceAt(pos).isEmpty()){
+    if(!state.pieceAt(pos).isEmpty()){
       if(pos==moveFrom){
 	for (pos+=o;; pos+=o) {
 	  if(pos==to) return true;
 	  if(pos==moveTo) return false;
-	  if(!state.getPieceAt(pos).isEmpty()){
+	  if(!state.pieceAt(pos).isEmpty()){
 	    break;
 	  }
 	}

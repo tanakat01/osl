@@ -67,7 +67,7 @@ int main(int argc, char **argv)
 void make1(const NumEffectState& state, const eval::ml::OpenMidEndingEval& eval, PieceValues& values)
 {
   for (int i=0; i<Piece::SIZE; ++i) {
-    const Piece piece = state.getPieceOf(i);
+    const Piece piece = state.pieceOf(i);
     if (! piece.isOnBoard() || unpromote(piece.ptype()) == KING)
       continue;
     const NumEffectState removed(state.emulateCapture(piece, piece.owner()));
@@ -81,13 +81,13 @@ void make2(const NumEffectState& state, const eval::ml::OpenMidEndingEval& eval,
   CArray<int,40> count = {{ 0 }};
   for (int i=0; i<Piece::SIZE; ++i) {
     values[i] = 0;
-    const Piece piece = state.getPieceOf(i);
+    const Piece piece = state.pieceOf(i);
     if (! piece.isOnBoard() || unpromote(piece.ptype()) == KING)
       continue;
     const NumEffectState removed(state.emulateCapture(piece, piece.owner()));
     const eval::ml::OpenMidEndingEval eval_removed(removed);
     for (int j=0; j<Piece::SIZE; ++j) {
-      const Piece piece2 = state.getPieceOf(j);
+      const Piece piece2 = state.pieceOf(j);
       if (! piece2.isOnBoard() || unpromote(piece2.ptype()) == KING || i == j)
 	continue;
       const NumEffectState removed2(removed.emulateCapture(piece2, piece2.owner()));
@@ -119,14 +119,14 @@ void show(const NumEffectState& state)
       const Ptype ptype = PieceStand::order[t];
       bool shown = false;
       for (int i=Ptype_Table.getIndexMin(ptype); i<Ptype_Table.getIndexLimit(ptype); ++i) {
-	const Piece piece = state.getPieceOf(i);
+	const Piece piece = state.pieceOf(i);
 	if (! piece.isOnBoard() || unpromote(piece.ptype()) != ptype
 	    || piece.owner() != indexToPlayer(z))
 	  continue;
 	if (! shown)
 	  std::cout << Ptype_Table.getCsaName(ptype);
 	shown = true;
-	std::cout << "  (" << piece.position().x() << "," << piece.position().y()
+	std::cout << "  (" << piece.square().x() << "," << piece.square().y()
 		  << ") " << (int)(values[piece.number()]*scale);
       }
       if (shown)

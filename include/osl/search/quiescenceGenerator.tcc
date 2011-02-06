@@ -22,21 +22,21 @@ void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
 {
   mask_t pieces = state.effectedMask(P).template selectBit<PTYPE>()
-    & state.getOnBoardMask(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
+    & state.piecesOnBoard(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
   
   if (has_dont_capture && dont_capture.isPiece() && (dont_capture.ptype() == PTYPE))
   {
     while (pieces.any()) {
-      const Piece target = state.getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+      const Piece target = state.pieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       if (target != dont_capture)
-	capture(state, target.position(), moves);
+	capture(state, target.square(), moves);
     }
   }
   else
   {
     while (pieces.any()) {
-      const Piece target = state.getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
-      capture(state, target.position(), moves);
+      const Piece target = state.pieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+      capture(state, target.square(), moves);
     }
   }
   if (((PTYPE == KNIGHT) || (PTYPE == BISHOP))
@@ -96,7 +96,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
       {
 	const Square front_position
 	  = to + DirectionPlayerTraits<U,P>::offset();
-	const Piece front_piece = state.getPieceAt(front_position);
+	const Piece front_piece = state.pieceAt(front_position);
 	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	  continue;
       }
@@ -106,7 +106,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	// 垂れ歩
 	const Square back_position
 	  = to + DirectionPlayerTraits<D,P>::offset();
-	if (state.getPieceOnBoard(back_position).isEmpty())
+	if (state.pieceOnBoard(back_position).isEmpty())
 	  moves.push_back(Move(back_position, PAWN, P));
       }
       const int ptype_value = eval::Ptype_Eval_Table.value(ptype);
@@ -187,13 +187,13 @@ attackMajorPiece(const NumEffectState& state, PieceMask pins,
   for (int i = PtypeTraits<BISHOP>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; i++)
   {
-    const Piece p = state.getPieceOf(i);
+    const Piece p = state.pieceOf(i);
     if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     {
-      const Square target = p.position();
+      const Square target = p.square();
       assert(isMajor(p.ptype()));
       const bool unstable_rook = (p.ptype() == ROOK)
-	&& (state.getPieceAt(target + DirectionPlayerTraits<U, PlayerTraits<P>::opponent>::offset())
+	&& (state.pieceAt(target + DirectionPlayerTraits<U, PlayerTraits<P>::opponent>::offset())
 	    != Piece::EMPTY());	// 前に進めない
       work.clear();
       if (state.hasEffectBy(alt(P), target) && (! unstable_rook))
@@ -236,10 +236,10 @@ escapeNormalPiece(const NumEffectState& state,
   using namespace move_action;
   MoveVector all_moves;
   const Piece attack_piece
-    = state.findCheapThreat(alt(P), escape.position());
+    = state.findCheapThreat(alt(P), escape.square());
   const int attack_ptype_value 
     = eval::Ptype_Eval_Table.value(unpromote(attack_piece.ptype()));
-  const Square escape_from = escape.position();
+  const Square escape_from = escape.square();
   if (! add_support_only)
   {
     GenerateEscape<P>::generateCheap(state, escape, all_moves);
@@ -330,10 +330,10 @@ escapeNormalPiece(const NumEffectState& state,
     const Piece bishop = state.effectPtype<BISHOP>(alt(P), escape_from);
     assert(unpromote(bishop.ptype()) == BISHOP);
     {
-      Square p = bishop.position();
+      Square p = bishop.square();
       const Offset offset = Board_Table.getShortOffset(Offset32(p,escape_from));
       p += offset;
-      while (state.getPieceAt(p).isEmpty())
+      while (state.pieceAt(p).isEmpty())
       {
 	if (state.hasEffectBy<P>(p))
 	{
@@ -354,23 +354,23 @@ void osl::search::QuiescenceGenerator<P>::
 escapeAll(const NumEffectState& state, MoveVector& moves) 
 {
   // 逃げるのは大駒か価値の一番高い駒のみ
-  const PieceMask pieces = state.effectedMask(alt(P)) & state.getOnBoardMask(P);
+  const PieceMask pieces = state.effectedMask(alt(P)) & state.piecesOnBoard(P);
   bool found_attacked_piece = false;
   mask_t m = pieces.selectBit<ROOK>();
   while (m.any())
   {
-    const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<ROOK>::indexNum*32);
+    const Piece p = state.pieceOf(m.takeOneBit()+PtypeFuns<ROOK>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
-	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
+	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.square()));
     found_attacked_piece = true;
     escapeNormalPiece(state, p, moves);
   }
   m = pieces.selectBit<BISHOP>();
   while (m.any())
   {
-    const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<BISHOP>::indexNum*32);
+    const Piece p = state.pieceOf(m.takeOneBit()+PtypeFuns<BISHOP>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
-	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
+	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.square()));
     found_attacked_piece = true;
     escapeNormalPiece(state, p, moves);
   }
@@ -380,18 +380,18 @@ escapeAll(const NumEffectState& state, MoveVector& moves)
   m = pieces.selectBit<GOLD>();
   while (m.any())
   {
-    const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<GOLD>::indexNum*32);
+    const Piece p = state.pieceOf(m.takeOneBit()+PtypeFuns<GOLD>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
-	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
+	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.square()));
     escapeNormalPiece(state, p, moves);
     goto finish;
   }
   m = pieces.selectBit<SILVER>();
   while (m.any())
   {
-    const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<SILVER>::indexNum*32);
+    const Piece p = state.pieceOf(m.takeOneBit()+PtypeFuns<SILVER>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
-	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
+	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.square()));
     escapeNormalPiece(state, p, moves);
     goto finish;
   }
@@ -399,9 +399,9 @@ escapeAll(const NumEffectState& state, MoveVector& moves)
   while (m.any())
   {
     // 成桂は逃げない
-    const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<KNIGHT>::indexNum*32);
+    const Piece p = state.pieceOf(m.takeOneBit()+PtypeFuns<KNIGHT>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
-	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
+	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.square()));
     escapeNormalPiece(state, p, moves, p.ptype()==PKNIGHT);
     goto finish;
   }
@@ -409,9 +409,9 @@ escapeAll(const NumEffectState& state, MoveVector& moves)
   while (m.any())
   {
     // 香，成香は逃げない
-    const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<LANCE>::indexNum*32);
+    const Piece p = state.pieceOf(m.takeOneBit()+PtypeFuns<LANCE>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
-	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
+	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.square()));
     escapeNormalPiece(state, p, moves, true);
     goto finish;
   }
@@ -419,9 +419,9 @@ escapeAll(const NumEffectState& state, MoveVector& moves)
   while (m.any())
   {
     // 歩，と金は逃げない
-    const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<PAWN>::indexNum*32);
+    const Piece p = state.pieceOf(m.takeOneBit()+PtypeFuns<PAWN>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
-	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
+	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.square()));
     escapeNormalPiece(state, p, moves, true);
     goto finish;
   }
@@ -464,10 +464,10 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
   assert(piece.isOnBoardByOwner<P>());
 
   MoveVector all_moves;
-  GeneratePieceOnBoard::generate(state.getTurn(),state,piece,all_moves);
+  GeneratePieceOnBoard::generate(state.turn(),state,piece,all_moves);
    
   const Player Opponent = PlayerTraits<P>::opponent;
-  const Square from = piece.position();
+  const Square from = piece.square();
   
   const bool consider_shadowing
     = state.hasEffectByPtype<LANCE>(Opponent, from)
@@ -480,7 +480,7 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
 	   || AdditionalEffect::hasEffect(state, from, alt(P))));
   BOOST_FOREACH(Move m, all_moves)
   {
-    assert(m.from() == piece.position());
+    assert(m.from() == piece.square());
     if (m.capturePtype() != PTYPE_EMPTY)
       continue;
     const Square to = m.to();
@@ -508,7 +508,7 @@ check(const NumEffectState& state, PieceMask pins, MoveVector& moves,
       bool no_liberty)
 {
   Square8 sendoffs;
-  const Square king_position = state.getKingSquare(alt(P));
+  const Square king_position = state.kingSquare(alt(P));
   effect_util::SendOffSquare::find<P>(state, king_position, sendoffs);
   check(state, pins, no_liberty, sendoffs, moves);
 }
@@ -521,7 +521,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
 {
   using namespace move_action;
   MoveVector all_moves;
-  const Square king_position = state.getKingSquare(alt(P));
+  const Square king_position = state.kingSquare(alt(P));
   move_generator::GenerateAddEffectWithEffect::generate<true>
     (P, state, king_position, all_moves);
 
@@ -553,7 +553,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
 	// 歩の前は読まない
 	const Square front_position
 	  = to + DirectionPlayerTraits<U,P>::offset();
-	const Piece front_piece = state.getPieceAt(front_position);
+	const Piece front_piece = state.pieceAt(front_position);
 	if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	  continue;
       }
@@ -601,7 +601,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
       // 垂れ歩
       const Square back_position
 	= to + DirectionPlayerTraits<D,P>::offset();
-      if (state.getPieceOnBoard(back_position).isEmpty())
+      if (state.pieceOnBoard(back_position).isEmpty())
 	moves.push_back(Move(back_position, PAWN, P));
     }
     moves.push_back(m);
@@ -635,16 +635,16 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 	for (int i = PtypeTraits<ROOK>::indexMin;
 	     i < PtypeTraits<ROOK>::indexLimit; ++i)
 	{
-	  const Piece rook = state.getPieceOf(i);
+	  const Piece rook = state.pieceOf(i);
 	  if (! rook.isOnBoardByOwner<P>() || rook.ptype() == PROOK
-	      || rook.position().template canPromote<P>())
+	      || rook.square().template canPromote<P>())
 	    continue;
-	  const Square mid(m.from().x(), rook.position().y());
-	  if (state.getPieceOnBoard(mid).isEmpty()
+	  const Square mid(m.from().x(), rook.square().y());
+	  if (state.pieceOnBoard(mid).isEmpty()
 	      && state.isEmptyBetween(m.from(), mid)
-	      && state.isEmptyBetween(rook.position(), mid))
+	      && state.isEmptyBetween(rook.square(), mid))
 	  {
-	    const Move m(rook.position(), mid, ROOK, PTYPE_EMPTY, false, P);
+	    const Move m(rook.square(), mid, ROOK, PTYPE_EMPTY, false, P);
 	    moves.push_back(m);
 	  }
 	}
@@ -677,7 +677,7 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   MoveVector major_drop;
   move_generator::AddEffect8<P>::generate(state, all_moves);
 
-  const Square king_position = state.getKingSquare(alt(P));
+  const Square king_position = state.kingSquare(alt(P));
   const int king_x = king_position.x();
   BOOST_FOREACH(Move m, all_moves)
   {
@@ -812,7 +812,7 @@ attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
     {
       const Square front_position
 	= to + DirectionPlayerTraits<U,P>::offset();
-      const Piece front_piece = state.getPieceAt(front_position);
+      const Piece front_piece = state.pieceAt(front_position);
       if (front_piece.ptypeO() == newPtypeO(alt(P),PAWN))
 	continue;
     }
@@ -841,7 +841,7 @@ utilizePromoted(const NumEffectState& state, Piece target,
   bool may_have_additional = false; // 飛車の前とか
   BOOST_FOREACH(Move m, all_moves)
   {
-    assert(m.from() == target.position());
+    assert(m.from() == target.square());
     if (m.capturePtype() != PTYPE_EMPTY)
     {
       if (m.capturePtype() != PAWN)
@@ -893,7 +893,7 @@ breakThreatmate(const NumEffectState& state,
       if (m.isPromote()) 
 	continue;
       if (isMajor(ptype)
-	  && state.hasEffectByPiece(state.getPieceOnBoard(m.from()), target))
+	  && state.hasEffectByPiece(state.pieceOnBoard(m.from()), target))
 	continue;			// already have effect
     }
     const Square to = m.to();
@@ -960,16 +960,16 @@ breakThreatmate(const NumEffectState& state,
   }
   
   
-  const Square king_position = state.getKingSquare(P);
+  const Square king_position = state.kingSquare(P);
   // make a space for king
   {
     for (int i=SHORT8_DIRECTION_MIN; i<=SHORT8_DIRECTION_MAX; ++i)
     {
-      const Piece p = state.getPieceAt(Board_Table.nextSquare
+      const Piece p = state.pieceAt(Board_Table.nextSquare
 				       (P,king_position,Direction(i)));
       if (! (p.isPiece() && p.owner() == P))
 	continue;
-      if (state.hasEffectBy(alt(P), p.position()))
+      if (state.hasEffectBy(alt(P), p.square()))
 	continue;
       move_generator::GeneratePieceOnBoard::generate(P,state, p, all_moves);
     }
@@ -1015,16 +1015,16 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
   for (int i = PtypeTraits<GOLD>::indexMin;
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
-    const Piece p = state.getPieceOf(i);
+    const Piece p = state.pieceOf(i);
     if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
       continue;
-    const Square head = p.position() + DirectionPlayerTraits<D,P>::offset();
-    if (state.getPieceAt(head).isEmpty())
+    const Square head = p.square() + DirectionPlayerTraits<D,P>::offset();
+    if (state.pieceAt(head).isEmpty())
     {
       // TODO: ただの歩は利きがはずれる時に許す
       const int defense = state.countEffect(alt(P), head, pins);
       int attack = state.countEffect(P, head)
-	+ state.hasEffectByPtype<BISHOP>(P, p.position());
+	+ state.hasEffectByPtype<BISHOP>(P, p.square());
       if (defense >= attack)
 	attack += AdditionalEffect::count2(state, head, P);
 
@@ -1035,7 +1035,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 	if (defense <= attack
 	    || state.hasEffectByPtype<BISHOP>(P, origin)) // open attack
 	{
-	  const Piece candidate = state.getPieceAt(origin);
+	  const Piece candidate = state.pieceAt(origin);
 	  if (candidate.ptype() == PAWN && candidate.owner() == P)
 	  {
 	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
@@ -1069,7 +1069,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
       if (generate_long_lance) 
       {
 	for (Square to=head + DirectionPlayerTraits<D,P>::offset(); 
-	     state.getPieceAt(to).isEmpty(); 
+	     state.pieceAt(to).isEmpty(); 
 	     to+=DirectionPlayerTraits<D,P>::offset())
 	{
 	  const int defense = state.countEffect(alt(P), to, pins);
@@ -1082,7 +1082,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
       }
     }
     // knight
-    if (! state.getPieceAt(head).isEdge())
+    if (! state.pieceAt(head).isEdge())
     {
       const Square knight_l = head+DirectionPlayerTraits<DL,P>::offset();
       attackWithKnight(state, pins, knight_l, has_knight, moves);
@@ -1098,7 +1098,7 @@ attackWithKnight(const NumEffectState& state, PieceMask pins,
 		     Square attack_from, 
 		     bool has_knight, MoveVector& moves) 
 {
-  if (state.getPieceAt(attack_from) != Piece::EMPTY())
+  if (state.pieceAt(attack_from) != Piece::EMPTY())
     return;
   
   const int defense = state.countEffect(alt(P), attack_from, pins);
@@ -1112,15 +1112,15 @@ attackWithKnight(const NumEffectState& state, PieceMask pins,
     {
       // 取ると敵の金の守りが外れる
       const Square guarded
-	= gold.position()+DirectionPlayerTraits<U,P>::offset();
-      if (state.getPieceAt(guarded).isOnBoardByOwner(alt(P))
+	= gold.square()+DirectionPlayerTraits<U,P>::offset();
+      if (state.pieceAt(guarded).isOnBoardByOwner(alt(P))
 	  && (state.countEffect(alt(P), guarded) 
 	      <= state.countEffect(P, guarded)))
 	++attack;
     }
     // 取ると角道が開く
     const Square head = attack_from + DirectionPlayerTraits<U,P>::offset();
-    const Piece head_piece = state.getPieceOnBoard(head);
+    const Piece head_piece = state.pieceOnBoard(head);
     if (head_piece.isOnBoardByOwner<PlayerTraits<P>::opponent>()) {
       if (state.hasEffectByPiece(head_piece, attack_from)
 	  && state.hasEffectByPtype<BISHOP>(P, head))
@@ -1139,18 +1139,18 @@ attackWithKnight(const NumEffectState& state, PieceMask pins,
 
   if (defense < attack)
   {
-    mask_t mask=state.getEffect(attack_from).getMask(PtypeFuns<KNIGHT>::indexNum);
+    mask_t mask=state.effectAt(attack_from).getMask(PtypeFuns<KNIGHT>::indexNum);
     mask &= mask_t::makeDirect(PtypeFuns<KNIGHT>::indexMask);
-    mask &= state.getOnBoardMask(P).getMask(PtypeFuns<KNIGHT>::indexNum);
+    mask &= state.piecesOnBoard(P).getMask(PtypeFuns<KNIGHT>::indexNum);
     BOOST_STATIC_ASSERT(PtypeTraits<KNIGHT>::indexLimit < 32);
     while (mask.any())
     {
       const int n = mask.takeOneBit();
-      const Piece knight = state.getPieceOf(n);
+      const Piece knight = state.pieceOf(n);
       if (knight.isPromoted())
 	continue;
       
-      const Move move(knight.position(), attack_from, KNIGHT, PTYPE_EMPTY, false, P);
+      const Move move(knight.square(), attack_from, KNIGHT, PTYPE_EMPTY, false, P);
       assert(state.isAlmostValidMove<false>(move));
       moves.push_back(move);
     }
@@ -1168,12 +1168,12 @@ attackKnightWithPawn(const NumEffectState& state, PieceMask pins,
   for (int i = PtypeTraits<KNIGHT>::indexMin;
        i < PtypeTraits<KNIGHT>::indexLimit; ++i)
   {
-    const Piece p = state.getPieceOf(i);
+    const Piece p = state.pieceOf(i);
     if (p.isOnBoard() && p.ptype() == KNIGHT && p.owner() == alt(P))
     {
-      const Square head = p.position()+DirectionPlayerTraits<D,P>::offset();
+      const Square head = p.square()+DirectionPlayerTraits<D,P>::offset();
       // ただの歩を許すかどうか...
-      if (state.getPieceAt(head).isEmpty())
+      if (state.pieceAt(head).isEmpty())
       {
 	const int defense = state.countEffect(alt(P), head, pins);
 	const int offense = state.countEffect(P, head);
@@ -1181,7 +1181,7 @@ attackKnightWithPawn(const NumEffectState& state, PieceMask pins,
 	    && (! head.canPromote<P>())) // 成りはすでに生成されているはず
 	{
 	  const Square origin = head+DirectionPlayerTraits<D,P>::offset();
-	  const Piece candidate = state.getPieceAt(origin);
+	  const Piece candidate = state.pieceAt(origin);
 	  if (candidate.ptype() == PAWN && candidate.owner() == P)
 	  {
 	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
@@ -1210,24 +1210,24 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
   const bool has_lance  = state.hasPieceOnStand<LANCE>(P);
   const bool has_knight = state.hasPieceOnStand<KNIGHT>(P);
   const bool has_silver = state.hasPieceOnStand<SILVER>(P);
-  const Square opponent_king = state.getKingSquare(alt(P));
+  const Square opponent_king = state.kingSquare(alt(P));
   for (int i = PtypeTraits<SILVER>::indexMin;
        i < PtypeTraits<SILVER>::indexLimit; ++i)
   {
-    const Piece p = state.getPieceOf(i);
+    const Piece p = state.pieceOf(i);
     if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
       continue;
 
-    const Square head = p.position()+DirectionPlayerTraits<D,P>::offset();
-    if (state.getPieceAt(head).isEmpty())
+    const Square head = p.square()+DirectionPlayerTraits<D,P>::offset();
+    if (state.pieceAt(head).isEmpty())
     {
       const int defense = state.countEffect(alt(P), head, pins);
       int attack = state.countEffect(P, head) 
-	+ state.hasEffectByPtype<BISHOP>(P, p.position());
+	+ state.hasEffectByPtype<BISHOP>(P, p.square());
       if (defense >= attack)
 	attack += AdditionalEffect::count2(state, head, P);
       const bool near_king 
-	= Neighboring8Direct::hasEffect(state, p.ptypeO(), p.position(),
+	= Neighboring8Direct::hasEffect(state, p.ptypeO(), p.square(),
 					opponent_king);
       if (defense > attack)
       {
@@ -1238,7 +1238,7 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
       if (! head.canPromote<P>()) // 成りはすでに生成されているはず
       {
 	const Square origin = head+DirectionPlayerTraits<D,P>::offset();
-	const Piece candidate = state.getPieceAt(origin);
+	const Piece candidate = state.pieceAt(origin);
 	if (candidate.ptype() == PAWN && candidate.owner() == P)
 	{
 	  const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
@@ -1267,7 +1267,7 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
       }
     }
     // knight
-    if (! state.getPieceAt(head).isEdge())
+    if (! state.pieceAt(head).isEdge())
     {
       const Square knight_l = head+DirectionPlayerTraits<DL,P>::offset();
       attackWithKnight(state, pins, knight_l, has_knight, moves);
@@ -1276,11 +1276,11 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
     }
     // ppawn
     const CArray<Square,2> side = {{
-      p.position() + DirectionTraits<L>::blackOffset(),
-      p.position() + DirectionTraits<R>::blackOffset(),
+      p.square() + DirectionTraits<L>::blackOffset(),
+      p.square() + DirectionTraits<R>::blackOffset(),
     }};
     BOOST_FOREACH(Square s, side) {
-      if (! state.getPieceAt(s).isEmpty())
+      if (! state.pieceAt(s).isEmpty())
 	continue;
       if (state.countEffect(P, s) 
 	  < state.countEffect(alt(P), s))
@@ -1290,8 +1290,8 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 
       BOOST_FOREACH(Move m, candidate) {
 	if (m.isPromote() 
-	    || state.hasEffectByPiece(state.getPieceOnBoard(m.from()),
-				      p.position()))
+	    || state.hasEffectByPiece(state.pieceOnBoard(m.from()),
+				      p.square()))
 	  continue;
 	assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
 	moves.push_back(m);
@@ -1304,7 +1304,7 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 kingWalk(const NumEffectState& state, MoveVector& moves)
 {
-  const Piece my_king = state.getKingPiece<P>();
+  const Piece my_king = state.kingPiece<P>();
   MoveVector all_moves;
   move_generator::GeneratePieceOnBoard::generate(P,state, my_king, all_moves);
 
@@ -1321,7 +1321,7 @@ void osl::search::QuiescenceGenerator<P>::
 escapeKing(const NumEffectState& state, MoveVector& moves) 
 {
   MoveVector all_moves;
-  GenerateEscape<P>::generateCheap(state, state.template getKingPiece<P>(), all_moves);
+  GenerateEscape<P>::generateCheap(state, state.template kingPiece<P>(), all_moves);
 
   BOOST_FOREACH(Move m, all_moves)
   {
@@ -1361,7 +1361,7 @@ escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
   bool has_safe_move = false;
   assert(moves.empty());
   MoveVector all_moves;
-  GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), all_moves);
+  GenerateEscape<P>::generate(state, state.template kingPiece<P>(), all_moves);
 
   Square last_drop_to = Square::STAND();
   MoveVector drops;
@@ -1412,12 +1412,12 @@ advanceBishop(const NumEffectState& state, MoveVector& moves)
   for (int i = PtypeTraits<BISHOP>::indexMin;
        i < PtypeTraits<BISHOP>::indexLimit; ++i)
   {
-    const Piece bishop = state.getPieceOf(i);
+    const Piece bishop = state.pieceOf(i);
     if (! bishop.isOnBoardByOwner<P>())
       continue;
     if (bishop.ptype() != BISHOP)
       continue;
-    const Square from = bishop.position();
+    const Square from = bishop.square();
     if (state.hasEffectBy<PlayerTraits<P>::opponent>(from))
       continue;			// escape は重複
     advanceBishop<UL>(state, from, moves);
@@ -1434,7 +1434,7 @@ advanceBishop(const NumEffectState& state,
   const Offset offset = DirectionPlayerTraits<DIR,P>::offset();
   for (Square to=from+offset;; to+=offset)
   {
-    if (! state.getPieceAt(to).isEmpty())
+    if (! state.pieceAt(to).isEmpty())
       break;		// capture は重複．ついでに盤外判定
     if (to.canPromote<P>())
       break;		// promote は重複
@@ -1460,7 +1460,7 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
   }
   const Square attack_from = last_move.to();
   const Square attack_to = attack_from+DirectionPlayerTraits<D,P>::offset();
-  const Piece target = state.getPieceOnBoard(attack_to);
+  const Piece target = state.pieceOnBoard(attack_to);
   if (! target.isOnBoardByOwner<P>())
     return;
 

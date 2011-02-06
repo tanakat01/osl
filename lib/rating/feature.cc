@@ -57,8 +57,8 @@ struct osl::rating::ImmediateAddSupport::Test
   template <Player P>
   void doAction(Piece /*piece*/, Square last_attack)
   {
-    const Piece attacked = state.getPieceAt(last_attack);
-    if (attacked.isOnBoardByOwner(state.getTurn())
+    const Piece attacked = state.pieceAt(last_attack);
+    if (attacked.isOnBoardByOwner(state.turn())
 	&& state.hasEffectFromTo(move.ptypeO(), move.to(), last_attack))
       *result = true;
   }
@@ -86,7 +86,7 @@ ImmediateAddSupport::match(const NumEffectState& state, Move move, const RatingE
     return false;		// TakeBack は除く
   bool result = false;
   Test action(&result, state, move);
-  state.forEachEffectOfPiece(state.getPieceOnBoard(last_to), action);
+  state.forEachEffectOfPiece(state.pieceOnBoard(last_to), action);
   return result;
 }
 
@@ -100,7 +100,7 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
   if (last_to==move.to())
     return -1;		// TakeBack は除く
   bool result = false;
-  const Piece last_piece = state.getPieceOnBoard(last_to);
+  const Piece last_piece = state.pieceOnBoard(last_to);
   // BoardMask state.changedEffects(alt(Turn))?
   if (! Ptype_Table.hasLongMove(last_piece.ptype()))
   {
@@ -109,13 +109,13 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
   }
   else
   {
-    const Player Turn = state.getTurn();
-    PieceMask pieces = state.getOnBoardMask(Turn) & state.effectedMask(alt(Turn));
+    const Player Turn = state.turn();
+    PieceMask pieces = state.piecesOnBoard(Turn) & state.effectedMask(alt(Turn));
     mask_t m = pieces.getMask(0);
     while (m.any()) {
-      const Piece p = state.getPieceOf(m.takeOneBit());
-      if (state.hasEffectByPiece(last_piece, p.position())
-	  && state.hasEffectFromTo(move.ptypeO(), move.to(), p.position())) {
+      const Piece p = state.pieceOf(m.takeOneBit());
+      if (state.hasEffectByPiece(last_piece, p.square())
+	  && state.hasEffectFromTo(move.ptypeO(), move.to(), p.square())) {
 	result = true;
 	break;
       }
@@ -124,9 +124,9 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
     if (! result) {
       m = pieces.getMask(1);
       while (m.any()) {
-	const Piece p = state.getPieceOf(m.takeOneBit()+32);
-	if (state.hasEffectByPiece(last_piece, p.position())
-	    && state.hasEffectFromTo(move.ptypeO(), move.to(), p.position())) {
+	const Piece p = state.pieceOf(m.takeOneBit()+32);
+	if (state.hasEffectByPiece(last_piece, p.square())
+	    && state.hasEffectFromTo(move.ptypeO(), move.to(), p.square())) {
 	  result = true;
 	  break;
 	}

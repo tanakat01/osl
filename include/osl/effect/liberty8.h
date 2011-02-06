@@ -31,7 +31,7 @@ namespace osl
       }
       void operator()(Piece p){
 #if 1
-	const Square from=p.position();
+	const Square from=p.square();
 	const NearMask shortMask = Liberty8_Table.
 	  getShortMask<PlayerTraits<P>::opponent>(p.ptype(), from, target);
 	liberty.andMask(shortMask);
@@ -40,7 +40,7 @@ namespace osl
 	  LongEffect8 longEffect8=
 	    Liberty8_Table.
 	    getLongEffect<PlayerTraits<P>::opponent>(p.ptype(),
-						     p.position(),
+						     p.square(),
 						     target);
 	  Offset offset=longEffect8.getOffset();
 	  if(offset.zero()) return;
@@ -62,7 +62,7 @@ namespace osl
 	if(T==ROOK){
 	  LongEffect8 longEffect8=
 	    Liberty8_Table.
-	    getLongEffect2<PlayerTraits<P>::opponent>(p.position(),
+	    getLongEffect2<PlayerTraits<P>::opponent>(p.square(),
 						      target);
 	  unsigned int mask0=longEffect8.getMask(0);
 	  if(mask0==0) return;
@@ -85,7 +85,7 @@ namespace osl
 	}
 	if(state.hasEffectTo(p,target)){
 	  Direction longDirection=
-	    Board_Table.getLongDirection<P>(target,p.position());
+	    Board_Table.getLongDirection<P>(target,p.square());
 	  // 駒がある方向に長い利きをもっていて
 	  // かつ逆方向に短い利きを持っていることはないので，
 	  // これで良いことにする
@@ -162,7 +162,7 @@ Liberty8<P>::Liberty8(NumEffectState const& state, Square target)
   /**
    * targetには必ず P 側の駒があるべき
    */
-  assert(state.getPieceAt(target).template isOnBoardByOwner<P>());
+  assert(state.pieceAt(target).template isOnBoardByOwner<P>());
   /**
    * 10近傍の駒の有無を記録
    * 本当は8近傍で良いのだが

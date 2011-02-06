@@ -420,7 +420,7 @@ struct osl::checkmate::Dfpn::Tree
   {
     return state.inCheck(P);
   }
-  const Piece king(Player P) const { return state.getKingPiece(P); }
+  const Piece king(Player P) const { return state.kingPiece(P); }
   void newVisit(Player P, Move move, const HashKey& next_hash)
   {
     assert(P == move.player());
@@ -1188,7 +1188,7 @@ Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
     root.threshold = ProofDisproof(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL);
     root.white_stand = PieceStand(WHITE, state);
     root.moved = last_move;
-    if (state.getTurn() == BLACK)
+    if (state.turn() == BLACK)
       attack<BLACK>();
     else
       attack<WHITE>();
@@ -1261,7 +1261,7 @@ Dfpn::tryProofMain(const NumEffectState& state, const HashKey& key,
   root.white_stand = PieceStand(WHITE, state);
   root.moved = last_move;
 
-  root.record = (state.getTurn() == BLACK) 
+  root.record = (state.turn() == BLACK) 
     ? table->probe<BLACK>(root.hash_key, root.white_stand)
     : table->probe<WHITE>(root.hash_key, root.white_stand);
   if (root.record.proof_disproof.isFinal() || root.record.tried_oracle > oracle_id) {
@@ -1270,7 +1270,7 @@ Dfpn::tryProofMain(const NumEffectState& state, const HashKey& key,
   }
 
   try {
-    if (state.getTurn() == BLACK)
+    if (state.turn() == BLACK)
       proofOracleAttack<BLACK,UseTable>(oracle);
     else
       proofOracleAttack<WHITE,UseTable>(oracle);
@@ -1301,7 +1301,7 @@ Dfpn::hasEscapeMove(const NumEffectState& state,
 		    size_t limit, Move last_move)
 {
   assert(table);
-  if (! state.hasEffectBy(alt(state.getTurn()), state.getKingSquare(state.getTurn())))
+  if (! state.hasEffectBy(alt(state.turn()), state.kingSquare(state.turn())))
     return ProofDisproof::NoCheckmate();
   if (! table)
     return ProofDisproof();
@@ -1319,14 +1319,14 @@ Dfpn::hasEscapeMove(const NumEffectState& state,
     root.clear();
     root.threshold = ProofDisproof(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL);
     root.white_stand = PieceStand(WHITE, state);
-    if (state.getTurn() == BLACK)
+    if (state.turn() == BLACK)
       defense<WHITE>();
     else
       defense<BLACK>();
 
     if (root.record.need_full_width) {
       root.clear();
-      if (state.getTurn() == BLACK)
+      if (state.turn() == BLACK)
 	defense<WHITE>();
       else
 	defense<BLACK>();
@@ -1357,7 +1357,7 @@ namespace osl
       const NumEffectState *state;
       move_compare(const NumEffectState& s) : state(&s)
       {
-	assert(Turn == state->getTurn());
+	assert(Turn == state->turn());
       }
       tuple_t convert(Move m) const
       {
@@ -1414,15 +1414,15 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves, bool &ha
   {
     move_action::Store store(moves);
     move_generator::AddEffectWithEffect<move_action::Store>::template generate<P,true>
-      (state,state.getKingPiece(alt(P)).position(),store,has_pawn_checkmate);
+      (state,state.kingPiece(alt(P)).square(),store,has_pawn_checkmate);
   }
   BOOST_FOREACH(Move move, moves)
   {
     if(move.hasIgnoredUnpromote<P>()){
       if(Ptype_Table.getEffect(unpromote(move.ptypeO()),move.to(),
-			       state.getKingSquare(alt(P))).hasEffect()
+			       state.kingSquare(alt(P))).hasEffect()
 	 || (state.pinOrOpen(alt(P)).test
-	     (state.getPieceAt(move.from()).number())))
+	     (state.pieceAt(move.from()).number())))
 	moves.push_back(move.unpromote());
     }
   }
@@ -1524,8 +1524,8 @@ Dfpn::attack()
 #endif
 #ifdef CHECKMATE_A3_GOLD
       || (record.proof_disproof == ProofDisproof(1,1) && tree->state.hasPieceOnStand<GOLD>(P)
-	  && (tree->king(alt(P)).position().x() <= 3 || tree->king(alt(P)).position().x() >= 7
-	      || tree->king(alt(P)).position().template squareForBlack<P>().y() <= 3))
+	  && (tree->king(alt(P)).square().x() <= 3 || tree->king(alt(P)).square().x() >= 7
+	      || tree->king(alt(P)).square().template squareForBlack<P>().y() <= 3))
 #endif
     )
   {
@@ -1589,7 +1589,7 @@ Dfpn::attack()
   {
     node.allocate(node.moves.size());
     const King8Info info_modified 
-      = Edge_Table.resetEdgeFromLiberty(alt(P), tree->king(alt(P)).position(), King8Info(tree->state.Iking8Info(alt(P))));
+      = Edge_Table.resetEdgeFromLiberty(alt(P), tree->king(alt(P)).square(), King8Info(tree->state.Iking8Info(alt(P))));
     for (size_t i=0; i<node.moves.size(); ++i) {
 #ifdef MEMORIZE_SOLVED_IN_BITSET
       if (record.solved & (1ull << i))
@@ -1713,7 +1713,7 @@ Dfpn::attack()
 		    && ! tree->state.hasEffectBy(alt(P), node.moves[i].to()))) {
 	      const EffectContent e
 		= Ptype_Table.getEffect(node.moves[i].ptypeO(),
-					Offset32(tree->king(alt(P)).position(), node.moves[i].to()));
+					Offset32(tree->king(alt(P)).square(), node.moves[i].to()));
 	      if (! e.hasUnblockableEffect()) {
 		size_t *target = &max_drop_disproof_lance;
 		if (unpromote(node.moves[i].ptype()) == ROOK)
@@ -1840,7 +1840,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
 #ifdef GRAND_PARENT_DELAY
   const bool delay_node = last_to != Square() 
       && state.hasEffectBy(alt(P), last_to)
-      && (state.hasEffectNotBy(alt(P), state.getKingPiece(alt(P)), last_to)
+      && (state.hasEffectNotBy(alt(P), state.kingPiece(alt(P)), last_to)
 	  || ! state.hasEffectBy(P, last_to));
   if (delay_node)
   {
@@ -1957,9 +1957,9 @@ Dfpn::defense()
     return;
   const bool grand_parent_simulation = grandParentSimulationSuitable();
   if (record.last_to == Square())
-    record.last_to = grand_parent_simulation ? node.moved.to() : tree->king(alt(P)).position();
+    record.last_to = grand_parent_simulation ? node.moved.to() : tree->king(alt(P)).square();
   const Square grand_parent_delay_last_to
-    = (record.last_to != tree->king(alt(P)).position()) ? record.last_to : Square();
+    = (record.last_to != tree->king(alt(P)).square()) ? record.last_to : Square();
 
   generateEscape<P>(tree->state, record.need_full_width, grand_parent_delay_last_to, node.moves);
   if (node.moves.empty() && ! record.need_full_width) {
@@ -2349,17 +2349,17 @@ Dfpn::analyze(const PathEncoding& path_src,
     }
     std::cerr << "\n";
     DfpnMoveVector moves;
-    if (state.getTurn() == table->attack()) {
+    if (state.turn() == table->attack()) {
       bool has_pawn_checkmate=false;
-      if (state.getTurn() == BLACK)
+      if (state.turn() == BLACK)
 	generateCheck<BLACK>(state, moves, has_pawn_checkmate);
       else
 	generateCheck<WHITE>(state, moves, has_pawn_checkmate);
     }    
     else {
       const Square grand_parent_delay_last_to
-	= (record.last_to != state.getKingSquare(state.getTurn())) ? record.last_to : Square();
-      if (state.getTurn() == BLACK)
+	= (record.last_to != state.kingSquare(state.turn())) ? record.last_to : Square();
+      if (state.turn() == BLACK)
 	generateEscape<WHITE>(state, true, grand_parent_delay_last_to, moves);
       else
 	generateEscape<BLACK>(state, true, grand_parent_delay_last_to, moves);
@@ -2567,9 +2567,9 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
   // move generation
   const bool grand_parent_simulation = grandParentSimulationSuitable();
   if (record.last_to == Square())
-    record.last_to = grand_parent_simulation ? node.moved.to() : tree->king(alt(P)).position();
+    record.last_to = grand_parent_simulation ? node.moved.to() : tree->king(alt(P)).square();
   const Square grand_parent_delay_last_to
-    = (record.last_to != tree->king(alt(P)).position()) ? record.last_to : Square();
+    = (record.last_to != tree->king(alt(P)).square()) ? record.last_to : Square();
   generateEscape<P>(tree->state, true, grand_parent_delay_last_to, node.moves);
   if (node.moves.empty()) {
     record.setProofPieces(ProofPieces::leaf(tree->state, P, record.stands[P]));

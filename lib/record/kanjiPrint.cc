@@ -210,7 +210,7 @@ print(const osl::state::SimpleState& state,
     os << '|';  
     for(int x=9;x>0;x--)
     {
-      const PtypeO ptypeo = state.getPieceOnBoard(Square(x,y)).ptypeO();
+      const PtypeO ptypeo = state.pieceOnBoard(Square(x,y)).ptypeO();
       const std::string piece =
 	IconvConvert::eucToLang(pieces->kanji(ptypeo));
       if (last_move && 
@@ -257,7 +257,7 @@ print(const osl::state::SimpleState& state,
 	 << count << " ";
   }
   os << std::endl;  
-  os << state.getTurn() << std::endl;
+  os << state.turn() << std::endl;
 }
 
 /* ------------------------------------------------------------------------- */

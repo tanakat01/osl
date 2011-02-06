@@ -74,7 +74,7 @@ namespace osl
 
 	static unsigned int indexOf(Piece piece)
 	{
-	  return indexOf(piece.position(), piece.ptypeO());
+	  return indexOf(piece.square(), piece.ptypeO());
 	}
 	static unsigned int indexOf(Piece p1, Piece p2)
 	{
@@ -83,7 +83,7 @@ namespace osl
 
 	static unsigned int indexOfPieceNum(const SimpleState& s, int id)
 	{
-	  return indexOf(s.getPieceOf(id));
+	  return indexOf(s.pieceOf(id));
 	}
 
 

@@ -80,7 +80,7 @@ void ProofDisproofPieces::test_proof0tesuki0()
   NumEffectState nState(state);
   NtesukiSearcher searcher(nState, gam.get(),  TABLE_LIMIT, &stop_flag, OslConfig::verbose(), 1);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
   HashKey key (state);
@@ -113,7 +113,7 @@ void ProofDisproofPieces::test_proof1tesuki0()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key (state);
@@ -145,7 +145,7 @@ void ProofDisproofPieces::test_proof1tesuki1()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key (state);
@@ -182,7 +182,7 @@ void ProofDisproofPieces::test_proof1tesuki2()
 			   osl::ntesuki::NtesukiRecord::no_is,
 			   2);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key (state);
@@ -399,7 +399,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose(), 1);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
   HashKey key (state);
@@ -432,7 +432,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose(), 1);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
   HashKey key (state);
@@ -486,7 +486,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
 			   osl::ntesuki::NtesukiRecord::no_is,
 			   2);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key (state);
@@ -527,7 +527,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
 			   osl::ntesuki::NtesukiRecord::no_is,
 			   2);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key (state);
@@ -567,7 +567,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
 			   osl::ntesuki::NtesukiRecord::no_is,
 			   2);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key (state);
@@ -608,7 +608,7 @@ void ProofDisproofPieces::test_proofKatagyoku0()
 			   &stop_flag, OslConfig::verbose());
 
   const int ntesuki_num =
-    searcher.searchSlow(nState.getTurn());
+    searcher.searchSlow(nState.turn());
 
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
   HashKey key (state);
@@ -640,7 +640,7 @@ void ProofDisproofPieces::test_disproof0tesuki0()
   NumEffectState nState(state);
   NtesukiSearcher searcher(nState, gam.get(),  TABLE_LIMIT, &stop_flag, OslConfig::verbose(), 1);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
   HashKey key (state);
@@ -672,7 +672,7 @@ void ProofDisproofPieces::test_disproof0tesuki1()
   NumEffectState nState(state);
   NtesukiSearcher searcher(nState, gam.get(),  TABLE_LIMIT, &stop_flag, OslConfig::verbose(), 1);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
   HashKey key (state);
@@ -710,7 +710,7 @@ void ProofDisproofPieces::test_disproof1tesuki0()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
   HashKey key (state);
@@ -787,7 +787,7 @@ void ProofDisproofPieces::test_disproof1tesuki1_1()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
   HashKey key (state);
@@ -826,7 +826,7 @@ void ProofDisproofPieces::test_disproof1tesuki1_2()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
   HashKey key (state);

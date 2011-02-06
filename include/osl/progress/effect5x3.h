@@ -42,7 +42,7 @@ namespace osl
        * 一致しないとして呼び出すことがある．
        */
       static int makeProgress(Player defense, const NumEffectState& state){
-	return makeProgressAll(defense,state,state.getKingSquare(defense));
+	return makeProgressAll(defense,state,state.kingSquare(defense));
       }
       static int makeProgress(const NumEffectState& state)
       {

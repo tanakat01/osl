@@ -99,8 +99,8 @@ namespace osl
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	return count(state, move.to(), state.getTurn()) == self
-	  && count(state, move.to(), alt(state.getTurn())) == opponent;
+	return count(state, move.to(), state.turn()) == self
+	  && count(state, move.to(), alt(state.turn())) == opponent;
       }
       bool effectiveInCheck() const { return true; }
     };
@@ -169,7 +169,7 @@ namespace osl
 	  break;
 	case ESCAPE:
 	  if (last_move.isDrop() || last_move.capturePtype() != PTYPE_EMPTY
-	      || ! state.hasEffectBy(state.getTurn(), last_move.from()))
+	      || ! state.hasEffectBy(state.turn(), last_move.from()))
 	    return false;
 	  break;
 	case OTHER:
@@ -203,16 +203,16 @@ namespace osl
       {
 	if (move.isDrop() || env.progress.value() > 8)
 	  return false;
-	Piece rook1 = state.getPieceOf(PtypeTraits<ROOK>::indexMin);
-	Piece rook2 = state.getPieceOf(PtypeTraits<ROOK>::indexMin + 1);
-	if (move.from() == rook2.position()) 
+	Piece rook1 = state.pieceOf(PtypeTraits<ROOK>::indexMin);
+	Piece rook2 = state.pieceOf(PtypeTraits<ROOK>::indexMin + 1);
+	if (move.from() == rook2.square()) 
 	  std::swap(rook1, rook2);
-	if (move.from() != rook1.position() 
-	    || rook2.position().isPieceStand()
+	if (move.from() != rook1.square() 
+	    || rook2.square().isPieceStand()
 	    || rook2.owner() == move.player()
-	    || rook2.position().x() != move.to().x())
+	    || rook2.square().x() != move.to().x())
 	  return false;
-	return (move.to().y() - rook2.position().y())*playerToMul(move.player()) > 0;
+	return (move.to().y() - rook2.square().y())*playerToMul(move.player()) > 0;
       }
     };
 
@@ -227,7 +227,7 @@ namespace osl
       {
 	if (! (move.isDrop() && move.ptype() == LANCE))
 	  return false;
-	return state.getPieceOnBoard(front).isEmpty()
+	return state.pieceOnBoard(front).isEmpty()
 	  && state.hasPieceOnStand<PAWN>(alt(move.player()))
 	  && !state.isPawnMaskSet(alt(move.player()), front.x());
       }

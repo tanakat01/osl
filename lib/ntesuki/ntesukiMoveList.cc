@@ -13,7 +13,7 @@ NtesukiMoveList(const NumEffectState& state,
 		const osl::MoveVector& mv)
 {
   ntesuki_assert(empty());
-  if (!state.getKingSquare(alt(state.getTurn())).isOnBoard())
+  if (!state.kingSquare(alt(state.turn())).isOnBoard())
   {
     for (size_t i = 0; i < mv.size(); ++i)
     {

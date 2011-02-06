@@ -63,7 +63,7 @@ namespace osl
       CArray<CArray<char,PTYPE_SIZE-PTYPE_BASIC_MIN>,2> stand_count;
 
       /** 手番 */
-      Player turn;
+      Player player_to_move;
       PieceMask used_mask;
 
       friend class osl::apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>;
@@ -86,38 +86,38 @@ namespace osl
       // private:
       void initPawnMask();
     public:
-      const Piece getPieceOf(int num) const{
+      const Piece pieceOf(int num) const{
 	return pieces[num];
       }
       void setPieceOf(int num,Piece p) {
 	pieces[num]=p;
       }
       template<Player P>
-      const Piece getKingPiece() const{
-	return getPieceOf(KingTraits<P>::index);
+      const Piece kingPiece() const{
+	return pieceOf(KingTraits<P>::index);
       }
-      const Piece getKingPiece(Player P) const{
+      const Piece kingPiece(Player P) const{
 	assert(isValid(P));
 	if (P==BLACK)
-	  return getKingPiece<BLACK>();
+	  return kingPiece<BLACK>();
 	else
-	  return getKingPiece<WHITE>();
+	  return kingPiece<WHITE>();
       }
       template<Player P>
-      Square getKingSquare() const{
-	return getKingPiece<P>().position();
+      Square kingSquare() const{
+	return kingPiece<P>().square();
       }
-      Square getKingSquare(Player player) const{
+      Square kingSquare(Player player) const{
 	assert(isValid(player));
 	if (player==BLACK)
-	  return getKingSquare<BLACK>();
+	  return kingSquare<BLACK>();
 	else
-	  return getKingSquare<WHITE>();
+	  return kingSquare<WHITE>();
       }
 
-      void setBoard(Square pos,Piece piece)
+      void setBoard(Square sq,Piece piece)
       {
-	board[pos.index()]=piece;
+	board[sq.index()]=piece;
       }
     protected:
       PieceMask& standMask(Player p) {
@@ -134,12 +134,12 @@ namespace osl
       }
       // protected:
       /** (internal) */
-      void clearPawn(Player pl,Square pos){
-	pawnMask[pl].clear(pos);
+      void clearPawn(Player pl,Square sq){
+	pawnMask[pl].clear(sq);
       }
       /** (internal) */
-      void setPawn(Player pl,Square pos){
-	pawnMask[pl].set(pos);
+      void setPawn(Player pl,Square sq){
+	pawnMask[pl].set(sq);
       }
     public:      
       bool isPawnMaskSet(Player player, int x) const
@@ -150,23 +150,24 @@ namespace osl
       template<Player P>
       bool isPawnMaskSet(int x)const {return isPawnMaskSet(P,x); }
 
-      void setPiece(Player player,Square pos,Ptype ptype);
+      void setPiece(Player player,Square sq,Ptype ptype);
       void setPieceAll(Player player);
 
       /**
-       * @param pos は isOnboardを満たす Square の12近傍(8近傍+桂馬の利き)
-       * ! isOnBoard(pos) の場合は PIECE_EDGE を返す
+       * @param sq は isOnboardを満たす Square の12近傍(8近傍+桂馬の利き)
+       * ! isOnBoard(sq) の場合は PIECE_EDGE を返す
        */
-      const Piece getPieceAt(Square pos) const { return board[pos.index()];}
-      const Piece* getPiecePtr(Square pos) const { return &board[pos.index()];}
-      const Piece getPieceOnBoard(Square pos) const
+      const Piece pieceAt(Square sq) const { return board[sq.index()];}
+      const Piece operator[](Square sq) const { return pieceAt(sq);}
+      const Piece* getPiecePtr(Square sq) const { return &board[sq.index()];}
+      const Piece pieceOnBoard(Square sq) const
       {
-	assert(pos.isOnBoard());
-	return getPieceAt(pos);
+	assert(sq.isOnBoard());
+	return pieceAt(sq);
       }
 
       bool isOnBoard(int num) const {
-	return getPieceOf(num).isOnBoard();
+	return pieceOf(num).isOnBoard();
       }
       /**
        * 持駒の枚数を数える
@@ -201,22 +202,22 @@ namespace osl
       {
 	assert(! diff.zero());
 	cur += diff;
-	while (getPieceAt(cur) == Piece::EMPTY())
+	while (pieceAt(cur) == Piece::EMPTY())
 	  cur += diff;
-	return getPieceAt(cur);
+	return pieceAt(cur);
       }
     
       void setTurn(Player player) {
-	turn=player;
+	player_to_move=player;
       }
-      Player getTurn() const{
-	return turn;
+      Player turn() const{
+	return player_to_move;
       }
       /**
        * 手番を変更する
        */
       void changeTurn() {
-	osl::changeTurn(turn);
+	player_to_move = alt(player_to_move);
       }
       void makeMovePass() { changeTurn(); }
 
@@ -263,12 +264,12 @@ namespace osl
 	assert(from.isOnBoard());
 	assert(! offset.zero());
 	assert(offset==Board_Table.getShortOffset(Offset32(to,from)));
-	Square pos=from+offset;
-	for (; getPieceAt(pos).isEmpty(); pos+=offset) {
-	  if (!pieceExistsAtTo && pos==to) 
+	Square sq=from+offset;
+	for (; pieceAt(sq).isEmpty(); sq+=offset) {
+	  if (!pieceExistsAtTo && sq==to) 
 	    return true;
 	}
-	return pos==to;
+	return sq==to;
       
       }
       /**
@@ -313,7 +314,7 @@ namespace osl
 			   Square from, Square to, int promoteMask,
 			   Piece& oldPiece, int& num)
       {
-	oldPiece=s.getPieceAt(from);
+	oldPiece=s.pieceAt(from);
 	Piece newPiece=oldPiece.promoteWithMask(promoteMask);
 	newPiece+=(to-from);
 	num=oldPiece.number();
@@ -385,7 +386,7 @@ namespace osl
 	numLow=ownMochigoma.bsf();
 	num=numLow|(numIndex<<5);
 #endif
-	oldPiece=s.getPieceOf(num);
+	oldPiece=s.pieceOf(num);
 	Piece p=oldPiece;
 	p += to-Square::STAND();
 
@@ -457,7 +458,7 @@ namespace osl
 	num1Mask=PieceMask::numToMask(num1);
 
 	s.standMask(P).xorMask(num1Index,num1Mask);
-	oldPiece=s.getPieceAt(from);
+	oldPiece=s.pieceAt(from);
 	Piece newPiece=oldPiece.promoteWithMask(promoteMask);
 	newPiece+=(to-from);
 	num0=oldPiece.number();

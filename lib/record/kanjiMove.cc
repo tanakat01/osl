@@ -363,7 +363,7 @@ KanjiMove::strToMove(const std::string& orig,
   std::string str(orig);
   assert(orig.size() >= 4*2 || (str.substr(2,2) == K_ONAZI && orig.size() >= 3*2));
   const osl::Player player = str.substr(0,2) == K_BLACK_SIGN ? osl::BLACK : osl::WHITE;
-  assert(player == state.getTurn());
+  assert(player == state.turn());
   str.erase(0,2);
 
   Square to_pos;

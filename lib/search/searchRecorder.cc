@@ -38,7 +38,7 @@ void osl::search::
 CountRecorder::recordInvalidMoveInTable(const SimpleState& state,
 					const MoveLogProb& move, int limit) const
 {
-  std::cerr << "?? invalid move in table " << move.getMove() << " " << move.getLogProb()
+  std::cerr << "?? invalid move in table " << move.move() << " " << move.logProb()
 	    << " limit " << limit << "\n"
 	    << state;
 }
@@ -147,8 +147,8 @@ SearchRecorder::tryMove(const MoveLogProb& m, int last_f, int limit) const
   {
     std::ostream& os = stream();
     os << "==> ";
-    csaShow(os, m.getMove());
-    os << " " << m.getLogProb() << "\t" 
+    csaShow(os, m.move());
+    os << " " << m.logProb() << "\t" 
        << "last_f: " << last_f << " limit: " << limit << "\n";
     recorder->flush();
   }
@@ -163,8 +163,8 @@ SearchRecorder::retryMove(const MoveLogProb& m, int last_f, int limit,
   {
     std::ostream& os = stream();
     os << "ex" << retryCount << "> ";
-    csaShow(os, m.getMove());
-    os << " " << m.getLogProb() << "\t" 
+    csaShow(os, m.move());
+    os << " " << m.logProb() << "\t" 
        << "last_f: " << last_f << " limit: " << limit << "\n";
     recorder->flush();
   }
@@ -178,7 +178,7 @@ SearchRecorder::recordValue(const MoveLogProb& m, int val, bool betterMove, int 
   {
     std::ostream& os = stream();
     os << "<== " << val << "\t";
-    csaShow(os, m.getMove());
+    csaShow(os, m.move());
     os << "\n";
     recorder->flush();    
   }
@@ -220,7 +220,7 @@ SearchRecorder::tableHitUpperBound(Player p, int val, int last_f, int limit) con
 void osl::search::
 SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& best_move, int val, int limit) const
 {
-  const Move move = best_move.getMove();
+  const Move move = best_move.move();
   assert(move.isInvalid() || move.isValidOrPass()); 
   // TODO: lower bound は invalid はないはず?
   if (recorder->notSoDeep(limit-100)) // 末端は無視
@@ -236,7 +236,7 @@ SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& best_move, int
 void osl::search::
 SearchRecorder::tableStoreUpperBound(Player p, const MoveLogProb& best_move, int val, int limit) const
 {
-  const Move move = best_move.getMove();
+  const Move move = best_move.move();
   assert(move.isInvalid() || move.isValidOrPass());
   if (recorder->notSoDeep(limit-100)) // 末端は無視
   {

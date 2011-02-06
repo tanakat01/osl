@@ -8,8 +8,8 @@
 osl::progress::
 Effect5x3::Effect5x3(const NumEffectState& state)
 {
-  area_progresses[BLACK]=makeProgressArea(WHITE, state, state.getKingSquare(BLACK));
-  area_progresses[WHITE]=makeProgressArea(BLACK, state, state.getKingSquare(WHITE));
+  area_progresses[BLACK]=makeProgressArea(WHITE, state, state.kingSquare(BLACK));
+  area_progresses[WHITE]=makeProgressArea(BLACK, state, state.kingSquare(WHITE));
   stand_progresses[WHITE]=makeProgressStand(BLACK, state);
   stand_progresses[BLACK]=makeProgressStand(WHITE, state);
   progresses[BLACK]=area_progresses[BLACK]+stand_progresses[BLACK];
@@ -84,12 +84,12 @@ Effect5x3::update(const NumEffectState& new_state, Move last_move)
   const Player pl = last_move.player();
   updateStand(stand_progresses[alt(pl)], last_move);
 
-  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
+  const Square kb = new_state.kingSquare<BLACK>(), kw = new_state.kingSquare<WHITE>();
   BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
   bool king_move = last_move.ptype() == KING;
-  if ((king_move && new_state.getTurn() == BLACK) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
+  if ((king_move && new_state.turn() == BLACK) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
     area_progresses[WHITE]=makeProgressArea(BLACK,new_state, kw);
-  if ((king_move && new_state.getTurn() == WHITE) || mw.anyInRange(Board_Mask_Table5x3_Center.mask(kb)))
+  if ((king_move && new_state.turn() == WHITE) || mw.anyInRange(Board_Mask_Table5x3_Center.mask(kb)))
     area_progresses[BLACK]=makeProgressArea(WHITE,new_state, kb);
 
   progresses[BLACK]=area_progresses[BLACK]+stand_progresses[BLACK];
@@ -114,8 +114,8 @@ Effect5x3::expect(const NumEffectState&, Move move) const
 osl::progress::
 Effect5x3WithBonus::Effect5x3WithBonus(const NumEffectState& state) : Effect5x3(state)
 {
-  progress_bonuses[BLACK]=makeProgressAreaBonus<WHITE>(state, state.getKingSquare<BLACK>());
-  progress_bonuses[WHITE]=makeProgressAreaBonus<BLACK>(state, state.getKingSquare<WHITE>());
+  progress_bonuses[BLACK]=makeProgressAreaBonus<WHITE>(state, state.kingSquare<BLACK>());
+  progress_bonuses[WHITE]=makeProgressAreaBonus<BLACK>(state, state.kingSquare<WHITE>());
   effect_mask[BLACK] = makeEffectMask<BLACK>(state);
   effect_mask[WHITE] = makeEffectMask<WHITE>(state);
   updateProgressBonuses(state);
@@ -126,7 +126,7 @@ osl::container::PieceMask osl::progress::
 Effect5x3WithBonus::makeEffectMask(const NumEffectState &state)
 {
   const Square king =
-    state.getKingSquare<Defense>();
+    state.kingSquare<Defense>();
   const Square center =
     Centering5x3::adjustCenter(king);
 
@@ -139,7 +139,7 @@ Effect5x3WithBonus::makeEffectMask(const NumEffectState &state)
     for (int dy = 0; dy < 3; ++dy)
     {
       const Square target(min_x+dx, min_y+dy);
-      mask = mask | state.getEffect(target);
+      mask = mask | state.effectAt(target);
     }
   }
   return mask;
@@ -153,7 +153,7 @@ Effect5x3WithBonus::attackEffect3(const NumEffectState& state, Player attack, Sq
   if (a <= 1)
     return a;
   if (state.countEffect(alt(attack), target) > 0
-      || state.getPieceAt(target).isOnBoardByOwner(attack))
+      || state.pieceAt(target).isOnBoardByOwner(attack))
     return 1;
   return 2;
 }
@@ -168,7 +168,7 @@ namespace osl
       // effect is max 2, pawn and lance cannot have the effect
       // to a position at the same time so this is OK
       const Square d = target+DirectionPlayerTraits<D,P>::offset();
-      const Piece pd = state.getPieceAt(d);
+      const Piece pd = state.pieceAt(d);
 
       // pawn and lance
       int count = 0;
@@ -185,10 +185,10 @@ namespace osl
 	return 0;
       
       // knight
-      const Piece pdl = state.getPieceAt(d+DirectionPlayerTraits<DL,P>::offset());
+      const Piece pdl = state.pieceAt(d+DirectionPlayerTraits<DL,P>::offset());
       if (pdl.ptypeO() == newPtypeO(P,KNIGHT))
 	return count+1;
-      const Piece pdr = state.getPieceAt(d+DirectionPlayerTraits<DR,P>::offset());
+      const Piece pdr = state.pieceAt(d+DirectionPlayerTraits<DR,P>::offset());
       if (pdr.ptypeO() == newPtypeO(P,KNIGHT))
 	return count+1;      
       return count;
@@ -310,7 +310,7 @@ Effect5x3WithBonus::update(const NumEffectState& new_state, Move last_move)
 {
   Effect5x3::update(new_state, last_move);
 
-  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
+  const Square kb = new_state.kingSquare<BLACK>(), kw = new_state.kingSquare<WHITE>();
   BoardMask mask = new_state.changedEffects();
   mask.set(last_move.to()); mask.set(last_move.from());
 
@@ -366,7 +366,7 @@ int osl::progress::
 Effect5x3WithBonus::countEffectPieces(const NumEffectState &state, Player attack) const
 {
   PieceMask mask = effect5x3Mask(alt(attack));
-  mask = mask & state.getOnBoardMask(attack);
+  mask = mask & state.piecesOnBoard(attack);
   return mask.countBit();
 }
 

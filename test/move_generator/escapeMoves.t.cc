@@ -92,7 +92,7 @@ void EscapeMovesTest::testBug()
   MoveVector moves;
   {
     Store store(moves);
-    Escape<Store>::generateCaptureKing<BLACK>(eState,state.getPieceAt(kingSquare),
+    Escape<Store>::generateCaptureKing<BLACK>(eState,state.pieceAt(kingSquare),
 			  Square(7,5), store);
   }
   assertSafe(eState, moves);
@@ -100,7 +100,7 @@ void EscapeMovesTest::testBug()
   {
     Store store(moves);
     Escape<Store>::
-      generateEscape<BLACK,KING>(eState,state.getPieceAt(kingSquare),store);
+      generateEscape<BLACK,KING>(eState,state.pieceAt(kingSquare),store);
   }
   assertSafe(eState, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
@@ -162,7 +162,7 @@ static void testValid(NumEffectState& state){
     {
       Store store(moves);
       Escape<Store >::
-	generateMoves<WHITE,false>(eState,eState.getPieceAt(Square(7,3)),eState.getPieceAt(Square(7,4)),store);
+	generateMoves<WHITE,false>(eState,eState.pieceAt(Square(7,3)),eState.pieceAt(Square(7,4)),store);
     }
     {
       size_t origSize=moves.size();
@@ -197,7 +197,7 @@ static void testValid(NumEffectState& state){
     {
       Store store(moves);
       Escape<Store >::
-	generateMoves<WHITE,false>(eState,eState.getPieceAt(Square(4,1)),eState.getPieceAt(Square(5,2)),store);
+	generateMoves<WHITE,false>(eState,eState.pieceAt(Square(4,1)),eState.pieceAt(Square(5,2)),store);
     }
     CPPUNIT_ASSERT(moves.isMember(Move(Square(4,1),Square(5,2),KING,SILVER,false,WHITE)));
     CPPUNIT_ASSERT(moves.isMember(Move(Square(4,1),Square(3,1),KING,PTYPE_EMPTY,false,WHITE)));
@@ -210,7 +210,7 @@ static void testValid(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<BLACK,false>(eState,eState.getPieceAt(Square(8,9)),eState.getPieceAt(Square(8,3)),store);
+      generateMoves<BLACK,false>(eState,eState.pieceAt(Square(8,9)),eState.pieceAt(Square(8,3)),store);
   }
     {
       size_t origSize=moves.size();
@@ -235,8 +235,8 @@ static void testCapture(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<BLACK,false>(eState,eState.getPieceAt(Square(8,9)),
-		    eState.getPieceAt(Square(8,3)),store);
+      generateMoves<BLACK,false>(eState,eState.pieceAt(Square(8,9)),
+		    eState.pieceAt(Square(8,3)),store);
   }
     {
       size_t origSize=moves.size();
@@ -262,8 +262,8 @@ static void testEscape(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<BLACK,false>(eState,eState.getPieceAt(Square(8,9)),
-		    eState.getPieceAt(Square(8,3)),store);
+      generateMoves<BLACK,false>(eState,eState.pieceAt(Square(8,9)),
+		    eState.pieceAt(Square(8,3)),store);
   }
     {
       size_t origSize=moves.size();
@@ -293,8 +293,8 @@ static void testBlocking(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<BLACK,false>(eState,eState.getPieceAt(Square(8,9)),
-		    eState.getPieceAt(Square(8,3)),store);
+      generateMoves<BLACK,false>(eState,eState.pieceAt(Square(8,9)),
+		    eState.pieceAt(Square(8,3)),store);
   }
     {
       size_t origSize=moves.size();
@@ -348,8 +348,8 @@ static void testBlocking(NumEffectState& state){
   {
     Store store(moves);
     Escape<Store >::
-      generateMoves<WHITE,false>(eState1,eState1.getPieceAt(Square(3,2)),
-		    eState1.getPieceAt(Square(3,4)),store);
+      generateMoves<WHITE,false>(eState1,eState1.pieceAt(Square(3,2)),
+		    eState1.pieceAt(Square(3,4)),store);
   }
     {
       size_t origSize=moves.size();
@@ -375,7 +375,7 @@ static void testMoveFile(const std::string& filename){
     Store store(allMoves);
     //    std::cerr << "Before AllGene: " << state.pawnMask[0] << "," << state.pawnMask[1] << std::endl;
     AllMoves<Store>::
-      generate(state.getTurn(),state,store);
+      generate(state.turn(),state,store);
     }
     //    std::cerr << "After AllGene: " << state.pawnMask[0] << "," << state.pawnMask[1] << std::endl;
     {
@@ -384,13 +384,13 @@ static void testMoveFile(const std::string& filename){
       CPPUNIT_ASSERT_EQUAL(origSize,allMoves.size());
     }
     for (int num=0;num<40;num++){
-      Piece p=state.getPieceOf(num);
-      const Player pl=state.getTurn();
+      Piece p=state.pieceOf(num);
+      const Player pl=state.turn();
       if (p.isOnBoard() && p.owner()==pl){
-	Square pos=p.position();
+	Square pos=p.square();
 	if (state.hasEffectBy(alt(pl),pos)){
 	  if(p.ptype()!=KING &&
-	     state.hasEffectBy(alt(pl),state.getKingSquare(pl)))
+	     state.hasEffectBy(alt(pl),state.kingSquare(pl)))
 	    continue;
 	  //
 	  Piece attacker=state.findCheapThreat(alt(pl),pos);
@@ -423,8 +423,8 @@ static void testMoveFile(const std::string& filename){
 	    NumEffectState next_state = state;
 	    ApplyMoveOfTurn::doMove(next_state, move);
 	    assert(next_state.isConsistent(true));
-	    if (!next_state.hasEffectBy(next_state.getTurn(),
-					next_state.getPieceOf(num).position()))
+	    if (!next_state.hasEffectBy(next_state.turn(),
+					next_state.pieceOf(num).square()))
 	    {
 	      CPPUNIT_ASSERT(escapeMoves.isMember(move)
 			     || (std::cerr << "state=\n" << next_state << "\nlast move=" << allMoves[i] << "\n" << escapeMoves << std::endl,0)
@@ -435,7 +435,7 @@ static void testMoveFile(const std::string& filename){
 	  if(p.ptype()==KING){
 	    BOOST_FOREACH (Move move, escapeMoves) { 
 	      assert(state.isConsistent(true));
-	      CPPUNIT_ASSERT(! move.ignoreUnpromote(state.getTurn()));
+	      CPPUNIT_ASSERT(! move.ignoreUnpromote(state.turn()));
 	      
 	      NumEffectState next_state = state;
 	      ApplyMoveOfTurn::doMove(next_state, move);
@@ -444,7 +444,7 @@ static void testMoveFile(const std::string& filename){
 		);
 	    }
 	    BOOST_FOREACH (Move move, escape_cheap) { 
-	      CPPUNIT_ASSERT(! move.ignoreUnpromote(state.getTurn()));	      
+	      CPPUNIT_ASSERT(! move.ignoreUnpromote(state.turn()));	      
 	      NumEffectState next_state = state;
 	      ApplyMoveOfTurn::doMove(next_state, move);
 	      CPPUNIT_ASSERT(! next_state.inCheck(pl));

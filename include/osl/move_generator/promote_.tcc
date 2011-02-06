@@ -18,17 +18,17 @@ namespace osl
 	static void generateIfValid(const NumEffectState& state,Piece piece, Action& action, 
 				    Int2Type<true> /*isLong*/, Int2Type<true>)
 	{
-	  const Square from = piece.position();
+	  const Square from = piece.square();
 	  const Direction black_direction = longToShort(DirectionPlayerTraits<Dir,P>::directionByBlack);
-	  Square last = state.getMobility(black_direction, piece.number());
+	  Square last = state.mobilityOf(black_direction, piece.number());
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  assert(! last.isPieceStand());
 	  assert(!offset.zero());
 	  for (Square to=from+offset; to!=last; to+=offset) {
-	    assert(state.getPieceAt(to).isEmpty());
+	    assert(state.pieceAt(to).isEmpty());
 	    action.simpleMove(from,to,PtypeFuns<T>::promotePtype,true,P);
 	  }
-	  const Piece last_piece = state.getPieceAt(last);
+	  const Piece last_piece = state.pieceAt(last);
 	  if (!noCapture && last_piece.canMoveOn<P>()){
 	    action.unknownMove(from,last,last_piece,PtypeFuns<T>::promotePtype,true,P);
 	  }
@@ -37,10 +37,10 @@ namespace osl
 	template <class Action>
 	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, 
 				    Int2Type<false> /*isLong*/,Int2Type<true>){
-	  Square pos=p.position();
+	  Square pos=p.square();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  Square toPos=pos+offset;
-	  Piece p1=state.getPieceAt(toPos);
+	  Piece p1=state.pieceAt(toPos);
 	  if (p1.isEmpty()){
 	    action.simpleMove(pos,toPos,PtypeFuns<T>::promotePtype,true,P);
 	  }
@@ -98,21 +98,21 @@ namespace osl
 	static void generateIfValid(const NumEffectState& state,Piece piece, Action& action, 
 				    Int2Type<true> /*isLong*/, Int2Type<true>)
 	{
-	  const Square from = piece.position();
+	  const Square from = piece.square();
 	  const Direction black_direction = longToShort(DirectionPlayerTraits<Dir,P>::directionByBlack);
-	  Square last = state.getMobility(black_direction, piece.number());
+	  Square last = state.mobilityOf(black_direction, piece.number());
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  assert(! last.isPieceStand());
 	  assert(! offset.zero());
 
-	  const Piece last_piece = state.getPieceAt(last);
+	  const Piece last_piece = state.pieceAt(last);
 	  if (!noCapture && last_piece.canMoveOn<P>()){
 	    if (! last.canPromote<P>())
 	      return;
 	    action.unknownMove(from,last,last_piece,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	  for (Square to=last-offset; to!=from; to-=offset) {
-	    assert(state.getPieceAt(to).isEmpty());
+	    assert(state.pieceAt(to).isEmpty());
 	    if (! to.canPromote<P>())
 	      return;
 	    action.simpleMove(from,to,PtypeFuns<T>::promotePtype,true,P);
@@ -121,10 +121,10 @@ namespace osl
 	// short move
 	template <class Action>
 	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, Int2Type<false>,Int2Type<true>){
-	  Square pos=p.position();
+	  Square pos=p.square();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  Square toPos=pos+offset;
-	  Piece p1=state.getPieceAt(toPos);
+	  Piece p1=state.pieceAt(toPos);
 	  if (p1.isEmpty()){
 	    action.simpleMove(pos,toPos,PtypeFuns<T>::promotePtype,true,P);
 	  }
@@ -174,8 +174,8 @@ namespace osl
 	EachOnBoard(const NumEffectState& state,Action& action):state(state),action(action){}
 	void operator()(Piece p){
 	  assert(! p.isPromoted());
-	  if (PtypePlayerTraits<T,P>::mayPromote(p.position())){
-	    if (p.position().template canPromote<P>()){
+	  if (PtypePlayerTraits<T,P>::mayPromote(p.square())){
+	    if (p.square().template canPromote<P>()){
 	      AllPromote<P,T,noCapture>::generate(state,p,action);
 	    }
 	    else{

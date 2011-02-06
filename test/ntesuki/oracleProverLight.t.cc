@@ -47,7 +47,7 @@ static void compare_simulation(SimpleState& sstate_orig,
   NtesukiSearcher searcher(state_orig, mg.get(),
 			   100000, &stop_flag, OslConfig::verbose(), ntesuki_correct + 1);
 
-  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
+  const int ntesuki_num = searcher.searchSlow(state_orig.turn());
   CPPUNIT_ASSERT_EQUAL(ntesuki_correct, ntesuki_num);
   
   NumEffectState state(sstate);
@@ -192,7 +192,7 @@ test1Tesuki0()
   NumEffectState state_orig(sstate_orig);
   NtesukiSearcher searcher(state_orig, mg.get(),
 			   10000000, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn(), 20000000);
+  const int ntesuki_num = searcher.searchSlow(state_orig.turn(), 20000000);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   {
@@ -277,7 +277,7 @@ test1Tesuki1()
   NumEffectState state_orig(sstate_orig);
   NtesukiSearcher searcher(state_orig, mg.get(),
 			   10000000, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn(), 20000000);
+  const int ntesuki_num = searcher.searchSlow(state_orig.turn(), 20000000);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   {

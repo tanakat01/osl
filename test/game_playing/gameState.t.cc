@@ -90,7 +90,7 @@ void GameStateTest::testRootHistoryRecord(const SimpleState& sstate,
     state.pushMove(move);
     DualDfpn searcher;
     searcher.writeRootHistory(state.counter(), state.moveHistory(),
-			      state.state(), state.state().getTurn());
+			      state.state(), state.state().turn());
   }    
 }
 

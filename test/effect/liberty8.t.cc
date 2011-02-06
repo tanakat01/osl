@@ -159,13 +159,13 @@ void liberty8Test::testBasic(){
 "P-00HI\n"
 "+\n"
 ).getInitialState());
-    Liberty8<WHITE> liberty8White(state,state.getKingSquare<WHITE>());
+    Liberty8<WHITE> liberty8White(state,state.kingSquare<WHITE>());
     CPPUNIT_ASSERT(NearMask::makeDirect(DirectionTraits<UR>::mask
 					| DirectionTraits<U>::mask
 					| DirectionTraits<UL>::mask
 					| DirectionTraits<R>::mask)
 		   == liberty8White.getMask());
-    Liberty8<BLACK> liberty8Black(state,state.getKingSquare<BLACK>());
+    Liberty8<BLACK> liberty8Black(state,state.kingSquare<BLACK>());
     CPPUNIT_ASSERT(NearMask::makeDirect(DirectionTraits<R>::mask)
 		   == liberty8Black.getMask());
   }
@@ -190,7 +190,7 @@ void liberty8Test::testBasic(){
 "P-00KI\n"
 "-\n"
 ).getInitialState());
-    Liberty8<WHITE> liberty8White(state,state.getKingSquare<WHITE>());
+    Liberty8<WHITE> liberty8White(state,state.kingSquare<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
 		   NearMask::makeDirect(DirectionTraits<U>::mask));
   }
@@ -217,7 +217,7 @@ void liberty8Test::testBasic(){
 "P+00KA\n"
 "+\n"
 ).getInitialState());
-    Liberty8<WHITE> liberty8White(state,state.getKingSquare<WHITE>());
+    Liberty8<WHITE> liberty8White(state,state.kingSquare<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
 		   NearMask::makeDirect(DirectionTraits<L>::mask));
   }
@@ -239,7 +239,7 @@ void liberty8Test::testBasic(){
 "P+00KA\n"
 "+\n"
 ).getInitialState());
-    Liberty8<BLACK> liberty8White(state,state.getKingSquare<BLACK>());
+    Liberty8<BLACK> liberty8White(state,state.kingSquare<BLACK>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
 		   NearMask::makeDirect(DirectionTraits<DR>::mask));
   }
@@ -248,14 +248,14 @@ void liberty8Test::testBasic(){
 template <Player P>
 static void checkKingLiberty8(NumEffectState const& state, const NumEffectState& state2)
 {
-  Square kingSquare=state.template getKingSquare<P>();
+  Square kingSquare=state.template kingSquare<P>();
   Liberty8<P> liberty(state,kingSquare);
   Liberty8<P> liberty2(state2,kingSquare);
   CPPUNIT_ASSERT_EQUAL(liberty.getMask(), liberty2.getMask());
   for(int i=0;i<8;i++){
     Direction dir=static_cast<Direction>(i);
     Square to=kingSquare-Board_Table.getOffset<P>(dir);
-    if (state.getPieceAt(to).template canMoveOn<P>()
+    if (state.pieceAt(to).template canMoveOn<P>()
 	&& (!state.template 
 	    hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,kingSquare)))
     {

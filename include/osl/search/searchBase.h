@@ -55,13 +55,13 @@ namespace osl
       bool validTableMove(const NumEffectState& state,
 			  const MoveLogProb& move, int limit) const
       {
-	if ((limit < move.getLogProb()) || (! move.validMove()))
+	if ((limit < move.logProb()) || (! move.validMove()))
 	  return false;
-	if (! move.getMove().isNormal())
+	if (! move.isNormal())
 	  return false;
 	const bool valid
-	  = ((move.getMove().player() == state.getTurn())
-	     && state.isAlmostValidMove<false>(move.getMove()));
+	  = ((move.player() == state.turn())
+	     && state.isAlmostValidMove<false>(move.move()));
 	if (! valid)
 	{
 	  // 本来ここに来てはいけない
@@ -79,7 +79,7 @@ namespace osl
 	const MoveLogProb best_move(move, 101);
 	recorder.tableStoreLowerBound(P, best_move, val, limit);
 	recorder.tableStoreUpperBound(P, best_move, val, limit);
-	record->setAbsoluteValue(best_move.getMove(), val,
+	record->setAbsoluteValue(best_move.move(), val,
 				 SearchTable::CheckmateSpecialDepth);
       }
     public:

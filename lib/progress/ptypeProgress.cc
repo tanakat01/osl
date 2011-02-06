@@ -92,8 +92,8 @@ PtypeProgress::PtypeProgress(SimpleState const& state)
     }
     else{
       assert(state.isOnBoard(num));
-      const Piece p=state.getPieceOf(num);
-      ret+=Ptype_Progress_Table.progress(p.ptypeO(),p.position());
+      const Piece p=state.pieceOf(num);
+      ret+=Ptype_Progress_Table.progress(p.ptypeO(),p.square());
     }
   }
   val=ret;

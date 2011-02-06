@@ -401,7 +401,7 @@ attack(NtesukiRecord* record,
   const Player D = PlayerTraits<T>::opponent;
 #endif
 
-  ntesuki_assert(T == state.getTurn());
+  ntesuki_assert(T == state.turn());
   ntesuki_assert(!state.inCheck(D));
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
@@ -535,7 +535,7 @@ attackWithOrder(NtesukiRecord* record,
 #ifndef NDEBUG
   const Player D = PlayerTraits<T>::opponent;
 #endif
-  ntesuki_assert(T == state.getTurn());
+  ntesuki_assert(T == state.turn());
   ntesuki_assert(!state.inCheck(D));
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
@@ -1134,7 +1134,7 @@ handleNonAttack(NtesukiRecord* record,
 		int pass_left)
 {
   const Player A = T;
-  ntesuki_assert(T == state.getTurn());
+  ntesuki_assert(T == state.turn());
 
   NtesukiMoveList moves;
   mg->generate<T>(state, moves);
@@ -1223,7 +1223,7 @@ defense(NtesukiRecord* record,
   const Player D = T;
   CountChildLock cclock(record, table);
 
-  ntesuki_assert(T == state.getTurn());
+  ntesuki_assert(T == state.turn());
   ntesuki_assert(proof_limit    < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
   ntesuki_assert (record->getValueAnd<A>(pass_left, path,
@@ -2154,7 +2154,7 @@ handleInterpose(NtesukiRecord* record,
 		int pass_left)
 {
   const Player A = PlayerTraits<T>::opponent;
-  ntesuki_assert(T == state.getTurn());
+  ntesuki_assert(T == state.turn());
 
   NtesukiMoveList moves;
   mg->generate<T>(state, moves);
@@ -2233,7 +2233,7 @@ search()
   ntesuki_assert(record);
 
   NtesukiResult result;
-  if (A == state.getTurn())
+  if (A == state.turn())
   {
     const Player T = A;
     result = attack<T>(record, NULL, NULL,

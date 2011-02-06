@@ -6,25 +6,24 @@
 
 namespace osl
 {
-  class MoveLogProb
+  class MoveLogProb : private Move
   {
-    Move move;
-    int logProb;
+    int log_prob;
   public:
-    MoveLogProb(Move m,int l) :move(m),logProb(l)
+    MoveLogProb(Move m,int l) : Move(m),log_prob(l)
     {
       assert(m.isInvalid() || m.isValidOrPass());
     }
-    MoveLogProb() : move(), logProb(0) {}
+    MoveLogProb() : log_prob(0) {}
 
-    void setLogProb(int l)  { logProb=l; }
+    void setLogProb(int l)  { log_prob=l; }
     /** 
      * logProb を数字上最低 l にする.
      * 確率としては，高すぎる確率の場合， l に補正する
      */
     void setLogProbAtLeast(int l)  
     { 
-      if (logProb < l)
+      if (logProb() < l)
 	setLogProb(l);
     }
     /** 
@@ -33,25 +32,29 @@ namespace osl
      */
     void setLogProbAtMost(int l)  
     { 
-      if (logProb > l)
+      if (logProb() > l)
 	setLogProb(l);
     }
 
-    const Move getMove()const{ return move; }
-    int getLogProb()const{ return logProb; }
-    bool validMove() const { return logProb > 0; }
+    const Move move()const{ return *this; }
+    int logProb()const{ return log_prob; }
+    bool validMove() const { return log_prob > 0; }
+
+    using Move::player;
+    using Move::isNormal;
+    using Move::isPass;
   };
-  std::ostream& operator<<(std::ostream& os,MoveLogProb const& moveLogProb);
+  std::ostream& operator<<(std::ostream& os,MoveLogProb const& move);
 
   inline bool operator==(MoveLogProb const& lhs,MoveLogProb const& rhs)
   {
-    return lhs.getMove()==rhs.getMove() && lhs.getLogProb()==rhs.getLogProb();
+    return lhs.move()==rhs.move() && lhs.logProb()==rhs.logProb();
   }
   inline bool operator<(MoveLogProb const& lhs,MoveLogProb const& rhs)
   {
-    if (lhs.getMove() != rhs.getMove())
-      return lhs.getMove() < rhs.getMove();
-    return lhs.getLogProb() < rhs.getLogProb();
+    if (lhs.move() != rhs.move())
+      return lhs.move() < rhs.move();
+    return lhs.logProb() < rhs.logProb();
   }
 
 } // namespace ostream

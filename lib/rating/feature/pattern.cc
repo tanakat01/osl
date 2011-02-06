@@ -43,16 +43,16 @@ PatternLong::nextPieceOrEnd(const SimpleState& state, Square start, Offset diff)
   assert(cur.isOnBoard());
   assert(! diff.zero());
   cur += diff;
-  while (state.getPieceAt(cur) == Piece::EMPTY())
+  while (state.pieceAt(cur) == Piece::EMPTY())
     cur += diff;
-  const Piece p = state.getPieceAt(cur);
+  const Piece p = state.pieceAt(cur);
   if (! p.isEdge())
     return std::make_pair(p, cur);
   cur -= diff;
   assert(cur.isOnBoard());
   if (cur == start)
     return std::make_pair(p, cur); // EDGE
-  return std::make_pair(state.getPieceOnBoard(cur), cur); // EMPTY
+  return std::make_pair(state.pieceOnBoard(cur), cur); // EMPTY
 }
 
 const osl::rating::PieceSquare osl::rating::
@@ -106,23 +106,23 @@ PatternBlock::find(const NumEffectState& state, Move move, Ptype ap)
 {
   Piece attack;
   if (ap == LANCE) {
-    attack = state.effectPtype<LANCE>(alt(state.getTurn()), move.to());
+    attack = state.effectPtype<LANCE>(alt(state.turn()), move.to());
     if (attack.ptype() == LANCE) 
       return PatternLong::nextPieceOrEnd
 	(state, move.to(), 
-	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
+	 Board_Table.getShortOffset(Offset32(move.to(), attack.square())));
   } else if (ap == BISHOP) {
-    attack = state.effectPtype<BISHOP>(alt(state.getTurn()), move.to());
+    attack = state.effectPtype<BISHOP>(alt(state.turn()), move.to());
     if (attack.isPiece()) 
       return PatternLong::nextPieceOrEnd
 	(state, move.to(), 
-	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
+	 Board_Table.getShortOffset(Offset32(move.to(), attack.square())));
   } else if (ap == ROOK) {
-    attack = state.effectPtype<ROOK>(alt(state.getTurn()), move.to());
+    attack = state.effectPtype<ROOK>(alt(state.turn()), move.to());
     if (attack.isPiece()) 
       return PatternLong::nextPieceOrEnd
 	(state, move.to(), 
-	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
+	 Board_Table.getShortOffset(Offset32(move.to(), attack.square())));
   }
   return std::make_pair(Piece::EDGE(), Square::STAND());
 }

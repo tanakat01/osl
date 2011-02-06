@@ -41,7 +41,7 @@ void LanceMobilityTest::testCount()
     NumEffectState state(sState);
     {
       // 11 香車
-      Piece p=state.getPieceAt(Square(1,1));
+      Piece p=state.pieceAt(Square(1,1));
       CPPUNIT_ASSERT_EQUAL(2,LanceMobility::countAll(WHITE,state,p));
       CPPUNIT_ASSERT_EQUAL(1,LanceMobility::countSafe(WHITE,state,p));
       int countAll=0,countSafe=0;
@@ -51,7 +51,7 @@ void LanceMobilityTest::testCount()
     }
     {
       // 91 香車
-      Piece p=state.getPieceAt(Square(9,1));
+      Piece p=state.pieceAt(Square(9,1));
       CPPUNIT_ASSERT_EQUAL(2,LanceMobility::countAll(WHITE,state,p));
       CPPUNIT_ASSERT_EQUAL(1,LanceMobility::countSafe(WHITE,state,p));
       int countAll=0,countSafe=0;
@@ -61,7 +61,7 @@ void LanceMobilityTest::testCount()
     }
     {
       // 19 香車
-      Piece p=state.getPieceAt(Square(1,9));
+      Piece p=state.pieceAt(Square(1,9));
       CPPUNIT_ASSERT_EQUAL(2,LanceMobility::countAll(BLACK,state,p));
       CPPUNIT_ASSERT_EQUAL(1,LanceMobility::countSafe(BLACK,state,p));
       int countAll=0,countSafe=0;
@@ -71,7 +71,7 @@ void LanceMobilityTest::testCount()
     }
     {
       // 99 香車
-      Piece p=state.getPieceAt(Square(9,9));
+      Piece p=state.pieceAt(Square(9,9));
       CPPUNIT_ASSERT_EQUAL(0,LanceMobility::countAll(BLACK,state,p));
       CPPUNIT_ASSERT_EQUAL(0,LanceMobility::countSafe(BLACK,state,p));
       int countAll=0,countSafe=0;

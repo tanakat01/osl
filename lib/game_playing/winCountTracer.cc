@@ -35,7 +35,7 @@ WinCountTracer::update(Move move)
 {
   state_stack.push(state_index);
   assert(move.player() == turn);
-  changeTurn(turn);
+  turn = alt(turn);
   if (! isOutOfBook())
   {
     const vector<record::opening::OBMove>& moves = book.getMoves(state_index);
@@ -61,7 +61,7 @@ WinCountTracer::popMove()
 {
   state_index = state_stack.top();
   state_stack.pop();
-  changeTurn(turn);
+  turn = alt(turn);
 }
 
 bool osl::game_playing::

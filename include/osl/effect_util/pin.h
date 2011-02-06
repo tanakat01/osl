@@ -24,7 +24,7 @@ namespace osl
 	const Offset offset = DirectionTraits<DIR>::blackOffset();
 	Square pos=target-offset;
 	int num;
-	while(Piece::isEmptyNum(num=state.getPieceAt(pos).number()))
+	while(Piece::isEmptyNum(num=state.pieceAt(pos).number()))
 	  pos-=offset;
 	if(Piece::isEdgeNum(num)) return;
 	int num1=state.longEffectNumTable()[num][DIR];
@@ -37,7 +37,7 @@ namespace osl
       static PieceMask makeStep(const NumEffectState& state, Square target)
       {
 	PieceMask pins;
-	PieceMask mask=state.getOnBoardMask(alt(Defense));
+	PieceMask mask=state.piecesOnBoard(alt(Defense));
 	findDirectionStep<Defense,UL>(state,target,pins,mask);
 	findDirectionStep<Defense,U>(state,target,pins,mask);
 	findDirectionStep<Defense,UR>(state,target,pins,mask);
@@ -59,7 +59,7 @@ namespace osl
       }
       static PieceMask make(const NumEffectState& state,Player defense)
       {
-	return makeStep(state,state.getKingSquare<BLACK>(),defense);
+	return makeStep(state,state.kingSquare<BLACK>(),defense);
       }
     };
     /**
@@ -76,7 +76,7 @@ namespace osl
 	const Offset diff = Board_Table.getOffset(defense, DIR);
 	const Piece pin = state.nextPiece(target, diff);
 	if(!pin.isOnBoardByOwner(defense)) return;
-	const Piece attack_piece = state.nextPiece(pin.position(), diff);
+	const Piece attack_piece = state.nextPiece(pin.square(), diff);
 	if(!attack_piece.isOnBoardByOwner(alt(defense))) return;
 	if (Ptype_Table.getMoveMask(attack_piece.ptype())
 	    & DirectionTraits<DirectionTraits<DIR>::longDir>::mask)
@@ -91,15 +91,15 @@ namespace osl
       static void findLance(const NumEffectState& state, Square target,
 			    PieceMask& pins)
       {
-	assert(target==state.getKingSquare<P>());
+	assert(target==state.kingSquare<P>());
 	const Offset diff = DirectionPlayerTraits<U,P>::offset();
 	Square pos = target+diff;
 	Piece pin;
-	while ((pin=state.getPieceAt(pos)) == Piece::EMPTY())
+	while ((pin=state.pieceAt(pos)) == Piece::EMPTY())
 	  pos += diff;
 	if (! pin.isOnBoardByOwner<P>() )
 	  return;
-	NumBitmapEffect effect=state.getEffect(pos);
+	NumBitmapEffect effect=state.effectAt(pos);
 	mask_t mask=(effect.getMask(1)&mask_t::makeDirect(PtypeFuns<LANCE>::indexMask<<8));
 	if(mask.any()){
 	  pins.set(pin.number());
@@ -116,13 +116,13 @@ namespace osl
       static bool hasEffectWithOffset(const SimpleState& state, 
 				      Piece attack_piece, Piece pin, Offset diff)
       {
-	const Piece attack_piece2 = state.nextPiece(pin.position(), diff);
+	const Piece attack_piece2 = state.nextPiece(pin.square(), diff);
 	return attack_piece == attack_piece2;
       }
       static bool hasEffectWithOffset(const NumEffectState& state, 
 				      Piece attack_piece, Piece pin, Offset)
       {
-	return state.hasEffectByPiece(attack_piece, pin.position());
+	return state.hasEffectByPiece(attack_piece, pin.square());
       }
       static void findOffset(const NumEffectState& state, 
 			     Piece attack_piece, Square target, 
@@ -145,10 +145,10 @@ namespace osl
 	for (int i=PtypeTraits<PTYPE>::indexMin; 
 	     i < PtypeTraits<PTYPE>::indexLimit; ++i)
 	{
-	  const Piece attack_piece = state.getPieceOf(i);
+	  const Piece attack_piece = state.pieceOf(i);
 	  if (attack_piece.isOnBoardByOwner(attack))
 	  {
-	    const Square attack_position = attack_piece.position();
+	    const Square attack_position = attack_piece.square();
 	    const Offset32 diff(attack_position, target);
 	    const EffectContent effect 
 	      = Ptype_Table.getEffect(attack_ptypeo, diff);
@@ -189,23 +189,23 @@ namespace osl
 	const Offset offset = DirectionTraits<DIR>::blackOffset();
 	Square pos=target-offset;
 	int num;
-	while(Piece::isEmptyNum(num=state.getPieceAt(pos).number()))
+	while(Piece::isEmptyNum(num=state.pieceAt(pos).number()))
 	  pos-=offset;
 	if(Piece::isEdgeNum(num)) return;
 	if(Defense==BLACK){
-	  if(!state.getPieceAt(pos).pieceIsBlack()) return;
+	  if(!state.pieceAt(pos).pieceIsBlack()) return;
 	}
 	else{
-	  if(state.getPieceAt(pos).pieceIsBlack()) return;
+	  if(state.pieceAt(pos).pieceIsBlack()) return;
 	}
 	int num1=state.longEffectNumTable()[num][DIR];
 	if(!Piece::isPieceNum(num1)) return;
 	if(Defense==BLACK){
-	  if(!state.getPieceOf(num1).pieceIsBlack())
+	  if(!state.pieceOf(num1).pieceIsBlack())
 	    pins.set(num);
 	}
 	else{
-	  if(state.getPieceOf(num1).pieceIsBlack())
+	  if(state.pieceOf(num1).pieceIsBlack())
 	    pins.set(num);
 	}
       }
@@ -236,7 +236,7 @@ namespace osl
       static PieceMask makeStep1(const NumEffectState& state, Square target)
       {
 	PieceMask pins=PinOrOpen::makeStep<Defense>(state,target);;
-	pins &= state.getOnBoardMask(Defense);
+	pins &= state.piecesOnBoard(Defense);
 	return pins;
       }
 
@@ -268,11 +268,11 @@ namespace osl
       }
       static PieceMask makeNaive(const SimpleState& state, Player defense)
       {
-	return makeNaive(state, state.getKingSquare(defense), defense);
+	return makeNaive(state, state.kingSquare(defense), defense);
       }
       static PieceMask makeByPiece(const NumEffectState& state, Player defense)
       {
-	return makeByPieceKing(state, state.getKingSquare(defense), defense);
+	return makeByPieceKing(state, state.kingSquare(defense), defense);
       }
       /**
        * defense の王について pin されている駒を計算する

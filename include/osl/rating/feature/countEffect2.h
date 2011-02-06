@@ -24,7 +24,7 @@ namespace osl
 	int attack = 0, defense = 0;
 	if (position.isOnBoard()) {
 	  assert(position.isOnBoard());
-	  const Player turn = state.getTurn();
+	  const Player turn = state.turn();
 	  attack = std::min(Max, state.countEffect(turn, position, env.my_pin));
 	  defense = std::min(Max, state.countEffect(alt(turn), position, env.op_pin));
 	  if (attack && (attack < Max))

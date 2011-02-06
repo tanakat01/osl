@@ -19,7 +19,7 @@ namespace osl
 	/**
 	 * 最初から王手ということはない．
 	 */
-	assert(!state.template hasEffectBy<P>(state.template getKingSquare<PlayerTraits<P>::opponent>()));
+	assert(!state.template hasEffectBy<P>(state.template kingSquare<PlayerTraits<P>::opponent>()));
 	/**
 	 * stateを動かしていないので，fromにある駒がtoからの利きを
 	 * blockすることは
@@ -27,7 +27,7 @@ namespace osl
 	 * だったとして矛盾するのでOK
 	 */
 	return state.hasEffectFromTo(newPtypeO(P,ptype),to,
-				     state.template getKingSquare<PlayerTraits<P>::opponent>());
+				     state.template kingSquare<PlayerTraits<P>::opponent>());
       }
 
       template<class State>

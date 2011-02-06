@@ -70,7 +70,7 @@ namespace osl
 	else
 	{
 	  typedef move_action::NoEffectFilter<P,Action> CheckAction;
-	  CheckAction checkAction(state,action,p.position());
+	  CheckAction checkAction(state,action,p.square());
 	  PieceOnBoard<CheckAction>::template 
 	    generatePtype<P,Type>(state,p,
 					     checkAction);
@@ -149,7 +149,7 @@ namespace osl
       template <class Action>
       static void generate(const NumEffectState& state, Piece piece, Action& a)
       {
-	if (state.getTurn() == BLACK)
+	if (state.turn() == BLACK)
 	{
 	  Escape<Action>::template generate<BLACK,true,false>(state, piece, a);
 	}

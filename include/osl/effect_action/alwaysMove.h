@@ -29,16 +29,16 @@ namespace osl
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Square to){
 	assert(Type == unpromote(p1.ptype()));
-	Square from=p1.position(); 
+	Square from=p1.square(); 
 	if (canPromote(Type) &&
 	   !p1.isPromotedNotKingGold() &&
 	   (to.canPromote<P>() || from.canPromote<P>())){
-	  ac.unknownMove(from,to,state.getPieceAt(to),promote(Type),true,P);
+	  ac.unknownMove(from,to,state.pieceAt(to),promote(Type),true,P);
 	}
 	if (!canPromote(Type) ||
 	   PtypePlayerTraits<Type,P>::canDropTo(to) ||
 	   p1.isPromotedNotKingGold()){
-	  ac.unknownMove(from,to,state.getPieceAt(to),p1.ptype(),false,P);
+	  ac.unknownMove(from,to,state.pieceAt(to),p1.ptype(),false,P);
 	}
       }
       /**
@@ -47,31 +47,31 @@ namespace osl
       template<Player P>
       void doAction(Piece p1,Square to)
       {
-	Square from=p1.position(); 
+	Square from=p1.square(); 
 	Ptype ptype=p1.ptype();
 	if(canPromote(ptype))
 	{
 	  if (to.canPromote<P>())
 	  {
-	    ac.unknownMove(from,to,state.getPieceAt(to),promote(ptype),true,P);
+	    ac.unknownMove(from,to,state.pieceAt(to),promote(ptype),true,P);
 	    if(Ptype_Table.canDropTo(P, ptype,to))
 	    {
-	      ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
+	      ac.unknownMove(from,to,state.pieceAt(to),ptype,false,P);
 	    }
 	  }
 	  else if (from.canPromote<P>())
 	  {
-	    ac.unknownMove(from,to,state.getPieceAt(to),promote(ptype),true,P);
-	    ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
+	    ac.unknownMove(from,to,state.pieceAt(to),promote(ptype),true,P);
+	    ac.unknownMove(from,to,state.pieceAt(to),ptype,false,P);
 	  }
 	  else
 	  {
-	    ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
+	    ac.unknownMove(from,to,state.pieceAt(to),ptype,false,P);
 	  }
 	}
 	else
 	{
-	  ac.unknownMove(from,to,state.getPieceAt(to),ptype,false,P);
+	  ac.unknownMove(from,to,state.pieceAt(to),ptype,false,P);
 	}
       }
       bool done() const{ return false; }

@@ -83,8 +83,8 @@ void ProgressEffect5x3dTest::testMakeProgress()
     for (unsigned int i=0; i<moves.size(); i++){
       const Move m = moves[i];
       ApplyMoveOfTurn::doMove(state, m);
-      const Square bk=state.getKingSquare(BLACK);
-      const Square wk=state.getKingSquare(WHITE);
+      const Square bk=state.kingSquare(BLACK);
+      const Square wk=state.kingSquare(WHITE);
       int w0=osl::progress::Effect5x3d::makeProgress(WHITE,state,wk);
       int w1=slowMakeProgress(WHITE,state,wk);
       CPPUNIT_ASSERT_EQUAL(w0,w1);

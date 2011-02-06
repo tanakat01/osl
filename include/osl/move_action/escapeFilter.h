@@ -33,13 +33,13 @@ namespace osl
 	  return attack;
 	if (! has_long)
 	  return Piece::EMPTY();
-	const Direction d = Board_Table.getLongDirection<BLACK>(Offset32(to, removed.position()));
+	const Direction d = Board_Table.getLongDirection<BLACK>(Offset32(to, removed.square()));
 	if (!isLong(d))
 	  return Piece::EMPTY();
 	const int num=state.longEffectNumTable()[removed.number()][longToShort(d)];
 	if (Piece::isEmptyNum(num))
 	  return Piece::EMPTY();
-	attack = state.getPieceOf(num);
+	attack = state.pieceOf(num);
 	if (attack.owner()==alt(P))
 	  return attack;
 	return Piece::EMPTY();
@@ -52,7 +52,7 @@ namespace osl
 	  return true;
 	if (! IsSimple)
 	{
-	  const Ptype capture = state.getPieceAt(to).ptype();
+	  const Ptype capture = state.pieceAt(to).ptype();
 	  if (capture != PTYPE_EMPTY)
 	    if (eval::Ptype_Eval_Table.captureValue(newPtypeO(WHITE, capture)) >= my_value)
 	      return true;
@@ -67,18 +67,18 @@ namespace osl
 	  return false;
 	if (! has_long_support)
 	  return false;
-	const Direction d = Board_Table.getLongDirection<BLACK>(Offset32(to, removed.position()));
+	const Direction d = Board_Table.getLongDirection<BLACK>(Offset32(to, removed.square()));
 	if (!isLong(d))
 	  return false;
 	const int num=state.longEffectNumTable()[removed.number()][longToShort(d)];
 	return ! Piece::isEmptyNum(num)
-	  && state.getPieceOf(num).owner() == P;
+	  && state.pieceOf(num).owner() == P;
       }
     public:
       EscapeFilter(const NumEffectState& s, OrigAction & action,Square pos, Ptype ptype)
 	: state(s), action(action),
 	  attack_pin(state.pin(alt(P))), defense_pin(state.pin(P)),
-	  removed(state.getPieceAt(pos)), 
+	  removed(state.pieceAt(pos)), 
 	  has_long(state.selectLong(pos, alt(P)).any()),
 	  has_long_support(state.selectLong(pos, P).any())
       {

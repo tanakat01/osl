@@ -24,7 +24,7 @@ int checkmate_attack(const char *state_str, int& limit, char *move)
   osl::Move checkmate_move;
   osl::NumEffectState state(osl::CsaString(state_str).getInitialState());
   osl::HashKey key(state);
-  osl::PathEncoding pe(state.getTurn());
+  osl::PathEncoding pe(state.turn());
   const bool win = checkmate.isWinningState(limit, state, key, pe,
 					    checkmate_move);
   limit = checkmate.totalNodeCount();
@@ -43,7 +43,7 @@ int checkmate_escape(const char *state_str, int limit)
   osl::Move checkmate_move;
   osl::NumEffectState state(osl::CsaString(state_str).getInitialState());
   osl::HashKey key(state);
-  osl::PathEncoding pe(state.getTurn());
+  osl::PathEncoding pe(state.turn());
   const bool escape = checkmate.isLosingState(limit, state, key, pe);
   return escape;
 }

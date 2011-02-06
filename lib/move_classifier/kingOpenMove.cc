@@ -8,7 +8,7 @@ isMemberMain(const NumEffectState& state, Ptype, Square from, Square to,
 	     Square exceptFor)
 {
   assert(! from.isPieceStand());
-  Square king_position=state.template getKingSquare<P>();
+  Square king_position=state.template kingSquare<P>();
   if (king_position.isPieceStand())
     return false;
   /**
@@ -32,7 +32,7 @@ isMemberMain(const NumEffectState& state, Ptype, Square from, Square to,
   for(pos-=offset;;pos-=offset){
     // TODO: exceptFor を毎回チェックする必要があるのはoffset方向の時だけ
     if (! ((hasException && (pos == exceptFor)) 
-	   || (p=state.getPieceAt(pos), p.isEmpty())))
+	   || (p=state.pieceAt(pos), p.isEmpty())))
       break;
     assert(pos.isOnBoard());
   }

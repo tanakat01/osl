@@ -29,7 +29,7 @@ void ThreatmateTest::testSquare(const NumEffectState& state)
 {
   if (state.inCheck())
     return;
-  if (ImmediateCheckmate::hasCheckmateMove(state.getTurn(), state))
+  if (ImmediateCheckmate::hasCheckmateMove(state.turn(), state))
     return;
   MoveVector moves;
   LegalMoves::generate(state, moves);
@@ -38,7 +38,7 @@ void ThreatmateTest::testSquare(const NumEffectState& state)
     ApplyMoveOfTurn::doMove(next, moves[i]);
     if (next.inCheck())
       continue;
-    if (! ImmediateCheckmate::hasCheckmateMove(state.getTurn(), next))
+    if (! ImmediateCheckmate::hasCheckmateMove(state.turn(), next))
       continue;
     if (! Threatmate::isCandidate(state, moves[i]))
       std::cerr << state << moves[i] << "\n";

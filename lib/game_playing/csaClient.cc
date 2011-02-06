@@ -69,7 +69,7 @@ CsaClient::readAndProcessCommand()
   
   if (line == "%TORYO")
   {
-    logger->resign(state->state().getTurn());
+    logger->resign(state->state().turn());
     throw EndGame();
   }
 
@@ -140,7 +140,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
     if (best_move == Move::DeclareWin())
     {
       os << "%KACHI\n";
-      logger->endByDeclaration(state->state().getTurn());
+      logger->endByDeclaration(state->state().turn());
     }
     else
     {
@@ -150,7 +150,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
 	abort();
       }
       os << "%TORYO\n";
-      logger->resign(state->state().getTurn());
+      logger->resign(state->state().turn());
     }
     throw EndGame();
   }
@@ -167,7 +167,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
   }
   os << std::endl << std::flush;
 
-  assert(isComputer(state->state().getTurn()));
+  assert(isComputer(state->state().turn()));
 
   const Sennichite result = pushMove(selected, my_think_time);
   if (! result.isNormal())

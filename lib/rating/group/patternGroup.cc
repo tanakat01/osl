@@ -36,7 +36,7 @@ int osl::rating::PatternGroup::findMatch(const NumEffectState& state, Move move,
   const Square position
     = Square::makeDirect(target_table[playerToIndex(move.player())][move.to().index()]);
   assert(position == Pattern::nextSquare(move, direction, direction2));
-  const Piece p = (position == move.from()) ? Piece::EMPTY() : state.getPieceAt(position);
+  const Piece p = (position == move.from()) ? Piece::EMPTY() : state.pieceAt(position);
   const Ptype target = p.ptype();
   if (env.pattern_cache[position.index()] < 0)
     env.pattern_cache[position.index()] = CountEffect2::index(state, position, env) 
@@ -229,7 +229,7 @@ PatternBlockGroup::findMatch(const NumEffectState& state, Move move, const Ratin
   index += ((PTYPE_MAX+1-PTYPE_PIECE_MIN)*4+2)*CountEffect2::index(state, pp.second, env);
   if (pp.first.isEmpty()) {
     index += (PTYPE_MAX+1-PTYPE_PIECE_MIN)*4;
-    index += ! pp.second.canPromote(alt(state.getTurn()));
+    index += ! pp.second.canPromote(alt(state.turn()));
   }
   else {
     assert(pp.first.isPiece());

@@ -225,8 +225,8 @@ void PiecePairTest::testSymmetry()
 			   "P8 * +KA *  *  *  *  * +HI * \n"
 			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			   "-\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Square(7,6)), values),
-			 - PiecePair::pieceValue(state, state.getPieceAt(Square(3,4)), values));
+    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.pieceAt(Square(7,6)), values),
+			 - PiecePair::pieceValue(state, state.pieceAt(Square(3,4)), values));
   }
   {
     NumEffectState state(CsaString(
@@ -241,8 +241,8 @@ void PiecePairTest::testSymmetry()
 			   "P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
 			   "-\n").getInitialState());
     NumEffectState state_h(state.flipHorizontal());
-    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Square(2,4)), values),
-			 PiecePair::pieceValue(state_h, state_h.getPieceAt(Square(8,4)), values));    
+    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.pieceAt(Square(2,4)), values),
+			 PiecePair::pieceValue(state_h, state_h.pieceAt(Square(8,4)), values));    
   }
 
   {
@@ -268,8 +268,8 @@ void PiecePairTest::testSymmetry()
 			     "P8 * +KA *  *  *  *  * +HI * \n"
 			     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			     "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Square(3,4)), values),
-			 - PiecePair::pieceValue(state_r, state.getPieceAt(Square(7,6)), values));
+    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.pieceAt(Square(3,4)), values),
+			 - PiecePair::pieceValue(state_r, state.pieceAt(Square(7,6)), values));
   }
   {
     NumEffectState state(CsaString(
@@ -294,8 +294,8 @@ void PiecePairTest::testSymmetry()
 			     "P8 * +KA+KI *  *  *  * +HI * \n"
 			     "P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
 			     "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.getPieceAt(Square(2,4)), values),
-			 - PiecePair::pieceValue(state_r, state_r.getPieceAt(Square(8,6)), values));
+    CPPUNIT_ASSERT_EQUAL(PiecePair::pieceValue(state, state.pieceAt(Square(2,4)), values),
+			 - PiecePair::pieceValue(state_r, state_r.pieceAt(Square(8,6)), values));
   }
   
 }
@@ -305,7 +305,7 @@ void showEvalSummary(const NumEffectState& state, const Weights& values)
   for (int y=1; y<=9; ++y) {
     for (int x=9; x>=1; --x) {
       const Square position(x,y);
-      const Piece piece = state.getPieceOnBoard(position);
+      const Piece piece = state.pieceOnBoard(position);
       std::cerr << std::setw(4) << PiecePair::pieceValue(state, piece, values);
     }
     std::cerr << "\n";

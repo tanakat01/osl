@@ -1100,7 +1100,7 @@ static bool hasShadowEffect(NumEffectState const& state, PtypeO ptypeO,Square fr
   if(ec.hasBlockableEffect()){
     Offset offset=ec.offset();
     Piece p;
-    for(from+=offset;(p=state.getPieceAt(from)).isEmpty();from+=offset)
+    for(from+=offset;(p=state.pieceAt(from)).isEmpty();from+=offset)
       ;
     if(!p.isEdge() && state.hasEffectByPiece(p,to)) return true;
   }
@@ -1617,7 +1617,7 @@ void AddEffectWithEffectTest::testPinned(){
     MoveVector moves;
     Store store(moves);
     GenerateAddEffectWithEffect::
-      generate<false>(state.getTurn(),state,Square(3,1),store);
+      generate<false>(state.turn(),state,Square(3,1),store);
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(4,2),Square(4,1),ROOK,PTYPE_EMPTY,false,WHITE)));
   }
   {
@@ -1638,7 +1638,7 @@ void AddEffectWithEffectTest::testPinned(){
     {
       Store store(moves);
       GenerateAddEffectWithEffect::
-	generate<false>(state.getTurn(),state,Square(6,1),store);
+	generate<false>(state.turn(),state,Square(6,1),store);
     }
     BOOST_FOREACH(Move move, moves) {
       if (! isSafeMove(state, move)) {
@@ -1658,13 +1658,13 @@ static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Square pos
   bool flag=state.hasEffectBy(move.player(),pos);
   // 打ち歩詰めはfalseを返せ
   // 本当は相手が取りかえせない場所
-  if(flag && state.getPieceAt(pos).ptype()==KING &&
-     state.getPieceAt(pos).owner() != move.player() &&
+  if(flag && state.pieceAt(pos).ptype()==KING &&
+     state.pieceAt(pos).owner() != move.player() &&
      move.isDrop() && move.ptype()==PAWN &&
      !state.hasMultipleEffectBy(alt(move.player()),move.to()) &&
      King8Info(state.Iking8Info(alt(move.player()))).liberty()==0)
     return false;
-  if(!flag && state.getPieceAt(pos).ptype()!=KING){ // additional or shadow
+  if(!flag && state.pieceAt(pos).ptype()!=KING){ // additional or shadow
     // check direct
     if(!shadowFlag && hasShadowEffect(state,move.ptypeO(),move.to(),pos))
       flag=true;
@@ -1675,13 +1675,13 @@ static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Square pos
       if(!offset.zero()){
 	Piece p;
 	Square pos2;
-	for(pos2=pos+offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
+	for(pos2=pos+offset;(p=state.pieceAt(pos2)).isEmpty();pos2+=offset)
 	  ;
 	if(!p.isEdge() && state.hasEffectByPiece(p,pos)){
-	  for(pos2+=offset;pos2!=pos1 && (p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
+	  for(pos2+=offset;pos2!=pos1 && (p=state.pieceAt(pos2)).isEmpty();pos2+=offset)
 	    ;
 	  if(pos2==pos1){
-	    for(pos2+=offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
+	    for(pos2+=offset;(p=state.pieceAt(pos2)).isEmpty();pos2+=offset)
 	      ;
 	    if(pos2!=move.to() && p.isOnBoardByOwner(move.player()) &&
 	       Ptype_Table.getEffect(p.ptypeO(),pos2,pos).hasEffect())
@@ -1692,7 +1692,7 @@ static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Square pos
     }
   }
   return flag
-    && (! state.inCheck(alt(state.getTurn()))); // 自殺
+    && (! state.inCheck(alt(state.turn()))); // 自殺
 }
 
 template<bool kingOnly>
@@ -1707,19 +1707,19 @@ static void testMoveFile(const std::string& fileName){
       {
 	Store store(allMoves);
 	AllMoves<Store>::
-	  generate(state.getTurn(),state,store);
+	  generate(state.turn(),state,store);
       }
       for(int y=1;y<=9;y++)
 	for(int x=9;x>0;x--){
 	  Square pos=Square(x,y);
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
-	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
+	  //	if(state.hasEffectBy(state.turn(),pos)) continue;
 	  MoveVector effectMoves;
-	  if(pos==state.getKingSquare(alt(state.getTurn()))){
+	  if(pos==state.kingSquare(alt(state.turn()))){
 	    {
 	      Store storeEffect(effectMoves);
 	      GenerateAddEffectWithEffect::
-		generate<true>(state.getTurn(),state,pos,storeEffect);
+		generate<true>(state.turn(),state,pos,storeEffect);
 	    }
 	    for(MoveVector::iterator it=effectMoves.begin();
 		it!=effectMoves.end();){
@@ -1738,7 +1738,7 @@ static void testMoveFile(const std::string& fileName){
 	    {
 	      Store storeEffect(effectMoves);
 	      GenerateAddEffectWithEffect::
-		generate<false>(state.getTurn(),state,pos,storeEffect);
+		generate<false>(state.turn(),state,pos,storeEffect);
 	    }
 	  }
 	  effectMoves.unique();
@@ -1753,7 +1753,7 @@ static void testMoveFile(const std::string& fileName){
 			    );
 	    if(!search::ShouldPromoteCut::canIgnoreAndNotDrop(effectMoves[j])) count1++;
 	  }
-	  if(state.hasEffectBy(state.getTurn(),pos)) continue;
+	  if(state.hasEffectBy(state.turn(),pos)) continue;
 	  // 
 	  size_t count=0;
 	  MoveVector tmpMoves;
@@ -1834,7 +1834,7 @@ void AddEffectWithEffectTest::testBug20110116()
   {
     Store store(moves);
     GenerateAddEffectWithEffect::
-      generate<false>(state.getTurn(),state,Square(6,1),store);
+      generate<false>(state.turn(),state,Square(6,1),store);
   }
   BOOST_FOREACH(Move move, moves) {
     if (! isSafeMove(state, move)) {

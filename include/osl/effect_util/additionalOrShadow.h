@@ -21,14 +21,14 @@ namespace osl
 	int result=0;
 	BOOST_FOREACH(Piece p, direct_pieces)
 	{
-	  const Square from = p.position();
+	  const Square from = p.square();
 	  int num = p.number();
 	  const Direction long_d=Board_Table.getLongDirection<BLACK>(Offset32(target,from));
 	  if(!isLong(long_d)) continue; // unpromoted Knightを除いておくのとどちらが得か?
 	  Direction d=longToShort(long_d);
 	  for(;;){
 	    num=state.longEffectNumTable()[num][d];
-	    if(Piece::isEmptyNum(num) || state.getPieceOf(num).owner()!=attack)
+	    if(Piece::isEmptyNum(num) || state.pieceOf(num).owner()!=attack)
 	      break;
 	    if (++result >= count_max)
 	      return result;

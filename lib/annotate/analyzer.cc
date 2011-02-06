@@ -31,14 +31,14 @@ Analyzer::isCheckmate(NumEffectState& state, Move& best_move, bool attack, size_
 #else
   checkmate::Dfpn dfpn;
 #endif
-  checkmate::DfpnTable table(attack ? state.getTurn() : alt(state.getTurn()));
+  checkmate::DfpnTable table(attack ? state.turn() : alt(state.turn()));
   dfpn.setTable(&table);
-  const PathEncoding path(state.getTurn());
+  const PathEncoding path(state.turn());
   Move test;
   const ProofDisproof pdp
     = attack
     ? dfpn.hasCheckmateMove(state, HashKey(state), path, checkmate_limit, test)
-    : dfpn.hasEscapeMove(state, HashKey(state), path, checkmate_limit*2, Move::PASS(alt(state.getTurn())));
+    : dfpn.hasEscapeMove(state, HashKey(state), path, checkmate_limit*2, Move::PASS(alt(state.turn())));
   if (node_count)
     *node_count = dfpn.nodeCount();
   if (pdp.isCheckmateSuccess())
@@ -96,7 +96,7 @@ EscapeFromCheck::matchMain(const NumEffectState& src, const vector<Move>& moves,
     return false;
   if (moves[last_move].ptype() == KING) 
   {
-    if (src.hasEffectBy(src.getTurn(), moves[last_move].from()))
+    if (src.hasEffectBy(src.turn(), moves[last_move].from()))
       return true;
     if (moves[last_move].capturePtype() != PTYPE_EMPTY)
     {
@@ -107,14 +107,14 @@ EscapeFromCheck::matchMain(const NumEffectState& src, const vector<Move>& moves,
     }
     return false;
   }
-  const PieceMask pin = src.pin(alt(src.getTurn()));
-  if (pin.test(src.getPieceAt(moves[last_move].to()).number()))
+  const PieceMask pin = src.pin(alt(src.turn()));
+  if (pin.test(src.pieceAt(moves[last_move].to()).number()))
     return true;
   if (moves[last_move].capturePtype() != PTYPE_EMPTY)
   {
     const PtypeO captured = moves[last_move].capturePtypeO();
     if (src.hasEffectFromTo(captured, moves[last_move].to(),
-			    src.getKingSquare(alt(src.getTurn()))))
+			    src.kingSquare(alt(src.turn()))))
       return true;
   }
   return false;
@@ -146,7 +146,7 @@ CheckmateForCapture::match(AnalysesResult& shared,
   if (last_move < 0 || shared.escape_from_check == True)
     return;
   const Square last_to = history[last_move].to();
-  if (! src.hasEffectBy(src.getTurn(), last_to))
+  if (! src.hasEffectBy(src.turn(), last_to))
     return;
   MoveVector all, moves;
   LegalMoves::generate(src, all);
@@ -163,10 +163,10 @@ CheckmateForCapture::match(AnalysesResult& shared,
     Move checkmate_move;
     const bool checkmate
 #ifdef OSL_DFPN_SMP
-      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
+      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.turn()),
 				    checkmate_move, move);
 #else
-      = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
+      = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.turn()),
 			    checkmate_move, move);
 #endif
     if (checkmate) 
@@ -188,7 +188,7 @@ CheckmateForEscape::match(AnalysesResult& shared,
   if (last_move < 0)
     return;
   const Square last_to = history[last_move].to();
-  if (! src.inCheck() || src.hasEffectBy(src.getTurn(), last_to))
+  if (! src.inCheck() || src.hasEffectBy(src.turn(), last_to))
     return;
   // 取れない王手
   MoveVector moves;
@@ -199,8 +199,8 @@ CheckmateForEscape::match(AnalysesResult& shared,
   {
     // treat chuai as safe
     const Square to = move.to();
-    if (src.hasEffectBy(alt(src.getTurn()), to)
-	&& (src.countEffect(src.getTurn(), to)
+    if (src.hasEffectBy(alt(src.turn()), to)
+	&& (src.countEffect(src.turn(), to)
 	    - (move.isDrop() ? 0 : 1) == 0))
     {
       ++shared.checkmate_for_escape.safe_count;
@@ -213,10 +213,10 @@ CheckmateForEscape::match(AnalysesResult& shared,
     Move checkmate_move;
     const bool checkmate
 #ifdef OSL_DFPN_SMP
-      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
+      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.turn()),
 				    checkmate_move, move);
 #else
-      = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
+      = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.turn()),
 			    checkmate_move, move);
 #endif
     if (checkmate)
@@ -232,12 +232,12 @@ ThreatmateIfMorePieces::suitable(const NumEffectState& state, Piece p)
   // 外す対象
   // - 取る側が長い利きで、守備側から利きあり ... 利きが外れると色々おこりやすい
   // - 取られる駒が玉の周囲に利いていて、守備側から利きあり .. 取り返しの影響が大きい
-  if (state.hasEffectBy(p.owner(), p.position()))
+  if (state.hasEffectBy(p.owner(), p.square()))
   {
-    if (state.selectLong(p.position(), alt(p.owner())).any())
+    if (state.selectLong(p.square(), alt(p.owner())).any())
       return false;
     if (Neighboring8Direct::hasEffect
-	(state, p.ptypeO(), p.position(), state.getKingSquare(p.owner())))
+	(state, p.ptypeO(), p.square(), state.kingSquare(p.owner())))
       return false;
   }
   return true;
@@ -253,23 +253,23 @@ ThreatmateIfMorePieces::match(AnalysesResult& shared,
   if (src.inCheck() || shared.threatmate == True)
     return;
 
-  const PieceMask effected_pieces = src.effectedMask(alt(src.getTurn())) & src.getOnBoardMask(src.getTurn());
+  const PieceMask effected_pieces = src.effectedMask(alt(src.turn())) & src.piecesOnBoard(src.turn());
   BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
     DualDfpn dfpn;
-    if (src.hasPieceOnStand(src.getTurn(), ptype))
+    if (src.hasPieceOnStand(src.turn(), ptype))
     {
-      NumEffectState s(src.emulateHandPiece(src.getTurn(), alt(src.getTurn()), ptype));
-      s.setTurn(alt(src.getTurn()));
+      NumEffectState s(src.emulateHandPiece(src.turn(), alt(src.turn()), ptype));
+      s.setTurn(alt(src.turn()));
       
       Move hand_move;
       const bool threatmate
 #ifdef OSL_DFPN_SMP
-	= dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
-				      hand_move, Move::PASS(alt(s.getTurn())));
+	= dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.turn()),
+				      hand_move, Move::PASS(alt(s.turn())));
 #else
-	= dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
-			      hand_move, Move::PASS(alt(s.getTurn())));
+	= dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.turn()),
+			      hand_move, Move::PASS(alt(s.turn())));
 #endif
       if (threatmate)
 	shared.threatmate_if_more_pieces.hand_ptype.push_back(ptype);
@@ -280,26 +280,26 @@ ThreatmateIfMorePieces::match(AnalysesResult& shared,
     if (! m.any()) 
       continue;
 
-    Piece p = src.getPieceOf(m.takeOneBit());
+    Piece p = src.pieceOf(m.takeOneBit());
     while (m.any() && !suitable(src, p))
-      p = src.getPieceOf(m.takeOneBit());
+      p = src.pieceOf(m.takeOneBit());
     if (! suitable(src, p))
       continue;
     assert(p.isOnBoard());
     assert(unpromote(p.ptype()) == ptype);
-    NumEffectState s(src.emulateCapture(p, alt(src.getTurn())));
-    s.setTurn(alt(src.getTurn()));
-    if (s.inCheck() || s.inCheck(alt(s.getTurn())))
+    NumEffectState s(src.emulateCapture(p, alt(src.turn())));
+    s.setTurn(alt(src.turn()));
+    if (s.inCheck() || s.inCheck(alt(s.turn())))
       continue;
 	    
     Move board_move;
     const bool threatmate
 #ifdef OSL_DFPN_SMP
-      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
-				    board_move, Move::PASS(alt(s.getTurn())));
+      = dfpn.isWinningStateParallel(checkmate_limit, s, HashKey(s), PathEncoding(s.turn()),
+				    board_move, Move::PASS(alt(s.turn())));
 #else
-      = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
-			    board_move, Move::PASS(alt(s.getTurn())));
+      = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.turn()),
+			    board_move, Move::PASS(alt(s.turn())));
 #endif
     if (threatmate)
       shared.threatmate_if_more_pieces.board_ptype.push_back(p);
@@ -353,17 +353,17 @@ Vision3::match(AnalysesResult& shared,
   if (See::see(s, pv.move) > 0) {
     if (pv.move.from() == history[last_move].to())
       return;
-    const Piece p = s.getPieceAt(pv.move.to());
+    const Piece p = s.pieceAt(pv.move.to());
     if (p.isPiece()
-	&& ! s.hasEffectBy(alt(s.getTurn()), pv.move.to())
-	&& src.effectedChanged(alt(s.getTurn())).test(p.number()))
+	&& ! s.hasEffectBy(alt(s.turn()), pv.move.to())
+	&& src.effectedChanged(alt(s.turn())).test(p.number()))
       return;
   }
   typedef eval::ml::OpenMidEndingEval eval_t; 
   shared.vision.cur_eval
     = eval_t(s).value() * 200.0/eval_t::captureValue(newPtypeO(WHITE,PAWN));
-  if (pv.value*eval::delta(s.getTurn()) 
-      < shared.vision.cur_eval*eval::delta(s.getTurn())+200)
+  if (pv.value*eval::delta(s.turn()) 
+      < shared.vision.cur_eval*eval::delta(s.turn())+200)
     return;
   shared.vision.eval = pv.value;
   shared.vision.pv.push_back(pv.move);

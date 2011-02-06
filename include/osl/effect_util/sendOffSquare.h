@@ -19,7 +19,7 @@ namespace osl
       template <Player Attack>
       static bool onlyOneSupport(const NumEffectState& state, Square target)
       {
-	const Piece p = state.getPieceAt(target);
+	const Piece p = state.pieceAt(target);
 	if (! p.isOnBoardByOwner<PlayerTraits<Attack>::opponent>())
 	  return false;
 	return state.hasEffectBy<Attack>(target) 

@@ -65,7 +65,7 @@ namespace osl
 			   Piece target)
 	{
 	  return valueOf(black_king, white_king,
-			 target.ptypeO(), target.position());
+			 target.ptypeO(), target.square());
 	}
 	static int valueOf(Piece black_king, Piece white_king,
 			   PtypeO ptypeo, Square position)

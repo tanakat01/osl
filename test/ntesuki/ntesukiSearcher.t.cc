@@ -93,7 +93,7 @@ void NtesukiSearcherTest::test0tesuki0()
   NtesukiSearcher searcher(nState, gam.get(),  TABLE_LIMIT,
 			   &stop_flag, !isShortTest, 1);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
 
@@ -123,7 +123,7 @@ void NtesukiSearcherTest::test0tesuki0op()
   NtesukiSearcher searcher(nState, gam.get(),  TABLE_LIMIT,
 			   &stop_flag, OslConfig::verbose(), 1);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
 
@@ -147,7 +147,7 @@ void NtesukiSearcherTest::test0tesuki1()
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
 			   &stop_flag,OslConfig::verbose(), 1);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(nState.turn());
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
 
@@ -236,7 +236,7 @@ void NtesukiSearcherTest::test1tesuki0()
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
 			   &stop_flag, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -261,7 +261,7 @@ void NtesukiSearcherTest::test2tesuki0()
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
 			   &stop_flag, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(nState.turn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
 
@@ -285,7 +285,7 @@ void NtesukiSearcherTest::test2tesuki1()
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
 			   &stop_flag, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(nState.turn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
 
@@ -314,7 +314,7 @@ void NtesukiSearcherTest::testRecognizeAttackBack0()
 			   osl::ntesuki::NtesukiRecord::tonshi_is,
 			   0);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(nState.turn());
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 }
 
@@ -343,7 +343,7 @@ void NtesukiSearcherTest::testRecognizeAttackBack1()
   NtesukiRecord::use_dominance = true;
   NtesukiRecord::fixed_search_depth = 4;
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   if (!searcher.exceedReadNodeLimit())
   {
     CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -370,7 +370,7 @@ test_state(const char *csa_filename)
 {
   CsaFile file(csa_filename);
   SimpleState init_state = file.getInitialState ();
-  Player winner = init_state.getTurn();
+  Player winner = init_state.turn();
   const osl::vector<Move> moves=file.getRecord().getMoves();
   
   std::cerr << "for " << csa_filename << "\n";
@@ -427,7 +427,7 @@ test1tesukiTest22()
   NumEffectState nState(state);
 
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -443,7 +443,7 @@ test1tesukiTest13()
   NumEffectState nState(state);
 
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -459,7 +459,7 @@ test1tesukiTest25()
   NumEffectState nState(state);
 
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -475,7 +475,7 @@ test1tesukiTest29()
   NumEffectState nState(state);
 
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -491,7 +491,7 @@ test1tesukiTest56()
   NumEffectState nState(state);
 
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -507,7 +507,7 @@ test1tesukiTest76()
   NumEffectState nState(state);
 
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -523,7 +523,7 @@ test1tesukiTest94()
   NumEffectState nState(state);
 
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, OslConfig::verbose());
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(nState.turn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
 
@@ -552,7 +552,7 @@ void NtesukiSearcherTest::testKatagyoku0()
 			   &stop_flag, OslConfig::verbose());
 
   const int ntesuki_num =
-    searcher.searchSlow(nState.getTurn());
+    searcher.searchSlow(nState.turn());
 
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }

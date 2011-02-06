@@ -118,17 +118,17 @@ namespace osl
 	void updateGoldSilverNearKing(const NumEffectState &state)
 	{
 	  const CArray<Square,2> kings = {{ 
-	      state.getKingSquare(BLACK),
-	      state.getKingSquare(WHITE),
+	      state.kingSquare(BLACK),
+	      state.kingSquare(WHITE),
 	    }};
 	  gs_near_king_count.fill(0);
 	  for (int i = PtypeTraits<GOLD>::indexMin;
 	       i < PtypeTraits<GOLD>::indexLimit; ++i)
 	  {
-	    const Piece p = state.getPieceOf(i);
+	    const Piece p = state.pieceOf(i);
 	    if (p.isOnBoard())
 	    {
-	      const Square pos = p.position();
+	      const Square pos = p.square();
 	      const int y_diff = std::abs(pos.y() - kings[p.owner()].y());
 	      const int x_diff = std::abs(pos.x() - kings[p.owner()].x());
 	      if (y_diff <= 2 && x_diff <= 3)
@@ -140,10 +140,10 @@ namespace osl
 	  for (int i = PtypeTraits<SILVER>::indexMin;
 	       i < PtypeTraits<SILVER>::indexLimit; ++i)
 	  {
-	    const Piece p = state.getPieceOf(i);
+	    const Piece p = state.pieceOf(i);
 	    if (p.isOnBoard())
 	    {
-	      const Square pos = p.position();
+	      const Square pos = p.square();
 	      const int y_diff = std::abs(pos.y() - kings[p.owner()].y());
 	      const int x_diff = std::abs(pos.x() - kings[p.owner()].x());
 	      if (y_diff <= 2 && x_diff <= 3)
@@ -383,7 +383,7 @@ namespace osl
 	}
 	const Move suggestMove(const NumEffectState& state) const
 	{
-	  assert(turn == state.getTurn());
+	  assert(turn == state.turn());
 	  Move suggest;
 	  int best_value = 0;
 	  if (! rook_drop[turn].first.isPieceStand()) {

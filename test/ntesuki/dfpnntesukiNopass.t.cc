@@ -80,7 +80,7 @@ void dfpnNtesukiNopassTest::test0tesuki0()
   HashEffectState hState(state);
   DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.turn());
   results();
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
@@ -102,7 +102,7 @@ void dfpnNtesukiNopassTest::test0tesuki1()
   HashEffectState hState(state);
   DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.turn());
   results();
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
@@ -125,7 +125,7 @@ void dfpnNtesukiNopassTest::test1tesuki0()
   HashEffectState hState(state);
   DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.turn());
   results();
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
@@ -147,7 +147,7 @@ void dfpnNtesukiNopassTest::test1tesuki1()
   HashEffectState hState(state);
   DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.turn());
   results();
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 }
@@ -170,7 +170,7 @@ void dfpnNtesukiNopassTest::test2tesuki0()
   HashEffectState hState(state);
   DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.turn());
   results();
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
@@ -192,7 +192,7 @@ void dfpnNtesukiNopassTest::test2tesuki1()
   HashEffectState hState(state);
   DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose());
 
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.turn());
   results();
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
 }
@@ -215,7 +215,7 @@ void dfpnNtesukiNopassTest::test3tesuki0()
   HashEffectState hState(state);
   DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose(), 4);
 
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.turn());
   results();
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 }
@@ -236,7 +236,7 @@ void dfpnNtesukiNopassTest::test3tesuki1()
   HashEffectState hState(state);
   DfpnNtesukiNopassSearcher<HashEffectState, gam, gdm> searcher (hState, limit, OslConfig::verbose(), 4);
 
-  const int ntesuki_num = searcher.searchSlow(hState.getTurn());
+  const int ntesuki_num = searcher.searchSlow(hState.turn());
   results();
   CPPUNIT_ASSERT_EQUAL(3, ntesuki_num);
 }

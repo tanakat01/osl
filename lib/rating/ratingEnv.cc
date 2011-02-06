@@ -18,8 +18,8 @@ RatingEnv::make(const NumEffectState& state,
 		const PieceMask& my_pin, const PieceMask& op_pin, Progress16 progress)
 {
   sendoffs.clear();
-  const Square king_position = state.getKingSquare(alt(state.getTurn()));
-  effect_util::SendOffSquare::find(state.getTurn(), state, king_position, 
+  const Square king_position = state.kingSquare(alt(state.turn()));
+  effect_util::SendOffSquare::find(state.turn(), state, king_position, 
 				     sendoffs);
   this->my_pin = my_pin;
   this->op_pin = op_pin;
@@ -34,8 +34,8 @@ RatingEnv::make(const NumEffectState& state)
 {
   progress::Effect5x3 progress(state);
   make(state, 
-       state.pin(state.getTurn()),
-       state.pin(alt(state.getTurn())),
+       state.pin(state.turn()),
+       state.pin(alt(state.turn())),
        progress.progress16());
 }
 

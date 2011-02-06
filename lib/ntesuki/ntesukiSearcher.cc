@@ -62,7 +62,7 @@ NtesukiSearcher(State& state,
     node_count(0),
     verbose(verbose),
     stop_flag(stop_flag),
-    path(state.getTurn()),
+    path(state.turn()),
     /* control on search */
     max_pass(max_pass),
     iwscheme(iwscheme),

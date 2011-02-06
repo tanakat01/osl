@@ -160,7 +160,7 @@ ChaseGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& e
     if (last_move.isDrop()) {
       base = unit;
     } else {
-      if (state.hasEffectBy(state.getTurn(), last_move.from()))
+      if (state.hasEffectBy(state.turn(), last_move.from()))
 	base = unit*2;
       else
 	base = unit*3;

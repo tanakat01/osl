@@ -38,26 +38,26 @@ BigramKillerMove::getMove(const NumEffectState& state, Move last_move,
     const Ptype ptype = bigram_move.oldPtype();
     const Square from = bigram_move.from();
     if ((! from.isPieceStand())
-	&& (state.getPieceOnBoard(from).ptype() != ptype))
+	&& (state.pieceOnBoard(from).ptype() != ptype))
     {
       if (! Ptype_Table.hasLongMove(ptype))
 	return;
       assert(isPiece(ptype));
       const Square to = bigram_move.to();
-      const Player player = state.getTurn();
+      const Player player = state.turn();
       const PieceMask pieces 
-	= state.getOnBoardMask(player) & state.getEffect(to);
+	= state.piecesOnBoard(player) & state.effectAt(to);
       // to に同じptype の利きがあれば拾う
       for (int i=Ptype_Table.getIndexMin(unpromote(ptype)); 
 	   i<Ptype_Table.getIndexLimit(unpromote(ptype)); ++i)
       {
 	if (pieces.test(i))
 	{
-	  const Piece moving = state.getPieceOf(i);
+	  const Piece moving = state.pieceOf(i);
 	  assert(moving.owner() == player);
 	  if (moving.ptype() != ptype)
 	    continue;
-	  const Square new_from = moving.position();
+	  const Square new_from = moving.square();
 	  const bool promote = (! isPromoted(ptype))
 	    && (to.canPromote(player) || new_from.canPromote(player));
 	  bigram_move = Move(new_from, to, 

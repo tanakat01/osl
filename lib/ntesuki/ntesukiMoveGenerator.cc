@@ -54,8 +54,8 @@ namespace osl
 				      | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
 				      | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
       
-      const PieceMask pieceMask = (state.getOnBoardMask (player)
-				   & state.getEffect (pos)
+      const PieceMask pieceMask = (state.piecesOnBoard (player)
+				   & state.effectAt (pos)
 				   & bigPieceMask);
       return pieceMask.any();
 #elif OSL_WORDSIZE == 32
@@ -66,8 +66,8 @@ namespace osl
       bigPieceMask.set(PtypeTraits<ROOK>::indexMin + 1);
       bigPieceMask.set(PtypeTraits<BISHOP>::indexMin);
       bigPieceMask.set(PtypeTraits<BISHOP>::indexMin + 1);
-      const PieceMask pieceMask = (state.getOnBoardMask (player)
-				   & state.getEffect (pos)
+      const PieceMask pieceMask = (state.piecesOnBoard (player)
+				   & state.effectAt (pos)
 				   & bigPieceMask);
       return pieceMask.any();
 #endif
@@ -84,7 +84,7 @@ namespace osl
 
       void operator()(Piece p)
       {
-        move_generator::GenerateCapture::generate(P,state, p.position(), action);
+        move_generator::GenerateCapture::generate(P,state, p.square(), action);
       }
     private:
       const NumEffectState& state;
@@ -149,7 +149,7 @@ namespace osl
       const Player O = PlayerTraits<T>::opponent;
 
       const Square targetKing
-	= state.getKingSquare<O>();
+	= state.kingSquare<O>();
       if (state.inCheck(T))
       {
 	/* 自玉に王手がかかっている場合は，全合法手を生成 */
@@ -179,7 +179,7 @@ namespace osl
 	  /* 大駒のただ捨ては遅らせる */
 	  const Move m = move_it->getMove();
 	  const Square to = m.to();
-	  const Piece atTo = state.getPieceOnBoard(to);
+	  const Piece atTo = state.pieceOnBoard(to);
 	  if (m.isDrop() &&
 	      isMajor(m.ptype()) &&
 	      state.countEffect2(O, to) == 1)
@@ -307,7 +307,7 @@ namespace osl
 	     NtesukiMoveList& moves)
     {
       const Square opKingSquare =
-	state.getKingSquare (alt(state.getTurn ()));
+	state.kingSquare (alt(state.turn ()));
 
       for (NtesukiMoveList::iterator move_it = moves.begin();
 	   move_it != moves.end(); move_it++)
@@ -320,7 +320,7 @@ namespace osl
 	const Move m = move_it->getMove();
 	const Square from = m.from();
 	const Square to = m.to();
-	const Piece atTo = state.getPieceOnBoard (to);
+	const Piece atTo = state.pieceOnBoard (to);
 
 	/* order == 0 : 王手 */
 	if (move_it->isCheck())
@@ -333,12 +333,12 @@ namespace osl
 	{
 	  move_it->setOrder(1);
 	}
-	else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	else if (hasEffectByBigPieces (state, state.turn (), from))
 	{
 	  move_it->setOrder(1);
 	}
 	else if ((atTo.isPiece()) &&
-		 (atTo.owner() == alt (state.getTurn ()))&&
+		 (atTo.owner() == alt (state.turn ()))&&
 		 (atTo.ptype() != PAWN))
 	{
 	  move_it->setOrder(1);
@@ -350,7 +350,7 @@ namespace osl
 	  move_it->setOrder(2);
 	}
 	else if ((atTo.isPiece()) &&
-		 (atTo.owner() == alt (state.getTurn ())))
+		 (atTo.owner() == alt (state.turn ())))
 	{
 	  move_it->setOrder(2);
 	}

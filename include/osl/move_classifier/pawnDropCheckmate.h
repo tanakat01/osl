@@ -41,8 +41,8 @@ namespace osl
 	if (ptype != PAWN)
 	  return false;
 	const Player Opponent = PlayerTraits<P>::opponent;
-	const Piece king = state.template getKingPiece<Opponent>();
-	const Square king_position = king.position();
+	const Piece king = state.template kingPiece<Opponent>();
+	const Square king_position = king.square();
 	// DirectionPlayerTraits?
 	// 玉頭
         if (king_position != (to + DirectionPlayerTraits<U,P>::offset()))
@@ -73,7 +73,7 @@ canEscape(const State& state, Square kingSquare,
   const Player Opponent = PlayerTraits<P>::opponent;
   const Square target 
     = kingSquare + Board_Table.getOffset(Opponent, dir);
-  const Piece p = state.getPieceAt(target);
+  const Piece p = state.pieceAt(target);
   if (p.isOnBoardByOwner<Opponent>())
     return false;		// 自分の駒がいたら移動不能
   if (target.isEdge())
@@ -92,7 +92,7 @@ canEscape(const State& state, Square kingSquare,
     = Board_Table.getShortOffsetNotKnight(Offset32(target,dropAt));
   if (shortOffset.zero())
     return false;
-  const Square attackFrom = attacker.position();
+  const Square attackFrom = attacker.square();
   return shortOffset
     == Board_Table.getShortOffsetNotKnight(Offset32(dropAt,attackFrom));
 }

@@ -45,7 +45,7 @@ void BishopMobilityTest::testCount()
     NumEffectState state(sState);
     {
       // 53 馬
-      Piece p=state.getPieceAt(Square(5,3));
+      Piece p=state.pieceAt(Square(5,3));
       CPPUNIT_ASSERT_EQUAL(8,BishopMobility::countAll(BLACK,state,p));
       CPPUNIT_ASSERT_EQUAL(6,BishopMobility::countSafe(BLACK,state,p));
       int countAll=0,countSafe=0;
@@ -55,7 +55,7 @@ void BishopMobilityTest::testCount()
     }
     {
       // 77 馬
-      Piece p=state.getPieceAt(Square(7,7));
+      Piece p=state.pieceAt(Square(7,7));
       CPPUNIT_ASSERT_EQUAL(7,BishopMobility::countAll(WHITE,state,p));
       CPPUNIT_ASSERT_EQUAL(4,BishopMobility::countSafe(WHITE,state,p));
       int countAll=0,countSafe=0;
@@ -88,7 +88,7 @@ void BishopMobilityTest::testCountDir()
     NumEffectState state(sState);
     {
       // 53 馬
-      Piece p=state.getPieceAt(Square(5,3));
+      Piece p=state.pieceAt(Square(5,3));
       CPPUNIT_ASSERT_EQUAL(2, (BishopMobility::countAllDir<BLACK,UL>(state,p)));
       CPPUNIT_ASSERT_EQUAL(1, (BishopMobility::countAllDir<BLACK,UR>(state,p)));
       CPPUNIT_ASSERT_EQUAL(1, (BishopMobility::countAllDir<BLACK,DL>(state,p)));
@@ -96,7 +96,7 @@ void BishopMobilityTest::testCountDir()
     }
     {
       // 77 馬
-      Piece p=state.getPieceAt(Square(7,7));
+      Piece p=state.pieceAt(Square(7,7));
       CPPUNIT_ASSERT_EQUAL(2, (BishopMobility::countAllDir<WHITE,UL>(state,p)));
       CPPUNIT_ASSERT_EQUAL(2, (BishopMobility::countAllDir<WHITE,UR>(state,p)));
       CPPUNIT_ASSERT_EQUAL(1, (BishopMobility::countAllDir<WHITE,DL>(state,p)));

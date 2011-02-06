@@ -143,7 +143,7 @@ bool
 osl::ntesuki::NtesukiRecord::
 setUpNode()
 {
-  ntesuki_assert(state->getTurn() == turn());
+  ntesuki_assert(state->turn() == turn());
 #ifndef NDEBUG
   const Player O = PlayerTraits<T>::opponent;
 #endif
@@ -189,7 +189,7 @@ setUpAttackNode()
   best_move<O>()[0] = pass;
 
   if (!values<T>()[0].isFinal() &&
-      state->template getKingSquare<O>().isOnBoard())
+      state->template kingSquare<O>().isOnBoard())
   {
     /* 深さ固定 checkmate searcher を呼び出す */
     FixedDepthSearcher fixed_searcher(*state);
@@ -251,7 +251,7 @@ setUpDefenseNode()
 
   /* もし自玉が盤面上にあるのなら, fixed depth searcher を呼び出す */
   if (!values<O>()[0].isFinal() &&
-      state->template getKingSquare<T>().isOnBoard())
+      state->template kingSquare<T>().isOnBoard())
   {
     /* 深さ固定 checkmate searcher を呼び出す */
     FixedDepthSearcher fixed_searcher(*state);
@@ -331,12 +331,12 @@ generateMoves(NtesukiMoveList& move_list,
 
     unsigned int p_a = 1, d_a = 1, p_d = 1, d_d = 1;
 #if 0
-    if (state->template getKingSquare<O>().isOnBoard())
+    if (state->template kingSquare<O>().isOnBoard())
     {
       checkmate::LibertyEstimator::attackH(P, *state, move_it->getMove(),
 					   p_a, d_a);
     }
-    if (state->template getKingSquare<P>().isOnBoard())
+    if (state->template kingSquare<P>().isOnBoard())
     {
       checkmate::LibertyEstimator::defenseH(P, *state, move_it->getMove(),
 					    p_d, d_d);
@@ -378,8 +378,8 @@ generateMoves(NtesukiMoveList& move_list,
 	(isMajor(ptype) || ptype == LANCE) &&
 	(! state->hasMultipleEffectBy(P, to)))
     {
-      const Square opKingSquare = state->template getKingSquare<O>();
-      const Square myKingSquare = state->template getKingSquare<P>();
+      const Square opKingSquare = state->template kingSquare<O>();
+      const Square myKingSquare = state->template kingSquare<P>();
       bool close_to_king = false;
       if (opKingSquare.isOnBoard())
       {
@@ -459,7 +459,7 @@ osl::PieceStand
 osl::ntesuki::NtesukiRecord::
 calcProofPiecesAnd(int pass_left)
 {
-  ntesuki_assert(state->getTurn() == turn());
+  ntesuki_assert(state->turn() == turn());
 
   const Player O = PlayerTraits<P>::opponent;
   ntesuki_assert(turn() != P);
@@ -635,7 +635,7 @@ setDisproofPieces(int pass_left,
 
     /* monopolized pieces */
     ntesuki_assert(state);
-    ntesuki_assert(state->getTurn() == turn());
+    ntesuki_assert(state->turn() == turn());
 
     //if (! effect_util::UnblockableCheck::isMember(P, *state))
     if (true)

@@ -27,7 +27,7 @@ namespace osl
     public:
       ToAroundKing24Filter(const NumEffectState& s, OrigAction & action)
 	:
-	state(s), action(action), position_king(s.template getKingSquare<P>())
+	state(s), action(action), position_king(s.template kingSquare<P>())
       {
       }
 

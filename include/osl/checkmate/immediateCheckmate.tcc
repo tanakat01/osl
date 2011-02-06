@@ -21,15 +21,15 @@ namespace osl
       template<Player P>
       bool blockingVerticalAttack(NumEffectState const& state,Square pos)
       {
-	PieceMask effect=state.getEffect(pos)&
-	  state.getEffect(pos+DirectionPlayerTraits<U,P>::offset());
+	PieceMask effect=state.effectAt(pos)&
+	  state.effectAt(pos+DirectionPlayerTraits<U,P>::offset());
 	mask_t mask=effect.getMask(1);  // longは常に1
-	mask&=(state.getOnBoardMask(P).getMask(1)<<8);
+	mask&=(state.piecesOnBoard(P).getMask(1)<<8);
 	if((mask&mask_t::makeDirect(PtypeFuns<LANCE>::indexMask<<8)).none()){
 	  mask&=mask_t::makeDirect(PtypeFuns<ROOK>::indexMask<<8);
 	  while(mask.any()){
 	    int num=mask.takeOneBit()+NumBitmapEffect::longToNumOffset;
-	    Square from=state.getPieceOf(num).position();
+	    Square from=state.pieceOf(num).square();
 	    assert(from.isOnBoard());
 	    if(from.isU<P>(pos)) goto found;
 	  }
@@ -40,7 +40,7 @@ namespace osl
 	pos+=offset;
 	const Player altP=PlayerTraits<P>::opponent;
 	for(int i=0;i<3;i++,pos+=offset){
-	  Piece p=state.getPieceAt(pos);
+	  Piece p=state.pieceAt(pos);
 	  if(p.canMoveOn<altP>()){ // 自分の駒か空白
 	    if(state.countEffect(P,pos)==1) return true;
 	    if(!p.isEmpty()) return false;
@@ -57,22 +57,22 @@ namespace osl
 	Square to=target-DirectionPlayerTraits<U,P>::offset();
 	// Uに相手の駒がある
 	if((canMoveMask.value&(0x10000<<U))==0) return false;
-	PieceMask effect=state.getEffect(to)&state.getEffect(pos);
+	PieceMask effect=state.effectAt(to)&state.effectAt(pos);
 	mask_t mask=effect.getMask(1);  // longは常に1
-	mask&=(state.getOnBoardMask(P).getMask(1)<<8);
+	mask&=(state.piecesOnBoard(P).getMask(1)<<8);
 	mask&=mask_t::makeDirect(PtypeFuns<BISHOP>::indexMask<<8);
 	while(mask.any()){
 	  int num=mask.takeOneBit()+NumBitmapEffect::longToNumOffset;
-	  Square from=state.getPieceOf(num).position();
+	  Square from=state.pieceOf(num).square();
 	  assert(from.isOnBoard());
 	  Offset offset=Board_Table.getShort8OffsetUnsafe(to,from);
 	  if(to+offset != pos) continue;
 	  if(state.countEffect(P,to)==1) return true;
 	  // Uがspaceだと絡んでくる
-	  if(!state.getPieceAt(to).isEmpty()) return false;
+	  if(!state.pieceAt(to).isEmpty()) return false;
 	  Square pos1=to-offset;
 	  // BISHOPの利き一つで止めていた
-	  Piece p=state.getPieceAt(pos1);
+	  Piece p=state.pieceAt(pos1);
 	  if(p.canMoveOn<altP>() &&
 	     state.countEffect(P,pos1)==1){
 	    return true;
@@ -89,18 +89,18 @@ namespace osl
       {
 	if(!pos.isOnBoard()) return false;
 	const Player altP=PlayerTraits<P>::opponent;
-	Piece p=state.getPieceAt(pos);
+	Piece p=state.pieceAt(pos);
 	if(p.canMoveOn<P>() && 
 	   !state.hasEffectNotMask(altP,pos,~state.pinOrOpen(altP))
 	  ){
-	  mask_t mask=state.getEffect(pos).getMask<KNIGHT>()&mask1;
+	  mask_t mask=state.effectAt(pos).getMask<KNIGHT>()&mask1;
 	  if(mask.any()){
 	    if(blockingVerticalAttack<P>(state,pos) ||
 	       blockingDiagonalAttack<P>(state,pos,target,canMoveMask)) return false;
 	    if(setBestMove){
 	      int num=mask.takeOneBit()+(PtypeFuns<KNIGHT>::indexNum<<5);
-	      Piece p1=state.getPieceOf(num);
-	      Square from=p1.position();
+	      Piece p1=state.pieceOf(num);
+	      Square from=p1.square();
 	      bestMove=Move(from,pos,KNIGHT,p.ptype(),false,P);
 	    }
 	    return true;
@@ -124,7 +124,7 @@ namespace osl
 	// 8近傍に移動できる時は桂馬の一手詰めはない
 	if((canMoveMask.value&0xff00)!=0) return false;
 	mask_t mask=mask_t::makeDirect(PtypeFuns<KNIGHT>::indexMask);
-	mask&=state.getOnBoardMask(P).getMask<KNIGHT>();
+	mask&=state.piecesOnBoard(P).getMask<KNIGHT>();
 	mask&= ~state.promotedPieces().getMask<KNIGHT>();
 	mask&= ~state.pinOrOpen(P).getMask<KNIGHT>();
 	if(state.hasPieceOnStand<KNIGHT>(P)){
@@ -158,21 +158,21 @@ namespace osl
 	    (canMoveMask.value>>16);
 	  Square drop=target-Board_Table.getOffset<P>(d);
 	  if(blockingMask!=0){
-	    NumBitmapEffect effect=state.getEffect(drop);
+	    NumBitmapEffect effect=state.effectAt(drop);
 	    mask_t longEffect=effect.getMask(1)&NumBitmapEffect::longEffectMask();
-	    longEffect&=(state.getOnBoardMask(P).getMask(1)<<8);
+	    longEffect&=(state.piecesOnBoard(P).getMask(1)<<8);
 	    if(longEffect.any()){
 	      do{
 		int j=BitOp::takeOneBit(blockingMask);
 		Direction d1=static_cast<Direction>(j);
 		Square pos=target-Board_Table.getOffset<P>(d1);
-		NumBitmapEffect effect1=state.getEffect(pos);
+		NumBitmapEffect effect1=state.effectAt(pos);
 		if(effect1.countEffect(P)>1) continue;
 		mask_t longEffect1=effect1.getMask(1)&longEffect;
 		if(!longEffect1.any()) continue;
 		//
 		int num=longEffect1.takeOneBit()+NumBitmapEffect::longToNumOffset;
-		if(Board_Table.isBetween(drop,state.getPieceOf(num).position(),pos))
+		if(Board_Table.isBetween(drop,state.pieceOf(num).square(),pos))
 		  goto tryNext;
 	      }while(blockingMask!=0);
 	    }
@@ -219,7 +219,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
     if(abs(dx)==1 && abs(dy)==1){
       {
 	Square pos1=pos+Offset(dx,0);
-	Piece p1=state.getPieceAt(pos1);
+	Piece p1=state.pieceAt(pos1);
 	if(!p1.isEmpty()){
 	  {
 	    //  * -OU *
@@ -230,8 +230,8 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
 	    // -?? - (B)
 	    // (D) - 竜以外の利きなし 
 	    Square pos2=pos+Offset(2*dx,0);
-	    if(state.getPieceAt(pos2).template canMoveOn<altP>()){
-	      NumBitmapEffect effect2=state.getEffect(pos2);
+	    if(state.pieceAt(pos2).template canMoveOn<altP>()){
+	      NumBitmapEffect effect2=state.effectAt(pos2);
 	      if(effect2.countEffect(P)==0 ||
 		 (effect2.countEffect(P)==1 &&
 		  effect2.test(p.number())))
@@ -244,7 +244,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
 	    //  * (C) *
 	    // +RY (C) -> (A)
 	    // -?? - (B)竜でpinされているが実はAへの利き持つ
-	    if(p.position()==target-Offset(0,2*dy) &&
+	    if(p.square()==target-Offset(0,2*dy) &&
 	       state.hasEffectByPiece(p1,pos))
 	      return false;
 	  }
@@ -252,12 +252,12 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
       }
       {
 	Square pos1=pos+Offset(0,dy);
-	Piece p1=state.getPieceAt(pos1);
+	Piece p1=state.pieceAt(pos1);
 	if(!p1.isEmpty()){
 	  Square pos2=pos+Offset(0,2*dy);
 	  {
-	    if(state.getPieceAt(pos2).template canMoveOn<altP>()){
-	      NumBitmapEffect effect2=state.getEffect(pos2);
+	    if(state.pieceAt(pos2).template canMoveOn<altP>()){
+	      NumBitmapEffect effect2=state.effectAt(pos2);
 	      if(effect2.countEffect(P)==0 ||
 		 (effect2.countEffect(P)==1 &&
 		  effect2.test(p.number())))
@@ -269,7 +269,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
 	      //  * (A) *
 	      // +RY (C) -> (A)
 	      // -?? - (B)竜でpinされているが実はAへの利き持つ
-	      if(p.position()==target-Offset(2*dx,0) &&
+	      if(p.square()==target-Offset(2*dx,0) &&
 		 state.hasEffectByPiece(p1,pos))
 		return false;
 	    }
@@ -289,14 +289,14 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
   mask_t mask=mask_t::makeDirect((canMoveMask.value>>16)&Immediate_Checkmate_Table.noEffectMask(ptype,d));
   if(mask.any()){
     int num=p.number();
-    NumBitmapEffect effect2=state.getEffect(pos);
+    NumBitmapEffect effect2=state.effectAt(pos);
     effect2.reset(num+8);
     mask_t longEffect2=effect2.getMask(1)&NumBitmapEffect::longEffectMask();
-    longEffect2&=(state.getOnBoardMask(P).getMask(1)<<8);
+    longEffect2&=(state.piecesOnBoard(P).getMask(1)<<8);
     do {
       Direction d1=static_cast<Direction>(mask.takeOneBit());
       Square pos1=target-Board_Table.getOffset<P>(d1);
-      NumBitmapEffect effect1=state.getEffect(pos1);
+      NumBitmapEffect effect1=state.effectAt(pos1);
       int count=effect1.countEffect(P);
       // 自分の利きの除去
       if(effect1.test(num)) count--;
@@ -305,17 +305,17 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
       mask_t longEffect1=effect1.getMask(1)&longEffect2;
       while(longEffect1.any()){
 	int num1=longEffect1.takeOneBit()+NumBitmapEffect::longToNumOffset;
-	if(Board_Table.isBetween(pos,state.getPieceOf(num1).position(),pos1))
+	if(Board_Table.isBetween(pos,state.pieceOf(num1).square(),pos1))
 	  count--;
 	if(count==0) return false;
       }
     } while (mask.any());
   }
   // 自殺手でないことのチェックを入れる
-  if(move_classifier::KingOpenMove<P>::isMember(state,ptype,p.position(),pos)) return false;
+  if(move_classifier::KingOpenMove<P>::isMember(state,ptype,p.square(),pos)) return false;
   if(setBestMove){
-    bestMove=Move(p.position(),pos,ptype,
-		  state.getPieceAt(pos).ptype(),
+    bestMove=Move(p.square(),pos,ptype,
+		  state.pieceAt(pos).ptype(),
 		  ptype!=p.ptype(),P);
   }
   return true;
@@ -325,7 +325,7 @@ template<osl::Player P,bool setBestMove>
 bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
 			 King8Info canMoveMask,Direction d,Square pos,Piece p,Move& bestMove){
-  Square from=p.position();
+  Square from=p.square();
   Ptype ptype=p.ptype();
   // 相手の利きが伸びてしまって移動後も利きがついてくる可能性
   {
@@ -333,7 +333,7 @@ hasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
     Direction d1=Board_Table.getShort8Unsafe<P>(from,pos);
     if(d1!=DIRECTION_INVALID_VALUE){ // not knight move
       int num=state.longEffectNumTable()[p.number()][P==BLACK ? d1 : inverse(d1)];
-      if(num != EMPTY_NUM && state.getPieceOf(num).isOnBoardByOwner<altP>())
+      if(num != EMPTY_NUM && state.pieceOf(num).isOnBoardByOwner<altP>())
 	return false;
     }
   }
@@ -361,7 +361,7 @@ hasCheckmateMoveDir(NumEffectState const& state, Square target,
   Square pos=target-Board_Table.getOffset<P>(d);
   if(state.countEffect(P,pos)<2 &&
      !effect_util::AdditionalEffect::hasEffect(state,pos,P)) return false;
-  PieceMask pieceMask=state.getOnBoardMask(P)&state.getEffect(pos);
+  PieceMask pieceMask=state.piecesOnBoard(P)&state.effectAt(pos);
   assert(pos.isOnBoard());
   // 玉で王手をかけない
   pieceMask.reset(KingTraits<P>::index);
@@ -369,7 +369,7 @@ hasCheckmateMoveDir(NumEffectState const& state, Square target,
     mask_t mask=pieceMask.getMask(i);
     while (mask.any()){
       const int num=mask.takeOneBit()+i*32;
-      if(hasCheckmateMoveDirPiece<P,setBestMove>(state,target,canMoveMask,d,pos,state.getPieceOf(num),bestMove)) return true;
+      if(hasCheckmateMoveDirPiece<P,setBestMove>(state,target,canMoveMask,d,pos,state.pieceOf(num),bestMove)) return true;
     }
   }
   return false;
@@ -396,7 +396,7 @@ bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(NumEffectState const& state, King8Info canMoveMask)
 {
   const Player altP=PlayerTraits<P>::opponent;
-  const Square target=state.getKingSquare(altP);
+  const Square target=state.kingSquare(altP);
   assert(target.isOnBoard());
   // 相手からの王手がかかっていない
   Move dummy;
@@ -410,7 +410,7 @@ bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(NumEffectState const& state)
 {
   const Player altP=PlayerTraits<P>::opponent;
-  const Square target=state.getKingSquare(altP);
+  const Square target=state.kingSquare(altP);
   assert(target.isOnBoard());
   King8Info canMoveMask(state.Iking8Info(altP));
   return hasCheckmateMove<P>(state, canMoveMask);
@@ -434,7 +434,7 @@ bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(NumEffectState const& state,Move& bestMove)
 {
   const Player altP=PlayerTraits<P>::opponent;
-  const Square target=state.getKingSquare(altP);
+  const Square target=state.kingSquare(altP);
   King8Info canMoveMask(state.Iking8Info(altP));
   return hasCheckmateMove<P>(state, canMoveMask, target, bestMove);
 }

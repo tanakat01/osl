@@ -177,7 +177,7 @@ namespace osl
       void operator()(Square)
       {
 	const Player Turn = PlayerTraits<P>::opponent;
-	assert(state->getTurn() == Turn);
+	assert(state->turn() == Turn);
 	if (state->inCheck(alt(Turn)))
 	{
 	  is_invalid = true;
@@ -238,15 +238,15 @@ generateAndExamineTakeBack2(MoveVector& moves,
 			    int beta1, int beta2, eval_t const& ev)
 {
   mask_t pieces = state.state().effectedMask(P).template selectBit<PTYPE>()
-    & state.state().getOnBoardMask(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
+    & state.state().piecesOnBoard(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
   if (PTYPE == PAWN || PTYPE == LANCE || PTYPE == KNIGHT)
     pieces &= ~state.state().effectedMask(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
   while (pieces.any())
   {
-    const Piece target = state.state().getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+    const Piece target = state.state().pieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
     assert(target.isOnBoardByOwner<PlayerTraits<P>::opponent>());
     assert(moves.empty());
-    QuiescenceGenerator<P>::capture1(currentState(), target.position(), moves);
+    QuiescenceGenerator<P>::capture1(currentState(), target.square(), moves);
     const bool result
       = examineTakeBack2<P,false,true>(moves, threat2, threat1, 
 				       beta1, beta2, ev);
@@ -277,7 +277,7 @@ examineCapture(QuiescenceRecord *record,
 
     return examineMoves<P,has_record,has_record,CAPTURE>
       (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
-       additional_depth, last_move_piece.position());
+       additional_depth, last_move_piece.square());
   }
   return false;
 }
@@ -405,7 +405,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	{
 	  if (base_t::isWinValue(P, cur_val))
 	  {
-	    Square king = state.state().getKingSquare(alt(P));
+	    Square king = state.state().kingSquare(alt(P));
 	    if (Ptype_Table.hasUnblockableEffect(move.ptypeO(), move.to(), king)) {
 	      record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, cur_val, move);
 	    }
@@ -485,7 +485,7 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
   }
   if (in_pv) {
     const Move last_move = state.lastMove();
-    const Square king = state.state().getKingSquare(P);
+    const Square king = state.state().kingSquare(P);
     const bool one_hop_prook
       = (last_move.isNormal() && last_move.ptype() == PROOK
 	 && (last_move.capturePtype() == GOLD
@@ -673,7 +673,7 @@ currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece)
   assert(last_move_piece.isPiece());
   const Player P = last_move_piece.owner();
   PieceVector targets;
-  const Square from = last_move_piece.position();
+  const Square from = last_move_piece.square();
   EffectUtil::findThreat<EvalT>(state.state(), from, last_move_piece.ptypeO(),
 				targets);
   if (targets.empty())
@@ -684,13 +684,13 @@ currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece)
       return static_value;
     // 王手の両取り
     int threat = eval_t::captureValue(targets[1].ptypeO());
-    if (state.state().hasEffectBy(alt(P), targets[1].position()))
+    if (state.state().hasEffectBy(alt(P), targets[1].square()))
       threat += eval_t::captureValue(last_move_piece.ptypeO());
     assert(eval::betterThan(P, threat, 0));
     return static_value + threat;
   }
   int first_threat = eval_t::captureValue(targets[0].ptypeO());
-  if (state.state().hasEffectBy(alt(P), targets[0].position()))
+  if (state.state().hasEffectBy(alt(P), targets[0].square()))
     first_threat += eval_t::captureValue(last_move_piece.ptypeO());
   assert(eval::betterThan(P, first_threat, 0));
   first_threat /= SecondThreat;
@@ -698,7 +698,7 @@ currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece)
     return static_value + (first_threat & (~0x1));
 
   int second_threat = eval_t::captureValue(targets[1].ptypeO());
-  if (state.state().hasEffectBy(alt(P), targets[1].position()))
+  if (state.state().hasEffectBy(alt(P), targets[1].square()))
     second_threat += eval_t::captureValue(last_move_piece.ptypeO());
   assert(eval::betterThan(P, second_threat, 0));
   return static_value + ((first_threat + second_threat) & (~0x1));
@@ -854,7 +854,7 @@ searchMain(QuiescenceRecord *record,
   King8Info king_info(state.state().Iking8Info(alt(P)));
   PieceMask pins = ev.pins(alt(P));
   Move checkmate_move=Move::INVALID();
-  Square kingSquare=state.state().template getKingSquare<PlayerTraits<P>::opponent>();
+  Square kingSquare=state.state().template kingSquare<PlayerTraits<P>::opponent>();
   if ((depth() <= 4)
       ? ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingSquare,checkmate_move)
       : state.isWinningStateShort<P>(2, checkmate_move)) {
@@ -974,7 +974,7 @@ searchMain(QuiescenceRecord *record,
 	   additional_depth))
 	return cur_val;
       moves.clear();
-      last_capture_piece = state.state().getPieceOnBoard(bestmove_in_record.to());
+      last_capture_piece = state.state().pieceOnBoard(bestmove_in_record.to());
     }
     // killer moves
     MoveVector killer_moves;
@@ -1006,9 +1006,9 @@ searchMain(QuiescenceRecord *record,
   if (((! has_record) || record->movesEmpty())
       && (! last_to.isPieceStand()))
   {
-    last_capture_piece = state.state().getPieceOnBoard(last_to);
+    last_capture_piece = state.state().pieceOnBoard(last_to);
     QuiescenceGenerator<P>::capture(state.state(), 
-					   last_capture_piece.position(), moves);
+					   last_capture_piece.square(), moves);
     if (examineMoves<P,has_record,false,CAPTURE>
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev,
 	 additional_depth))
@@ -1102,7 +1102,7 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
   }
 
-  const Square my_king = state.state().template getKingSquare<P>();
+  const Square my_king = state.state().template kingSquare<P>();
 
   if (depth() <= 0)
     goto finish;
@@ -1141,7 +1141,7 @@ searchMain(QuiescenceRecord *record,
 	const Square drop_again = last2_move.from();
 	if (! state.state().template hasEffectBy<PlayerTraits<P>::opponent>(drop_again)
 	    // これ以降は多分常にtrue
-	    && state.state().getPieceOnBoard(drop_again) == Piece::EMPTY()
+	    && state.state().pieceOnBoard(drop_again) == Piece::EMPTY()
 	    && state.state().template hasPieceOnStand<BISHOP>(P))
 	  moves.push_back(Move(drop_again, BISHOP, P));
       }
@@ -1200,7 +1200,7 @@ searchMain(QuiescenceRecord *record,
 	   || (last_move.isNormal() && last2_move.isNormal() 
 	       && isMajor(last2_move.ptype())
 	       && state.state().hasEffectByPiece
-	       (state.state().getPieceOnBoard(last_to), last2_move.to()))
+	       (state.state().pieceOnBoard(last_to), last2_move.to()))
 	   || QSearch2Util<has_record>::moreMoves(record))
   {
     {
@@ -1281,7 +1281,7 @@ searchMain(QuiescenceRecord *record,
   {
     if (last2_move.isNormal())
     {
-      const Piece last_piece = state.state().getPieceOnBoard(last2_move.to());
+      const Piece last_piece = state.state().pieceOnBoard(last2_move.to());
       assert(last_piece.isPiece());
       if (last_piece.owner() == P)
       {
@@ -1431,8 +1431,8 @@ examineTakeBack(const MoveVector& moves,
   assert(EvalTraits<P>::betterThan(alpha, cur_val));
   assert(EvalTraits<P>::notLessThan(beta, alpha));
 
-  const Square my_king = state.state().template getKingSquare<P>();
-  const Square op_king = state.state().template getKingSquare<PlayerTraits<P>::opponent>();
+  const Square my_king = state.state().template kingSquare<P>();
+  const Square op_king = state.state().template kingSquare<PlayerTraits<P>::opponent>();
   
   BOOST_FOREACH(Move move, moves)
   {
@@ -1483,10 +1483,10 @@ examineTakeBack2(const MoveVector& moves,
   assert(EvalTraits<P>::betterThan(beta1, threat1.value)); // beta1 > threat1
   assert(EvalTraits<P>::betterThan(beta2, threat2.value)); // beta2 > threat2
   assert(EvalTraits<P>::notLessThan(beta1, beta2)); // beta1 >= beta2
-  assert(state.state().getTurn() == P);
+  assert(state.state().turn() == P);
 
-  const Square my_king = state.state().template getKingSquare<P>();
-  const Square op_king = state.state().template getKingSquare<PlayerTraits<P>::opponent>();
+  const Square my_king = state.state().template kingSquare<P>();
+  const Square op_king = state.state().template kingSquare<PlayerTraits<P>::opponent>();
 
   int best_value = threat2.value;
   BOOST_FOREACH(Move move, moves)
@@ -1578,7 +1578,7 @@ examineTakeBack2(const MoveVector& moves,
     state.popPass();
     bool cut_by_threat2 = false;
     const Square to = threat_move.to();
-    const Piece target = state.state().getPieceOnBoard(to);
+    const Piece target = state.state().pieceOnBoard(to);
     bool tried_escape
       = (depthFromRoot() < QSearch2PrivateTraits::EscapeDepthFromRoot);
 #ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
@@ -1664,7 +1664,7 @@ takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move)
 
     typedef QSearch2SafeEscape<eval_t, P> helper_t;
     helper_t helper(&state.state(), 
-		    state.state().getPieceOnBoard(last_move.to()),
+		    state.state().pieceOnBoard(last_move.to()),
 		    new_ev, move);
     state.doUndoMoveLight<P,helper_t>(move, helper);    
     if (helper.is_invalid)
@@ -1699,12 +1699,12 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
   
   const Square last_to = last_move.to();
   MoveVector moves;
-  const Piece last_move_piece = state.state().getPieceOnBoard(last_to);
+  const Piece last_move_piece = state.state().pieceOnBoard(last_to);
   int cur_val;
   if (state.state().inCheck())
   {
     const bool check_by_lance = state.state().hasEffectByPtypeStrict<LANCE>
-      (alt(P), state.state().getKingSquare<P>());
+      (alt(P), state.state().kingSquare<P>());
     const bool has_safe_move
       = QuiescenceGenerator<P>::escapeKingInTakeBack(state.state(), moves, check_by_lance);
     cur_val = (has_safe_move 
@@ -1719,7 +1719,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
     if (EvalTraits<P>::betterThan(cur_val, beta)) // generate の省略
       return cur_val;
     QuiescenceGenerator<P>::capture1(state.state(), 
-				     last_move_piece.position(), moves);
+				     last_move_piece.square(), moves);
   }
   if (EvalTraits<P>::betterThan(cur_val, alpha))
   {
@@ -1770,7 +1770,7 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   threat1.value = static_value;
   threat2.value = static_value;
   
-  assert(state.state().getTurn() == P);
+  assert(state.state().turn() == P);
   const Move last_move = state.lastMove();
   state.pushPass();
 
@@ -1818,9 +1818,9 @@ finish:
   state.popPass();
   // handle the first threat more seriously in some condition 
   if (threat1.move == threat2.move && threat1.move.isNormal()) {
-    const Piece target = state.state().getPieceOnBoard(threat1.move.to());
+    const Piece target = state.state().pieceOnBoard(threat1.move.to());
     if (isMajorBasic(target.ptype())
-	&& target.position().template canPromote<O>()) {
+	&& target.square().template canPromote<O>()) {
       assert(alt(target.owner()) == O);
       assert(threat1.value % 2 == 0);
       return threat1.value;

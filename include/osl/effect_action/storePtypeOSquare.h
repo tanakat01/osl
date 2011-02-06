@@ -32,7 +32,7 @@ namespace osl
       void store(Piece p)
       {
 	const PtypeO ptypeO = p.ptypeO();
-	out->push_back(std::make_pair(ptypeO, p.position()));
+	out->push_back(std::make_pair(ptypeO, p.square()));
       }
     };
   } // namespace effect_action

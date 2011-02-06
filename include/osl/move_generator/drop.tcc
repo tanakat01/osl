@@ -20,7 +20,7 @@ namespace osl
 	if(P==BLACK){
 	  if(N>0){
 	    Square pos(x,1);
-	    Piece p=state.getPieceAt(pos);
+	    Piece p=state.pieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
 		action.dropMove(pos,ROOK,P);
@@ -37,7 +37,7 @@ namespace osl
 	  }
 	  if(hasPawn || hasLance || N>0){
 	    Square pos(x,2);
-	    Piece p=state.getPieceAt(pos);
+	    Piece p=state.pieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
 		action.dropMove(pos,ROOK,P);
@@ -58,7 +58,7 @@ namespace osl
 	  }
 	  for(int y=3;y<=9;y++){
 	    Square pos(x,y);
-	    Piece p=state.getPieceAt(pos);
+	    Piece p=state.pieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
 		action.dropMove(pos,ROOK,P);
@@ -83,7 +83,7 @@ namespace osl
 	else{
 	  if(N>0){
 	    Square pos(x,9);
-	    Piece p=state.getPieceAt(pos);
+	    Piece p=state.pieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
 		action.dropMove(pos,ROOK,P);
@@ -100,7 +100,7 @@ namespace osl
 	  }
 	  if(hasPawn || hasLance || N>0){
 	    Square pos(x,8);
-	    Piece p=state.getPieceAt(pos);
+	    Piece p=state.pieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
 		action.dropMove(pos,ROOK,P);
@@ -121,7 +121,7 @@ namespace osl
 	  }
 	  for(int y=7;y>=1;y--){
 	    Square pos(x,y);
-	    Piece p=state.getPieceAt(pos);
+	    Piece p=state.pieceAt(pos);
 	    if(p.isEmpty()){
 	      if(N==4){
 		action.dropMove(pos,ROOK,P);

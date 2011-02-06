@@ -21,7 +21,7 @@ namespace osl
       for(int y=1;y<=9;y++)
 	for(int x=1;x<=9;x++){
 	  Square pos(x,y);
-	  PtypeO ptypeO=getPtypeO(state.getPieceAt(pos));
+	  PtypeO ptypeO=getPtypeO(state.pieceAt(pos));
 	  set(pos,Move_Signature_Table.getSignature(ptypeO));
 	}
     }
@@ -71,7 +71,7 @@ namespace osl
     static void doUndoSimpleMove(state_t& s, 
 				 Square from, Square to, int promoteMask,F& func){
       /* signatureのset */
-      Piece oldPiece=s.getPieceAt(from);
+      Piece oldPiece=s.pieceAt(from);
       PtypeO ptypeO=oldPiece.promoteWithMask(promoteMask).ptypeO();
       MoveSignature oldSignature=s.getSignature(from);
       s.setSignature(from,signature_EMPTY);
@@ -111,7 +111,7 @@ namespace osl
     static void doUndoCaptureMove(state_t& s,
 				  Square from,Square to, Piece p1, int promoteMask,F& func){
       /* signatureのset */
-      Piece oldPiece=s.getPieceAt(from);
+      Piece oldPiece=s.pieceAt(from);
       PtypeO ptypeO=oldPiece.promoteWithMask(promoteMask).ptypeO();
       MoveSignature oldSignatureFrom=s.getSignature(from);
       s.setSignature(from,signature_EMPTY);

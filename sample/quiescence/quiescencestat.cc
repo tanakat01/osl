@@ -123,7 +123,7 @@ void qsearch(const char *filename)
 	QuiescenceLog::init(logfile);
       }
       PerfMon clock;
-      const int val = qs.search(state.getTurn(), ev, last_move);
+      const int val = qs.search(state.turn(), ev, last_move);
       total_cycles += clock.stop();
       if (comparison)
       {
@@ -133,13 +133,13 @@ void qsearch(const char *filename)
 	  unlink(logfile);
 	  QuiescenceLog::init(logfile);
 	}
-	const int valnull = qsnull.search(state.getTurn(), ev, last_move);
+	const int valnull = qsnull.search(state.turn(), ev, last_move);
 	if (verbose || (valnull != val))
 	{
 	  std::cerr << state << "\n";
 	  std::cerr << ev.value() << " " ;
 	  if (! state.inCheck())
-	    std::cerr  << ((state.getTurn() == BLACK)
+	    std::cerr  << ((state.turn() == BLACK)
 			   ? qs.template staticValueWithThreat<BLACK>(ev) 
 			   : qs.template staticValueWithThreat<WHITE>(ev)) << " ";
 	  std::cerr << val << " " << valnull << "\n";

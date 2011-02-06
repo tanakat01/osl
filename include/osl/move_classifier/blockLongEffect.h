@@ -31,19 +31,19 @@ namespace osl
       static bool isMember(NumEffectState const& state,
 			   Ptype /*ptype*/,Square /*from*/,Square to){
 	BOOST_STATIC_ASSERT((PtypeFuns<T>::hasLongMove));
-	if(!state.getPieceAt(to).isEmpty())return false;
-	mask_t e1=state.getOnBoardMask(PlayerTraits<P>::opponent).getMask(PtypeFuns<T>::indexNum);
-	mask_t e2=state.getEffect(to).getMask(PtypeFuns<T>::indexNum)>>8;
+	if(!state.pieceAt(to).isEmpty())return false;
+	mask_t e1=state.piecesOnBoard(PlayerTraits<P>::opponent).getMask(PtypeFuns<T>::indexNum);
+	mask_t e2=state.effectAt(to).getMask(PtypeFuns<T>::indexNum)>>8;
 	mask_t e3=e1 & e2 & mask_t::makeDirect(PtypeFuns<T>::indexMask);
 	while(!e3.none()){
 	  int num=e3.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
-	  Piece p=state.getPieceOf(num);
+	  Piece p=state.pieceOf(num);
 	  assert(p.isPiece());
 	  assert(p.owner()==PlayerTraits<P>::opponent);
 	  assert(unpromote(p.ptype())==T);
-	  Offset o=Board_Table.getShortOffset(Offset32(to,p.position()));
+	  Offset o=Board_Table.getShortOffset(Offset32(to,p.square()));
 	  // EMPTY or Pのpiece or alt(P)のpiece
-	  Piece p1=state.getPieceAt(to+o);
+	  Piece p1=state.pieceAt(to+o);
 	  if(! p1.isEdge())
 	    return true;
 	}

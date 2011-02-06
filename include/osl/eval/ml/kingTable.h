@@ -36,7 +36,7 @@ namespace osl
 			 const Square position,
 			 bool same_king)
 	{
-	  const Square king = state.getKingSquare(
+	  const Square king = state.kingSquare(
 	    same_king ? owner : alt(owner));
 	  return index(state, owner, position, king);
 	}
@@ -51,7 +51,7 @@ namespace osl
 			 const Piece piece,
 			 bool same_king)
 	{
-	  return index(state, piece.owner(), piece.position(), same_king);
+	  return index(state, piece.owner(), piece.square(), same_king);
 	}
 	enum { DIM = ((osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) *
 		      (17 * 9)) * 2};
@@ -89,7 +89,7 @@ namespace osl
 	static int index(const Player player, const Square king,
 			 const Piece piece)
 	{
-	  return index(player, king, piece.ptype(), piece.position());
+	  return index(player, king, piece.ptype(), piece.square());
 	}
 	static CArray<MultiInt, ONE_DIM> table;
       };
@@ -110,7 +110,7 @@ namespace osl
 	template <Player KingPlayer>
 	static int index(const Piece p, const Square king)
 	{
-	  return index<KingPlayer>(p.ptypeO(), p.position(), king);
+	  return index<KingPlayer>(p.ptypeO(), p.square(), king);
 	}
 
 	template <Player KingPlayer>
@@ -252,9 +252,9 @@ namespace osl
 			int white_effect, int white_piece)
 	{
 	  // ugly hack.  -1 is attack.  0 >= is defense
-	    return table[index(10 - state.getKingSquare<WHITE>().y(),
+	    return table[index(10 - state.kingSquare<WHITE>().y(),
 			       black_effect, black_piece)] -
-	      table[index(state.getKingSquare<BLACK>().y(),
+	      table[index(state.kingSquare<BLACK>().y(),
 			  white_effect, white_piece)];
 	}
       };
@@ -280,9 +280,9 @@ namespace osl
 			int black_effect, int black_piece,
 			int white_effect, int white_piece)
 	{
-	  return table[index(state.getKingSquare<BLACK>().y(),
+	  return table[index(state.kingSquare<BLACK>().y(),
 			     black_effect, black_piece)] -
-	    table[index(10 - state.getKingSquare<WHITE>().y(),
+	    table[index(10 - state.kingSquare<WHITE>().y(),
 			white_effect, white_piece)];
 	}
       };
@@ -306,13 +306,13 @@ namespace osl
 			int black_defense_effect, int black_defense_piece,
 			int white_defense_effect, int white_defense_piece)
 	{
-	  return attack_table[index(10 - state.getKingSquare<WHITE>().y(),
+	  return attack_table[index(10 - state.kingSquare<WHITE>().y(),
 				    black_attack_effect, black_attack_piece)] -
-	    attack_table[index(state.getKingSquare<BLACK>().y(),
+	    attack_table[index(state.kingSquare<BLACK>().y(),
 			       white_attack_effect, white_attack_piece)] +
-	    defense_table[index(state.getKingSquare<BLACK>().y(),
+	    defense_table[index(state.kingSquare<BLACK>().y(),
 				black_defense_effect, black_defense_piece)] -
-	    defense_table[index(10 - state.getKingSquare<WHITE>().y(),
+	    defense_table[index(10 - state.kingSquare<WHITE>().y(),
 				white_defense_effect, white_defense_piece)];
 	}
       };
@@ -365,10 +365,10 @@ namespace osl
 	  int white_attack_effect, int white_attack_piece,
 	  int black_stand_count, int white_stand_count)
 	{
-	  const int black_index = index(10 - state.getKingSquare<WHITE>().y(),
+	  const int black_index = index(10 - state.kingSquare<WHITE>().y(),
 					black_attack_effect, black_attack_piece,
 					black_stand_count);
-	  const int white_index = index(state.getKingSquare<BLACK>().y(),
+	  const int white_index = index(state.kingSquare<BLACK>().y(),
 					white_attack_effect, white_attack_piece,
 					white_stand_count);
 	  return table[black_index] - table[white_index];

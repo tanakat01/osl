@@ -27,7 +27,7 @@ namespace osl
 	assert(p.ptype()==ROOK || p.ptype()==PROOK);
 	assert(p.isOnBoard());
 	assert(p.owner()==P);
-	const Square pos=p.position();
+	const Square pos=p.square();
 	countMobilityBoth(P,state,pos,DirectionPlayerTraits<U,P>::offset(),countAll,countSafe);
 	countMobilityBoth(P,state,pos,DirectionPlayerTraits<D,P>::offset(),countAll,countSafe);
       }
@@ -42,12 +42,12 @@ namespace osl
        */
       template<Player P>
       static int countVerticalAll(const NumEffectState& state,int num){
-	//	const Square pos=p.position();
-	const Square posU=state.getMobility(U,num);
-	const Square posD=state.getMobility(D,num);
+	//	const Square pos=p.square();
+	const Square posU=state.mobilityOf(U,num);
+	const Square posD=state.mobilityOf(D,num);
 	int count=posD.y()-posU.y()-2+
-	  (state.getPieceAt(posU).template canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posD).template canMoveOn<P>() ? 1 : 0);
+	  (state.pieceAt(posU).template canMoveOn<P>() ? 1 : 0)+
+	  (state.pieceAt(posD).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       template<Player P>
@@ -65,7 +65,7 @@ namespace osl
        */
       template<Player P>
       static int countVerticalSafe(const NumEffectState& state,Piece p){
-	const Square pos=p.position();
+	const Square pos=p.square();
 	return 
 	  countMobilitySafe(P,state,pos,DirectionPlayerTraits<U,P>::offset())+
 	  countMobilitySafe(P,state,pos,DirectionPlayerTraits<D,P>::offset());
@@ -88,7 +88,7 @@ namespace osl
 	assert(p.ptype()==ROOK || p.ptype()==PROOK);
 	assert(p.isOnBoard());
 	assert(p.owner()==P);
-	const Square pos=p.position();
+	const Square pos=p.square();
 	countMobilityBoth(P,state,pos,DirectionPlayerTraits<L,P>::offset(),countAll,countSafe);
 	countMobilityBoth(P,state,pos,DirectionPlayerTraits<R,P>::offset(),countAll,countSafe);
       }
@@ -102,11 +102,11 @@ namespace osl
       template<Player P>
       static int countHorizontalAll(const NumEffectState& state,int num)
       {
-	const Square posR=state.getMobility(R,num);
-	const Square posL=state.getMobility(L,num);
+	const Square posR=state.mobilityOf(R,num);
+	const Square posL=state.mobilityOf(L,num);
 	int count=(posL.x()-posR.x()-2)+
-	  (state.getPieceAt(posR).template canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posL).template canMoveOn<P>() ? 1 : 0);
+	  (state.pieceAt(posR).template canMoveOn<P>() ? 1 : 0)+
+	  (state.pieceAt(posL).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       /**
@@ -127,7 +127,7 @@ namespace osl
        */
       template<Player P>
       static int countHorizontalSafe(const NumEffectState& state,Piece p){
-	const Square pos=p.position();
+	const Square pos=p.square();
 	return 
 	  countMobilitySafe(P,state,pos,DirectionPlayerTraits<L,P>::offset())+
 	  countMobilitySafe(P,state,pos,DirectionPlayerTraits<R,P>::offset());

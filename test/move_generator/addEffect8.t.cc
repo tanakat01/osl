@@ -78,7 +78,7 @@ void AddEffect8Test::testOne()
     MoveVector moves;
     {
       move_action::Store store(moves);
-      GenerateAddEffect8::generate(state.getTurn(),state,store);
+      GenerateAddEffect8::generate(state.turn(),state,store);
     }
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(7,6),Square(7,8),LANCE,PTYPE_EMPTY,false,WHITE)) ||
 		   (std::cerr << moves << std::endl,0));
@@ -101,7 +101,7 @@ void AddEffect8Test::testOne()
     MoveVector moves;
     {
       move_action::Store store(moves);
-      GenerateAddEffect8::generate(state.getTurn(),state,store);
+      GenerateAddEffect8::generate(state.turn(),state,store);
     }
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(3,8),Square(3,9),GOLD,PTYPE_EMPTY,false,WHITE)) ||
 		   (std::cerr << moves << std::endl,0));
@@ -123,7 +123,7 @@ void AddEffect8Test::testOne()
     MoveVector moves;
     {
       move_action::Store store(moves);
-      GenerateAddEffect8::generate(state.getTurn(),state,store);
+      GenerateAddEffect8::generate(state.turn(),state,store);
     }
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(6,4),Square(6,7),LANCE,PTYPE_EMPTY,false,WHITE)) ||
 		   (std::cerr << moves << std::endl,0));
@@ -627,8 +627,8 @@ void AddEffect8Test::testAdditional()
 }
 static bool isCheckMove(NumEffectState& state,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
-  Player pl=state.getTurn();
-  Square kingSquare=state.getKingSquare(alt(pl));
+  Player pl=state.turn();
+  Square kingSquare=state.kingSquare(alt(pl));
   NumEffectState next_state(state);
   ApplyMoveOfTurn::doMove(next_state, move);
   // なるべく王手は生成したくないが，生成してしまうこともある．
@@ -641,8 +641,8 @@ static bool isCheckMove(NumEffectState& state,Move move){
  */
 static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
   NumEffectState state = savedState;
-  Player pl=state.getTurn();
-  Square kingSquare=state.getKingSquare(alt(pl));
+  Player pl=state.turn();
+  Square kingSquare=state.kingSquare(alt(pl));
   Ptype ptype=move.ptype();
   // 
   if(move.isPromote()) return true;
@@ -675,7 +675,7 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
       // 元々の駒が直接利きを持っていたのを間接利きに変わる例も
       // これは未対応
       if(move.from().isOnBoard() &&
-	 savedState.hasEffectByPiece(savedState.getPieceAt(move.from()),pos)){
+	 savedState.hasEffectByPiece(savedState.pieceAt(move.from()),pos)){
 	return true;
       }
       continue;
@@ -699,8 +699,8 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
 static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
   NumEffectState state = state_org;
-  Player pl=state.getTurn();
-  Square kingSquare=state.getKingSquare(alt(pl));
+  Player pl=state.turn();
+  Square kingSquare=state.kingSquare(alt(pl));
   NumEffectState savedState(state);
   Ptype ptype=move.ptype();
   if(move.isPromote()) return false;
@@ -742,12 +742,12 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
       return true;
     }
     for(int num=0;num<40;num++){
-      Piece p=state.getPieceOf(num);
+      Piece p=state.pieceOf(num);
       if(p.ptype()==KING) continue;
       if(p.isOnBoardByOwner(pl) &&
 	 state.hasEffectByPiece(p,pos)){
-	if(!savedState.hasEffectByPiece(savedState.getPieceOf(num),pos) &&
-	   ((p.position()!=move.to() && move.to() != pos)||
+	if(!savedState.hasEffectByPiece(savedState.pieceOf(num),pos) &&
+	   ((p.square()!=move.to() && move.to() != pos)||
 	    !move.from().isOnBoard() ||
 	    !(ptype==ROOK || ptype==BISHOP || ptype==PAWN) ||
 	    !(move.from().canPromote(pl) || move.to().canPromote(pl)))){
@@ -756,7 +756,7 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
 	}
 	// PROOKが斜めに動いて斜めに利きをつける場合は
 	// 元々長い利きがある場合もあるが，常にtrueにする．
-	if(p.position()==move.to() && ptype==PROOK && 
+	if(p.square()==move.to() && ptype==PROOK && 
 	   abs(move.from().x()-move.to().x())==1 &&
 	   abs(move.from().y()-move.to().y())==1 &&
 	   abs(move.to().x()-pos.x())==1 &&
@@ -816,8 +816,8 @@ static bool isAddEffect8Drop(const NumEffectState& state_org,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
   if(!move.isDrop()) return false;
   NumEffectState state = state_org;
-  Player pl=state.getTurn();
-  Square kingSquare=state.getKingSquare(alt(pl));
+  Player pl=state.turn();
+  Square kingSquare=state.kingSquare(alt(pl));
   NumEffectState savedState(state);
   ApplyMoveOfTurn::doMove(state, move);
   if(state.hasEffectBy(pl,kingSquare)) return false;
@@ -832,7 +832,7 @@ static bool isAddEffect8Drop(const NumEffectState& state_org,Move move){
     if(effect_util::AdditionalEffect::count2(savedState,pos,pl)<
        effect_util::AdditionalEffect::count2(state,pos,pl)) return true;
     for(int num=0;num<40;num++){
-      Piece p=state.getPieceOf(num);
+      Piece p=state.pieceOf(num);
       if(p.ptype()==KING) continue;
       if(p.isOnBoardByOwner(pl) &&
 	 state.hasEffectByPiece(p,pos) &&
@@ -855,15 +855,15 @@ static void testDropFile(const std::string& fileName){
       {
 	Store store(allMoves);
 	AllMoves<Store>::
-	  generate(state.getTurn(),state,store);
+	  generate(state.turn(),state,store);
       }
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
-	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
+	  //	if(state.hasEffectBy(state.turn(),pos)) continue;
       MoveVector effectMoves;
       {
 	Store storeEffect(effectMoves);
 	GenerateAddEffect8::
-	  generate(state.getTurn(),state,storeEffect);
+	  generate(state.turn(),state,storeEffect);
       }
       
       size_t count1=0;
@@ -927,15 +927,15 @@ static void testMoveFile(const std::string& fileName){
       {
 	Store store(allMoves);
 	AllMoves<Store>::
-	  generate(state.getTurn(),state,store);
+	  generate(state.turn(),state,store);
       }
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
-	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
+	  //	if(state.hasEffectBy(state.turn(),pos)) continue;
       MoveVector effectMoves;
       {
 	Store storeEffect(effectMoves);
 	GenerateAddEffect8::
-	  generate(state.getTurn(),state,storeEffect);
+	  generate(state.turn(),state,storeEffect);
       }
       
       for(size_t j=0;j<effectMoves.size();j++){

@@ -211,11 +211,11 @@ FeatureSet::generateRating(const NumEffectState& state, const RatingEnv& env,
   if (in_check)
     GenerateEscapeKing::generate(state, moves);
   else
-    GenerateAllMoves::generate(state.getTurn(), state, moves);
+    GenerateAllMoves::generate(state.turn(), state, moves);
 
   for (size_t i=0; i<moves.size(); ++i) {
     if (moves[i].ptype() == KING) {
-      if (state.hasEffectBy(alt(state.getTurn()), moves[i].to()))
+      if (state.hasEffectBy(alt(state.turn()), moves[i].to()))
 	continue;
     } else {
       if (! in_check && env.my_pin.any() && ! moves[i].isDrop()

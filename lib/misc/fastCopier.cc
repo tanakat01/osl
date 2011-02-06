@@ -281,9 +281,9 @@ void osl::misc::FastCopier::copy(NumEffectState *dst, const osl::state::NumEffec
 #endif
   (*dst).pawnMask=(*src).pawnMask;
   dst->stand_count = src->stand_count;
-  (*dst).turn=(*src).turn;
+  dst->player_to_move=src->player_to_move;
   copy(&((*dst).effects),&((*src).effects));
-  (*dst).onBoardMask=(*src).onBoardMask;
+  dst->pieces_onboard=src->pieces_onboard;
   (*dst).promoted=(*src).promoted;
   (*dst).pin_or_open=(*src).pin_or_open;
   (*dst).king_mobility=(*src).king_mobility;

@@ -52,7 +52,7 @@ namespace osl
       // [0,8]
       static int makeX(bool attack, const NumEffectState& state, Move move) 
       {
-	const Square king = state.getKingSquare(attack ? alt(move.player()) : move.player());
+	const Square king = state.kingSquare(attack ? alt(move.player()) : move.player());
 	return abs(move.to().x() - king.x());
       }
       // [0,9]
@@ -60,7 +60,7 @@ namespace osl
       {
 	if (move.isDrop())
 	  return 9;
-	const Square king = state.getKingSquare(attack ? alt(move.player()) : move.player());
+	const Square king = state.kingSquare(attack ? alt(move.player()) : move.player());
 	return abs(move.from().x() - king.x());
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
@@ -89,7 +89,7 @@ namespace osl
       // [-8,8]
       static int makeY(bool attack, const NumEffectState& state, Move move)
       {
-	const Square king = state.getKingSquare(attack ? alt(move.player()) : move.player());
+	const Square king = state.kingSquare(attack ? alt(move.player()) : move.player());
 	int diff = move.to().y() - king.y();
 	if (move.player() == WHITE)
 	  diff = -diff;
@@ -100,7 +100,7 @@ namespace osl
       {
 	if (move.isDrop())
 	  return 9;
-	const Square king = state.getKingSquare(attack ? alt(move.player()) : move.player());
+	const Square king = state.kingSquare(attack ? alt(move.player()) : move.player());
 	int diff = move.from().y() - king.y();
 	if (move.player() == WHITE)
 	  diff = -diff;

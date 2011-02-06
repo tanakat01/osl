@@ -7,7 +7,7 @@
 osl::mobility::MobilityTable::MobilityTable(osl::state::SimpleState const& state)
 {
   for(int num=32;num<=39;num++){
-    osl::Piece p=state.getPieceOf(num);
+    osl::Piece p=state.pieceOf(num);
     if(!p.isOnBoard()) continue;
     int moveMask=Ptype_Table.getMoveMask(p.ptype());
     for(int i=0;i<8;i++){
@@ -16,9 +16,9 @@ osl::mobility::MobilityTable::MobilityTable(osl::state::SimpleState const& state
       d=shortToLong(d);
       if((moveMask&dirToMask(d))==0) continue;
       Offset o=Board_Table.getOffsetForBlack(static_cast<Direction>(i));
-      Square pos=p.position()+o;
-      for(;state.getPieceAt(pos).isEmpty();pos+=o) ;
-      if(state.getPieceAt(pos)==Piece::EDGE()) pos-=o;
+      Square pos=p.square()+o;
+      for(;state.pieceAt(pos).isEmpty();pos+=o) ;
+      if(state.pieceAt(pos)==Piece::EDGE()) pos-=o;
       this->set(static_cast<Direction>(i),num,pos);
     }
   }

@@ -28,7 +28,7 @@ namespace osl
       Rzone (NumEffectState state,
 	     Player p)
       {
-	const Square pos = state.getKingSquare(p);
+	const Square pos = state.kingSquare(p);
 	if (!pos.isOnBoard()) return;
 	unsigned int index = pos.index();
 	ntesuki_assert(index < Square::indexMax());

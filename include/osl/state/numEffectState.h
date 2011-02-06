@@ -28,7 +28,7 @@ namespace osl
     /**
      * 利きを持つ局面
      * - effects (NumSimpleEffectTable) 利き
-     * - onBoardMask (PieceMask) 盤上にある駒
+     * - pieces_onboard (PieceMask) 盤上にある駒
      */
     class NumEffectState : public SimpleState
 #if OSL_WORDSIZE == 32
@@ -36,7 +36,7 @@ namespace osl
 #endif
     {
       effect::NumSimpleEffectTable effects;
-      CArray<PieceMask,2> onBoardMask;
+      CArray<PieceMask,2> pieces_onboard;
       /** 成駒一覧 */
       PieceMask promoted;
       CArray<PieceMask,2> pin_or_open;
@@ -52,28 +52,25 @@ namespace osl
       friend class apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>;
       friend class apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>;
       friend class osl::misc::FastCopier;
-      PieceMask& mutableOnBoardMask(Player p) {
-	return onBoardMask[p];
-      }
     public:
-      const PieceMask& getOnBoardMask(Player p) const {
-	return onBoardMask[p];
+      const PieceMask& piecesOnBoard(Player p) const {
+	return pieces_onboard[p];
       }
       bool isOnBoardNum(int num) const
       {
-	return getOnBoardMask(BLACK).test(num) ||
-	  getOnBoardMask(WHITE).test(num);
+	return piecesOnBoard(BLACK).test(num) ||
+	  piecesOnBoard(WHITE).test(num);
       }
 
       /** T は isBasic でなくても動くが unpromote(T) の結果と同じ.
        */ 
       template<Player P,Ptype T,typename F>
       void forEachOnBoard(F& func) const {
-	mask_t onMask=getOnBoardMask(P).template selectBit<T>() ;    
+	mask_t onMask=piecesOnBoard(P).template selectBit<T>() ;    
 	while (onMask.any())
 	{
 	  int num=onMask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
-	  Piece p = getPieceOf(num);
+	  Piece p = pieceOf(num);
 	  func(p);
 	}
       }
@@ -82,7 +79,7 @@ namespace osl
       template<Player P,Ptype T,typename F>
       void forEachOnBoardPtypeStrict(F& func) const 
       {
-	mask_t mask=getOnBoardMask(P).template selectBit<T>() ;    
+	mask_t mask=piecesOnBoard(P).template selectBit<T>() ;    
 	if (isPromoted(T)) 
 	  mask &= promoted.getMask<T>();
 	else
@@ -90,24 +87,24 @@ namespace osl
 	while (mask.any())
 	{
 	  int num=mask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
-	  func(getPieceOf(num));
+	  func(pieceOf(num));
 	}
       }
 
       explicit NumEffectState(const state::SimpleState& st=SimpleState(HIRATE));
       ~NumEffectState();
       
-      NumBitmapEffect getEffect(Square pos) const
+      NumBitmapEffect effectAt(Square sq) const
       {
-	return effects.getEffect(pos);
+	return effects.effectAt(sq);
       }
-      Square getMobility(Direction d,int num) const
+      Square mobilityOf(Direction d,int num) const
       {
 	return effects.mobilityTable.get(d,num);
       }
-      Square getMobility(Direction d, Piece p) const 
+      Square mobilityOf(Direction d, Piece p) const 
       {
-	return getMobility(d, p.number());
+	return mobilityOf(d, p.number());
       }
       Square kingMobilityAbs(Player p, Direction d) const
       {
@@ -134,13 +131,13 @@ namespace osl
        */
       const Piece longEffectOfDirection(Player owner, int piece, Direction d) const
       {
-	assert(getPieceOf(piece).isOnBoardByOwner(owner));
+	assert(pieceOf(piece).isOnBoardByOwner(owner));
 	if (owner == BLACK)
 	  d = inverse(d);
 	const int num = effects.effectedNumTable[piece][d];
 	if (num == EMPTY_NUM)
 	  return Piece::EMPTY();
-	return getPieceOf(num);
+	return pieceOf(num);
       }
       const Piece longEffectOfDirection(Player owner, Piece piece, Direction d) const
       {
@@ -155,26 +152,26 @@ namespace osl
       }
       const Piece longEffectOfDirection(Square square, Direction d) const
       {
-	return longEffectOfDirection(getPieceOnBoard(square), d);
+	return longEffectOfDirection(pieceOnBoard(square), d);
       }
       template <Ptype PTYPE>
       const mask_t effectBit(Player P, Square target) const 
       {
-	return getEffect(target).template selectBit<PTYPE>() & getOnBoardMask(P).template getMask<PTYPE>();
+	return effectAt(target).template selectBit<PTYPE>() & piecesOnBoard(P).template getMask<PTYPE>();
       }
       const mask_t effectBit(Player P, Ptype ptype, Square target) const;
       template <Ptype PTYPE> const mask_t selectLong(Square target) const 
       {
-	return getEffect(target).selectLong<PTYPE>() >> 8;
+	return effectAt(target).selectLong<PTYPE>() >> 8;
       }
       template <Ptype PTYPE> const mask_t selectLong(Square target, Player owner) const 
       {
-	return selectLong<PTYPE>(target) & getOnBoardMask(owner).getMask(1);
+	return selectLong<PTYPE>(target) & piecesOnBoard(owner).getMask(1);
       }
       const mask_t selectLong(Square target, Player owner) const 
       {
-	return (getEffect(target).selectLong() >> 8)
-	  & getOnBoardMask(owner).getMask(1);
+	return (effectAt(target).selectLong() >> 8)
+	  & piecesOnBoard(owner).getMask(1);
       }
 
       const BoardMask changedEffects(Player pl) const{
@@ -198,7 +195,7 @@ namespace osl
       }
       PieceMask pin(Player king) const
       {
-	return pin_or_open[king]&getOnBoardMask(king);
+	return pin_or_open[king]&piecesOnBoard(king);
       }
       PieceMask pinOrOpen(Player king) const
       {
@@ -216,11 +213,11 @@ namespace osl
 			  PieceMask& pins, PieceMask const& onBoard,Player defense)
       {
 	const Offset offset = DirectionTraits<DIR>::blackOffset();
-	Square pos=target-offset;
+	Square sq=target-offset;
 	int num;
-	while(Piece::isEmptyNum(num=getPieceAt(pos).number()))
-	  pos-=offset;
-	king_mobility[defense][DIR]=static_cast<unsigned char>(pos.uintValue());
+	while(Piece::isEmptyNum(num=pieceAt(sq).number()))
+	  sq-=offset;
+	king_mobility[defense][DIR]=static_cast<unsigned char>(sq.uintValue());
 	if(Piece::isEdgeNum(num)) return;
 	int num1=longEffectNumTable()[num][DIR];
 	if(Piece::isPieceNum(num1) && onBoard.test(num1)){
@@ -229,7 +226,7 @@ namespace osl
       }
       void recalcPinOpen(Square changed, Direction &lastDir, Player defense)
       {
-	Square target=getKingSquare(defense);
+	Square target=kingSquare(defense);
 #ifdef ALLOW_KING_ABSENCE
 	if (target.isPieceStand())
 	  return;
@@ -241,19 +238,19 @@ namespace osl
 	{
 	  // reset old pins
 	  Square oldPos=Square::makeDirect(king_mobility[defense][shortD]);
-	  int oldNum=getPieceAt(oldPos).number();
+	  int oldNum=pieceAt(oldPos).number();
 	  if(Piece::isPieceNum(oldNum))
 	    pin_or_open[defense].reset(oldNum);
 	}
 	const Offset offset = Board_Table.getOffsetForBlack(longD);
-	Square pos=target-offset;
+	Square sq=target-offset;
 	int num;
-	while(Piece::isEmptyNum(num=getPieceAt(pos).number()))
-	  pos-=offset;
-	king_mobility[defense][shortD]=static_cast<unsigned char>(pos.uintValue());
+	while(Piece::isEmptyNum(num=pieceAt(sq).number()))
+	  sq-=offset;
+	king_mobility[defense][shortD]=static_cast<unsigned char>(sq.uintValue());
 	if(Piece::isEdgeNum(num)) return;
 	int num1=longEffectNumTable()[num][shortD];
-	if(Piece::isPieceNum(num1) && getOnBoardMask(alt(defense)).test(num1)){
+	if(Piece::isPieceNum(num1) && piecesOnBoard(alt(defense)).test(num1)){
 	  pin_or_open[defense].set(num);
 	}
       }
@@ -277,8 +274,8 @@ namespace osl
       template<Direction Dir,Player P>
       bool hasEffectDir(Square to) const {
 	BOOST_STATIC_ASSERT( (DirectionTraits<Dir>::isLong) );
-	const PieceMask& onBoardMask=getOnBoardMask(P);
-	mask_t mask1=onBoardMask.getMask(1);
+	const PieceMask& pieces_onboard=piecesOnBoard(P);
+	mask_t mask1=pieces_onboard.getMask(1);
 	mask1 &= ((PtypeDirectionTraits<LANCE,Dir>::canMove 
 		   ? mask_t::makeDirect(PtypeFuns<LANCE>::indexMask) 
 		   : mask_t::makeDirect(0)) 
@@ -290,11 +287,11 @@ namespace osl
 		     : mask_t::makeDirect(0)));
 	mask1 <<= 8;
 	// 短い利きを排除
-	mask1&=getEffect(to).getMask(1)& NumBitmapEffect::longEffectMask();
+	mask1&=effectAt(to).getMask(1)& NumBitmapEffect::longEffectMask();
 	while (mask1.any())
 	{
 	  int num=mask1.takeOneBit()+NumBitmapEffect::longToNumOffset;
-	  Square from = getPieceOf(num).position();
+	  Square from = pieceOf(num).square();
 	  Direction dir=Board_Table.getLongDirection<BLACK>(Offset32(to,from));
 	  if (dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
 	    return true;
@@ -307,12 +304,12 @@ namespace osl
       template <Ptype PTYPE>
       bool hasEffectLong(Player P, Square to) const {
 	BOOST_STATIC_ASSERT( (PTYPE == LANCE || PTYPE == BISHOP || PTYPE == ROOK) );
-	const PieceMask& onBoardMask=getOnBoardMask(P);
-	mask_t mask1=onBoardMask.getMask(1);
+	const PieceMask& pieces_onboard=piecesOnBoard(P);
+	mask_t mask1=pieces_onboard.getMask(1);
 	mask1 &= mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
 	mask1 <<= 8;
 	// 短い利きを排除
-	mask1&=getEffect(to).getMask(1)& NumBitmapEffect::longEffectMask();
+	mask1&=effectAt(to).getMask(1)& NumBitmapEffect::longEffectMask();
 	return mask1.any();
       }
       /** 
@@ -322,7 +319,7 @@ namespace osl
        */
       bool hasEffectBy(Player player,Square target) const {
 	assert(target.isOnBoard());
-	mask_t mask=getEffect(target).getMask(1);
+	mask_t mask=effectAt(target).getMask(1);
 	mask&=NumBitmapEffect::playerEffectMask(player);
 	return !mask.none();
       }
@@ -332,7 +329,7 @@ namespace osl
       template<Player P>
       bool hasEffectByNotPinned(Square target) const{
 	assert(target.isOnBoard());
-	PieceMask m=getOnBoardMask(P)& ~pinOrOpen(alt(P)) & getEffect(target);
+	PieceMask m=piecesOnBoard(P)& ~pinOrOpen(alt(P)) & effectAt(target);
 	return m.any();
       }
       /** 
@@ -344,10 +341,10 @@ namespace osl
        */
       bool hasEffectNotBy(Player player,Piece piece,Square target) const {
 	assert(piece.owner()==player);
-	PieceMask onBoardMask=getOnBoardMask(player);
+	PieceMask pieces_onboard=piecesOnBoard(player);
 	int num=piece.number();
-	onBoardMask.reset(num);
-	return (onBoardMask&getEffect(target)).any();
+	pieces_onboard.reset(num);
+	return (pieces_onboard&effectAt(target)).any();
       }
       /** 
        * 対象とするマスにあるプレイヤーの(ただしある駒以外)利きがあるかどうか.
@@ -357,8 +354,8 @@ namespace osl
        * @param target 対象のマス
        */
       bool hasEffectNotMask(Player player,Square target,PieceMask const& notMask) const {
-	PieceMask onBoardMask=getOnBoardMask(player);
-	return (onBoardMask&getEffect(target)&notMask).any();
+	PieceMask pieces_onboard=piecesOnBoard(player);
+	return (pieces_onboard&effectAt(target)&notMask).any();
       }
       /** 
        * 二つ以上の駒から利きがある.
@@ -368,7 +365,7 @@ namespace osl
        */
       bool hasMultipleEffectBy(Player player,Square target) const 
       {
-	mask_t mask=getEffect(target).getMask(1);
+	mask_t mask=effectAt(target).getMask(1);
 	mask&=NumBitmapEffect::playerEffectMask(player);
 	return NumBitmapEffect::playerEffect(player).getMask(1) < mask;
       }
@@ -381,7 +378,7 @@ namespace osl
       {
 	assert(attack.isPiece());
 	assert(target.isOnBoard());
-	return getEffect(target).test(attack.number());
+	return effectAt(target).test(attack.number());
       }
 
       /**
@@ -412,7 +409,7 @@ namespace osl
 	mask_t mask=effectBit<PTYPE>(attack, target);
 	if (mask.none())
 	  return Piece::EMPTY();
-	return getPieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+	return pieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       }
       template <Ptype PTYPE>
       const Piece effectPtypeStrict(Player attack, Square target) const
@@ -424,7 +421,7 @@ namespace osl
 	  mask &= ~(promoted.getMask<PTYPE>());
 	if (mask.none())
 	  return Piece::EMPTY();
-	return getPieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+	return pieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       }
 
       /**
@@ -434,7 +431,7 @@ namespace osl
       int countEffect(Player player,Square target) const 
       {
 	assert(target.isOnBoard());
-	return getEffect(target).countEffect(player);
+	return effectAt(target).countEffect(player);
       }
       /**
        * 利きの数を数える. 
@@ -444,7 +441,7 @@ namespace osl
       int countEffect(Player player,Square target, PieceMask pins) const 
       {
 	assert(target.isOnBoard());
-	const NumBitmapEffect effect = getEffect(target);
+	const NumBitmapEffect effect = effectAt(target);
 	const int all = effect.countEffect(player);
 	pins &= effect;
 	return all - pins.countBit();
@@ -454,75 +451,75 @@ namespace osl
        * @param Type 攻撃駒
        */
       template<Player P,Ptype Type,class Action>
-      void forEachEffectPtype(Square pos,Action & action) const {
-	mask_t mask=effectBit<Type>(P, pos);
+      void forEachEffectPtype(Square sq,Action & action) const {
+	mask_t mask=effectBit<Type>(P, sq);
 	while (mask.any())
 	{
 	  int num=mask.takeOneBit()+(PtypeFuns<Type>::indexNum<<5);
-	  action.template doActionPtype<P,Type>(getPieceOf(num),pos);
+	  action.template doActionPtype<P,Type>(pieceOf(num),sq);
 	}
       }
 
     private:
       template<Player P,class Action>
-      void forEachEffect(const PieceMask& pieces, Square pos,Action & action) const
+      void forEachEffect(const PieceMask& pieces, Square sq,Action & action) const
       {
 #if OSL_WORDSIZE == 64
 	mask_t mask=pieces.getMask(0);
 	while (mask.any())
 	{
 	  const int num=mask.takeOneBit();
-	  action.template doAction<P>(getPieceOf(num),pos);
+	  action.template doAction<P>(pieceOf(num),sq);
 	}
 #elif OSL_WORDSIZE == 32
 	mask_t mask0=pieces.getMask(0);
 	while (mask0.any())
 	{
 	  const int num=mask0.takeOneBit();
-	  action.template doAction<P>(getPieceOf(num),pos);
+	  action.template doAction<P>(pieceOf(num),sq);
 	}
 	mask_t mask1=pieces.getMask(1);
 	while (mask1.any())
 	{
 	  const int num=mask1.takeOneBit()+32;
-	  action.template doAction<P>(getPieceOf(num),pos);
+	  action.template doAction<P>(pieceOf(num),sq);
 	}
 #endif
       }      
     public:
       /** 
-       * pos への利きを持つ各駒に関して処理を行う.
+       * sq への利きを持つ各駒に関して処理を行う.
        * @param action たとえば AlwaysMoveAction
        */
       template<Player P,class Action>
-      void forEachEffect(Square pos,Action & action) const
+      void forEachEffect(Square sq,Action & action) const
       {
-	const PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
-	forEachEffect<P,Action>(pieceMask, pos, action);
+	const PieceMask pieceMask=piecesOnBoard(P)&effectAt(sq);
+	forEachEffect<P,Action>(pieceMask, sq, action);
       }
       /** 
-       * pos にある駒を取る move を生成して action の member を呼び出す.
+       * sq にある駒を取る move を生成して action の member を呼び出す.
        * @param pin 無視する駒
        * @param action たとえば AlwaysMoveAction
        */
       template<Player P,class Action>
-      void forEachEffect(Square pos,Action & action,const PieceMask& pin) const
+      void forEachEffect(Square sq,Action & action,const PieceMask& pin) const
       {
-	PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
+	PieceMask pieceMask=piecesOnBoard(P)&effectAt(sq);
 	pieceMask &= ~pin;
-	forEachEffect<P,Action>(pieceMask, pos, action);
+	forEachEffect<P,Action>(pieceMask, sq, action);
       }
 
       /** 
-       * pos に移動する move を生成して action の member を呼び出す
+       * sq に移動する move を生成して action の member を呼び出す
        * @param action たとえば AlwayMoveAction
        * @param piece  これ以外の駒を使う
        */
       template<Player P,class Action>
-      void forEachEffectNotBy(Square pos,Piece piece,Action & action) const {
-	PieceMask pieces=getOnBoardMask(P)&getEffect(pos);
+      void forEachEffectNotBy(Square sq,Piece piece,Action & action) const {
+	PieceMask pieces=piecesOnBoard(P)&effectAt(sq);
 	pieces.reset(piece.number());
-	forEachEffect<P,Action>(pieces, pos, action);
+	forEachEffect<P,Action>(pieces, sq, action);
       }
 
       /** 
@@ -533,7 +530,7 @@ namespace osl
       template<Player P>
       bool hasEffectBy(Square target) const {
 	assert(target.isOnBoard());
-	mask_t mask=getEffect(target).getMask(1);
+	mask_t mask=effectAt(target).getMask(1);
 	mask&=NumBitmapEffect::playerEffectMask<P>();
 	return !mask.none();
       }
@@ -554,7 +551,7 @@ namespace osl
       template<Player P>
       bool hasEffectBy(Square target,Piece& attackerPiece) const {
 	attackerPiece=Piece::EMPTY();
-	const PieceMask& pieceMask=getOnBoardMask(P)&getEffect(target);
+	const PieceMask& pieceMask=piecesOnBoard(P)&effectAt(target);
 #if OSL_WORDSIZE == 64
 	mask_t mask=pieceMask.getMask(0);
 	if (mask.none()) return false;
@@ -565,7 +562,7 @@ namespace osl
 	if (mask.hasMultipleBit())
 	  return true;
 	int num=mask.bsf();
-	attackerPiece=getPieceOf(num);
+	attackerPiece=pieceOf(num);
 	return true;
 #elif OSL_WORDSIZE == 32
 	mask_t mask0=pieceMask.getMask(0);
@@ -576,14 +573,14 @@ namespace osl
 	    return true;
 	  int num=mask0.bsf();
 	  if (mask0 == PieceMask::numToMask(num))
-	    attackerPiece=getPieceOf(num);
+	    attackerPiece=pieceOf(num);
 	  return true;
 	}
 	else if (mask1.any())
 	{
 	  int num=mask1.bsf();
 	  if (mask1==PieceMask::numToMask(num))
-	    attackerPiece=getPieceOf(num+32);
+	    attackerPiece=pieceOf(num+32);
 	  return true;
 	}
 	else 
@@ -601,7 +598,7 @@ namespace osl
        */
       const Piece findCheapThreat(Player P, Square square) const 
       {
-	return selectCheapPiece(getOnBoardMask(P) & getEffect(square));
+	return selectCheapPiece(piecesOnBoard(P) & effectAt(square));
       }
       /**
        * @param P - 利きをつけている側のプレイヤ
@@ -610,18 +607,18 @@ namespace osl
        */
       const Piece findCheapThreatNotBy(Player P, Square square, const PieceMask& ignore) const 
       {
-	PieceMask pieces = getOnBoardMask(P);
+	PieceMask pieces = piecesOnBoard(P);
 	pieces &= ~ignore;
-	return selectCheapPiece(pieces & getEffect(square));
+	return selectCheapPiece(pieces & effectAt(square));
       }
       const Piece findThreatNotBy(Player P, Square square, const PieceMask& ignore) const 
       {
-	PieceMask pieces = getOnBoardMask(P);
+	PieceMask pieces = piecesOnBoard(P);
 	pieces &= ~ignore;
-	pieces &= getEffect(square);
+	pieces &= effectAt(square);
 	if (pieces.none())
 	  return Piece::EMPTY();
-	return getPieceOf(pieces.takeOneBit());
+	return pieceOf(pieces.takeOneBit());
       }
 
       /** 取られそうなPの駒で価値が最大のもの */
@@ -630,7 +627,7 @@ namespace osl
       /** Pの玉が王手状態 */
       bool inCheck(Player P) const 
       {
-	const Square king = getKingSquare(P);
+	const Square king = kingSquare(P);
 #ifdef ALLOW_KING_ABSENCE
 	if (king.isPieceStand())
 	  return false;
@@ -638,7 +635,7 @@ namespace osl
 	return hasEffectBy(alt(P), king);
       }
       /** 手番の玉が王手状態 */
-      bool inCheck() const { return inCheck(getTurn()); }
+      bool inCheck() const { return inCheck(turn()); }
       /**
        * 王手駒を探す
        * @return 王手かどうか
@@ -650,7 +647,7 @@ namespace osl
       template<Player P>
       bool findCheckPiece(Piece& attack_piece) const
       {
-	return hasEffectBy<PlayerTraits<P>::opponent>(getKingSquare(P),attack_piece);
+	return hasEffectBy<PlayerTraits<P>::opponent>(kingSquare(P),attack_piece);
       }
       /**
        * 合法手かどうかを簡単に検査する．局面に依存するチェックのみ．
@@ -672,7 +669,7 @@ namespace osl
       template<Player P,Ptype Type,class Action,Direction Dir>
       void forEachEffectOfPieceDir(Square pieceSquare,Action & action,Int2Type<true>) const {
 	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	action.template doAction<P>(this->getPieceAt(pieceSquare),pieceSquare+offset);
+	action.template doAction<P>(this->pieceAt(pieceSquare),pieceSquare+offset);
       }
 
       template<Player P,Ptype Type,class Action,Direction Dir>
@@ -683,13 +680,13 @@ namespace osl
       void forEachEffectOfPieceLongDir(Square, Action&, Int2Type<false>) const {}
       template<Player P,Ptype Type,class Action,Direction Dir>
       void forEachEffectOfPieceLongDir(Square pieceSquare,Action & action,Int2Type<true>) const {
-	Piece piece=this->getPieceAt(pieceSquare);
+	Piece piece=this->pieceAt(pieceSquare);
 	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	assert(offset.intValue() != 35);
-	Square pos=pieceSquare+offset;
-	for (;this->getPieceAt(pos).isEmpty();pos+=offset)
-	  action.template doAction<P>(piece,pos);
-	action.template doAction<P>(piece,pos);
+	Square sq=pieceSquare+offset;
+	for (;this->pieceAt(sq).isEmpty();sq+=offset)
+	  action.template doAction<P>(piece,sq);
+	action.template doAction<P>(piece,sq);
       }
 
       template<Player P,Ptype Type,class Action,Direction Dir>
@@ -698,7 +695,7 @@ namespace osl
       }
     public:
       /**
-       * pieceSquareにある駒によって利きを受けるすべてのposition
+       * pieceSquareにある駒によって利きを受けるすべてのsquare
        * (空白含む)について
        * actionを実行する
        *
@@ -769,8 +766,8 @@ namespace osl
       Direction pinnedDir(Piece p) const
       {
 	assert(pinOrOpen(P).test(p.number()));
-	Square king=getKingSquare<P>();
-	return Board_Table.getShort8<P>(p.position(),king);
+	Square king=kingSquare<P>();
+	return Board_Table.getShort8<P>(p.square(),king);
       }
       /**
        * pinされた駒pがtoに動けるか?
@@ -780,7 +777,7 @@ namespace osl
       bool pinnedCanMoveTo(Piece p,Square to) const
       {
 	Direction d=pinnedDir<P>(p);
-	Square from=p.position();
+	Square from=p.square();
 	assert(hasEffectFromTo(p.ptypeO(),from,to));
 	return primDir(d)==primDirUnsafe(Board_Table.getShort8Unsafe<P>(from,to));
       }
@@ -1055,7 +1052,7 @@ template <class Action>
 void osl::NumEffectState::
 forEachEffectOfPiece(Piece piece,Action & action) const 
 {
-  Square pieceSquare = piece.position();
+  Square pieceSquare = piece.square();
   switch (piece.ptypeO()) {
   case NEW_PTYPEO(WHITE,PAWN): forEachEffectOfPiece<WHITE,PAWN,Action>(pieceSquare,action); break;
   case NEW_PTYPEO(WHITE,LANCE): forEachEffectOfPiece<WHITE,LANCE,Action>(pieceSquare,action); break;
@@ -1133,7 +1130,7 @@ prologue(state_t& s, Square from, Square to, int promoteMask,
   effected_changed_mask_backup = s.effects.effected_changed_mask;
   king8infos_backup=s.king8infos;
 
-  oldPiece=s.getPieceAt(from);
+  oldPiece=s.pieceAt(from);
   Piece newPiece=oldPiece.promoteWithMask(promoteMask);
   newPiece+=(to-from);
   num=oldPiece.number();
@@ -1185,10 +1182,10 @@ prologue(state_t& s, Square from, Square to, int promoteMask,
     BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
     changed.set(from);
     changed.set(to);
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<BLACK>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.kingSquare<BLACK>()))
        || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
       s.makeKing8Info<BLACK>();
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<WHITE>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.kingSquare<WHITE>()))
        || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
       s.makeKing8Info<WHITE>();
   }
@@ -1254,7 +1251,7 @@ prologue(state_t& s, Square to, Ptype ptype,
   numMask=ownMochigoma.lowestBit();
   int numLow = ownMochigoma.bsf();
   num = numLow|(numIndex<<5);
-  oldPiece=s.getPieceOf(num);
+  oldPiece=s.pieceOf(num);
   Piece newPiece=oldPiece;
   newPiece+=to-Square::STAND();
   ptypeO=newPiece.ptypeO();
@@ -1266,7 +1263,7 @@ prologue(state_t& s, Square to, Ptype ptype,
   s.setBoard(to,newPiece);
   s.standMask(P).xorMask(numIndex,numMask);
   s.stand_count[P][ptype-PTYPE_BASIC_MIN]--;
-  s.mutableOnBoardMask(P).xorMask(numIndex,numMask);
+  s.pieces_onboard[P].xorMask(numIndex,numMask);
   {
     Direction lastD=UL;
     s.recalcPinOpen(to,lastD,P);
@@ -1288,10 +1285,10 @@ prologue(state_t& s, Square to, Ptype ptype,
   {
     BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
     changed.set(to);
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<BLACK>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.kingSquare<BLACK>()))
        || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
       s.makeKing8Info<BLACK>();
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<WHITE>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.kingSquare<WHITE>()))
        || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
       s.makeKing8Info<WHITE>();
   }
@@ -1311,7 +1308,7 @@ epilogue(state_t& s, Square to, Ptype ptype, Piece oldPiece,
 {
   s.standMask(P).xorMask(numIndex,numMask);
   s.stand_count[P][ptype-PTYPE_BASIC_MIN]++;
-  s.mutableOnBoardMask(P).xorMask(numIndex,numMask);
+  s.pieces_onboard[P].xorMask(numIndex,numMask);
   s.setBoard(to,Piece::EMPTY());
   s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,ptypeO,to,num);
   s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to,num);
@@ -1351,9 +1348,9 @@ prologue(state_t& s, Square from, Square to, Piece target,
   num1=target.number();
   num1Index=PieceMask::numToIndex(num1);
   num1Mask=PieceMask::numToMask(num1);
-  s.mutableOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
+  s.pieces_onboard[PlayerTraits<P>::opponent].xorMask(num1Index,num1Mask);
   s.standMask(P).xorMask(num1Index,num1Mask);
-  oldPiece=s.getPieceAt(from);
+  oldPiece=s.pieceAt(from);
   Piece newPiece=oldPiece.promoteWithMask(promoteMask);
   newPiece+=(to-from);
   num0=oldPiece.number();
@@ -1366,7 +1363,7 @@ prologue(state_t& s, Square from, Square to, Piece target,
   s.stand_count[P][unpromote(getPtype(capturePtypeO))-PTYPE_BASIC_MIN]++;
   s.effects.clearChangedEffects();
   s.effects.clearEffectedChanged();
-  s.effects.setChangedPieces(s.getEffect(to));
+  s.effects.setChangedPieces(s.effectAt(to));
   s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,capturePtypeO,to,num1);
   s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,oldPtypeO,from,num0);
   s.setBoard(from,Piece::EMPTY());
@@ -1412,10 +1409,10 @@ prologue(state_t& s, Square from, Square to, Piece target,
     BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
     changed.set(from);
     changed.set(to);
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<BLACK>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.kingSquare<BLACK>()))
        || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
       s.makeKing8Info<BLACK>();
-    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingSquare<WHITE>()))
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.kingSquare<WHITE>()))
        || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
       s.makeKing8Info<WHITE>();
   }
@@ -1438,7 +1435,7 @@ epilogue(state_t& s, Square from, Square to, Piece target,
 {
   s.standMask(P).xorMask(num1Index,num1Mask);
   s.stand_count[P][unpromote(getPtype(capturePtypeO))-PTYPE_BASIC_MIN]--;
-  s.mutableOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
+  s.pieces_onboard[PlayerTraits<P>::opponent].xorMask(num1Index,num1Mask);
   s.effects.effectedNumTable[num1]=s.effects.effectedNumTable[num0];
   s.effects.effectedNumTable[num0].clear();
   s.setPieceOf(num0,oldPiece);

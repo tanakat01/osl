@@ -85,7 +85,7 @@ GameManager::load(const char *csa_filename, bool verbose)
 const osl::search::MoveWithComment osl::game_playing::
 GameManager::computeMove(int& consumed)
 {
-  const Player turn = state->state().getTurn();
+  const Player turn = state->state().turn();
   CsaStopwatch timer;
   const MoveWithComment best_move
     = player(turn)->selectBestMove(*state, time_keeper.timeLimit(turn), time_keeper.timeElapsed(turn), byoyomi);

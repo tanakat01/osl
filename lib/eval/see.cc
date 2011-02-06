@@ -21,8 +21,8 @@ struct osl::eval::See::FindEffectMore
 void osl::eval::See::
 FindEffectMore::store(Piece p)
 {
-  direct->push_back(std::make_pair(p.ptypeO(), p.position()));
-  findAdditionalPieces(*state, p.owner(), target, p.position(), *more);
+  direct->push_back(std::make_pair(p.ptypeO(), p.square()));
+  findAdditionalPieces(*state, p.owner(), target, p.square(), *more);
 }
 
 template <osl::Player P>
@@ -79,7 +79,7 @@ See::findEffectPiecesAfterMove(const NumEffectState& state, Move move,
     return;
   op_pieces.sort();
 
-  const Piece moved = state.getPieceOnBoard(from);
+  const Piece moved = state.pieceOnBoard(from);
   PieceMask ignore;		// here do not use my_pin to get optimistic result
   ignore.set(moved.number());
   if ((int)op_pieces.size() < state.countEffect(P, to))
@@ -91,7 +91,7 @@ See::findEffectPiecesAfterMove(const NumEffectState& state, Move move,
   }
 
   PtypeOSquareVector my_pieces_more;
-  findAdditionalPieces(state, move.player(), to, moved.position(), my_pieces_more);
+  findAdditionalPieces(state, move.player(), to, moved.square(), my_pieces_more);
 
   FindEffectMore action = { &my_pieces, &my_pieces_more, to, &state };
   state.forEachEffect<P,FindEffectMore>(to, action, ignore);
@@ -208,9 +208,9 @@ See::findAdditionalPieces(const NumEffectState& state, Player attack,
   Piece candidate=state.nextPiece(from, step);
   if (! candidate.isPiece())
     return;
-  const Offset32 diff_reverse = Offset32(target,candidate.position());
+  const Offset32 diff_reverse = Offset32(target,candidate.square());
   for (; candidate.isPiece(); 
-       candidate=state.nextPiece(candidate.position(), step))
+       candidate=state.nextPiece(candidate.square(), step))
   {
     if (candidate.owner() != attack)
       return;
@@ -218,7 +218,7 @@ See::findAdditionalPieces(const NumEffectState& state, Player attack,
       = Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
     if (! effect.hasEffect())
       return;
-    out.push_back(std::make_pair(candidate.ptypeO(), candidate.position()));
+    out.push_back(std::make_pair(candidate.ptypeO(), candidate.square()));
   } 
 }
 

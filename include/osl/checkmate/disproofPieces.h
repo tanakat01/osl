@@ -14,7 +14,7 @@ namespace osl
       static const PieceStand leaf(const SimpleState& state, Player defender,
 				   const PieceStand max)
       {
-	assert(state.getTurn() != defender);
+	assert(state.turn() != defender);
 	PieceStand result;
 	ProofPiecesUtil::addMonopolizedPieces(state, defender, max, result);
 	return result;

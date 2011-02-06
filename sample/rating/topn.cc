@@ -109,7 +109,7 @@ void show(const NumEffectState& state, Move next)
   for (size_t i=0; i<top_rated.size(); ++i) {
     if (i >= moves.size())
       break;
-    bool a = moves[i].getLogProb() <= (int)target_limit;
+    bool a = moves[i].logProb() <= (int)target_limit;
     active[i].add(a);
     if (! a)
       continue;
@@ -121,7 +121,7 @@ void show(const NumEffectState& state, Move next)
 void run(NumEffectState& state, const vector<Move>& moves)
 {
   for (size_t i=0; i<moves.size(); ++i) {
-    if (state.inCheck(alt(state.getTurn())))
+    if (state.inCheck(alt(state.turn())))
       break;			// illegal
 
     const Move move = moves[i];

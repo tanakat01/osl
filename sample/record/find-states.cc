@@ -155,8 +155,8 @@ int main(int argc, char **argv)
     for (size_t j = 0; j < moves.size(); j++)
     {
       const osl::Square opKingSquare 
-	= state.getKingSquare(alt(state.getTurn()));
-      if (state.hasEffectBy(state.getTurn(), opKingSquare))
+	= state.kingSquare(alt(state.turn()));
+      if (state.hasEffectBy(state.turn(), opKingSquare))
       {
 	break;
       }

@@ -35,7 +35,7 @@ BradleyTerry::addSquare(size_t g, const NumEffectState& state,
     return false;			// checkmate or illegal move  
   const range_t range = features.range(g);
 #ifdef SPEEDUP_TEST
-  const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  const bool in_check = EffectUtil::isKingInCheck(state.turn(), state);
   if (! in_check || features.effectiveInCheck(g))
 #endif
   {
@@ -120,7 +120,7 @@ BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, 
       if (j<2)
 	goto next;
       {
-	const Player turn = state.getTurn();
+	const Player turn = state.turn();
 	if (! state.inCheck()
 	    && ImmediateCheckmate::hasCheckmateMove(turn, state))
 	  break;

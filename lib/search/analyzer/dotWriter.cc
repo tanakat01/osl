@@ -82,7 +82,7 @@ showNode(Player turn, const SimpleHashRecord *record,
     color = (bound == 2) ? "red" : "black";
   }
   std::stringstream bestMove;
-  csaShow(bestMove, record->bestMove().getMove());
+  csaShow(bestMove, record->bestMove().move());
 #ifndef BOOST_FORMAT_BUG
   os << (boost::format("N%x [label=\"l=%d\\n%s\\n%s\",color=%s,shape=box]\n")
 	 % record % limit % range.str() % bestMove.str()
@@ -167,18 +167,18 @@ showArc(const SimpleHashRecord *from, const SimpleHashRecord *to,
   assert(from);
   assert(to);
   std::stringstream move_string;
-  csaShow(move_string, move.getMove());
+  csaShow(move_string, move.move());
   const char *color = 0;
   if (important)
     color = "blue";
   else
-    color = (move.getLogProb() <= 100) ? "red" : "black";
+    color = (move.logProb() <= 100) ? "red" : "black";
 #ifndef BOOST_FORMAT_BUG
   os << (boost::format("N%x -> N%x [label=\"%s (%d)\", color=%s, style=bold]\n")
-	 % from % to % move_string.str() % move.getLogProb() % color);
+	 % from % to % move_string.str() % move.logProb() % color);
 #else
   os << "N" << from <<  " -> N" << to << " [label=\"" << move_string.str()
-     << " (" << move.getLogProb() << ")\", color=" << color
+     << " (" << move.logProb() << ")\", color=" << color
      << ", style=bold]\n";
 #endif
 }

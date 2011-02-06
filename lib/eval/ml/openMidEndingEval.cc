@@ -347,35 +347,35 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   
   pawns.fill(0);
   black_pawn_count = 0;
-  turn = state.getTurn();
+  turn = state.turn();
   for (int i = PtypeTraits<PAWN>::indexMin;
        i < PtypeTraits<PAWN>::indexLimit; ++i)
   {
-    const Piece pawn = state.getPieceOf(i);
+    const Piece pawn = state.pieceOf(i);
     if (pawn.owner() == BLACK)
       ++black_pawn_count;
     if (pawn.isOnBoard() && !pawn.isPromoted())
-      pawns[pawn.owner()][pawn.position().x() - 1] =
-	pawn.position().y();
+      pawns[pawn.owner()][pawn.square().x() - 1] =
+	pawn.square().y();
   }
   black_major_count = 0;
   black_gold_count = 0;
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; ++i)
   {
-    if (state.getPieceOf(i).owner() == BLACK)
+    if (state.pieceOf(i).owner() == BLACK)
       ++black_major_count;
   }
   for (int i = PtypeTraits<BISHOP>::indexMin;
        i < PtypeTraits<BISHOP>::indexLimit; ++i)
   {
-    if (state.getPieceOf(i).owner() == BLACK)
+    if (state.pieceOf(i).owner() == BLACK)
       ++black_major_count;
   }
   for (int i = PtypeTraits<GOLD>::indexMin;
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
-    if (state.getPieceOf(i).owner() == BLACK)
+    if (state.pieceOf(i).owner() == BLACK)
       ++black_gold_count;
   }
   updateGoldSilverNearKing(state);
@@ -385,7 +385,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   ptype_board_count.fill(0);
   for (int i = 0; i < Piece::SIZE; ++i)
   {
-    const Piece piece = state.getPieceOf(i);
+    const Piece piece = state.pieceOf(i);
     if (piece.ptype() == KING)
       continue;
     ++ptype_count[piece.owner()][piece.ptype()];
@@ -455,8 +455,8 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 				   white_attack_piece,
 				   black_attack_supported_piece,
 				   white_attack_supported_piece,
-				   state.getKingSquare<BLACK>().y(),
-				   state.getKingSquare<WHITE>().y());
+				   state.kingSquare<BLACK>().y(),
+				   state.kingSquare<WHITE>().y());
 
     recalculated_stage_value = result_supported + result_supported_y;
     king_rook_bishop[BLACK]=KingRookBishop::evalOne<BLACK>(state);
@@ -590,7 +590,7 @@ void osl::eval::ml::
 OpenMidEndingEval::update(const NumEffectState &new_state, Move last_move)
 {
   turn = alt(turn);
-  assert(new_state.getTurn() == turn);
+  assert(new_state.turn() == turn);
   if (last_move.isPass())
   {
     invalidateCache();
@@ -607,9 +607,9 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
 {
   assert(last_move.player()==P);
   const Square opp_king =
-    new_state.getKingSquare<PlayerTraits<P>::opponent>();
+    new_state.kingSquare<PlayerTraits<P>::opponent>();
   const Square self_king =
-    new_state.getKingSquare<P>();
+    new_state.kingSquare<P>();
   Ptype captured = last_move.capturePtype();
   if (captured != PTYPE_EMPTY)
   {
@@ -692,7 +692,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   {
     pawns[P][last_move.to().x() - 1] = last_move.to().y();
   }
-  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
+  const Square kb = new_state.kingSquare<BLACK>(), kw = new_state.kingSquare<WHITE>();
   {
     BoardMask mask = new_state.changedEffects();
     mask.set(last_move.from());
@@ -811,8 +811,8 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
 				   white_attack_piece,
 				   black_attack_supported_piece,
 				   white_attack_supported_piece,
-				   new_state.getKingSquare<BLACK>().y(),
-				   new_state.getKingSquare<WHITE>().y());
+				   new_state.kingSquare<BLACK>().y(),
+				   new_state.kingSquare<WHITE>().y());
     recalculated_stage_value += result_supported + result_supported_y;
     if(isMajorNonPieceOK(last_move.ptype()) || 
        isMajorNonPieceOK(last_move.capturePtype())){ // rook or bishop

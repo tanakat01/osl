@@ -58,10 +58,10 @@ const osl::hash::HashKey osl::hash::HashKey::readFromDump(std::istream& is)
 osl::hash::HashKey::HashKey(const SimpleState& state)
 {
   for(int num=0;num<40;num++){
-    Piece p=state.getPieceOf(num);
-    Hash_Gen_Table.addHashKey(*this, p.position(),p.ptypeO());
+    Piece p=state.pieceOf(num);
+    Hash_Gen_Table.addHashKey(*this, p.square(),p.ptypeO());
   }
-  setPlayer(state.getTurn());
+  setPlayer(state.turn());
 }
 
 const osl::hash::HashKey osl::hash::HashKey::

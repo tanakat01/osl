@@ -49,11 +49,11 @@ namespace osl
 	static int value(int offset_id, Piece p, Piece q, const Weights& values)
 	{
 	  assert(p.isOnBoard() && q.isOnBoard());
-	  return value(offset_id, p.position(), p.ptypeO(), q.position(), q.ptypeO(), values);
+	  return value(offset_id, p.square(), p.ptypeO(), q.square(), q.ptypeO(), values);
 	}
 	static int value(int offset_id, Piece p, Square p1, PtypeO o1, const Weights& values)
 	{
-	  return value(offset_id, p.position(), p.ptypeO(), p1, o1, values);
+	  return value(offset_id, p.square(), p.ptypeO(), p1, o1, values);
 	}
 	static int value(int offset_id, Square p0, PtypeO o0, Square p1, PtypeO o1, const Weights& values)
 	{
@@ -72,7 +72,7 @@ namespace osl
 	static void compile(const Weights& values);
 	static int valueCompiled(int offset_id, Piece p, Square p1, PtypeO o1)
 	{
-	  return valueCompiled(offset_id, p.position(), p.ptypeO(), p1, o1);
+	  return valueCompiled(offset_id, p.square(), p.ptypeO(), p1, o1);
 	}
 	static int valueCompiled(int offset_id, Square p0, PtypeO o0, Square p1, PtypeO o1);
 

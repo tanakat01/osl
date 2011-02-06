@@ -43,35 +43,35 @@ void MobilityTableTest::testCount()
     NumEffectState state(sState);
     MobilityTable mt(state);
     for(int num=32;num<=39;num++){
-      if(state.getPieceOf(num).position()==Square(1,2)){
+      if(state.pieceOf(num).square()==Square(1,2)){
 	// 11 KY
 	CPPUNIT_ASSERT_EQUAL(Square::STAND(),mt.get(U,num));
 	CPPUNIT_ASSERT_EQUAL(Square::STAND(),mt.get(L,num));
 	CPPUNIT_ASSERT_EQUAL(Square::STAND(),mt.get(R,num));
 	CPPUNIT_ASSERT_EQUAL(Square(1,3),mt.get(D,num));
       }
-      else if(state.getPieceOf(num).position()==Square(9,1)){
+      else if(state.pieceOf(num).square()==Square(9,1)){
 	// 99 NY
 	CPPUNIT_ASSERT_EQUAL(Square::STAND(),mt.get(U,num));
 	CPPUNIT_ASSERT_EQUAL(Square::STAND(),mt.get(L,num));
 	CPPUNIT_ASSERT_EQUAL(Square::STAND(),mt.get(R,num));
 	CPPUNIT_ASSERT_EQUAL(Square::STAND(),mt.get(D,num));
       }
-      else if(state.getPieceOf(num).position()==Square(5,3)){
+      else if(state.pieceOf(num).square()==Square(5,3)){
 	// 53 馬
 	CPPUNIT_ASSERT_EQUAL(Square(7,1),mt.get(UL,num));
 	CPPUNIT_ASSERT_EQUAL(Square(4,2),mt.get(UR,num));
 	CPPUNIT_ASSERT_EQUAL(Square(6,4),mt.get(DL,num));
 	CPPUNIT_ASSERT_EQUAL(Square(1,7),mt.get(DR,num));
       }
-      else if(state.getPieceOf(num).position()==Square(7,7)){
+      else if(state.pieceOf(num).square()==Square(7,7)){
 	// 77 馬
 	CPPUNIT_ASSERT_EQUAL(Square(9,5),mt.get(UL,num));
 	CPPUNIT_ASSERT_EQUAL(Square(6,6),mt.get(UR,num));
 	CPPUNIT_ASSERT_EQUAL(Square(9,9),mt.get(DL,num));
 	CPPUNIT_ASSERT_EQUAL(Square(5,9),mt.get(DR,num));
       }
-      else if(state.getPieceOf(num).position()==Square(8,3)){
+      else if(state.pieceOf(num).square()==Square(8,3)){
 	// 83 竜
 	CPPUNIT_ASSERT_EQUAL(Square(8,1),mt.get(U,num));
 	CPPUNIT_ASSERT_EQUAL(Square(9,3),mt.get(L,num));

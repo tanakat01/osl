@@ -156,11 +156,11 @@ static void testFile(const std::string& fileName)
     {
       Store store(allMoves);
       AllMoves<Store>::
-	generate(eState.getTurn(),eState,store);
+	generate(eState.turn(),eState,store);
     }
     { // check nocapture
       MoveVector promoteMoves;
-      if(eState.getTurn()==BLACK)
+      if(eState.turn()==BLACK)
 	Promote<BLACK,true>::generate(eState,promoteMoves);
       else
 	Promote<WHITE,true>::generate(eState,promoteMoves);
@@ -187,7 +187,7 @@ static void testFile(const std::string& fileName)
     }
     { // check capture
       MoveVector promoteMoves;
-      if(eState.getTurn()==BLACK)
+      if(eState.turn()==BLACK)
 	Promote<BLACK,false>::generate(eState,promoteMoves);
       else
 	Promote<WHITE,false>::generate(eState,promoteMoves);

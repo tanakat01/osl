@@ -433,7 +433,7 @@ static void testCheckFile(std::string filename)
   Move best_move;
   ProofDisproof pdp;
   for(int i=0;i<=8;i++){
-    if(state.getTurn()==BLACK)
+    if(state.turn()==BLACK)
       pdp=searcher.hasCheckmateMove<BLACK>(i, best_move);
     else
       pdp=searcher.hasCheckmateMove<WHITE>(i, best_move);
@@ -486,7 +486,7 @@ static void testNoCheckFile(std::string filename)
   Move best_move;
   ProofDisproof pdp;
   for(int i=0;i<=8;i++){
-    if(state.getTurn()==BLACK)
+    if(state.turn()==BLACK)
       pdp=searcher.hasCheckmateMove<BLACK>(i, best_move);
     else
       pdp=searcher.hasCheckmateMove<WHITE>(i, best_move);

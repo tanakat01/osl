@@ -116,10 +116,10 @@ static void testFile(std::string const& filename)
     MoveLogProbVector all_moves;
     feature_set.generateLogProb(state, env, limit, all_moves);
     for (MoveLogProbVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p) {
-      if (p->getMove().isPass())
+      if (p->isPass())
 	continue;
-      CPPUNIT_ASSERT(p->getMove().isValid());
-      CPPUNIT_ASSERT(state.isValidMove(p->getMove()));
+      CPPUNIT_ASSERT(p->move().isValid());
+      CPPUNIT_ASSERT(state.isValidMove(p->move()));
     }
 
     // 確率のテスト
@@ -128,7 +128,7 @@ static void testFile(std::string const& filename)
       std::cerr << state << move << "\n";
     }
     CPPUNIT_ASSERT(found);
-    stat.add(found->getLogProb());
+    stat.add(found->logProb());
     order_average.add(found - &*all_moves.begin());
 
     ApplyMoveOfTurn::doMove(state, move);

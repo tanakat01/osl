@@ -14,7 +14,7 @@ setValues(const SimpleState& state, container::PieceValues& values)
   // 速度は無視
   for (int i=0; i<Piece::SIZE; i++) 
   {
-    const Piece piece = state.getPieceOf(i);
+    const Piece piece = state.pieceOf(i);
     if (piece.isOnBoard())
       continue;
     values[i] += Ptype_Eval_Table.value(piece.ptypeO());
@@ -33,7 +33,7 @@ standBonus(const SimpleState& state)
   int result = 0;
   for (int i=0; i<Piece::SIZE; i++) 
   {
-    const Piece piece = state.getPieceOf(i);
+    const Piece piece = state.pieceOf(i);
     if (piece.isOnBoard())
       continue;
     result += standBonus(piece.ptypeO());
@@ -48,7 +48,7 @@ PiecePairWithStand(const SimpleState& state)
 {
   for (int i=0; i<Piece::SIZE; i++) 
   {
-    const Piece piece = state.getPieceOf(i);
+    const Piece piece = state.pieceOf(i);
     if (piece.isOnBoard())
       continue;
     base_t::val += Ptype_Eval_Table.value(piece.ptypeO());

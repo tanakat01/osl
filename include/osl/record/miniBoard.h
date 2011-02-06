@@ -23,7 +23,7 @@ namespace osl
       OSquare() : value(0) {}
       OSquare(const Piece& p)
       {
-	const Square pos = p.position();
+	const Square pos = p.square();
 	const int bitPos = OPiece::position2Bits(pos); // 8 bits
         int owner = 0;
         if (p.owner() == BLACK)

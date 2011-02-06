@@ -15,18 +15,18 @@ namespace osl
       template<Player P,Ptype T,class Action>
       void generatePtype(const NumEffectState& state,Action& action)
       {
-	Square target=state.template getKingSquare<PlayerTraits<P>::opponent>();
+	Square target=state.template kingSquare<PlayerTraits<P>::opponent>();
 	for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;num++){
-	  Piece p=state.getPieceOf(num);
+	  Piece p=state.pieceOf(num);
 	  if(p.template isOnBoardByOwner<P>()){
-	    Square from=p.position();
+	    Square from=p.square();
 	    EffectContent effect=Ptype_Table.getEffect(newPtypeO(P,T),from,target);
 	    if(effect.hasEffect()){
 	      Offset offset=effect.offset();
 	      assert(!offset.zero());
 	      Piece p1;
 	      Square pos=target-offset;
-	      for(;(p1=state.getPieceAt(pos)).isEmpty();pos-=offset) ;
+	      for(;(p1=state.pieceAt(pos)).isEmpty();pos-=offset) ;
 	      if(p1.canMoveOn<P>() &&
 		 state.hasEffectByPiece(p,pos)){
 		AddEffectWithEffect<Action>::template generate<P,false>(state,pos,action);

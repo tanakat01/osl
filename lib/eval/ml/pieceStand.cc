@@ -361,8 +361,8 @@ PieceStandY::eval(const NumEffectState &state)
 {
   MultiInt result;
   const CArray<Square,2> kings = {{ 
-      state.getKingSquare(BLACK),
-      state.getKingSquare(WHITE),
+      state.kingSquare(BLACK),
+      state.kingSquare(WHITE),
     }};
   updateResult(state,result,0,ROOK,kings);
   updateResult(state,result,1,BISHOP,kings);
@@ -390,10 +390,10 @@ PieceStandY::evalWithUpdate(
     const int count =
       state.countPiecesOnStand(P, ptype);
     const int attack_index = index(ptype, P,
-				   state.getKingSquare(alt(P)),
+				   state.kingSquare(alt(P)),
 				   count);
     const int defense_index = index(ptype, P,
-				    state.getKingSquare(P),
+				    state.kingSquare(P),
 				    count); 
     if(P==BLACK)
       result -= y_attack_table[attack_index] +y_defense_table[defense_index];
@@ -405,10 +405,10 @@ PieceStandY::evalWithUpdate(
     Ptype ptype = unpromote(moved.capturePtype());
     const int count = state.countPiecesOnStand(P, ptype)-1;
     const int attack_index = index(ptype, P,
-				   state.getKingSquare(alt(P)),
+				   state.kingSquare(alt(P)),
 				   count);
     const int defense_index = index(ptype, P,
-				    state.getKingSquare(P),
+				    state.kingSquare(P),
 				    count);
     if(P==BLACK)
       result += y_attack_table[attack_index] +y_defense_table[defense_index];

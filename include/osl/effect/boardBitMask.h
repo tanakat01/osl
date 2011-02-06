@@ -42,7 +42,7 @@ namespace effect
       for(int y=1;y<=9;y++){
 	for(int x=1;x<=9;x++){
 	  Square position(x,y);
-	  if (st.getPieceAt(position).isEmpty())
+	  if (st.pieceAt(position).isEmpty())
 	    setBit(positionToOffset(position));
 	}
       }

@@ -133,8 +133,8 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& ) const
       {
-	const int index = Block::count(state, move.to(), state.getTurn())*4
-	  + Block::count(state, move.to(), alt(state.getTurn()));
+	const int index = Block::count(state, move.to(), state.turn())*4
+	  + Block::count(state, move.to(), alt(state.turn()));
 	return index;
       }
       bool effectiveInCheck() const { return true; }

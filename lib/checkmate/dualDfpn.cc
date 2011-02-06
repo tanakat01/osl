@@ -95,7 +95,7 @@ struct osl::checkmate::DualDfpn::OraclePool
   {
     const Offset offset = DirectionTraits<DIR>::blackOffset();
     target += offset;	// 8 近傍全て試すなら手番による符合変換は不要
-    const Piece piece = state.getPieceOnBoard(target);
+    const Piece piece = state.pieceOnBoard(target);
     hash::Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }
   template <Direction DIR, Direction DIR2>
@@ -104,16 +104,16 @@ struct osl::checkmate::DualDfpn::OraclePool
     const Offset offset = DirectionTraits<DIR>::blackOffset()
       + DirectionTraits<DIR2>::blackOffset();
     target += offset;
-    const Piece piece = state.getPieceOnBoard(target);
+    const Piece piece = state.pieceOnBoard(target);
     hash::Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }
   const HashKey makeKey(const SimpleState& state) const
   {
-    const Square target_king=state.getKingSquare(defender);
+    const Square target_king=state.kingSquare(defender);
     const Square center = Centering3x3::adjustCenter(target_king);
     HashKey key;
     hash::Hash_Gen_Table.addHashKey(key, center, 
-				    state.getPieceOnBoard(center).ptypeO());
+				    state.pieceOnBoard(center).ptypeO());
     addKey<UL>(key, state, center); addKey<U> (key, state, center);
     addKey<UR>(key, state, center);
     addKey<L> (key, state, center); addKey<R> (key, state, center);
@@ -124,10 +124,10 @@ struct osl::checkmate::DualDfpn::OraclePool
   const std::pair<HashKey,HashKey> makeLargeKey(const SimpleState& state) const
   {
     HashKey key_small = makeKey(state), key_large;
-    const Square target_king=state.getKingSquare(defender);
+    const Square target_king=state.kingSquare(defender);
     const Square center = Centering5x3::adjustCenter(target_king);
     hash::Hash_Gen_Table.addHashKey(key_large, center, 
-				    state.getPieceOnBoard(center).ptypeO());
+				    state.pieceOnBoard(center).ptypeO());
     addKey<UL>(key_large, state, center); addKey<U> (key_large, state, center);
     addKey<UR>(key_large, state, center);
     addKey<L> (key_large, state, center); addKey<R> (key_large, state, center);
@@ -380,7 +380,7 @@ DualDfpn::findProof(int node_limit, const NumEffectState& state,
 		    const HashKey& key, const PathEncoding& path,
 		    Move& best_move, Move last_move)
 {
-  assert(state.getTurn() == P);
+  assert(state.turn() == P);
   // oracle
   Dfpn& dfpn = prepareDfpn(P);
   const OraclePool::List l = shared->pool[P].probe(state);
@@ -482,7 +482,7 @@ DualDfpn::findProof(int node_limit, const NumEffectState& state,
 		    const HashKey& key, const PathEncoding& path,
 		    Move& best_move, Move last_move)
 {
-  if (state.getTurn() == BLACK)
+  if (state.turn() == BLACK)
     return findProof<BLACK>(node_limit, state, key, path, best_move, last_move);
   else
     return findProof<WHITE>(node_limit, state, key, path, best_move, last_move);
@@ -543,7 +543,7 @@ DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state,
 				 const HashKey& key, const PathEncoding& path,
 				 Move& best_move, Move last_move)
 {
-  if (state.getTurn() == BLACK)
+  if (state.turn() == BLACK)
     return isWinningStateParallel<BLACK>(node_limit, state, key, path, best_move, last_move);
   else
     return isWinningStateParallel<WHITE>(node_limit, state, key, path, best_move, last_move);
@@ -561,7 +561,7 @@ DualDfpn::isLosingState(int node_limit, NumEffectState& state,
 			Move last_move)
 {
   Shared::TableUseLock lk(&*shared);
-  assert(state.getTurn() == P);
+  assert(state.turn() == P);
   Dfpn& dfpn = prepareDfpn(alt(P));
   const ProofDisproof pdp = dfpn.hasEscapeMove(state, key, path, node_limit, last_move);
   const size_t count = dfpn.nodeCount();
@@ -575,7 +575,7 @@ DualDfpn::isLosingState(int node_limit, NumEffectState& state,
 			  const HashKey& key, const PathEncoding& path,
 			  Move last_move)
 {
-  if (state.getTurn() == BLACK)
+  if (state.turn() == BLACK)
     return isLosingState<BLACK>(node_limit, state, key, path, last_move);
   else
     return isLosingState<WHITE>(node_limit, state, key, path, last_move);

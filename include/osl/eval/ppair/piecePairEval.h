@@ -83,7 +83,7 @@ namespace osl
 				       Square from, Square to, 
 				       int promote_mask)
 	{
-	  const Piece old_piece=state.getPieceAt(from);
+	  const Piece old_piece=state.pieceAt(from);
 	  const PtypeO newPtypeO = promoteWithMask(old_piece.ptypeO(), promote_mask);
 	  const unsigned int old_index = PiecePairIndex::indexOf(old_piece);
 	  const unsigned int new_index = PiecePairIndex::indexOf(to, newPtypeO);
@@ -98,7 +98,7 @@ namespace osl
 					Square from, Square to, 
 					PtypeO victim,int promote_mask)
 	{
-	  const Piece old_piece=state.getPieceAt(from);
+	  const Piece old_piece=state.pieceAt(from);
 	  const PtypeO newPtypeO = promoteWithMask(old_piece.ptypeO(), promote_mask);
 	  const unsigned int old_index = PiecePairIndex::indexOf(old_piece);
 	  const unsigned int new_index = PiecePairIndex::indexOf(to, newPtypeO);

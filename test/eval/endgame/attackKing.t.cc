@@ -51,7 +51,7 @@ void EndgameAttackKingTest::testSymmetry()
 	    const Square position_b(x,y);
 	    const Square position_w = position_b.rotate180();
 
-	    if (king_w.position() == position_b)
+	    if (king_w.square() == position_b)
 	      continue;
 
 	    const int value_b=AttackKing::valueOf(king_w, ptypeo_b, position_b);

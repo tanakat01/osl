@@ -92,7 +92,7 @@ adjustMove(const osl::ntesuki::OracleProverLight::state_t state,
 {
   if (! candidate.isDrop())
   {
-    const osl::Piece p = state.getPieceOnBoard(candidate.to());
+    const osl::Piece p = state.pieceOnBoard(candidate.to());
     candidate=setCapture(candidate,p);
   }
   return candidate;
@@ -110,7 +110,7 @@ attack(const NtesukiRecord* record_orig,
        const unsigned int pass_left)
 {
   const Player attacker = P;
-  ntesuki_assert(P == state.getTurn());
+  ntesuki_assert(P == state.turn());
 
   if (!record_orig ||
       !record_orig->getValue<attacker>(pass_left)
@@ -145,7 +145,7 @@ attack(const NtesukiRecord* record_orig,
     return attack<P>(record_orig, pass_left - 1);
   }
 
-  const Move move = adjustMove<P>(state, best_move_orig.getMove());
+  const Move move = adjustMove<P>(state, best_move_orig.move());
 
   /* invalid move となってしまった */
   if (!is_safe_move<P>(state, move, pass_left))
@@ -194,7 +194,7 @@ defense(const NtesukiRecord* record_orig,
 {
   const Player attacker = PlayerTraits<P>::opponent;
 
-  ntesuki_assert(P == state.getTurn());
+  ntesuki_assert(P == state.turn());
   if (!record_orig ||
       !record_orig->getValue<attacker>(pass_left)
       .isCheckmateSuccess())
@@ -249,7 +249,7 @@ defense(const NtesukiRecord* record_orig,
     if (move.isPass()) --pass_left_child;
     DefenseHelper<OracleProverLight, P> helper(this, record_child_orig, pass_left_child);
     TRY_DFPN;
-    ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, move.getMove(), helper);
+    ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, move.move(), helper);
     CATCH_DFPN;
     if (false == helper.result) return false;
   }

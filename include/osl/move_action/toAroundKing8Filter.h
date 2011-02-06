@@ -31,7 +31,7 @@ namespace osl
       ToAroundKing8Filter(const NumEffectState& s, OrigAction & action)
 	:
 	state(s), action(action),
-	position_king(Centering3x3::adjustCenter(s.template getKingSquare<P>()))
+	position_king(Centering3x3::adjustCenter(s.template kingSquare<P>()))
       {
       }
 

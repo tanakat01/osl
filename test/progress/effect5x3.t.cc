@@ -87,8 +87,8 @@ void ProgressEffect5x3WithBonusTest::testMakeProgress()
     for (unsigned int i=0; i<moves.size(); i++){
       const Move m = moves[i];
       ApplyMoveOfTurn::doMove(state, m);
-      const Square bk=state.getKingSquare(BLACK);
-      const Square wk=state.getKingSquare(WHITE);
+      const Square bk=state.kingSquare(BLACK);
+      const Square wk=state.kingSquare(WHITE);
       int w0=osl::progress::Effect5x3WithBonus::makeProgress(WHITE,state);
       int w1=slowMakeProgressArea(BLACK,state,wk)+
 	osl::progress::Effect5x3WithBonus::makeProgressStand(BLACK,state);

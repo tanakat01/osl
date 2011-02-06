@@ -12,9 +12,6 @@ namespace osl{
   inline Player alt(Player player){
     return static_cast<Player>(-1-static_cast<int>(player));
   }
-  inline void changeTurn(Player &player){
-    player= alt(player);
-  }
   inline int playerToIndex(Player player){
     return -static_cast<int>(player);
   }

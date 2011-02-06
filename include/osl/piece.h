@@ -35,10 +35,10 @@ namespace osl
     static const int BitOffsetPromote=BitOffsetPtype+3;
     static const int BitOffsetMovePromote=BitOffsetPromote+4;
     
-    Piece(Player owner, Ptype ptype, int num, Square position)
+    Piece(Player owner, Ptype ptype, int num, Square square)
       : piece((static_cast<int>(owner)<<20)
 	      +(static_cast<int>(ptype)<<BitOffsetPtype)
-	      +((num)<<8)+ position.uintValue())
+	      +((num)<<8)+ square.uintValue())
     {
     }
     Piece() : piece(EMPTY().piece)
@@ -47,7 +47,7 @@ namespace osl
     /**
      * 玉を作る
      */
-    static const Piece makeKing(Player owner, Square position);
+    static const Piece makeKing(Player owner, Square square);
 
     Ptype ptype() const {
       return static_cast<Ptype>((piece>>BitOffsetPtype)&0xf);
@@ -60,7 +60,7 @@ namespace osl
       return ((piece&0xff00)>>8);
     }
 
-    const Square position() const {
+    const Square square() const {
       return Square::makeDirect(piece&0xff);
     }
 
@@ -69,8 +69,8 @@ namespace osl
       return *this;
     }
 
-    void setSquare(Square position) {
-      piece = (piece&0xffffff00)+position.uintValue();
+    void setSquare(Square square) {
+      piece = (piece&0xffffff00)+square.uintValue();
     }
   private:
     bool isOnBoardByOwner(Int2Type<BLACK>) const {
@@ -218,8 +218,8 @@ namespace osl
     }
 
     bool isOnBoard() const {
-      assert(position().isValid());
-      return ! position().isPieceStand();
+      assert(square().isValid());
+      return ! square().isPieceStand();
     }
   };
 
