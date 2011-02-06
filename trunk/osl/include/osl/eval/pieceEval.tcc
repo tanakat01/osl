@@ -99,7 +99,7 @@ namespace osl
 	// knightの場合は変わらない
 	if (! shortOffset.zero()){
 	  Piece p;
-	  for (Square pos=from-shortOffset; (p=state.getPieceAt(pos)).isEmpty();
+	  for (Square pos=from-shortOffset; (p=state.pieceAt(pos)).isEmpty();
 	       pos-=shortOffset)
 	    ;
 	  if (p.isOnBoardByOwner<P>()){
@@ -124,7 +124,7 @@ namespace osl
 	(to, op_pieces_store);
       if (! op_pieces.empty())
       {
-	const Piece movePiece=state.getPieceAt(from);
+	const Piece movePiece=state.pieceAt(from);
 	state.template forEachEffectNotBy<P,StorePtypeOSquare>
 	  (to, movePiece,my_pieces_store);
       }
@@ -136,7 +136,7 @@ namespace osl
      * FIXME: 利きを延ばすコードを入れる前に PtypeOSquareVector を 
      * PtypeO,Square のベクタに変更する必要がある． 
      * computeDiffAfterMoveMulti などで駒を動かさずに，
-     * move 後の取り合いを考えている時に，piece.position() が必ずしも
+     * move 後の取り合いを考えている時に，piece.square() が必ずしも
      * 取り合いのためのposition ではないため．
      *
      * @param P alt(P) からの取り返し
@@ -208,7 +208,7 @@ template<osl::Player P>
 int osl::PieceEval::
 computeDiffAfterMove(const NumEffectState& state, Move move)
 {
-  assert(P == state.getTurn());
+  assert(P == state.turn());
   assert(state.isAlmostValidMove(move));
 
   /** move.to() に利きのある駒を集める */

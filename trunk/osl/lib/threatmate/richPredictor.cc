@@ -4,8 +4,8 @@
 
 double osl::threatmate::RichPredictor::predict(const NumEffectState& state, 
 					       const Move move){
-  const Player turn = alt(state.getTurn());
-  const Square opKingSquare = state.getKingSquare(alt(turn));
+  const Player turn = alt(state.turn());
+  const Square opKingSquare = state.kingSquare(alt(turn));
   const int x = opKingSquare.x();
   const int y = opKingSquare.y();
   const Square to = move.to();
@@ -39,7 +39,7 @@ double osl::threatmate::RichPredictor::predict(const NumEffectState& state,
     for (int j=min; j<=max; j++){
       Square pos(x+j, y+i);
       if (pos.isOnBoard()){
-	Piece pieceOnBoard = state.getPieceOnBoard(pos);
+	Piece pieceOnBoard = state.pieceOnBoard(pos);
 	if ((pieceOnBoard == Piece::EMPTY()) || (pieceOnBoard.owner() != alt(turn)))
 	  escapeKing += (!state.hasEffectBy(turn, pos));
       }
@@ -60,7 +60,7 @@ double osl::threatmate::RichPredictor::predict(const NumEffectState& state,
     for (int j=min; j<=max; j++){
       Square pos(x+sign*j, y+sign*i);
       if (pos.isOnBoard())
-	neigh8 += neigh[3*(i+1)+j+1]*state.hasEffectByPiece(state.getPieceOnBoard(to), pos);
+	neigh8 += neigh[3*(i+1)+j+1]*state.hasEffectByPiece(state.pieceOnBoard(to), pos);
     }
 
   const double value_p = 

@@ -94,7 +94,7 @@ getPV(const HashKey& root, MoveVector& out, size_t *quiesce_start) const
     if (! record || dejavu.find(record) != dejavu.end()) {
       break;
     }
-    const Move best_move = record->bestMove().getMove();
+    const Move best_move = record->bestMove().move();
     if (best_move.isInvalid()) {
       break;
     }

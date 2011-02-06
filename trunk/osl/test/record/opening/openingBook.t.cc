@@ -96,9 +96,9 @@ void OpeningBookTest::testCompactBoard()
       osl::ApplyMoveOfTurn::doMove(state, m);
       for (int p_index = 0; p_index < osl::Piece::SIZE; p_index++)
       {
-	osl::Piece piece = state.getPieceOf(p_index);
+	osl::Piece piece = state.pieceOf(p_index);
 	osl::record::OPiece opiece(piece);
-	CPPUNIT_ASSERT_EQUAL(piece.position(), opiece.getSquare());
+	CPPUNIT_ASSERT_EQUAL(piece.square(), opiece.getSquare());
 	CPPUNIT_ASSERT_EQUAL(piece.ptype(), opiece.getPtype());
 	CPPUNIT_ASSERT_EQUAL(piece.owner(), opiece.getOwner());
       }

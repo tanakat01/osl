@@ -28,12 +28,12 @@ namespace osl
 	if (move.ptype() != self)
 	  return false;
 	const Square position
-	  = Neighboring8Direct::findNearest(state, move.ptypeO(), move.to(), state.getKingSquare(alt(state.getTurn())));
+	  = Neighboring8Direct::findNearest(state, move.ptypeO(), move.to(), state.kingSquare(alt(state.turn())));
 	if (position.isPieceStand() || position == move.from())
 	  return false;
-	if (! move.isDrop() && state.hasEffectByPiece(state.getPieceOnBoard(move.from()), position))
+	if (! move.isDrop() && state.hasEffectByPiece(state.pieceOnBoard(move.from()), position))
 	  return false;
-	const Piece p = state.getPieceAt(position);
+	const Piece p = state.pieceAt(position);
 	if (p.ptype() != target)
 	  return false;
 	if (! CountEffect2::match(state, position, env))
@@ -57,15 +57,15 @@ namespace osl
       }
       static int count(const NumEffectState& state) 
       {
-	const Player attack = alt(state.getTurn());
-	const Square king = state.getKingSquare(alt(attack));
+	const Player attack = alt(state.turn());
+	const Square king = state.kingSquare(alt(attack));
 	int count = 0;
 	for (int dx=-1; dx<=1; ++dx) {
 	  for (int dy=-1; dy<=1; ++dy) {
 	    if (dx == 0 && dy ==0)
 	      continue;
 	    Square p = king + Offset(dx,dy);
-	    if (! state.getPieceAt(p).isEdge()
+	    if (! state.pieceAt(p).isEdge()
 		&& state.hasEffectBy(attack, p))
 	      ++count;
 	  }
@@ -76,24 +76,24 @@ namespace osl
       }
       static bool blocking(const NumEffectState& state, Square king, Square to)
       {
-	const Player attacker = alt(state.getTurn());
+	const Player attacker = alt(state.turn());
 	Piece attack = state.effectPtype<BISHOP>(attacker, to);
 	if (attack.isPiece() 
-	    && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, BISHOP), attack.position(), king))
+	    && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, BISHOP), attack.square(), king))
 	  return true;
 	attack = state.effectPtype<ROOK>(attacker, to);
 	if (attack.isPiece() 
-	    && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, ROOK), attack.position(), king))
+	    && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, ROOK), attack.square(), king))
 	  return true;
 	attack = state.effectPtype<LANCE>(attacker, to);
 	return attack.isPiece() && attack.ptype() == LANCE
-	  && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, LANCE), attack.position(), king);
+	  && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, LANCE), attack.square(), king);
       }
       static bool matchDrop(const NumEffectState& state, Move move)
       {
 	if (! move.isDrop())
 	  return false;
-	const Square king = state.getKingSquare(state.getTurn());
+	const Square king = state.kingSquare(state.turn());
 	if (Neighboring8::isNeighboring8(king, move.to())
 	    || Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), king))
 	  return true;
@@ -105,7 +105,7 @@ namespace osl
 	  return false;
 	if (move.ptype() == KING)
 	  return true;
-	const Square king = state.getKingSquare(state.getTurn());
+	const Square king = state.kingSquare(state.turn());
 	if (Neighboring8::isNeighboring8(king, move.to())
 	    || Neighboring8::isNeighboring8(king, move.from())
 	    || Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), king))

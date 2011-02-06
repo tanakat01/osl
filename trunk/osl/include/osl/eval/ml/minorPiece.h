@@ -57,8 +57,8 @@ namespace osl
 	{
 	  assert(Owner == king.owner());
 	  const int king_y = (Owner == BLACK ?
-			      king.position().y() : 10 - king.position().y());
-	  return std::abs(x - king.position().x()) * 9 + king_y - 1;
+			      king.square().y() : 10 - king.square().y());
+	  return std::abs(x - king.square().x()) * 9 + king_y - 1;
 	}
 	static int index(const Square king, int x)
 	{
@@ -67,7 +67,7 @@ namespace osl
 	template <bool Attack>
 	static int indexX(const Piece king, int x)
 	{
-	  const int king_x = king.position().x();
+	  const int king_x = king.square().x();
 	  const int target_x = (king_x > 5 ? 10 - king_x : king_x);
 	  if (king_x >= 6 || (king.owner() == WHITE && king_x == 5))
 	    x = 10 - x;
@@ -117,10 +117,10 @@ namespace osl
 	  }
 
 	  MultiInt result(last_value);
-	  const CArray<Square, 2> king_bw = {{ state.getKingSquare<BLACK>(), state.getKingSquare<WHITE>() }};
+	  const CArray<Square, 2> king_bw = {{ state.kingSquare<BLACK>(), state.kingSquare<WHITE>() }};
 	  const CArray<Square, 2> kings = {{ king_bw[playerToIndex(P)], king_bw[playerToIndex(alt(P))] }};
-	  const CArray<Piece, 2> king_piece = {{ state.getKingPiece(P),
-						 state.getKingPiece(alt(P)) }};
+	  const CArray<Piece, 2> king_piece = {{ state.kingPiece(P),
+						 state.kingPiece(alt(P)) }};
 	  if (moved.oldPtype() == PAWN) 
 	  {
 	    if (moved.isDrop())
@@ -507,13 +507,13 @@ namespace osl
 	}
 	static bool cantAdvance(const NumEffectState &state, const Piece pawn)
 	{
-	  return cantAdvance(state, pawn.ptypeO(), pawn.position());
+	  return cantAdvance(state, pawn.ptypeO(), pawn.square());
 	}
 	static bool cantAdvance(const NumEffectState &state,
 				const PtypeO ptypeO, const Square position)
 	{
 	  assert(getPtype(ptypeO) == PAWN);
-	  return state.getPieceAt(Board_Table.nextSquare(getOwner(ptypeO),
+	  return state.pieceAt(Board_Table.nextSquare(getOwner(ptypeO),
 							   position,
 							   U)).isOnBoardByOwner(getOwner(ptypeO));
 	}
@@ -560,22 +560,22 @@ namespace osl
 	  MultiInt result;
 	  if (!canRetreat<P>(state,silver))
 	  {
-	    result += retreat_table[indexRetreat<P>(silver.position())];
+	    result += retreat_table[indexRetreat<P>(silver.square())];
 	  }
 	  const Square up =
-	    silver.position() + DirectionPlayerTraits<U, P>::offset();
+	    silver.square() + DirectionPlayerTraits<U, P>::offset();
 	  if (up.isOnBoard())
 	  {
-	    const Piece up_piece = state.getPieceAt(up);
+	    const Piece up_piece = state.pieceAt(up);
 	    if (up_piece.isEmpty() &&
 		(state.hasEffectByPtype<PAWN>(alt(P), up) ||
-		 !state.isPawnMaskSet<PlayerTraits<P>::opponent>(silver.position().x())))
+		 !state.isPawnMaskSet<PlayerTraits<P>::opponent>(silver.square().x())))
 	    {
 	      const int x_diff =
-		std::abs(kings[P].x() - silver.position().x());
+		std::abs(kings[P].x() - silver.square().x());
 	      const int y_diff = (P == BLACK ?
-				  silver.position().y() - kings[P].y() :
-				  kings[P].y() - silver.position().y());
+				  silver.square().y() - kings[P].y() :
+				  kings[P].y() - silver.square().y());
 	      result += head_table[x_diff + 9 * (y_diff + 8)];
 	    }
 	  }
@@ -625,14 +625,14 @@ namespace osl
 	static bool canMoveToSide(const NumEffectState &state,
 				  const Piece gold)
 	{
-	  Square r = gold.position() + DirectionPlayerTraits<R, P>::offset();
-	  Square l = gold.position() + DirectionPlayerTraits<L, P>::offset();
+	  Square r = gold.square() + DirectionPlayerTraits<R, P>::offset();
+	  Square l = gold.square() + DirectionPlayerTraits<L, P>::offset();
 	  // check effect is from lesser pieces?
 	  if ((!r.isOnBoard() ||
-	       state.getPieceAt(r).isOnBoardByOwner(gold.owner()) ||
+	       state.pieceAt(r).isOnBoardByOwner(gold.owner()) ||
 	       state.hasEffectBy(alt(gold.owner()), r)) &&
 	      (!l.isOnBoard() ||
-	       state.getPieceAt(l).isOnBoardByOwner(gold.owner()) ||
+	       state.pieceAt(l).isOnBoardByOwner(gold.owner()) ||
 	       state.hasEffectBy(alt(gold.owner()), l)))
 	  {
 	    return false;
@@ -647,28 +647,28 @@ namespace osl
 	  MultiInt result;
 	  if (!canRetreat<P>(state, gold))
 	  {
-	    result += retreat_table[indexRetreat<P>(gold.position())];
+	    result += retreat_table[indexRetreat<P>(gold.square())];
 	  }
 	  if (!canMoveToSide<P>(state, gold))
 	  {
-	    result += side_table[indexSideX(gold.position())] +
-	      side_table[indexSideY<P>(gold.position())];
+	    result += side_table[indexSideX(gold.square())] +
+	      side_table[indexSideY<P>(gold.square())];
 	  }
 	  const Square uur =
-	    Board_Table.nextSquare(gold.owner(), gold.position(), UUR);
+	    Board_Table.nextSquare(gold.owner(), gold.square(), UUR);
 	  const Square uul =
-	    Board_Table.nextSquare(gold.owner(), gold.position(), UUL);
-	  if ((uul.isOnBoard() && state.getPieceAt(uul).isEmpty() &&
+	    Board_Table.nextSquare(gold.owner(), gold.square(), UUL);
+	  if ((uul.isOnBoard() && state.pieceAt(uul).isEmpty() &&
 	       !state.hasEffectBy(gold.owner(), uul)) ||
-	      (uur.isOnBoard() && state.getPieceAt(uur).isEmpty() &&
+	      (uur.isOnBoard() && state.pieceAt(uur).isEmpty() &&
 	       !state.hasEffectBy(gold.owner(), uur)))
 	  {
-	    assert(state.getKingSquare(gold.owner()) == kings[gold.owner()]);
+	    assert(state.kingSquare(gold.owner()) == kings[gold.owner()]);
 	    const Square king = kings[gold.owner()];
-	    const int x_diff = std::abs(king.x() - gold.position().x());
+	    const int x_diff = std::abs(king.x() - gold.square().x());
 	    const int y_diff = (gold.owner() == BLACK ?
-				gold.position().y() - king.y() :
-				king.y() - gold.position().y());
+				gold.square().y() - king.y() :
+				king.y() - gold.square().y());
 	    result += knight_table[x_diff + 9 * (y_diff + 8)];
 	  }
 	  return result;
@@ -748,7 +748,7 @@ namespace osl
 	static CArray<MultiInt, 144> table;
 	static int index(const Piece piece)
 	{
-	  return index(piece.owner(), piece.ptype(), piece.position());
+	  return index(piece.owner(), piece.ptype(), piece.square());
 	}
 	static int index(const Player player, const Ptype ptype, const Square pos)
 	{
@@ -770,7 +770,7 @@ namespace osl
 	static CArray<MultiInt, 80> table;
 	static int index(const Piece piece)
 	{
-	  return index(piece.owner(), piece.ptype(), piece.position());
+	  return index(piece.owner(), piece.ptype(), piece.square());
 	}
 	static int index(const Player, const Ptype ptype, const Square pos)
 	{
@@ -789,7 +789,7 @@ namespace osl
 	template <Player Defense>
 	static bool canCheck(const NumEffectState &state)
 	{
-	  const Square king = state.getKingSquare<Defense>();
+	  const Square king = state.kingSquare<Defense>();
 	  const Player offense = PlayerTraits<Defense>::opponent;
 	  const Square ul =
 	    king + DirectionPlayerTraits<UUL, Defense>::offset();
@@ -797,7 +797,7 @@ namespace osl
 	    king + DirectionPlayerTraits<UUR, Defense>::offset();
 	  if (ul.isOnBoard())
 	  {
-	    const Piece p = state.getPieceAt(ul);
+	    const Piece p = state.pieceAt(ul);
 	    if (!state.hasEffectBy<Defense>(ul) &&
 		((p.isEmpty() && state.hasPieceOnStand<KNIGHT>(offense)) ||
 		 (!p.isOnBoardByOwner<offense>() &&
@@ -806,7 +806,7 @@ namespace osl
 	  }
 	  if (ur.isOnBoard())
 	  {
-	    const Piece p = state.getPieceAt(ur);
+	    const Piece p = state.pieceAt(ur);
 	    if (!state.hasEffectBy<Defense>(ur) &&
 		((p.isEmpty() && state.hasPieceOnStand<KNIGHT>(offense)) ||
 		 (!p.isOnBoardByOwner<offense>() &&
@@ -954,7 +954,7 @@ namespace osl
 			  Piece piece)
 	{
 	  return indexK<Attack>(king, same_turn, has_support,
-				piece.position(), piece.owner(),
+				piece.square(), piece.owner(),
 				piece.ptype());
 	}
 
@@ -966,14 +966,14 @@ namespace osl
 	  int moved_piece_number,
 	  MultiIntPair &result)
 	{
-	  CArray<Square, 2> kings = {{ state.getKingSquare<BLACK>(),
-					 state.getKingSquare<WHITE>() }};
+	  CArray<Square, 2> kings = {{ state.kingSquare<BLACK>(),
+					 state.kingSquare<WHITE>() }};
 	  // old without, new with
-	  PieceMask black_old = (~effected_mask[alt(Attacked)]) & new_mask[alt(Attacked)] & state.getOnBoardMask(Attacked);
+	  PieceMask black_old = (~effected_mask[alt(Attacked)]) & new_mask[alt(Attacked)] & state.piecesOnBoard(Attacked);
 	  black_old.reset(moved_piece_number);
 	  while (black_old.any())
 	  {
-	    const Piece piece = state.getPieceOf(black_old.takeOneBit());
+	    const Piece piece = state.pieceOf(black_old.takeOneBit());
 	    const bool has_support =
 	      new_mask[Attacked].test(piece.number());
 	    const int index_king_black_turn_attack =
@@ -991,11 +991,11 @@ namespace osl
 	  }
 
 	  // old with, new without
-	  PieceMask black_new = effected_mask[alt(Attacked)] & (~new_mask[alt(Attacked)]) & state.getOnBoardMask(Attacked);
+	  PieceMask black_new = effected_mask[alt(Attacked)] & (~new_mask[alt(Attacked)]) & state.piecesOnBoard(Attacked);
 	  black_new.reset(moved_piece_number);
 	  while (black_new.any())
 	  {
-	    const Piece piece = state.getPieceOf(black_new.takeOneBit());
+	    const Piece piece = state.pieceOf(black_new.takeOneBit());
 	    const bool has_support =
 	      effected_mask[Attacked].test(piece.number());
 	    const int index_king_black_turn_attack =
@@ -1013,11 +1013,11 @@ namespace osl
 	  }
 	  // old with, new with, self with, self without
 	  PieceMask black_self_old = effected_mask[alt(Attacked)] & new_mask[alt(Attacked)] &
-	    effected_mask[Attacked] & (~new_mask[Attacked]) & state.getOnBoardMask(Attacked);
+	    effected_mask[Attacked] & (~new_mask[Attacked]) & state.piecesOnBoard(Attacked);
 	  black_self_old.reset(moved_piece_number);
 	  while (black_self_old.any())
 	  {
-	    const Piece piece = state.getPieceOf(black_self_old.takeOneBit());
+	    const Piece piece = state.pieceOf(black_self_old.takeOneBit());
 	    const int index_king_black_turn_attack =
 	      indexK<true>(kings[alt(Attacked)], Attacked == BLACK, false, piece);
 	    const int index_king_white_turn_attack =
@@ -1045,11 +1045,11 @@ namespace osl
 	  }
 	  // old with, new with, self without, self with
 	  PieceMask black_self_new = effected_mask[alt(Attacked)] & new_mask[alt(Attacked)] &
-	    (~effected_mask[Attacked]) & new_mask[Attacked] & state.getOnBoardMask(Attacked);
+	    (~effected_mask[Attacked]) & new_mask[Attacked] & state.piecesOnBoard(Attacked);
 	  black_self_new.reset(moved_piece_number);
 	  while (black_self_new.any())
 	  {
-	    const Piece piece = state.getPieceOf(black_self_new.takeOneBit());
+	    const Piece piece = state.pieceOf(black_self_new.takeOneBit());
 	    const int index_king_black_turn_attack =
 	      indexK<true>(kings[alt(Attacked)], Attacked == BLACK, true, piece);
 	    const int index_king_white_turn_attack =
@@ -1163,30 +1163,30 @@ namespace osl
 				  MultiIntPair &result)
 	{
 	  // old without, new with
-	  PieceMask old = (~effected_mask[alt(P)]) & new_mask[alt(P)] & state.getOnBoardMask(P);
+	  PieceMask old = (~effected_mask[alt(P)]) & new_mask[alt(P)] & state.piecesOnBoard(P);
 	  old.reset(p.number());
 	  while (old.any())
 	  {
-	    const Piece piece = state.getPieceOf(old.takeOneBit());
+	    const Piece piece = state.pieceOf(old.takeOneBit());
 	    const bool has_support =
 	      new_mask[P].test(piece.number());
 	    PieceMask attacking =
-	      state.getEffect(piece.position()) &
-	      state.getOnBoardMask(alt(P));
+	      state.effectAt(piece.square()) &
+	      state.piecesOnBoard(alt(P));
 	    attacked_mask[piece.number()] = attacking;
 	    while (attacking.any())
 	    {
-	      const Piece attack = state.getPieceOf(attacking.takeOneBit());
+	      const Piece attack = state.pieceOf(attacking.takeOneBit());
 	      evalOnePiece<P == BLACK>(P, piece.ptype(), attack.ptype(),
 				       has_support, result);
 	    }
 	  }
 	  // old with, new without
-	  PieceMask new_without = effected_mask[alt(P)] & (~new_mask[alt(P)]) & state.getOnBoardMask(P);
+	  PieceMask new_without = effected_mask[alt(P)] & (~new_mask[alt(P)]) & state.piecesOnBoard(P);
 	  new_without.reset(p.number());
 	  while (new_without.any())
 	  {
-	    const Piece piece = state.getPieceOf(new_without.takeOneBit());
+	    const Piece piece = state.pieceOf(new_without.takeOneBit());
 	    const bool has_support =
 	      effected_mask[P].test(piece.number());
 	    PieceMask attacking = attacked_mask[piece.number()];
@@ -1204,7 +1204,7 @@ namespace osl
 	    }
 	    while (attacking.any())
 	    {
-	      const Piece attack = state.getPieceOf(attacking.takeOneBit());
+	      const Piece attack = state.pieceOf(attacking.takeOneBit());
 	      evalOnePiece<P != BLACK>(P, piece.ptype(), attack.ptype(),
 				       has_support, result);
 	    }
@@ -1212,11 +1212,11 @@ namespace osl
 	  // old with, new with, self with, self without
 	  PieceMask self_old = effected_mask[alt(P)] &
 	    new_mask[alt(P)] &
-	    effected_mask[P] & (~new_mask[P]) & state.getOnBoardMask(P);
+	    effected_mask[P] & (~new_mask[P]) & state.piecesOnBoard(P);
 	  self_old.reset(p.number());
 	  while (self_old.any())
 	  {
-	    const Piece piece = state.getPieceOf(self_old.takeOneBit());
+	    const Piece piece = state.pieceOf(self_old.takeOneBit());
 	    PieceMask old_attacking = attacked_mask[piece.number()];
 	    if (moved.isPromote() && old_attacking.test(p.number()))
 	    {
@@ -1232,16 +1232,16 @@ namespace osl
 	    }
 	    while (old_attacking.any())
 	    {
-	      const Piece attack = state.getPieceOf(old_attacking.takeOneBit());
+	      const Piece attack = state.pieceOf(old_attacking.takeOneBit());
 	      evalOnePiece<P != BLACK>(P, piece.ptype(), attack.ptype(),
 				       true, result);
 	    }
-	    PieceMask new_attacking = state.getEffect(piece.position())
-	      & state.getOnBoardMask(alt(P));
+	    PieceMask new_attacking = state.effectAt(piece.square())
+	      & state.piecesOnBoard(alt(P));
 	    attacked_mask[piece.number()] = new_attacking;
 	    while (new_attacking.any())
 	    {
-	      const Piece attack = state.getPieceOf(new_attacking.takeOneBit());
+	      const Piece attack = state.pieceOf(new_attacking.takeOneBit());
 	      evalOnePiece<P == BLACK>(P, piece.ptype(), attack.ptype(),
 				       false, result);
 	    }
@@ -1249,11 +1249,11 @@ namespace osl
 	  // old with, new with, self without, self with
 	  PieceMask self_new_with = effected_mask[alt(P)] &
 	    new_mask[alt(P)] &
-	    (~effected_mask[P]) & new_mask[P] & state.getOnBoardMask(P);
+	    (~effected_mask[P]) & new_mask[P] & state.piecesOnBoard(P);
 	  self_new_with.reset(p.number());
 	  while (self_new_with.any())
 	  {
-	    const Piece piece = state.getPieceOf(self_new_with.takeOneBit());
+	    const Piece piece = state.pieceOf(self_new_with.takeOneBit());
 	    PieceMask old_attacking = attacked_mask[piece.number()];
 	    if (moved.isPromote() && old_attacking.test(p.number()))
 	    {
@@ -1269,16 +1269,16 @@ namespace osl
 	    }
 	    while (old_attacking.any())
 	    {
-	      const Piece attack = state.getPieceOf(old_attacking.takeOneBit());
+	      const Piece attack = state.pieceOf(old_attacking.takeOneBit());
 	      evalOnePiece<P != BLACK>(P, piece.ptype(), attack.ptype(),
 				       false, result);
 	    }
-	    PieceMask new_attacking = state.getEffect(piece.position())
-	      & state.getOnBoardMask(alt(P));
+	    PieceMask new_attacking = state.effectAt(piece.square())
+	      & state.piecesOnBoard(alt(P));
 	    attacked_mask[piece.number()] = new_attacking;
 	    while (new_attacking.any())
 	    {
-	      const Piece attack = state.getPieceOf(new_attacking.takeOneBit());
+	      const Piece attack = state.pieceOf(new_attacking.takeOneBit());
 	      evalOnePiece<P == BLACK>(P, piece.ptype(), attack.ptype(),
 				       true, result);
 	    }
@@ -1289,14 +1289,14 @@ namespace osl
 	  effected = ~effected;
 	  PieceMask attack_changed = effected_mask[alt(P)] &
 	    new_mask[alt(P)] &
-	    effected & state.getOnBoardMask(P) &
+	    effected & state.piecesOnBoard(P) &
 	    state.effectedChanged(alt(P));
 	  attack_changed.reset(p.number());
 	  while (attack_changed.any())
 	  {
-	    const Piece attacked = state.getPieceOf(attack_changed.takeOneBit());
+	    const Piece attacked = state.pieceOf(attack_changed.takeOneBit());
 	    PieceMask attack_old_mask = attacked_mask[attacked.number()];
-	    PieceMask attack_new_mask = state.getEffect(attacked.position()) & state.getOnBoardMask(alt(P));
+	    PieceMask attack_new_mask = state.effectAt(attacked.square()) & state.piecesOnBoard(alt(P));
 	    if (captured_number != -1 &&
 		attack_old_mask.test(captured_number))
 	    {
@@ -1327,7 +1327,7 @@ namespace osl
 	    PieceMask gone = attack_old_mask & (~attack_new_mask);
 	    while (gone.any())
 	    {
-	      const Piece attacking = state.getPieceOf(gone.takeOneBit());
+	      const Piece attacking = state.pieceOf(gone.takeOneBit());
 	      evalOnePiece<P != BLACK>(P, attacked.ptype(),
 				       attacking.ptype(),
 				       effected_mask[P].test(attacked.number()),
@@ -1336,14 +1336,14 @@ namespace osl
 	    PieceMask added = (~attack_old_mask) & attack_new_mask;
 	    while (added.any())
 	    {
-	      const Piece attacking = state.getPieceOf(added.takeOneBit());
+	      const Piece attacking = state.pieceOf(added.takeOneBit());
 	      evalOnePiece<P == BLACK>(P, attacked.ptype(),
 				       attacking.ptype(),
 				       new_mask[P].test(attacked.number()),
 				       result);
 	    }
 
-	    attacked_mask[attacked.number()] = state.getEffect(attacked.position()) & state.getOnBoardMask(alt(P));
+	    attacked_mask[attacked.number()] = state.effectAt(attacked.square()) & state.piecesOnBoard(alt(P));
 	  }
 	}
 
@@ -1364,9 +1364,9 @@ namespace osl
 	static int index1(const NumEffectState &state, Piece piece)
 	{
 	  const Ptype attack_ptype
-	    = state.findCheapThreat(alt(piece.owner()), piece.position()).ptype();
+	    = state.findCheapThreat(alt(piece.owner()), piece.square()).ptype();
 	  const bool has_support = state.hasEffectBy(piece.owner(),
-						     piece.position());
+						     piece.square());
 	  return (piece.ptype() + 
 		  (has_support ? 0 : PTYPE_SIZE)) * PTYPE_SIZE + attack_ptype;
 	}

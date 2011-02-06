@@ -167,7 +167,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     checkmate_ptr.reset(new DualDfpn());
   }
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
-				  gs.state(), gs.state().getTurn());
+				  gs.state(), gs.state().turn());
 
   if (table_ptr->verboseLevel() > 2)
   {
@@ -395,7 +395,7 @@ NtesukiThread::operator()()
   std::cerr << "start ntesuki search\n";
   *thread_finished = false;
 
-  const Player P = state.getTurn();
+  const Player P = state.turn();
   const HashKey key = osl::HashKey::calcHash(state);;
 
   boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
@@ -415,7 +415,7 @@ NtesukiThread::operator()()
 	= searcher.getTableSlow(P);
       const osl::ntesuki::PdNtesukiRecord *record
 	= table.find(key);
-      next_move = record->getBestMove(ntesuki_num).getMove();
+      next_move = record->getBestMove(ntesuki_num).move();
     }
   }
   catch (ntesuki::ReadNodeLimit& e)

@@ -29,7 +29,7 @@ myshogi::show(const NumEffectState& state,
   }
   for (int i=0; i<Piece::SIZE; ++i)
   {
-    const Piece p = state.getPieceOf(i);
+    const Piece p = state.pieceOf(i);
     if (p.isOnBoard())
       os << show(p);
     if (i % 2)
@@ -72,7 +72,7 @@ myshogi::show(Piece p)
 {
   if (! p.isOnBoard())
     return "";
-  return std::string("\\koma{") + show(p.position()) + "}"
+  return std::string("\\koma{") + show(p.square()) + "}"
     + "{" + show(p.owner()) + "}{" + show(p.ptype()) + "}";
 }
 

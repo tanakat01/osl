@@ -11,7 +11,7 @@ bool osl::SimpleState::isAlmostValidDrop(Move move) const
 {
   assert(move.from().isPieceStand());
   const Square to=move.to();
-  const Piece to_piece=getPieceAt(to);
+  const Piece to_piece=pieceAt(to);
   const Ptype ptype=move.ptype();
   const Player turn = move.player();
   // ターゲットが空白か
@@ -37,12 +37,12 @@ bool
 osl::SimpleState::testValidityOtherThanEffect(Move move) const
 {
   const Square from=move.from();
-  const Piece from_piece = getPieceAt(from);
+  const Piece from_piece = pieceAt(from);
   const Square to=move.to();
-  const Piece to_piece=getPieceAt(to);
+  const Piece to_piece=pieceAt(to);
   // fromにあるのがその駒か
   if (from_piece.isEmpty() 
-      || (from_piece.owner() != turn))
+      || (from_piece.owner() != turn()))
   {
     if (show_error) 
       std::cerr << " No such piece0 : " << move << std::endl;
@@ -76,7 +76,7 @@ osl::SimpleState::testValidityOtherThanEffect(Move move) const
     }
   }
   // toにあるのが，相手の駒か空白か?
-  if (!to_piece.isEmpty() && to_piece.owner()==turn) {
+  if (!to_piece.isEmpty() && to_piece.owner()==turn()) {
     if (show_error) std::cerr << " No move on  : " << move << std::endl;
     return false;
   }

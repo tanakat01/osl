@@ -166,15 +166,15 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
 {
   assert(w.alpha(P) % 2);
   assert(w.beta(P) % 2);
-  assert(alt(P) == state().getTurn());
-  assert(P == moved.getMove().player());
+  assert(alt(P) == state().turn());
+  assert(P == moved.player());
   assert(eval::notLessThan(P, w.beta(P), w.alpha(P)));
 
   // Pが指した後でPの王に利きがある => 直前の手が非合法手
   if (state().inCheck(P)) {
     return this->minusInfty(P);
   }
-  this->eval.update(state(), moved.getMove());
+  this->eval.update(state(), moved.move());
   const Player Turn = PlayerTraits<P>::opponent;
   const size_t previous_node_count = nodeCount();
 
@@ -219,15 +219,15 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   }
 #endif
   ++node_count;
-  int consumption = moved.getLogProb();
+  int consumption = moved.logProb();
   
   // hash の手がない場合のiid
   if (in_pv 
-      && (! record->bestMove().getMove().isNormal())) {
+      && (! record->bestMove().isNormal())) {
     assert(node_type[this->curDepth()] == PvNode);
     for (int limit = curLimit() - 200+1; limit > consumption+200;
 	 limit -= 200) {
-      searchAllMoves<Turn>(moved.getMove(), limit, 
+      searchAllMoves<Turn>(moved.move(), limit, 
 			   record, w);
       if (! record->bestMove().validMove()) {
 	Move quiesce_best = record->qrecord.bestMove();
@@ -241,12 +241,12 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
     if (node_type[this->curDepth()] == PvNode)
       node_type[this->curDepth()] = AllNode;
     result = searchAllMoves<Turn>
-      (moved.getMove(), consumption, record, 
+      (moved.move(), consumption, record, 
        Window(w.alpha(P), w.alpha(P)));
   } else {
     // normal search
     assert(node_type[this->curDepth()] == PvNode);
-    result = searchAllMoves<Turn>(moved.getMove(), consumption, 
+    result = searchAllMoves<Turn>(moved.move(), consumption, 
 				  record, w);
   }
   bool extended = false;
@@ -263,13 +263,13 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
       consumption_here = re_search;
     else if (consumption > 150
 	     && ((parent && parent->inCheck())
-		 || state().hasEffectBy(P, state().getKingSquare(alt(P)))))
+		 || state().hasEffectBy(P, state().kingSquare(alt(P)))))
       consumption_here = 150;
     if (consumption_here <= consumption) {
       node_type[this->curDepth()] = PvNode;
       extended = true;
       ext_limit.add(consumption - consumption_here);
-      result = searchAllMoves<Turn>(moved.getMove(), consumption_here, record, w);
+      result = searchAllMoves<Turn>(moved.move(), consumption_here, record, w);
     }
   }
   ext.add(extended);
@@ -536,11 +536,11 @@ AlphaBeta2Tree<EvalT>::nextMove()
     assert(curLimit() > 0);
     generator.init<eval_t>(curLimit(), record, this->eval, state(), 
 			   node_type[this->curDepth()] != CutNode,
-			   best_move_in_table.getMove());
+			   best_move_in_table.move());
     if (best_move_in_table.validMove() && 
 	this->validTableMove(state(), best_move_in_table, curLimit())) {
       if (this->in_pv[this->curDepth()] 
-	  || best_move_in_table.getMove().capturePtype())
+	  || best_move_in_table.move().capturePtype())
 	best_move_in_table.setLogProbAtMost(RealizationProbability::TableMove);
       else 
 	best_move_in_table.setLogProbAtMost(state().inCheck() ? 120 : 150);
@@ -610,7 +610,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 #ifndef NDEBUG
   checkPointSearchAllMoves();
 #endif
-  assert(P == state().getTurn());
+  assert(P == state().turn());
   search_assert(w.isConsistent(), lastMove());
   assert(curLimit() >= 0);
 
@@ -716,7 +716,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   // the first move
   MoveLogProb m = nextMove<P>();
   ++tried_moves;
-  if (! m.validMove() || m.getLogProb() > curLimit()) {
+  if (! m.validMove() || m.logProb() > curLimit()) {
     goto move_generation_failure;
   }
   int first_move_node;
@@ -736,12 +736,12 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  mpn_cut.add(tried_moves);
 	  if (this->move_type[this->curDepth()] >= common_t::ALL) {
-	    setKillerMove(best_move.getMove());
-	    if (best_move.getMove().isNormal()
-		&& best_move.getMove().capturePtype() == PTYPE_EMPTY)
+	    setKillerMove(best_move.move());
+	    if (best_move.isNormal()
+		&& best_move.move().capturePtype() == PTYPE_EMPTY)
 	    {
 	      const int d = (curLimit()+200)/100;
-	      this->historyTable().add(best_move.getMove(), d*d);
+	      this->historyTable().add(best_move.move(), d*d);
 	    }
 	  }
 	  assert(best_move.validMove());
@@ -749,7 +749,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	  goto register_table;
 	} else {
 	  if (in_pv) 
-	    makePV(m.getMove());
+	    makePV(m.move());
 	}
       }
     }
@@ -794,14 +794,14 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	  if (examineMovesOther<P>(w, best_move, best_value, tried_moves,
 				   alpha_update, last_alpha_update)) {
 	    assert(best_move.validMove());
-	    assert(best_move.getMove().player() == P);
+	    assert(best_move.player() == P);
 	    if (this->move_type[this->curDepth()] >= common_t::ALL) {
-	      setKillerMove(best_move.getMove());
-	      if (best_move.getMove().isNormal()
-		  && best_move.getMove().capturePtype() == PTYPE_EMPTY)
+	      setKillerMove(best_move.move());
+	      if (best_move.isNormal()
+		  && best_move.move().capturePtype() == PTYPE_EMPTY)
 	      {
 		const int d = (curLimit()+200)/100;
-		this->historyTable().add(best_move.getMove(), d*d);
+		this->historyTable().add(best_move.move(), d*d);
 	      }
 	    }
 	    mpn_cut.add(tried_moves);    
@@ -834,19 +834,19 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  assert(best_move.validMove());
 	  if (this->move_type[this->curDepth()] >= common_t::ALL) {
-	    setKillerMove(best_move.getMove());
-	    if (best_move.getMove().isNormal()
-		&& best_move.getMove().capturePtype() == PTYPE_EMPTY)
+	    setKillerMove(best_move.move());
+	    if (best_move.isNormal()
+		&& best_move.move().capturePtype() == PTYPE_EMPTY)
 	    {
 	      const int d = (curLimit()+200)/100;
-	      this->historyTable().add(best_move.getMove(), d*d);
+	      this->historyTable().add(best_move.move(), d*d);
 	    }
 	  }
 	  mpn_cut.add(tried_moves);
 	  goto register_table;
 	} else {
 	  if (in_pv)
-	    makePV(m.getMove());
+	    makePV(m.move());
 	}
       }
     }
@@ -1100,14 +1100,14 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
        m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
     ++tried_moves;
-    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value,
+    if (quiesceWithMove<P>(m.move(), w, depth_left-1, best_move, best_value,
 			   threatmate))
       goto finish;
   } 
   for (MoveLogProb m = generator.nextMove<P>(*this); 
        m.validMove(); m = generator.nextMove<P>(*this)) {
     ++tried_moves;
-    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value,
+    if (quiesceWithMove<P>(m.move(), w, depth_left-1, best_move, best_value,
 			   threatmate))
       goto finish;
   } 
@@ -1212,14 +1212,14 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
        m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
     ++tried_moves;
-    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value,
+    if (quiesceWithMove<P>(m.move(), w, depth_left-1, best_move, best_value,
 			   threatmate))
       goto finish;
   } 
   for (MoveLogProb m = generator.nextMove<P>(*this); 
        m.validMove(); m = generator.nextMove<P>(*this)) {
     ++tried_moves;
-    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value,
+    if (quiesceWithMove<P>(m.move(), w, depth_left-1, best_move, best_value,
 			   threatmate))
       goto finish;
   } 
@@ -1406,7 +1406,7 @@ showPV(std::ostream& os, int result, Move m, char stable_char) const
       const SimpleHashRecord *record
 	= this->table->find(HashKey(state));
       if (record && 
-	  record->threatmate().isThreatmate(state.getTurn()))
+	  record->threatmate().isThreatmate(state.turn()))
 	str += "(" + record::K_TSUMERO + ")";
     }
     std::string converted = IconvConvert::eucToLang(str);
@@ -1441,7 +1441,7 @@ public:
   NextMove(AlphaBeta2Tree *s, const MoveLogProb& md, Window w, int *r,
 	   bool p)
     : searcher(s), moved(md), window(w), result(r), in_pv(p) {
-    assert(P == md.getMove().player());
+    assert(P == md.player());
   }
   void operator()(Square /*last_to*/) {
 #ifndef NDEBUG
@@ -1460,9 +1460,9 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
 {
   assert(w.alpha(P) % 2);
   assert(w.beta(P) % 2);
-  const Move move = search_move.getMove();
+  const Move move = search_move.move();
   assert(P == move.player());
-  assert(P == state().getTurn());
+  assert(P == state().turn());
   assert(eval::notLessThan(P, w.beta(P), w.alpha(P)));
 
   testStop();
@@ -1567,7 +1567,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       boost::mutex::scoped_lock lk(OslConfig::lock_io);
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
-	monitor->rootMove(m.getMove());
+	monitor->rootMove(m.move());
     }
     if (this->multi_pv) {
       int width = this->multi_pv*this->eval.captureValue(newPtypeO(P, PAWN))/200;
@@ -1582,7 +1582,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       window.alpha(P) = result + EvalTraits<P>::delta;
       best_move = m;
       best_value = result;
-      updateRootPV(P, std::cerr, result, m.getMove());
+      updateRootPV(P, std::cerr, result, m.move());
       if (eval::betterThan(P, result, window.beta(P))) {
 	assert(! this->isWinValue(alt(P), result));
 	break;
@@ -1591,7 +1591,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 #ifndef GPSONE
     else if (this->multi_pv && eval::betterThan(P, result, window.alpha(P)))
     {
-      addMultiPV(P, result, m.getMove());
+      addMultiPV(P, result, m.move());
     }
 #endif
     if (this->root_limit >= 1600)
@@ -1667,15 +1667,15 @@ findCheckmateInPV(int verify_node, CArray<bool,2>& king_in_threat)
       if (new_win)
       {
 	found = PVCheckmate;
-	this->recordWinByCheckmate(state.getTurn(), record, checkmate_move);
-	king_in_threat[alt(state.getTurn())] = true;
+	this->recordWinByCheckmate(state.turn(), record, checkmate_move);
+	king_in_threat[alt(state.turn())] = true;
 	if (this->table->isVerbose())
 	  std::cerr << "  pv checkmate " << record::csa::show(pv[i])
 		    << "(" << i << ")\n";
       }
     }
     state.changeTurn();
-    const Player T = state.getTurn();
+    const Player T = state.turn();
     const bool old_threatmate_in_record = record->threatmate().isThreatmate(alt(T));
     const bool old_threatmate = this->isWinningState
       (*checkmate_searcher, state, HashKey(state), PathEncoding(T), 
@@ -1710,7 +1710,7 @@ template <class EvalT>
 int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
 {
-  const Player Turn = this->state().getTurn();
+  const Player Turn = this->state().turn();
   if (OslConfig::forceRootWindow()) {
     const double scale = this->eval.captureValue(newPtypeO(WHITE,PAWN))/2;
     std::pair<int,int> ab = OslConfig::rootWindow();
@@ -1803,11 +1803,11 @@ computeBestMoveIteratively(int limit, const int step,
 
     MoveLogProb search_move;
     this->shared_root->root_values.push_back(alphaBetaSearchRoot(search_move, 0));
-    this->shared_root->last_root_move = search_move.getMove();
-    this->shared_root->best_move_for_iteration.push_back(search_move.getMove());
+    this->shared_root->last_root_move = search_move.move();
+    this->shared_root->best_move_for_iteration.push_back(search_move.move());
     if (this->table->verboseLevel() > 1)
       std::cerr << "=> quiesce "
-		<< record::csa::show(search_move.getMove()) << "\n";
+		<< record::csa::show(search_move.move()) << "\n";
     while (limit_iterative < limit && ! this->stopping())
     {
       if (this->table->verboseLevel() > 1)
@@ -1820,8 +1820,8 @@ computeBestMoveIteratively(int limit, const int step,
 	for (int i=0; i<8; ++i)
 	{
 	  this->shared_root->root_values.push_back(alphaBetaSearchRoot(search_move, limit_iterative+this->rootLimitBias()));
-	  this->shared_root->last_root_move = search_move.getMove();
-	  last_best_move = search_move.getMove();
+	  this->shared_root->last_root_move = search_move.move();
+	  last_best_move = search_move.move();
 	  if (this->stopping())
 	    break;
 	  PVCheckmateStatus need_more_verify = PVStable;
@@ -1837,13 +1837,13 @@ computeBestMoveIteratively(int limit, const int step,
 	      || (i > 0 && need_more_verify == PVThreatmateNotRecord))
 	    break;
 	  if (this->isStableNow())
-	    this->setStable(i > 0 && king_in_threat[this->state().getTurn()] == false);
+	    this->setStable(i > 0 && king_in_threat[this->state().turn()] == false);
 	} 
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
 	this->updateCheckmateCount();
-	this->recorder.finishSearch(search_move.getMove(), total_consumed,
+	this->recorder.finishSearch(search_move.move(), total_consumed,
 			      this->table->verboseLevel());
 	throw;
       }
@@ -1857,7 +1857,7 @@ computeBestMoveIteratively(int limit, const int step,
       this->updateCheckmateCount();
       if (this->table->verboseLevel() > 2) {
 	std::cerr << "<= " 
-		  << record::csa::show(search_move.getMove());
+		  << record::csa::show(search_move.move());
 	std::cerr << std::setprecision(4) << "  mpn " << this->mpn.getAverage() 
 		  << " cut " << this->mpn_cut.getAverage()
 		  << " alpha " << this->alpha_update.getAverage()
@@ -1913,7 +1913,7 @@ computeBestMoveIteratively(int limit, const int step,
 	}
       }
       bool node_limit_over = (this->recorder.nodeCount() *4 > node_limit);
-      this->recorder.finishSearch(search_move.getMove(), 
+      this->recorder.finishSearch(search_move.move(), 
 			    total_consumed,
 			    (time_over || node_limit_over) && this->table->verboseLevel());
       if (time_over || node_limit_over || this->stopping()) {
@@ -1945,8 +1945,8 @@ computeBestMoveIteratively(int limit, const int step,
 	for (int i=0; i<8; ++i)
 	{
 	  this->shared_root->root_values.push_back(alphaBetaSearchRoot(search_move, limit+this->rootLimitBias()));
-	  this->shared_root->last_root_move = search_move.getMove();
-	  last_best_move = search_move.getMove();
+	  this->shared_root->last_root_move = search_move.move();
+	  last_best_move = search_move.move();
 	  if (this->stopping())
 	    break;
 	  PVCheckmateStatus need_more_verify = PVStable;
@@ -1962,20 +1962,20 @@ computeBestMoveIteratively(int limit, const int step,
 	      || (i > 0 && need_more_verify == PVThreatmateNotRecord))
 	    break;
 	  if (this->isStableNow())
-	    this->setStable(i > 0 && king_in_threat[this->state().getTurn()] == false);
+	    this->setStable(i > 0 && king_in_threat[this->state().turn()] == false);
 	}
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
 	this->updateCheckmateCount();
-	this->recorder.finishSearch(search_move.getMove(), total_consumed,
+	this->recorder.finishSearch(search_move.move(), total_consumed,
 			      this->table->verboseLevel());
 	throw;
       }
       last_iteration_consumed = this->elapsed() - total_consumed;
       total_consumed += last_iteration_consumed;
       this->updateCheckmateCount();
-      this->recorder.finishSearch(search_move.getMove(), total_consumed,
+      this->recorder.finishSearch(search_move.move(), total_consumed,
 			    this->table->verboseLevel());
       this->shared_root->best_move_for_iteration.push_back(last_best_move);
       this->shared_root->root_values_for_iteration.push_back
@@ -2060,7 +2060,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       monitor->newDepth(limit/200);
   }
 #endif
-  assert(P == this->state().getTurn());
+  assert(P == this->state().turn());
   assert(window.alpha(P) % 2);
   assert(window.beta(P) % 2);
   setRoot(limit);
@@ -2093,7 +2093,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     int result = this->template quiesce<P>(fullWindow(P));
     best_move = MoveLogProb(record->qrecord.bestMove(), 100);
     if (this->root_ignore_moves
-	&& this->root_ignore_moves->isMember(best_move.getMove()))
+	&& this->root_ignore_moves->isMember(best_move.move()))
       best_move = MoveLogProb();
 #ifndef GPSONE
     else if (this->hasMonitor() && !this->prediction_for_speculative_search) 
@@ -2105,7 +2105,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 		    this->monitors())
 	monitor->showPV(1, this->recorder.allNodeCount(),
 			this->elapsed(), static_cast<int>(result*scale), 
-			best_move.getMove(), 0, 0);
+			best_move.move(), 0, 0);
     }
 #endif
     return result;
@@ -2113,12 +2113,12 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (record_in_table) {
     int table_value = 0;
     const MoveLogProb m = record_in_table->bestMove();
-    if (! m.getMove().isNormal())
+    if (! m.isNormal())
       record_in_table->resetValue();
     else if (record->hasGreaterLowerBound<P>(this->curLimit(), window.beta(P), 
 					     table_value)) {
       if (! this->root_ignore_moves 
-	  || ! this->root_ignore_moves->isMember(m.getMove())) {
+	  || ! this->root_ignore_moves->isMember(m.move())) {
 	best_move = m;
 	return table_value;
       }
@@ -2132,10 +2132,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     MoveLogProbVector raw_moves;
     assert(this->curLimit() > 0);
-    const Move hash_move = last_best_move.getMove().isNormal()
-      ? last_best_move.getMove() : record->qrecord.bestMove();
+    const Move hash_move = last_best_move.isNormal()
+      ? last_best_move.move() : record->qrecord.bestMove();
     generator.init(this->curLimit()+200, record, this->eval, this->state(), true, hash_move);
-    if (last_best_move.getMove().isNormal())
+    if (last_best_move.isNormal())
       raw_moves.push_back(last_best_move);
     else if (record->qrecord.bestMove().isNormal())
       raw_moves.push_back(MoveLogProb(record->qrecord.bestMove(), 100));
@@ -2143,7 +2143,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 
     // clean up losing moves
     for (size_t i=0; i<raw_moves.size(); ++i) {
-      const Move m = raw_moves[i].getMove();
+      const Move m = raw_moves[i].move();
       if (i > 0 && m == hash_move)
 	continue;
       const HashKey key = this->currentHash().newHashWithMove(m);
@@ -2168,7 +2168,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   }
 
   if (moves.size() == 1 
-      || (moves.size() == 2 && moves[0].getMove() == moves[1].getMove()))
+      || (moves.size() == 2 && moves[0].move() == moves[1].move()))
   {
     best_move = moves[0];
 #ifndef GPSONE
@@ -2176,7 +2176,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       boost::mutex::scoped_lock lk(OslConfig::lock_io);
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
-	monitor->rootForcedMove(best_move.getMove());
+	monitor->rootForcedMove(best_move.move());
     }
 #endif
     return 0;	// XXX
@@ -2202,7 +2202,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (checkmate_node > 0)
   {
     const bool my_king_in_check
-      = this->state().hasEffectBy(alt(P),this->state().getKingSquare(P));
+      = this->state().hasEffectBy(alt(P),this->state().kingSquare(P));
     if (my_king_in_check)
     {
       // 相手から王手がかかっている
@@ -2313,7 +2313,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  boost::mutex::scoped_lock lk(OslConfig::lock_io);
 	  BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 			this->monitors())
-	    monitor->rootFirstMove(moves[0].getMove());
+	    monitor->rootFirstMove(moves[0].move());
 	}
 #endif
 	const int result = this->template alphaBetaSearch<P>(moves[0], window, true);
@@ -2322,13 +2322,13 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  window.alpha(P) = result + EvalTraits<P>::delta;
 	  best_move = moves[0];
 	  best_value = result;
-	  this->updateRootPV(P, std::cerr, result, moves[0].getMove());
+	  this->updateRootPV(P, std::cerr, result, moves[0].move());
 	  ++i;
 	} 
 	else
 	{
 	  if (this->table->isVerbose())
-	    this->showFailLow(result, moves[0].getMove());
+	    this->showFailLow(result, moves[0].move());
 	  this->setStable(false);
 	  window = window_copy;
 	}
@@ -2344,7 +2344,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	boost::mutex::scoped_lock lk(OslConfig::lock_io);
 	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		      this->monitors())
-	  monitor->rootMove(m.getMove());
+	  monitor->rootMove(m.move());
       }
 #endif
       const int result = this->template alphaBetaSearch<P>(m, window, true);
@@ -2352,7 +2352,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	window.alpha(P) = result + EvalTraits<P>::delta;
 	best_move = m;
 	best_value = result;
-	this->updateRootPV(P, std::cerr, result, m.getMove());
+	this->updateRootPV(P, std::cerr, result, m.move());
 	if (eval::betterThan(P, result, window.beta(P))) {
 	  assert(! this->isWinValue(alt(P), result));
 	}
@@ -2366,10 +2366,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
       this->template examineMovesRoot<P>(moves, i, window, best_move, best_value);
     }
-    if (best_move.getMove().isNormal()) {
+    if (best_move.isNormal()) {
       if (best_value != ValueNone) {
 	assert(! this->shared_root->last_pv.empty());
-	assert(best_move.getMove() == this->shared_root->last_pv.back().pv[0]);
+	assert(best_move.move() == this->shared_root->last_pv.back().pv[0]);
       }
     }
   } catch (std::runtime_error& e) {
@@ -2381,13 +2381,13 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (best_value != ValueNone)
       record->setLowerBound(P, this->curLimit(), best_move, best_value);
     if (best_move.validMove()
-	&& best_move.getMove() != last_best_move.getMove()) {
+	&& best_move.move() != last_best_move.move()) {
       if (this->table->verboseLevel() > 1) {
 	std::cerr << "! use better move than the last best move\n";
 	if (best_value != ValueNone) {
 	  assert(! this->shared_root->last_pv.empty() &&
 		 ! this->shared_root->last_pv.back().pv.empty());
-	  assert(best_move.getMove() == this->shared_root->last_pv.back().pv[0]);
+	  assert(best_move.move() == this->shared_root->last_pv.back().pv[0]);
 	}
       }
     }

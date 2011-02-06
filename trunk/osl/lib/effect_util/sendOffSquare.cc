@@ -73,7 +73,7 @@ SendOffSquare::find(const NumEffectState& state, Square king_square,
   BOOST_FOREACH(int i, table.reverse_all[flags])
   {
     const Square candidate = king_square + table.normal[i];
-    if (! state.getPieceAt(candidate).isEdge()
+    if (! state.pieceAt(candidate).isEdge()
 	&& state.countEffect(alt(Attack), candidate) == 1) {
       out.push_back(candidate);
       data |= (1<<i);

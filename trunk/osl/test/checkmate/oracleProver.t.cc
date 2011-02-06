@@ -41,7 +41,7 @@ static bool isCheckmate(const char *org, const char *similar)
   DualDfpn checkmate_search(limit);
   checkmate_search.setVerbose(OslConfig::verbose());
   Move check_move;
-  PathEncoding path(state.getTurn());
+  PathEncoding path(state.turn());
   const bool win = checkmate_search.isWinningState(limit, state, HashKey(state),
 					  path, check_move);
   CPPUNIT_ASSERT(win);
@@ -62,7 +62,7 @@ static bool isCheckmateRaw(const char *org, const char *similar)
   Dfpn dfpn;
   dfpn.setTable(&table);
   Move check_move;
-  PathEncoding path(state.getTurn());
+  PathEncoding path(state.turn());
   const ProofDisproof win = dfpn.hasCheckmateMove
     (state, HashKey(state), path, limit, check_move);
   CPPUNIT_ASSERT(win.isCheckmateSuccess());

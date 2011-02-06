@@ -76,7 +76,7 @@ namespace osl
 		 int depth=QSearchTraits::MaxDepth)
       {
 	assert(last_move.player() == alt(P));
-	assert(state.state().getTurn() == P);
+	assert(state.state().turn() == P);
 	max_depth = depth;
 	return searchInternal<P>(base_t::winThreshold(alt(P)), 
 				 base_t::winThreshold(P), 
@@ -95,7 +95,7 @@ namespace osl
 			    int depth=QSearchTraits::MaxDepth)
       {
 	assert(last_move.player() == alt(P));
-	assert(state.state().getTurn() == P);
+	assert(state.state().turn() == P);
 	return searchIteratively<P>(base_t::winThreshold(alt(P)), 
 				    base_t::winThreshold(P), 
 				    ev, last_move, depth);
@@ -234,7 +234,7 @@ namespace osl
       }
       int staticValueWithThreat(eval_t const& ev)
       {
-	if (state.state().getTurn() == BLACK)
+	if (state.state().turn() == BLACK)
 	  return staticValueWithThreat<BLACK>(ev);
 	else
 	  return staticValueWithThreat<WHITE>(ev);

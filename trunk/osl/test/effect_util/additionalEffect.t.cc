@@ -69,8 +69,8 @@ void AdditionalEffectTest::testFile(const std::string& filename)
   const vector<Move> moves = record.getMoves();
   for (unsigned int i=0; i<moves.size(); ++i)
   {
-    const Player turn = state.getTurn();
-    const Square target = state.getKingSquare(turn);
+    const Player turn = state.turn();
+    const Square target = state.kingSquare(turn);
 
     // 8近傍の利きの数をカウント
     int kagekiki = 0;

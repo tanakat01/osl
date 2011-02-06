@@ -26,9 +26,9 @@ osl::checkmate::FixedDepthSearcher2::
 attackMayUnsafe(int depth, Move& best_move, PieceStand& proof_pieces)
 {
   NumEffectState* state= &states[depth];
-  assert(state->getTurn() == P);
+  assert(state->turn() == P);
   const Square target_king
-    = state->template getKingSquare<PlayerTraits<P>::opponent>();
+    = state->template kingSquare<PlayerTraits<P>::opponent>();
   if (state->hasEffectBy<P>(target_king))
     return ProofDisproof::NoEscape();
   return attack<P,SetPieces,HasGuide>(depth, best_move, proof_pieces);
@@ -40,7 +40,7 @@ osl::checkmate::FixedDepthSearcher2::
 attack(int depth, Move& best_move, PieceStand& proof_pieces)
 {
   NumEffectState* state= &states[depth];
-  assert(state->getTurn() == P);
+  assert(state->turn() == P);
   assert ((! HasGuide)
 	  || (state->isAlmostValidMove(best_move)
 	      && move_classifier::
@@ -48,7 +48,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
 				 best_move.to())));
   addCount();
   const Square target_king
-    = state->template getKingSquare<PlayerTraits<P>::opponent>();
+    = state->template kingSquare<PlayerTraits<P>::opponent>();
   assert(! state->hasEffectBy<P>(target_king));
   const King8Info info(state->Iking8Info(alt(P)));
   if ((! state->inCheck())
@@ -87,7 +87,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   }
   
   const Square targetKing
-    = state->template getKingSquare<PlayerTraits<P>::opponent>();
+    = state->template kingSquare<PlayerTraits<P>::opponent>();
   MoveVector moves;
   bool has_pawn_checkmate=false;
   move_generator::GenerateAddEffectWithEffect::generate<true>
@@ -133,7 +133,7 @@ defenseEstimation(int depth,Move last_move, PieceStand& proof_pieces,
 		  Piece attacker_piece, Square target_position) const
 {
   const NumEffectState* state= &states[depth];
-  assert(state->getTurn() == alt(P));
+  assert(state->turn() == alt(P));
   const Player Opponent = PlayerTraits<P>::opponent;
   int count=King8Info(state->Iking8Info(Opponent)).libertyCount();
   // multiple checkなので，pawn dropではない
@@ -144,7 +144,7 @@ defenseEstimation(int depth,Move last_move, PieceStand& proof_pieces,
     }
     return ProofDisproof::NoEscape();
   }
-  const Square attack_from=attacker_piece.position();
+  const Square attack_from=attacker_piece.square();
   count += state->countEffect(alt(P), attack_from);
   if (Neighboring8::isNeighboring8(attack_from, target_position))
     --count;
@@ -176,7 +176,7 @@ generateBlockingWhenLiberty0(int depth,Piece defense_king, Square attack_from,
 			     MoveVector& moves) const
 {
   const NumEffectState* state= &states[depth];
-  assert(state->getKingPiece(Defense) == defense_king);
+  assert(state->kingPiece(Defense) == defense_king);
   using namespace move_generator;
   using namespace move_action;
   MoveVector all_moves;
@@ -195,7 +195,7 @@ generateBlockingWhenLiberty0(int depth,Piece defense_king, Square attack_from,
     else
     {
       // move
-      if (! Neighboring8::isNeighboring8(move.from(), defense_king.position()))
+      if (! Neighboring8::isNeighboring8(move.from(), defense_king.square()))
       {
 	if (! state->hasMultipleEffectBy(Defense, move.to()))
 	  continue;
@@ -219,19 +219,19 @@ osl::checkmate::FixedDepthSearcher2::
 defense(Move last_move, int depth, PieceStand& proof_pieces)
 {
   NumEffectState* state= &states[depth];
-  assert(state->getTurn() == alt(P));
+  assert(state->turn() == alt(P));
   addCount();
   const Player Defense = PlayerTraits<P>::opponent;
   const Square attackerKing
-    = state->template getKingSquare<P>();
+    = state->template kingSquare<P>();
   /**
    * 直前の攻め方の手が自殺手
    */
   if (attackerKing.isOnBoard() && state->hasEffectBy<Defense>(attackerKing))
     return ProofDisproof::NoCheckmate();
   const Piece target_king
-    = state->template getKingPiece<Defense>();
-  const Square target_position = target_king.position();
+    = state->template kingPiece<Defense>();
+  const Square target_position = target_king.square();
   assert(state->hasEffectBy<P>(target_position));
   Piece attacker_piece;
   state->template findCheckPiece<Defense>(attacker_piece);
@@ -257,7 +257,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
       nonblock_moves = moves.size();
     }
     else {
-      const Square attack_from=attacker_piece.position();
+      const Square attack_from=attacker_piece.square();
       {
 	move_action::Store store(moves);
 	Escape<Store>::
@@ -346,7 +346,7 @@ start_examine:
   {
     using namespace move_generator;
     using namespace move_action;
-    const Square attack_from=attacker_piece.position();
+    const Square attack_from=attacker_piece.square();
     {
       move_action::Store store(moves);
       Escape<Store>::
@@ -400,7 +400,7 @@ hasCheckmateWithGuide(int depth, Move& guide, PieceStand& proof_pieces)
   assert(guide.isNormal());
   if (! guide.isDrop())
   {
-    const Piece p=state->getPieceOnBoard(guide.to());
+    const Piece p=state->pieceOnBoard(guide.to());
     if (!p.isPtype<KING>())
       guide=guide.newCapture(p);
   }

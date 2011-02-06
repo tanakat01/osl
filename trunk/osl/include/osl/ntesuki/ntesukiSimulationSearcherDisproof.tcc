@@ -96,7 +96,7 @@ attackForDisproof(NtesukiRecord* record,
 {
   const Player attacker = P;
   ++node_count;
-  ntesuki_assert(P == state.getTurn());
+  ntesuki_assert(P == state.turn());
   
   ntesuki_assert(record);
   ntesuki_assert(record->getBestMove<attacker>(pass_left).isInvalid());
@@ -256,7 +256,7 @@ defenseForDisproof(NtesukiRecord* record,
 {
   const Player attacker = PlayerTraits<P>::opponent;
   ++node_count;
-  ntesuki_assert(P == state.getTurn());
+  ntesuki_assert(P == state.turn());
 
   ntesuki_assert(state.inCheck(P) || (pass_left > 0));
 
@@ -426,7 +426,7 @@ startFromDefenseDisproof(NtesukiRecord *record,
 			 const unsigned int pass_left,
 			 const Move last_move)
 {
-  ntesuki_assert (P == state.getTurn());
+  ntesuki_assert (P == state.turn());
   ++disproof_count;
   const Player attacker = PlayerTraits<P>::opponent;
   ntesuki_assert(record_orig);

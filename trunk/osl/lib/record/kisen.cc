@@ -26,11 +26,11 @@ namespace record
 
     if(1<=c1 && c1<=0x51){
       Square from=convertSquare(c1),to;
-      Piece fromPiece=state.getPieceOnBoard(from);
+      Piece fromPiece=state.pieceOnBoard(from);
       if (! fromPiece.isPiece()) 
 	throw CsaIOError("Square error");
       assert(fromPiece.isPiece());
-      assert(fromPiece.owner()==state.getTurn() ||
+      assert(fromPiece.owner()==state.turn() ||
 	     (std::cerr << c1 << "," << from << "," << fromPiece << std::endl,0)
 	     );
       bool isPromote=false;
@@ -44,15 +44,15 @@ namespace record
       else{
 	throw CsaIOError("c0 range error");
       }
-      Piece toPiece=state.getPieceAt(to);
-      if (! toPiece.isEmpty() && toPiece.owner()!=alt(state.getTurn()))
+      Piece toPiece=state.pieceAt(to);
+      if (! toPiece.isEmpty() && toPiece.owner()!=alt(state.turn()))
 	throw CsaIOError("inconsintent move (to)");
       Ptype ptype=fromPiece.ptype();
       if(isPromote)ptype=promote(ptype);
       const Ptype captured = toPiece.ptype();
       if (captured == KING)
 	return Move::INVALID();
-      move=Move(from,to,ptype,captured,isPromote,state.getTurn());
+      move=Move(from,to,ptype,captured,isPromote,state.turn());
     }
     else{
       assert(0x65<=c1);
@@ -62,7 +62,7 @@ namespace record
       int piece_on_stand = c1;
       const Ptype ptypes[]={ROOK,BISHOP,GOLD,SILVER,KNIGHT,LANCE,PAWN};
       for(size_t i=0;i<sizeof(ptypes)/sizeof(Ptype);i++){
-	int count=state.countPiecesOnStand(state.getTurn(),ptypes[i]);
+	int count=state.countPiecesOnStand(state.turn(),ptypes[i]);
 	if(count>0){
 	  if(piece_on_stand>0x64){
 	    piece_on_stand-=count;
@@ -73,7 +73,7 @@ namespace record
       assert(ptype!=PTYPE_EMPTY ||
 	     (std::cerr << state << to << " " << c1
 	      << " " << piece_on_stand << std::endl, false));
-      move=Move(to,ptype,state.getTurn());
+      move=Move(to,ptype,state.turn());
     }
     if (! state.isValidMove(move,true)) {
       std::cerr << "warning: bad move in kisen\n" << state << move << "\n";
@@ -256,17 +256,17 @@ namespace record
 	// drop
 	move = Move(to,
 		    PieceStand::order[c1 - 1],
-		    state.getTurn());
+		    state.turn());
       }
       else
       {
 	Square from(c1 % 10, c1 / 10);
-	Ptype type = state.getPieceAt(from).ptype();
+	Ptype type = state.pieceAt(from).ptype();
 	if (is_promote)
 	  type = promote(type);
 	move = Move(from, to,
-		    type, state.getPieceAt(to).ptype(),
-		    is_promote, state.getTurn());
+		    type, state.pieceAt(to).ptype(),
+		    is_promote, state.turn());
       }
       moves.push_back(move);
       times.push_back(cbuf[i + 7] * 60 + cbuf[i + 6]);

@@ -860,7 +860,7 @@ void QuiescenceGeneratorTest::testUtilizePromoted()
 			   "P-00KA\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    const Piece target = state.getPieceOnBoard(Square(7,3));
+    const Piece target = state.pieceOnBoard(Square(7,3));
     QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)5, moves.size());
   }
@@ -879,7 +879,7 @@ void QuiescenceGeneratorTest::testUtilizePromoted()
 			   "P-00KA\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    const Piece target = state.getPieceOnBoard(Square(7,3));
+    const Piece target = state.pieceOnBoard(Square(7,3));
     QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
@@ -898,7 +898,7 @@ void QuiescenceGeneratorTest::testUtilizePromoted()
 			   "P-00KA\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    const Piece target = state.getPieceOnBoard(Square(7,3));
+    const Piece target = state.pieceOnBoard(Square(7,3));
     QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
   }
@@ -921,7 +921,7 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
 			   "P-00KA00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    const Piece target = state.getPieceOnBoard(Square(8,6));
+    const Piece target = state.pieceOnBoard(Square(8,6));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
     // 後ろに下がっても取られる
@@ -942,7 +942,7 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
 			   "P-00KA00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    const Piece target = state.getPieceOnBoard(Square(8,6));
+    const Piece target = state.pieceOnBoard(Square(8,6));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
     // 後ろに下がれる
@@ -963,7 +963,7 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
 			   "P-00KA\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    const Piece target = state.getPieceOnBoard(Square(8,3));
+    const Piece target = state.pieceOnBoard(Square(8,3));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
     // 後ろに下がっても追撃される
@@ -984,7 +984,7 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
 			   "P-00KA\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    const Piece target = state.getPieceOnBoard(Square(8,3));
+    const Piece target = state.pieceOnBoard(Square(8,3));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
     // 横に二歩逃げられる

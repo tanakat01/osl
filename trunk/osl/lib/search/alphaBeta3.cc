@@ -269,14 +269,14 @@ searchRoot(int limit)
 {
   depth = 0;
   SearchInfo& root = tree[0];
-  root.moved = Move::PASS(alt(state.getTurn()));
+  root.moved = Move::PASS(alt(state.turn()));
   root.hash_key = HashKey(state);
   root.height = limit;
-  root.path = PathEncoding(state.getTurn(), 0);
+  root.path = PathEncoding(state.turn(), 0);
   root.eval = eval_t(state);
   root.moves.clear();
   recorder.resetNodeCount();
-  root_player = state.getTurn();
+  root_player = state.turn();
   repetition_counter.clear();
   repetition_counter.push(root.hash_key, state);
 #if 1
@@ -294,7 +294,7 @@ searchRoot(int limit)
 #endif
   
   Move best_move;
-  const Player turn = state.getTurn();
+  const Player turn = state.turn();
   int best_value = minusInfty(turn);
   root.alpha = best_value + eval::delta(turn);
   root.beta = -minusInfty(turn) - eval::delta(turn);
@@ -422,13 +422,13 @@ void osl::search::AlphaBeta3::
 presearch()
 {
   SearchInfo& node = tree[depth];
-  assert(state.getTurn() == alt(P));
+  assert(state.turn() == alt(P));
   const Player turn = alt(P);
-  if (state.hasEffectBy(turn, state.getKingSquare(alt(turn)))) {
+  if (state.hasEffectBy(turn, state.kingSquare(alt(turn)))) {
     node.search_value = winByFoul(turn);
     return;
   }
-  node.in_check = state.hasEffectBy(alt(turn), state.getKingSquare(turn));
+  node.in_check = state.hasEffectBy(alt(turn), state.kingSquare(turn));
   node.eval.update(state, node.moved);
 
   // heuristic extension
@@ -544,7 +544,7 @@ search()
   add_node_count(depth);
 
   SearchInfo& node = tree[depth];
-  assert(state.getTurn() == P);
+  assert(state.turn() == P);
   recorder.addNodeCount();  
 
   if (node.height < 0) {
@@ -677,7 +677,7 @@ osl::Move osl::search::AlphaBeta3::nextMove()
     node.moves.clear();
     if (node.in_check) {
       move_generator::GenerateEscape<P>::
-	generate(state,state.getKingPiece<P>(),node.moves);
+	generate(state,state.kingPiece<P>(),node.moves);
       node.move_type = KingEscape; // fall through
     } // fall through
   case KingEscape:
@@ -777,10 +777,10 @@ generateCapture(const NumEffectState& state, SearchInfo& node)
     all.clear();
     move_action::Store store(all);
     for (int j=Ptype_Table.getIndexMin(ptype); j<Ptype_Table.getIndexLimit(ptype); ++j) {
-      const Piece p = state.getPieceOf(j);
+      const Piece p = state.pieceOf(j);
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
-      move_generator::GenerateCapture::generate(P,state, p.position(), store);
+      move_generator::GenerateCapture::generate(P,state, p.square(), store);
     }
     BOOST_FOREACH(Move move, all) {
       if (See::see(state, move) > 0) {
@@ -805,10 +805,10 @@ generateCapture(const NumEffectState& state, SearchInfo& node)
   {
     move_action::Store store(all);
     for (int j=Ptype_Table.getIndexMin(PAWN); j<Ptype_Table.getIndexLimit(PAWN); ++j) {
-      const Piece p = state.getPieceOf(j);
+      const Piece p = state.pieceOf(j);
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
-      move_generator::GenerateCapture::generate(P,state, p.position(), store);
+      move_generator::GenerateCapture::generate(P,state, p.square(), store);
     }
   }
   BOOST_FOREACH(Move move, all) {
@@ -823,7 +823,7 @@ bool osl::search::AlphaBeta3::
 seePlusLight(const NumEffectState& state, Move m)
 {
   assert(P == m.player());
-  assert(P == state.getTurn());
+  assert(P == state.turn());
   assert(! m.isDrop());
   if (state.countEffect(P, m.to()) > state.countEffect(P, m.to()))
     return true;
@@ -841,18 +841,18 @@ generateCaptureAll(const NumEffectState& state, SearchInfo& node)
     for (size_t i=0; i+1<PieceStand::order.size(); ++i) {
       const Ptype ptype = PieceStand::order[i];
       for (int j=Ptype_Table.getIndexMin(ptype); j<Ptype_Table.getIndexLimit(ptype); ++j) {
-	const Piece p = state.getPieceOf(j);
+	const Piece p = state.pieceOf(j);
 	if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	  continue;
-	move_generator::GenerateCapture::generate(P,state, p.position(), store);
+	move_generator::GenerateCapture::generate(P,state, p.square(), store);
       }
     }
     move_generator::Promote<P>::generateMoves(state, store);
     for (int j=PtypeTraits<PAWN>::indexMin; j<PtypeTraits<PAWN>::indexLimit; ++j) {
-      const Piece p = state.getPieceOf(j);
+      const Piece p = state.pieceOf(j);
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
-      move_generator::GenerateCapture::generate(P,state, p.position(), store);
+      move_generator::GenerateCapture::generate(P,state, p.square(), store);
     }
   }
   BOOST_FOREACH(Move move, all)
@@ -866,8 +866,8 @@ void osl::search::AlphaBeta3::
 quiesceRoot()
 {
   SearchInfo& node = tree[depth];
-  assert(! state.hasEffectBy(P, state.getKingSquare(alt(P))));
-  assert(node.in_check == state.hasEffectBy(alt(P), state.getKingSquare(P)));
+  assert(! state.hasEffectBy(P, state.kingSquare(alt(P))));
+  assert(node.in_check == state.hasEffectBy(alt(P), state.kingSquare(P)));
 
   node.search_value = evalValue();
   const int static_value = node.search_value;
@@ -875,7 +875,7 @@ quiesceRoot()
   if (node.in_check) {
     node.moves.clear();
     move_generator::GenerateEscape<P>::
-      generate(state,state.getKingPiece<P>(),node.moves);
+      generate(state,state.kingPiece<P>(),node.moves);
     best_value = threatmatePenalty(P)+depth*EvalTraits<P>::delta*2;
     
     BOOST_FOREACH(Move move, node.moves) {
@@ -904,11 +904,11 @@ quiesceRoot()
     if (EvalTraits<P>::betterThan(node.alpha, expected))
       break;
     for (int j=Ptype_Table.getIndexMin(ptype); j<Ptype_Table.getIndexLimit(ptype); ++j) {
-      const Piece p = state.getPieceOf(j);
+      const Piece p = state.pieceOf(j);
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
       node.moves.clear();
-      move_generator::GenerateCapture::generate(P,state, p.position(), node.moves);
+      move_generator::GenerateCapture::generate(P,state, p.square(), node.moves);
       BOOST_FOREACH(Move move, node.moves) {
 	if (See::see(state, move) < 0)
 	  continue;
@@ -956,15 +956,15 @@ quiesce()
 {
   add_node_count(depth);
 
-  assert(state.getTurn() == P);
+  assert(state.turn() == P);
   recorder.addQuiescenceCount();
   SearchInfo& node = tree[depth];
-  if (state.hasEffectBy(P, state.getKingSquare(alt(P)))) {
+  if (state.hasEffectBy(P, state.kingSquare(alt(P)))) {
     node.search_value = winByFoul(P);
     return;
   }
   node.eval.update(state, node.moved);
-  node.in_check = state.hasEffectBy(alt(P), state.getKingSquare(P));
+  node.in_check = state.hasEffectBy(alt(P), state.kingSquare(P));
 
   const int static_value = evalValue();
   int best_value = static_value;
@@ -972,7 +972,7 @@ quiesce()
   if (node.in_check) {
     node.moves.clear();
     move_generator::GenerateEscape<P>::
-      generate(state,state.getKingPiece<P>(),node.moves);
+      generate(state,state.kingPiece<P>(),node.moves);
 
     best_value = threatmatePenalty(P)+depth*EvalTraits<P>::delta*2;
     
@@ -1003,11 +1003,11 @@ quiesce()
     if (EvalTraits<P>::betterThan(node.alpha, expected))
       break;
     for (int j=Ptype_Table.getIndexMin(ptype); j<Ptype_Table.getIndexLimit(ptype); ++j) {
-      const Piece p = state.getPieceOf(j);
+      const Piece p = state.pieceOf(j);
       if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
 	continue;
       node.moves.clear();
-      move_generator::GenerateCapture::generate(P,state, p.position(), node.moves);
+      move_generator::GenerateCapture::generate(P,state, p.square(), node.moves);
 
       for (size_t k=0; k<std::min((size_t)1, node.moves.size()); ++k) {
 	const Move move = node.moves[k];

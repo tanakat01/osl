@@ -448,7 +448,7 @@ public:
     SearchState2Core core(state, checkmate);
     qsearch_t searcher(core, table);
     qs = &searcher;
-    const Player turn = state.getTurn();
+    const Player turn = state.turn();
     const int pawn_value
       = qsearch_t::eval_t::captureValue(newPtypeO(alt(turn),PAWN));
     if (verbose)

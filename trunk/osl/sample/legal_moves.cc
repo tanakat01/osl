@@ -82,12 +82,12 @@ int main(int argc, char **argv)
     {
       move_action::Store store(legal_moves);
       move_generator::GenerateAddEffectWithEffect::generate<true>
-	(state.getTurn(), state, state.getKingPiece(alt(state.getTurn())).position(), store);
+	(state.turn(), state, state.kingPiece(alt(state.turn())).square(), store);
     }
     else if (quiesce_check) 
     {
-      const checkmate::King8Info info(state.Iking8Info(state.getTurn()));
-      if (state.getTurn() == BLACK)
+      const checkmate::King8Info info(state.Iking8Info(state.turn()));
+      if (state.turn() == BLACK)
 	search::QuiescenceGenerator<BLACK>::check(state, state.pin(WHITE), legal_moves, info.libertyCount()==0);
       else
 	search::QuiescenceGenerator<WHITE>::check(state, state.pin(WHITE), legal_moves, info.libertyCount()==0);

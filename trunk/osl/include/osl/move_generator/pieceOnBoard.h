@@ -27,7 +27,7 @@ namespace osl
       {
 	assert(state.hasEffectByPiece(p, target));
 	Ptype ptype=p.ptype();
-	Square from=p.position();
+	Square from=p.square();
 	if(canPromote(ptype)){
 	  if(target.canPromote<P>()){
 	    action.unknownMove(from,target,p1,promote(ptype),true,P);
@@ -55,13 +55,13 @@ namespace osl
 	if(p.ptype()==KING){
 	  // 王手がかかっているときには自分の影になっている手も生成してしまう
 	  const Player altP=PlayerTraits<P>::opponent;
-//	  assert(!state.hasEffectBy<altP>(p.position()));
+//	  assert(!state.hasEffectBy<altP>(p.square()));
 	  // 自殺手
 	  if(state.hasEffectBy<altP>(target)) return;
 	}
 	if(state.pinOrOpen(P).test(p.number())){
 	  Direction d=state.pinnedDir<P>(p);
-	  Direction d1=Board_Table.getShort8Unsafe<P>(p.position(),target);
+	  Direction d1=Board_Table.getShort8Unsafe<P>(p.square(),target);
 	  if(primDir(d)!=primDirUnsafe(d1)) return;
 	}
 	generatePieceUnsafe<P>(state,p,target,p1,action);
@@ -76,7 +76,7 @@ namespace osl
 	assert(state.hasEffectByPiece(p, target));
 	assert(p.ptype()==T);
 //	Ptype ptype=p.ptype();
-	Square from=p.position();
+	Square from=p.square();
 	if(canPromote(T) & (target.canPromote<P>() || from.canPromote<P>())){
 	  action.unknownMove(from,target,p1,promote(T),true,P);
 	  if(((T==PAWN || T==LANCE) && 
@@ -93,12 +93,12 @@ namespace osl
       static void generatePiecePtype(const NumEffectState& state,Piece p, Square target, Piece p1,Action& action)
       {
 	if(T==KING){
-	  assert(!state.hasEffectBy(alt(P),p.position()));
+	  assert(!state.hasEffectBy(alt(P),p.square()));
 	  if(state.hasEffectBy(alt(P),target)) return;
 	}
 	else if(state.pin(P).test(p.number())){
 	  Direction d=state.pinnedDir<P>(p);
-	  Direction d1=Board_Table.getShort8Unsafe<P>(p.position(),target);
+	  Direction d1=Board_Table.getShort8Unsafe<P>(p.square(),target);
 	  if(primDir(d)!=primDirUnsafe(d1)) return;
 	}
 	generatePiecePtypeUnsafe<P,T>(state,p,target,p1,action);

@@ -31,16 +31,16 @@ namespace osl
     bool operator()(const MoveLogProb& l, const MoveLogProb& r) const
     {
 #ifdef RIGID_SORT_OF_MOVE
-      if (l.getLogProb() != r.getLogProb())
+      if (l.logProb() != r.logProb())
       {
 #endif
 	if (isLess)
-	  return l.getLogProb() < r.getLogProb();
+	  return l.logProb() < r.logProb();
 	else
-	  return l.getLogProb() > r.getLogProb();
+	  return l.logProb() > r.logProb();
 #ifdef RIGID_SORT_OF_MOVE
       }
-      return l.getMove() > r.getMove();
+      return l.move() > r.move();
 #endif
     }
   };
@@ -58,7 +58,7 @@ void osl::container::MoveLogProbVector::sortByProbabilityReverse()
 const osl::MoveLogProb* osl::container::MoveLogProbVector::find(Move m) const
 {
   for (const_iterator p=begin(); p!=end(); ++p)
-    if (p->getMove() == m)
+    if (p->move() == m)
       return &*p;
   return 0;
 }

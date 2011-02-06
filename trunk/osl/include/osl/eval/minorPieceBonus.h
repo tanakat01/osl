@@ -144,7 +144,7 @@ namespace osl
 	for (int i = PtypeTraits<PAWN>::indexMin;
 	     i < PtypeTraits<PAWN>::indexLimit; i++)
 	{
-	  const Piece pawn = state.getPieceOf(i);
+	  const Piece pawn = state.pieceOf(i);
 	  if (pawn.owner() == BLACK)
 	    pawns[BLACK]++;
 	  else
@@ -154,7 +154,7 @@ namespace osl
 	for (int i = PtypeTraits<GOLD>::indexMin;
 	     i < PtypeTraits<GOLD>::indexLimit; i++)
 	{
-	  const Piece gold = state.getPieceOf(i);
+	  const Piece gold = state.pieceOf(i);
 	  golds[gold.owner()]++;
 	}
       }
@@ -221,37 +221,37 @@ namespace osl
 	if (move.isDrop()){
 	  const Ptype ptype = move.ptype();
 	  if (ptype == PAWN) {
-	    new_eval.pawn_on_stand[state.getTurn()]--;
+	    new_eval.pawn_on_stand[state.turn()]--;
 	    assert(new_eval.pawn_on_stand[BLACK] >= 0);
 	    assert(new_eval.pawn_on_stand[WHITE] >= 0);
 	  }
 	  else if (ptype == LANCE) {
-	    new_eval.lance_on_stand[state.getTurn()]--;
+	    new_eval.lance_on_stand[state.turn()]--;
 	  }
 	  else if (ptype == KNIGHT) {
-	    new_eval.knight_on_stand[state.getTurn()]--;
+	    new_eval.knight_on_stand[state.turn()]--;
 	  }
 	  return new_eval.value(progress16, black, white);
 	}
 	Ptype ptype = move.capturePtype();
 	if (ptype != PTYPE_EMPTY) {
 	  if (unpromote(ptype) == PAWN) {
-	    new_eval.pawn_on_stand[state.getTurn()]++;
-	    new_eval.pawns[state.getTurn()]++;
-	    new_eval.pawns[alt(state.getTurn())]--;
+	    new_eval.pawn_on_stand[state.turn()]++;
+	    new_eval.pawns[state.turn()]++;
+	    new_eval.pawns[alt(state.turn())]--;
 	    assert(new_eval.pawns[BLACK] + new_eval.pawns[WHITE] == 18);
 	    assert(new_eval.pawn_on_stand[BLACK] >= 0);
 	    assert(new_eval.pawn_on_stand[WHITE] >= 0);
 	  }
 	  else if (unpromote(ptype) == LANCE) {
-	    new_eval.lance_on_stand[state.getTurn()]++;
+	    new_eval.lance_on_stand[state.turn()]++;
 	  }
 	  else if (unpromote(ptype) == KNIGHT) {
-	    new_eval.knight_on_stand[state.getTurn()]++;
+	    new_eval.knight_on_stand[state.turn()]++;
 	  }
 	  else if (unpromote(ptype) == GOLD) {
-	    new_eval.golds[state.getTurn()]++;
-	    new_eval.golds[alt(state.getTurn())]--;
+	    new_eval.golds[state.turn()]++;
+	    new_eval.golds[alt(state.turn())]--;
 	    assert(new_eval.golds[BLACK] + new_eval.golds[WHITE] == 4);
 	  }
 	}

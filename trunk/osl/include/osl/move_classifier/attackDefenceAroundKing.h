@@ -27,7 +27,7 @@ namespace osl
       {
 	const PtypeO ptypeO = move.ptypeO();
 	Square from = move.to();
-	Square king = state.template getKingSquare <P> ();
+	Square king = state.template kingSquare <P> ();
 	
 	return Neighboring25Direct::hasEffect(state, ptypeO, from, king);
       }

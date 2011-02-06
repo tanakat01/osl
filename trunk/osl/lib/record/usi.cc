@@ -57,7 +57,7 @@ show(const SimpleState& state)
   for (int y=1; y<=9; ++y) {
     int empty_count = 0;
     for (int x=9; x>=1; --x) {
-      const Piece p = state.getPieceOnBoard(Square(x,y));
+      const Piece p = state.pieceOnBoard(Square(x,y));
       if (p.isEmpty()) {
 	++empty_count;
 	continue;
@@ -72,7 +72,7 @@ show(const SimpleState& state)
       ret << empty_count;
     if (y < 9) ret << "/";
   }
-  ret << " " << "bw"[state.getTurn() == WHITE] << " ";
+  ret << " " << "bw"[state.turn() == WHITE] << " ";
   bool has_any = false;
   for (int z=0; z<2; ++z) {
     const Player player = indexToPlayer(z);

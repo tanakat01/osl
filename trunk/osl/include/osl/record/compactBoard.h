@@ -13,7 +13,7 @@ namespace osl
     public:
       OPiece(Piece p)
       {
-	const Square pos = p.position();
+	const Square pos = p.square();
 	const int bitPos = position2Bits(pos);
 	value = (static_cast<int>(p.owner()) << 20 |
 		 static_cast<int>(p.ptype()) << 16 | bitPos);
@@ -63,7 +63,7 @@ namespace osl
       explicit CompactBoard(const SimpleState& state);
       SimpleState getState() const;
       const osl::vector<OPiece>& getPieces() const {return pieces;};
-      Player getTurn() const {return turn;}
+      Player turn() const {return player_to_move;}
 
       std::string toBase64() const;
       static const CompactBoard fromBase64(const std::string& str);
@@ -73,7 +73,7 @@ namespace osl
       friend bool operator==(const CompactBoard&, const CompactBoard&);
     private:
       osl::vector<OPiece> pieces;
-      Player turn;
+      Player player_to_move;
     };
   }
 }

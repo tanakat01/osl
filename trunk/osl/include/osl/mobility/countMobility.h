@@ -21,7 +21,7 @@ namespace osl
       assert(pos.isOnBoard());
       assert(!o.zero());
       Piece p;
-      for(pos+=o;(p=state.getPieceAt(pos)).isEmpty();pos+=o){
+      for(pos+=o;(p=state.pieceAt(pos)).isEmpty();pos+=o){
 	if(All) countAll++;
 	if(Safe && !state.hasEffectBy<PlayerTraits<P>::opponent>(pos)) 
 	  countSafe++;

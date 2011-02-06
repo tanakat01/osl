@@ -42,7 +42,7 @@ namespace osl
       static void doUndoMoveOrPass(State& state, Move move, Func &f)
       {
 	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
-	assert(state.getTurn() == move.player());
+	assert(state.turn() == move.player());
 	if (move.isPass())
 	  ApplyPass::doUndoPass(state, f);
 	else
@@ -60,13 +60,13 @@ namespace osl
 	Square to=move.to();
 	if (from.isPieceStand())
 	{
-	  assert(state.getPieceAt(to) == Piece::EMPTY());
+	  assert(state.pieceAt(to) == Piece::EMPTY());
 	  ApplyDoUndoDropMove<P,State>::template doUndoDropMove<Func>(state,to,move.ptype(),f);
 	}
 	else
 	{
-	  assert(state.getPieceAt(from) != Piece::EMPTY());
-	  Piece captured=state.getPieceAt(to);
+	  assert(state.pieceAt(from) != Piece::EMPTY());
+	  Piece captured=state.pieceAt(to);
 	  if (captured != Piece::EMPTY())
 	  {
 	    ApplyDoUndoCaptureMove<P,State>::template doUndoCaptureMove<Func>
@@ -94,7 +94,7 @@ namespace osl
       template <class State, class Func>
       static void doUndoMove(State& state, Move move, Func &f)
       {
-	assert(state.getTurn() == move.player());
+	assert(state.turn() == move.player());
 	if (move.isPass())
 	{
 	  ApplyPass::doUndoPass(state, f);
@@ -113,7 +113,7 @@ namespace osl
       static void doMove(State& state, Move move)
       {
 	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
-	assert(state.getTurn() == move.player());
+	assert(state.turn() == move.player());
 	if (move.isPass()) {
 	  state.makeMovePass();
 	  return;
@@ -128,7 +128,7 @@ namespace osl
 	}
 	else
 	{
-	  const Piece captured = state.getPieceOnBoard(to);
+	  const Piece captured = state.pieceOnBoard(to);
 	  if (captured != Piece::EMPTY())
 	  {
 	    state.doCaptureMove(from,to,captured,move.promoteMask());

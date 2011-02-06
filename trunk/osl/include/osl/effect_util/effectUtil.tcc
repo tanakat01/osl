@@ -24,7 +24,7 @@ namespace osl
 
 	const Offset offset = DirectionPlayerTraits<Dir,P>::offset();
 	const Square target = from+offset;
-	const Piece piece = s.getPieceAt(target);
+	const Piece piece = s.pieceAt(target);
 	if (piece.isEdge())
 	  return;
 	if (InterestEmpty || (! piece.isEmpty()))
@@ -41,13 +41,13 @@ namespace osl
 	const Offset offset = DirectionPlayerTraits<Dir,P>::offset();
 
 	Square target = from+offset;
-	Piece piece = s.getPieceAt(target);
+	Piece piece = s.pieceAt(target);
 	while (piece.isEmpty())
 	{
 	  if (InterestEmpty)
 	    f(target);		
 	  target = target+offset;
-	  piece = s.getPieceAt(target);
+	  piece = s.pieceAt(target);
 	}
 	if (piece.isPiece())
 	{
@@ -109,7 +109,7 @@ struct osl::effect_util::EffectUtil::SafeCapture
   void doAction(Piece effect_piece, Square target)
   {
     if (move_classifier::KingOpenMove<P>::isMember
-	(state, effect_piece.ptype(), effect_piece.position(), target))
+	(state, effect_piece.ptype(), effect_piece.square(), target))
       return;
     safe_one = effect_piece;
   }

@@ -73,16 +73,16 @@ void EffectUtilTest::testCheapest()
   "P-00AL\n"
   "+\n";
   const NumEffectState state(CsaString(endGameState).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Square(8,3)),
+  CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(8,3)),
 		       state.findCheapThreat
 		       (BLACK, Square(9,3)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Square(9,6)),
+  CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(9,6)),
 		       state.findCheapThreat
 		       (WHITE, Square(8,8)));
   CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(),
 		       state.findCheapThreat
 		       (BLACK, Square(2,8)));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Square(3,2)),
+  CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(3,2)),
 		       state.findCheapThreat
 		       (WHITE, Square(2,2)));
 }
@@ -145,7 +145,7 @@ void EffectUtilTest::testSafeCaptureNotByKing()
     "P-00AL\n"
     "-\n";
   const NumEffectState state_true(CsaString(state_true_string).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(state_true.getPieceOnBoard(Square(8,1)), 
+  CPPUNIT_ASSERT_EQUAL(state_true.pieceOnBoard(Square(8,1)), 
 		       EffectUtil::safeCaptureNotByKing
 		       (WHITE, state_true, target));
 }

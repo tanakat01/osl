@@ -45,7 +45,7 @@ void osl::state::HistoryState::unmakeMove()
 
 void osl::state::HistoryState::makeMovePass()
 {
-  makeMove(Move::PASS(state().getTurn()));
+  makeMove(Move::PASS(state().turn()));
 }
 
 void osl::state::HistoryState::unmakeMovePass()

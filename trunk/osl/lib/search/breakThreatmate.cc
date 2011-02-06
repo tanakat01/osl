@@ -19,7 +19,7 @@ BreakThreatmate::generateBreakDrop(int limit,
 				   int default_prob,
 				   MoveLogProbVector& out)
 {
-  const Player Turn = state.getTurn();
+  const Player Turn = state.turn();
   default_prob = std::max(default_prob, 150);
   if (state.hasPieceOnStand<PAWN>(Turn))
   {
@@ -52,7 +52,7 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
 						 MoveVector& out)
 {
   const Player Turn = alt(threatmate_move.player());
-  const Piece my_king = state.getKingPiece(Turn);
+  const Piece my_king = state.kingPiece(Turn);
   const Square target = threatmate_move.to();
   out.clear();
   move_action::Store store(out);
@@ -62,17 +62,17 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
   {
     const Offset step = Board_Table.getShortOffsetNotKnight(Offset32(threatmate_move.from(), target));
     Square p=threatmate_move.from()+step;
-    Piece piece=state.getPieceAt(p);
-    for (; piece.isEmpty(); p+=step, piece=state.getPieceAt(p))
+    Piece piece=state.pieceAt(p);
+    for (; piece.isEmpty(); p+=step, piece=state.pieceAt(p))
       ;
     if (piece.isPiece() && piece.owner() == alt(Turn)
 	&& state.hasEffectByPiece(piece, threatmate_move.from())) {
       if (Turn == BLACK)
 	move_generator::Escape<move_action::Store>::generateBlocking<BLACK,true>
-	  (state, my_king, threatmate_move.from(), piece.position(), store);
+	  (state, my_king, threatmate_move.from(), piece.square(), store);
       else
 	move_generator::Escape<move_action::Store>::generateBlocking<WHITE,true>
-	  (state, my_king, threatmate_move.from(), piece.position(), store);
+	  (state, my_king, threatmate_move.from(), piece.square(), store);
     }
   }
   // block long
@@ -84,10 +84,10 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
       const int num = (attack.takeOneBit()+((PtypeFuns<LANCE>::indexNum)<<5));
       if (Turn == BLACK)
 	move_generator::Escape<move_action::Store>::generateBlocking<BLACK,true>
-	  (state, my_king, target, state.getPieceOf(num).position(), store);
+	  (state, my_king, target, state.pieceOf(num).square(), store);
       else
 	move_generator::Escape<move_action::Store>::generateBlocking<WHITE,true>
-	  (state, my_king, target, state.getPieceOf(num).position(), store);
+	  (state, my_king, target, state.pieceOf(num).square(), store);
     }
   }
 }
@@ -96,8 +96,8 @@ void osl::search::BreakThreatmate::
 generateAddEffect(int limit, const NumEffectState& state, Square target,
 		  const MoveVector& all_moves, MoveLogProbVector& out)
 {
-  const Player Turn = state.getTurn();
-  const int max_prob = state.king8Info(state.getTurn()).liberty() ? limit : 100;
+  const Player Turn = state.turn();
+  const int max_prob = state.king8Info(state.turn()).liberty() ? limit : 100;
   BOOST_FOREACH(Move move, all_moves)
   {
     const Ptype ptype = move.ptype();
@@ -106,7 +106,7 @@ generateAddEffect(int limit, const NumEffectState& state, Square target,
     if (! move.isDrop())
     {
       if (isMajor(ptype)
-	  && state.hasEffectByPiece(state.getPieceOnBoard(move.from()), target))
+	  && state.hasEffectByPiece(state.pieceOnBoard(move.from()), target))
 	continue;			// already have effect
     }
     const Square to = move.to();
@@ -142,7 +142,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 	 MoveLogProbVector& out)
 {
   assert(threatmate_move.isNormal());
-  const Player Turn = state.getTurn();
+  const Player Turn = state.turn();
   
   MoveVector all_moves;
   assert(threatmate_move.isNormal());
@@ -167,7 +167,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
       for (Square to = from + offset; to != target; to += offset) 
       {
 	assert(to.isOnBoard());
-	assert(state.getPieceOnBoard(to) == Piece::EMPTY());
+	assert(state.pieceOnBoard(to) == Piece::EMPTY());
 	const int drop_prob = (state.hasEffectBy(Turn, to) ? 100 : 400);
 	generateBreakDrop(limit, state, to, drop_prob, out);
 
@@ -184,15 +184,15 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
       }
     }
   }
-  const Piece my_king = state.getKingPiece(Turn);
-  if (my_king.position()
-      != target+Board_Table.getShortOffset(Offset32(my_king.position(),target)))
+  const Piece my_king = state.kingPiece(Turn);
+  if (my_king.square()
+      != target+Board_Table.getShortOffset(Offset32(my_king.square(),target)))
   {
     const checkmate::King8Info king8info = state.king8Info(Turn);
     unsigned int drop_candidate = king8info.dropCandidate();
     if (drop_candidate) {
       const int d = misc::BitOp::bsf(drop_candidate);
-      const Square to = my_king.position()
+      const Square to = my_king.square()
 	+ Board_Table.getOffset(Turn, static_cast<Direction>(d));
       if (to != target) {
 	all_moves.clear();
@@ -219,7 +219,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   }
   
   // open king road
-  const Square center = my_king.position();
+  const Square center = my_king.square();
   generateOpenRoad(limit, state, center + DirectionTraits<U>::blackOffset(), out);
   generateOpenRoad(limit, state, center + DirectionTraits<UL>::blackOffset(), out);
   generateOpenRoad(limit, state, center + DirectionTraits<UR>::blackOffset(), out);
@@ -277,10 +277,10 @@ void osl::search::BreakThreatmate::
 generateOpenRoad(int limit, const NumEffectState& state, 
 		 Square from, MoveLogProbVector& out)
 {
-  const Piece target = state.getPieceAt(from);
+  const Piece target = state.pieceAt(from);
   if (! target.isPiece())
     return;
-  const Player Turn = state.getTurn();
+  const Player Turn = state.turn();
   if (target.owner() != Turn)
     return;
 

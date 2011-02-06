@@ -36,7 +36,7 @@ namespace osl
 	  try
 	  {
 	    const Move move = ((s == "%PASS" || /* gekisashi */ s == "<PASS>")
-			       ? Move::PASS(state.getTurn())
+			       ? Move::PASS(state.turn())
 			       : csa::strToMove(s, state));
 	    if (move.isPass() || (move.isNormal() && state.isValidMove(move,false)))
 	    {
@@ -153,12 +153,12 @@ namespace osl
 	  return;
 	case '%':
 	  if (s.find("%TORYO") == 0 || s.find("%ILLEGAL_MOVE") == 0)
-	    rec->setResult((state->getTurn() == BLACK) 
+	    rec->setResult((state->turn() == BLACK) 
 			   ? Record::WHITE_WIN : Record::BLACK_WIN);
 	  else if (s.find("%SENNICHITE") == 0)
 	    rec->setResult(Record::SENNNICHITE);
 	  else if (s.find("%KACHI") == 0)
-	    rec->setResult((state->getTurn() == BLACK) 
+	    rec->setResult((state->turn() == BLACK) 
 			   ? Record::BLACK_WIN : Record::WHITE_WIN);
 	  else if (s.find("%JISHOGI") == 0 || s.find("%HIKIWAKE") == 0)
 	    rec->setResult(Record::JISHOGI);

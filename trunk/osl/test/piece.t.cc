@@ -64,7 +64,7 @@ void PieceTest::testBsf(){
 }
 void PieceTest::testAddSquare(){
   Piece p1=Piece(BLACK,PPAWN,0,Square(7,5));
-  CPPUNIT_ASSERT(p1.position()==Square(7,5));
+  CPPUNIT_ASSERT(p1.square()==Square(7,5));
   p1+=Offset(1,2);
   CPPUNIT_ASSERT(p1==Piece(BLACK,PPAWN,0,Square(8,7)));
   p1.setSquare(Square(6,4));
@@ -87,7 +87,7 @@ void PieceTest::testIsPiece()
   SimpleState state(HIRATE);
   for (int x=0; x<=10; ++x) {
     for (int y=0; y<=10; ++y) {
-      const Piece p = state.getPieceAt(Square(x,y));
+      const Piece p = state.pieceAt(Square(x,y));
       const bool is_piece = p.isPiece();
       const bool is_piece_naive = (! p.isEdge()) && (! p.isEmpty());
       CPPUNIT_ASSERT_EQUAL(is_piece_naive, is_piece);
@@ -170,7 +170,7 @@ void PieceTest::testIsOnBoardBy(){
   SimpleState state(HIRATE);
   for (int x=0; x<=10; ++x) {
     for (int y=0; y<=10; ++y) {
-      const Piece p = state.getPieceAt(Square(x,y));
+      const Piece p = state.pieceAt(Square(x,y));
       const bool is_onboard_by_owner[2] = {
 	p.isPiece() && p.owner() == BLACK,
 	p.isPiece() && p.owner() == WHITE,

@@ -18,7 +18,7 @@ namespace osl
       void
       generatePtype(const NumEffectState& state, Action& action){
 	for(int num=PtypeTraits<T>::indexMin;num<PtypeTraits<T>::indexLimit;++num){
-	  Piece p=state.getPieceOf(num);
+	  Piece p=state.pieceOf(num);
 	  if(p.isOnBoardByOwner<P>()){
 	    int dummy=0;
 	    if(PtypeTraits<T>::canPromote && p.isPromoted()){
@@ -50,7 +50,7 @@ namespace osl
       generatePtype<Action,P,ROOK>(state,action);
       int dummy=0;
       PieceOnBoard<Action>::template generatePtype<P,KING,false>
-	(state,state.getKingPiece<P>(),action,dummy);
+	(state,state.kingPiece<P>(),action,dummy);
     }
     /**
      * すべての手を生成する

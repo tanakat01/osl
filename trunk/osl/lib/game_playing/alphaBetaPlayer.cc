@@ -30,7 +30,7 @@ const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed
-    = setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().getTurn()));
+    = setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().turn()));
   const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
@@ -49,7 +49,7 @@ bool osl::game_playing::
 AlphaBeta2ProgressEvalPlayer::isReasonableMove(const GameState& gs,
 				   Move move, int pawn_sacrifice)
 {
-  setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().getTurn()));
+  setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().turn()));
   AlphaBeta2ProgressEval searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
 				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
@@ -77,7 +77,7 @@ AlphaBeta2OpenMidEndingEvalPlayer::clone() const
 const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta2OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
-  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().getTurn()));
+  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().turn()));
   const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
@@ -106,7 +106,7 @@ bool osl::game_playing::
 AlphaBeta2OpenMidEndingEvalPlayer::isReasonableMove(const GameState& gs,
 				   Move move, int pawn_sacrifice)
 {
-  setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().getTurn()));
+  setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().turn()));
   AlphaBeta2OpenMidEndingEval searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
 				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
@@ -134,7 +134,7 @@ AlphaBeta3OpenMidEndingEvalPlayer::clone() const
 const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta3OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
-  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
+  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().turn()));
   const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
@@ -153,7 +153,7 @@ bool osl::game_playing::
 AlphaBeta3OpenMidEndingEvalPlayer::isReasonableMove(const GameState& gs,
 				   Move move, int pawn_sacrifice)
 {
-  setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
+  setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().turn()));
   AlphaBeta3 searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
 				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);

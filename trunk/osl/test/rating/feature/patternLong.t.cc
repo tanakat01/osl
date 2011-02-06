@@ -37,7 +37,7 @@ void PatternLongTest::testNextPieceOrEnd()
   const Piece piece 
     = PatternLong::nextPieceOrEnd(state, Square(6,6), 
 				  Board_Table.getShortOffset(Offset32(Square(6,6), Square(2,2)))).first;
-  CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Square(8,8)), piece);
+  CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(8,8)), piece);
 }
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -56,7 +56,7 @@ void MiniBoardChar50Test::testFile()
     {
       ApplyMoveOfTurn::doMove(state, moves[i]);
       MiniBoardChar50 mb(state);
-      CPPUNIT_ASSERT_EQUAL(state, mb.toSimpleState(state.getTurn()));
+      CPPUNIT_ASSERT_EQUAL(state, mb.toSimpleState(state.turn()));
     }
   }
 }

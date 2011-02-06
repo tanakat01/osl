@@ -38,9 +38,9 @@ bool MoveLogProbVectorTest::isSorted(const MoveLogProbVector& moves) const
   int limit = 8000;
   for (MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    if (limit < p->getLogProb())
+    if (limit < p->logProb())
       return false;
-    limit = p->getLogProb();
+    limit = p->logProb();
   }
   return true;
 }

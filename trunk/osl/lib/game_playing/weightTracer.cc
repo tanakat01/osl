@@ -54,7 +54,7 @@ WeightTracer::update(Move move)
 
   state_stack.push(state_index);
   assert(move.player() == turn);
-  changeTurn(turn);
+  turn = alt(turn);
 
   if (! isOutOfBook())
   {
@@ -81,7 +81,7 @@ WeightTracer::popMove()
 {
   state_index = state_stack.top();
   state_stack.pop();
-  changeTurn(turn);
+  turn = alt(turn);
   if (verbose)
     std::cerr << "WeightTracer " << this << " pop: " << turn << std::endl;
 }

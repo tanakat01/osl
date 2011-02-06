@@ -70,7 +70,7 @@ void DoUndoMoveLockTest::testFiles()
     const vector<Move> moves=record.getMoves();
     for (size_t j=0; j<moves.size(); ++j) {
       testMove(state, moves[j]);
-      testMove(state, Move::PASS(state.getTurn()));
+      testMove(state, Move::PASS(state.turn()));
       ApplyMoveOfTurn::doMove(state, moves[j]);
     }
   }

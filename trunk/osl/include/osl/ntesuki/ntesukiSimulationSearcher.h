@@ -58,7 +58,7 @@ namespace osl
 	assert(candidate.isValid());
 	if (! candidate.isDrop())
 	{
-	  const Piece p=state.getPieceOnBoard(candidate.to());
+	  const Piece p=state.pieceOnBoard(candidate.to());
 	  candidate=setCapture(candidate,p);
 	}
 	return candidate;

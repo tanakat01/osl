@@ -41,8 +41,8 @@ int osl::eval::ml::King8Effect::eval(
   const osl::state::NumEffectState &state)
 {
   int result = 0;
-  const Piece black_king = state.getKingPiece<BLACK>();
-  const Piece white_king = state.getKingPiece<WHITE>();
+  const Piece black_king = state.kingPiece<BLACK>();
+  const Piece white_king = state.kingPiece<WHITE>();
   for (int i = SHORT8_DIRECTION_MIN; i <= SHORT8_DIRECTION_MAX; ++i)
   {
     const Direction dir = static_cast<Direction>(i);
@@ -91,7 +91,7 @@ King8Effect::indexY(Piece king,
 		    EffectState state)
 {
   const int y = ((king.owner() == BLACK) ?
-		 king.position().y() : 10 - king.position().y());
+		 king.square().y() : 10 - king.square().y());
   return (dir * 4 + state) * 9 + y - 1;
 }
 
@@ -106,9 +106,9 @@ King8Effect::effectState(const NumEffectState &state,
 {
   const Square target =
     Board_Table.nextSquare(defenseP,
-			     state.getKingSquare(defenseP),
+			     state.kingSquare(defenseP),
 			     dir);
-  if (!state.getPieceAt(target).isEmpty())
+  if (!state.pieceAt(target).isEmpty())
   {
     empty = defense = NOT_EMPTY;
     return;
@@ -157,9 +157,9 @@ struct osl::eval::ml::King8EffectBase::
   {
     const Square target =
       Board_Table.nextSquare(defense,
-			       state.getKingSquare(defense),
+			       state.kingSquare(defense),
 			       dir);
-    if (!state.getPieceAt(target).isEmpty())
+    if (!state.pieceAt(target).isEmpty())
       return NOT_EMPTY;
 	
     const int attack_count = state.countEffect(alt(defense), target);
@@ -184,9 +184,9 @@ struct osl::eval::ml::King8EffectBase::
   {
     const Square target =
       Board_Table.nextSquare(defense,
-			       state.getKingSquare(defense),
+			       state.kingSquare(defense),
 			       dir);
-    if (!state.getPieceAt(target).isOnBoardByOwner(defense))
+    if (!state.pieceAt(target).isOnBoardByOwner(defense))
       return NOT_EMPTY;
 
     const int attack_count = state.countEffect(alt(defense), target);
@@ -247,7 +247,7 @@ King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_stat
   for (int z=0; z<2; ++z) 
   {
     const Player pl = indexToPlayer(z);
-    const Square king = new_state.getKingSquare(pl);
+    const Square king = new_state.kingSquare(pl);
     bool update = mask.anyInRange(Board_Mask_Table3x3.mask(king));
     if (! update) 
       continue;
@@ -281,7 +281,7 @@ King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_stat
   for (int z=0; z<2; ++z) 
   {
     const Player pl = indexToPlayer(z);
-    const Square king = new_state.getKingSquare(pl);
+    const Square king = new_state.kingSquare(pl);
     bool update = mask.anyInRange(Board_Mask_Table3x3.mask(king));
     if (! update) 
       continue;
@@ -443,9 +443,9 @@ osl::eval::ml::King8EffectAll::effectState(
   defense_effect = NOT_EMPTY;
   const Square target =
     Board_Table.nextSquare(defense,
-			     state.getKingSquare(defense),
+			     state.kingSquare(defense),
 			     dir);
-  const Piece piece = state.getPieceAt(target);
+  const Piece piece = state.pieceAt(target);
   if (!target.isOnBoard() ||
       piece.isOnBoardByOwner(alt(defense)))
     return;
@@ -642,7 +642,7 @@ KingXBothBlocked::eval(const NumEffectState &state)
 			  DirectionTraits<R>::mask |
 			  DirectionTraits<DR>::mask)) == 0)
   {
-    const Square black_king = state.getKingSquare<BLACK>();
+    const Square black_king = state.kingSquare<BLACK>();
     adjust<1>(index(black_king),
 	      indexY<BLACK>(black_king),
 	      result[BLACK]);
@@ -656,7 +656,7 @@ KingXBothBlocked::eval(const NumEffectState &state)
 			  DirectionTraits<R>::mask |
 			  DirectionTraits<DR>::mask)) == 0)
   {
-    const Square white_king = state.getKingSquare<WHITE>();
+    const Square white_king = state.kingSquare<WHITE>();
     adjust<-1>(index(white_king),
 	       indexY<WHITE>(white_king),
 	       result[WHITE]);
@@ -704,12 +704,12 @@ bool osl::eval::ml::KingXBlockedBase::isBlocked(
 			    | DirectionTraits<L>::mask 
 			    | DirectionTraits<DL>::mask)) == 0;
 #else
-  const Square pos = state.getKingSquare<P>();
+  const Square pos = state.kingSquare<P>();
   const int target_x = pos.x() + diff;
   for (int y = pos.y() - 1; y <= pos.y() + 1; ++y)
   {
     Square target(target_x, y);
-    Piece p(state.getPieceAt(target));
+    Piece p(state.pieceAt(target));
     if ((!p.isEdge()) && ! p.isOnBoardByOwner<P>() &&
 	!state.hasEffectBy<PlayerTraits<P>::opponent>(target))
     {
@@ -724,8 +724,8 @@ const MultiIntPair osl::eval::ml::
 KingXBlockedBase::eval(const osl::state::NumEffectState &state, const table_t& table)
 {
   MultiIntPair val;
-  const Square black_king = state.getKingSquare<BLACK>();
-  const Square white_king = state.getKingSquare<WHITE>();
+  const Square black_king = state.kingSquare<BLACK>();
+  const Square white_king = state.kingSquare<WHITE>();
   const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
   if (isBlocked<BLACK>(state, 1))
     val[b] += table[index<BLACK>(black_king, 1)];
@@ -744,8 +744,8 @@ KingXBlockedYBase::eval(const osl::state::NumEffectState &state,
 			const table_t& table)
 {
   MultiIntPair val;
-  const Square black_king = state.getKingSquare<BLACK>();
-  const Square white_king = state.getKingSquare<WHITE>();
+  const Square black_king = state.kingSquare<BLACK>();
+  const Square white_king = state.kingSquare<WHITE>();
   const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
   const bool black_r_blocked = KingXBlockedBase::isBlocked<BLACK>(state, 1);
   const bool black_l_blocked = KingXBlockedBase::isBlocked<BLACK>(state, -1);
@@ -773,8 +773,8 @@ KingXBlockedBase::evalWithUpdate(const NumEffectState &new_state, Move last_move
 {
   CArray<int,2> val_o = last_value_o;
   CArray<int,2> val_e = last_value_e;
-  const Square black_king = new_state.getKingSquare<BLACK>();
-  const Square white_king = new_state.getKingSquare<WHITE>();
+  const Square black_king = new_state.kingSquare<BLACK>();
+  const Square white_king = new_state.kingSquare<WHITE>();
   BoardMask mask = new_state.changedEffects();
   mask.set(last_move.from()); mask.set(last_move.to());
   if (mask.anyInRange(Board_Mask_Table3x3.mask(black_king))) 
@@ -825,8 +825,8 @@ KingXBlockedYBase::evalWithUpdateBang(const NumEffectState &new_state,
 				      Move last_move,
 				      MultiIntPair& values)
 {
-  const Square black_king = new_state.getKingSquare<BLACK>();
-  const Square white_king = new_state.getKingSquare<WHITE>();
+  const Square black_king = new_state.kingSquare<BLACK>();
+  const Square white_king = new_state.kingSquare<WHITE>();
   BoardMask mask = new_state.changedEffects();
   mask.set(last_move.from()); mask.set(last_move.to());
   if (mask.anyInRange(Board_Mask_Table3x3.mask(black_king))) 
@@ -971,7 +971,7 @@ KingXBlocked3::eval(const NumEffectState &state)
 			  DirectionTraits<DL>::mask)) == 0) 
   {
     adjust<1>(
-      indexY<BLACK>(state.getKingSquare<BLACK>(),
+      indexY<BLACK>(state.kingSquare<BLACK>(),
 		    true,
 		    (black.liberty() & DirectionTraits<U>::mask) == 0,
 		    (black.liberty() & DirectionTraits<UR>::mask) == 0,
@@ -983,7 +983,7 @@ KingXBlocked3::eval(const NumEffectState &state)
 			  DirectionTraits<DR>::mask)) == 0)
   {
     adjust<1>(
-      indexY<BLACK>(state.getKingSquare<BLACK>(),
+      indexY<BLACK>(state.kingSquare<BLACK>(),
 		    false,
 		    (black.liberty() & DirectionTraits<U>::mask) == 0,
 		    (black.liberty() & DirectionTraits<UL>::mask) == 0,
@@ -996,7 +996,7 @@ KingXBlocked3::eval(const NumEffectState &state)
 			  DirectionTraits<DL>::mask)) == 0)
   {
     adjust<-1>(
-      indexY<WHITE>(state.getKingSquare<WHITE>(),
+      indexY<WHITE>(state.kingSquare<WHITE>(),
 		    true,
 		    (white.liberty() & DirectionTraits<U>::mask) == 0,
 		    (white.liberty() & DirectionTraits<UR>::mask) == 0,
@@ -1008,7 +1008,7 @@ KingXBlocked3::eval(const NumEffectState &state)
 			  DirectionTraits<DR>::mask)) == 0)
   {
     adjust<-1>(
-      indexY<WHITE>(state.getKingSquare<WHITE>(),
+      indexY<WHITE>(state.kingSquare<WHITE>(),
 		    false,
 		    (white.liberty() & DirectionTraits<U>::mask) == 0,
 		    (white.liberty() & DirectionTraits<UL>::mask) == 0,
@@ -1043,26 +1043,26 @@ template <osl::Player Defense>
 MultiInt osl::eval::ml::AnagumaEmpty::evalOne(const NumEffectState &state)
 {
   MultiInt result;
-  const Square king = state.getKingSquare<Defense>();
+  const Square king = state.kingSquare<Defense>();
   if ((king.x() == 1 || king.x() == 9) &&
       ((Defense == BLACK && king.y() == 9) ||
        (Defense == WHITE && king.y() == 1))){
     const int x = (king.x() == 1 ? 2 : 8);
     const int y = (Defense == BLACK ? 8 : 2);
     if(Defense==BLACK){
-      if (state.getPieceAt(Square(king.x(), y)).isEmpty())
+      if (state.pieceAt(Square(king.x(), y)).isEmpty())
 	result +=table[index(king, Square(king.x(), y))];
-      if (state.getPieceAt(Square(x, y)).isEmpty())
+      if (state.pieceAt(Square(x, y)).isEmpty())
 	result +=table[index(king, Square(x, y))];
-      if (state.getPieceAt(Square(x, king.y())).isEmpty())
+      if (state.pieceAt(Square(x, king.y())).isEmpty())
 	result +=table[index(king, Square(x, king.y()))];
     }
     else{
-      if (state.getPieceAt(Square(king.x(), y)).isEmpty())
+      if (state.pieceAt(Square(king.x(), y)).isEmpty())
 	result -=table[index(king, Square(king.x(), y))];
-      if (state.getPieceAt(Square(x, y)).isEmpty())
+      if (state.pieceAt(Square(x, y)).isEmpty())
 	result -=table[index(king, Square(x, y))];
-      if (state.getPieceAt(Square(x, king.y())).isEmpty())
+      if (state.pieceAt(Square(x, king.y())).isEmpty())
 	result -=table[index(king, Square(x, king.y()))];
     }
   }

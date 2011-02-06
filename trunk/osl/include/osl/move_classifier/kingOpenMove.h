@@ -33,11 +33,11 @@ namespace osl
       static bool isMember(const NumEffectState& state, 
 			   Ptype /*ptype*/,Square from,Square to)
       {
-	int num=state.getPieceAt(from).number();
+	int num=state.pieceAt(from).number();
 	assert(Piece::isPieceNum(num));
 	if(!state.pinOrOpen(P).test(num)) return false;
 	// from to kingが一直線に並べば false
-	Square king=state.getKingSquare<P>();
+	Square king=state.kingSquare<P>();
 	return Board_Table.getShort8Unsafe<P>(king,to)
 	  != Board_Table.getShort8<P>(king,from);
       }

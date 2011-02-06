@@ -160,7 +160,7 @@ static void testMoveFile(const std::string& fileName){
     MoveVector curMoves;
     {
       Store action(curMoves);
-      AllMoves<Store>::generate(state.getTurn(),state,action);
+      AllMoves<Store>::generate(state.turn(),state,action);
     }
     // 動いた結果王が取られる手は生成しない
     for(size_t j=0;j<curMoves.size();j++){

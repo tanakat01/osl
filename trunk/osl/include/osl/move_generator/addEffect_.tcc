@@ -36,14 +36,14 @@ namespace osl
 	  Square to=target-Board_Table.template getOffset<P>(dir);
 	  if (!isPromote || 
 	      (from.canPromote<P>()||to.canPromote<P>()))
-	    action.unknownMove(from,to,state.getPieceAt(to),(isPromote ? PtypeFuns<T>::promotePtype : T) ,isPromote,P);
+	    action.unknownMove(from,to,state.pieceAt(to),(isPromote ? PtypeFuns<T>::promotePtype : T) ,isPromote,P);
 	}
       }
 
       template <Player P,Ptype T,class Action>
       void generateLongMoveDirectNoPromote(const NumEffectState& state,Square from,Square target, NearMask nearMask,Action& action)
       {
-	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
+	assert(state.pieceAt(from).template isOnBoardByOwner<P>());
 	NearMask target_mask=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
 	while (target_mask.any())
 	{
@@ -53,15 +53,15 @@ namespace osl
 	  /** 
 	   * 間がすべて空白
 	   */
-	  if (state.hasEffectByPiece(state.getPieceAt(from),to))
-	    action.unknownMove(from,to,state.getPieceAt(to),T,false,P);
+	  if (state.hasEffectByPiece(state.pieceAt(from),to))
+	    action.unknownMove(from,to,state.pieceAt(to),T,false,P);
 	}
       }
 
       template <Player P,Ptype T,class Action>
       void generateLongMoveDirectCanPromote(const NumEffectState& state,Square from,Square target, NearMask nearMask,Action& action)
       {
-	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
+	assert(state.pieceAt(from).template isOnBoardByOwner<P>());
 	NearMask target_mask=Add_Effect_Table.getNearMaskWithPromote<P>(T,from,target) &nearMask;
 	NearMask target_mask_no_promote=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
 	while (target_mask.any())
@@ -72,12 +72,12 @@ namespace osl
 	  /** 
 	   * 間がすべて空白
 	   */
-	  if (state.hasEffectByPiece(state.getPieceAt(from),to))
+	  if (state.hasEffectByPiece(state.pieceAt(from),to))
 	  {
 	    if (to.canPromote<P>()||from.canPromote<P>())
-	      action.unknownMove(from,to,state.getPieceAt(to),PtypeFuns<T>::promotePtype,true,P);
+	      action.unknownMove(from,to,state.pieceAt(to),PtypeFuns<T>::promotePtype,true,P);
 	    if ((target_mask_no_promote.isSet(n))!=0)
-	      action.unknownMove(from,to,state.getPieceAt(to),T,false,P);
+	      action.unknownMove(from,to,state.pieceAt(to),T,false,P);
 	  }
 	}
       }
@@ -95,7 +95,7 @@ namespace osl
 	assert(!o.zero());
 	Piece p;
 	Square pos;
-	for(pos=from+o;pos!=to && (p=state.getPieceAt(pos)).isEmpty();pos+=o)
+	for(pos=from+o;pos!=to && (p=state.pieceAt(pos)).isEmpty();pos+=o)
 	  ;
 	if(pos==to) return true;
 	assert(!p.isEdge());
@@ -105,7 +105,7 @@ namespace osl
       template <Player P,Ptype T,class Action,bool canPromote,bool isAttackToKing>
       void generateLongMove(const NumEffectState& state,Square from,Square target, NearMask nearMask,Action& action,int piece_num)
       {
-	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
+	assert(state.pieceAt(from).template isOnBoardByOwner<P>());
 	// static assert?
 	assert(T==LANCE || T==BISHOP || T==PBISHOP || T==ROOK || T==PROOK);
 	/** longのofsetがある */
@@ -132,32 +132,32 @@ namespace osl
 	  Square pos1;
 	  if(isAttackToKing){
 	    pos1=state.kingMobilityAbs(alt(P),shortD);
-	    if(state.getMobility(shortD,piece_num)!=pos1) return;
-	    p=state.getPieceAt(pos1);
+	    if(state.mobilityOf(shortD,piece_num)!=pos1) return;
+	    p=state.pieceAt(pos1);
 	  }
 	  else{
 	    Offset o1=effect_content.offset().template blackOffset<P>();
 	    assert(!o1.zero());
 	    pos1=target-o1;
-	    for(;(p=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
+	    for(;(p=state.pieceAt(pos1)).isEmpty();pos1-=o1) ;
 	    if (pos1==from) return;
 	    assert(!p.isEdge());
 	    if(state.hasEffectByPiece(p,target)){
 	      Piece p1;
 	      Square pos3=pos1;
-	      for(pos1-=o1;(p1=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
+	      for(pos1-=o1;(p1=state.pieceAt(pos1)).isEmpty();pos1-=o1) ;
 	      if(pos1==from){
 		if(p.isOnBoardByOwner<P>()) return;
 		pos1=pos3;
 	      }
 	      else{
 		p=p1;
-		if (! state.hasEffectByPiece(state.getPieceAt(from), pos1))
+		if (! state.hasEffectByPiece(state.pieceAt(from), pos1))
 		  return;
 	      }
 	    }
 	    else{
-	      if (! state.hasEffectByPiece(state.getPieceAt(from), pos1))
+	      if (! state.hasEffectByPiece(state.pieceAt(from), pos1))
 		return;
 	    }
 	  }
@@ -209,10 +209,10 @@ namespace osl
 		/** 中間地点が範囲外のこともある */
 		if (! mid.isOnBoard()) 
 		  continue;
-		Piece p=state.getPieceAt(mid);
+		Piece p=state.pieceAt(mid);
 		int count=0;
 		if (p.canMoveOn<P>() 
-		    && state.hasEffectByPiece(state.getPieceAt(from),mid)
+		    && state.hasEffectByPiece(state.pieceAt(from),mid)
 		    && isEmptyOrAdditional<isAttackToKing>(state,mid,target,count))
 		{
 		  if (canPromote &&
@@ -237,7 +237,7 @@ namespace osl
 		if (isEmptyOrAdditional<isAttackToKing>(state,mid,target,count))
 		{
 		  for(int i=0;i<2;i++){
-		    Piece p=state.getPieceAt(mid);
+		    Piece p=state.pieceAt(mid);
 		    if(p.canMoveOn<P>()){
 		      if (canPromote &&
 			  (from.canPromote<P>()||mid.canPromote<P>()))
@@ -269,7 +269,7 @@ namespace osl
 		{
 		  for(int i=0;i<3;i++)
 		  {
-		    Piece p=state.getPieceAt(mid);
+		    Piece p=state.pieceAt(mid);
 		    if(p.canMoveOn<P>()){
 		      if (canPromote &&
 			  (from.canPromote<P>()||mid.canPromote<P>()))
@@ -306,10 +306,10 @@ namespace osl
 	  {
 	    Piece p;
 	    Square pos1;
-	    for(pos1=to;(p=state.getPieceAt(pos1)).isEmpty();pos1-=offset)
+	    for(pos1=to;(p=state.pieceAt(pos1)).isEmpty();pos1-=offset)
 	      action.dropMove(pos1,T,P);
 	    if(isAttackToKing || p.isEdge() || !state.hasEffectByPiece(p,target)) continue;
-	    for(pos1-=offset;state.getPieceAt(pos1).isEmpty();pos1-=offset)
+	    for(pos1-=offset;state.pieceAt(pos1).isEmpty();pos1-=offset)
 	      action.dropMove(pos1,T,P);
 	    
 	  }
@@ -338,7 +338,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
         {
-	  Square from=p.position();
+	  Square from=p.square();
 	  generateMove<P,T,Action,false>(state,from,target,nearMask,action);
 	}
       };
@@ -362,7 +362,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
         {
-	  Square from=p.position();
+	  Square from=p.square();
 	  if (p.isPromotedNotKingGold())
 	  {
 	    generateMove<P,PtypeFuns<T>::promotePtype,Action,false>(state,from,target,nearMask,action);
@@ -394,7 +394,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
 	{
-	  Square from=p.position();
+	  Square from=p.square();
 	  int num=p.number();
 	  if (p.isPromotedNotKingGold())
 	  {

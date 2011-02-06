@@ -55,13 +55,13 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; ++i)
   {
-    if (state.getPieceOf(i).owner() == osl::BLACK)
+    if (state.pieceOf(i).owner() == osl::BLACK)
       ++major_pieces;
   }
   for (int i = PtypeTraits<BISHOP>::indexMin;
        i < PtypeTraits<BISHOP>::indexLimit; ++i)
   {
-    if (state.getPieceOf(i).owner() == osl::BLACK)
+    if (state.pieceOf(i).owner() == osl::BLACK)
       ++major_pieces;
   }
   can_check_pieces.fill(0);
@@ -137,7 +137,7 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonusRook(const NumEffectState& s
   int val=0;
   for(int i=PtypeTraits<ROOK>::indexMin;
       i<PtypeTraits<ROOK>::indexLimit;++i){
-    Piece p=state.getPieceOf(i);
+    Piece p=state.pieceOf(i);
     if(p.isOnBoardByOwner<BLACK>()){
       int vc= RookMobility::countVerticalAll(BLACK,state,p);
       int hc= RookMobility::countHorizontalAll(BLACK,state,p);
@@ -174,7 +174,7 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonusBishop(const NumEffectState&
   int val=0;
   for(int i=PtypeTraits<BISHOP>::indexMin;
       i<PtypeTraits<BISHOP>::indexLimit;++i){
-    Piece p=state.getPieceOf(i);
+    Piece p=state.pieceOf(i);
     if(p.isOnBoardByOwner<BLACK>()){
       int c= BishopMobility::countAll(BLACK,state,p);
       if(p.isPromoted())
@@ -201,7 +201,7 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonusLance(const NumEffectState& 
   int val=0;
   for(int i=PtypeTraits<LANCE>::indexMin;
       i<PtypeTraits<LANCE>::indexLimit;++i){
-    Piece p=state.getPieceOf(i);
+    Piece p=state.pieceOf(i);
     if(p.isOnBoardByOwner<BLACK>() && !p.isPromoted()){
       int c= LanceMobility::countAll(BLACK,state,p);
       val+=MobilityTable::lance[c];
@@ -337,13 +337,13 @@ ProgressEvalGeneral<Opening>::update(
   
   {
     bool capture_or_drop = last_move.isDrop() || last_move.capturePtype() != PTYPE_EMPTY;
-    const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
+    const Square kb = new_state.kingSquare<BLACK>(), kw = new_state.kingSquare<WHITE>();
     BoardMask mask = new_state.changedEffects();
     mask.set(last_move.from()); mask.set(last_move.to());
-    if ((capture_or_drop && new_state.getTurn() == BLACK)
+    if ((capture_or_drop && new_state.turn() == BLACK)
 	|| mask.anyInRange(Board_Mask_Table3x3.mask(kb)))
       attack_bonus[BLACK] = calculateAttackBonusEach<WHITE>(new_state);
-    if ((capture_or_drop && new_state.getTurn() == WHITE)
+    if ((capture_or_drop && new_state.turn() == WHITE)
 	|| mask.anyInRange(Board_Mask_Table3x3.mask(kw)))
       attack_bonus[WHITE] = calculateAttackBonusEach<BLACK>(new_state);
   }
@@ -364,14 +364,14 @@ int osl::eval::
 ProgressEvalGeneral<Opening>::calculatePinBonus(
   const NumEffectState& state) const
 {
-  const Piece black_king = state.getKingPiece<BLACK>();
-  const Piece white_king = state.getKingPiece<WHITE>();
+  const Piece black_king = state.kingPiece<BLACK>();
+  const Piece white_king = state.kingPiece<WHITE>();
   int bonus = 0;
   PieceMask white_mask = pin_mask[WHITE] = state.pin(WHITE);
   PieceMask black_mask = pin_mask[BLACK] = state.pin(BLACK);
   while (white_mask.any())
   {
-    const Piece piece = state.getPieceOf(white_mask.takeOneBit());
+    const Piece piece = state.pieceOf(white_mask.takeOneBit());
     bonus -= endgame_eval.valueOf(
       black_king, white_king,
       piece) / 4;
@@ -379,7 +379,7 @@ ProgressEvalGeneral<Opening>::calculatePinBonus(
 
   while (black_mask.any())
   {
-    const Piece piece = state.getPieceOf(black_mask.takeOneBit());
+    const Piece piece = state.pieceOf(black_mask.takeOneBit());
     bonus -= endgame_eval.valueOf(
       black_king, white_king,
       piece) / 4;
@@ -397,9 +397,9 @@ ProgressEvalGeneral<Opening>::calculateAttackRooks(
   for(int i = PtypeTraits<ROOK>::indexMin;
       i < PtypeTraits<ROOK>::indexLimit; ++i)
   {
-    const Piece rook = state.getPieceOf(i);
-    if (rook.isOnBoard() && rook.position().canPromote(rook.owner()) &&
-	state.getKingPiece(alt(rook.owner())).position().canPromote(rook.owner()))
+    const Piece rook = state.pieceOf(i);
+    if (rook.isOnBoard() && rook.square().canPromote(rook.owner()) &&
+	state.kingPiece(alt(rook.owner())).square().canPromote(rook.owner()))
     {
       if (rook.owner() == BLACK)
 	++rooks;
@@ -431,12 +431,12 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusOne(
   const NumEffectState& state) const
 {
   const Player defense = PlayerTraits<Attack>::opponent;
-  const Square king = state.getKingSquare<defense>();
+  const Square king = state.kingSquare<defense>();
 
   const Square target = king + DirectionPlayerTraits<Dir, defense>::offset();
   int result = 0;
 
-  const Piece p = state.getPieceAt(target);
+  const Piece p = state.pieceAt(target);
   if (! p.isEdge() && (Dir != UUR || Attack != BLACK || p.isOnBoard()))
   {
     int effect_diff = (state.countEffect(Attack, target) -
@@ -500,21 +500,21 @@ ProgressEvalGeneral<Opening>::calculateSilverPenalty(
   for (int i = PtypeTraits<SILVER>::indexMin;
        i < PtypeTraits<SILVER>::indexLimit; ++i)
   {
-    const Piece silver = state.getPieceOf(i);
+    const Piece silver = state.pieceOf(i);
     if (!silver.isOnBoard() || silver.isPromoted())
       continue;
 
-    if (silver.position().y() >= 4 && silver.position().y() <= 6)
+    if (silver.square().y() >= 4 && silver.square().y() <= 6)
     {
       Square dl = Board_Table.nextSquare(silver.owner(),
-					     silver.position(), DL);
+					     silver.square(), DL);
       Square dr = Board_Table.nextSquare(silver.owner(),
-					     silver.position(), DR);
+					     silver.square(), DR);
       if ((!dl.isOnBoard() ||
-	   state.getPieceAt(dl).isOnBoardByOwner(silver.owner()) ||
+	   state.pieceAt(dl).isOnBoardByOwner(silver.owner()) ||
 	   state.hasEffectBy(alt(silver.owner()), dl)) &&
 	  (!dr.isOnBoard() ||
-	   state.getPieceAt(dr).isOnBoardByOwner(silver.owner()) ||
+	   state.pieceAt(dr).isOnBoardByOwner(silver.owner()) ||
 	   state.hasEffectBy(alt(silver.owner()), dr)))
       {
 	if (silver.owner() == BLACK)
@@ -538,15 +538,15 @@ ProgressEvalGeneral<Opening>::calculateGoldPenalty(
   for (int i = PtypeTraits<GOLD>::indexMin;
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
-    const Piece gold = state.getPieceOf(i);
+    const Piece gold = state.pieceOf(i);
     if (!gold.isOnBoard())
       continue;
 
-    if (gold.position().y() >= 4 && gold.position().y() <= 6)
+    if (gold.square().y() >= 4 && gold.square().y() <= 6)
     {
       Square d = Board_Table.nextSquare(gold.owner(),
-					    gold.position(), D);
-      if ((state.getPieceAt(d).isOnBoardByOwner(gold.owner()) ||
+					    gold.square(), D);
+      if ((state.pieceAt(d).isOnBoardByOwner(gold.owner()) ||
 	   state.hasEffectBy(alt(gold.owner()), d)))
       {
 	if (gold.owner() == BLACK)
@@ -578,16 +578,16 @@ ProgressEvalGeneral<Opening>::calculateKnightCheckEach(
 {
   const int bonus = (P == BLACK ? 1 : -1) *
     (PtypeEvalTraits<PAWN>::val * 3 + PtypeEvalTraits<PAWN>::val / 2) * 16;
-  const Square king = state.getKingSquare<PlayerTraits<P>::opponent>();
+  const Square king = state.kingSquare<PlayerTraits<P>::opponent>();
   const Square up = king +
     DirectionPlayerTraits<U,PlayerTraits<P>::opponent>::offset();
   if (!state.hasEffectBy<PlayerTraits<P>::opponent>(king)
-      && ! state.getPieceAt(up).isEdge())
+      && ! state.pieceAt(up).isEdge())
   {
     const Square ur =
       up + DirectionPlayerTraits<UR,PlayerTraits<P>::opponent>::offset();
-    if (! state.getPieceAt(ur).isEdge() && 
-	state.getPieceAt(ur).isEmpty() &&
+    if (! state.pieceAt(ur).isEdge() && 
+	state.pieceAt(ur).isEmpty() &&
 	!state.hasEffectBy<PlayerTraits<P>::opponent>(ur) &&
 	(state.hasPieceOnStand<KNIGHT>(P) ||
 	 state.hasEffectByPtype<KNIGHT>(P, ur)))
@@ -600,8 +600,8 @@ ProgressEvalGeneral<Opening>::calculateKnightCheckEach(
 
     const Square ul =
       up + DirectionPlayerTraits<UL,PlayerTraits<P>::opponent>::offset();
-    if (! state.getPieceAt(ul).isEdge() &&
-	state.getPieceAt(ul).isEmpty() &&
+    if (! state.pieceAt(ul).isEdge() &&
+	state.pieceAt(ul).isEmpty() &&
 	!state.hasEffectBy<PlayerTraits<P>::opponent>(ul) &&
 	(state.hasPieceOnStand<KNIGHT>(P) ||
 	 state.hasEffectByPtype<KNIGHT>(P, ul)))
@@ -622,7 +622,7 @@ int osl::eval::
 ProgressEvalGeneral<Opening>::calculateEnterKingBonus(
   const NumEffectState& state) const
 {
-  const Square king = state.getKingSquare<P>();
+  const Square king = state.kingSquare<P>();
 
   if ((P == BLACK && king.y() > 4) ||
       (P == WHITE && king.y() < 6))
@@ -641,7 +641,7 @@ ProgressEvalGeneral<Opening>::calculateEnterKingBonus(
     for (int x = min_x; x <= max_x; ++x)
     {
       Square pos(x, y);
-      Piece piece = state.getPieceAt(pos);
+      Piece piece = state.pieceAt(pos);
       if (piece.isEmpty())
       {
 	if (!state.hasEffectBy<PlayerTraits<P>::opponent>(pos))
@@ -677,7 +677,7 @@ int osl::eval::
 ProgressEvalGeneral<Opening>::calculateMiddleKingBonus(
   const NumEffectState& state) const
 {
-  const Square king = state.getKingSquare<P>();
+  const Square king = state.kingSquare<P>();
 
   if ((P == BLACK && king.y() >= 6 && major_pieces == 4) ||
       (P == WHITE && king.y() <= 4 && major_pieces == 0))
@@ -696,28 +696,28 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; ++i)
   {
-    const Piece rook = state.getPieceOf(i);
+    const Piece rook = state.pieceOf(i);
     const Player owner = rook.owner();
     const int target_y = owner == BLACK ? 3 : 7;
     const int inbetween_y = owner == BLACK ? 4 : 6;
-    if (rook.isOnBoard() && !rook.position().canPromote(owner))
+    if (rook.isOnBoard() && !rook.square().canPromote(owner))
     {
-      const Piece rank5 = state.getPieceAt(Square(rook.position().x(), 5));
-      const Piece rank4 = state.getPieceAt(Square(rook.position().x(),
+      const Piece rank5 = state.pieceAt(Square(rook.square().x(), 5));
+      const Piece rank4 = state.pieceAt(Square(rook.square().x(),
 						    inbetween_y));
-      const Square rank3_pos(rook.position().x(), target_y);
+      const Square rank3_pos(rook.square().x(), target_y);
       if (state.hasEffectByPtype<SILVER>(
 	    owner,
-	    Square(rook.position().x(),
+	    Square(rook.square().x(),
 	    inbetween_y)) &&
 	  !rank5.isOnBoardByOwner(alt(owner)) &&
-	  !state.getPieceAt(rank3_pos).isOnBoardByOwner(owner) &&
+	  !state.pieceAt(rank3_pos).isOnBoardByOwner(owner) &&
 	  state.countEffect(alt(owner), 
-			    Square(rook.position().x(), target_y)) <= 1 &&
+			    Square(rook.square().x(), target_y)) <= 1 &&
 	  state.countEffect(owner,
-			    Square(rook.position().x(), inbetween_y)) >=
+			    Square(rook.square().x(), inbetween_y)) >=
 	  state.countEffect(alt(owner),
-			    Square(rook.position().x(), inbetween_y)))
+			    Square(rook.square().x(), inbetween_y)))
       {
 	if (rook.owner() == BLACK)
 	  bonus += PtypeEvalTraits<PAWN>::val * 2 * 16;
@@ -726,14 +726,14 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
       }
       else if (((rank5.isOnBoardByOwner(owner) &&
 		 rank5.ptype() == PAWN &&
-		 state.hasEffectByPiece(rook, rank5.position())) ||
+		 state.hasEffectByPiece(rook, rank5.square())) ||
 		(rank4.isOnBoardByOwner(owner) &&
 		 rank4.ptype() == PAWN &&
-		 state.hasEffectByPiece(rook, rank4.position()))) &&
+		 state.hasEffectByPiece(rook, rank4.square()))) &&
 	       !state.hasEffectBy(alt(owner),
 				      rank3_pos) &&
 		  state.countEffect(alt(owner),
-				    Square(rook.position().x(),
+				    Square(rook.square().x(),
 						  inbetween_y)) <= 1)
       {
 	if (rook.owner() == BLACK)
@@ -743,7 +743,7 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
       }
       else if (state.hasEffectByPiece(rook, rank3_pos) &&
 	       !state.hasEffectBy(alt(owner), rank3_pos) &&
-	       !state.isPawnMaskSet(owner, rook.position().x()))
+	       !state.isPawnMaskSet(owner, rook.square().x()))
       {
 	if (rook.owner() == BLACK)
 	  bonus += PtypeEvalTraits<PAWN>::val * 16;

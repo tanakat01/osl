@@ -620,22 +620,22 @@ int answerMoveCount;
 
 static bool noEscape(const NumEffectState &state)
 {
-  Player pl=state.getTurn();
+  Player pl=state.turn();
   // 自殺手
-  if(state.hasEffectBy(pl,state.getKingSquare(alt(pl)))) return false;
+  if(state.hasEffectBy(pl,state.kingSquare(alt(pl)))) return false;
   // not 王手
-  if(!state.hasEffectBy(alt(pl),state.getKingSquare(pl))) return false;
+  if(!state.hasEffectBy(alt(pl),state.kingSquare(pl))) return false;
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generate(state.getTurn(),state,action);
+    DoAll::generate(state.turn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState next_state = state;
     ApplyMoveOfTurn::doMove(next_state, moves[i]);
-    Player pl=next_state.getTurn();
+    Player pl=next_state.turn();
     // 王手をのがれた
-    if(!next_state.hasEffectBy(pl,next_state.getKingSquare(alt(pl)))) return false;
+    if(!next_state.hasEffectBy(pl,next_state.kingSquare(alt(pl)))) return false;
   }
   return true;
 }
@@ -658,7 +658,7 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generate(state.getTurn(),state,action);
+    DoAll::generate(state.turn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     if(isImmediateCheck<onlyDrop>(state,moves[i])) {
@@ -1157,15 +1157,15 @@ static void level1(const NumEffectState &state_org)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generate(state_org.getTurn(),state_org,action);
+    DoAll::generate(state_org.turn(),state_org,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState state = state_org;
     ApplyMoveOfTurn::doMove(state, moves[i]);
-    Player pl=state.getTurn();
+    Player pl=state.turn();
     state1Count++;
-    if(!state.hasEffectBy(pl,state.getKingSquare(alt(pl))) &&
-       !state.hasEffectBy(alt(pl),state.getKingSquare(pl))
+    if(!state.hasEffectBy(pl,state.kingSquare(alt(pl))) &&
+       !state.hasEffectBy(alt(pl),state.kingSquare(pl))
        ){
       stateCount++;
       Move bestMove1;
@@ -1189,7 +1189,7 @@ static void level1(const NumEffectState &state_org)
 	if(hasImmediateCheck<true>(state,bestMove1)){
 	  immediateDrop++;
 	  Move bestMove;
-	  if(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove)){
+	  if(!ImmediateCheckmate::hasCheckmateMove(state.turn(),state,bestMove)){
 	    if(OslConfig::verbose())
 	      std::cerr << std::endl << bestMove1 << std::endl << 
 		state << std::endl;
@@ -1203,7 +1203,7 @@ static void level1(const NumEffectState &state_org)
 	}
 	else{
 	  Move bestMove;
-	  if(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove)){
+	  if(!ImmediateCheckmate::hasCheckmateMove(state.turn(),state,bestMove)){
 	    if(OslConfig::verbose())
 	      std::cerr << std::endl << bestMove1 << std::endl << 
 		state << std::endl;
@@ -1218,10 +1218,10 @@ static void level1(const NumEffectState &state_org)
       }
       else{
 	Move bestMove;
-	CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove) ||
+	CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove(state.turn(),state,bestMove) ||
 		       (std::cerr << std::endl << bestMove << std::endl << state << std::endl,0)
 		       );
-	CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove) ||
+	CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove(state.turn(),state,bestMove) ||
 		       (std::cerr << std::endl << bestMove << std::endl << state << std::endl,0)
 		       );
       }
@@ -1241,13 +1241,13 @@ static void testFile(std::string filename)
   MoveVector moves;
   {
     Store action(moves);
-    DoAll::generate(state.getTurn(),state,action);
+    DoAll::generate(state.turn(),state,action);
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState new_state = state;
     ApplyMoveOfTurn::doMove(new_state, moves[i]);
-    Player pl=new_state.getTurn();
-    if(!new_state.hasEffectBy(pl,new_state.getKingSquare(alt(pl)))){
+    Player pl=new_state.turn();
+    if(!new_state.hasEffectBy(pl,new_state.kingSquare(alt(pl)))){
       level1(new_state);
     }
   }

@@ -40,28 +40,28 @@ int osl::eval::ml::
 PiecePairKing::evalOne(const NumEffectState& state)
 {
   FixedCapacityVector<Piece,38> pieces;
-  if (state.template getKingSquare<King>().template squareForBlack<King>().y() < 7)
+  if (state.template kingSquare<King>().template squareForBlack<King>().y() < 7)
     return 0;
 
-  PieceMask bitset = state.getOnBoardMask(King) & ~state.promotedPieces();
+  PieceMask bitset = state.piecesOnBoard(King) & ~state.promotedPieces();
   bitset.clearBit<KING>();
   while (! bitset.none()) 
   {
-    const Piece p = state.getPieceOf(bitset.takeOneBit());
-    if (p.position().squareForBlack<King>().y() >= 5)
+    const Piece p = state.pieceOf(bitset.takeOneBit());
+    if (p.square().squareForBlack<King>().y() >= 5)
       pieces.push_back(p);
   }
   int sum = 0;
   bool flipx;
-  const int index_king = indexKing(King, state.getKingSquare(King), flipx);
+  const int index_king = indexKing(King, state.kingSquare(King), flipx);
   if (flipx)
   {
     for (size_t i=0; i<pieces.size(); ++i)
     {
-      const unsigned int i0 = indexPiece<true>(King, pieces[i].position(), pieces[i].ptype());
+      const unsigned int i0 = indexPiece<true>(King, pieces[i].square(), pieces[i].ptype());
       for (size_t j=i+1; j<pieces.size(); ++j)
       {
-	const unsigned int i1 = indexPiece<true>(King, pieces[j].position(), pieces[j].ptype());
+	const unsigned int i1 = indexPiece<true>(King, pieces[j].square(), pieces[j].ptype());
 	const unsigned int index = composeIndex(index_king, i0, i1);
 	sum += table[index];
       }
@@ -71,10 +71,10 @@ PiecePairKing::evalOne(const NumEffectState& state)
   {
     for (size_t i=0; i<pieces.size(); ++i)
     {
-      const unsigned int i0 = indexPiece<false>(King, pieces[i].position(), pieces[i].ptype());
+      const unsigned int i0 = indexPiece<false>(King, pieces[i].square(), pieces[i].ptype());
       for (size_t j=i+1; j<pieces.size(); ++j)
       {
-	const unsigned int i1 = indexPiece<false>(King, pieces[j].position(), pieces[j].ptype());
+	const unsigned int i1 = indexPiece<false>(King, pieces[j].square(), pieces[j].ptype());
 	const unsigned int index = composeIndex(index_king, i0, i1);
 	sum += table[index];
       }
@@ -87,11 +87,11 @@ template <osl::Player King>
 int osl::eval::ml::
 PiecePairKing::add(const NumEffectState& state, Square to, Ptype ptype)
 {
-  const Square king = state.getKingSquare(King);
+  const Square king = state.kingSquare(King);
   bool flipx;
   const int index_king = indexKing(King, king, flipx);
   int sum = 0;
-  PieceMask bitset = state.getOnBoardMask(King) & ~state.promotedPieces();
+  PieceMask bitset = state.piecesOnBoard(King) & ~state.promotedPieces();
   bitset.clearBit<KING>();
   unsigned int i0;
   if (flipx)
@@ -99,10 +99,10 @@ PiecePairKing::add(const NumEffectState& state, Square to, Ptype ptype)
     i0 = indexPiece<true>(King, to, ptype);
     while (! bitset.none()) 
     {
-      const Piece p = state.getPieceOf(bitset.takeOneBit());
-      if (p.position().squareForBlack(King).y() < 5)
+      const Piece p = state.pieceOf(bitset.takeOneBit());
+      if (p.square().squareForBlack(King).y() < 5)
 	continue;
-      const unsigned int i1 = indexPiece<true>(King, p.position(), p.ptype());
+      const unsigned int i1 = indexPiece<true>(King, p.square(), p.ptype());
       const unsigned int index = composeIndex(index_king, i0, i1);
       sum += table[index];
     }
@@ -112,10 +112,10 @@ PiecePairKing::add(const NumEffectState& state, Square to, Ptype ptype)
     i0 = indexPiece<false>(King, to, ptype);
     while (! bitset.none()) 
     {
-      const Piece p = state.getPieceOf(bitset.takeOneBit());
-      if (p.position().squareForBlack(King).y() < 5)
+      const Piece p = state.pieceOf(bitset.takeOneBit());
+      if (p.square().squareForBlack(King).y() < 5)
 	continue;
-      const unsigned int i1 = indexPiece<false>(King, p.position(), p.ptype());
+      const unsigned int i1 = indexPiece<false>(King, p.square(), p.ptype());
       const unsigned int index = composeIndex(index_king, i0, i1);
       sum += table[index];
     }
@@ -127,21 +127,21 @@ template <osl::Player King>
 int osl::eval::ml::
 PiecePairKing::sub(const NumEffectState& state, Square from, Ptype ptype)
 {
-  const Square king = state.getKingSquare(King);
+  const Square king = state.kingSquare(King);
   bool flipx;
   const int index_king = indexKing(King, king, flipx);
   int sum = 0;
-  PieceMask bitset = state.getOnBoardMask(King) & ~state.promotedPieces();
+  PieceMask bitset = state.piecesOnBoard(King) & ~state.promotedPieces();
   bitset.clearBit<KING>();
   if (flipx)
   {
     const unsigned int i0 = indexPiece<true>(King, from, ptype);
     while (! bitset.none()) 
     {
-      const Piece p = state.getPieceOf(bitset.takeOneBit());
-      if (p.position().squareForBlack(King).y() < 5)
+      const Piece p = state.pieceOf(bitset.takeOneBit());
+      if (p.square().squareForBlack(King).y() < 5)
 	continue;
-      const unsigned int i1 = indexPiece<true>(King, p.position(), p.ptype());
+      const unsigned int i1 = indexPiece<true>(King, p.square(), p.ptype());
       const unsigned int index = composeIndex(index_king, i0, i1);
       sum -= table[index];
     }
@@ -151,10 +151,10 @@ PiecePairKing::sub(const NumEffectState& state, Square from, Ptype ptype)
     const unsigned int i0 = indexPiece<false>(King, from, ptype);
     while (! bitset.none()) 
     {
-      const Piece p = state.getPieceOf(bitset.takeOneBit());
-      if (p.position().squareForBlack(King).y() < 5)
+      const Piece p = state.pieceOf(bitset.takeOneBit());
+      if (p.square().squareForBlack(King).y() < 5)
 	continue;
-      const unsigned int i1 = indexPiece<false>(King, p.position(), p.ptype());
+      const unsigned int i1 = indexPiece<false>(King, p.square(), p.ptype());
       const unsigned int index = composeIndex(index_king, i0, i1);
       sum -= table[index];
     }
@@ -165,12 +165,12 @@ template <osl::Player King>
 int osl::eval::ml::
 PiecePairKing::addSub(const NumEffectState& state, Square to, Ptype ptype, Square from)
 {
-  const Square king = state.getKingSquare(King);
+  const Square king = state.kingSquare(King);
   bool flipx;
   const int index_king = indexKing(King, king, flipx);
   unsigned int i0, s0;
   int sum = 0;
-  PieceMask bitset = state.getOnBoardMask(King) & ~state.promotedPieces();
+  PieceMask bitset = state.piecesOnBoard(King) & ~state.promotedPieces();
   bitset.clearBit<KING>();
   FixedCapacityVector<Piece,38> pieces;
   if (flipx)
@@ -179,10 +179,10 @@ PiecePairKing::addSub(const NumEffectState& state, Square to, Ptype ptype, Squar
     s0 = indexPiece<true>(King, from, ptype);
     while (! bitset.none()) 
     {
-      const Piece p = state.getPieceOf(bitset.takeOneBit());
-      if (p.position().squareForBlack(King).y() < 5)
+      const Piece p = state.pieceOf(bitset.takeOneBit());
+      if (p.square().squareForBlack(King).y() < 5)
 	continue;
-      const unsigned int i1 = indexPiece<true>(King, p.position(), p.ptype());
+      const unsigned int i1 = indexPiece<true>(King, p.square(), p.ptype());
       const unsigned int index = composeIndex(index_king, i0, i1);
       sum += table[index];
       const unsigned int sub_index = composeIndex(index_king, s0, i1);
@@ -195,10 +195,10 @@ PiecePairKing::addSub(const NumEffectState& state, Square to, Ptype ptype, Squar
     s0 = indexPiece<false>(King, from, ptype);
     while (! bitset.none()) 
     {
-      const Piece p = state.getPieceOf(bitset.takeOneBit());
-      if (p.position().squareForBlack(King).y() < 5)
+      const Piece p = state.pieceOf(bitset.takeOneBit());
+      if (p.square().squareForBlack(King).y() < 5)
 	continue;
-      const unsigned int i1 = indexPiece<false>(King, p.position(), p.ptype());
+      const unsigned int i1 = indexPiece<false>(King, p.square(), p.ptype());
       const unsigned int index = composeIndex(index_king, i0, i1);
       sum += table[index];
       const unsigned int sub_index = composeIndex(index_king, s0, i1);
@@ -224,7 +224,7 @@ PiecePairKing::evalWithUpdateBang(const NumEffectState& state, Move moved, CArra
     && moved.to().squareForBlack(alt(P)).y() >= 5;
   if (adjust_capture)
   {
-    const Square roking = state.getKingSquare(alt(P)).squareForBlack(alt(P));
+    const Square roking = state.kingSquare(alt(P)).squareForBlack(alt(P));
     adjust_capture = roking.y() >= 7;
   }
   if (moved.ptype() == KING)
@@ -234,7 +234,7 @@ PiecePairKing::evalWithUpdateBang(const NumEffectState& state, Move moved, CArra
       last_value[alt(P)] += sub<Opponent>(state, moved.to(), captured);
     return;
   }
-  const Square rking = state.getKingSquare(P).squareForBlack(P);
+  const Square rking = state.kingSquare(P).squareForBlack(P);
   if (rking.y() < 7) 
   {
     if (adjust_capture)

@@ -186,9 +186,9 @@ void pieceNumConsistentBeforeCapture(SimpleState& state)
     CPPUNIT_ASSERT(state.isOnBoard(i));
     CPPUNIT_ASSERT(! state.isOffBoard(i));
 
-    const Piece target = state.getPieceOf(i);
-    const Square pos = target.position();
-    const Piece pieceOfSameLocation = state.getPieceAt(pos);
+    const Piece target = state.pieceOf(i);
+    const Square pos = target.square();
+    const Piece pieceOfSameLocation = state.pieceAt(pos);
     CPPUNIT_ASSERT_EQUAL(target, pieceOfSameLocation);
   }
 }
@@ -220,14 +220,14 @@ void pawnMaskStateTest::testPieceConsistent()
   pieceNumConsistentBeforeCapture(s);
   const Move move = Move(Square(7,6),Square(7,5),PAWN,PTYPE_EMPTY,false,BLACK);
   ApplyMoveOfTurn::doMove(s,move);
-  const Piece expected = s.getPieceAt(move.to());
+  const Piece expected = s.pieceAt(move.to());
   pieceNumConsistentBeforeCapture(s);
   for (int i=0; i<Piece::SIZE; ++i)
   {
     CPPUNIT_ASSERT(s.isOnBoard(i));
     CPPUNIT_ASSERT(! s.isOffBoard(i));
-    const Piece target = s.getPieceOf(i);
-    CPPUNIT_ASSERT((target.position() != move.to())
+    const Piece target = s.pieceOf(i);
+    CPPUNIT_ASSERT((target.square() != move.to())
 		   || (expected == target));
     // 動いた駒自身でなければ，駒が重なることはない
   }
@@ -260,12 +260,12 @@ void pawnMaskStateTest::testCaptureBug()
   CPPUNIT_ASSERT(s.isValidMove(move,true));
   ApplyMoveOfTurn::doMove(s, move);
   CPPUNIT_ASSERT(s.isConsistent());
-  const Piece expected = s.getPieceAt(move.to());
+  const Piece expected = s.pieceAt(move.to());
   for (int i=0; i<Piece::SIZE; ++i)
   {
     if(s.isOnBoard(i)){
-      const Piece target = s.getPieceOf(i);
-      CPPUNIT_ASSERT((target.position() != move.to())
+      const Piece target = s.pieceOf(i);
+      CPPUNIT_ASSERT((target.square() != move.to())
 		     || (expected == target)); // 動いた駒自身でなければ，駒が重なることはない
     }
   }

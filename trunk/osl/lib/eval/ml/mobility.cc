@@ -109,7 +109,7 @@ RookMobilityAll::adjust(const NumEffectState& state,
   if(Sign>0)
   {
     if (! promoted) {
-      const Square king = state.getKingSquare<BLACK>();
+      const Square king = state.kingSquare<BLACK>();
       value += (xkingx_table[indexXKingX<Sign>(position, king, vertical, true)]
 		+ xkingx_table[indexXKingX<Sign>(position, king, horizontal, false)]
 		+ sumkingx_table[vertical + horizontal + 17*std::abs(king.x()-position.x())]
@@ -125,7 +125,7 @@ RookMobilityAll::adjust(const NumEffectState& state,
   }
   else{ // Sign<0
     if (! promoted) {
-      const Square king = state.getKingSquare<WHITE>();
+      const Square king = state.kingSquare<WHITE>();
       value -= (xkingx_table[indexXKingX<Sign>(position, king, vertical, true)]
 		+ xkingx_table[indexXKingX<Sign>(position, king, horizontal, false)]
 		+ sumkingx_table[vertical + horizontal + 17*std::abs(king.x()-position.x())]
@@ -149,7 +149,7 @@ RookMobilityAll::eval(const NumEffectState& state, MultiInt& out)
        i < PtypeTraits<ROOK>::indexLimit;
        ++i)
   {
-    const Piece rook = state.getPieceOf(i);
+    const Piece rook = state.pieceOf(i);
     if (! rook.isOnBoard())
       continue;
     if (rook.owner() == BLACK)
@@ -157,14 +157,14 @@ RookMobilityAll::eval(const NumEffectState& state, MultiInt& out)
       const int vertical = osl::mobility::RookMobility::countVerticalAll<BLACK>(state,i);
       const int horizontal = osl::mobility::RookMobility::countHorizontalAll<BLACK>(
 	state, i);
-      adjust<1>(state, rook.isPromoted(), vertical, horizontal, rook.position(), out);
+      adjust<1>(state, rook.isPromoted(), vertical, horizontal, rook.square(), out);
     }
     else
     {
       const int vertical = osl::mobility::RookMobility::countVerticalAll<WHITE>(state,i);
       const int horizontal = osl::mobility::RookMobility::countHorizontalAll<WHITE>(
 	state, i);
-      adjust<-1>(state, rook.isPromoted(), vertical, horizontal, rook.position(), out);
+      adjust<-1>(state, rook.isPromoted(), vertical, horizontal, rook.square(), out);
     }
   }
 }
@@ -229,7 +229,7 @@ BishopMobilityAll::eval(const NumEffectState& state, MultiInt& out)
        i < PtypeTraits<BISHOP>::indexLimit;
        ++i)
   {
-    const Piece bishop = state.getPieceOf(i);
+    const Piece bishop = state.pieceOf(i);
     if (! bishop.isOnBoard())
       continue;
     if (bishop.owner() == BLACK)
@@ -284,19 +284,19 @@ LanceMobilityAll::eval(const NumEffectState &state, MultiInt& out)
        i < PtypeTraits<LANCE>::indexLimit;
        ++i)
   {
-    const Piece lance = state.getPieceOf(i);
+    const Piece lance = state.pieceOf(i);
     if (!lance.isOnBoardNotPromoted())
       continue;
     if (lance.pieceIsBlack())
     {
       const int mobility = osl::mobility::LanceMobility::countAll<BLACK>(
-	state, lance.position(),i);
+	state, lance.square(),i);
       adjust<1>(mobility, out);
     }
     else
     {
       const int mobility = osl::mobility::LanceMobility::countAll<WHITE>(
-	state, lance.position(),i);
+	state, lance.square(),i);
       adjust<-1>(mobility, out);
     }
   }

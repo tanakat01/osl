@@ -18,14 +18,14 @@ namespace osl
 	{
 	  // capture
 	  {
-	    const Piece p=state.getPieceOnBoard(check_move.to());
+	    const Piece p=state.pieceOnBoard(check_move.to());
 	    if (p.isPtype<KING>())
 	      return Move();
 	    check_move=check_move.newCapture(p);
 	  }
 
 	  // from
-	  if (state.getPieceOnBoard(check_move.from()).ptype() != check_move.oldPtype()
+	  if (state.pieceOnBoard(check_move.from()).ptype() != check_move.oldPtype()
 	      && Ptype_Table.hasLongMove(check_move.ptype())) {
 	    Piece p;
 	    switch (unpromote(check_move.ptype())) {
@@ -34,9 +34,9 @@ namespace osl
 	      mask_t m = state.effectBit<ROOK>(check_move.player(), check_move.to());
 	      while (m.any()) {
 		const int num = m.takeOneBit()+PtypeFuns<ROOK>::indexNum*32;
-		p = state.getPieceOf(num);
+		p = state.pieceOf(num);
 		if (Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), check_move.from()))
-		    == Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), p.position())))
+		    == Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), p.square())))
 		  break;
 	      }
 	      break;
@@ -46,9 +46,9 @@ namespace osl
 	      mask_t m = state.effectBit<BISHOP>(check_move.player(), check_move.to());
 	      while (m.any()) {
 		const int num = m.takeOneBit()+PtypeFuns<BISHOP>::indexNum*32;
-		p = state.getPieceOf(num);
+		p = state.pieceOf(num);
 		if (Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), check_move.from()))
-		    == Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), p.position())))
+		    == Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), p.square())))
 		  break;
 	      }
 	      break;
@@ -60,9 +60,9 @@ namespace osl
 	    }
 	    if (p.isPiece()) {
 	      if (check_move.oldPtype() == p.ptype())
-		check_move=check_move.newFrom(p.position());
+		check_move=check_move.newFrom(p.square());
 	      else if (check_move.ptype() == p.ptype())
-		check_move = Move(p.position(), check_move.to(), check_move.ptype(), 
+		check_move = Move(p.square(), check_move.to(), check_move.ptype(), 
 				  check_move.capturePtype(), false, check_move.player());
 	      if (! state.isValidMoveByRule(check_move, false))
 		return Move();

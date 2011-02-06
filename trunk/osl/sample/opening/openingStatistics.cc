@@ -61,7 +61,7 @@ int qsearch(const osl::state::SimpleState &s,
   osl::search::SearchState2Core core(state, checkmate_searcher);
   qsearch_t qs(core, table);
   osl::eval::PieceEval ev(state);
-  return qs.search(state.getTurn(), ev, lastMove, 4);
+  return qs.search(state.turn(), ev, lastMove, 4);
 }
 
 void showStatistics(const std::deque<int>& src)
@@ -204,7 +204,7 @@ void doMain(const std::string& file_name)
     if (moves.empty() || depth > max_depth) // found leaves
     {
       const osl::state::NumEffectState state(book.getBoard(stateIndex));
-      const int value = qsearch(state, osl::Move::PASS(alt(state.getTurn())));
+      const int value = qsearch(state, osl::Move::PASS(alt(state.turn())));
 
       if ( (the_player == osl::BLACK && value < -1 * error_threshold) ||
            (the_player == osl::WHITE && value > error_threshold) )

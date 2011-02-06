@@ -84,8 +84,8 @@ void test_position(const NumEffectState& state)
 {
   MoveVector moves;
   LegalMoves::generate(state, moves);
-  const PieceMask my_pin = effect_util::Pin::make(state, state.getTurn());
-  const PieceMask op_pin = effect_util::Pin::make(state, alt(state.getTurn()));
+  const PieceMask my_pin = effect_util::Pin::make(state, state.turn());
+  const PieceMask op_pin = effect_util::Pin::make(state, alt(state.turn()));
   
   misc::PerfMon clock;
   for (size_t i=0; i<moves.size(); ++i) {

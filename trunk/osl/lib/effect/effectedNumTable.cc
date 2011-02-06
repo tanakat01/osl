@@ -14,7 +14,7 @@ osl::effect::EffectedNumTable::EffectedNumTable(SimpleState const& state)
 {
   clear();
   for(int num=32;num<=39;num++){
-    osl::Piece p=state.getPieceOf(num);
+    osl::Piece p=state.pieceOf(num);
     if(!p.isOnBoard()) continue;
     int moveMask=Ptype_Table.getMoveMask(p.ptype());
     for(int i=0;i<8;i++){
@@ -23,9 +23,9 @@ osl::effect::EffectedNumTable::EffectedNumTable(SimpleState const& state)
       Direction longD=shortToLong(d);
       if((moveMask&dirToMask(longD))==0) continue;
       Offset o=Board_Table.getOffsetForBlack(static_cast<Direction>(i));
-      Square pos=p.position()+o;
+      Square pos=p.square()+o;
       Piece p1;
-      for(;(p1=state.getPieceAt(pos)).isEmpty();pos+=o) ;
+      for(;(p1=state.pieceAt(pos)).isEmpty();pos+=o) ;
       if(pos.isEdge()) continue;
       int num1=p1.number();
       contents[num1][static_cast<Direction>(i)]=num1;

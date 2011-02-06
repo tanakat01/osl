@@ -67,7 +67,7 @@ namespace osl
       static void generate(const NumEffectState& state,Square target,
 			   MoveVector& out)
       {
-	generate(state.getTurn(), state, target, out);
+	generate(state.turn(), state, target, out);
       }
       template<class Action>
       static void generate1(Player p, const NumEffectState& state,Square target,

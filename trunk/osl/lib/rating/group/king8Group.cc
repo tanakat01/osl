@@ -27,12 +27,12 @@ int osl::rating::AttackKing8Group::findMatch(const NumEffectState& state, Move m
   const Ptype self = move.ptype();
   const Square position
     = Neighboring8Direct::findNearest(state, move.ptypeO(), move.to(), 
-				      state.getKingSquare(alt(state.getTurn())));
+				      state.kingSquare(alt(state.turn())));
   if (position.isPieceStand() || position == move.from())
     return -1;
-  if (! move.isDrop() && state.hasEffectByPiece(state.getPieceOnBoard(move.from()), position))
+  if (! move.isDrop() && state.hasEffectByPiece(state.pieceOnBoard(move.from()), position))
     return -1;
-  const Piece p = state.getPieceAt(position);
+  const Piece p = state.pieceAt(position);
   const Ptype target = p.ptype();
   const int base = CountEffect2::index(state, position, env) 
     * (PTYPE_MAX+1 - PTYPE_PIECE_MIN) * ((PTYPE_MAX+1 - PTYPE_PIECE_MIN)*2 +1);

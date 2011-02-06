@@ -20,7 +20,7 @@ namespace osl
 			   Ptype ptype,Square from,Square to)
       {
 	assert(! from.isPieceStand());
-	assert(state.getPieceOnBoard(from).owner() == P);
+	assert(state.pieceOnBoard(from).owner() == P);
 	/**
 	 * 元々王手がかかっていないと仮定しているので，自分を
 	 * 取り除いた上でhasEffectByを呼ばなくても良い

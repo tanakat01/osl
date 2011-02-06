@@ -32,13 +32,13 @@ Effect5x3d::makeProgress(Player defense, const NumEffectState& state,
 void osl::progress::
 Effect5x3d::update(const NumEffectState& new_state, Move /*last_move*/)
 {
-  const Square kb = new_state.getKingSquare<BLACK>(), kw = new_state.getKingSquare<WHITE>();
+  const Square kb = new_state.kingSquare<BLACK>(), kw = new_state.kingSquare<WHITE>();
   BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
 
   if (mb.anyInRange(Board_Mask_Table5x3_Center.mask(kb)))
-    progresses[BLACK]=makeProgress(BLACK,new_state,new_state.getKingSquare<BLACK>());
+    progresses[BLACK]=makeProgress(BLACK,new_state,new_state.kingSquare<BLACK>());
   if (mw.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
-    progresses[WHITE]=makeProgress(WHITE,new_state,new_state.getKingSquare<WHITE>());
+    progresses[WHITE]=makeProgress(WHITE,new_state,new_state.kingSquare<WHITE>());
 }
 
 /* ------------------------------------------------------------------------- */

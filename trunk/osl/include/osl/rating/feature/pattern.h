@@ -46,7 +46,7 @@ namespace osl
 	if (move.ptype() != self)
 	  return false;
 	const Square position = nextSquare(move, direction, direction2);
-	const Piece p = (position == move.from()) ? Piece::EMPTY() : state.getPieceAt(position);
+	const Piece p = (position == move.from()) ? Piece::EMPTY() : state.pieceAt(position);
 	if (p.ptype() != target)
 	  return false;
 	if (! CountEffect2::match(state, position, env))
@@ -157,7 +157,7 @@ namespace osl
       static const Piece find(const NumEffectState& state, Move move, Direction direction) 
       {
 	Piece p = state.nextPiece(move.to(), Board_Table.getOffset(move.player(), direction));
-	if (p.isPiece() && p.position() == move.from())
+	if (p.isPiece() && p.square() == move.from())
 	  p = state.nextPiece(move.to(), Board_Table.getOffset(move.player(), direction));
 	return p;
       }

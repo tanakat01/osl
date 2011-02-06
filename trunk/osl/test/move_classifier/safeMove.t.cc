@@ -120,7 +120,7 @@ template<typename State>
 static bool isSafeMove(const State& state_org,Move move){
   State state = state_org;
   ApplyMoveOfTurn::doMove(state, move);
-  return !state.hasEffectBy(alt(move.player()),state.getKingSquare(move.player()));
+  return !state.hasEffectBy(alt(move.player()),state.kingSquare(move.player()));
 }
 
 template<class State>
@@ -131,9 +131,9 @@ static void testMoveFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
-    Player turn=state.getTurn();
+    Player turn=state.turn();
     // 敵から王手がかかっている時は扱わない
-    if(state.hasEffectBy(alt(turn),state.getKingSquare(turn)))
+    if(state.hasEffectBy(alt(turn),state.kingSquare(turn)))
       continue;
     {
       Store store(allMoves);

@@ -153,12 +153,12 @@ namespace osl
 	  if (player == BLACK)
 	  {
 	    return indexRelative<BLACK>(king, piece.ptype(),
-					piece.position());
+					piece.square());
 	  }
 	  else
 	  {
 	    return indexRelative<WHITE>(king, piece.ptype(),
-					piece.position());
+					piece.square());
 	  }
 	}
       public:
@@ -184,7 +184,7 @@ namespace osl
 	template<Player P>
 	void updateSub(const NumEffectState &new_state, Move last_move);
 	void update(const NumEffectState &new_state, Move last_move){
-	  if(new_state.getTurn()==BLACK)
+	  if(new_state.turn()==BLACK)
 	    updateSub<WHITE>(new_state,last_move);
 	  else
 	    updateSub<BLACK>(new_state,last_move);

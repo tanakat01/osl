@@ -385,9 +385,9 @@ void CheckmateSearcherTestDfpn::testFile(const std::string& filename)
   state_t state(rec.getInitialState());
   ProofDisproof proofDisproof;
   Move checkMove=Move::INVALID();
-  const Player attacker = ((state.getTurn()==BLACK) ^ isDefense) ? BLACK:WHITE;
+  const Player attacker = ((state.turn()==BLACK) ^ isDefense) ? BLACK:WHITE;
   table_t& table = (attacker == BLACK) ? tableBlack : tableWhite;
-  const PathEncoding path(state.getTurn());
+  const PathEncoding path(state.turn());
   table.clear();
   Dfpn searcher; searcher.setTable(&table);
   if (isDefense)

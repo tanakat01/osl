@@ -35,8 +35,8 @@ namespace osl
       return false;
     if (std::max(progress_b, progress_w) > 10 && m.capturePtype() != PTYPE_EMPTY)
       return false;
-    const Square black_king = Centering3x3::adjustCenter(state.getKingSquare<BLACK>());
-    const Square white_king = Centering3x3::adjustCenter(state.getKingSquare<WHITE>());
+    const Square black_king = Centering3x3::adjustCenter(state.kingSquare<BLACK>());
+    const Square white_king = Centering3x3::adjustCenter(state.kingSquare<WHITE>());
     const Square black_king_c = Centering5x3::adjustCenter(black_king);
     const Square white_king_c = Centering5x3::adjustCenter(white_king);
     const Square to = m.to();

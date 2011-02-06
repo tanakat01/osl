@@ -39,7 +39,7 @@ namespace osl
 	  int count = 0;
 	  for (Square pos=from+offset; pos != target; pos+=offset)
 	  {
-	    if (!state.getPieceAt(pos).isEmpty())
+	    if (!state.pieceAt(pos).isEmpty())
 	    {
 	      count++;
 	      if (count > maxCount) return false;

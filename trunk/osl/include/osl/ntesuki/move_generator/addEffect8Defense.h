@@ -28,7 +28,7 @@ namespace osl
 
       static void generate(const NumEffectState& state, MoveVector& moves)
       {
-	const Square king =  state.template getKingSquare<P>();
+	const Square king =  state.template kingSquare<P>();
 	const Square center = Centering3x3::adjustCenter(king);
 	{
 	move_action::Store action(moves);

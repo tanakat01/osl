@@ -19,13 +19,13 @@ osl::record::
 MiniBoardChar50::MiniBoardChar50(const SimpleState& org)
 {
   data.fill(0);
-  SimpleState board = (org.getTurn() == BLACK) ? org : org.rotate180();
+  SimpleState board = (org.turn() == BLACK) ? org : org.rotate180();
   CArray<boost::tuple<int/* =Ptype*/,bool,int /* =Player*/,Square>, Piece::SIZE> pieces;
   for (int i=0; i<Piece::SIZE; ++i) 
   {
-    const Piece p = board.getPieceOf(i);
+    const Piece p = board.pieceOf(i);
     const int ptype_index = Ptype_Table.getIndexMin(unpromote(p.ptype()));
-    pieces[i] = boost::make_tuple(ptype_index, p.isPromoted(), p.owner(), p.position());
+    pieces[i] = boost::make_tuple(ptype_index, p.isPromoted(), p.owner(), p.square());
   }
   std::sort(pieces.begin(), pieces.end());
   for (int i=0; i<Piece::SIZE; ++i) 
@@ -64,7 +64,7 @@ MiniBoardChar50::toSimpleState(Player turn) const
   state.initPawnMask();
   if (turn != BLACK)
     state = state.rotate180();
-  assert(state.getTurn() == turn);
+  assert(state.turn() == turn);
   return state;
 }
 

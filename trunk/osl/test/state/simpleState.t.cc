@@ -62,9 +62,9 @@ void SimpleStateTest::testEmulateCapture()
 			      "+\n"
 			      ).getInitialState());
   {
-    SimpleState state1=state.emulateCapture(state.getPieceAt(Square(5,3)),WHITE);
+    SimpleState state1=state.emulateCapture(state.pieceAt(Square(5,3)),WHITE);
     CPPUNIT_ASSERT(state1.isConsistent());
-    CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
+    CPPUNIT_ASSERT_EQUAL(state.turn(), state1.turn());
     SimpleState state2(CsaString(
 				 "P1+NY * +TO *  *  * -OU-KE-KY\n"
 				 "P2 *  *  *  *  * -GI-KI *  * \n"
@@ -95,9 +95,9 @@ void SimpleStateTest::testEmulateCapture()
   }
   state.changeTurn();
   {
-    SimpleState state1=state.emulateCapture(state.getPieceAt(Square(5,3)),WHITE);
+    SimpleState state1=state.emulateCapture(state.pieceAt(Square(5,3)),WHITE);
     CPPUNIT_ASSERT(state1.isConsistent());
-    CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
+    CPPUNIT_ASSERT_EQUAL(state.turn(), state1.turn());
   }
 }
 
@@ -130,7 +130,7 @@ void SimpleStateTest::testEmulateHandPiece()
   {
     SimpleState state1=state.emulateHandPiece(BLACK,WHITE,ROOK);
     CPPUNIT_ASSERT(state1.isConsistent());
-    CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
+    CPPUNIT_ASSERT_EQUAL(state.turn(), state1.turn());
     SimpleState state2(CsaString(
 				 "P1+NY * +TO *  *  * -OU-KE-KY\n"
 				 "P2 *  *  *  *  * -GI-KI *  * \n"
@@ -162,7 +162,7 @@ void SimpleStateTest::testEmulateHandPiece()
   {
     SimpleState state1=state.emulateHandPiece(BLACK,WHITE,ROOK);
     CPPUNIT_ASSERT(state1.isConsistent());
-    CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
+    CPPUNIT_ASSERT_EQUAL(state.turn(), state1.turn());
   }
 }
 
@@ -202,8 +202,8 @@ void SimpleStateTest::testRotate180()
 void SimpleStateTest::testBoard0()
 {
   SimpleState state(HIRATE);
-  CPPUNIT_ASSERT(state.getPieceAt(Square::STAND()).isEdge());
-  CPPUNIT_ASSERT(state.getPieceAt(Square::makeDirect(0)).isEdge());
+  CPPUNIT_ASSERT(state.pieceAt(Square::STAND()).isEdge());
+  CPPUNIT_ASSERT(state.pieceAt(Square::makeDirect(0)).isEdge());
 }
 
 // ;;; Local Variables:

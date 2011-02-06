@@ -56,7 +56,7 @@ struct osl::effect_util::EffectUtil::FindThreat
   }
   void operator()(Square pos)
   {
-    const Piece cur = state.getPieceOnBoard(pos);
+    const Piece cur = state.pieceOnBoard(pos);
     assert(cur.isPiece());
     if (cur.owner() != target)
       return;

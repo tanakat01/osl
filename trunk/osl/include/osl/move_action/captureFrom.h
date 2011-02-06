@@ -34,7 +34,7 @@ namespace osl
       void doAction (Piece const& p, Square const& /*to*/)
       {
 	move_generator::Capture<OrigAction>::
-	  template generate<PlayerTraits<PP>::opponent>(state, p.position(), action);
+	  template generate<PlayerTraits<PP>::opponent>(state, p.square(), action);
       
       }
 

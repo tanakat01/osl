@@ -672,8 +672,8 @@ void QuiescenceSearchTest::testIsEvalValueConsistent(std::string const& fileName
       qsearch_t qs_null(sstate0, null_table);
       qsearch_t qs(sstate1, table);
       const Move last_move = moves[i-1];
-      const int val_null = qs_null.search(state0.getTurn(), ev, last_move, 6);
-      const int val = qs.searchIteratively(state1.getTurn(), ev, last_move, 6);
+      const int val_null = qs_null.search(state0.turn(), ev, last_move, 6);
+      const int val = qs.searchIteratively(state1.turn(), ev, last_move, 6);
       node_count += qs.nodeCount() + qs_null.nodeCount();
       if (abs(val_null - val) > 10000)
       {
@@ -979,7 +979,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
   osl::search::SearchState2::checkmate_t checkmate_searcher;
   state_t state_l(CsaString(l).getInitialState());
   state_t state_r(CsaString(r).getInitialState());
-  assert(state_l.getTurn() == state_r.getTurn());
+  assert(state_l.turn() == state_r.turn());
   SimpleHashTable table(1000);
   int value_l, value_r;
   {
@@ -1003,7 +1003,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
     PieceEval ev(state_r);
     value_r = searcher.staticValueWithThreat(ev);
   }
-  return eval::betterThan(state_l.getTurn(), value_l, value_r);
+  return eval::betterThan(state_l.turn(), value_l, value_r);
 }
 
 void QuiescenceSearchTest::testCompare()

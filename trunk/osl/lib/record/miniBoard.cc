@@ -62,7 +62,7 @@ namespace osl
 
       for (int i = 0; i < 40; ++i)
       {
-        const Piece p = state.getPieceOf(i);
+        const Piece p = state.pieceOf(i);
         switch (unpromote(p.ptype()))
         {
         case PAWN:
@@ -88,15 +88,15 @@ namespace osl
           break;
         case KING:
           if (p.owner() == BLACK)
-            king_pieces[0] = static_cast<char>(OPiece::position2Bits(p.position()));
+            king_pieces[0] = static_cast<char>(OPiece::position2Bits(p.square()));
           else
-            king_pieces[1] = static_cast<char>(OPiece::position2Bits(p.position()));
+            king_pieces[1] = static_cast<char>(OPiece::position2Bits(p.square()));
           break;
         default:
           assert(false);
         }
       }
-      turn = state.getTurn();
+      turn = state.turn();
 
       std::sort(pawn_pieces.begin(),   pawn_pieces.end(),   oposition_sort());
       std::sort(lance_pieces.begin(),  lance_pieces.end(),  oposition_sort());

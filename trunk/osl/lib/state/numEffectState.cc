@@ -14,7 +14,7 @@ bool osl::state::operator==(const NumEffectState& st1,
   assert(st2.isConsistent(true));
   if (!(st1.effects == st2.effects)) 
     return false;
-  if (!(st1.onBoardMask == st2.onBoardMask)) 
+  if (!(st1.pieces_onboard == st2.pieces_onboard)) 
     return false;
   if (!(st1.promoted == st2.promoted)) 
     return false;
@@ -37,32 +37,32 @@ void osl::state::NumEffectState::makeKing8Info()
 {
   const Player altP=PlayerTraits<P>::opponent;
 #ifdef ALLOW_KING_ABSENCE
-  if (getKingSquare<P>().isPieceStand())
+  if (kingSquare<P>().isPieceStand())
     return;
 #endif
-  king8infos[P]=King8Info::make<altP>(*this,getKingSquare<P>()).value;
+  king8infos[P]=King8Info::make<altP>(*this,kingSquare<P>()).value;
 }
 
 osl::state::
 NumEffectState::NumEffectState(const SimpleState& st) 
   : SimpleState(st),effects(st)
 {
-  onBoardMask[0].resetAll();
-  onBoardMask[1].resetAll();
+  pieces_onboard[0].resetAll();
+  pieces_onboard[1].resetAll();
   promoted.resetAll();
   effects.effected_mask[0].resetAll();
   effects.effected_mask[1].resetAll();
   effects.effected_changed_mask[0].resetAll();
   effects.effected_changed_mask[1].resetAll();
   for(int num=0;num<40;num++){
-    Piece p=getPieceOf(num);
+    Piece p=pieceOf(num);
     if (p.isOnBoard()){
-      mutableOnBoardMask(p.owner()).set(num);
+      pieces_onboard[p.owner()].set(num);
       if (p.isPromoted())
 	promoted.set(num);
       for(int i=0;i<2;i++){
 	Player pl=indexToPlayer(i);
-	if(hasEffectBy(pl,p.position()))
+	if(hasEffectBy(pl,p.square()))
 	{
 	  effects.effected_mask[i].set(num);
 	  effects.effected_changed_mask[i].set(num);
@@ -72,9 +72,9 @@ NumEffectState::NumEffectState(const SimpleState& st)
   }
   makePinOpen(BLACK);
   makePinOpen(WHITE);
-  if(getKingSquare<BLACK>().isOnBoard())
+  if(kingSquare<BLACK>().isOnBoard())
     makeKing8Info<BLACK>();
-  if(getKingSquare<WHITE>().isOnBoard())
+  if(kingSquare<WHITE>().isOnBoard())
     makeKing8Info<WHITE>();
 }
 osl::state::
@@ -93,8 +93,8 @@ NumEffectState::selectCheapPiece(PieceMask effect) const
     ppieces = pieces & promoted.getMask<PAWN>();
     pieces &= ~ppieces;
     if (pieces.any())
-      return getPieceOf(pieces.bsf()+PtypeFuns<PAWN>::indexNum*32);
-    return getPieceOf(ppieces.bsf()+PtypeFuns<PAWN>::indexNum*32);
+      return pieceOf(pieces.bsf()+PtypeFuns<PAWN>::indexNum*32);
+    return pieceOf(ppieces.bsf()+PtypeFuns<PAWN>::indexNum*32);
   }
   pieces = effect.selectBit<LANCE>();
   if (pieces.any()) 
@@ -102,13 +102,13 @@ NumEffectState::selectCheapPiece(PieceMask effect) const
     ppieces = pieces & promoted.getMask<LANCE>();
     pieces &= ~ppieces;
     if (pieces.any())
-      return getPieceOf(pieces.bsf()+PtypeFuns<LANCE>::indexNum*32);
-    return getPieceOf(ppieces.bsf()+PtypeFuns<LANCE>::indexNum*32);
+      return pieceOf(pieces.bsf()+PtypeFuns<LANCE>::indexNum*32);
+    return pieceOf(ppieces.bsf()+PtypeFuns<LANCE>::indexNum*32);
   }
   mask_t king = effect.selectBit<KING>();
   effect.clearBit<KING>();
   if (effect.none())
-    return getPieceOf(king.bsf()+PtypeFuns<KING>::indexNum*32);
+    return pieceOf(king.bsf()+PtypeFuns<KING>::indexNum*32);
   // depends on current piece numbers: <FU 0>, KE 18, GI 22, KI 26, <OU 30>, <KY 32>, KA 36, HI 38, 
 #if OSL_WORDSIZE == 64
   const int index = 0;
@@ -120,14 +120,14 @@ NumEffectState::selectCheapPiece(PieceMask effect) const
   const int num = pieces.any() 
     ? (ppieces.any() ? std::min(pieces.bsf(),ppieces.bsf()) : pieces.bsf()) 
     : ppieces.bsf();
-  return getPieceOf(num + index*32);
+  return pieceOf(num + index*32);
 }
 
 const osl::Piece osl::state::
 NumEffectState::findThreatenedPiece(Player P) const
 {
   assert(! inCheck(P));
-  PieceMask pieces = getOnBoardMask(P) & effectedMask(alt(P));
+  PieceMask pieces = piecesOnBoard(P) & effectedMask(alt(P));
   PieceMask nolance = pieces; nolance.clearBit<LANCE>();
   int pp=-1, npp=-1, ret=-1;
   const int lance_index = PtypeFuns<LANCE>::indexNum; // 64bit: 0, 32bit: 1
@@ -143,18 +143,18 @@ NumEffectState::findThreatenedPiece(Player P) const
       npp = notpromoted.bsr() + i*32;
     ret = std::max(pp, npp);
     if (ret >= PtypeTraits<KNIGHT>::indexMin)
-      return getPieceOf(ret);  
+      return pieceOf(ret);  
   }
   mask_t lance = pieces.selectBit<LANCE>();
   if (lance.any()) {
     mask_t plance = lance & promotedPieces().getMask(lance_index);
     if (plance.any())
-      return getPieceOf(plance.bsr()+lance_index*32);
-    return getPieceOf(lance.bsr()+lance_index*32);
+      return pieceOf(plance.bsr()+lance_index*32);
+    return pieceOf(lance.bsr()+lance_index*32);
   }
   if (ret >= 0) {
     assert(Piece_Table.getPtypeOf(ret) == PAWN);
-    return getPieceOf(ret);
+    return pieceOf(ret);
   }
   return Piece::EMPTY();
 }
@@ -172,7 +172,7 @@ doSimpleMove(Square from, Square to, int promoteMask)
   CArray<PieceMask,2> effected_changed_mask_backup;
   CArray<uint64_t,2> king8infos_backup;
   mobility::MobilityTable mobilityTable;
-  if (getTurn()==BLACK){
+  if (turn()==BLACK){
     apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState >
       ::prologue(*this, from, to, promoteMask, 
 		 oldPiece, num, oldPtypeO, newPtypeO, 
@@ -187,7 +187,7 @@ doSimpleMove(Square from, Square to, int promoteMask)
 		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,king8infos_backup,mobilityTable);
   }
   if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
-    clearPawn(getTurn(),from);
+    clearPawn(turn(),from);
 }
 void osl::state::NumEffectState::
 doCaptureMove(Square from, Square to, Piece target, int promoteMask)
@@ -203,7 +203,7 @@ doCaptureMove(Square from, Square to, Piece target, int promoteMask)
   CArray<PieceMask,2> effected_changed_mask_backup;
   CArray<uint64_t,2> king8infos_backup;
   mobility::MobilityTable mobilityTable;
-  if(getTurn()==BLACK){
+  if(turn()==BLACK){
     apply_move::ApplyDoUndoCaptureMove<BLACK,NumEffectState >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
@@ -219,9 +219,9 @@ doCaptureMove(Square from, Square to, Piece target, int promoteMask)
   }
   const Ptype capturePtype=target.ptype();
   if (capturePtype==PAWN)
-    clearPawn(alt(getTurn()),to);
+    clearPawn(alt(turn()),to);
   if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
-    clearPawn(getTurn(),from);
+    clearPawn(turn(),from);
 }
 
 void osl::state::NumEffectState::
@@ -237,7 +237,7 @@ doDropMove(Square to,Ptype ptype)
   CArray<PieceMask,2> effected_changed_mask_backup;
   CArray<uint64_t,2> king8infos_backup;
   mobility::MobilityTable mobilityTable;
-  if(getTurn()==BLACK){
+  if(turn()==BLACK){
     apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState >
       ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
 		 pin_or_open_backup, king_mobility_backup,
@@ -250,7 +250,7 @@ doDropMove(Square to,Ptype ptype)
 		 effected_mask_backup, effected_changed_mask_backup,king8infos_backup,mobilityTable);
   }
   if (ptype==PAWN)
-    setPawn(getTurn(),to);
+    setPawn(turn(),to);
 }
 
 #ifndef MINIMAL
@@ -273,16 +273,16 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
 	for(int x=9;x>0;x--)
 	{
 	  Square pos(x,y);
-	  if (!(effects1.getEffect(pos)==effects.getEffect(pos)))
+	  if (!(effects1.effectAt(pos)==effects.effectAt(pos)))
 	  {
-	    std::cerr << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
+	    std::cerr << pos << ",real=" << effects.effectAt(pos) << ",ideal=" << effects1.effectAt(pos) << std::endl;
 	  }
 	}
       for(int num=0;num<=39;num++){
 	for(int i=0;i<8;i++){
 	  Direction d=static_cast<Direction>(i);
 	  if(effects.effectedNumTable[num][d]!=effects1.effectedNumTable[num][d]){
-	    std::cerr << "piece=" << getPieceOf(num) << ",num=" << num << ",d=" << d << ",v1=" << effects.effectedNumTable[num][d] << ",v2=" << effects1.effectedNumTable[num][d] << std::endl;
+	    std::cerr << "piece=" << pieceOf(num) << ",num=" << num << ",d=" << d << ",v1=" << effects.effectedNumTable[num][d] << ",v2=" << effects1.effectedNumTable[num][d] << std::endl;
 	  }
 	}
       }
@@ -293,7 +293,7 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
   for (int z=0; z<2; ++z) {
     const Player p = indexToPlayer(z);
 #ifdef ALLOW_KING_ABSENCE
-    if (getKingSquare(p).isPieceStand())
+    if (kingSquare(p).isPieceStand())
       continue;
 #endif
     const PieceMask pin2 = effect_util::Pin::make(*this, p);
@@ -310,7 +310,7 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
     }      
   }
   for (int i=0; i<Piece::SIZE; ++i) {
-    const Piece p = getPieceOf(i);
+    const Piece p = pieceOf(i);
     if (p.isOnBoard()) {
       if (promoted.test(i) != p.isPromoted()) {
 	if (showError)
@@ -341,14 +341,14 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
     for (int y=1; y<=9; ++y) {
       const Square sq(x, y);
       for (int i=0; i<Piece::SIZE; ++i) {
-	if (getEffect(sq).test(i))
+	if (effectAt(sq).test(i))
 	  each_effect[i].set(sq);
-	if (prev.getEffect(sq).test(i))
+	if (prev.effectAt(sq).test(i))
 	  prev_effect[i].set(sq);
       }
       if (! changed_all.test(sq))
       {
-	if (getEffect(sq) != prev.getEffect(sq)) {
+	if (effectAt(sq) != prev.effectAt(sq)) {
 #ifndef MINIMAL
 	  if (show_error)
 	    std::cerr << "changedEffects unset\n" << *this << moved << sq << "\n";	  
@@ -361,8 +361,8 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
 	const Player pl = indexToPlayer(i);
 	if (! changed_squares[pl].test(sq))
 	{
-	  if ((getEffect(sq) & getOnBoardMask(pl))
-	      != (prev.getEffect(sq) & prev.getOnBoardMask(pl))) {
+	  if ((effectAt(sq) & piecesOnBoard(pl))
+	      != (prev.effectAt(sq) & prev.piecesOnBoard(pl))) {
 #ifndef MINIMAL
 	    if (show_error)
 	      std::cerr << "changedEffects unset for " << pl << "\n" << *this << moved << sq << "\n";
@@ -393,7 +393,7 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
     for (int j=0; j<2; ++j) 
     {
       const Player pl = indexToPlayer(j);
-      if (prev.getPieceOf(i).position() == moved.to())
+      if (prev.pieceOf(i).square() == moved.to())
 	continue;		// captured
       if (prev.effectedMask(pl).test(i) != effectedMask(pl).test(i)) {
 	if (! effectedChanged(pl).test(i)) {
@@ -418,14 +418,14 @@ __attribute__ ((used,noinline))
 osl::state::NumEffectState::isAlmostValidMove(Move move) const{
   assert(move.isValid());
   assert(move.isNormal());
-  assert(this->getTurn() == move.player());
+  assert(this->turn() == move.player());
   assert(isValidMoveByRule(move, true));
 
   const Square from=move.from();
   if (from.isPieceStand()) // 打つ手
     return isAlmostValidDrop<show_error>(move);
   const Square to=move.to();
-  const Piece from_piece = this->getPieceAt(from);
+  const Piece from_piece = this->pieceAt(from);
     
   if (! testValidityOtherThanEffect<show_error>(move))
     return false;
@@ -457,7 +457,7 @@ void osl::state::NumEffectState::showEffect(std::ostream& os) const
     os << 'P' << y;  
     for(int x=9;x>0;x--){
       Square pos(x,y);
-      os << record::csa::show(getPieceAt(pos)) << getEffect(pos);
+      os << record::csa::show(pieceAt(pos)) << effectAt(pos);
     }
     os << std::endl;
   }
@@ -480,7 +480,7 @@ makePinOpen(osl::Square target,osl::Player defense)
 {
   PieceMask pins;
   if(target.isPieceStand()) return pins;
-  PieceMask mask=getOnBoardMask(alt(defense));
+  PieceMask mask=piecesOnBoard(alt(defense));
   makePinOpenDir<UL>(target,pins,mask,defense);
   makePinOpenDir<U>(target,pins,mask,defense);
   makePinOpenDir<UR>(target,pins,mask,defense);
@@ -495,7 +495,7 @@ makePinOpen(osl::Square target,osl::Player defense)
 void osl::state::NumEffectState::
 makePinOpen(osl::Player defense)
 {
-  pin_or_open[defense]=makePinOpen(getKingSquare(defense),defense);
+  pin_or_open[defense]=makePinOpen(kingSquare(defense),defense);
 }
 
 const osl::mask_t osl::state::NumEffectState::

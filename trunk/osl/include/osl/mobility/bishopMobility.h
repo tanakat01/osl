@@ -26,7 +26,7 @@ namespace osl
 	assert(p.ptype()==BISHOP || p.ptype()==PBISHOP);
 	assert(p.isOnBoard());
 	assert(p.owner()==P);
-	const Square pos=p.position();
+	const Square pos=p.square();
 	countMobilityBoth<P,true,true>(state,pos,DirectionPlayerTraits<UL,P>::offset(),countAll,countSafe);
 	countMobilityBoth<P,true,true>(state,pos,DirectionPlayerTraits<UR,P>::offset(),countAll,countSafe);
 	countMobilityBoth<P,true,true>(state,pos,DirectionPlayerTraits<DL,P>::offset(),countAll,countSafe);
@@ -43,16 +43,16 @@ namespace osl
        */
       template<Player P>
       static int countAll(const NumEffectState& state,int num){
-	const Square posUL=state.getMobility(UL,num);
-	const Square posUR=state.getMobility(UR,num);
-	const Square posDL=state.getMobility(DL,num);
-	const Square posDR=state.getMobility(DR,num);
+	const Square posUL=state.mobilityOf(UL,num);
+	const Square posUR=state.mobilityOf(UR,num);
+	const Square posDL=state.mobilityOf(DL,num);
+	const Square posDR=state.mobilityOf(DR,num);
 	int count=posDR.y()-posUL.y()+
 	  posDL.y()-posUR.y()-4+
-	  (state.getPieceAt(posUR).template canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posDR).template canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posUL).template canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posDL).template canMoveOn<P>() ? 1 : 0);
+	  (state.pieceAt(posUR).template canMoveOn<P>() ? 1 : 0)+
+	  (state.pieceAt(posDR).template canMoveOn<P>() ? 1 : 0)+
+	  (state.pieceAt(posUL).template canMoveOn<P>() ? 1 : 0)+
+	  (state.pieceAt(posDL).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       template<Player P>
@@ -76,9 +76,9 @@ namespace osl
 	assert(p.owner()==P);
 	assert(Dir == UL || Dir == UR || Dir == DL || Dir == DR);
 	Direction dir = (P == BLACK ? Dir : inverse(Dir));
-	const Square pos = state.getMobility(dir, p.number());
-	int count = std::abs(pos.y() - p.position().y())
-	  - 1 + (state.getPieceAt(pos).template canMoveOn<P>() ? 1 : 0);
+	const Square pos = state.mobilityOf(dir, p.number());
+	int count = std::abs(pos.y() - p.square().y())
+	  - 1 + (state.pieceAt(pos).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       template <Direction dir>
@@ -96,7 +96,7 @@ namespace osl
 	assert(p.ptype()==BISHOP || p.ptype()==PBISHOP);
 	assert(p.isOnBoard());
 	assert(p.owner()==P);
-	const Square pos=p.position();
+	const Square pos=p.square();
 	return 
 	  countMobilitySafe(P,state,pos,DirectionPlayerTraits<UL,P>::offset())+
 	  countMobilitySafe(P,state,pos,DirectionPlayerTraits<UR,P>::offset())+

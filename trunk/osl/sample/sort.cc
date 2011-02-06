@@ -52,7 +52,7 @@ int main(int argc, char **argv)
       NumEffectState state(record.getInitialState());
 
       MoveVector moves;
-      GenerateAllMoves::generate(state.getTurn(), state, moves);
+      GenerateAllMoves::generate(state.turn(), state, moves);
       search::SortCaptureMoves::sortByTakeBack(state, moves);
       std::cout << state << moves << "\n";
     }

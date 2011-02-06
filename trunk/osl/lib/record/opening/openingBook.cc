@@ -253,7 +253,7 @@ WeightedBook::getStateIndex(const SimpleState& state_to_look_for,
     else
     {
       const CompactBoard stateIndexCB = getCompactBoard(stateIndex);
-      const Player turn = stateIndexCB.getTurn();
+      const Player turn = stateIndexCB.turn();
       const bool zero_include = turn == player ? false : true;
       moves = getMoves(stateIndex, zero_include);
     }

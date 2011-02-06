@@ -22,7 +22,7 @@ LegalMoves::generate(const NumEffectState& state, MoveVector& moves)
   {
     // そうでなければ全ての手を生成
     MoveVector all_moves;
-    GenerateAllMoves::generate(state.getTurn(), state, all_moves);
+    GenerateAllMoves::generate(state.turn(), state, all_moves);
     // この指手は，玉の素抜きがあったり，打歩詰の可能性があるので
     // 確認が必要
     using namespace osl::move_classifier;

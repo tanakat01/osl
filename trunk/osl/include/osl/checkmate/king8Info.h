@@ -95,7 +95,7 @@ namespace osl
       unsigned int countMoveCandidate(NumEffectState const& state) const
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Square king=state.getKingSquare<altP>();
+	Square king=state.kingSquare<altP>();
 	return moveCandidateDir<P,UL>(state,king)+
 	  moveCandidateDir<P,U>(state,king)+
 	  moveCandidateDir<P,UR>(state,king)+
@@ -114,7 +114,7 @@ namespace osl
       unsigned int moveCandidateMask(NumEffectState const& state) const
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Square king=state.getKingSquare<altP>();
+	Square king=state.kingSquare<altP>();
 	return (moveCandidateDir<P,UL>(state,king)<<UL)+
 	  (moveCandidateDir<P,U>(state,king)<<U)+
 	  (moveCandidateDir<P,UR>(state,king)<<UR)+
@@ -128,7 +128,7 @@ namespace osl
       bool hasMoveCandidate(NumEffectState const& state) const
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	Square king=state.getKingSquare<altP>();
+	Square king=state.kingSquare<altP>();
 	if(moveCandidateDir<P,U>(state,king)!=0) return true;
 	if(moveCandidateDir<P,UL>(state,king)!=0) return true;
 	if(moveCandidateDir<P,UR>(state,king)!=0) return true;

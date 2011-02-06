@@ -75,10 +75,10 @@ void HistoryToTableTest::testBestMoveInWin()
   CPPUNIT_ASSERT(record->hasUpperBound(limit));
   CPPUNIT_ASSERT_EQUAL(WHITE_WIN, record->lowerBound());
   CPPUNIT_ASSERT_EQUAL(WHITE_WIN, record->upperBound());
-  CPPUNIT_ASSERT(record->bestMove().getMove().isValid());
+  CPPUNIT_ASSERT(record->bestMove().move().isValid());
   CPPUNIT_ASSERT_EQUAL(Move(Square(7,4),Square(8,3),
 			    SILVER,PPAWN,false,WHITE),
-		       record->bestMove().getMove());
+		       record->bestMove().move());
 }
 
 void HistoryToTableTest::testBestMoveInLose()
@@ -118,7 +118,7 @@ void HistoryToTableTest::testBestMoveInLose()
   CPPUNIT_ASSERT(record->hasUpperBound(limit));
   CPPUNIT_ASSERT_EQUAL(WHITE_WIN, record->lowerBound());
   CPPUNIT_ASSERT_EQUAL(WHITE_WIN, record->upperBound());
-  CPPUNIT_ASSERT(record->bestMove().getMove().isInvalid());
+  CPPUNIT_ASSERT(record->bestMove().move().isInvalid());
 }
 
 void HistoryToTableTest::testCurrentState()
@@ -235,7 +235,7 @@ void HistoryToTableTest::testLose()
   CPPUNIT_ASSERT(record->hasUpperBound(limit));
   CPPUNIT_ASSERT_EQUAL(BLACK_WIN, record->lowerBound());
   CPPUNIT_ASSERT_EQUAL(BLACK_WIN, record->upperBound());
-  CPPUNIT_ASSERT(record->bestMove().getMove().isInvalid());
+  CPPUNIT_ASSERT(record->bestMove().move().isInvalid());
 }
 
 // ;;; Local Variables:

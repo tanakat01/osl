@@ -11,13 +11,13 @@ struct osl::rating::Threatmate::Helper
   NumEffectState *state;
   void operator()(Square) 
   {
-    if (state->inCheck(state->getTurn())
-	|| state->inCheck(alt(state->getTurn()))) {
+    if (state->inCheck(state->turn())
+	|| state->inCheck(alt(state->turn()))) {
       result = false;
       return;
     }
     state->changeTurn();
-    *result = ImmediateCheckmate::hasCheckmateMove(state->getTurn(), *state);
+    *result = ImmediateCheckmate::hasCheckmateMove(state->turn(), *state);
     state->changeTurn();
   }
 };
@@ -27,7 +27,7 @@ Threatmate::knight2Step(const NumEffectState& state, Move move, Square king)
 {
   if (move.ptype() != KNIGHT)
     return false;
-  const int y = king.y() + playerToMul(state.getTurn())*4;
+  const int y = king.y() + playerToMul(state.turn())*4;
   if (y != move.to().y())
     return false;
   const int x = move.to().x();
@@ -36,24 +36,24 @@ Threatmate::knight2Step(const NumEffectState& state, Move move, Square king)
 bool osl::rating::
 Threatmate::captureForKnightCheck(const NumEffectState& state, Move move, Square king)
 {
-  const Player defender = alt(state.getTurn());
+  const Player defender = alt(state.turn());
   const CArray<Square,2> knight_position = {{
       Board_Table.nextSquare(defender, king, UUR),
       Board_Table.nextSquare(defender, king, UUL)
     }};
-  const Piece captured = state.getPieceOnBoard(move.to());
+  const Piece captured = state.pieceOnBoard(move.to());
   assert(captured.isPiece());
   for (int i=0; i<2; ++i) {
     const Square kp = knight_position[i];
-    const Piece p = state.getPieceAt(kp);
+    const Piece p = state.pieceAt(kp);
     if (state.hasEffectNotBy(defender, captured, kp))
       continue;
     if (p.isEmpty()
 	&& (unpromote(move.capturePtype()) == KNIGHT
-	    || state.hasPieceOnStand<KNIGHT>(state.getTurn())))
+	    || state.hasPieceOnStand<KNIGHT>(state.turn())))
       return true;
-    if (p.canMoveOn(state.getTurn())
-	&& state.hasEffectByPtypeStrict<KNIGHT>(state.getTurn(), kp))
+    if (p.canMoveOn(state.turn())
+	&& state.hasEffectByPtypeStrict<KNIGHT>(state.turn(), kp))
       return true;
   }
   return false;
@@ -61,12 +61,12 @@ Threatmate::captureForKnightCheck(const NumEffectState& state, Move move, Square
 
 bool osl::rating::Threatmate::isCandidate(const NumEffectState& state, Move move) 
 {
-  const Player defender = alt(state.getTurn());
-  const Square king = state.getKingSquare(defender);
+  const Player defender = alt(state.turn());
+  const Square king = state.kingSquare(defender);
   if (Neighboring8Direct::hasEffectOrAdditional(state, move.ptypeO(), move.to(), king)
       || Neighboring8::isNeighboring8(move.to(), king)
-      || state.selectLong(move.to(), alt(state.getTurn())).any() // todo: refinement
-      || (! move.isDrop() && state.selectLong(move.from(), state.getTurn()).any()) // todo: refinement
+      || state.selectLong(move.to(), alt(state.turn())).any() // todo: refinement
+      || (! move.isDrop() && state.selectLong(move.from(), state.turn()).any()) // todo: refinement
     )
     return true;
   if (move.capturePtype() != PTYPE_EMPTY
@@ -85,9 +85,9 @@ bool osl::rating::Threatmate::isCandidate(const NumEffectState& state, Move move
   if (info.liberty() == 0
       && (knight2Step(state, move, king)
 	  || (! move.isDrop()
-	      && ((state.hasPieceOnStand<KNIGHT>(state.getTurn())
-		   && state.hasEffectFromTo(newPtypeO(state.getTurn(),KNIGHT), move.from(), king))
-		  || state.hasEffectByPtypeStrict<KNIGHT>(state.getTurn(), move.from())))))
+	      && ((state.hasPieceOnStand<KNIGHT>(state.turn())
+		   && state.hasEffectFromTo(newPtypeO(state.turn(),KNIGHT), move.from(), king))
+		  || state.hasEffectByPtypeStrict<KNIGHT>(state.turn(), move.from())))))
     return true;
   return false;
 }

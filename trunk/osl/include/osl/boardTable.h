@@ -1,7 +1,7 @@
 /* directionTable.h
  */
-#ifndef BOARD_TABLE_H
-#define BOARD_TABLE_H
+#ifndef OSL_BOARD_TABLE_H
+#define OSL_BOARD_TABLE_H
 
 #include "osl/direction.h"
 #include "osl/misc/carray.h"
@@ -176,7 +176,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* BOARD_TABLE_H */
+#endif /* OSL_BOARD_TABLE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

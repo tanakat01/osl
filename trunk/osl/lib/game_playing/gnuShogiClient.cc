@@ -62,7 +62,7 @@ GnuShogiClient::readAndProcessCommand()
     return true;
   }
   if (line == "go") {
-    const Player turn = state->state().getTurn();
+    const Player turn = state->state().turn();
     if (! isComputer(turn)) {
       setComputerPlayer(turn, true);
       setComputerPlayer(alt(turn), false);
@@ -136,7 +136,7 @@ GnuShogiClient::processComputerMove(const MoveWithComment& selected,
 				    int my_think_time)
 {
   const Move best_move = selected.move;
-  const Player turn = state->state().getTurn();
+  const Player turn = state->state().turn();
   if ((! best_move.isNormal())
       || (state->isIllegal(best_move)))
   {

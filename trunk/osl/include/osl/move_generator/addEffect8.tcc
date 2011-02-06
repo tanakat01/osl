@@ -32,7 +32,7 @@ namespace osl
 	  Square pos=Add_Effect8_Table.getDropSquare(T,targetForP,i);
 	  if(pos.isPieceStand()) break;
 	  pos=pos.squareForBlack<P>();
-	  if(state.getPieceAt(pos).isEmpty() &&
+	  if(state.pieceAt(pos).isEmpty() &&
 	     (T!=PAWN || !state.isPawnMaskSet<P>(pos.x()))){
 	    if((T==BISHOP || T==ROOK) && 
 	       state.hasEffectByNotPinned<PlayerTraits<P>::opponent>(pos)) continue;
@@ -57,7 +57,7 @@ namespace osl
 	int count=0;
 	for(;;){
 	  Piece p;
-	  for(;(p=state.getPieceAt(from)).isEmpty();from+=offset){
+	  for(;(p=state.pieceAt(from)).isEmpty();from+=offset){
 	    if(T==LANCE)
 	      action.dropMove(from,T,P);
 	    else if(!state.hasEffectBy<altP>(from)){
@@ -95,8 +95,8 @@ namespace osl
 	  Square pos=target+offset;
 	  assert(pos.isOnBoard());
 	  Square from=pos+offset;
-	  if(state.getPieceAt(pos).isEmpty()){
-	    Piece p=state.getPieceAt(from);
+	  if(state.pieceAt(pos).isEmpty()){
+	    Piece p=state.pieceAt(from);
 	    // 一つ置いて短い利きの時のみOK
 	    if(!p.isOnBoardByOwner<P>() ||
 	       !state.hasEffectByPiece(p,pos)) continue;
@@ -121,7 +121,7 @@ namespace osl
 	    assert(!offset1.zero());
 	    Offset offset2=poo.second.second.blackOffset<P>();
 	    assert(!offset2.zero());
-	    Piece p=state.getPieceAt(pos);
+	    Piece p=state.pieceAt(pos);
 	    if(p.isEmpty()){
 	      generateLongDropWithOffset<P,T,Action>(state,pos-offset1,
 						     pos,offset1,2,action);
@@ -157,7 +157,7 @@ namespace osl
       void generateShortMove(NumEffectState const& state,Piece attacker,
 			     Square target, Action& action)
       {
-	Square from=attacker.position();
+	Square from=attacker.square();
 	Offset32 o32=Offset32(from,target).blackOffset32<P>();
 	for(int i=0;;i++){
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(false,T,o32,i);
@@ -169,7 +169,7 @@ namespace osl
 	      (PtypeTraits<T>::isBasic 
 	       && !PtypePlayerTraits<T,P>::canDropTo(pos))))
 	    continue;
-	  Piece p=state.getPieceAt(pos);
+	  Piece p=state.pieceAt(pos);
 	  if(p.isEmpty()){
 	    if(!state.pinOrOpen(P).test(attacker.number()) ||
 	       state.pinnedCanMoveTo<P>(attacker,pos))
@@ -188,37 +188,37 @@ namespace osl
       bool findBlocker(NumEffectState const& state,Piece attacker, Square target, Square from,Square& pos,Piece& blocker, Offset offset)
       {
 	if(state.hasEffectByPiece(attacker,pos)){
-	  blocker=state.getPieceAt(pos);
+	  blocker=state.pieceAt(pos);
 	  if(!blocker.isEmpty()) return blocker.isOnBoardByOwner<P>();
 	  pos-=offset;
 	  if(abs(pos.x()-target.x())>1 || abs(pos.y()-target.y())>1)
 	    return false;
-	  blocker=state.getPieceAt(pos);
+	  blocker=state.pieceAt(pos);
 	  return blocker.isOnBoardByOwner<P>();
 	}
 	else{
 	  // TODO effectedNumTableを使える?
 	  for(Square pos1=from+offset;pos1!=pos;pos1+=offset){
-	    Piece p=state.getPieceAt(pos1);
+	    Piece p=state.pieceAt(pos1);
 	    if(!p.isEmpty()){
 	      if(!p.isOnBoardByOwner<P>()) return false;
 	      if(!Ptype_Table.getEffect(p.ptypeO(),pos1,pos).hasEffect()){
 		blocker=p;
 		for(pos1+=offset;pos1!=pos;pos1+=offset){
-		  p=state.getPieceAt(pos1);
+		  p=state.pieceAt(pos1);
 		  if(!p.isEmpty()){
 		    if(!p.isOnBoardByOwner<P>() ||
 		       !Ptype_Table.getEffect(p.ptypeO(),pos1,pos).hasEffect()) return false;
 		  }
 		}
-		pos=blocker.position();
+		pos=blocker.square();
 		return true;
 	      }
 	      if(pos1==pos-offset &&
 		 (pos+offset).isOnBoard() &&
 		 !Ptype_Table.getEffect(p.ptypeO(),pos1,pos+offset).hasEffect()){
 		blocker=p;
-		pos=blocker.position();
+		pos=blocker.square();
 		return true;
 	      }
 	      return false;
@@ -244,7 +244,7 @@ namespace osl
       {
 	Piece p;
 	for(Square pos=to+offset;pos!=from;pos+=offset){
-	  Piece p=state.getPieceAt(pos);
+	  Piece p=state.pieceAt(pos);
 	  if(!p.isEmpty()){
 	    if(!p.isOnBoardByOwner<P>() ||
 	       !Ptype_Table.getEffect(p.ptypeO(),pos,to).hasEffect()){
@@ -287,7 +287,7 @@ namespace osl
       void generateLongMove(NumEffectState const& state,Piece attacker,
 			    Square target, Action& action)
       {
-	Square from=attacker.position();
+	Square from=attacker.square();
 	// 飛車，角はpromoteできる時はpromoteする手を生成済み
 	if((T==ROOK || T==BISHOP) && from.canPromote<P>())
 	  return;
@@ -317,7 +317,7 @@ namespace osl
 	  if(!pos.isOnBoard()) continue;
 	  if ((!canPromote(T) || !pos.canPromote<P>()) &&
 	      state.hasEffectByPiece(attacker,pos) &&
-	      state.getPieceAt(pos).isEmpty()){
+	      state.pieceAt(pos).isEmpty()){
 	    if(!state.pinOrOpen(P).test(attacker.number()) ||
 	       state.pinnedCanMoveTo<P>(attacker,pos))
 	      action.simpleMove(from,pos,T,false,P);
@@ -331,7 +331,7 @@ namespace osl
 	  Square pos2=target+op.second.blackOffset<P>();
 	  Piece blocker=Piece::EMPTY();
 	  if(pos1.isOnBoard() && pos2.isOnBoard() &&
-	     state.getPieceAt(pos1).isEmpty() &&
+	     state.pieceAt(pos1).isEmpty() &&
 	     (!canPromote(T) || !pos1.canPromote<P>()) &&
 	     state.hasEffectByPiece(attacker,pos1) &&
 	     canAddLongEffect<P,T>(state,pos1,pos2,blocker)){
@@ -411,7 +411,7 @@ namespace osl
 	 */
 	void operator()(Piece p)
 	{
-	  Square from=p.position();
+	  Square from=p.square();
 	  if (p.isPromotedNotKingGold())
 	  {
 	    if (T==LANCE)
@@ -472,7 +472,7 @@ namespace osl
     generateBigDrop(const NumEffectState& state,Action& action)
     {
       using namespace addeffect8;
-      Square target=state.getKingSquare<PlayerTraits<P>::opponent>();
+      Square target=state.kingSquare<PlayerTraits<P>::opponent>();
       if (state.template hasPieceOnStand<BISHOP>(P)){
 	generateLongDrop<P,BISHOP,Action>(state,target,action);
       }
@@ -487,7 +487,7 @@ namespace osl
     generateNotBigDrop(const NumEffectState& state,Action& action)
     {
       using namespace addeffect8;
-      Square target=state.getKingSquare<PlayerTraits<P>::opponent>();
+      Square target=state.kingSquare<PlayerTraits<P>::opponent>();
       generateShort<P,PAWN,Action>(state,target,action);
       generateLong<P,LANCE,Action>(state,target,action);
       if (state.template hasPieceOnStand<LANCE>(P)){

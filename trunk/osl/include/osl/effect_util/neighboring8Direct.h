@@ -66,8 +66,8 @@ namespace osl
 	  Offset offset=Board_Table.getShortOffset(Offset32(nearest,from));
 	  assert(! offset.zero());
 	  Square pos=from+offset;
-	  Piece p = state.getPieceAt(pos);
-	  for (; p.isEmpty(); pos+=offset, p=state.getPieceAt(pos)) {
+	  Piece p = state.pieceAt(pos);
+	  for (; p.isEmpty(); pos+=offset, p=state.pieceAt(pos)) {
 	    if (pos==nearest)
 	      return true;
 	  }
@@ -75,7 +75,7 @@ namespace osl
 	  if (pos == nearest || state.hasEffectByPiece(p, nearest))
 	    return true;
 	  const Player attack = getOwner(ptypeo);
-	  if (target != state.getKingSquare(alt(attack)))
+	  if (target != state.kingSquare(alt(attack)))
 	    return false;
 	  // new pin?
 	  const Direction dir = longToShort(Board_Table.getLongDirection(attack,Offset32(nearest, from)));

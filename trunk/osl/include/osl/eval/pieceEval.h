@@ -103,8 +103,8 @@ namespace osl
       static int computeDiffAfterMove(const NumEffectState& state,Move move);
       static int computeDiffAfterMove(const NumEffectState& state,Move move)
       {
-	assert(state.getTurn() == move.player());
-	if (state.getTurn() == BLACK)
+	assert(state.turn() == move.player());
+	if (state.turn() == BLACK)
 	  return computeDiffAfterMove<BLACK>(state,move);
 	else
 	  return computeDiffAfterMove<WHITE>(state,move);

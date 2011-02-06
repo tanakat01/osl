@@ -26,14 +26,14 @@ namespace osl
       public:
 	static int valueOf(const Piece king, const Piece defender)
 	{
-	  return valueOf(king, defender.ptypeO(), defender.position());
+	  return valueOf(king, defender.ptypeO(), defender.square());
 	}
 	static int valueOf(Piece king, PtypeO ptypeo, Square position)
 	{
 	  assert(king.ptype() == KING);
 	  if (getOwner(ptypeo) != king.owner())
 	    return 0;
-	  return table.valueOf(king.position(), king.owner(), 
+	  return table.valueOf(king.square(), king.owner(), 
 			       position, getPtype(ptypeo));
 	}
       };

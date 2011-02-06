@@ -39,7 +39,7 @@ namespace osl
       static void generate(const NumEffectState& state, MoveVector& moves)
       {
 	const Square position_king = 
-	  Centering3x3::adjustCenter(state.template getKingSquare<P>());
+	  Centering3x3::adjustCenter(state.template kingSquare<P>());
 	{
 	move_action::Store action(moves);
 	generateTo(state,

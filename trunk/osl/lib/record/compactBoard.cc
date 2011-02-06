@@ -70,10 +70,10 @@ CompactBoard::CompactBoard(const SimpleState& state)
   pieces.reserve(40);
   for (int i = 0; i < 40; i++)
   {
-    pieces.push_back(OPiece(state.getPieceOf(i)));
+    pieces.push_back(OPiece(state.pieceOf(i)));
   }
   std::sort(pieces.begin(), pieces.end(), opiece_sort());
-  turn = state.getTurn();
+  player_to_move = state.turn();
 }
 
 osl::SimpleState osl::record::
@@ -87,7 +87,7 @@ CompactBoard::getState() const
   BOOST_FOREACH(const OPiece& p, pieces) {
     state.setPiece(p.getOwner(), p.getSquare(), p.getPtype());
   }
-  state.setTurn(turn);
+  state.setTurn(turn());
   state.initPawnMask();
   return state;
 }
@@ -95,7 +95,7 @@ CompactBoard::getState() const
 bool osl::record::
 operator==(const CompactBoard& lhs, const CompactBoard& rhs)
 {
-  return (lhs.turn == rhs.turn) && (lhs.pieces == rhs.pieces);
+  return (lhs.turn() == rhs.turn()) && (lhs.pieces == rhs.pieces);
 }
 
 std::ostream& osl::record::
@@ -107,7 +107,7 @@ operator<<(std::ostream& os, const CompactBoard& c)
   {
     writeInt(os, static_cast<int>(c.pieces[i]));
   }
-  writeInt(os, static_cast<int>(c.turn));
+  writeInt(os, static_cast<int>(c.turn()));
   return os;
 }
 
@@ -120,7 +120,7 @@ operator>>(std::istream& is, CompactBoard& c)
   {
     c.pieces.push_back(OPiece(readInt(is)));
   }
-  c.turn = static_cast<Player>(readInt(is));
+  c.player_to_move = static_cast<Player>(readInt(is));
   return is;
 }
 #ifndef MINIMAL

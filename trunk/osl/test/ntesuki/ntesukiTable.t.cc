@@ -133,12 +133,12 @@ void NtesukiTableTest::testErase()
 void generate_valid_moves(const NumEffectState& state,
 			  MoveVector& moves)
 {
-  if (state.inCheck(state.getTurn()))
+  if (state.inCheck(state.turn()))
   {
     GenerateEscapeKing::generate(state, moves);
     return;
   }
-  GenerateAllMoves::generate(state.getTurn(), state, moves);
+  GenerateAllMoves::generate(state.turn(), state, moves);
 
 }
 void NtesukiTableTest::testGC()

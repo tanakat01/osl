@@ -24,8 +24,8 @@ namespace osl
 	static CArray<int, 18> table;
 	static int index(Piece piece)
 	{
-	  return ((piece.owner() == BLACK) ? (piece.position().y() - 1) :
-		  (9 - piece.position().y())) + (piece.isPromoted() ? 9 : 0);
+	  return ((piece.owner() == BLACK) ? (piece.square().y() - 1) :
+		  (9 - piece.square().y())) + (piece.isPromoted() ? 9 : 0);
 	}
       public:
 	enum { DIM = 18 };
@@ -37,7 +37,7 @@ namespace osl
 	       i < PtypeTraits<MajorBasic>::indexLimit;
 	       ++i)
 	  {
-	    const Piece piece = state.getPieceOf(i);
+	    const Piece piece = state.pieceOf(i);
 	    if (piece.isOnBoard())
 	      {
 		if (piece.owner() == BLACK)
@@ -92,15 +92,15 @@ namespace osl
 	static int index(const Piece rook, const int pawn_y)
 	{
 	  const int rook_y =
-	    (rook.owner() == BLACK ? rook.position().y() : 10 - rook.position().y());
+	    (rook.owner() == BLACK ? rook.square().y() : 10 - rook.square().y());
 	  return (rook_y - 1) * 10 + pawn_y + (rook.isPromoted() ? 90 : 0);
 	}
 	static int indexY(const Square king,
 			  const Piece rook, int pawn_y)
 	{
-	  const int x_diff = std::abs(rook.position().x() - king.x());
+	  const int x_diff = std::abs(rook.square().x() - king.x());
 	  const int rook_y =
-	    (rook.owner() == BLACK ? rook.position().y() : 10 - rook.position().y());
+	    (rook.owner() == BLACK ? rook.square().y() : 10 - rook.square().y());
 	  return x_diff * 10 * 9 + (rook_y - 1) * 10 + pawn_y + (rook.isPromoted() ? 810 : 0);
 	}
 	static CArray<MultiInt, 180> table;
@@ -489,10 +489,10 @@ namespace osl
 	template <Player King>
 	static int index(const Square king, const Piece rook, const Piece bishop)
 	{
-	  const int rook_x = std::abs(king.x() - rook.position().x());
-	  const int bishop_x = std::abs(king.x() - bishop.position().x());
-	  const int rook_y = (King == BLACK ? rook.position().y() - king.y() : king.y() - rook.position().y());
-	  const int bishop_y = (King == BLACK ? bishop.position().y() - king.y() : king.y() - bishop.position().y());
+	  const int rook_x = std::abs(king.x() - rook.square().x());
+	  const int bishop_x = std::abs(king.x() - bishop.square().x());
+	  const int rook_y = (King == BLACK ? rook.square().y() - king.y() : king.y() - rook.square().y());
+	  const int bishop_y = (King == BLACK ? bishop.square().y() - king.y() : king.y() - bishop.square().y());
 	  return bishop_y + 8 + 17 * (bishop_x + 9 * (rook_y + 8 + 17 * (rook_x + 9 * ((bishop.owner() == King ? 1 : 0) + 2 * ((rook.owner() == King ? 1 : 0) + 2 * (2 * (bishop.isPromoted() ? 1 : 0) + (rook.isPromoted() ? 1 : 0)))))));
 	}
       };
@@ -557,8 +557,8 @@ namespace osl
 	template <bool SamePlayer, Player P>
 	static int index(Piece rook1, Piece rook2)
 	{
-	  const int y1 = (rook1.isOnBoard() ? rook1.position().y() : 0);
-	  const int y2 = (rook2.isOnBoard() ? rook2.position().y() : 0);
+	  const int y1 = (rook1.isOnBoard() ? rook1.square().y() : 0);
+	  const int y2 = (rook2.isOnBoard() ? rook2.square().y() : 0);
 	  if (SamePlayer)
 	  {
 	    if (P == BLACK)

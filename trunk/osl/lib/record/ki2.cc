@@ -236,7 +236,7 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
     ret += show(to) + show(ptype);
     int has_effect = 0;
     while (pieces.any()) {
-      const Piece p = state.getPieceOf(pieces.takeOneBit());
+      const Piece p = state.pieceOf(pieces.takeOneBit());
       if (p.ptype() == ptype)
 	++has_effect;
     }
@@ -253,17 +253,17 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
     int my_x = 0, my_y = 0;
     while (pieces.any()) {
       const int n = pieces.takeOneBit() + Ptype_Table.getIndex(ptype)*32;
-      const Piece p = state.getPieceOf(n);
+      const Piece p = state.pieceOf(n);
       if (p.ptype() != ptype)
 	continue;
       int index_x = 1, index_y = 1;
-      if (p.position().x() != to.x())
-	index_x = ((p.position().x() - to.x()) * playerToMul(player) > 0)
+      if (p.square().x() != to.x())
+	index_x = ((p.square().x() - to.x()) * playerToMul(player) > 0)
 	  ? 2 : 0;
-      if (p.position().y() != to.y())
-	index_y = ((p.position().y() - to.y()) * playerToMul(player) > 0)
+      if (p.square().y() != to.y())
+	index_y = ((p.square().y() - to.y()) * playerToMul(player) > 0)
 	  ? 2 : 0;
-      if (p.position() == from)
+      if (p.square() == from)
 	my_x = index_x, my_y = index_y;
       x_count[index_x]++;
       y_count[index_y]++;
@@ -279,7 +279,7 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
     else if (x_count[my_x] == 1) {
       if (from.x() == to.x()) {
 	if (isPromoted(ptype) && isMajor(ptype)) {
-	  const Piece l = state.getPieceAt
+	  const Piece l = state.pieceAt
 	    (Square(from.x() - playerToMul(player), from.y()));
 	  if (l.isOnBoardByOwner(player) && l.ptype() == ptype)
 	    ret += K_HIDARI;

@@ -115,15 +115,15 @@ void ProgressEvalTest::testPinBonus()
 		"+\n").getInitialState());
     ProgressEval eval(state);
     endgame::AttackDefense endgame(state);
-    const Piece black_king = state.getKingPiece<BLACK>();
-    const Piece white_king = state.getKingPiece<WHITE>();
+    const Piece black_king = state.kingPiece<BLACK>();
+    const Piece white_king = state.kingPiece<WHITE>();
     const int bonus = eval.calculatePinBonus(state);
     CPPUNIT_ASSERT(bonus < 0);
     CPPUNIT_ASSERT_EQUAL(
       -(endgame.valueOf(black_king, white_king,
-			state.getPieceAt(Square(6, 6))) +
+			state.pieceAt(Square(6, 6))) +
 	endgame.valueOf(black_king, white_king,
-			state.getPieceAt(Square(7, 8)))) / 4 *
+			state.pieceAt(Square(7, 8)))) / 4 *
       eval.progress16().value() / 16,
       bonus);
   }
@@ -144,13 +144,13 @@ void ProgressEvalTest::testPinBonus()
 		"+\n").getInitialState());
     ProgressEval eval(state);
     endgame::AttackDefense endgame(state);
-    const Piece black_king = state.getKingPiece<BLACK>();
-    const Piece white_king = state.getKingPiece<WHITE>();
+    const Piece black_king = state.kingPiece<BLACK>();
+    const Piece white_king = state.kingPiece<WHITE>();
     const int bonus = eval.calculatePinBonus(state);
     CPPUNIT_ASSERT(bonus > 0);
     CPPUNIT_ASSERT_EQUAL(
       -(endgame.valueOf(black_king, white_king,
-		       state.getPieceAt(Square(3, 2))) / 4) *
+		       state.pieceAt(Square(3, 2))) / 4) *
       eval.progress16().value() / 16,
       bonus);
   }

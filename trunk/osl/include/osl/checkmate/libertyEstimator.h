@@ -19,7 +19,7 @@ namespace osl
 			  unsigned int& disproof_number)
       {
 	const Player defender = alt(attacker);
-	const Square king_position = state.getKingSquare(defender);
+	const Square king_position = state.kingSquare(defender);
 	proof_number = Proof_Number_Table.countLiberty
 	  (state, info.libertyCount(), move, king_position, info);
 	disproof_number = 1;

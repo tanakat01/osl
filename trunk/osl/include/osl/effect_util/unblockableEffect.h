@@ -33,7 +33,7 @@ namespace osl
 	  const Direction dir = static_cast<Direction>(i);
 	  const Square to
 	    = Board_Table.nextSquare(player, from, dir);
-	  const Piece target = state.getPieceAt(to);
+	  const Piece target = state.pieceAt(to);
 	  if(!target.isOnBoardByOwner(alt(player)))
 	    continue;
 	  if (state.hasEffectBy(alt(player), to))

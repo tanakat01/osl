@@ -216,7 +216,7 @@ int osl::checkmate::
 ProofNumberTable::countLiberty(const NumEffectState& state, Move move) const
 {
   const Player attack = move.player();
-  const Square king = state.getKingSquare(alt(attack));
+  const Square king = state.kingSquare(alt(attack));
   const King8Info info(state.Iking8Info(alt(attack)));
   return countLiberty(state, info.libertyCount(), move, king, info);
 }
@@ -225,7 +225,7 @@ int osl::checkmate::
 ProofNumberTable::libertyAfterAllDrop(const NumEffectState& state, Player attack,
 				      King8Info info) const
 {
-  assert(state.getTurn() == attack);
+  assert(state.turn() == attack);
   int result = info.libertyCount()-1;
   if (result < 2)
     return 1;
@@ -245,7 +245,7 @@ ProofNumberTable::libertyAfterAllDrop(const NumEffectState& state, Player attack
 int osl::checkmate::
 ProofNumberTable::libertyAfterAllDrop(const NumEffectState& state) const
 {
-  const Player attack = state.getTurn();
+  const Player attack = state.turn();
   const King8Info info(state.Iking8Info(alt(attack)));
   return libertyAfterAllDrop(state, attack, info);
 }
@@ -261,17 +261,17 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state,
 	 i < PtypeTraits<ROOK>::indexLimit; i++)
     {
       // move maskを見て8マス調べる方が良いか?
-      const Piece p = state.getPieceOf(i);
+      const Piece p = state.pieceOf(i);
       assert(isMajor(p.ptype()));
       if (! p.isOnBoardByOwner(attack))
 	continue;
       if (king.squareForBlack(attack).y() > 3 // 1段おまけ
 	  && ! isPromoted(p.ptype()))
       {
-	if (! p.position().canPromote(attack))
+	if (! p.square().canPromote(attack))
 	  continue;
       }
-      if (Neighboring8Direct::hasEffect(state, p.ptypeO(), p.position(),
+      if (Neighboring8Direct::hasEffect(state, p.ptypeO(), p.square(),
 					king))
       {
 	// 本当はそこにbitが立っているかを判定したい．
@@ -311,8 +311,8 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state,
 int osl::checkmate::
 ProofNumberTable::libertyAfterAllMove(const NumEffectState& state) const
 {
-  const Player attack = state.getTurn();
-  const Square king = state.getKingSquare(alt(attack));
+  const Player attack = state.turn();
+  const Square king = state.kingSquare(alt(attack));
   const King8Info info(state.Iking8Info(alt(attack)));
   return libertyAfterAllMove(state, attack, info, king);
 }
@@ -347,8 +347,8 @@ ProofNumberTable::attackEstimation(const NumEffectState& state,
 const osl::checkmate::ProofDisproof osl::checkmate::
 ProofNumberTable::attackEstimation(const NumEffectState& state) const
 {
-  const Player attack = state.getTurn();
-  const Square king = state.getKingSquare(alt(attack));
+  const Player attack = state.turn();
+  const Square king = state.kingSquare(alt(attack));
   const King8Info info(state.Iking8Info(alt(attack)));
   return attackEstimation(state, attack, info, king);
 }

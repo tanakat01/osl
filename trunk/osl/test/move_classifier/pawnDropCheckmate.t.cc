@@ -157,11 +157,11 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
   for (size_t i=0; i<moves.size(); i++)
   {
     ApplyMoveOfTurn::doMove(sstate, moves[i]);
-    const Player turn = sstate.getTurn();
+    const Player turn = sstate.turn();
     if (sstate.inCheck())
       break;
 
-    const Square target = sstate.getKingSquare(alt(turn));
+    const Square target = sstate.kingSquare(alt(turn));
     const Square drop_to 
       = Board_Table.nextSquare(turn, target, D);
     if (! drop_to.isOnBoard())

@@ -56,7 +56,7 @@ forEachRecordFrom(F& func,
 {
   NtesukiMoveGenerator mg;
   NtesukiMoveList all_moves;
-  mg.generateSlow(state.getTurn(), state, all_moves);
+  mg.generateSlow(state.turn(), state, all_moves);
 
   func.enter(record);
 

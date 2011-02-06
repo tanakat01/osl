@@ -11,7 +11,7 @@ template <osl::Player P>
 bool osl::NumEffectState::
 hasEffectByWithRemove(Square target,Square removed) const
 {
-  const Piece piece = getPieceAt(removed);
+  const Piece piece = pieceAt(removed);
   if (! piece.isPiece()) 
     return hasEffectBy<P>(target);
   if (piece.owner() == P) 
@@ -31,7 +31,7 @@ hasEffectByWithRemove(Square target,Square removed) const
     return false;
   const int num=longEffectNumTable()[piece.number()][longToShort(d)];
   return (! Piece::isEmptyNum(num)
-	  && getPieceOf(num).owner()==P);
+	  && pieceOf(num).owner()==P);
 }
 
 #endif /* OSL_NUM_EFFECT_STATE_TCC */

@@ -156,7 +156,7 @@ ProofTreeDepthDfpn::orNode(const HashKey& key, Move& best_move, int height) cons
   }
 
   const HashKey new_key = key.newHashWithMove(record.best_move);
-  const PieceStand next_white_stand = (table->state[height].getTurn() == WHITE) 
+  const PieceStand next_white_stand = (table->state[height].turn() == WHITE) 
     ? white_stand.nextStand(WHITE, record.best_move) : white_stand;
   DfpnRecord new_record = table->table.probe(new_key, next_white_stand);
   if (! new_record.proof_disproof.isCheckmateSuccess())
@@ -193,7 +193,7 @@ ProofTreeDepthDfpn::andNode(const HashKey& key, Move& best_move, int height) con
 
   int result = 0;	// and node で指手がなくて詰 => 逃げられない
   boost::scoped_ptr<Dfpn::DfpnMoveVector> moves(new Dfpn::DfpnMoveVector);
-  if (table->state[height].getTurn() == BLACK)
+  if (table->state[height].turn() == BLACK)
     Dfpn::generateEscape<WHITE>(table->state[height], true, Square(), *moves);
   else
     Dfpn::generateEscape<BLACK>(table->state[height], true, Square(), *moves);

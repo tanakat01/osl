@@ -73,7 +73,7 @@ static bool isCheckDoUndo(const State& state_org,Move move)
 {
   State state = state_org;
   ApplyMoveOfTurn::doMove(state, move);
-  return state.hasEffectBy(move.player(),state.getKingSquare(alt(move.player())));
+  return state.hasEffectBy(move.player(),state.kingSquare(alt(move.player())));
 }
 
 template<typename State> 
@@ -95,7 +95,7 @@ static void testMoveFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
-    Player turn=state.getTurn();
+    Player turn=state.turn();
     {
       Store store(allMoves);
       AllMoves<Store>::

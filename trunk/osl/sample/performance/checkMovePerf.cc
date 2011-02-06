@@ -73,7 +73,7 @@ void nextMoves(State& state,int level,Move lastMove)
       typedef SafeFilter<P,typename State::effect_state_t,Store> action_t;
       action_t safeAction(state,store);
       const Square opKingSquare
-	=state.template getKingSquare<PlayerTraits<P>::opponent>();
+	=state.template kingSquare<PlayerTraits<P>::opponent>();
 #if 1
       if (state.hasEffectBy(P,opKingSquare)) // 逃げる手になっていない
 	return; // 詰
@@ -91,7 +91,7 @@ void nextMoves(State& state,int level,Move lastMove)
     }
     else
     {
-      assert(!state.hasEffectBy(P,state.template getKingSquare<PlayerTraits<P>::opponent>()));
+      assert(!state.hasEffectBy(P,state.template kingSquare<PlayerTraits<P>::opponent>()));
 
       Escape<P,typename State::effect_state_t,Store>::
 	generateKingEscape((effect_t)state, lastMove,store);

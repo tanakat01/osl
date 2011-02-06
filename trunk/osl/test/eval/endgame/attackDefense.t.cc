@@ -75,9 +75,9 @@ void EndgameAttackDeffenseTest::testMax()
 
       for (int j=0; j<Piece::SIZE; ++j)
       {
-	const Piece target = state.getPieceOf(j);
-	const Piece black_king = state.getKingPiece<BLACK>();
-	const Piece white_king = state.getKingPiece<WHITE>();
+	const Piece target = state.pieceOf(j);
+	const Piece black_king = state.kingPiece<BLACK>();
+	const Piece white_king = state.kingPiece<WHITE>();
 
 	const int attack_black = AttackKing::valueOf(black_king, target);
 	const int attack_white = AttackKing::valueOf(white_king, target);

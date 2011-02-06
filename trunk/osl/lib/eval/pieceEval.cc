@@ -27,7 +27,7 @@ osl::PieceEval::PieceEval(const NumEffectState& state)
     }
     else{
       assert(state.isOnBoard(num));
-      Piece p=state.getPieceOf(num);
+      Piece p=state.pieceOf(num);
       ret+=Ptype_Eval_Table.value(p.ptypeO());
     }
   }

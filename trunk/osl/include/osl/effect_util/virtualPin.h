@@ -17,7 +17,7 @@ namespace osl
       {
 	const Offset diff = Board_Table.getOffset(defense, DIR);
 	Piece p;
-	for (p=state.nextPiece(target, diff);;p=state.nextPiece(p.position(), diff)) {
+	for (p=state.nextPiece(target, diff);;p=state.nextPiece(p.square(), diff)) {
 	  if (! p.isPiece())
 	    return false;
 	  if (! remove.test(p.number()))
@@ -34,7 +34,7 @@ namespace osl
       static bool find(const NumEffectState& state, Player defense, const PieceMask& remove);
       static bool find(const NumEffectState& state, Player defense, Square target)
       {
-	return find(state, defense, state.getEffect(target));
+	return find(state, defense, state.effectAt(target));
       }
     };
   }

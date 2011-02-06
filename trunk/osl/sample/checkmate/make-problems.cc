@@ -90,7 +90,7 @@ std::string write_file(const NumEffectState& state, Move move, size_t count)
 bool find_problem(DualDfpn& dfpn, NumEffectState& state)
 {
   HashKey key(state);
-  PathEncoding path(state.getTurn());
+  PathEncoding path(state.turn());
   Move win_move;
   const size_t before = dfpn.totalNodeCount();
   ProofDisproof pdp = dfpn.findProof(max_nodes, state, key, path, win_move);
@@ -122,7 +122,7 @@ void run(const std::string& filename)
 	ApplyMoveOfTurn::doMove(copy, a);
 	if (copy.inCheck())
 	  continue;
-	ApplyMoveOfTurn::doMove(copy, Move::PASS(copy.getTurn()));
+	ApplyMoveOfTurn::doMove(copy, Move::PASS(copy.turn()));
 	if (find_problem(dfpn, copy))
 	  return;
       }

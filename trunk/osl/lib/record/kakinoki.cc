@@ -53,7 +53,7 @@ namespace osl
       }
       if (s.find(K_TORYO) != s.npos)
       {
-	record->setResult((state->getTurn() == BLACK)
+	record->setResult((state->turn() == BLACK)
 			  ? Record::WHITE_WIN : Record::BLACK_WIN);
 	return;
       }
@@ -129,10 +129,10 @@ kakinoki::strToMove(const std::string& s, const SimpleState& state, Move last_mo
     is_promote = true;
 
   if (from.isPieceStand())
-    return Move(to, ptype, state.getTurn());
-  Ptype captured = state.getPieceOnBoard(to).ptype();
+    return Move(to, ptype, state.turn());
+  Ptype captured = state.pieceOnBoard(to).ptype();
   return Move(from, to, is_promote ? promote(ptype) : ptype,
-	      captured, is_promote, state.getTurn());
+	      captured, is_promote, state.turn());
 }
 
 osl::record::kakinoki::

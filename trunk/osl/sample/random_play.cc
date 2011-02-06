@@ -43,7 +43,7 @@ Move selectMove(const NumEffectState& state, const MoveVector& moves)
  */
 bool isMated(const NumEffectState& state)
 { 
-  return state.inCheck(alt(state.getTurn()));
+  return state.inCheck(alt(state.turn()));
 }
 
 int main()

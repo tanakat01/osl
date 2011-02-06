@@ -8,11 +8,11 @@ AttackDefense::setValues(const SimpleState& state, PieceValues& values)
 {
   values.fill(0);
   // 速度は無視
-  const Piece king_black = state.getKingPiece(BLACK);
-  const Piece king_white = state.getKingPiece(WHITE);
+  const Piece king_black = state.kingPiece(BLACK);
+  const Piece king_white = state.kingPiece(WHITE);
   
   for (int i=0; i<Piece::SIZE; i++) {
-    const Piece target = state.getPieceOf(i);
+    const Piece target = state.pieceOf(i);
     values[i] = valueOf(king_black, king_white, target);
   }
 }
@@ -21,10 +21,10 @@ osl::eval::endgame::
 AttackDefense::AttackDefense(const SimpleState& state)
 {
   values.fill(0);
-  const Piece king_black = state.getKingPiece(BLACK);
-  const Piece king_white = state.getKingPiece(WHITE);
+  const Piece king_black = state.kingPiece(BLACK);
+  const Piece king_white = state.kingPiece(WHITE);
   for (int i=0; i<Piece::SIZE; i++) {
-    const Piece target = state.getPieceOf(i);
+    const Piece target = state.pieceOf(i);
     addValue(king_black, king_white, target);
   }
 }
@@ -35,10 +35,10 @@ AttackDefense::update(const SimpleState& new_state, Move last_move)
   if (last_move.isPass())
     return;
 
-  const Piece black_king = new_state.getKingPiece<BLACK>();
-  const Piece white_king = new_state.getKingPiece<WHITE>();
+  const Piece black_king = new_state.kingPiece<BLACK>();
+  const Piece white_king = new_state.kingPiece<WHITE>();
   const Square to = last_move.to();
-  const Player player = new_state.getTurn();
+  const Player player = new_state.turn();
 
   if (last_move.isDrop()) {
     assert(last_move.ptype() != KING);
@@ -72,7 +72,7 @@ AttackDefense::update(const SimpleState& new_state, Move last_move)
   reset();
 
   for (int i=0; i<Piece::SIZE; i++) {
-    const Piece target = new_state.getPieceOf(i);
+    const Piece target = new_state.pieceOf(i);
     addValue(black_king, white_king, target);
   }
 }
@@ -83,18 +83,18 @@ AttackDefense::updateKingMove(const SimpleState& state,
 {
   reset();
   
-  const Piece old_king = state.getPieceOnBoard(from);
+  const Piece old_king = state.pieceOnBoard(from);
   const Player player = old_king.owner();
   assert(old_king.ptype() == KING);
   const Piece new_king = Piece::makeKing(player, to);
   
   const Piece king_black
-    = (player == BLACK) ? new_king : state.getKingPiece(BLACK);
+    = (player == BLACK) ? new_king : state.kingPiece(BLACK);
   const Piece king_white
-    = (player == WHITE) ? new_king : state.getKingPiece(WHITE);
+    = (player == WHITE) ? new_king : state.kingPiece(WHITE);
 
   for (int i=0; i<Piece::SIZE; i++) {
-    const Piece target = state.getPieceOf(i);
+    const Piece target = state.pieceOf(i);
     if (target == old_king)
       addValue(king_black, king_white, new_king);
     else
@@ -108,18 +108,18 @@ AttackDefense::updateKingMove(const SimpleState& state,
 {
   reset();
 
-  const Piece old_king = state.getPieceOnBoard(from);
+  const Piece old_king = state.pieceOnBoard(from);
   const Player player = old_king.owner();
   assert(old_king.ptype() == KING);
   const Piece new_king = Piece::makeKing(player, to);
   
   const Piece king_black
-    = (player == BLACK) ? new_king : state.getKingPiece(BLACK);
+    = (player == BLACK) ? new_king : state.kingPiece(BLACK);
   const Piece king_white
-    = (player == WHITE) ? new_king : state.getKingPiece(WHITE);
+    = (player == WHITE) ? new_king : state.kingPiece(WHITE);
 
   for (int i=0; i<Piece::SIZE; i++) {
-    const Piece target = state.getPieceOf(i);
+    const Piece target = state.pieceOf(i);
     if (target == old_king)
       addValue(king_black, king_white, new_king);
     else if (target == captured)
@@ -132,8 +132,8 @@ AttackDefense::updateKingMove(const SimpleState& state,
 int osl::eval::endgame::
 AttackDefense::expect(const SimpleState& state, Move move) const 
 {
-  const Piece black_king = state.getKingPiece<BLACK>();
-  const Piece white_king = state.getKingPiece<WHITE>();
+  const Piece black_king = state.kingPiece<BLACK>();
+  const Piece white_king = state.kingPiece<WHITE>();
   const Square to = move.to();
   if (move.isDrop()) {
     const PtypeO ptypeO = move.ptypeO();
@@ -144,14 +144,14 @@ AttackDefense::expect(const SimpleState& state, Move move) const
     return value() + inc - dec;
   }
   const Square from = move.from();
-  const Piece old_piece = state.getPieceOnBoard(from);
+  const Piece old_piece = state.pieceOnBoard(from);
   const PtypeO new_ptypeo = move.ptypeO();
   if (old_piece.ptype() == KING) {
     AttackDefense new_eval = *this;
     if (move.capturePtype() == PTYPE_EMPTY)
       new_eval.updateKingMove(state, from, to);
     else
-      new_eval.updateKingMove(state, from, to, state.getPieceOnBoard(to));
+      new_eval.updateKingMove(state, from, to, state.pieceOnBoard(to));
     return new_eval.value();
   }
   const int inc = valueOf(black_king, white_king, new_ptypeo, to);

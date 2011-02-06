@@ -43,7 +43,7 @@ namespace osl
 	     NtesukiMoveList& moves,
 	     const Square& last_to)
     {
-      assert (state.getTurn() == P);
+      assert (state.turn() == P);
       MoveVector move_candidates;
       LegalMoves::generate(state, move_candidates);
       moves = NtesukiMoveList(state, move_candidates);
@@ -81,7 +81,7 @@ namespace osl
     {
       MoveVector move_candidates;
 
-      const Square pos = state.template getKingSquare<P>();
+      const Square pos = state.template kingSquare<P>();
       const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
 
       if (check)
@@ -92,7 +92,7 @@ namespace osl
       }
 
       typedef move_action::Store action_t;
-      assert (state.getTurn() == P);
+      assert (state.turn() == P);
 
       move_action::Store store_candidates(move_candidates);
 
@@ -105,7 +105,7 @@ namespace osl
       move_generator::CaptureEffectToAroundKing8<P>::
 	generate(state, store_candidates);
       move_generator::GenerateCapture::
-	generate(state.getTurn(), state, last_to, store_candidates);
+	generate(state.turn(), state, last_to, store_candidates);
       //these are non drop moves that could be 'non safe moves'
       MoveVector move_safe;
       using namespace osl::move_classifier;

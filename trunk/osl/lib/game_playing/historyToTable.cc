@@ -117,7 +117,7 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
 void osl::game_playing::
 HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, search::SimpleHashTable& table)
 {
-  const Player Turn = gstate.state().getTurn();
+  const Player Turn = gstate.state().turn();
   NumEffectState state(gstate.getInitialState());
   MoveStack history = gstate.moveHistory();
   HashKey key(state);
@@ -133,7 +133,7 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
       return;
     }
     const MoveWithComment& pv = pv_history[(history.size()-i) % pv_history.size()];
-    if (pv.root == key && state.getTurn() == Turn && !pv.moves.empty()) {
+    if (pv.root == key && state.turn() == Turn && !pv.moves.empty()) {
       if (table.isVerbose()) {
 	std::cerr << "setPV " << record::csa::show(m) << " ";
 	BOOST_FOREACH(Move p, pv.moves)
@@ -152,7 +152,7 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
 	BOOST_FOREACH(Move move, pv.moves) {
 	  SimpleHashRecord *record = table.allocate(cur, 1000);
 	  if (record) {
-	    if (move == Move::PASS(state_copy.getTurn()) // pass is allowed here
+	    if (move == Move::PASS(state_copy.turn()) // pass is allowed here
 		|| state_copy.isValidMove(move)) {
 	      record->setBestMove(move);
 	    }

@@ -41,7 +41,7 @@ int main(int argc,char **argv)
 		    "-\n").getInitialState()));
 
   MoveVector moves;
-  GenerateAllMoves::generate(state.getTurn(),state,moves);
+  GenerateAllMoves::generate(state.turn(),state,moves);
 
   int count = 0;
   misc::PerfMon clock;

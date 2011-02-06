@@ -36,9 +36,9 @@ bool hasEnoughEffect(NumEffectState const& state,Square target,Square pos, const
 		     const PieceMask& on_board_defense,
   Direction dir)
 {
-  assert(state.getKingSquare(P)==target);
+  assert(state.kingSquare(P)==target);
   assert(pos.isOnBoard());
-  PieceMask pieceMask = state.getEffect(pos)&on_board_defense;
+  PieceMask pieceMask = state.effectAt(pos)&on_board_defense;
   if(pieceMask.none()) return false;
   PieceMask pieceMask1=pieceMask&~pinned;
   if(pieceMask1.any()) return true;
@@ -46,9 +46,9 @@ bool hasEnoughEffect(NumEffectState const& state,Square target,Square pos, const
   assert(pieceMask.any());
   do {
     int num=pieceMask.takeOneBit();
-    Piece p=state.getPieceOf(num);
+    Piece p=state.pieceOf(num);
     assert(p.isOnBoardByOwner(P));
-    Square pos1=p.position();
+    Square pos1=p.square();
     assert(Board_Table.getShortOffset(Offset32(pos,target))
 	   == pos-target);
     Direction dir1=Board_Table.getShort8<P>(target,pos1);
@@ -66,7 +66,7 @@ King8Info::hasEffectMask(NumEffectState const& state,Square target, PieceMask pi
 {
   const Player altP=PlayerTraits<P>::opponent;
   Square pos=target-DirectionPlayerTraits<Dir,P>::offset();
-  Piece p=state.getPieceAt(pos);
+  Piece p=state.pieceAt(pos);
   if(p.isEdge())
     return 0ull;
   if(!state.hasEffectBy(P,pos)){
@@ -107,7 +107,7 @@ __attribute__ ((noinline))
 #endif
 osl::checkmate::King8Info::make(NumEffectState const& state,Square target, PieceMask pinned)
 {
-  PieceMask on_board_defense=state.getOnBoardMask(alt(P));
+  PieceMask on_board_defense=state.piecesOnBoard(alt(P));
   on_board_defense.reset(KingTraits<PlayerTraits<P>::opponent>::index);
   uint64_t canMoveMask=
     hasEffectMask<P,UR>(state,target,pinned,on_board_defense)+
@@ -121,9 +121,9 @@ osl::checkmate::King8Info::make(NumEffectState const& state,Square target, Piece
   mask_t longMask=state.selectLong(target,P);
   while(longMask.any()){
     int num=longMask.takeOneBit()+PtypeFuns<LANCE>::indexNum*32;
-    Piece attacker=state.getPieceOf(num);
+    Piece attacker=state.pieceOf(num);
     Direction d=
-      Board_Table.getShort8<P>(target,attacker.position());
+      Board_Table.getShort8<P>(target,attacker.square());
     if((canMoveMask&(0x100<<d))!=0){
       canMoveMask-=((0x100<<d)+0x1000000000000ull);
     }
@@ -145,7 +145,7 @@ King8Info::make(NumEffectState const& state, Square target)
 const osl::checkmate::King8Info osl::checkmate::
 King8Info::make(Player attack, NumEffectState const& state)
 {
-  const Square king=state.getKingSquare(alt(attack));
+  const Square king=state.kingSquare(alt(attack));
   if (attack == BLACK)
     return make<BLACK>(state, king);
   else
@@ -156,7 +156,7 @@ const osl::checkmate::King8Info osl::checkmate::
 King8Info::makeWithPin(Player attack, NumEffectState const& state,
 		       const PieceMask& pins)
 {
-  const Square king=state.getKingSquare(alt(attack));
+  const Square king=state.kingSquare(alt(attack));
   if (attack == BLACK)
     return make<BLACK>(state, king, pins);
   else

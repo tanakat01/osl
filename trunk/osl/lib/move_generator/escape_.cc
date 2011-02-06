@@ -12,7 +12,7 @@ void osl::GenerateEscapeKing::generate(const NumEffectState& state, MoveVector& 
   {
     typedef move_action::Store store_t;
     store_t store(out);
-    const Piece king =state.getKingPiece(state.getTurn());
+    const Piece king =state.kingPiece(state.turn());
     move_generator::GenerateEscapeOfTurn::generate(state, king, store);
   }
   MoveVector unpromote_moves;
@@ -27,7 +27,7 @@ void osl::GenerateEscapeKing::generate(const NumEffectState& state, MoveVector& 
 
 void osl::GenerateEscapeKing::generateCheap(const NumEffectState& state, MoveVector& out)
 {
-  if (state.getTurn() == BLACK)
+  if (state.turn() == BLACK)
     move_generator::GenerateEscape<BLACK>::generateCheapKingEscape(state, out);
   else
     move_generator::GenerateEscape<WHITE>::generateCheapKingEscape(state, out);

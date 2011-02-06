@@ -19,10 +19,10 @@ namespace osl
       template<Player P,class Action>
       void generate(const NumEffectState& state,Square target,Action& action,PieceMask pieces)
       {
-	Piece p1=state.getPieceAt(target);
+	Piece p1=state.pieceAt(target);
 	while(pieces.any()){
 	  int num=pieces.takeOneBit();
-	  Piece p=state.getPieceOf(num);
+	  Piece p=state.pieceOf(num);
 	  if(state.pinOrOpen(P).test(num) && !state.pinnedCanMoveTo<P>(p,target))
 	    continue;
 	  PieceOnBoard<Action>::template generatePiece<P>(state,p,target,p1,action);
@@ -36,7 +36,7 @@ namespace osl
     generate(const NumEffectState& state,Square target,Action& action)
     {
       assert(target.isOnBoard());
-      PieceMask pieces=state.getOnBoardMask(P)&state.getEffect(target);
+      PieceMask pieces=state.piecesOnBoard(P)&state.effectAt(target);
       capture::generate<P,Action>(state,target,action,pieces);
     }
 
@@ -45,7 +45,7 @@ namespace osl
     void Capture<Action>::
     escapeByCapture(const NumEffectState& state,Square target,Piece piece,Action& action)
     {
-      PieceMask pieces=state.getOnBoardMask(P)&state.getEffect(target);
+      PieceMask pieces=state.piecesOnBoard(P)&state.effectAt(target);
       pieces.reset(piece.number());
       capture::generate<P,Action>(state,target,action,pieces);
     }
@@ -64,7 +64,7 @@ generate1(const NumEffectState& state,Square target,
     move = state.findCheapThreat(P, target);
   if (move.isPiece())
     PieceOnBoard<Action>::template generatePiece<P>
-      (state,move,target,state.getPieceAt(target),action);
+      (state,move,target,state.pieceAt(target),action);
 }
 
 

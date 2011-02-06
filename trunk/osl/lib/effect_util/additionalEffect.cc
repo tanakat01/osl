@@ -8,7 +8,7 @@ bool osl::effect_util::
 AdditionalEffect::hasEffect(const NumEffectState& state, Square target, 
 			       Player attack)
 {
-  PieceMask direct = state.getEffect(target) & state.getOnBoardMask(attack);
+  PieceMask direct = state.effectAt(target) & state.piecesOnBoard(attack);
   PieceMask mask;
   mask.setAll();
   mask.clearBit<KNIGHT>();
@@ -16,10 +16,10 @@ AdditionalEffect::hasEffect(const NumEffectState& state, Square target,
   
   while (direct.any()) {
     const int num = direct.takeOneBit();
-    const Square p = state.getPieceOf(num).position();
+    const Square p = state.pieceOf(num).square();
     const Direction d=Board_Table.getShort8<BLACK>(p,target);
     const int num1=state.longEffectNumTable()[num][d];
-    if(!Piece::isEmptyNum(num1) && state.getPieceOf(num1).owner()==attack) return true;
+    if(!Piece::isEmptyNum(num1) && state.pieceOf(num1).owner()==attack) return true;
   }
   return false;
 }
@@ -56,7 +56,7 @@ AdditionalEffect::find(const NumEffectState& state, Square target,
 {
   BOOST_FOREACH(Piece p, direct_effects)
   {
-    const Square from = p.position();
+    const Square from = p.square();
     const Offset32 diff32 = Offset32(from, target);
     const Offset step = Board_Table.getShortOffsetNotKnight(diff32);
     if (step.zero())
@@ -65,9 +65,9 @@ AdditionalEffect::find(const NumEffectState& state, Square target,
     Piece candidate=state.nextPiece(from, step);
     if (! candidate.isPiece())
       continue;
-    const Offset32 diff_reverse = Offset32(target,candidate.position());
+    const Offset32 diff_reverse = Offset32(target,candidate.square());
     for (; candidate.isPiece(); 
-	 candidate=state.nextPiece(candidate.position(), step))
+	 candidate=state.nextPiece(candidate.square(), step))
     {
       const EffectContent effect 
 	= Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);

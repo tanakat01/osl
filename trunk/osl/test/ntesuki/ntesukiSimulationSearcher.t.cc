@@ -55,7 +55,7 @@ static void compare_simulation(SimpleState& sstate_orig,
 
   int ntesuki_num = 0;
   TRY_DFPN;
-  ntesuki_num = searcher.searchSlow(state_orig.getTurn());
+  ntesuki_num = searcher.searchSlow(state_orig.turn());
   CATCH_DFPN;
   CPPUNIT_ASSERT_EQUAL(ntesuki_correct,ntesuki_num);
 
@@ -206,7 +206,7 @@ test1Tesuki0()
 			   10000000, &stop_flag, OslConfig::verbose());
   NtesukiTable& table = searcher.getTable();
 
-  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn(), 20000000);
+  const int ntesuki_num = searcher.searchSlow(state_orig.turn(), 20000000);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
   const NtesukiRecord* record_orig = table.allocateRoot(HashKey(state_orig),
 						      PieceStand(WHITE, state_orig), 0);
@@ -294,7 +294,7 @@ test1Tesuki1()
 			   10000000, &stop_flag, OslConfig::verbose());
   NtesukiTable& table = searcher.getTable();
 
-  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn(), 20000000);
+  const int ntesuki_num = searcher.searchSlow(state_orig.turn(), 20000000);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
   const NtesukiRecord* record_orig = table.allocateRoot(HashKey(state_orig),
 						      PieceStand(WHITE, state_orig), 0);
@@ -422,12 +422,12 @@ test0Tesuki0Fail()
 			   100000, &stop_flag, OslConfig::verbose(), 1);
   NtesukiTable& table = searcher.getTable();
 
-  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
+  const int ntesuki_num = searcher.searchSlow(state_orig.turn());
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
   const NtesukiRecord* record_orig = table.allocateRoot(HashKey(state_orig),
 						      PieceStand(WHITE, state_orig), 0);
     
-  PathEncoding path(state_orig.getTurn());
+  PathEncoding path(state_orig.turn());
     
   {
     SimpleState sstate = CsaString(
@@ -502,12 +502,12 @@ test1Tesuki0Fail()
 			   100000, &stop_flag, OslConfig::verbose());
   NtesukiTable& table = searcher.getTable();
 
-  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
+  const int ntesuki_num = searcher.searchSlow(state_orig.turn());
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
   const NtesukiRecord* record_orig = table.allocateRoot(HashKey(state_orig),
 						      PieceStand(WHITE, state_orig), 0);
     
-  PathEncoding path(state_orig.getTurn());
+  PathEncoding path(state_orig.turn());
     
   {
     SimpleState sstate = CsaString(

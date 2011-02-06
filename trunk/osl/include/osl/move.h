@@ -251,12 +251,12 @@ namespace osl
       return makeDirect(intValue()+o.intValue());
     }
     /**
-     * つくってあったmoveの雛形のpositionをsetする．
+     * つくってあったmoveの雛形のsquareをsetする．
      * mのtoは0
      */
-    inline Move newAddTo(Square pos) const{
+    inline Move newAddTo(Square sq) const{
       assert((intValue()&0xff)==0);
-      return Move::makeDirect(intValue()+pos.uintValue());
+      return Move::makeDirect(intValue()+sq.uintValue());
     }
     /**
      * 作ってあったPTYPE_EMPTYのひな形のPTYPEをsetする 

@@ -20,7 +20,7 @@ static int qsearch(osl::state::SimpleState &s, osl::Move lastMove)
   osl::search::SearchState2Core core(state, checkmate_searcher);
   qsearch_t qs(core, table);
   osl::eval::PieceEval ev(state);
-  return qs.search(state.getTurn(), ev, lastMove);
+  return qs.search(state.turn(), ev, lastMove);
 }
 
 int main(int argc, char **argv)
@@ -48,7 +48,7 @@ int main(int argc, char **argv)
 
     osl::state::SimpleState state = book.getBoard(stateIndex);
     int value = qsearch(state,
-			osl::Move::PASS(alt(state.getTurn())));
+			osl::Move::PASS(alt(state.turn())));
 
     const osl::stl::vector<WMove> moves = book.getMoves(stateIndex);
     for (size_t i = 0; i < moves.size(); i++)
@@ -61,13 +61,13 @@ int main(int argc, char **argv)
       int diff = newValue - value;
 
       // the loss too big
-      if ((state.getTurn() == osl::BLACK && diff < -threshold)
-	  || (state.getTurn() == osl::WHITE && diff > threshold))
+      if ((state.turn() == osl::BLACK && diff < -threshold)
+	  || (state.turn() == osl::WHITE && diff > threshold))
 	std::cout << "----" << std::endl
 		  << state << osl::record::csa::show(move) << std::endl;
       // the gain too big
-      if ((state.getTurn() == osl::BLACK && diff > threshold)
-	  || (state.getTurn() == osl::WHITE && diff < -threshold))
+      if ((state.turn() == osl::BLACK && diff > threshold)
+	  || (state.turn() == osl::WHITE && diff < -threshold))
 	std::cout << "++++" << std::endl
 		  << state << osl::record::csa::show(move) << std::endl;
 

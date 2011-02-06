@@ -4,8 +4,8 @@
 
 bool osl::threatmate::KfendPredictor::predict(const NumEffectState& state, 
 					      const Move move){
-  const Player turn = alt(state.getTurn());
-  const Square opKingSquare = state.getKingSquare(alt(turn));
+  const Player turn = alt(state.turn());
+  const Square opKingSquare = state.kingSquare(alt(turn));
 
   // Capture Piece
   if (move.capturePtype())

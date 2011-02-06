@@ -196,14 +196,14 @@ namespace osl
       // doUndo
       void pushPass()
       {
-	const Move pass = Move::PASS(current_state.getTurn());
+	const Move pass = Move::PASS(current_state.turn());
 	current_state.changeTurn();
 	current_path.pushMove(pass);
 	move_history.push(pass);
       }
       void popPass()
       {
-	const Move pass = Move::PASS(alt(current_state.getTurn()));
+	const Move pass = Move::PASS(alt(current_state.turn()));
 	current_state.changeTurn();
 	current_path.popMove(pass);
 	move_history.pop();
@@ -354,7 +354,7 @@ namespace osl
 				 int node_limit, Move& checkmate_move, 
 				 Move last_move, bool parallel=false)
       {
-	if (state.getTurn() == BLACK)
+	if (state.turn() == BLACK)
 	  return isWinningState<BLACK>
 	    (search, state, key, path, node_limit, checkmate_move, last_move, parallel);
 	else
@@ -390,7 +390,7 @@ namespace osl
 	current_state.changeTurn();
 	HashKey threatmate_hash = currentHash();
 	threatmate_hash.changeTurn();
-	const PathEncoding threatmate_path(current_state.getTurn());
+	const PathEncoding threatmate_path(current_state.turn());
 	const Player Opponent = PlayerTraits<P>::opponent;
 	bool threatmate;
 #ifdef OSL_DFPN_SMP_SEARCH
@@ -430,7 +430,7 @@ namespace osl
 	const Move last_move = lastMove();
 	if (! last_move.isNormal())
 	  return false;
-	const Square king = state().getKingSquare(state().getTurn());
+	const Square king = state().kingSquare(state().turn());
 	if (curDepth() == 1)
 	  return FirstMoveThreatmate::isMember(last_move, king);
 	return Neighboring8Direct::hasEffect
@@ -452,8 +452,8 @@ namespace osl
       /** turn の側が連続王手で詰ろを逃れている回数 */
       int countCheckAfterThreatmate(Player turn, int depth=1) const
       {
-	assert(((depth % 2) && state().getTurn() == turn)
-	       || ((depth % 2) == 0 && state().getTurn() != turn));
+	assert(((depth % 2) && state().turn() == turn)
+	       || ((depth % 2) == 0 && state().turn() != turn));
 	int result = 0;
 	for (int i=depth;; i+=2) {
 	  if (! hasLastRecord(i) || ! lastRecord(i))
@@ -467,8 +467,8 @@ namespace osl
       }
       int countCheckAfterThreatmateSacrifice(Player turn, int depth=1) const
       {
-	assert(((depth % 2) && state().getTurn() == turn)
-	       || ((depth % 2) == 0 && state().getTurn() != turn));
+	assert(((depth % 2) && state().turn() == turn)
+	       || ((depth % 2) == 0 && state().turn() != turn));
 	assert(depth > 0);
 	int result = 0;
 	for (int i=depth;; i+=2) {

@@ -48,7 +48,7 @@ namespace osl
     static Piece safeCaptureNotByKing(Player P, const NumEffectState& state, 
 				      Square target)
     {
-      const Piece king = state.getKingPiece(P);
+      const Piece king = state.kingPiece(P);
       if (P == BLACK)
 	return safeCaptureNotByKing<BLACK>(state, target, king);
       else
