@@ -6,11 +6,13 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/foreach.hpp>
 
 class generateLegalMovesTest : public CppUnit::TestFixture {
-  CPPUNIT_TEST_SUITE( generateLegalMovesTest );
-  CPPUNIT_TEST( testGenerate );
-  CPPUNIT_TEST( testGenerateWithFullUnpromotions );
+  CPPUNIT_TEST_SUITE(generateLegalMovesTest);
+  CPPUNIT_TEST(testGenerate);
+  CPPUNIT_TEST(testGenerateWithFullUnpromotions);
+  CPPUNIT_TEST(testUnique);
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::SimpleState state;
@@ -18,6 +20,7 @@ class generateLegalMovesTest : public CppUnit::TestFixture {
   generateLegalMovesTest();
   void testGenerate();
   void testGenerateWithFullUnpromotions();
+  void testUnique();
 };
 
 using namespace osl;
@@ -58,6 +61,28 @@ void generateLegalMovesTest::testGenerateWithFullUnpromotions()
   Move m22KA = Move(Square(7,7), Square(2,2), BISHOP,  BISHOP, false, BLACK);
   CPPUNIT_ASSERT(moves.isMember(m22UM));
   CPPUNIT_ASSERT(moves.isMember(m22KA));
+}
+
+void generateLegalMovesTest::testUnique()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE *  *  *  *  *  * -KY\n"
+			 "P2 * +HI-GI *  *  * -KI-GI * \n"
+			 "P3-FU+TO-OU+FU-FU-FU-KE * -FU\n"
+			 "P4 *  *  * -FU *  *  * -FU * \n"
+			 "P5 *  *  *  *  *  * -FU *  * \n"
+			 "P6 *  *  *  *  * +FU *  * +FU\n"
+			 "P7+FU * -TO * +FU * +FU+FU * \n"
+			 "P8 * -HI *  *  *  * +GI+OU * \n"
+			 "P9+KY+KE * +KI * +KI * +KE+KY\n"
+			 "P+00KA\n"
+			 "P-00KA00KI00GI00FU00FU\n"
+			 "-\n").getInitialState());
+  MoveVector moves;
+  LegalMoves::generateWithFullUnpromotions(state, moves);
+  BOOST_FOREACH(Move move, moves) {
+    CPPUNIT_ASSERT_EQUAL(1, std::count(moves.begin(), moves.end(), move));
+  }
 }
 
 // ;;; Local Variables:

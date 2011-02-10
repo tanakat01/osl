@@ -15,7 +15,7 @@ LegalMoves::generate(const NumEffectState& state, MoveVector& moves)
 {
   if (state.inCheck())
   {
-    // 王手がかかっている時は防ぐ手のみを生成
+    // 王手がかかっている時は防ぐ手のみを生成, 王手回避は不成も生成
     GenerateEscapeKing::generate(state, moves);
   }
   else
@@ -45,6 +45,8 @@ LegalMoves::generateWithFullUnpromotions(const NumEffectState& state,
                                          MoveVector& moves)
 {
   generate(state, moves);
+  if (state.inCheck())
+    return;
   for (int i=0, iend=moves.size(); i<iend; ++i) {
     const osl::Move move = moves[i];
     if (move.hasIgnoredUnpromote())
