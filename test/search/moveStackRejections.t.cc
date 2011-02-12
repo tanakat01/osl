@@ -4,6 +4,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/foreach.hpp>
 
 using namespace osl;
 using namespace osl::search;
@@ -12,9 +13,11 @@ class MoveStackRejectionsTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(MoveStackRejectionsTest);
   CPPUNIT_TEST(testProbe);
+  CPPUNIT_TEST(testBug20110212);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testProbe();
+  void testBug20110212();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MoveStackRejectionsTest);
@@ -481,6 +484,38 @@ void MoveStackRejectionsTest::testProbe()
   }
 }
 
+void MoveStackRejectionsTest::testBug20110212()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE-GI * -OU-KI-GI-KE-KY\n"
+			 "P2 *  *  *  * -HI *  * -KA * \n"
+			 "P3-FU+FU-FU-FU-FU-FU-FU-FU-FU\n"
+			 "P4 *  *  *  *  *  *  *  *  * \n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 * +HI *  *  *  *  *  *  * \n"
+			 "P7+FU * +FU+FU+FU+FU+FU+FU+FU\n"
+			 "P8 * +KA *  *  *  *  *  *  * \n"
+			 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			 "P+00KI00FU\n"
+			 "+\n"
+			 ).getInitialState());
+  MoveStack history;
+  CArray<Move,4> moves = {{
+      Move(Square(8,3),Square(8,2),PPAWN,PTYPE_EMPTY,true,BLACK), // +8382TO
+
+      Move(Square(7,1),Square(8,2),SILVER,PPAWN,false,WHITE), // -7182GI
+      Move(Square(8,4),PAWN,BLACK),			      // +0084FU
+      Move::PASS(WHITE),				      // pass
+    }};
+  BOOST_FOREACH(Move move, moves) {
+    history.push(move);
+    ApplyMoveOfTurn::doMove(state, move);
+  }
+  Move m83to(Square(8,4),Square(8,3),PPAWN,PTYPE_EMPTY,true,BLACK);
+  for (int i=-1024; i<=1024; ++i)
+    CPPUNIT_ASSERT(! MoveStackRejections::probe<BLACK>(state,history,4,m83to,0,i));
+  
+}
 
 // ;;; Local Variables:
 // ;;; mode:c++
