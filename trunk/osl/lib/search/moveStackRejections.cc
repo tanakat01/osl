@@ -329,7 +329,8 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
 	}
 	else return false;
       }
-      else if(opOnboardPlus.size()==0 && opOnboardMinus.size()==0 ){
+      else if(opOnboardPlus.size()==0 && opOnboardMinus.size()==0 
+	      && !isPromoted(myOnboardPlus[0].ptypeO()) ){
 	// my drop move
 	return stand.geZero();
       }
