@@ -1648,7 +1648,7 @@ namespace osl
 	  DROP_DIM = PTYPE_SIZE*PTYPE_SIZE, 
 	  ONE_DIM = 2*DROP_DIM*2, DIM = ONE_DIM * EvalStages 
 	};
-	static const Square isBishopForkSquare(const NumEffectState& state, Player defense, const Square a, const Square b);
+	static const Square isBishopForkSquare(const NumEffectState& state, Player defense, const Square a, const Square b, bool maybe_empty=false);
 	static const Square isRookForkSquare(const NumEffectState& state, Player defense, const Square a, const Square b);
 	static int bishopIndex(Ptype a, Ptype b) { return a * PTYPE_SIZE + b; }
 	static int rookIndex(Ptype a, Ptype b) { return bishopIndex(a,b) + DROP_DIM; }
@@ -1667,7 +1667,7 @@ namespace osl
 	 const Square a, const Square b, Piece king);
 	static bool testCenter(const NumEffectState& state, Player defense, 
 			       const Square a, const Square b, Piece king,
-			       Square center);
+			       Square center, bool maybe_empty=false);
       };
 
       class KnightFork

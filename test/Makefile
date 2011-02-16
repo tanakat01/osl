@@ -107,7 +107,8 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o feature/patternLong.t.o \
 	feature/threatmate.t.o
 OPENING_OBJS = openingBook.t.o
-
+MOVE_PROBABILITY_OBJS = feature.t.o featureSet.t.o moveInfo.t.o \
+	stateInfo.t.o
 MISC_OBJS = 
 
 # qualified objects
@@ -115,7 +116,8 @@ Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) 
 Q_NTESUKI_OBJS = $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS))
-Q_RATING_OBJS = $(patsubst %.o,rating/%.o,$(RATING_OBJS))
+Q_RATING_OBJS = $(patsubst %.o,rating/%.o,$(RATING_OBJS)) \
+	$(patsubst %.o,move_probability/%.o,$(MOVE_PROBABILITY_OBJS))
 Q_OPENING_OBJS = $(patsubst %.o,record/opening/%.o,$(OPENING_OBJS))
 TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_OPENING_OBJS) \
  $(MISC_OBJS) $(Q_RATING_OBJS)

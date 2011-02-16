@@ -66,10 +66,11 @@ namespace osl
 	static Weights piece_pair_weights;
 	mutable int cache;
 #ifdef USE_TEST_PROGRESS
-	osl::progress::ml::NewProgress progress;
+	typedef osl::progress::ml::NewProgress progress_t;
 #else
-	osl::progress::Effect5x3 progress;
+	typedef osl::progress::Effect5x3 progress_t;
 #endif
+	progress_t progress;
 	CArray<PieceMask, 2> pin_mask;
 	CArray<PieceMask, 2> effect25; // index: owner of king
 	CArray<PieceMask, 2> effect25_supported; // index: owner of king

@@ -1,5 +1,5 @@
-#ifndef _NUM_SIMPLE_EFFECT_H
-#define _NUM_SIMPLE_EFFECT_H
+#ifndef OSL_NUM_SIMPLE_EFFECT_H
+#define OSL_NUM_SIMPLE_EFFECT_H
 
 #include "osl/effect/numBitmapEffect.h"
 #include "osl/misc/carray.h"
@@ -378,7 +378,7 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Square pos,int piece_nu
   }
 }
 
-#endif // _NUM_SIMPLE_EFFECT_H
+#endif // OSL_NUM_SIMPLE_EFFECT_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
