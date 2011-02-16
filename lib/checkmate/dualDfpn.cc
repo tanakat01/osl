@@ -334,8 +334,8 @@ DualDfpn::runGC(bool verbose, size_t memory_use_ratio_1000)
       }
       if (shared->shared_table_user < 0)
 	return;
-      shared->shared_table_user--;
 #  endif
+      shared->shared_table_user--;
     }
     removed += shared->table[BLACK].smallTreeGC(shared->gc_threshold);
     removed += shared->table[WHITE].smallTreeGC(shared->gc_threshold);
