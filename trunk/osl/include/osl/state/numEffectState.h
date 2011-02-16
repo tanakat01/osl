@@ -174,8 +174,11 @@ namespace osl
 	  & piecesOnBoard(owner).getMask(1);
       }
 
+      bool hasChangedEffects() const {
+	return ! effects.changedEffects(BLACK).isInvalid();
+      }
       const BoardMask changedEffects(Player pl) const{
-	assert(! effects.changedEffects(pl).isInvalid());
+	assert(hasChangedEffects());
 	return effects.changedEffects(pl);
       }
       const BoardMask changedEffects() const{

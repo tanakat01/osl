@@ -150,6 +150,12 @@ namespace osl
       template<Player P>
       bool isPawnMaskSet(int x)const {return isPawnMaskSet(P,x); }
 
+      /** xの筋に歩を打てる */
+      bool canDropPawnTo(Player player, int x) const
+      {
+	return hasPieceOnStand<PAWN>(player) && ! isPawnMaskSet(player, x);
+      }
+
       void setPiece(Player player,Square sq,Ptype ptype);
       void setPieceAll(Player player);
 

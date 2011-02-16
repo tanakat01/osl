@@ -1,0 +1,108 @@
+/* stateInfo.h
+ */
+#ifndef OSL_MOVE_PROBABILITY_STATEINFO_H
+#define OSL_MOVE_PROBABILITY_STATEINFO_H
+
+#include "osl/state/numEffectState.h"
+#include "osl/checkmate/king8Info.h"
+#include "osl/progress/progress16.h"
+#include "osl/stl/vector.h"
+#include "osl/misc/fixedCapacityVector.h"
+#include "osl/container/square8.h"
+#include "osl/container/moveStack.h"
+#include "osl/container/pieceVector.h"
+#include <algorithm>
+
+namespace osl
+{
+  namespace move_probability
+  {
+    struct StateInfo
+    {
+      const NumEffectState *state;
+      const MoveStack *history;
+      Progress16 progress16;
+      PieceVector pin_by_opposing_sliders, king8_long_pieces;
+      CArray<Piece,2> threatened;
+      typedef FixedCapacityVector<int,8> long_attack_t;
+      CArray2d<long_attack_t,40,8> long_attack_cache; // BlockLong
+      typedef CArray<int,16> pattern_square_t;
+      CArray<pattern_square_t,Square::SIZE> pattern_cache;
+      CArray2d<bool,40,2> attack_shadow;
+      PieceMask last_add_effect;
+      Ptype last_move_ptype5;
+      CArray<PieceMask,2> pin;
+      Move threatmate_move;
+      Square8 sendoffs;
+      typedef FixedCapacityVector<std::pair<Square,Piece>,12> pinned_gs_t;
+      pinned_gs_t pinned_gold, pinned_silver;
+      CArray<bool,2> move_candidate_exists; // king => bool
+      mutable NumEffectState copy;
+      BoardMask changed_effects;
+      CArray<std::pair<Piece,Square>,2> checkmate_defender;
+      bool dirty;
+
+      StateInfo() : state(0), history(0), progress16(0), dirty(true)
+      {
+      }
+      StateInfo(const NumEffectState& s, Progress16 p, const MoveStack& h)
+	: state(&s), history(&h), progress16(p), dirty(true)
+      {
+	updateAfterMove();
+      }
+      void reset0(const NumEffectState& s, Progress16 p)
+      {
+	dirty = true;
+	state = &s;
+	progress16 = p;
+	pin_by_opposing_sliders.clear();  
+	king8_long_pieces.clear();
+	long_attack_cache.fill(long_attack_t());
+	clearOldCache();
+      }
+      void reset1(const MoveStack& h)
+      {
+	history = &h;
+      }
+      void finishUpdate();
+      void reset(const NumEffectState& s, Progress16 p,
+		 const MoveStack& h)
+      {
+	reset0(s, p);
+	reset1(h);
+	finishUpdate();
+      }
+      void setThreatmateAuto();
+      void setThreatmate(Move move) { threatmate_move = move; }
+    
+      bool pinByOpposingSliders(Piece p) const 
+      {
+	return std::find(pin_by_opposing_sliders.begin(), pin_by_opposing_sliders.end(),
+			 p) != pin_by_opposing_sliders.end();
+      }
+      King8Info king8Info(Player pl) const
+      {
+	return King8Info(state->Iking8Info(pl));
+      }
+      int progress8() const { return progress16.value()/2; }
+      static std::pair<Piece,Square> findCheckmateDefender(const NumEffectState& state, Player king);
+    private:
+      void clearOldCache();
+      void updateDelayed();
+      void updateAfterMove()
+      {
+	clearOldCache();
+	finishUpdate();
+      }
+      void makePinOfLongPieces();
+      void makeLongAttacks();
+    };
+    bool operator==(const StateInfo& l, const StateInfo& r);
+  }
+}
+
+#endif /* OSL_MOVE_PROBABILITY_STATEINFO_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

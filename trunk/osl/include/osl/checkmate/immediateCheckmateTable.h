@@ -22,10 +22,13 @@ namespace osl
       CArray2d<unsigned short,PTYPE_SIZE,8> noEffectMasks;
     public:
       ImmediateCheckmateTable();
-
+      unsigned char dropPtypeMaskOf(unsigned int liberty_drop_mask) const
+      {
+	return dropPtypeMasks[liberty_drop_mask];
+      }
       unsigned char dropPtypeMask(King8Info canMoveMask) const
       {
-	return dropPtypeMasks[canMoveMask.libertyDropMask()];
+	return dropPtypeMaskOf(canMoveMask.libertyDropMask());
       }
       unsigned int ptypeDropMask(Ptype ptype,King8Info canMoveMask) const
       {

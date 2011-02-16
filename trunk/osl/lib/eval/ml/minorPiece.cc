@@ -1,4 +1,5 @@
 #include "osl/eval/ml/minorPiece.h"
+#include <iostream>
 using osl::MultiInt;
 
 void osl::eval::ml::PawnDropX::setUp(const Weights &weights)
@@ -2478,7 +2479,7 @@ inline
 bool osl::eval::ml::BishopRookFork::
 testCenter(const NumEffectState& state, Player defense, 
 	   const Square a, const Square b, Piece king,
-	   Square center)
+	   Square center, bool maybe_empty)
 {
   const Piece p = state.pieceAt(center);
   if (! p.isEmpty() 
@@ -2486,13 +2487,14 @@ testCenter(const NumEffectState& state, Player defense,
 	  && (! state.hasEffectBy(alt(defense), center)
 	      || state.hasEffectNotBy(defense, king, center))))
     return false;
-  return state.isEmptyBetween(center, a, true)
-    && state.isEmptyBetween(center, b, true);
+  return state.isEmptyBetween(center, a, !maybe_empty)
+    && state.isEmptyBetween(center, b, !maybe_empty);
 }
-inline
+
 const osl::Square osl::eval::ml::
 BishopRookFork::isBishopForkSquare(const NumEffectState& state, Player defense, 
-				     const Square a, const Square b)
+				   const Square a, const Square b,
+				   bool maybe_empty)
 {
   const Piece king = state.kingPiece(defense);
   const int cx = b.x() - a.x(), cy = b.y() - a.y();
@@ -2509,7 +2511,7 @@ BishopRookFork::isBishopForkSquare(const NumEffectState& state, Player defense,
   for (size_t i=0; i<centers.size(); ++i) {
     if (! centers[i].isOnBoardRegion())
       continue;
-    if (testCenter(state, defense, a, b, king, centers[i]))
+    if (testCenter(state, defense, a, b, king, centers[i], maybe_empty))
       return centers[i];
   }
   return Square();
