@@ -22,10 +22,10 @@ using namespace osl::move_action;
 class MoveStackRejectionsTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(MoveStackRejectionsTest);
-  CPPUNIT_TEST(testBug20110215);
   CPPUNIT_TEST(testProbe);
-  CPPUNIT_TEST(testCsaFiles);
   CPPUNIT_TEST(testBug20110212);
+  CPPUNIT_TEST(testBug20110215);
+  CPPUNIT_TEST(testCsaFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testProbe();
@@ -36,8 +36,530 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MoveStackRejectionsTest);
 
+static bool testString(const char *str,int alpha=0){
+  CsaString csaString(str);
+  NumEffectState state(csaString.getInitialState());
+  vector<osl::Move> moves=csaString.getRecord().getMoves();
+  MoveStack history;
+  for(int i=0;i<(int)moves.size()-1;i++){
+    Move move=moves[i];
+    history.push(move);
+    ApplyMoveOfTurn::doMove(state, move);
+  }
+  Move lastMove=moves[moves.size()-1];
+  int size=moves.size()-1;
+  if(state.turn()==BLACK)
+    return MoveStackRejections::probe<BLACK>(state,history,size,lastMove,alpha,0);
+  else
+    return MoveStackRejections::probe<WHITE>(state,history,size,lastMove,alpha,0);
+}
+
+
 void MoveStackRejectionsTest::testProbe()
 {
+  {
+    // myPlus = 0, opPlus = 1, opMinus=1, myMinus=0, valid, gt
+    CPPUNIT_ASSERT(testString(
+"P1-KY-HI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  * -KI *  * \n"
+"P3 *  * -KE-GI * -FU-KE-FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU+FU+FU\n"
+"P6+FU * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  * +HI * \n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA\n"
+"P-00KA\n"
+"-\n"
+"-0039KA\n"
+"+2838HI\n"
+"-3928UM\n"
+			      ));
+  }
+  {
+    // myPlus = 0, opPlus = 1, opMinus=1, myMinus=0, valid, eq, rejectSennnichite
+    CPPUNIT_ASSERT(testString(
+"P1-KY-HI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  * -KI *  * \n"
+"P3 *  * -KE-GI * -FU-KE-FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU+FU+FU\n"
+"P6+FU * +FU+FU+FU+FU+FU * -UM\n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA\n"
+"-\n"
+"-1627UM\n"
+"+1828HI\n"
+"-2716UM\n"
+			      ));
+  }
+  {
+    // myPlus = 0, opPlus = 1, opMinus=1, myMinus=0, valid, eq, notrejectSennnichite
+    // alpha is greater than zero, so white prefers the draw game.
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-HI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  * -KI *  * \n"
+"P3 *  * -KE-GI * -FU-KE-FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU+FU+FU\n"
+"P6+FU * +FU+FU+FU+FU+FU * -UM\n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA\n"
+"-\n"
+"-1627UM\n"
+"+1828HI\n"
+"-2716UM\n"
+,100));
+  }
+  {
+    // myPlus = 0, opPlus = 1, opMinus=1, myMinus=0, invalid, gt
+    // the ROOK at square 81 can't capture the PAWN at square 86, 
+    // because there is a ROOK at square 85
+    CPPUNIT_ASSERT(!testString(
+"P1-KY *  *  *  *  *  * -KE-KY\n"
+"P2 *  *  *  *  *  * -KI-OU * \n"
+"P3-FU *  * -GI * -FU-GI-FU-FU\n"
+"P4 *  *  * -KI * -KA-FU *  * \n"
+"P5 * -HI+FU-FU-FU *  *  * +FU\n"
+"P6+FU+HI *  *  * +FU *  *  * \n"
+"P7 * +FU * +FU+FU+GI+FU *  * \n"
+"P8 * +KA+KI *  *  * +GI *  * \n"
+"P9+KY *  *  *  * +KI+OU+KE+KY\n"
+"P+00KE00FU\n"
+"P-00KE00FU00FU\n"
+"-\n"
+"-8575HI\n"
+"+0076FU\n"
+"-0085FU\n"
+"+7675FU\n"
+"-8586FU\n"
+"+0081HI\n"
+"-0085HI\n"
+			      ));
+  }
+  {
+    // myPlus = 0, opPlus = 1, opMinus=2, myMinus=0, valid, eq, rejectSennnichite
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-HI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  * -KI *  * \n"
+"P3 *  * -KE-GI * -FU-KE-FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6+FU * +FU+FU+FU+FU+FU * -UM\n"
+"P7 * +FU+KE+KI * +GI+KE+FU * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA\n"
+"-\n"
+"-1627UM\n"
+"+1828HI\n"
+"-2716UM\n"
+			      ));
+  }
+  {
+    // myPlus = 0, opPlus = 1, opMinus=1, myMinus=1, valid, eq, rejectSennnichite
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-HI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  * -KI *  * \n"
+"P3 *  * -KE-GI * -FU-KE * -FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU+FU+FU\n"
+"P6+FU * +FU+FU+FU+FU+FU * -UM\n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  * -FU+HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA\n"
+"-\n"
+"-1627UM\n"
+"+1828HI\n"
+"-2716UM\n"
+			      ));
+  }
+  {
+    // myPlus=0, opPlus=0, opMinus=1, myMinus=0, !isPromoted, gt
+    CPPUNIT_ASSERT(testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE-FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"+\n"
+"+0024FU\n"
+"-2122RY\n"
+"+2423FU\n"
+"-2223RY\n"
+"+0024FU\n"
+"-2324RY\n"
+"+1816HI\n"
+"-2421RY\n"
+"+1618HI\n"
+			      ));
+  }
+  {
+    // myPlus=0, opPlus=0, opMinus=1, myMinus=0, !isPromoted, eq, rejectSennnichite
+    CPPUNIT_ASSERT(testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE-FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"+\n"
+"+0024FU\n"
+"-2122RY\n"
+"+2423FU\n"
+"-2223RY\n"
+"+1816HI\n"
+"-2321RY\n"
+"+1618HI\n"
+			      ));
+  }
+  {
+    // myPlus=0, opPlus=0, opMinus=1, myMinus=0, !isPromoted, eq, rejectSennnichite
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE-FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"+\n"
+"+0024FU\n"
+"-2122RY\n"
+"+2423FU\n"
+"-2223RY\n"
+"+1816HI\n"
+"-2321RY\n"
+"+1618HI\n",
+			       -100));
+  }
+  {
+    // myPlus=0, opPlus=0, opMinus=1, myMinus=0, isPromoted, eq, rejectSennnichite
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  * -UM * \n"
+"P3 *  * -KE-GI * -FU-KE-TO-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"+\n"
+"+0024FU\n"
+"-2132RY\n"
+"+2423FU\n"
+"-3223RY\n"
+"+1816HI\n"
+"-2332RY\n"
+"+1617HI\n"
+"-3221RY\n"
+"+1718HI\n"
+			      ));
+  }
+  {
+    // myPlus=0, opPlus=0, opMinus=0, myMinus=0 eq, rejectSennnichite
+    CPPUNIT_ASSERT(testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  * -UM * \n"
+"P3 *  * -KE-GI * -FU-KE-TO-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"+\n"
+"+1816HI\n"
+"-2112RY\n"
+"+1618HI\n"
+"-1221RY\n"
+			      ));
+  }
+  {
+    // myPlus=0, opPlus=0, opMinus=0, myMinus=0 eq, notRejectSennnichite
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  * -UM * \n"
+"P3 *  * -KE-GI * -FU-KE-TO-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"+\n"
+"+1816HI\n"
+"-2112RY\n"
+"+1618HI\n"
+"-1221RY\n"
+,100));
+  }
+  {
+    // myPlus=0, opPlus=0, opMinus=2
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE * -FU\n"
+"P4-FU * -FU-FU-FU-GI * +FU * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"+\n"
+"+2423TO\n"
+"-2123RY\n"
+"+3725KE\n"
+"-2325RY\n"
+"+1816HI\n"
+"-2522RY\n"
+"+1618HI\n"
+"-2221RY\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=1, opMinus=1, opPlus=0, valid, ge
+    CPPUNIT_ASSERT(testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE+FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"-\n"
+"-1223UM\n"
+"+1816HI\n"
+"-2312UM\n"
+"+1618HI\n"
+"-2123RY\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=1, opMinus=1, opPlus=0, invalid, ge
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  * -UM * \n"
+"P3 *  * -KE-GI * -FU * +FU * \n"
+"P4-FU * -FU-FU-FU-GI-KE * -FU\n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"-\n"
+"-2223UM\n"
+"+1816HI\n"
+"-2322UM\n"
+"+1617HI\n"
+"-2132RY\n"
+"+1718HI\n"
+"-3223RY\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=1, opMinus=1, opPlus=1
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE+FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"-\n"
+"-1223UM\n"
+"+0025FU\n"
+"-2312UM\n"
+"+2524FU\n"
+"-2123RY\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=1, opMinus=0, opPlus=0, valid, ge
+    CPPUNIT_ASSERT(testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE * -FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU+FU+FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"-\n"
+"-1223UM\n"
+"+1816HI\n"
+"-2312UM\n"
+"+1618HI\n"
+"-2123RY\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=1, opMinus=1, opPlus=0, invalid, ge
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  * -RY-KY\n"
+"P2 *  * -OU-KI *  *  * -UM * \n"
+"P3 *  * -KE-GI * -FU *  *  * \n"
+"P4-FU * -FU-FU-FU-GI-KE * -FU\n"
+"P5 * -FU *  *  *  * -FU+FU+FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"-\n"
+"-2223UM\n"
+"+1816HI\n"
+"-2322UM\n"
+"+1617HI\n"
+"-2132RY\n"
+"+1718HI\n"
+"-3223RY\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=0, opPlus=1, opMinus=1, valid, eq, rejectSennnichite
+    CPPUNIT_ASSERT(testString(
+"P1-KY-KI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE-RY-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"P-00FU\n"
+"+\n"
+"+0025FU\n"
+"-2321RY\n"
+"+2524FU\n"
+"-0023FU\n"
+"+2423TO\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=0, opPlus=1, opMinus=1, valid, eq, notRejectSennnichite
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  *  *  * -UM\n"
+"P3 *  * -KE-GI * -FU-KE-RY-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"P-00FU\n"
+"+\n"
+"+0025FU\n"
+"-2321RY\n"
+"+2524FU\n"
+"-0023FU\n"
+"+2423TO\n"
+,-100));
+  }
+  {
+    // myPlus=1, myMinus=0, opPlus=1, opMinus=0
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  *  * -RY-UM\n"
+"P3 *  * -KE-GI * -FU-KE * -FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"P-00FU\n"
+"+\n"
+"+0026FU\n"
+"-2221RY\n"
+"+2625FU\n"
+"-0024FU\n"
+"+2524FU\n"
+"-2122RY\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=0, opPlus=0, opMinus=0, not promoted
+    CPPUNIT_ASSERT(testString(
+"P1-KY-KI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  *  * -RY-UM\n"
+"P3 *  * -KE-GI * -FU-KE * -FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"P-00FU\n"
+"+\n"
+"+0026FU\n"
+"-2221RY\n"
+"+2625FU\n"
+"-2122RY\n"
+"+2524FU\n"
+			      ));
+  }
+  {
+    // myPlus=1, myMinus=0, opPlus=0, opMinus=0, promoted
+    CPPUNIT_ASSERT(!testString(
+"P1-KY-KI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  *  * -RY-UM\n"
+"P3 *  * -KE-GI * -FU-KE * -FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU * +FU\n"
+"P6 *  * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  *  * +HI\n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA00FU00FU\n"
+"P-00FU\n"
+"+\n"
+"+0025FU\n"
+"-2221RY\n"
+"+2524FU\n"
+"-2122RY\n"
+"+2423TO\n"
+			      ));
+  }
   {
     // 駒損ループの権利を相手に与えるように見えるが，実はその手が存在しない
     NumEffectState state(CsaString(
@@ -712,24 +1234,6 @@ void MoveStackRejectionsTest::testCsaFiles()
       break;
     testFile(OslConfig::testCsaFile(fileName));
   }
-}
-
-static bool testString(const char *str){
-  CsaString csaString(str);
-  NumEffectState state(csaString.getInitialState());
-  vector<osl::Move> moves=csaString.getRecord().getMoves();
-  MoveStack history;
-  for(int i=0;i<(int)moves.size()-1;i++){
-    Move move=moves[i];
-    history.push(move);
-    ApplyMoveOfTurn::doMove(state, move);
-  }
-  Move lastMove=moves[moves.size()-1];
-  int size=moves.size()-1;
-  if(state.turn()==BLACK)
-    return MoveStackRejections::probe<BLACK>(state,history,size,lastMove,0,0);
-  else
-    return MoveStackRejections::probe<WHITE>(state,history,size,lastMove,0,0);
 }
 
 void MoveStackRejectionsTest::testBug20110215()
