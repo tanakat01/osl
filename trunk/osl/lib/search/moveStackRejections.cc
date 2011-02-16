@@ -127,26 +127,6 @@ void osl::search::StateElements::addOpMove(osl::Move move)
   }
 }
 
-template<osl::Player P>
-bool osl::search::StateElements::
-validSimpleMove(osl::state::NumEffectState const& state,
-		osl::search::OnBoardElement const& fromElement,
-		osl::search::OnBoardElement const& toElement) const
-{
-  Square from=fromElement.pos(), to=toElement.pos();
-  PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
-
-  if(fromPtypeO!=toPtypeO &&
-     (fromPtypeO!=unpromote(toPtypeO) ||
-      (!from.canPromote<P>() && !to.canPromote<P>())))
-    return false;
-  EffectContent effect=Ptype_Table.getEffect(fromPtypeO,from,to);
-  if(!effect.hasEffect()) return false;
-  if(effect.hasUnblockableEffect()) return true;
-  Offset o=effect.offset();
-  return state.isEmptyBetween(from,to,o,false);
-}
-
 /**
  * こちらはstateにlastMoveをapplyした後に可能かどうかのチェックをおこなう．
  */
@@ -193,28 +173,6 @@ bool osl::search::StateElements::
 validCaptureMove(osl::state::NumEffectState const& state,
 		 osl::search::OnBoardElement const& fromElement,
 		 osl::search::OnBoardElement const& toElement,
-		 osl::search::OnBoardElement const& captureElement) const
-{
-  Square to=toElement.pos();
-  if(to!=captureElement.pos()) return false;
-  Square from=fromElement.pos();
-  PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
-
-  if(fromPtypeO!=toPtypeO ||
-     (fromPtypeO!=unpromote(toPtypeO) &&
-      !from.canPromote<P>() && !to.canPromote<P>()))
-    return false;
-  EffectContent effect=Ptype_Table.getEffect(fromPtypeO,from,to);
-  if(!effect.hasEffect()) return false;
-  if(effect.hasUnblockableEffect()) return true;
-  Offset o=effect.offset();
-  return state.isEmptyBetween(from,to,o,false);
-}
-template<osl::Player P>
-bool osl::search::StateElements::
-validCaptureMove(osl::state::NumEffectState const& state,
-		 osl::search::OnBoardElement const& fromElement,
-		 osl::search::OnBoardElement const& toElement,
 		 osl::search::OnBoardElement const& captureElement,
 		 osl::Move lastMove) const
 {
@@ -223,9 +181,9 @@ validCaptureMove(osl::state::NumEffectState const& state,
   Square from=fromElement.pos();
   PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
 
-  if(fromPtypeO!=toPtypeO ||
-     (fromPtypeO!=unpromote(toPtypeO) &&
-      !from.canPromote<P>() && !to.canPromote<P>()))
+  if(fromPtypeO!=toPtypeO &&
+     (fromPtypeO!=unpromote(toPtypeO) ||
+      (!from.canPromote<P>() && !to.canPromote<P>())))
     return false;
   EffectContent effect=Ptype_Table.getEffect(fromPtypeO,from,to);
   if(!effect.hasEffect()) return false;
@@ -277,17 +235,19 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
       return false;
     case 0:  // myPlus=0, opPlus=0
       if(opOnboardMinus.size()==1){
-	if(myOnboardMinus.size()==0 && opOnboardMinus.size()==0){
+	if(myOnboardMinus.size()==0){
 	  StandElements localStand(stand);
 	// op drop move
 	  Ptype ptype=getPtype(opOnboardMinus[0].ptypeO());
-	  localStand.sub(ptype);
-	  return localStand.gegtZero(notRejectSennichite);
+	  if(!isPromoted(ptype)){
+	    localStand.sub(ptype);
+	    return localStand.gegtZero(notRejectSennichite);
+	  }
 	}
       }
       else{ // pass moves (including piece loosing cases)
 	if(opOnboardMinus.size()==0 && myOnboardMinus.size()==0){
-	  return stand.gegtZero(notRootMove);
+	  return stand.gegtZero(!notRootMove);
 	}
       }
       return false;
@@ -299,7 +259,8 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
       switch(opOnboardMinus.size()){
       case 1:   // myPlus=1, myMinus=1, opMinus=1
 	if(opOnboardPlus.size()==0){ // my capture move
-	  if(validCaptureMove<P>(state,myOnboardMinus[0],myOnboardPlus[0],opOnboardMinus[0])){
+	  if(validCaptureMove<P>(state,myOnboardMinus[0],myOnboardPlus[0],opOnboardMinus[0],lastMove))
+	    {
 	    StandElements localStand(stand);
 	    Ptype capturePtype=unpromote(getPtype(opOnboardMinus[0].ptypeO()));
 	    // altPに関して減りすぎた分を増やす?
@@ -311,7 +272,7 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
 	return false;
       case 0:   // myPlus=1, myMinus=1, opMinus=0
 	if(opOnboardPlus.size()==0){ // my simple move
-	  return validSimpleMove<P>(state,myOnboardMinus[0],myOnboardPlus[0]) &&
+	  return validSimpleMove<P>(state,myOnboardMinus[0],myOnboardPlus[0],lastMove) &&
 	    stand.geZero();
 	}
 	return false;
@@ -319,7 +280,8 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
     case 0:    // myPlus=1, myMinus=0
       if(opOnboardPlus.size()==1){
 	if(opOnboardMinus.size()==1){
-	  if(validCaptureMove<altP>(state,opOnboardPlus[0],opOnboardMinus[0],myOnboardPlus[0])){
+	    if(validCaptureMove<altP>(state,opOnboardPlus[0],opOnboardMinus[0],myOnboardPlus[0],lastMove))
+	    {
 	    StandElements localStand(stand);
 	    Ptype capturePtype=unpromote(getPtype(myOnboardPlus[0].ptypeO()));
 	    // 次のmoveを実行すると相手に取っては増える．
@@ -413,7 +375,10 @@ probe(osl::state::NumEffectState const& state,osl::container::MoveStack const& h
       elements.addOpMove(m1);
       existNormal=true;
     }
-    if(elements.isLoop()) return false;
+    if(elements.isLoop()){
+      bool notRejectSennichite=osl::eval::betterThan(P,0,alpha) || (i<=checkCountOfAltP*2-1) || (i==curDepth-1);
+      if(elements.stand.gegtZero(notRejectSennichite)) return true;
+    }
     Move m2=history.lastMove(i+1);
     if(m2.isNormal()){
       assert(m2.player()==P);

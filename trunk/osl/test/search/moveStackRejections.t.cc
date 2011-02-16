@@ -1,23 +1,37 @@
+#include "osl/move_generator/allMoves.h"
+#include "osl/move_generator/escape_.h"
+#include "osl/move_action/store.h"
 #include "osl/record/csaString.h"
 #include "osl/search/moveStackRejections.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/record/record.h"
+#include "osl/record/csaRecord.h"
+#include "osl/hash/hashKey.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <boost/foreach.hpp>
+#include <algorithm>
 
 using namespace osl;
 using namespace osl::search;
+using namespace osl::move_generator;
+using namespace osl::move_action;
 
 class MoveStackRejectionsTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(MoveStackRejectionsTest);
+  CPPUNIT_TEST(testBug20110215);
   CPPUNIT_TEST(testProbe);
+  CPPUNIT_TEST(testCsaFiles);
   CPPUNIT_TEST(testBug20110212);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testProbe();
+  void testCsaFiles();
   void testBug20110212();
+  void testBug20110215();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MoveStackRejectionsTest);
@@ -478,8 +492,8 @@ void MoveStackRejectionsTest::testProbe()
     }
     {
       Move m(Square(6,4),Square(6,8),ROOK,PTYPE_EMPTY,false,BLACK);
-      CPPUNIT_ASSERT((MoveStackRejections::probe<BLACK>(state,history,4,m,1,0)));
-      CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,5,m,-1,0)));
+      CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,4,m,1,0)));
+      CPPUNIT_ASSERT((MoveStackRejections::probe<BLACK>(state,history,5,m,-1,0)));
     }
   }
 }
@@ -515,6 +529,587 @@ void MoveStackRejectionsTest::testBug20110212()
   for (int i=-1024; i<=1024; ++i)
     CPPUNIT_ASSERT(! MoveStackRejections::probe<BLACK>(state,history,4,m83to,0,i));
   
+}
+
+
+bool isRejectMove(NumEffectState const& state,MoveStack const& history,Move move,
+		  vector<HashKey> const& record,vector<vector<HashKey> > const& branches,bool showDebug=false)
+{
+  Player player=state.turn();
+  assert(player == move.player());
+  assert(!record.empty());
+  HashKey h=record[record.size()-1].newMakeMove(move);
+  HashKey h_r(h);
+  h_r.changeTurn();
+  assert(record[record.size()-1]==HashKey(state));
+  PieceStand new_stand=h.blackStand();
+  /**
+   * 一手パス，および一手パス+駒損
+   * recで自分の手番の局面に戻るもので，駒損か駒の損得なし
+   */
+  for(int i=(int)record.size()-3; i>=0; i-=2){
+    if(showDebug) std::cerr << "i=" << i << std::endl;
+    const HashKey& old_h=record[i];
+    PieceStand old_stand=old_h.blackStand();
+    assert(old_h.turn()==player);
+    if(old_h.isSameBoard(h_r) &&
+       (old_stand==new_stand||
+	old_stand.hasMoreThan(player,new_stand))){
+      if(showDebug) std::cerr << "type 1" << std::endl;
+      return true;
+    }
+  }
+  /**
+   * ループ(千日手)，およびループ+駒損
+   * recで相手の手番の局面に戻るもので，駒損か駒の損得なし
+   */
+  for(int i=(int)record.size()-2; i>=0; i-=2){
+    if(showDebug) std::cerr << "i=" << i << std::endl;
+    const HashKey& old_h=record[i];
+    PieceStand old_stand=old_h.blackStand();
+    assert(old_h.turn()==alt(player));
+    if(old_h.isSameBoard(h) &&
+       (old_stand==new_stand||
+	old_stand.hasMoreThan(player,new_stand))){
+      if(showDebug) std::cerr << "type 2" << std::endl;
+      return true;
+    }
+  }
+  /**
+   * もっと先祖から一手で行ける局面より駒損か駒の損得なし
+   */
+  for(int i=(int)record.size()-3; i>=0; i-=2){
+    if(showDebug) std::cerr << "i=" << i << std::endl;
+    for(int j=0;j<(int)branches[i].size();j++){
+      const HashKey& old_h=branches[i][j];
+      PieceStand old_stand=old_h.blackStand();
+      assert(old_h.turn()==alt(player));
+      if(old_h.isSameBoard(h) &&
+	 (old_stand==new_stand||
+	  old_stand.hasMoreThan(player,new_stand))){
+	if(showDebug) std::cerr << "type 3" << std::endl;
+	return true;
+      }
+    }
+  }
+  /**
+   * 相手から一手でループか，駒損局面にいける．
+   */
+  {
+    NumEffectState state1(state);
+    ApplyMoveOfTurn::doMove(state1, move);
+    MoveVector allMoves;
+    {
+      if(state1.inCheck())
+	GenerateEscapeKing::generate(state1,allMoves);
+      else{
+	Store store(allMoves);
+	AllMoves<Store>::
+	  generate(state1.turn(),state1,store);
+      }
+      for (int i=(int)allMoves.size()-1; i>=0; --i)
+	if (allMoves[i].hasIgnoredUnpromote())
+	  allMoves.push_back(allMoves[i].unpromote());
+    }
+    BOOST_FOREACH(Move move, allMoves){
+      const HashKey& new_h=h.newMakeMove(move);
+      PieceStand new_stand=new_h.blackStand();
+      for(int i=(int)record.size()-3; i>=0; i-=2){
+	const HashKey& old_h=record[i];
+	PieceStand old_stand=old_h.blackStand();
+	assert(old_h.turn()==player);
+	assert(new_h.turn()==player);
+	if(old_h.isSameBoard(new_h) &&
+	   (old_stand==new_stand||
+	    old_stand.hasMoreThan(player,new_stand))){
+	  if(showDebug) std::cerr << "type 4,i=" << i << std::endl;
+	  return true;
+	}
+      }
+    }
+  }
+  return false;
+}
+template<Player P>
+void testState(NumEffectState const& state,MoveStack const& history,
+	       vector<HashKey> const& rec,vector<vector<HashKey> > & branches){
+  HashKey hashKey=rec[rec.size()-1];
+  vector<HashKey> this_branch;
+  MoveVector allMoves;
+  {
+    if(state.inCheck())
+      GenerateEscapeKing::generate(state,allMoves);
+    else{
+      Store store(allMoves);
+      AllMoves<Store>::
+	generate(state.turn(),state,store);
+    }
+    for (int i=(int)allMoves.size()-1; i>=0; --i)
+      if (allMoves[i].hasIgnoredUnpromote())
+	allMoves.push_back(allMoves[i].unpromote());
+  }
+  BOOST_FOREACH(Move move, allMoves){
+    this_branch.push_back(hashKey.newMakeMove(move));
+    if(MoveStackRejections::probe<P>(state,history,std::max(1,(int)history.size()-3),move,(P==BLACK ? 1 : -1),0)){
+      if(!isRejectMove(state,history,move,rec,branches)){
+	// 本来はassertで落とすべき
+	std::cerr << "#### Error :\n";
+	std::cerr << state << "\n";
+	history.dump(std::cerr);
+	std::cerr << move << "\n";
+	std::cerr << std::endl;
+	CPPUNIT_ASSERT(0);
+      }
+    }
+    else if(isRejectMove(state,history,move,rec,branches,false)){
+      std::cerr << "#### Warning :\n";
+      std::cerr << state << "\n";
+      history.dump(std::cerr);
+      std::cerr << move << "\n";
+      isRejectMove(state,history,move,rec,branches,true);
+      std::cerr << std::endl;
+    }
+  }
+  branches.push_back(this_branch);
+}
+
+static void testFile(const std::string& fileName)
+{
+  if(OslConfig::inUnitTestLong())
+    std::cerr << "testFile(fileName=" << fileName << ")" << std::endl;
+  Record rec=CsaFile(fileName).getRecord();
+  NumEffectState state(rec.getInitialState());
+  vector<osl::Move> moves=rec.getMoves();
+  MoveStack history;
+  vector<HashKey> record;
+  vector<vector<HashKey> > branches;
+  HashKey hash(state);
+  history.push(Move()); history.push(Move());
+  for(unsigned int i=0;i<moves.size();i++){
+    record.push_back(hash);
+    if(state.turn()==BLACK)
+      testState<BLACK>(state,history,record,branches);
+    else
+      testState<WHITE>(state,history,record,branches);
+    Move move=moves[i];
+    ApplyMoveOfTurn::doMove(state, move);
+    hash=hash.newMakeMove(move);
+    history.push(move);
+  }
+}
+
+void MoveStackRejectionsTest::testCsaFiles()
+{
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=3000;
+  if (OslConfig::inUnitTestShort())
+    count=10;
+  std::string fileName;
+  while ((ifs >> fileName) && (++i<count)) {
+    if (fileName == "") 
+      break;
+    testFile(OslConfig::testCsaFile(fileName));
+  }
+}
+
+static bool testString(const char *str){
+  CsaString csaString(str);
+  NumEffectState state(csaString.getInitialState());
+  vector<osl::Move> moves=csaString.getRecord().getMoves();
+  MoveStack history;
+  for(int i=0;i<(int)moves.size()-1;i++){
+    Move move=moves[i];
+    history.push(move);
+    ApplyMoveOfTurn::doMove(state, move);
+  }
+  Move lastMove=moves[moves.size()-1];
+  int size=moves.size()-1;
+  if(state.turn()==BLACK)
+    return MoveStackRejections::probe<BLACK>(state,history,size,lastMove,0,0);
+  else
+    return MoveStackRejections::probe<WHITE>(state,history,size,lastMove,0,0);
+}
+
+void MoveStackRejectionsTest::testBug20110215()
+{
+  {
+    // public-domain/floodgate2010/wdoor+floodgate-900-0+gps_l+Bonanza+20100129073005.csa
+    const char *str=
+"P1-KY *  *  *  *  *  * -KE-KY\n"
+"P2 *  *  *  *  *  * -KI-OU * \n"
+"P3-FU *  * -GI * -FU-GI-FU-FU\n"
+"P4 *  *  * -KI * -KA-FU *  * \n"
+"P5 * -HI+FU-FU-FU *  *  * +FU\n"
+"P6+FU+HI *  *  * +FU *  *  * \n"
+"P7 * +FU * +FU+FU+GI+FU *  * \n"
+"P8 * +KA+KI *  *  * +GI *  * \n"
+"P9+KY *  *  *  * +KI+OU+KE+KY\n"
+"P+00KE00FU\n"
+"P-00KE00FU00FU\n"
+"-\n"
+"-8575HI\n"
+"+0076FU\n"
+"-0085FU\n"
+"+7675FU\n"
+"-8586FU\n"
+"+0081HI\n"
+"-0085HI\n"
+      ;
+    CPPUNIT_ASSERT(!testString(str));
+  }
+  {
+    const char *str=
+"P1 *  *  *  *  *  *  * -KE-KY\n"
+"P2+RY-GI-KI *  *  *  *  *  * \n"
+"P3-KY-FU-KE-GI * -KI *  * -FU\n"
+"P4-KY-OU-FU * -FU *  * -FU * \n"
+"P5 *  *  * +FU * -FU *  *  * \n"
+"P6 * +FU+FU-KA+FU *  * +HI * \n"
+"P7+FU+KI *  * -NK+FU+KE * +FU\n"
+"P8+OU+GI *  *  *  *  *  *  * \n"
+"P9 *  *  *  *  *  *  *  * +KY\n"
+"P+00KA00GI00FU00FU00FU00FU00FU\n"
+"P-00KI\n"
+"-\n"
+"-5767NK\n"
+"+2629HI\n"
+"-0078KI\n"
+"+0099KA\n"
+"-7888KI\n"
+"+9988KA\n"
+"-6688UM\n"
+"+8788KI\n"
+"-0066KA\n"
+"+0087KI\n"
+"-6688UM\n"
+      ;
+    CPPUNIT_ASSERT(testString(str));
+  }
+  //  testFile("/home/ktanaka/work/osl/public-domain/floodgate2010/wdoor+floodgate-900-0+Bonanza+gps_l+20100107000003.csa"); return;
+  {
+    const char *str=
+"P1-KY-HI *  *  *  *  *  * -KY\n"
+"P2 *  * -OU-KI *  * -KI *  * \n"
+"P3 *  * -KE-GI * -FU-KE-FU-FU\n"
+"P4-FU * -FU-FU-FU-GI *  *  * \n"
+"P5 * -FU *  *  *  * -FU+FU+FU\n"
+"P6+FU * +FU+FU+FU+FU+FU *  * \n"
+"P7 * +FU+KE+KI * +GI+KE *  * \n"
+"P8 * +OU+KI+GI *  *  * +HI * \n"
+"P9+KY *  *  *  *  *  *  * +KY\n"
+"P+00KA\n"
+"P-00KA\n"
+"+\n"
+"+2829HI\n"
+"-3536FU\n"
+"+4736GI\n"
+"-0058KA\n"
+"+0047KA\n"
+"-5847UM\n"
+"+3647GI\n"
+"-0035FU\n"
+      ;
+    CPPUNIT_ASSERT(testString(str));
+  }
+  {
+    NumEffectState state(CsaString(
+"P1-KY-KE * -OU *  *  *  * -KY\n"
+"P2 *  *  * -HI *  * -KI-GI * \n"
+"P3-FU *  * +UM-FU-FU-KE * -FU\n"
+"P4 * +FU * -FU *  *  * -FU * \n"
+"P5 *  *  *  *  *  * -FU *  * \n"
+"P6 *  *  *  *  * +FU *  * +FU\n"
+"P7+FU * -TO * +FU * +FU+FU * \n"
+"P8 * -HI *  *  *  * +GI+OU * \n"
+"P9+KY+KE * +KI * +KI * +KE+KY\n"
+"P+00GI00FU\n"
+"P-00KA00KI00GI00FU00FU\n"
+"+\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,11> moves = {{
+	Move(Square(6,3),Square(6,2),PBISHOP,ROOK,false,BLACK), //+6362UM
+	Move(Square(6,1),Square(6,2),KING,PBISHOP,false,WHITE), //-6162OU
+	Move(Square(8,2),ROOK,BLACK), //+0082HI
+	Move(Square(7,2),SILVER,WHITE),//-0072GI
+	Move(Square(8,3),SILVER,BLACK),//+0083GI
+	Move(Square(6,3),BISHOP,WHITE),//-0063KA
+	Move(Square(8,3),Square(7,2),PSILVER,SILVER,true,BLACK),//+8372NG
+	Move(Square(6,3),Square(7,2),BISHOP,PSILVER,false,WHITE),//-6372KA
+	Move(Square(8,3),SILVER,BLACK),//+0083GI
+	Move(Square(7,1),SILVER,WHITE),//-0071GI
+	Move(Square(8,3),Square(7,2),PSILVER,BISHOP,true,BLACK), // +8372NG
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m72gi(Square(7,1),Square(7,2),SILVER,PSILVER,false,WHITE);//-7172GI
+    CPPUNIT_ASSERT(!MoveStackRejections::probe<WHITE>(state,history,11,m72gi,0,0));
+  }
+  {
+    NumEffectState state(CsaString(
+				   "P1 *  *  *  *  *  *  *  *  * \n"
+				   "P2 * +UM+GI * -OU-KI *  *  * \n"
+				   "P3 * +NK * -KY *  *  * -FU * \n"
+				   "P4 *  * -FU-GI-FU-FU-FU *  * \n"
+				   "P5-GI-KY *  *  *  *  * +FU * \n"
+				   "P6-KE-FU+FU+FU+FU+FU+FU+HI * \n"
+				   "P7+GI *  * +KI+KA *  *  *  * \n"
+				   "P8+OU * +KI *  * +KY *  * -RY\n"
+				   "P9 *  *  * -KI *  *  * +KE * \n"
+				   "P+00KE00KY00FU00FU00FU\n"
+				   "P-00FU00FU00FU\n"
+				   "+\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,5> moves = {{
+	Move(Square(9,9),KNIGHT,BLACK), // +0099KE
+	Move(Square(1,8),Square(1,5),PROOK,PTYPE_EMPTY,false,WHITE), // -1815RY
+	Move(Square(2,6),Square(2,8),ROOK,PTYPE_EMPTY,false,BLACK), // +2628HI
+	Move(Square(1,5),Square(1,9),PROOK,PTYPE_EMPTY,false,WHITE), // -1519RY
+	Move(Square(2,8),Square(2,6),ROOK,PTYPE_EMPTY,false,BLACK), // +2826HI
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m18ry(Square(1,9),Square(1,8),PROOK,PTYPE_EMPTY,false,WHITE);
+    CPPUNIT_ASSERT(MoveStackRejections::probe<WHITE>(state,history,5,m18ry,0,0));
+  }
+  {
+    NumEffectState state(CsaString(
+				   "P1 *  *  *  *  *  *  *  *  * \n"
+				   "P2 * +UM+GI * -OU-KI *  *  * \n"
+				   "P3 * +NK * -KY *  *  * -FU * \n"
+				   "P4 *  * -FU-GI-FU-FU-FU *  * \n"
+				   "P5-GI-KY *  *  *  *  * +FU * \n"
+				   "P6-KE-FU+FU+FU+FU+FU+FU+HI * \n"
+				   "P7+GI *  * +KI+KA *  *  *  * \n"
+				   "P8+OU * +KI *  * +KY *  * -RY\n"
+				   "P9+KE *  * -KI *  *  * +KE * \n"
+				   "P+00KY00FU00FU00FU\n"
+				   "P-00FU00FU00FU\n"
+				   "-\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,4> moves = {{
+	Move(Square(1,8),Square(1,5),PROOK,PTYPE_EMPTY,false,WHITE), // -1815RY
+	Move(Square(2,6),Square(2,8),ROOK,PTYPE_EMPTY,false,BLACK), // +2628HI
+	Move(Square(1,5),Square(1,9),PROOK,PTYPE_EMPTY,false,WHITE), // -1519RY
+	Move(Square(2,8),Square(2,6),ROOK,PTYPE_EMPTY,false,BLACK), // +2826HI
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m18ry(Square(1,9),Square(1,8),PROOK,PTYPE_EMPTY,false,WHITE);
+    // root loop
+    CPPUNIT_ASSERT(!MoveStackRejections::probe<WHITE>(state,history,4,m18ry,0,0));
+  }
+  {
+    NumEffectState state(CsaString(
+				   "P1 * +GI *  *  *  *  *  *  * \n"
+				   "P2 * +UM *  * -OU-KI *  *  * \n"
+				   "P3 * +NK * -KY *  *  * -FU * \n"
+				   "P4 *  * -FU-GI-FU-FU-FU *  * \n"
+				   "P5-GI *  *  *  *  *  * +FU * \n"
+				   "P6-KE-FU+FU+FU+FU+FU+FU+HI * \n"
+				   "P7+GI *  * +KI+KA *  *  *  * \n"
+				   "P8+OU * +KI *  * +KY *  * -RY\n"
+				   "P9 *  *  * -KI *  *  * +KE * \n"
+				   "P+00KE00KY00FU00FU00FU\n"
+				   "P-00KY00FU00FU00FU\n"
+				   "+\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,7> moves = {{
+	Move(Square(8,1),Square(7,2),SILVER,PTYPE_EMPTY,false,BLACK), // +8172GI
+	Move(Square(8,5),LANCE,WHITE), // -0085KY
+	Move(Square(9,9),KNIGHT,BLACK), // +0099KE
+	Move(Square(1,8),Square(1,5),PROOK,PTYPE_EMPTY,false,WHITE), // -1815RY
+	Move(Square(2,6),Square(2,8),ROOK,PTYPE_EMPTY,false,BLACK), // +2628HI
+	Move(Square(1,5),Square(1,9),PROOK,PTYPE_EMPTY,false,WHITE), // -1519RY
+	Move(Square(2,8),Square(2,6),ROOK,PTYPE_EMPTY,false,BLACK), // +2826HI
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m18ry(Square(1,9),Square(1,8),PROOK,PTYPE_EMPTY,false,WHITE);
+    CPPUNIT_ASSERT(MoveStackRejections::probe<WHITE>(state,history,7,m18ry,0,0));
+  }
+
+  {
+    NumEffectState state(CsaString(
+				   "P1 * -KE *  *  *  * -OU-KE * \n"
+				   "P2 * -HI *  *  * -KA-KI *  * \n"
+				   "P3 *  *  * +NY * -KI-GI-FU * \n"
+				   "P4 *  * -FU * -FU-FU-FU *  * \n"
+				   "P5-GI+KE *  *  *  *  * +FU+KY\n"
+				   "P6 *  * +FU+FU+FU+FU+FU *  * \n"
+				   "P7+KY+FU+GI+KI *  *  *  *  * \n"
+				   "P8 * +OU+KI+KA *  *  * +HI * \n"
+				   "P9 *  *  *  *  *  *  * +KE * \n"
+				   "P+00KY00FU00FU00FU00FU00FU\n"
+				   "P-00GI00FU\n"
+				   "-\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,4> moves = {{
+	Move(Square(9,6),PAWN,WHITE), // -0096FU
+	Move(Square(9,8),PAWN,BLACK), // +0098FU
+	Move(Square(9,6),Square(9,7),PPAWN,LANCE,true,WHITE), // -9697TO
+	Move(Square(9,8),Square(9,7),PAWN,PPAWN,false,BLACK), // -9897FU
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m97um(Square(4,2),Square(9,7),PBISHOP,PAWN,true,WHITE);
+    CPPUNIT_ASSERT(MoveStackRejections::probe<WHITE>(state,history,4,m97um,0,0));
+  }
+  {
+    NumEffectState state(CsaString(
+				   "P1-KY-KE *  *  *  *  *  * -KY\n"
+				   "P2 * +HI-KA-OU *  * -KI-GI * \n"
+				   "P3-FU *  *  * -FU-FU-KE * -FU\n"
+				   "P4 * +FU * -FU *  *  * -FU * \n"
+				   "P5 *  *  *  *  *  * -FU *  * \n"
+				   "P6 *  *  *  *  * +FU *  * +FU\n"
+				   "P7+FU * -TO * +FU * +FU+FU * \n"
+				   "P8 * -HI *  *  *  * +GI+OU * \n"
+				   "P9+KY+KE * +KI * +KI * +KE+KY\n"
+				   "P+00GI00FU\n"
+				   "P-00KA00KI00GI00FU00FU\n"
+				   "+\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,4> moves = {{
+	Move(Square(8,3),SILVER,BLACK), // +0083GI
+	Move(Square(7,1),SILVER,WHITE), // -0071GI
+	Move(Square(8,3),Square(7,2),PSILVER,BISHOP,true,BLACK), // +8472NG
+	Move(Square(7,1),Square(7,2),SILVER,PSILVER,false,WHITE), // +7172GI
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m72ry(Square(8,2),Square(7,2),PROOK,SILVER,true,BLACK);
+    CPPUNIT_ASSERT(MoveStackRejections::probe<BLACK>(state,history,4,m72ry,0,0));
+  }
+  {
+    NumEffectState state(CsaString(
+				   "P1-KY-KE-GI-KI-HI *  * -KE-KY\n"
+				   "P2 *  * -OU *  *  * -KI *  * \n"
+				   "P3 * -FU-FU-FU * -FU-FU-FU-FU\n"
+				   "P4-FU-UM *  *  *  *  *  *  * \n"
+				   "P5 *  *  * +KA *  * +HI *  * \n"
+				   "P6 *  * +FU *  *  *  *  *  * \n"
+				   "P7+FU+FU * +FU * +FU * +FU+FU\n"
+				   "P8+KY+GI *  * +KI *  *  *  * \n"
+				   "P9+OU+KE * +KI *  *  * +KE+KY\n"
+				   "P+00FU00FU00GI\n"
+				   "P-00GI00FU\n"
+				   "+\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,2> moves = {{
+	Move(Square(7,5),SILVER,BLACK), // +0075GI
+	Move(Square(8,4),Square(9,3),PBISHOP,PTYPE_EMPTY,false,WHITE), // +8493UM
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m84gi(Square(7,5),Square(8,4),SILVER,PTYPE_EMPTY,false,BLACK);
+    CPPUNIT_ASSERT(MoveStackRejections::probe<BLACK>(state,history,4,m84gi,0,0));
+  }
+  {
+    NumEffectState state(CsaString(
+				   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+				   "P2 * -HI *  *  *  *  * -KA * \n"
+				   "P3-FU-FU-FU-FU * -FU * -FU-FU\n"
+				   "P4 *  *  *  *  *  * -FU *  * \n"
+				   "P5 *  *  *  * -FU *  *  *  * \n"
+				   "P6 *  * +FU *  *  *  *  *  * \n"
+				   "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+				   "P8 * +KA * +OU+KI+GI * +HI * \n"
+				   "P9+KY+KE+GI+KI *  *  * +KE+KY\n"
+				   "-\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,2> moves = {{
+	Move(Square(8,2),Square(5,2),ROOK,PTYPE_EMPTY,false,WHITE), // -8252HI
+	Move(Square(6,8),Square(7,8),KING,PTYPE_EMPTY,false,BLACK), // +6878OU
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m82hi(Square(5,2),Square(8,2),ROOK,PTYPE_EMPTY,false,WHITE);
+    CPPUNIT_ASSERT(MoveStackRejections::probe<WHITE>(state,history,4,m82hi,0,0));
+  }
+  {
+    NumEffectState state(CsaString(
+				   "P1 *  *  *  *  *  * +KI+NY+NK\n"
+				   "P2 * +TO * +UM *  *  *  *  * \n"
+				   "P3 *  *  *  *  *  *  *  *  * \n"
+				   "P4 *  * +GI *  *  *  *  * -FU\n"
+				   "P5+FU+KI *  *  *  *  *  *  * \n"
+				   "P6 *  *  *  *  * +FU *  *  * \n"
+				   "P7 *  *  * +FU+FU+OU+FU * +FU\n"
+				   "P8 * -UM+FU-FU+HI * +GI *  * \n"
+				   "P9 * -OU-RY * +KE+GI *  * +KY\n"
+				   "P+00KE00KY00KY00FU00FU00FU00FU00FU00FU00FU\n"
+				   "P-00KI00KI00GI00KE00FU\n"
+				   "+\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,4> moves = {{
+	Move(Square(5,8),Square(4,8),ROOK,PTYPE_EMPTY,false,BLACK), // +5848HI
+	Move(Square(7,9),Square(5,9),PROOK,KNIGHT,false,WHITE), // -7959RY
+	Move(Square(4,8),Square(5,8),ROOK,PTYPE_EMPTY,false,BLACK), // +4858HI
+	Move(Square(5,9),Square(7,9),PROOK,PTYPE_EMPTY,false,WHITE), // -5979RY
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m59ke(Square(5,9),KNIGHT,BLACK);
+    CPPUNIT_ASSERT(MoveStackRejections::probe<BLACK>(state,history,4,m59ke,0,0));
+  }
+  {
+    NumEffectState state(CsaString(
+				   "P1-KY-HI *  *  *  *  * -KE-KY\n"
+				   "P2 *  *  * -GI *  * -KI-OU * \n"
+				   "P3 *  *  * -FU-KA-KI * -FU * \n"
+				   "P4 * -FU-FU * -FU-FU *  * -FU\n"
+				   "P5-FU-KE * +FU *  * +KA *  * \n"
+				   "P6 * +GI+FU * +FU * -GI *  * \n"
+				   "P7+FU+FU * +KI * +FU * +FU+KY\n"
+				   "P8 * +OU+KI *  *  *  *  * +HI\n"
+				   "P9+KY+KE *  *  *  *  * +KE * \n"
+				   "P+00GI00FU\n"
+				   "P-00FU00FU\n"
+				   "+\n"
+				   ).getInitialState());
+    MoveStack history;
+    CArray<Move,4> moves = {{
+	Move(Square(1,7),Square(1,4),LANCE,PAWN,false,BLACK), // +1714KY
+	Move(Square(1,1),Square(1,4),LANCE,LANCE,false,WHITE), // -1114KY
+	Move(Square(1,8),Square(1,4),ROOK,LANCE,false,BLACK), // +1814HI
+	Move(Square(1,1),LANCE,WHITE),			      // +0011KY
+      }};
+    BOOST_FOREACH(Move move, moves) {
+      history.push(move);
+      ApplyMoveOfTurn::doMove(state, move);
+    }
+    Move m17ky(Square(1,7),LANCE,BLACK);
+    CPPUNIT_ASSERT(! MoveStackRejections::probe<BLACK>(state,history,4,m17ky,0,0));
+  }
 }
 
 // ;;; Local Variables:
