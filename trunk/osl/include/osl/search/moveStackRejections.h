@@ -159,7 +159,7 @@ namespace osl
        *    そうでないときは true (有利だったら相手に千日手のチャンスを耐えない)
        */
       template<Player P>
-      bool canReject(NumEffectState const& state,bool notRejectSennichite,bool notRootMove,Move lastMove) const;
+      bool canReject(NumEffectState const& state,bool notRejectSennichite,bool notRootMove,Move lastMove,Move actualMove) const;
     };
     std::ostream& operator<<(std::ostream&,OnBoardElement const&);
     std::ostream& operator<<(std::ostream&,StandElements const&);
