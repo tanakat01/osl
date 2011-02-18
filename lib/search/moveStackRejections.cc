@@ -220,7 +220,7 @@ validCaptureMove(osl::state::NumEffectState const& state,
  * opMinus 1 - op drop move
  */
 template<osl::Player P>
-bool osl::search::StateElements::canReject(osl::state::NumEffectState const& state,bool notRejectSennichite,bool notRootMove,Move lastMove) const
+bool osl::search::StateElements::canReject(osl::state::NumEffectState const& state,bool notRejectSennichite,bool notRootMove,Move lastMove,Move actualMove) const
 {
   const Player altP=PlayerTraits<P>::opponent;
   switch(myOnboardPlus.size()){
@@ -229,8 +229,12 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
     case 1: // myPlus=0, opPlus=1
       if(opOnboardMinus.size()==1 && myOnboardMinus.size()==0){
 	// op simple move
-	return validSimpleMove<altP>(state,opOnboardPlus[0],opOnboardMinus[0],lastMove)
-	  && stand.gegtZero(notRejectSennichite);
+	if(validSimpleMove<altP>(state,opOnboardPlus[0],opOnboardMinus[0],lastMove)){
+	  if(notRejectSennichite && stand.isZero()){
+	    return false;
+	  }
+	  return stand.geZero();
+	}
       }
       return false;
     case 0:  // myPlus=0, opPlus=0
@@ -241,7 +245,10 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
 	  Ptype ptype=getPtype(opOnboardMinus[0].ptypeO());
 	  if(!isPromoted(ptype)){
 	    localStand.sub(ptype);
-	    return localStand.gegtZero(notRejectSennichite);
+	    if(notRejectSennichite && localStand.isZero()){
+	      return false;
+	    }
+	    return localStand.geZero();
 	  }
 	}
       }
@@ -266,14 +273,31 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
 	    // altPに関して減りすぎた分を増やす?
 	    // 相手に取って減っているはずなので，それをキャンセルする
 	    localStand.add(capturePtype);
+	    if(localStand.isZero()){
+	      assert(actualMove.player()==P);
+	      if(notRejectSennichite &&
+		 actualMove.ptypeO()==myOnboardPlus[0].ptypeO() &&
+		 actualMove.from()==myOnboardMinus[0].pos() &&
+		 actualMove.to()==myOnboardPlus[0].pos()) return false;
+	      return true;
+	    }
 	    return localStand.geZero();
 	  }
 	}
 	return false;
       case 0:   // myPlus=1, myMinus=1, opMinus=0
 	if(opOnboardPlus.size()==0){ // my simple move
-	  return validSimpleMove<P>(state,myOnboardMinus[0],myOnboardPlus[0],lastMove) &&
-	    stand.geZero();
+	  if(validSimpleMove<P>(state,myOnboardMinus[0],myOnboardPlus[0],lastMove)){
+	    if(stand.isZero()){
+	      assert(actualMove.player()==P);
+	      if(notRejectSennichite &&
+		 actualMove.ptypeO()==myOnboardPlus[0].ptypeO() &&
+		 actualMove.from()==myOnboardMinus[0].pos() &&
+		 actualMove.to()==myOnboardPlus[0].pos()) return false;
+	      return true;
+	    }
+	    return stand.geZero();
+	  }
 	}
 	return false;
       }
@@ -286,7 +310,10 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
 	    Ptype capturePtype=unpromote(getPtype(myOnboardPlus[0].ptypeO()));
 	    // 次のmoveを実行すると相手に取っては増える．
 	    localStand.add(capturePtype);
-	    return localStand.gegtZero(notRejectSennichite);
+	    if(notRejectSennichite && localStand.isZero()){
+	      return false;
+	    }
+	    return localStand.geZero();
 	  }
 	}
 	else return false;
@@ -294,7 +321,16 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
       else if(opOnboardPlus.size()==0 && opOnboardMinus.size()==0 
 	      && !isPromoted(myOnboardPlus[0].ptypeO()) ){
 	// my drop move
-	return stand.geZero();
+	  StandElements localStand(stand);
+	  localStand.sub(getPtype(myOnboardPlus[0].ptypeO()));
+	  if(localStand.isZero()){
+	    if(notRejectSennichite &&
+	       actualMove.ptypeO()==myOnboardPlus[0].ptypeO() &&
+	       actualMove.isDrop() &&
+	       actualMove.to()==myOnboardPlus[0].pos()) return false;
+	    return true;
+	  }
+	  return localStand.geZero();
       }
     }
   default: return false;
@@ -377,7 +413,10 @@ probe(osl::state::NumEffectState const& state,osl::container::MoveStack const& h
     }
     if(elements.isLoop()){
       bool notRejectSennichite=osl::eval::betterThan(P,0,alpha) || (i<=checkCountOfAltP*2-1) || (i==curDepth-1);
-      if(elements.stand.gegtZero(notRejectSennichite)) return true;
+      if(elements.stand.isZero()){
+	if(!notRejectSennichite) return true;
+      }
+      else if(elements.stand.geZero()) return true;
     }
     Move m2=history.lastMove(i+1);
     if(m2.isNormal()){
@@ -394,7 +433,7 @@ probe(osl::state::NumEffectState const& state,osl::container::MoveStack const& h
     bool notRootMove=(i != curDepth-1);
     if(
        existNormal && 
-       elements.canReject<P>(state,notRejectSennichite,notRootMove,m)
+       elements.canReject<P>(state,notRejectSennichite,notRootMove,m,m2)
        ){
 #ifdef SHOW_PROBE_COUNTER
       probeCounter.incHit(i);
