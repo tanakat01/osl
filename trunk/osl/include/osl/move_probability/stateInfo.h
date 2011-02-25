@@ -3,6 +3,7 @@
 #ifndef OSL_MOVE_PROBABILITY_STATEINFO_H
 #define OSL_MOVE_PROBABILITY_STATEINFO_H
 
+#include "osl/move_probability/pinnedGeneral.h"
 #include "osl/state/numEffectState.h"
 #include "osl/checkmate/king8Info.h"
 #include "osl/progress/progress16.h"
@@ -34,21 +35,25 @@ namespace osl
       CArray<PieceMask,2> pin;
       Move threatmate_move;
       Square8 sendoffs;
-      typedef FixedCapacityVector<std::pair<Square,Piece>,12> pinned_gs_t;
+      typedef FixedCapacityVector<PinnedGeneral,32> pinned_gs_t;
       pinned_gs_t pinned_gold, pinned_silver;
       CArray<bool,2> move_candidate_exists; // king => bool
       mutable NumEffectState copy;
       BoardMask changed_effects;
       CArray<std::pair<Piece,Square>,2> checkmate_defender;
+      unsigned int possible_threatmate_ptype;
       bool dirty;
 
       StateInfo() : state(0), history(0), progress16(0), dirty(true)
       {
       }
-      StateInfo(const NumEffectState& s, Progress16 p, const MoveStack& h)
+      StateInfo(const NumEffectState& s, Progress16 p, const MoveStack& h,
+		Move t=Move())
 	: state(&s), history(&h), progress16(p), dirty(true)
       {
-	updateAfterMove();
+	clearOldCache();
+	threatmate_move = t;
+	finishUpdate();
       }
       void reset0(const NumEffectState& s, Progress16 p)
       {
@@ -66,13 +71,13 @@ namespace osl
       }
       void finishUpdate();
       void reset(const NumEffectState& s, Progress16 p,
-		 const MoveStack& h)
+		 const MoveStack& h, Move threatmate_move=Move())
       {
 	reset0(s, p);
 	reset1(h);
+	setThreatmate(threatmate_move);
 	finishUpdate();
       }
-      void setThreatmateAuto();
       void setThreatmate(Move move) { threatmate_move = move; }
     
       bool pinByOpposingSliders(Piece p) const 
@@ -89,11 +94,6 @@ namespace osl
     private:
       void clearOldCache();
       void updateDelayed();
-      void updateAfterMove()
-      {
-	clearOldCache();
-	finishUpdate();
-      }
       void makePinOfLongPieces();
       void makeLongAttacks();
     };

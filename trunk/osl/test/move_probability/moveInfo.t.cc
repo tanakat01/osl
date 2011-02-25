@@ -115,9 +115,10 @@ void MPMoveInfoTest::testAdhocAdjustBreakThreatmate()
 			   "P+00KI00KE00KY00FU00FU00FU00FU\n"
 			   "P-00KA00KI00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
+    const Move m38ry(Square(4,7),Square(3,8),PSILVER,GOLD,true,WHITE);
     const Move m86ka(Square(9,5),Square(8,6),BISHOP,PTYPE_EMPTY,false,BLACK);
-    StateInfo si(state,Progress16(0),history);
-    si.setThreatmateAuto();
+    StateInfo si(state,Progress16(0),history,m38ry);
+    CPPUNIT_ASSERT(si.threatmate_move.isNormal());
     const MoveInfo mi(si, m86ka);
     CPPUNIT_ASSERT(mi.adhocAdjustBreakThreatmate(si));
   }
