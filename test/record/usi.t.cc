@@ -1,10 +1,15 @@
 /* usi.t.cc
  */
 #include "osl/record/usi.h"
-#include "osl/state/simpleState.h"
 #include "osl/record/csaString.h"
+#include "osl/state/simpleState.h"
+#include "osl/move_generator/legalMoves.h"
+#include "osl/container/moveVector.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/pieceStand.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <boost/foreach.hpp>
 
 class UsiTest : public CppUnit::TestFixture 
 {
@@ -17,6 +22,7 @@ class UsiTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testParseError);
   CPPUNIT_TEST(testKingAbsence);
   CPPUNIT_TEST(testShowSquare);
+  CPPUNIT_TEST(testHandicap);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMove();
@@ -27,6 +33,7 @@ public:
   void testParseError();
   void testKingAbsence();
   void testShowSquare();
+  void testHandicap();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(UsiTest);
@@ -210,6 +217,41 @@ void UsiTest::testShowSquare()
     SimpleState test;
     usi::parse(str, test);
     CPPUNIT_ASSERT_EQUAL(state, test);
+  }
+}
+
+void UsiTest::testHandicap()
+{
+  {
+    const std::string sfen = "position sfen lnsgkgsnl/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1 moves 5a6b 2g2f 6b7b 2f2e 7b8b 2e2d 2c2d 2h2d";
+    SimpleState sstate;
+    vector<Move> moves;
+    CPPUNIT_ASSERT_NO_THROW(usi::parse(sfen, sstate, moves));
+    NumEffectState state(sstate);
+
+    BOOST_FOREACH(Ptype ptype, PieceStand::order) {
+      CPPUNIT_ASSERT_EQUAL(0, state.countPiecesOnStand(BLACK, ptype));
+      CPPUNIT_ASSERT_EQUAL(0, state.countPiecesOnStand(WHITE, ptype));
+    }
+
+    BOOST_FOREACH(Move move, moves) {
+      MoveVector all;
+      LegalMoves::generate(state, all);
+      CPPUNIT_ASSERT(all.isMember(move));
+      ApplyMoveOfTurn::doMove(state, move);
+
+      for (int i = 0; i < Piece::SIZE; ++i) {
+	if (! state.usedMask().test(i)) {
+	  CPPUNIT_ASSERT(state.pieceOf(i).owner() == WHITE);
+	  CPPUNIT_ASSERT(! state.pieceOf(i).isOnBoard());
+	}
+      }
+    }
+  }
+  {
+    const std::string sfen = "position sfen lnsg1gsnl/1k7/ppppppp1p/7R1/9/9/PPPPPPP1P/1B7/LNSGKGSNL w Pp 1";
+    SimpleState state;
+    CPPUNIT_ASSERT_NO_THROW(usi::parse(sfen, state));
   }
 }
 
