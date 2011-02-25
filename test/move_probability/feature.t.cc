@@ -213,15 +213,15 @@ void MPFeatureTest::testLureGold()
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
     CPPUNIT_ASSERT_EQUAL(6, (int)info.pinned_gold.size());
-    CPPUNIT_ASSERT_EQUAL(Square(5,3), info.pinned_gold[0].first);
+    CPPUNIT_ASSERT_EQUAL(Square(5,3), info.pinned_gold[0].attack);
     CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(5,1)),
-	      info.pinned_gold[0].second);
+			 info.pinned_gold[0].covered);
 
-    CPPUNIT_ASSERT_EQUAL(Square(4,7), info.pinned_gold[1].first);
-    CPPUNIT_ASSERT_EQUAL(Square(3,7), info.pinned_gold[2].first);
-    CPPUNIT_ASSERT_EQUAL(Square(2,7), info.pinned_gold[3].first);
+    CPPUNIT_ASSERT_EQUAL(Square(4,7), info.pinned_gold[1].attack);
+    CPPUNIT_ASSERT_EQUAL(Square(3,7), info.pinned_gold[2].attack);
+    CPPUNIT_ASSERT_EQUAL(Square(2,7), info.pinned_gold[3].attack);
     CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(3,9)),
-	      info.pinned_gold[1].second);
+			 info.pinned_gold[1].covered);
   }
   {
     NumEffectState state(CsaString(
@@ -238,7 +238,7 @@ void MPFeatureTest::testLureGold()
 			   "-\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
     CPPUNIT_ASSERT(info.pinned_gold.isMember
-		(std::make_pair(Square(5,8),state.pieceAt(Square(6,9)))));
+		   (PinnedGeneral(state[Square(6,8)],state[Square(6,9)],Square(5,8))));
   }
   {
     NumEffectState state(CsaString(
@@ -256,7 +256,7 @@ void MPFeatureTest::testLureGold()
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
     CPPUNIT_ASSERT(info.pinned_gold.isMember
-		(std::make_pair(Square(2,2),state.pieceAt(Square(4,3)))));
+		   (PinnedGeneral(state[Square(3,2)],state[Square(4,3)],Square(2,2))));
   }
 }
 
@@ -279,13 +279,13 @@ void MPFeatureTest::testLureSilver()
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
     CPPUNIT_ASSERT(info.pinned_silver.isMember
-		(std::make_pair(Square(5,7), state.pieceAt(Square(4,9)))));
+		   (PinnedGeneral(state[Square(5,8)], state[Square(4,9)], Square(5,7))));
     CPPUNIT_ASSERT(info.pinned_silver.isMember
-		(std::make_pair(Square(4,7), state.pieceAt(Square(4,9)))));
+		   (PinnedGeneral(state[Square(5,8)], state[Square(4,9)], Square(4,7))));
     CPPUNIT_ASSERT(info.pinned_silver.isMember
-		(std::make_pair(Square(6,3), state.pieceAt(Square(4,1)))));
+		(PinnedGeneral(state[Square(5,2)], state[Square(4,1)], Square(6,3))));
     CPPUNIT_ASSERT(info.pinned_silver.isMember
-		(std::make_pair(Square(4,3), state.pieceAt(Square(4,1)))));
+		(PinnedGeneral(state[Square(5,2)], state[Square(4,1)], Square(4,3))));
     CPPUNIT_ASSERT_EQUAL(4, (int)info.pinned_silver.size());
   }
   {
@@ -304,9 +304,9 @@ void MPFeatureTest::testLureSilver()
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
     CPPUNIT_ASSERT(info.pinned_silver.isMember
-		(std::make_pair(Square(6,3), state.pieceAt(Square(5,1)))));
+		   (PinnedGeneral(state[Square(6,2)], state[Square(5,1)], Square(6,3))));
     CPPUNIT_ASSERT(info.pinned_silver.isMember
-		(std::make_pair(Square(7,3), state.pieceAt(Square(5,1)))));
+		   (PinnedGeneral(state[Square(6,2)], state[Square(5,1)],Square(7,3))));
   }
   {
     NumEffectState state(CsaString(
@@ -324,7 +324,7 @@ void MPFeatureTest::testLureSilver()
 			   "-\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
     CPPUNIT_ASSERT(info.pinned_silver.isMember
-		(std::make_pair(Square(7,8), state.pieceAt(Square(8,8)))));
+		   (PinnedGeneral(state[Square(7,9)], state[Square(8,8)], Square(7,8))));
   }
   {
     NumEffectState state(CsaString(
@@ -342,7 +342,7 @@ void MPFeatureTest::testLureSilver()
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
     CPPUNIT_ASSERT(info.pinned_silver.isMember
-		(std::make_pair(Square(3,6), state.pieceAt(Square(4,6)))));
+		   (PinnedGeneral(state[Square(3,5)], state[Square(4,6)], Square(3,6))));
   }
 }
 
@@ -363,10 +363,9 @@ void MPFeatureTest::testBreakThreatmate()
 			   "P+00KA00GI00KE00FU00FU00FU00FU\n"
 			   "P-00KI00KE00FU\n"
 			   "+\n").getInitialState());
-    StateInfo info(state,Progress16(0),history);
-    info.setThreatmateAuto();
-    CPPUNIT_ASSERT_EQUAL(record::csa::show(info.threatmate_move),
-			 std::string("-0027KE")); // "-5949KI", 
+    StateInfo info(state,Progress16(0),history,Move(Square(2,7),KNIGHT,WHITE));
+    CPPUNIT_ASSERT_EQUAL(std::string("-0027KE"),  // "-5949KI", 
+			 record::csa::show(info.threatmate_move));
     Move m58ke(Square(5,8),KNIGHT,BLACK);
     CPPUNIT_ASSERT(BreakThreatmate::isDefendingKing8
 		(m58ke, Square(3,9), state));
@@ -385,8 +384,8 @@ void MPFeatureTest::testBreakThreatmate()
 			   "P+00KI00FU00FU00FU00FU\n"
 			   "P-00GI00KE00FU00FU00FU\n"
 			   "-\n").getInitialState());
-    StateInfo info(state,Progress16(0),history);
-    info.setThreatmateAuto();
+    Move m72ry(Square(7,2),Square(4,2),PROOK,SILVER,true,BLACK);
+    StateInfo info(state,Progress16(0),history,m72ry);
     CPPUNIT_ASSERT_EQUAL(record::csa::show(info.threatmate_move),
 			 std::string("+7242RY"));
     Move m52gi(Square(5,2),SILVER,WHITE);
@@ -407,8 +406,7 @@ void MPFeatureTest::testBreakThreatmate()
 			   "P+00GI\n"
 			   "P-00HI00GI00KE00FU00FU00FU\n"
 			   "-\n").getInitialState());
-    StateInfo info(state,Progress16(0),history);
-    info.setThreatmateAuto();
+    StateInfo info(state,Progress16(0),history,Move(Square(6,4),SILVER,BLACK));
     CPPUNIT_ASSERT_EQUAL(record::csa::show(info.threatmate_move),
 			 std::string("+0064GI"));
     Move m62gi(Square(6,2),SILVER,WHITE);
@@ -429,8 +427,8 @@ void MPFeatureTest::testBreakThreatmate()
 			   "P+00KI00GI00GI00KE00KE00FU00FU\n"
 			   "P-00KI00KI00GI00KE00FU00FU\n"
 			   "-\n").getInitialState());
-    StateInfo info(state,Progress16(0),history);
-    info.setThreatmateAuto();
+    Move m82ry(Square(2,2),Square(8,2),PROOK,PTYPE_EMPTY,false,BLACK);
+    StateInfo info(state,Progress16(0),history,m82ry);
     CPPUNIT_ASSERT_EQUAL(record::csa::show(info.threatmate_move),
 			 std::string("+2282RY"));
     Move m42ke(Square(4,2),KNIGHT,WHITE);
@@ -451,8 +449,7 @@ void MPFeatureTest::testBreakThreatmate()
 			   "P+00HI00KE00FU00FU\n"
 			   "P-00KI00KI00FU00FU\n"
 			   "+\n").getInitialState());
-    StateInfo info(state,Progress16(0),history);
-    info.setThreatmateAuto();
+    StateInfo info(state,Progress16(0),history,Move(Square(8,7),GOLD,WHITE));
     CPPUNIT_ASSERT_EQUAL(record::csa::show(info.threatmate_move),
 			 std::string("-0087KI"));
     Move m87hi(Square(8,7),ROOK,BLACK);
@@ -473,9 +470,8 @@ void MPFeatureTest::testBreakThreatmate()
 			   "P+00HI00KI00KE00KY00KY00KY00FU00FU00FU00FU00FU\n"
 			   "P-00FU00FU\n"
 			   "+\n").getInitialState());
-    StateInfo info(state,Progress16(0),history);
-    info.setThreatmateAuto();
     Move m69um(Square(5,9),Square(6,9),PBISHOP,PTYPE_EMPTY,false,WHITE);
+    StateInfo info(state,Progress16(0),history,m69um);
     CPPUNIT_ASSERT_EQUAL(info.threatmate_move, m69um);
     Move m19hi(Square(1,8),Square(1,9),ROOK,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(BreakThreatmate::isDefendingThreatmate
@@ -501,15 +497,15 @@ void MPFeatureTest::testBreakThreatmate()
 			   "P+00GI00KY00FU00FU00FU\n"
 			   "P-00KA00GI00KE00KY00FU\n"
 			   "-\n").getInitialState());
-    StateInfo info(state,Progress16(0),history);
-    info.setThreatmateAuto();
     Move m15gi(Square(1,5),SILVER,BLACK);
+    StateInfo info(state,Progress16(0),history,m15gi);
     CPPUNIT_ASSERT_EQUAL(info.threatmate_move, m15gi);
     Move m15ke(Square(1,5),KNIGHT,WHITE);
     CPPUNIT_ASSERT(BreakThreatmate::isDefendingThreatmate
 		(m15ke, m15gi, state));
   }
 }
+
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

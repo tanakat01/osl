@@ -11,22 +11,6 @@
 #include <iostream>
 
 void osl::move_probability::
-StateInfo::setThreatmateAuto()
-{
-  if (state->inCheck())
-    return;
-  NumEffectState copy(*state);
-  copy.changeTurn();
-  checkmate::FixedDepthSearcher searcher(copy);
-
-  Move best_move;
-  const ProofDisproof pdp
-    = searcher.hasCheckmateMoveOfTurn(2, best_move);
-  if (pdp.isCheckmateSuccess())
-    setThreatmate(best_move);
-}
-
-void osl::move_probability::
 StateInfo::clearOldCache()
 {
   const osl::Player turn = state->turn();
@@ -48,6 +32,26 @@ StateInfo::clearOldCache()
   threatened[turn] = state->inCheck(turn)
     ? state->kingPiece(turn) : state->findThreatenedPiece(turn);
   threatened[alt(turn)] = state->findThreatenedPiece(alt(turn));
+
+  {
+    possible_threatmate_ptype
+      = checkmate::Immediate_Checkmate_Table.dropPtypeMask(king8Info(alt(state->turn())));
+    const Square king = state->kingSquare(alt(state->turn()));
+    const CArray<Direction,2> directions = {{ UUL, UUR }};
+    BOOST_FOREACH(Direction d, directions) {
+      Square knight_attack = king - Board_Table.getOffset(state->turn(), d);
+      if (state->pieceAt(knight_attack).isEmpty()
+	  && ! state->hasEffectBy(alt(state->turn()), knight_attack)) {
+	possible_threatmate_ptype |= (1<<(KNIGHT-PTYPE_BASIC_MIN));
+	break;
+      }	
+    }
+    for (int p=PTYPE_BASIC_MIN; p<=PTYPE_MAX; ++p) {
+      if (possible_threatmate_ptype & (1<<p))
+	if (state->hasPieceOnStand(state->turn(), static_cast<Ptype>(p)))
+	  p &= ~(1<<p);
+    }
+  }
 }
 
 void osl::move_probability::

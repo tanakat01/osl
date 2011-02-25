@@ -6,8 +6,8 @@
 #include "osl/move_probability/moveInfo.h"
 #include "osl/move_probability/stateInfo.h"
 #include "osl/effect_util/additionalEffect.h"
-#include "osl/neighboring8.h"
 #include "osl/effect_util/neighboring8Direct.h"
+#include "osl/neighboring8.h"
 #include <boost/foreach.hpp>
 #include <string>
 
@@ -490,7 +490,7 @@ namespace osl
       {
       }
       double addOne(const StateInfo& state, int offset, 
-		  const double *w, Square position) const
+		    const double *w, Square position) const
       {
 	if (! position.isOnBoardRegion() || state.state->pieceAt(position).isEdge()) {
 	  size_t basic = ptypeOIndex(PTYPEO_EDGE) *SquareDim;
@@ -802,6 +802,70 @@ namespace osl
 	return findAll(state, move.move, w, offset);
       }
     };
+    class LongRecapture : public Feature
+    {
+    public:
+      enum {
+	DIM = BlockLong::LongAttackSize * PTYPE_SIZE
+      };
+      LongRecapture() : Feature("LongRecapture", DIM)
+      {
+      }
+      double match(const StateInfo& info, const MoveInfo& move, int offset, const double *w) const
+      {
+	if (move.see >= 0)
+	  return 0.0;
+	const NumEffectState& state = *info.state;
+	const Square to = move.move.to();
+	int a = state.countEffect(move.player, to)+move.move.isDrop()-1;
+	int d = state.countEffect(alt(move.player), to);
+	if (d == 1
+	    || (d == 2 && a > 0
+		&& state.hasEffectByPiece(state.kingPiece(alt(move.player)), to))) {
+	  double sum = w[offset + (PTYPE_EMPTY)*BlockLong::LongAttackSize]
+	    *move.see/1024.0;
+	  offset += move.move.ptype() * BlockLong::LongAttackSize;
+	  const Piece opponent = state.findCheapThreat(alt(move.player), to);
+	  sum += BlockLong::findAll(info, move.player, opponent.square(), w, offset);
+	  return sum;
+	}
+	return 0.0;
+      }
+    };
+    class AddEffectLong : public Feature
+    {
+    public:
+      enum {
+	DIM = PTYPE_SIZE*BlockLong::LongAttackSize
+      };
+      AddEffectLong() : Feature("AddEffectLong", DIM)
+      {
+      }
+      static double addOne(Direction dir, const StateInfo& state, const MoveInfo& move, int offset, const double *w)
+      {
+	Offset diff = Board_Table.getOffset(move.player, dir);
+	Square to = move.move.to() + diff;
+	if (isLong(dir)) {
+	  while (state.state->pieceAt(to).isEmpty())
+	    to += diff;
+	}
+	if (! state.state->pieceAt(to).isPiece())
+	  return 0.0;
+	return BlockLong::findAll(state, move.player, to, w, offset);
+      }
+      double match(const StateInfo& state, const MoveInfo& move, int offset, const double *w) const
+      {
+	offset += move.move.ptype()*BlockLong::LongAttackSize;
+	unsigned int directions = Ptype_Table.getMoveMask(move.move.ptype());
+	double sum = 0.0;
+	do {
+	  Direction d = (Direction)(misc::BitOp::bsf(directions));
+	  directions &= directions-1;
+	  sum += addOne(d, state, move, offset, w);
+	} while (directions);
+	return sum;
+      }
+    };
     class LanceAttack : public Feature
     {
     public:
@@ -822,8 +886,13 @@ namespace osl
 	Square target = move.move.to() + up;
 	while (state.state->pieceAt(target).isEmpty())
 	  target += up;
-	if (state.state->pieceAt(target).isOnBoardByOwner(move.player))
-	  target += up;	// additional effect? todo: lance
+	if (state.state->pieceAt(target).isOnBoardByOwner(move.player)) {
+	  target += up;
+	  if (state.state->pieceAt(target).ptype() == LANCE) {
+	    while (state.state->pieceAt(target).isEmpty())
+	      target += up;
+	  }
+	}
 	if (state.state->pieceAt(target).isEdge()) 
 	  target -= up;
 
@@ -873,10 +942,10 @@ namespace osl
 	}
 	return sum;
       }
-      template <Direction D>
+      template <Direction D,Ptype Type>
       static
       double addOne(const StateInfo& info, Square to, 
-		  int offset, const double *w)
+		    int offset, const double *w)
       {
 	const NumEffectState& state = *info.state;
 	const Offset diff = DirectionPlayerTraits<D,BLACK>::offset();
@@ -884,11 +953,20 @@ namespace osl
 	double sum = 0.0;
 	if (state.pieceAt(target).isEdge())
 	  return sum;
-	if (state.pieceAt(target).isPiece()) {
+	if (state.pieceAt(target).isPiece()
+	    && (state.pieceAt(target).ptype() != Type
+		|| state.pieceAt(target).owner() != state.turn())) {
 	  ; // almost included in direct pattern
 	} else {
 	  while (state.pieceAt(target).isEmpty())
 	    target += diff;
+	  if (state.pieceAt(target).ptype() == Type
+	      && state.pieceAt(target).owner() == state.turn()) {
+	    // extend additional effect by the same ptype
+	    target += diff;
+	    while (state.pieceAt(target).isEmpty())
+	      target += diff;
+	  }
 	  if (state.pieceAt(target).isEdge()) 
 	    target -= diff;
 	  sum += addSquare(target, info, offset, w);
@@ -911,10 +989,10 @@ namespace osl
 	if (unpromote(move.move.ptype()) != BISHOP)
 	  return 0;
 	double sum = 0.0;
-	sum += addOne<UR>(state, move.move.to(), offset, w);
-	sum += addOne<UL>(state, move.move.to(), offset, w);
-	sum += addOne<DR>(state, move.move.to(), offset, w);
-	sum += addOne<DL>(state, move.move.to(), offset, w);
+	sum += addOne<UR,BISHOP>(state, move.move.to(), offset, w);
+	sum += addOne<UL,BISHOP>(state, move.move.to(), offset, w);
+	sum += addOne<DR,BISHOP>(state, move.move.to(), offset, w);
+	sum += addOne<DL,BISHOP>(state, move.move.to(), offset, w);
 	return sum;
       }
     };
@@ -923,7 +1001,7 @@ namespace osl
     public:
       enum {
 	DirectionSize = BishopAttack::DIM,
-	DIM = DirectionSize*2
+	DIM = DirectionSize*3
       };
       RookAttack() : Feature("RookAttack", DIM)
       {
@@ -932,11 +1010,14 @@ namespace osl
       {
 	if (unpromote(move.move.ptype()) != ROOK)
 	  return 0;
+	const Square to = move.move.to();
 	double sum = 0.0;
-	sum += BishopAttack::addOne<R>(state, move.move.to(), offset, w);
-	sum += BishopAttack::addOne<L>(state, move.move.to(), offset, w);
-	sum += BishopAttack::addOne<U>(state, move.move.to(), offset+DirectionSize, w);
-	sum += BishopAttack::addOne<D>(state, move.move.to(), offset+DirectionSize, w);
+	sum += BishopAttack::addOne<R,ROOK>(state, to, offset, w);
+	sum += BishopAttack::addOne<L,ROOK>(state, to, offset, w);
+	const bool pawn_drop = state.state->canDropPawnTo(alt(move.player), to.x());
+	const int scale = pawn_drop ? 1 : 2;
+	sum += BishopAttack::addOne<U,ROOK>(state, to, offset+DirectionSize*scale, w);
+	sum += BishopAttack::addOne<D,ROOK>(state, to, offset+DirectionSize*scale, w);
 	return sum;
       }
     };
@@ -1046,13 +1127,13 @@ namespace osl
 	    if (Neighboring8Direct::hasEffect
 		(state, captured.ptypeO(), captured.square(), king)) {
 	      sum += w[offset + CaptureBase
-		      + captured.ptype()*PTYPE_SIZE+move.move.ptype()];
+		       + captured.ptype()*PTYPE_SIZE+move.move.ptype()];
 	      sum += w[offset + CaptureBase
-		      + captured.ptype()*PTYPE_SIZE];
+		       + captured.ptype()*PTYPE_SIZE];
 	    }
 	    else {
 	      sum += w[offset + CaptureBase + captured.ptype()*PTYPE_SIZE
-		      + PTYPE_EDGE];
+		       + PTYPE_EDGE];
 	    }
 	  }
 	}
@@ -1084,26 +1165,31 @@ namespace osl
     public:
       enum {
 	ONE_DIM = PTYPE_SIZE*PTYPE_SIZE*2,
-	DIM = ONE_DIM*2,
+	ATTACK_DIM = ONE_DIM*2,
+	DIM = ATTACK_DIM*3,
       };
       LureGold() : Feature("LureGold", DIM)
       {
       }
       static double match(const NumEffectState& state, Move move, 
-			const StateInfo::pinned_gs_t& pinned_list,
-			int offset, const double *w)
+			  const StateInfo::pinned_gs_t& pinned_list,
+			  int offset, const double *w)
       {
 	const Player turn = state.turn();
+	const Offset up = Board_Table.getOffset(state.turn(), U);
 	Square to = move.to();
 	double sum = 0.0;
 	// on
-	typedef std::pair<Square,Piece> pair_t;
-	BOOST_FOREACH(pair_t pair, pinned_list) {
-	  if (to != pair.first) 
+	BOOST_FOREACH(PinnedGeneral gold, pinned_list) {
+	  if (to != gold.attack) 
 	    continue;
-	  if (pair.second.owner() == turn)
+	  if (gold.covered.owner() == turn)
 	    offset += ONE_DIM;
-	  int a = pair.second.ptype()*PTYPE_SIZE, b = move.ptype();
+	  if (gold.general.square() == move.to()+up)
+	    offset += ATTACK_DIM;
+	  else if (state.hasEffectFromTo(move.ptypeO(), move.to(), gold.general.square()))
+	    offset += ATTACK_DIM*2;
+	  int a = gold.covered.ptype()*PTYPE_SIZE, b = move.ptype();
 	  sum += w[offset];
 	  sum += w[offset + a];
 	  sum += w[offset + b];
@@ -1111,12 +1197,16 @@ namespace osl
 	  return sum;
 	}
 	// add effect
-	BOOST_FOREACH(pair_t pair, pinned_list) {
-	  if (! state.hasEffectFromTo(move.ptypeO(), to, pair.first))
+	BOOST_FOREACH(PinnedGeneral gold, pinned_list) {
+	  if (! state.hasEffectFromTo(move.ptypeO(), to, gold.attack))
 	    continue;
-	  if (pair.second.owner() == turn)
+	  if (gold.covered.owner() == turn)
 	    offset += ONE_DIM;
-	  int a = pair.second.ptype()*PTYPE_SIZE, b = move.ptype();
+	  if (gold.general.square() == move.to()+up)
+	    offset += ATTACK_DIM;
+	  else if (state.hasEffectFromTo(move.ptypeO(), move.to(), gold.general.square()))
+	    offset += ATTACK_DIM*2;
+	  int a = gold.covered.ptype()*PTYPE_SIZE, b = move.ptype();
 	  sum += w[offset];
 	  sum += w[offset + a];
 	  sum += w[offset + b];
@@ -1283,6 +1373,218 @@ namespace osl
 	bool follow_pawn_capture = last_move.capturePtype() == PAWN;
 	int index = ((king_x * 3 + stand_pawn) * 2 + has_other) * 2 + follow_pawn_capture;
 	return w[offset + index];
+      }
+    };
+    class SacrificeAttack : public Feature
+    {
+    public:
+      enum {
+	StandCount = 64,
+	DIM = StandCount * PTYPE_SIZE * 2
+      };
+      SacrificeAttack() : Feature("SacrificeAttack", DIM)
+      {
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	const Square king = si.state->kingSquare(alt(mi.player));
+	if (mi.see >= 0
+	    || (! Neighboring8Direct::hasEffect
+		(*si.state, mi.move.ptypeO(), mi.move.to(), king)))
+	  return 0.0;
+	assert(PieceStand::order[6] == PAWN);
+	int stand = mi.standIndex(*si.state);
+	int index = (stand * PTYPE_SIZE + mi.move.ptype()) * 2;
+	double sum = w[offset + index];
+	if (si.history->hasLastMove(2)) {
+	  Move my_last_move = si.history->lastMove(2);
+	  if (Neighboring8Direct::hasEffect
+	      (*si.state, my_last_move.ptypeO(), my_last_move.to(), king))
+	    sum += w[offset + index + 1];
+	}
+	return sum;
+      }
+    };
+    class King5x5Ptype : public Feature
+    {
+    public:
+      enum {
+	ONE_DIM = 25 * 4 * PTYPE_SIZE * PTYPE_SIZE,
+	DIM = 2 * ONE_DIM,
+      };
+      King5x5Ptype() : Feature("King5x5Ptype", DIM)
+      {
+      }
+      static double addOne(Player king, Square center, const StateInfo& si, const MoveInfo& mi, int offset, const double *w)
+      {
+	const Square to = mi.move.to();
+	int dx = center.x() - to.x();
+	const int dy = center.y() - to.y();
+	if (abs(dx) >= 3 || abs(dy) >= 3)
+	  return 0.0;
+	if ((king == BLACK && center.x() > 5)
+	    || (king == WHITE && center.x() >= 5))
+	  dx = -dx;
+	int sq_index = (dx+2)*5 + dy+2;
+	bool a = mi.move.isDrop() ? si.state->hasEffectBy(mi.player, to)
+	  : si.state->countEffect(mi.player,to) >= 2;
+	bool d = si.state->hasEffectBy(alt(mi.player), to);
+	int index = (sq_index*4 + a*2+d) * PTYPE_SIZE*PTYPE_SIZE
+	  + mi.move.capturePtype()*PTYPE_SIZE + mi.move.ptype();
+	return w[offset + index];
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	return
+	  addOne(mi.player, si.state->kingSquare(mi.player), si, mi, offset, w)
+	  + addOne(alt(mi.player), si.state->kingSquare(alt(mi.player)), si, mi,
+		   offset+ONE_DIM, w);
+      }
+    };
+    class KingBlockade : public Feature
+    {
+    public:
+      enum {
+	StandCount = SacrificeAttack::StandCount,
+	BlockLastOne = 0, BlockFront = 1, 
+	BlockSideWide = 2, BlockSideOther = 3, BlockBack = 4,
+	DIM = 5 * StandCount
+      };
+      KingBlockade() : Feature("KingBlockade", DIM)
+      {
+      }
+      static bool blockAll(const King8Info& ki, Square king, Move move,
+			   const NumEffectState& state,
+			   const CArray<Direction,3>& directions)
+      {
+	int liberty = 0;
+	BOOST_FOREACH(Direction d, directions) {
+	  if ((ki.liberty() & (1<<d)) == 0)
+	    continue;
+	  ++liberty;
+	  const Square sq = king + Board_Table.getOffset(alt(state.turn()), d);
+	  if (! state.hasEffectFromTo(move.ptypeO(), move.to(), sq))
+	    return false;
+	}
+	return liberty > 0;
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	const NumEffectState& state = *si.state;
+	const King8Info ki = si.king8Info(alt(mi.player));
+	const Square king = state.kingSquare(alt(mi.player));
+	if (ki.libertyCount() == 0
+	    || (! Neighboring8Direct::hasEffect
+		(state, mi.move.ptypeO(), mi.move.to(), king)))
+	  return 0.0;
+	int stand = mi.standIndex(state);
+	offset += stand*5;
+	double sum = 0.0;
+	if (ki.libertyCount() == 1) {
+	  const Square sq = king
+	    + Board_Table.getOffset(alt(mi.player),
+				    (Direction)misc::BitOp::bsf(ki.liberty()));
+	  if (! state.hasEffectFromTo(mi.move.ptypeO(), mi.move.to(), sq))
+	    return 0.0;
+	  sum += w[offset+BlockLastOne];
+	  // fall through
+	}
+	const CArray<Direction,3> front3 = {{ UL, U, UR }};
+	if (blockAll(ki, king, mi.move, state, front3))
+	  sum += w[offset+BlockFront];
+	const CArray<Direction,3> left3 = {{ UL, L, DL }};
+	if (blockAll(ki, king, mi.move, state, left3)) {
+	  const bool wide = (mi.player== WHITE && king.x() < 5)
+	    || (mi.player== BLACK && king.x() > 5);
+	  sum += w[offset+(wide ? BlockSideWide : BlockSideOther)];
+	}
+	const CArray<Direction,3> right3 = {{ UR, R, DR }};
+	if (blockAll(ki, king, mi.move, state, right3)) {
+	  const bool wide = (mi.player== BLACK && king.x() < 5)
+	    || (mi.player== WHITE && king.x() > 5);
+	  sum += w[offset+ (wide ? BlockSideWide : BlockSideOther)];
+	}
+	const CArray<Direction,3> back3 = {{ DL, D, DR }};
+	if (blockAll(ki, king, mi.move, state, back3))
+	  sum += w[offset+BlockBack];
+	return sum;
+      }    
+    };
+    class CoverFork : public Feature
+    {
+    public:
+      enum {
+	DIM = PTYPE_SIZE * PTYPE_SIZE * PTYPE_SIZE
+      };
+      CoverFork() : Feature("CoverFork", DIM)
+      {
+      }
+      static bool defending(const NumEffectState& state, Move move, Square target)
+      {
+	if (state.countEffect(alt(state.turn()), target) > 1)
+	  return false;
+	if (state.hasEffectFromTo(move.ptypeO(), move.to(), target))
+	  return true;
+	Piece attacking = state.findCheapThreat(alt(state.turn()), target);
+	Offset o = Board_Table.getShortOffsetNotKnight(Offset32(move.to(), target));
+	if (o.zero()
+	    || ! Board_Table.isBetween(move.to(), attacking.square(), target))
+	  return false;
+	return state.countEffect(state.turn(), move.to()) >= (1-move.isDrop());
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	const NumEffectState& state = *si.state;
+	PieceMask attacked = state.piecesOnBoard(mi.player)
+	  & state.effectedMask(alt(mi.player))
+	  & ~(state.effectedMask(mi.player));
+	attacked.clearBit<PAWN>();
+	offset += mi.move.ptype()*PTYPE_SIZE*PTYPE_SIZE;
+	double sum = 0.0;
+	while (attacked.any()) {
+	  Piece a = state.pieceOf(attacked.takeOneBit());
+	  if (! defending(state, mi.move, a.square()))
+	    continue;
+	  int index_a = a.ptype()*PTYPE_SIZE;
+	  PieceMask copy = attacked;
+	  while (copy.any()) {
+	    Piece b = state.pieceOf(copy.takeOneBit());
+	    if (! defending(state, mi.move, b.square()))
+	      continue;
+	    sum += w[offset];
+	    sum += w[offset+index_a];
+	    sum += w[offset+b.ptype()];
+	    sum += w[offset+index_a+b.ptype()];
+	  }
+	}
+	return sum;
+      }
+    };
+    class ThreatmateByCapture : public Feature
+    {
+    public:
+      enum {
+	DIM = PTYPE_SIZE * PTYPE_SIZE
+      };
+      ThreatmateByCapture() : Feature("ThreatmateByCapture", DIM)
+      {
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	const Move move = mi.move;
+	const Ptype captured = move.capturePtype();
+	if (captured == PTYPE_EMPTY
+	    || (si.possible_threatmate_ptype
+		& 1<<(captured-PTYPE_BASIC_MIN)) == 0)
+	  return 0.0;
+	double sum = 0.0;
+	sum += w[offset];
+	if (mi.see < 0)
+	  sum += w[offset+1] * mi.see/1024.0;
+	sum += w[offset+captured];
+	sum += w[offset+move.ptype()*PTYPE_SIZE];
+	sum += w[offset+move.ptype()*PTYPE_SIZE+captured];
+	return sum;
       }
     };
   }
