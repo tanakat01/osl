@@ -62,6 +62,7 @@ namespace osl
 
       for (int i = 0; i < 40; ++i)
       {
+	if(!state.usedMask().test(i)) continue;
         const Piece p = state.pieceOf(i);
         switch (unpromote(p.ptype()))
         {

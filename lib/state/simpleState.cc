@@ -61,6 +61,9 @@ void osl::SimpleState::init() {
   used_mask.resetAll();
   pawnMask[0].clearAll();
   pawnMask[1].clearAll();
+  for (int num=0;num<Piece::SIZE;num++){
+    pieces[num]=Piece(WHITE,Piece_Table.getPtypeOf(num),num,Square::STAND());
+  }
 }
   
 
@@ -189,6 +192,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
   // piecesのconsistency
   for (int num0=0; num0<Piece::SIZE; num0++)
   {
+    if(!usedMask().test(num0)) continue;
     if (isOnBoard(num0))
     {
       Piece p0=pieceOf(num0);
@@ -511,6 +515,7 @@ osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
   osl::SimpleState newState;
   bool done=false;
   for(int i=0;i<40;i++){
+    if(!usedMask().test(i)) continue;
     Piece p=pieceOf(i);
     if(!done &&
        p.owner()==from &&
@@ -533,6 +538,7 @@ const osl::state::SimpleState osl::state::SimpleState::rotate180() const
 {
   SimpleState ret;
   for (int i=0; i<40; ++i) {
+    if(!usedMask().test(i)) continue;
     const Piece p = pieceOf(i);
     ret.setPiece(alt(p.owner()), p.square().rotate180Safe(), p.ptype());
   }
@@ -545,6 +551,7 @@ const osl::state::SimpleState osl::state::SimpleState::flipHorizontal() const
 {
   SimpleState ret;
   for (int i=0; i<40; ++i) {
+    if(!usedMask().test(i)) continue;
     const Piece p = pieceOf(i);
     ret.setPiece(p.owner(), p.square().flipHorizontal(), p.ptype());
   }

@@ -70,7 +70,8 @@ CompactBoard::CompactBoard(const SimpleState& state)
   pieces.reserve(40);
   for (int i = 0; i < 40; i++)
   {
-    pieces.push_back(OPiece(state.pieceOf(i)));
+    if(state.usedMask().test(i))
+      pieces.push_back(OPiece(state.pieceOf(i)));
   }
   std::sort(pieces.begin(), pieces.end(), opiece_sort());
   player_to_move = state.turn();
@@ -79,7 +80,6 @@ CompactBoard::CompactBoard(const SimpleState& state)
 osl::SimpleState osl::record::
 CompactBoard::getState() const
 {
-  assert(pieces.size() == 40);
 
   SimpleState state;
   state.init();
@@ -101,7 +101,6 @@ operator==(const CompactBoard& lhs, const CompactBoard& rhs)
 std::ostream& osl::record::
 operator<<(std::ostream& os, const CompactBoard& c)
 {
-  assert(c.pieces.size() == 40);
 
   for (unsigned int i = 0; i < c.pieces.size(); i++)
   {
