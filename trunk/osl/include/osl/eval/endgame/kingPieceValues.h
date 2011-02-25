@@ -34,6 +34,7 @@ KingPieceValues<Eval>::setValues(const SimpleState& state, PieceValues& values)
   const Piece king_white = state.kingPiece(WHITE);
   
   for (int i=0; i<Piece::SIZE; i++) {
+    if(!state.usedMask().test(i)) continue;
     const Piece target = state.pieceOf(i);
     values[i] = (Eval::valueOf(king_black, target) 
 		 + Eval::valueOf(king_white, target));

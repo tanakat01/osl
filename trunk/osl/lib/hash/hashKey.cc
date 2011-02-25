@@ -59,7 +59,8 @@ osl::hash::HashKey::HashKey(const SimpleState& state)
 {
   for(int num=0;num<40;num++){
     Piece p=state.pieceOf(num);
-    Hash_Gen_Table.addHashKey(*this, p.square(),p.ptypeO());
+    if(state.usedMask().test(num))
+      Hash_Gen_Table.addHashKey(*this, p.square(),p.ptypeO());
   }
   setPlayer(state.turn());
 }
