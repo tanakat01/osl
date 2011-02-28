@@ -82,6 +82,10 @@ all: $(BOARD_PROGRAMS) $(SEARCH_PROGRAMS)
 opening/convert: opening/convert.o opening/openingBookConverter.o
 opening/openingBookConverter.o: opening/openingBookConverter.cc opening/openingBookConverter.h
 
+checkmate/dfpnstatone-static: checkmate/dfpnstatone.cc checkmate/dfpnstat.cc
+	$(CXX) -o $@ $(CXXFLAGS) $(OSL_HOME_FLAGS) $(LDFLAGS) $< $(LDLIBS) $(FILE_TCMALLOC)  $(LOADLIBES)
+
+
 $(SEARCH_PROGRAMS): $(FILE_OSL_ALL)
 $(BOARD_PROGRAMS): $(FILE_OSL_BOARD)
 

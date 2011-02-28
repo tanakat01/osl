@@ -2321,7 +2321,7 @@ Dfpn::defense()
   }
 }
 
-#ifndef MINIMAL
+#if (!defined MINIMAL) || (defined DFPNSTATONE)
 void osl::checkmate::
 Dfpn::analyze(const PathEncoding& path_src, 
 	      const NumEffectState& src, const vector<Move>& moves) const

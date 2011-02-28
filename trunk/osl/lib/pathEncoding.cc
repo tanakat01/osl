@@ -29,7 +29,7 @@ osl::PathEncodingTable::
 {
 }
 
-#ifndef MINIMAL
+#if (!defined MINIMAL ) || (defined DFPNSTATONE)
 std::ostream& osl::operator<<(std::ostream& os, const osl::PathEncoding& path)
 {
   os << std::hex << path.getPath() << std::dec << " " << path.getDepth();

@@ -16,6 +16,7 @@ findEffect(Player P, const NumEffectState& state, Square target,
   forEachEffect(P, state, target, store);
 }
 
+#ifndef DFPNSTATONE
 namespace osl
 {
 #ifndef MINIMAL
@@ -41,6 +42,7 @@ namespace osl
   template Piece 
   EffectUtil::safeCaptureNotByKing<WHITE>(NumEffectState const&, Square, Piece);
 }
+#endif
 
 template <class EvalT>
 struct osl::effect_util::EffectUtil::FindThreat

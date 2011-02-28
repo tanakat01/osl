@@ -107,12 +107,15 @@ namespace osl
   const PtypeTable Ptype_Table;
   // BoardTable, PtypeTable -> Liberty8Table
   const effect::Liberty8Table effect::Liberty8_Table;
-
+#ifndef DFPNSTATONE
   const eval::PtypeEvalTable eval::Ptype_Eval_Table;
+#endif
   const hash::HashGenTable hash::Hash_Gen_Table;
   // PtypeTable, BoardTable -> AddEffectTable
   // PtypeTable, BoardTable -> AddEffect8Table
+#ifndef DFPNSTATONE
   const move_generator::addeffect8::AddEffect8Table move_generator::Add_Effect8_Table;
+#endif
 
 #ifndef MINIMAL
   const effect::MoveSignatureTable effect::Move_Signature_Table;
@@ -143,7 +146,9 @@ namespace osl
   const eval::endgame::AttackKing::Table eval::endgame::AttackKing::table;
   const eval::endgame::DefenseKing::Table eval::endgame::DefenseKing::table;
 #endif
+#ifndef DFPNSTATONE
   const progress::Effect5x3Table progress::Effect5x3_Table;
+#endif
 #ifndef MINIMAL
   const CArray<int, 9> eval::MobilityTable::rookVertical = { {
       -61,-43,-22,-9,-2,9,12,17,17,
