@@ -304,6 +304,7 @@ DualDfpn::runGC(bool verbose, size_t memory_use_ratio_1000)
   size_t total = shared->table[BLACK].size() + shared->table[WHITE].size();
   size_t current_use = memory_use_ratio_1000*(OslConfig::memoryUseLimit()/1000);
   if (total < local_table_growth_limit*8
+      || total*unit_size*64 < OslConfig::memoryUseLimit()
       || (total*unit_size*3 < current_use
 	  && total*unit_size*8 < OslConfig::memoryUseLimit()))
     return;
