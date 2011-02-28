@@ -397,11 +397,13 @@ size_t osl::OslConfig::residentMemoryUse()
   return 0;
 }
 
+#ifndef DFPNSTATONE
 void osl::OslConfig::setUp()
 {
   eval::ml::OpenMidEndingEval::setUp();
   progress::ml::NewProgress::setUp();
 }
+#endif
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
