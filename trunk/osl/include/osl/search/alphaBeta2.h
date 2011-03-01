@@ -97,6 +97,7 @@ namespace osl
 	: eval(s), root_ignore_moves(0), prediction_for_speculative_search(false),
 	  multi_pv(0)
       {
+	in_pv[0] = true;
       }
     };
     struct RootPV
