@@ -10,7 +10,6 @@
 #include "osl/move_generator/addEffect_.h"
 #include "osl/search/quiescenceGenerator.tcc"
 #include "osl/checkmate/king8Info.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
 #include <boost/program_options.hpp>
 #include <iostream>

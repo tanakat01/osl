@@ -5,7 +5,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/container/pieceValues.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 #include "osl/pieceStand.h"
 #include "osl/record/kanjiPrint.h"

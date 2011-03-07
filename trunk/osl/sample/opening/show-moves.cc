@@ -1,6 +1,5 @@
 #include "osl/record/opening/openingBook.h"
 #include "osl/state/simpleState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaRecord.h"
 #include "osl/stl/hash_map.h"

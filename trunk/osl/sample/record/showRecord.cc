@@ -6,7 +6,6 @@
 #include "osl/record/kisen.h"
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/applyMove.h"
 
 #include <iostream>
 #include <cstdlib>

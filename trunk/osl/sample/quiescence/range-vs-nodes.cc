@@ -26,7 +26,6 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/eval/progressEval.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/stat/average.h"
 
 #include "osl/stl/slist.h"

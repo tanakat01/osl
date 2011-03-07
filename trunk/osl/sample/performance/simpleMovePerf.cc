@@ -21,7 +21,6 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_generator/allMoves.tcc"
 #include "osl/move_action/store.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/misc/perfmon.h"
 #include <iostream>
 #include <time.h>
@@ -86,7 +85,7 @@ void nextMoves(State& state,int level){
     else if (piecePair)
       value += PiecePairEval::diffWithMove(state, moves[i]);
 #endif    
-    ApplyMove<P>::doUndoMove(state,moves[i],helper);
+    state.makeUnmakeMove(Player2Type<P>(),moves[i],helper);
 #ifdef PPAIR_PERF
     value = prevValue;
 #endif    

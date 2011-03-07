@@ -5,7 +5,6 @@
 #include "osl/record/csa.h"
 #include "osl/record/record.h"
 #include "osl/record/searchInfo.h"
-#include "osl/apply_move/applyMove.h"
 
 static int eval_threshold = 128;
 static int critical_drop = 64;

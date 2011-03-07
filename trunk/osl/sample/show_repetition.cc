@@ -1,7 +1,6 @@
 /* show_repetition.cc
  */
 #include "osl/repetitionCounter.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csa.h"
 #include <iostream>
