@@ -25,6 +25,9 @@ NumSimpleEffectTable::copyFrom(const NumSimpleEffectTable& src)
 {
   this->effected_mask = src.effected_mask;
   this->mobilityTable = src.mobilityTable;
+  this->changed_effects = src.changed_effects;
+  this->changed_effect_pieces = src.changed_effect_pieces;
+  this->effected_changed_mask = src.effected_changed_mask;
 
 #if defined(i386) || defined(__x86_64)
   {  

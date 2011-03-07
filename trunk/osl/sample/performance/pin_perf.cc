@@ -99,7 +99,7 @@ void run(const char *filename)
     if (i >= moves.size())
       break;
     const Move move = moves[i++];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   } 
   std::cerr << "p " << total_cycles << " / " << positions << " = " 
 	    << total_cycles/(double)positions << "\n";

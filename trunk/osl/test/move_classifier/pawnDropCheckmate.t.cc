@@ -9,7 +9,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -45,7 +44,7 @@ bool isPawnCheckmate(const NumEffectState& sstate, Move m)
   using namespace osl::checkmate;
   // m は王手であること
   NumEffectState state(sstate);
-  ApplyMoveOfTurn::doMove(state, m);
+  state.makeMove(m);
 
   DfpnTable table(m.player());
   const PathEncoding path(alt(m.player()));
@@ -156,7 +155,7 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
   vector<osl::Move> moves = rec.getMoves();
   for (size_t i=0; i<moves.size(); i++)
   {
-    ApplyMoveOfTurn::doMove(sstate, moves[i]);
+    sstate.makeMove(moves[i]);
     const Player turn = sstate.turn();
     if (sstate.inCheck())
       break;

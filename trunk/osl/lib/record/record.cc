@@ -1,6 +1,5 @@
 #include "osl/record/record.h"
 #include "osl/record/csaIOError.h"
-#include "osl/apply_move/applyMove.h"
 #include <boost/algorithm/string/classification.hpp>
 #include <boost/algorithm/string/split.hpp>
 #include <boost/lexical_cast.hpp>
@@ -164,7 +163,9 @@ namespace record
     lastMoveIndex=newMove;
 
     assert(state->isConsistent() || ((std::cerr << move <<"\n"<< *state),0));
-    ApplyMoveOfTurn::doMove(*state, move);
+    NumEffectState copy(*state);
+    copy.makeMove(move);	// XXX: RecordVisitor should have NumEffectState
+    *state = copy;
     assert(state->isConsistent() || ((std::cerr << move <<"\n"<< *state),0));
     for(boost::ptr_vector<record::RecordVisitorObserver>::iterator each = observers.begin(); each != observers.end(); ++each){ 
       each->update(this); 
@@ -184,7 +185,7 @@ namespace record
        << ",WHITE=" << r.getPlayer(WHITE);
     os << ",initial=" << std:: endl << r.getInitialState() << std::endl;
     SimpleState initial_state=r.getInitialState();
-    SimpleState state=initial_state;
+    NumEffectState state(initial_state);
     RecordVisitor visitor;
     visitor.setState(&state);
     visitor.setRecord(&r);
@@ -195,7 +196,7 @@ namespace record
       Move move=mr->getMove();
       os << move << "," << mr->getTime() << "," << mr->getComment() << std::endl;
       node=r.nodeOf(mr->getNodeIndex());
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
       assert(state.isConsistent());
     }
     os << state;

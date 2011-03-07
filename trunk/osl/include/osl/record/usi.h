@@ -14,6 +14,7 @@ namespace osl
   namespace state
   {
     class SimpleState;
+    class NumEffectState;
   }
   namespace record
   {
@@ -43,7 +44,7 @@ namespace osl
        */
       void parseBoard(const std::string& board, state::SimpleState&);
       /**  [sfen <sfenstring> | startpos ] moves <move1> ... <movei> */
-      void parse(const std::string& line, state::SimpleState&);
+      void parse(const std::string& line, state::NumEffectState&);
       void parse(const std::string& line, state::SimpleState& initial, vector<Move>& moves);
 
       /** 

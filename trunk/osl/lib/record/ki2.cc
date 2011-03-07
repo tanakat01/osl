@@ -2,7 +2,6 @@
 #include "osl/record/kanjiCode.h"
 #include "osl/record/kanjiPrint.h"
 #include "osl/record/ki2IOError.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/misc/sjis2euc.h"
 #include "osl/ptypeTable.h"
 #include <boost/foreach.hpp>
@@ -329,7 +328,7 @@ ki2::show(const Move *first, const Move *last, const NumEffectState& initial, Mo
   for (; first+1 != last; ++first) {
     if (first->isInvalid())
       break;
-    ApplyMoveOfTurn::doMove(state, *first);
+    state.makeMove(*first);
     ret += show(*(first+1), state, *first);
   }
   return ret;

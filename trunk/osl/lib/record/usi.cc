@@ -3,7 +3,6 @@
 #include "osl/record/usi.h"
 #include "osl/record/psn.h"
 #include "osl/state/simpleState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/pieceStand.h"
 #include <boost/algorithm/string/replace.hpp>
 #include <boost/foreach.hpp>
@@ -152,12 +151,14 @@ void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
   }
 }
 
-void osl::record::usi::parse(const std::string& line, SimpleState& state)
+void osl::record::usi::parse(const std::string& line, NumEffectState& state)
 {
+  SimpleState board;
   vector<Move> moves;
-  parse(line, state, moves);
+  parse(line, board, moves);
+  state.copyFrom(NumEffectState(board));
   BOOST_FOREACH(Move move, moves) {
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
 }
 
@@ -209,13 +210,13 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, vector
     return;
   if (word != "moves")
     throw ParseError("moves not found "+word);
-  SimpleState state_copy = state;
+  NumEffectState state_copy(state);
   while (is >> word) {
     Move m = strToMove(word, state_copy);
     moves.push_back(m);
     if (! m.isNormal() || ! state_copy.isValidMove(m))
       throw ParseError("invalid move "+word);
-    ApplyMoveOfTurn::doMove(state_copy, m);
+    state_copy.makeMove(m);
   }
 } 
 

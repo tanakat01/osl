@@ -49,7 +49,7 @@ void find_bad_moves(bool sente, const std::string &filename)
     }
     prev_value = info[i].value;
   }
-  osl::state::SimpleState state = file.getInitialState();
+  osl::state::NumEffectState state(file.getInitialState());
   for (size_t i = 0, j = 0; i < moves.size() && j < bad_indices.size();
        i++)
   {
@@ -82,7 +82,7 @@ void find_bad_moves(bool sente, const std::string &filename)
       }
       j++;
     }
-    osl::apply_move::ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
   }
 }
 

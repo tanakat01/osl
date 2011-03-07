@@ -5,7 +5,6 @@
 
 #include "osl/square.h"
 #include "osl/move.h"
-#include "osl/apply_move/applyMove.h"
 #include <cppunit/extensions/HelperMacros.h>
 #include <cstddef>
 #include <iostream>
@@ -40,8 +39,7 @@ namespace osl
     CPPUNIT_ASSERT(state.isValidMove(*cur));
     typedef RecursiveDoUndoMove<PlayerTraits<P>::opponent,State> next_t;
     next_t nextCall(state, cur,last, depth);
-    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove
-      (state, *cur,nextCall);
+    state.makeUnmakeMove(*cur,nextCall);
     CPPUNIT_ASSERT(state.isConsistent(true));
     CPPUNIT_ASSERT_EQUAL(state, backupState);
   }

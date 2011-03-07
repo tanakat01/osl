@@ -140,8 +140,8 @@ OpeningBookConverter::writeInNewEditFormat(const char* filename)
       if (!visited[nextState])
       {
 	toTraceIndex.push_back(nextState);
-	osl::SimpleState newState(simpleStates[index]);
-	osl::ApplyMoveOfTurn::doMove(newState, m.getMove());
+	osl::NumEffectState newState(simpleStates[index]);
+	newState.makeMove(m.getMove());
 	simpleStates[nextState] = newState;
 	visited[nextState] = true;
       }

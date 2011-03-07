@@ -64,7 +64,7 @@ int main()
     }
     const Move my_move = selectMove(state, moves);
     assert(state.isValidMove(my_move));
-    ApplyMoveOfTurn::doMove(state, my_move);
+    state.makeMove(my_move);
 
     showState(state);
     csaShow(std::cout, my_move);
@@ -84,7 +84,7 @@ int main()
     if (! state.isValidMove(op_move))
       break;
     
-    ApplyMoveOfTurn::doMove(state, op_move);
+    state.makeMove(op_move);
 
     showState(state);
     csaShow(std::cout, op_move);

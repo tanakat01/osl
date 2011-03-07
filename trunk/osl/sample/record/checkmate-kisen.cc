@@ -61,7 +61,7 @@ static void convert(const std::vector<std::string> &input_filename,
 	  (state, moves[k], state.pin(state.turn()), state.pin(alt(state.turn())));
 	visitor.addMoveAndAdvance(moves[k]);
 	new_moves.push_back(moves[k]);
-	osl::ApplyMoveOfTurn::doMove(state, moves[k]);
+	state.makeMove(moves[k]);
 	if (state.inCheck() && see < 0
 	    && dfpn.isLosingState(checkmate_limit, state, 
 				  osl::HashKey(state), osl::PathEncoding(state.turn())))

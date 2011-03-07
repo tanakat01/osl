@@ -5,7 +5,6 @@
 #include "osl/record/kanjiCode.h"
 #include "osl/misc/sjis2euc.h"
 #include "osl/state/simpleState.h"
-#include "osl/apply_move/applyMove.h"
 #include <iostream>
 #include <fstream>
 #include <stdexcept>

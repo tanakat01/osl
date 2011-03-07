@@ -43,7 +43,7 @@ void process( const std::string& file_name)
       return;
     }
 
-    osl::SimpleState state((osl::HIRATE));
+    osl::NumEffectState state;
     BOOST_FOREACH(const osl::Move& move, moves)
     {
       if (!state.isValidMove(move, false))
@@ -51,7 +51,7 @@ void process( const std::string& file_name)
         std::cout << file_name << "\n";
         continue;
       }
-      osl::ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
   } catch (osl::Ki2IOError& err) {
     std::cerr << err.what() << "\n";

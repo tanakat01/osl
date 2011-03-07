@@ -4,7 +4,6 @@
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -68,7 +67,7 @@ void RepetitionCounterTest::testClone()
   RepetitionCounter counter;
   counter.push(state, m);
 
-  ApplyMoveOfTurn::doMove(state, m);
+  state.makeMove(m);
 
   const Move m2 = Move(Square(7,9),SILVER,WHITE);
   RepetitionCounter copy(counter);
@@ -172,7 +171,7 @@ void RepetitionCounterTest::testDraw()
     else
       CPPUNIT_ASSERT_EQUAL(Sennichite::DRAW(), counter.isSennichite(state, m));
     counter.push(state, m);
-    ApplyMoveOfTurn::doMove(state, m);
+    state.makeMove(m);
   }
 }
 
@@ -223,7 +222,7 @@ void RepetitionCounterTest::testLose()
       CPPUNIT_ASSERT_EQUAL(Sennichite::BLACK_LOSE(),
 			   counter.isSennichite(state, m));
     counter.push(state, m);
-    ApplyMoveOfTurn::doMove(state, m);
+    state.makeMove(m);
   }
 }
 
@@ -273,7 +272,7 @@ void RepetitionCounterTest::testLose2()
       CPPUNIT_ASSERT_EQUAL(Sennichite::BLACK_LOSE(),
 			   counter.isSennichite(state, m));
     counter.push(state, m);
-    ApplyMoveOfTurn::doMove(state, m);
+    state.makeMove(m);
   }
 }
 
@@ -304,7 +303,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     counter.pop();
     counter.push(state, move);
     CPPUNIT_ASSERT(RepetitionCounter::maybeEqual(copy,counter));
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     states.push_back(state);
     const int repeated = counter.countRepetition(key);
     if (repeated > 1)

@@ -10,7 +10,6 @@
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -208,7 +207,7 @@ static void testFile(const std::string& fileName)
 	CPPUNIT_ASSERT(eState.isValidMove(move,true)  && move.isPromote());
       }
     }
-    ApplyMoveOfTurn::doMove(eState, moves[i]);
+    eState.makeMove(moves[i]);
   }
 }
 

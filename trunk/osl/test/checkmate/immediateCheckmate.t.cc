@@ -6,7 +6,6 @@
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/oslConfig.h"
@@ -632,7 +631,7 @@ static bool noEscape(const NumEffectState &state)
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState next_state = state;
-    ApplyMoveOfTurn::doMove(next_state, moves[i]);
+    next_state.makeMove(moves[i]);
     Player pl=next_state.turn();
     // 王手をのがれた
     if(!next_state.hasEffectBy(pl,next_state.kingSquare(alt(pl)))) return false;
@@ -646,7 +645,7 @@ static bool isImmediateCheck(const NumEffectState& state_org,Move const& move)
   if(onlyDrop && move.from().isOnBoard()) return false;
   if(!move.from().isOnBoard() && move.ptype()==PAWN) return false;
   NumEffectState state = state_org;
-  ApplyMoveOfTurn::doMove(state, move);
+  state.makeMove(move);
   if(noEscape(state))
     return true;
   return false;
@@ -1161,7 +1160,7 @@ static void level1(const NumEffectState &state_org)
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState state = state_org;
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
     Player pl=state.turn();
     state1Count++;
     if(!state.hasEffectBy(pl,state.kingSquare(alt(pl))) &&
@@ -1245,7 +1244,7 @@ static void testFile(std::string filename)
   }
   for(size_t i=0;i<moves.size();i++){
     NumEffectState new_state = state;
-    ApplyMoveOfTurn::doMove(new_state, moves[i]);
+    new_state.makeMove(moves[i]);
     Player pl=new_state.turn();
     if(!new_state.hasEffectBy(pl,new_state.kingSquare(alt(pl)))){
       level1(new_state);

@@ -9,7 +9,6 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/container/moveStack.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
 #include <boost/foreach.hpp>
 #include <iostream>
@@ -147,7 +146,7 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
       else
       {
 	NumEffectState state_copy = state;
-	ApplyMoveOfTurn::doMove(state_copy, pv.move);
+	state_copy.makeMove(pv.move);
 	HashKey cur = key.newHashWithMove(pv.move);
 	BOOST_FOREACH(Move move, pv.moves) {
 	  SimpleHashRecord *record = table.allocate(cur, 1000);
@@ -161,13 +160,13 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
 	      break;
 	    }
 	  }
-	  ApplyMoveOfTurn::doMove(state_copy, move);
+	  state_copy.makeMove(move);
 	  cur = cur.newHashWithMove(move);
 	}
       }
     }
     key = key.newHashWithMove(m);
-    ApplyMoveOfTurn::doMove(state, m);
+    state.makeMove(m);
   }
 }
 

@@ -151,7 +151,7 @@ void qsearch(const char *filename)
     if (i >= moves.size())
       break;
     const Move move = moves[i++];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     ev.update(state, move);
   } 
   const size_t checkmate_count = checkmate_searcher.totalNodeCount();

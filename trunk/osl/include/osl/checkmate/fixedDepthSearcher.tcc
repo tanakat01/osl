@@ -15,7 +15,6 @@
 #include "osl/move_generator/escape_.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/neighboring8.h"
 #include "osl/stat/ratio.h"
 #include <boost/foreach.hpp>
@@ -124,7 +123,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   if (HasGuide)
   {
     helper.move=best_move;
-    ApplyMove<P>::doUndoMove(*state,best_move,helper);
+    state->makeUnmakeMove(Player2Type<P>(),best_move,helper);
     if (pdp.isCheckmateSuccess())
     {
       if (SetPieces)
@@ -156,7 +155,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
     if (HasGuide && move == best_move)
       continue;
     helper.move=move;
-    ApplyMove<P>::doUndoMove(*state,move,helper);
+    state->makeUnmakeMove(Player2Type<P>(), move,helper);
     int proof=pdp.proof();
     if (proof<minProof){
       if (proof==0){
@@ -359,7 +358,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   size_t i=0, no_promote_moves=0;
 start_examine:
   for (;i<moves.size();i++){
-    ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,moves[i],helper);
+    state->makeUnmakeMove(Player2Type<PlayerTraits<P>::opponent>(),moves[i],helper);
     const int disproof=pdp.disproof();
     if (disproof<minDisproof){
       if (disproof==0)
@@ -434,7 +433,7 @@ hasEscapeByMove(Move next_move, int depth, Move& check_move,
   proof_pieces = PieceStand();
   ProofDisproof pdp;
   helper_t helper(*this, depth+1, pdp, proof_pieces);
-  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,next_move,helper);
+  state->makeUnmakeMove(Player2Type<PlayerTraits<P>::opponent>(),next_move,helper);
   check_move = helper.best_move;
   return pdp;
 }
@@ -448,7 +447,7 @@ hasEscapeByMove(Move next_move, int depth)
   PieceStand proof_pieces;
   ProofDisproof pdp;
   helper_t helper(*this, depth+1, pdp, proof_pieces);
-  ApplyMove<PlayerTraits<P>::opponent>::doUndoMove(*state,next_move,helper);
+  state->makeUnmakeMove(Player2Type<PlayerTraits<P>::opponent>(),next_move,helper);
   return pdp;
 }
 

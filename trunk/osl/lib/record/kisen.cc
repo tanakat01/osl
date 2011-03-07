@@ -1,6 +1,5 @@
 #include "osl/record/kisen.h"
 #include "osl/record/csaIOError.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/pieceStand.h"
 #include "osl/misc/iconvConvert.h"
 #include <boost/filesystem/convenience.hpp>
@@ -103,7 +102,7 @@ namespace record
     ifs.seekg(index*512,std::ios::beg);
     CArray<unsigned char, 512> cbuf;
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),512);
-    SimpleState state(HIRATE);
+    NumEffectState state;
     //
     Player turn=BLACK;
     for(size_t turnCount=0; 
@@ -118,7 +117,7 @@ namespace record
       if (move.isInvalid())
 	break;
       moves.push_back(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
       assert(state.isConsistent( true ) );
     }
     return moves;
@@ -233,7 +232,7 @@ namespace record
     ifs.seekg(index*2048,std::ios::beg);
     CArray<unsigned char, 2048> cbuf;
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),2048);
-    SimpleState state(HIRATE);
+    NumEffectState state;
     for (size_t i = 0; 
 	 i < 2048 && cbuf[i]!=0 && cbuf[i+1]!=0;
 	 i += 8)
@@ -270,7 +269,7 @@ namespace record
       }
       moves.push_back(move);
       times.push_back(cbuf[i + 7] * 60 + cbuf[i + 6]);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
       assert(state.isConsistent( true ) );
     }
   }
@@ -289,13 +288,14 @@ KisenIpxFile::~KisenIpxFile()
 }
 
 void osl::record::
-OKisenStream::save(SimpleState state, const vector<Move> &moves)
+OKisenStream::save(const SimpleState& src, const vector<Move> &moves)
 {
-  if (!(state == SimpleState(HIRATE)))
+  if (!(src == SimpleState(HIRATE)))
   {
     std::cerr << "Can not save non-HIRATE record" << std::endl;
     return;
   }
+  NumEffectState state;
   const int max_length = std::min(256, static_cast<int>(moves.size()));
   for (int i = 0; i < max_length; ++i)
   {
@@ -325,7 +325,7 @@ OKisenStream::save(SimpleState state, const vector<Move> &moves)
       count += 100;
       os << static_cast<char>(to) << static_cast<char>(count);
     }
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
   }
   for (int i = max_length; i < 256; ++i)
   {

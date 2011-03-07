@@ -127,7 +127,7 @@ void run(NumEffectState& state, const vector<Move>& moves)
     const Move move = moves[i];
     if (i >= opening_skip)
       show(state, move);
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
 }
 

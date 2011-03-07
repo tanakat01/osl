@@ -483,7 +483,7 @@ public:
       if (i >= moves.size())
 	break;
       const Move move = moves[i++];
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
       ev.update(state, move);
     }
     ++records;

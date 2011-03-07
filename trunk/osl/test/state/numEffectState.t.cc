@@ -1,6 +1,5 @@
 #include "../recursiveDoUndoMove.h"
 #include "../doUndoMoveLockTest.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/state/numEffectState.h"
@@ -591,12 +590,12 @@ static void testFile(const std::string& fileName)
   {
     RecursiveDoUndoMove<BLACK,state_t>
       func(ne_state, &*moves.begin(), &*moves.end(), &depth);
-    ApplyMove<BLACK>::doUndoMove(ne_state, *moves.begin(), func);
+    ne_state.makeUnmakeMove(*moves.begin(), func);
   }
   else{
     RecursiveDoUndoMove<WHITE,state_t>
       func(ne_state, &*moves.begin(), &*moves.end(), &depth);
-    ApplyMove<WHITE>::doUndoMove(ne_state, *moves.begin(), func);
+    ne_state.makeUnmakeMove(*moves.begin(), func);
   }
   CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
 }
@@ -746,13 +745,13 @@ void EffectTest::testKingCanBeCaptured()
   state_t ne_state(state);
   CPPUNIT_ASSERT(! kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
-  ApplyMoveOfTurn::doMove(ne_state, Move(Square(8,1),Square(7,1),PPAWN,PTYPE_EMPTY,false,BLACK));
+  ne_state.makeMove(Move(Square(8,1),Square(7,1),PPAWN,PTYPE_EMPTY,false,BLACK));
   CPPUNIT_ASSERT(! kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
-  ApplyMoveOfTurn::doMove(ne_state, Move(Square::STAND(),Square(8,8),PAWN,PTYPE_EMPTY,false,WHITE));
+  ne_state.makeMove(Move(Square::STAND(),Square(8,8),PAWN,PTYPE_EMPTY,false,WHITE));
   CPPUNIT_ASSERT(kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
-  ApplyMoveOfTurn::doMove(ne_state, Move(Square(7,1),Square(8,1),PPAWN,PTYPE_EMPTY,false,BLACK));
+  ne_state.makeMove(Move(Square(7,1),Square(8,1),PPAWN,PTYPE_EMPTY,false,BLACK));
   CPPUNIT_ASSERT(kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
 }
@@ -801,7 +800,7 @@ void EffectTest::testChangedEffect()
 	    }
 	  }
       }
-      ApplyMoveOfTurn::doMove(state,moves[i]);
+      state.makeMove(moves[i]);
       PieceMask after[9][9][2];
       {
 	const NumEffectState& ne_state=state;
@@ -931,19 +930,19 @@ void EffectTest::testEffected()
   { // simple move
     NumEffectState state1=state;
     Move move(Square(8,3),Square(8,2),PROOK,PTYPE_EMPTY,false,BLACK);
-    ApplyMoveOfTurn::doMove(state1, move);
+    state1.makeMove(move);
     testEffectedState(state1,move);
   }
   { // drop move
     NumEffectState state1=state;
     Move move(Square(8,2),ROOK,BLACK);
-    ApplyMoveOfTurn::doMove(state1,move);
+    state1.makeMove(move);
     testEffectedState(state1,move);
   }
   { // capture move
     NumEffectState state1=state;
     Move move(Square(5,3),Square(4,2),PBISHOP,SILVER,false,BLACK);
-    ApplyMoveOfTurn::doMove(state1, move);
+    state1.makeMove(move);
     testEffectedState(state1,move);
   }
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
@@ -960,7 +959,7 @@ void EffectTest::testEffected()
     NumEffectState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
     for(size_t i=0;i<moves.size();i++){
-      ApplyMoveOfTurn::doMove(state,moves[i]);
+      state.makeMove(moves[i]);
       testEffectedState(state,moves[i]);
     }
   }

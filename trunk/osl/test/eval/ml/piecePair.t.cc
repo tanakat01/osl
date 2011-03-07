@@ -4,7 +4,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -335,7 +334,7 @@ void PiecePairTest::testSymmetryFile()
     NumEffectState state(rec.getInitialState());
     for (unsigned int i=0; i<moves.size(); i++) {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
 
       NumEffectState state_r(state.rotate180());
       if (PiecePair::eval(state, values) != -PiecePair::eval(state_r, values))

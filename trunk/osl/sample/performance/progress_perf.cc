@@ -80,7 +80,7 @@ void run(const char *filename)
     if (i >= moves.size())
       break;
     const Move move = moves[i++];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     if (i >= skip_first) {
       misc::PerfMon clock;
       progress.update(state, move);

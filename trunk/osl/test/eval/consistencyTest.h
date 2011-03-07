@@ -4,7 +4,6 @@
 #define TEST_EVAL_CONSISTENCYTEST_H
 
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/effect_util/effectUtil.h"
@@ -88,7 +87,7 @@ void consistencyTestExpect(int threshold=0)
       const int progress_b = progress::Effect5x3(state).progress16(BLACK).value();
       const int progress_w = progress::Effect5x3(state).progress16(WHITE).value();
       const bool in_check = state.inCheck();
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       eval.update(state, m);	// update with new state
       if (threshold == 0 
 	  || (! in_check && quiet_position(progress_b, progress_w, state, m))){
@@ -128,7 +127,7 @@ void consistencyTestUpdate()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       eval.update(state, m);	// update with new state
       const Eval new_eval(state);
       if (new_eval.value() != eval.value()) {

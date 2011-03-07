@@ -100,7 +100,7 @@ void PiecePairPieceEvalTest::testValues()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       sum_eval.update(state, m);
       PiecePairPieceEval::setValues(state, values);
 
@@ -136,7 +136,7 @@ void PiecePairPieceEvalTest::testSum()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       piece_eval.update(state, m);
       raw_eval.update(state, m);
       sum_eval.update(state, m);

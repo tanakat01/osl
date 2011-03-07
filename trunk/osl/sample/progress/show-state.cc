@@ -80,7 +80,7 @@ void show(const char *filename)
     if (show_all_states)
       show(state);
     const Move m = moves[i];
-    ApplyMoveOfTurn::doMove(state, m);
+    state.makeMove(m);
   }
   show(state);
 }

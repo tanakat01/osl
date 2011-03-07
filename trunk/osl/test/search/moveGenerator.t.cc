@@ -172,7 +172,7 @@ void MoveGeneratorTest::testAllMoves()
 	}
       }
 
-      ApplyMoveOfTurn::doMove(state, moves[i]);
+      state.makeMove(moves[i]);
     }
   }  
 }

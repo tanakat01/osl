@@ -1,6 +1,5 @@
 /* doUndoMoveLock.t.cc
  */
-#include "osl/apply_move/applyMove.h"
 #include "osl/state/historyState.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
@@ -48,7 +47,7 @@ static void testMove(const NumEffectState& state, Move move)
   }
   {
     NumEffectState state2=state;
-    ApplyMoveOfTurn::doMove(state2, move);
+    state2.makeMove(move);
     CPPUNIT_ASSERT(state2.isConsistent(state, move));
     CPPUNIT_ASSERT(state2.isConsistent());
   }
@@ -71,7 +70,7 @@ void DoUndoMoveLockTest::testFiles()
     for (size_t j=0; j<moves.size(); ++j) {
       testMove(state, moves[j]);
       testMove(state, Move::PASS(state.turn()));
-      ApplyMoveOfTurn::doMove(state, moves[j]);
+      state.makeMove(moves[j]);
     }
   }
 }

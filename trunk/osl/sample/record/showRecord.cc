@@ -35,7 +35,7 @@ void processKifu (osl::vector<Move> const& moves)
 	std::cerr << "e"; // state;
 	break;
       }
-      ApplyMoveOfTurn::doMove(state, moves[i]);
+      state.makeMove(moves[i]);
       std::cout << state << std::endl;
     }
   std::cout << state << std::endl;

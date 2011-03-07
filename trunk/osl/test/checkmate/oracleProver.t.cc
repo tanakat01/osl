@@ -3,7 +3,6 @@
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/dfpn.h"
 #include "osl/record/csaString.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>

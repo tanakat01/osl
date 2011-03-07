@@ -119,7 +119,7 @@ void analyzeCheckmate(DfpnSearch& searcher, const NumEffectState& state, Move ch
 {
   NumEffectState new_state = state;
   std::cerr << state << " " << checkmate_move << "\n";
-  ApplyMoveOfTurn::doMove(new_state, checkmate_move);
+  new_state.makeMove(checkmate_move);
   HashKey key(new_state);
   const DfpnTable& table = searcher.currentTable();
   DfpnRecordBase record = table.probe(key, PieceStand(WHITE, new_state));
@@ -129,7 +129,7 @@ void analyzeCheckmate(DfpnSearch& searcher, const NumEffectState& state, Move ch
   LegalMoves::generate(new_state, moves);
   for (size_t i=0; i<moves.size(); ++i) {
     NumEffectState tmp = new_state;
-    ApplyMoveOfTurn::doMove(tmp, moves[i]);
+    tmp.makeMove(moves[i]);
     DfpnRecordBase record = table.probe(key.newHashWithMove(moves[i]), PieceStand(WHITE, tmp));
     std::cerr << moves[i] << " " << record.proof_disproof << " " << record.best_move << "\n";
   }

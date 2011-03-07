@@ -70,7 +70,7 @@ void OpenMidEndingEvalTest::testSymmetry()
     OpenMidEndingEval eval(state);
     for (unsigned int i=0; i<moves.size(); i++) {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       eval.update(state, m);
 
       NumEffectState state_r(state.rotate180());
@@ -186,7 +186,7 @@ void OpenMidEndingEvalTest::testKing25EmptySquareNoEffect()
     CArray<int,2> last_opening, last_ending;
     for (unsigned int i=0; i<moves.size(); i++) {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
 
       if (i == 0) 
       {

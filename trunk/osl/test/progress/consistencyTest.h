@@ -4,7 +4,6 @@
 #define TEST_PROGRESS_CONSISTENCYTEST_H
 
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/oslConfig.h"
@@ -37,8 +36,8 @@ void consistencyTest()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(progress, state, m);
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
+      progress.update(state, m);
       const Progress new_progress(state);
       CPPUNIT_ASSERT_EQUAL(new_progress.progress(BLACK), 
 			   progress.progress(BLACK));
@@ -73,7 +72,7 @@ void consistencyTestUpdate()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       progress.update(state, m);
       const Progress new_progress(state);
       if (new_progress.progress(BLACK) != progress.progress(BLACK)

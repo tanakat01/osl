@@ -17,7 +17,6 @@
 #include "osl/handicap.h"
 #include "osl/misc/carray.h"
 #include "osl/effect_action/pieceFilter.h"
-#include "osl/apply_move/applyDoUndoXMove.h"
 #include "osl/ptypeTable.h"
 
 #include <iosfwd>
@@ -64,13 +63,6 @@ namespace osl
       /** 手番 */
       Player player_to_move;
       PieceMask used_mask;
-
-      friend class osl::apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>;
-      friend class osl::apply_move::ApplyDoUndoSimpleMove<WHITE,SimpleState>;
-      friend class osl::apply_move::ApplyDoUndoCaptureMove<BLACK,SimpleState>;
-      friend class osl::apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>;
-      friend class osl::apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>;
-      friend class osl::apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>;
     public:
       // 生成に関するもの
       explicit SimpleState();
@@ -223,8 +215,6 @@ namespace osl
       void changeTurn() {
 	player_to_move = alt(player_to_move);
       }
-      void makeMovePass() { changeTurn(); }
-
       // check
       bool isConsistent(bool show_error=true) const;
       /** エラー表示をするかどうかをtemplateパラメータにした高速化版 */
@@ -291,9 +281,6 @@ namespace osl
 
       /** dump: 自分を cerr に表示する。abort 前などにデバッグに使う */
       bool dump() const;
-      void doSimpleMove(Square from, Square to, int promoteMask);
-      void doDropMove(Square to,Ptype ptype);
-      void doCaptureMove(Square from, Square to, Piece target,int promoteMask);
       /**
        * from で表現されたPieceをnew_ownerの持駒にした局面を作る.
        */
@@ -309,224 +296,6 @@ namespace osl
   } // namespace state
   using state::SimpleState;
 
-  namespace apply_move
-  {
-    template<Player P>
-    struct ApplyDoUndoSimpleMove<P,state::SimpleState>
-    {
-      static void prologue(state::SimpleState& s, 
-			   Square from, Square to, int promoteMask,
-			   Piece& oldPiece, int& num)
-      {
-	oldPiece=s.pieceAt(from);
-	Piece newPiece=oldPiece.promoteWithMask(promoteMask);
-	newPiece+=(to-from);
-	num=oldPiece.number();
-	s.setPieceOf(num,newPiece);
-	s.setBoard(to,newPiece);
-	s.setBoard(from,Piece::EMPTY());
-      }
-      static void epilogue(state::SimpleState& s, Square from, Square to,
-			   Piece oldPiece, int num)
-      {
-	// 自分自身の効きを外す
-	s.setPieceOf(num,oldPiece);
-	s.setBoard(from,oldPiece);
-	s.setBoard(to,Piece::EMPTY());
-      }
-      template <typename F>
-      static void doUndoSimpleMove(state::SimpleState& s, 
-				   Square from, Square to, int promoteMask,F& func);
-    };
-  
-    template<Player P>
-    template <typename F>
-    void ApplyDoUndoSimpleMove<P,state::SimpleState>::
-    doUndoSimpleMove(state::SimpleState& s, 
-		     Square from, Square to, int promoteMask,F& func)
-    {
-      Piece oldPiece;
-      int num;
-      prologue(s, from, to, promoteMask, oldPiece, num);
-      if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
-      {
-	s.clearPawn(P,from);
-	s.changeTurn();
-	func(to);
-	s.changeTurn();
-	s.setPawn(P,from);
-      }
-      else{
-	s.changeTurn();
-	func(to);
-	s.changeTurn();
-      }
-      epilogue(s, from, to, oldPiece, num);
-    }
-
-    template<Player P>
-    struct ApplyDoUndoDropMove<P,state::SimpleState>
-    {
-      typedef state::SimpleState state_t;
-
-      /**
-       * OSL_WORDSIZE == 64の時は，numIndex, numLowよりも
-       * standMaskの方を保存した方が良い
-       */
-      static void prologue(state::SimpleState& s, Ptype ptype, Square to,
-			   Piece& oldPiece, int& num, int& numIndex, int& numLow)
-      {
-#if OSL_WORDSIZE == 64
-	numIndex=0;
-	const mask_t ownMochigoma=
-	  s.standMask(P).getMask(0) & Ptype_Table.getMaskLow(ptype);
-	assert(ownMochigoma.any() || (s.dump(), 0));
-	num=numLow=ownMochigoma.bsf();
-#elif OSL_WORDSIZE == 32
-	numIndex=Ptype_Table.getIndex(ptype);
-	const mask_t ownMochigoma=
-	  s.standMask(P).getMask(numIndex) & Ptype_Table.getMaskLow(ptype);
-	assert(ownMochigoma.any() || (s.dump(), 0));
-	numLow=ownMochigoma.bsf();
-	num=numLow|(numIndex<<5);
-#endif
-	oldPiece=s.pieceOf(num);
-	Piece p=oldPiece;
-	p += to-Square::STAND();
-
-	s.setPieceOf(num,p);
-	s.setBoard(to,p);
-	s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
-	s.stand_count[P][ptype-PTYPE_BASIC_MIN]--;
-      }
-
-      static void epilogue(state::SimpleState& s, Ptype ptype, Square to,
-			   Piece oldPiece, int num,
-			   int numIndex, int numLow)
-      {
-	s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
-	s.setBoard(to,Piece::EMPTY());
-	s.setPieceOf(num,oldPiece);
-	s.stand_count[P][ptype-PTYPE_BASIC_MIN]++;
-      }
-      template <typename F>
-      static void doUndoDropMove(state::SimpleState& s, 
-				 Square to, Ptype ptype,F& func);
-    };
-  
-  
-    template<Player P>
-    template <typename F>
-    void ApplyDoUndoDropMove<P,state::SimpleState>::
-    doUndoDropMove(state::SimpleState& s, 
-		   Square to, Ptype ptype,F& func)
-    {
-      Piece oldPiece;
-      int num, numIndex, numLow;
-      prologue(s, ptype, to, oldPiece, num, numIndex, numLow);
-
-      if (ptype==PAWN)
-      {
-	s.setPawn(P,to);
-	s.changeTurn();
-	func(to);
-	s.changeTurn();
-	s.clearPawn(P,to);
-      }
-      else
-      {
-	s.changeTurn();
-	func(to);
-	s.changeTurn();
-      }
-      epilogue(s, ptype, to, oldPiece, num, numIndex, numLow);
-    }
-
-    template<Player P>
-    struct ApplyDoUndoCaptureMove<P,state::SimpleState>
-    {
-      typedef state::SimpleState state_t;
-      template <typename F>
-      static void doUndoCaptureMove(state_t& s,
-				    Square from,Square to, Piece p1, int promoteMask,F& func);
-
-      static
-      void prologue(state::SimpleState& s, 
-		    Square from, Square to, Piece target, int promoteMask,
-		    Ptype& capturePtype, Piece& oldPiece, int& num0, 
-		    int& num1, int& num1Index, mask_t& num1Mask)
-      {
-	capturePtype=target.ptype();
-	num1=target.number();
-	num1Index=PieceMask::numToIndex(num1);
-	num1Mask=PieceMask::numToMask(num1);
-
-	s.standMask(P).xorMask(num1Index,num1Mask);
-	oldPiece=s.pieceAt(from);
-	Piece newPiece=oldPiece.promoteWithMask(promoteMask);
-	newPiece+=(to-from);
-	num0=oldPiece.number();
-	s.setPieceOf(num0,newPiece);
-	s.setPieceOf(num1,target.captured());
-	s.setBoard(to,newPiece);
-	s.setBoard(from,Piece::EMPTY());
-	s.stand_count[P][unpromote(capturePtype)-PTYPE_BASIC_MIN]++;
-      }
-
-      static 
-      void epilogue(state::SimpleState& s, Square from, Square to, Piece target, 
-		    Ptype capturePtype, Piece oldPiece, int num0, 
-		    int num1, int num1Index, mask_t num1Mask)
-      {
-	s.standMask(P).xorMask(num1Index,num1Mask);
-	s.setPieceOf(num0,oldPiece);
-	s.setPieceOf(num1,target);
-	s.setBoard(from,oldPiece);
-	s.setBoard(to,target);
-	s.stand_count[P][unpromote(capturePtype)-PTYPE_BASIC_MIN]--;
-      }
-    };
-  
-  
-    template<Player P>
-    template <typename F>
-    void ApplyDoUndoCaptureMove<P,state::SimpleState>::
-    doUndoCaptureMove(state_t& s,
-		      Square from,Square to, Piece target, int promoteMask,F& func)
-    {
-      Piece oldPiece;
-      int num0, num1;
-      int num1Index;
-      mask_t num1Mask;
-      Ptype capturePtype;
-      prologue(s, from, to, target, promoteMask,
-	       capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
-      s.changeTurn();
-      if (capturePtype==PAWN){
-	s.clearPawn(PlayerTraits<P>::opponent,to);
-	if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit){
-	  s.clearPawn(P,from);
-	  func(to);
-	  s.setPawn(P,from);
-	}
-	else{
-	  func(to);
-	}
-	s.setPawn(PlayerTraits<P>::opponent,to);
-      }
-      else if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit){
-	s.clearPawn(P,from);
-	func(to);
-	s.setPawn(P,from);
-      }
-      else{
-	func(to);
-      }
-      s.changeTurn();
-
-      epilogue(s, from, to, target, capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
-    }
-  } // namespace apply_move
 } // namespace osl
 
 #endif /* OSL_SIMPLE_STATE_H */

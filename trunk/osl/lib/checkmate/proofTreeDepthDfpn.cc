@@ -8,7 +8,6 @@
 #include "osl/container/moveVector.h"
 #include "osl/stl/hash_map.h"
 #include "osl/stl/slist.h"
-#include "osl/apply_move/applyMove.h"
 #include <boost/foreach.hpp>
 /**
  * 深さを記憶するテーブル.
@@ -110,7 +109,7 @@ ProofTreeDepthDfpn::retrievePV
     if (! next.isNormal())
       return;
     pv.push_back(next);
-    ApplyMoveOfTurn::doMove(table->state[0], next);
+    table->state[0].makeMove(next);
     key = key.newMakeMove(next);
   }
 }
@@ -163,7 +162,7 @@ ProofTreeDepthDfpn::orNode(const HashKey& key, Move& best_move, int height) cons
     new_record = table->table.findProofOracle(new_key, next_white_stand, record.best_move);
   if (new_record.proof_disproof.isCheckmateSuccess()) {
     table->state[height+1] = table->state[height];
-    ApplyMoveOfTurn::doMove(table->state[height+1], record.best_move);
+    table->state[height+1].makeMove(record.best_move);
     Move dummy;
     const int depth = andNode(new_key, dummy, height+1);
     if (depth >= 0)
@@ -204,7 +203,7 @@ ProofTreeDepthDfpn::andNode(const HashKey& key, Move& best_move, int height) con
     if (i > 0 && ! table->expectMoreDepth(alt((*moves)[i].player()), new_key, result))
       continue;
     table->state[height+1] = table->state[height];
-    ApplyMoveOfTurn::doMove(table->state[height+1], (*moves)[i]);
+    table->state[height+1].makeMove((*moves)[i]);
     Move dummy;
     const int depth = orNode(new_key, dummy, height+1);
     if (depth < 0) {

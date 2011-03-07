@@ -181,7 +181,7 @@ void ProgressEvalTest::testSymmetry()
     ProgressEval eval(state);
     for (unsigned int i=0; i<moves.size(); i++){
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       eval.update(state, m);
 
       NumEffectState state_r(state.rotate180());

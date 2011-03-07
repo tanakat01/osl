@@ -2,7 +2,6 @@
  */
 #include "osl/rating/feature.h"
 #include "osl/state/simpleState.tcc"
-#include "osl/apply_move/applyMove.h"
 #include <sstream>
 
 osl::rating::Feature::~Feature()

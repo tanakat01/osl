@@ -4,7 +4,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -35,7 +34,7 @@ void ThreatmateTest::testSquare(const NumEffectState& state)
   LegalMoves::generate(state, moves);
   for (size_t i=0; i<moves.size(); ++i) {
     NumEffectState next(state);
-    ApplyMoveOfTurn::doMove(next, moves[i]);
+    next.makeMove(moves[i]);
     if (next.inCheck())
       continue;
     if (! ImmediateCheckmate::hasCheckmateMove(state.turn(), next))
@@ -153,7 +152,7 @@ void ThreatmateTest::testFile()
     const vector<Move> moves=record.getMoves();
     for (size_t i=0; i<moves.size(); ++i) {
       testSquare(state);
-      ApplyMoveOfTurn::doMove(state, moves[i]);
+      state.makeMove(moves[i]);
     }
   }
 }

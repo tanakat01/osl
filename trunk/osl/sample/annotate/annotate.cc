@@ -73,7 +73,7 @@ int main(int argc, char **argv)
 
   for (size_t i=0; i<moves.size(); ++i) 
   {
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
     if (i+1 < start) 
       continue;
     std::cerr << i+1 << "\n";
@@ -91,9 +91,9 @@ void analyze_root(const NumEffectState& src, const vector<Move>& moves, int move
   if (move_number) 
   {
     for (int i=0; i<move_number-1; ++i)
-      ApplyMoveOfTurn::doMove(s, moves[i]);
+      s.makeMove(moves[i]);
     ret << record::ki2::show(moves[move_number-1], s) << "]\n";
-    ApplyMoveOfTurn::doMove(s, moves[move_number-1]);
+    s.makeMove(moves[move_number-1]);
   }
 
   annotate::AnalysesResult result;

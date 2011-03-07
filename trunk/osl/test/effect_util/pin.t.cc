@@ -1,7 +1,6 @@
 #include "osl/effect_util/pin.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -212,7 +211,7 @@ public:
       if (i >= moves.size())
 	break;
       const Move move = moves[i++];
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     } 
   }
   void testEquality()

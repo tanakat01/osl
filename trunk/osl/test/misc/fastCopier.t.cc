@@ -1,7 +1,5 @@
-#include "osl/misc/fastCopier.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -27,17 +25,17 @@ void FastCopierTest::testCopy()
   CPPUNIT_ASSERT(state.isConsistent());
   CPPUNIT_ASSERT(state2.isConsistent());
 
-  misc::FastCopier::copy(&state2, &state);
+  state2.copyFrom(state);
 
   CPPUNIT_ASSERT(state.isConsistent());
   CPPUNIT_ASSERT(state2.isConsistent());
 
-  ApplyMoveOfTurn::doMove(state, Move(Square(7,7), Square(7,6), PAWN, PTYPE_EMPTY, false, BLACK));
+  state.makeMove(Move(Square(7,7), Square(7,6), PAWN, PTYPE_EMPTY, false, BLACK));
 
   CPPUNIT_ASSERT(state.isConsistent());
   CPPUNIT_ASSERT(state2.isConsistent());
   
-  misc::FastCopier::copy(&state2, &state);
+  state2.copyFrom(state);
 
   CPPUNIT_ASSERT(state.isConsistent());
   CPPUNIT_ASSERT(state2.isConsistent());
@@ -64,11 +62,17 @@ void FastCopierTest::testFile()
       CPPUNIT_ASSERT(state.isConsistent());
       CPPUNIT_ASSERT(state2.isConsistent());
 
-      ApplyMoveOfTurn::doMove(state, moves[i]);
-      misc::FastCopier::copy(&state2, &state);
+      state.makeMove(moves[i]);
+      state2.copyFrom(state);
 
       CPPUNIT_ASSERT(state.isConsistent());
       CPPUNIT_ASSERT(state2.isConsistent());
+      CPPUNIT_ASSERT_EQUAL(state, state2);
+      CPPUNIT_ASSERT_EQUAL(state.changedEffects(BLACK), state2.changedEffects(BLACK));
+      CPPUNIT_ASSERT_EQUAL(state.changedEffects(WHITE), state2.changedEffects(WHITE));
+      CPPUNIT_ASSERT_EQUAL(state.changedPieces(), state2.changedPieces());
+      CPPUNIT_ASSERT_EQUAL(state.effectedChanged(BLACK), state2.effectedChanged(BLACK));
+      CPPUNIT_ASSERT_EQUAL(state.effectedChanged(WHITE), state2.effectedChanged(WHITE));
     }
   }
 }

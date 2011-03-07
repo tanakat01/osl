@@ -6,7 +6,6 @@
 #include "osl/move_classifier/kingOpenMove.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/container/pieceVector.h"
-#include "osl/apply_move/applyMove.h"
 namespace osl 
 {
   namespace eval

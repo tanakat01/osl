@@ -1,7 +1,6 @@
 #include "osl/hash/hashKey.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -61,7 +60,7 @@ void HashKeyTest::testFiles(){
       break;
 
     Record rec=CsaFile(OslConfig::testCsaFile(filename)).getRecord();
-    SimpleState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
 
     HashKey key(state);
@@ -76,7 +75,7 @@ void HashKeyTest::testFiles(){
       }
 
       key = key.newHashWithMove(moves[i]);
-      ApplyMoveOfTurn::doMove(state, moves[i]);
+      state.makeMove(moves[i]);
       
       const HashKey batch(state);
       CPPUNIT_ASSERT_EQUAL(batch, next);

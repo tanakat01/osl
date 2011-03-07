@@ -387,7 +387,7 @@ int main(int argc, char **argv)
     for (size_t i=0; i < csa_move_index; i++)
     {
        const osl::Move& move = moves[i];
-       osl::ApplyMoveOfTurn::doMove(*state_to_compare, move);
+       state_to_compare->makeMove(move);
     }
   }
 

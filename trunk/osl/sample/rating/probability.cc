@@ -41,7 +41,7 @@ int main()
 
       const Move move = moves[i];    
       show(state, move, progress);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
       env.update(state, move);
       progress.update(state, move);
     }

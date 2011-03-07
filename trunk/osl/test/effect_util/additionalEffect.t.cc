@@ -2,7 +2,6 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/record.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -92,7 +91,7 @@ void AdditionalEffectTest::testFile(const std::string& filename)
 			     AdditionalEffect::hasEffectStable(state, p, WHITE));
       }
     }
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
   }
 }
 
