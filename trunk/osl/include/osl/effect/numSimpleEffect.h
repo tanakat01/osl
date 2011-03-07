@@ -5,7 +5,6 @@
 #include "osl/misc/carray.h"
 #include "osl/container/boardMask.h"
 #include "osl/container/bitXmask.h"
-#include "osl/apply_move/applyDoUndoXMove.h"
 #include "osl/piece.h"
 #include "osl/state/simpleState.h"
 #include "osl/mobility/mobilityTable.h"
