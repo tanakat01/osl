@@ -1,6 +1,5 @@
 #include "osl/move_probability/stateInfo.h"
 #include "osl/record/csaString.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/hash/hashKey.h"
 #include "osl/oslConfig.h"
 
@@ -78,7 +77,7 @@ void MPStateInfoTest::testEquality()
     StateInfo info(state, Progress16(0), history);
     StateInfo info2(state, Progress16(0), history);
     CPPUNIT_ASSERT(info == info2);
-    ApplyMoveOfTurn::doMove(state, m33ky);
+    state.makeMove(m33ky);
     history.push(m33ky);
     info.reset(state, Progress16(0), history);
     CPPUNIT_ASSERT(!(info == info2));

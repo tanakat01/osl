@@ -1,7 +1,6 @@
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
 #include "osl/oslConfig.h"
 
@@ -265,7 +264,7 @@ void Neighboring8DirectTest::testEqual()
 	  CPPUNIT_ASSERT_EQUAL(stable, current);
 	}
       }
-      ApplyMoveOfTurn::doMove(state, moves[i]);
+      state.makeMove(moves[i]);
     }
   }
 }

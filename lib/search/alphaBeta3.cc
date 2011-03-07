@@ -25,7 +25,6 @@
 #include "osl/move_order/moveSorter.h"
 #include "osl/move_order/captureSort.h"
 #include "osl/move_order/cheapPtype.h"
-#include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/record/csa.h"
 #include "osl/stl/hash_map.h"
 #include "osl/stat/average.h"
@@ -395,7 +394,9 @@ makeMoveAndSearch(Move move, int consume)
   // repetition_counter.push(node.hash_key, state);
   
   CallSearch<P> f(this);
-  ApplyMoveWithPath<P>::doUndoMoveOrPass(state, node.path, move, f);
+  node.path.pushMove(move);
+  state.makeUnmakeMove(Player2Type<P>(), move, f);
+  node.path.popMove(move);
 
   // repetition_counter.pop();
   --depth;
@@ -943,7 +944,9 @@ makeMoveAndQuiesce(Move move)
   tree[depth].pv.clear();
 
   CallQuiesce<P> f(this);
-  ApplyMoveWithPath<P>::doUndoMoveOrPass(state, tree[depth].path, move, f);
+  tree[depth].path.pushMove(move);
+  state.makeUnmakeMove(move, f);
+  tree[depth].path.popMove(move);
 
   --depth;
 

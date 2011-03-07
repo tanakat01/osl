@@ -1,7 +1,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
 #include "osl/state/simpleState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 #include <iostream>
 #include <fstream>
@@ -26,7 +25,7 @@ namespace osl
 	SearchInfo info;
 	is >> info.value;
 
-	SimpleState state(initial);
+	NumEffectState state(initial);
 	std::string s;
 	while (is >> s)
 	{
@@ -41,7 +40,7 @@ namespace osl
 	    if (move.isPass() || (move.isNormal() && state.isValidMove(move,false)))
 	    {
 	      info.moves.push_back(move);
-	      ApplyMoveOfTurn::doMove(state, move);
+	      state.makeMove(move);
 	      continue;
 	    }
 	  }

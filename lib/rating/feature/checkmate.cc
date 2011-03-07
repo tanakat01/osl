@@ -1,7 +1,6 @@
 /* checkmate.cc
  */
 #include "osl/rating/feature/checkmate.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/neighboring8.h"
 
@@ -100,7 +99,7 @@ bool osl::rating::Threatmate::match(const NumEffectState& cstate, Move move,
     return false;
   bool result = false;
   Helper helper = { &result, &state };
-  ApplyMoveOfTurn::doUndoMove(state, move, helper);
+  state.makeUnmakeMove(move, helper);
 #ifdef OSL_DEBUG
   if (result && ! isCandidate(cstate, move))
     std::cerr << cstate << move << "\n", assert(0);

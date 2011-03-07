@@ -1400,7 +1400,7 @@ showPV(std::ostream& os, int result, Move m, char stable_char) const
     std::string str; str.reserve(200); str = "        ";
     for (size_t i=0; i<pv[0].size(); ++i) {
       str += record::ki2::show(pv[0][i], state, i ? pv[0][i-1] : Move());
-      ApplyMoveOfTurn::doMove(state, pv[0][i]);
+      state.makeMove(pv[0][i]);
 
       // threatmate?
       const SimpleHashRecord *record
@@ -1647,7 +1647,7 @@ findCheckmateInPV(int verify_node, CArray<bool,2>& king_in_threat)
       std::cerr << "pv error " << pv[i] << "\n" << state;
       return PVStable;
     }
-    ApplyMoveOfTurn::doMove(state, pv[i]);
+    state.makeMove(pv[i]);
     path.pushMove(pv[i]);
     if (state.inCheck())
       continue;

@@ -3,7 +3,6 @@
 #include "osl/progress/effect5x3d.h"
 #include "consistencyTest.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/oslConfig.h"
@@ -82,7 +81,7 @@ void ProgressEffect5x3dTest::testMakeProgress()
     
     for (unsigned int i=0; i<moves.size(); i++){
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       const Square bk=state.kingSquare(BLACK);
       const Square wk=state.kingSquare(WHITE);
       int w0=osl::progress::Effect5x3d::makeProgress(WHITE,state,wk);

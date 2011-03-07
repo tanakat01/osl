@@ -1,5 +1,5 @@
-#ifndef _KISEN_H
-#define _KISEN_H
+#ifndef OSL_KISEN_H
+#define OSL_KISEN_H
 
 #include "osl/record/record.h"
 #include "osl/state/numEffectState.h"
@@ -130,7 +130,7 @@ namespace osl
     class OKisenStream : public ORecordStream {
     public:
       OKisenStream(std::ostream &ostream) : os(ostream) { }
-      void save(SimpleState state, const vector<Move> &moves);
+      void save(const SimpleState& state, const vector<Move> &moves);
       virtual void save(Record *);
       virtual ~OKisenStream() { }
     private:
@@ -161,7 +161,7 @@ namespace osl
   using record::KisenFile;
   using record::KisenIpxFile;
 } // namespace osl
-#endif // _KISEN_H 
+#endif // OSL_KISEN_H 
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

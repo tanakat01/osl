@@ -1,7 +1,6 @@
 #include "osl/record/miniBoardChar50.h"
 #include "osl/record/compactBoard.h"
 #include "osl/record/csaRecord.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -51,12 +50,12 @@ void MiniBoardChar50Test::testFile()
     const Record record=CsaFile(filename).getRecord();
     const vector<osl::Move> moves=record.getMoves();
 
-    SimpleState state(record.getInitialState());
+    NumEffectState state(record.getInitialState());
     for (size_t i=0; i<moves.size(); ++i) 
     {
-      ApplyMoveOfTurn::doMove(state, moves[i]);
+      state.makeMove(moves[i]);
       MiniBoardChar50 mb(state);
-      CPPUNIT_ASSERT_EQUAL(state, mb.toSimpleState(state.turn()));
+      CPPUNIT_ASSERT_EQUAL(static_cast<const SimpleState&>(state), mb.toSimpleState(state.turn()));
     }
   }
 }

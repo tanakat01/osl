@@ -1,7 +1,6 @@
 #include "osl/record/opening/openingBook.h"
 #include "osl/record/record.h"
 #include "osl/record/compactBoard.h"
-#include "osl/apply_move/applyMove.h"
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_int.hpp>
 #include <boost/foreach.hpp>
@@ -186,16 +185,17 @@ WeightedBook::getBlackWinCount(int stateIndex)
 void osl::record::opening::
 WeightedBook::validate()
 {
+#ifndef NDEBUG
   {
-    osl::SimpleState state(osl::HIRATE);
-    osl::SimpleState start = getBoard(startState);
+    SimpleState state(HIRATE);
+    SimpleState start = getBoard(startState);
     assert(state == start);
   }
-
+#endif
   vector<char> visited(nStates);
   std::fill(visited.begin(), visited.end(), false);
 
-  osl::vector<int> stateToCheck;
+  vector<int> stateToCheck;
   stateToCheck.push_back(startState);
   visited[startState] = true;
 
@@ -203,15 +203,15 @@ WeightedBook::validate()
   {
     const int index = stateToCheck.back();
     stateToCheck.pop_back();
-    osl::SimpleState state = getBoard(index);
-    osl::vector<osl::record::opening::WMove> moves = getMoves(index);
+    SimpleState state = getBoard(index);
+    vector<record::opening::WMove> moves = getMoves(index);
     BOOST_FOREACH(WMove move, moves)
     {
-      osl::SimpleState newState(state);
-      osl::ApplyMoveOfTurn::doMove(newState, move.getMove());
+      NumEffectState newState(state);
+      newState.makeMove(move.getMove());
       const int nextIndex = move.getStateIndex();
 
-      osl::SimpleState stateInFile = getBoard(nextIndex);
+      SimpleState stateInFile = getBoard(nextIndex);
       assert(newState == stateInFile);
       if (!visited[nextIndex])
       {

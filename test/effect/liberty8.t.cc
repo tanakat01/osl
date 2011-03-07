@@ -3,7 +3,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -282,7 +281,7 @@ static void testFile(const std::string& fileName)
     checkKingLiberty8<BLACK>(state1, state2);
     checkKingLiberty8<WHITE>(state1, state2);
     Move move=moves[i];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
 }
 

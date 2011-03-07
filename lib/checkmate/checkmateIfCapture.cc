@@ -10,7 +10,6 @@
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/openCheck.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/neighboring8.h"
 
 struct osl::checkmate::CheckmateIfCapture::CallDefense
@@ -128,7 +127,7 @@ CheckmateIfCapture::effectiveAttack(NumEffectState& state, Move move, int depth)
 {
   assert(move.player() == state.turn());
   CallDefense defense = { &state, depth, false };
-  ApplyMoveOfTurn::doUndoMove(state, move, defense);
+  state.makeUnmakeMove(move, defense);
 #ifdef OSL_DEBUG
   if (defense.result && ! effectiveAttackCandidate0(state, move))
     std::cerr << state << move << "\n", assert(0);

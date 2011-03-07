@@ -43,7 +43,7 @@ void find_all(const int num_ply, const int threshold,
 	{
 	  break;
 	}
-	osl::apply_move::ApplyMoveOfTurn::doMove(state, moves[j]);
+	state.makeMove(moves[j]);
 	states.insert(state);
       }
     }

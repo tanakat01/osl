@@ -6,7 +6,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -421,7 +420,7 @@ static void testMoveFile(const std::string& filename){
 	    if(!isSafeMove(state,move)) continue;
 	    assert(state.isConsistent(true));
 	    NumEffectState next_state = state;
-	    ApplyMoveOfTurn::doMove(next_state, move);
+	    next_state.makeMove(move);
 	    assert(next_state.isConsistent(true));
 	    if (!next_state.hasEffectBy(next_state.turn(),
 					next_state.pieceOf(num).square()))
@@ -438,7 +437,7 @@ static void testMoveFile(const std::string& filename){
 	      CPPUNIT_ASSERT(! move.ignoreUnpromote(state.turn()));
 	      
 	      NumEffectState next_state = state;
-	      ApplyMoveOfTurn::doMove(next_state, move);
+	      next_state.makeMove(move);
 	      CPPUNIT_ASSERT(!next_state.inCheck(pl)
 			     || (std::cerr << "next_state=\n" << next_state << "\nlast move=" << move << std::endl << state << p << ' ' << attacker << "\n",0)
 		);
@@ -446,7 +445,7 @@ static void testMoveFile(const std::string& filename){
 	    BOOST_FOREACH (Move move, escape_cheap) { 
 	      CPPUNIT_ASSERT(! move.ignoreUnpromote(state.turn()));	      
 	      NumEffectState next_state = state;
-	      ApplyMoveOfTurn::doMove(next_state, move);
+	      next_state.makeMove(move);
 	      CPPUNIT_ASSERT(! next_state.inCheck(pl));
 	    }
 	  }
@@ -455,7 +454,7 @@ static void testMoveFile(const std::string& filename){
     }
     assert(state.isConsistent(true));
     Move move=moves[i];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     assert(state.isConsistent(true) ||
 	   (std::cerr << move << std::endl << state << std::endl,0)
 	   );

@@ -4,7 +4,6 @@
 #include "osl/record/csaString.h"
 #include "osl/search/moveStackRejections.h"
 #include "osl/repetitionCounter.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
 #include "osl/hash/hashKey.h"
@@ -51,7 +50,7 @@ static bool testString(const char *str,int alpha=0){
   for(int i=0;i<(int)moves.size()-1;i++){
     Move move=moves[i];
     history.push(move);
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     repCounter.push(state);
   }
   Move lastMove=moves[moves.size()-1];
@@ -588,32 +587,32 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(6,5),Square(7,5),GOLD,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,0,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,6),Square(5,5),PROOK,PTYPE_EMPTY,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,1,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,4),PAWN,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,2,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);
       history.push(m);
     }
     {
       Move m(Square(5,5),Square(6,4),PROOK,PAWN,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,3,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       // PROOKは6,6に戻れない
       Move m(Square(7,5),Square(6,5),GOLD,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,4,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
   }
@@ -636,32 +635,32 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(7,5),Square(6,5),GOLD,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,0,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,6),Square(5,5),PROOK,PTYPE_EMPTY,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,1,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,4),PAWN,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,2,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(5,5),Square(6,4),PROOK,PAWN,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,3,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       // PROOKは6,6に戻れる
       Move m(Square(6,5),Square(7,5),GOLD,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((MoveStackRejections::probe<WHITE>(state,history,4,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
   }
@@ -683,13 +682,13 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(5,4),Square(5,3),PPAWN,PTYPE_EMPTY,true,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,0,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,2),Square(5,3),SILVER,PPAWN,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,1,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
@@ -715,12 +714,12 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(4,4),Square(4,3),PSILVER,PTYPE_EMPTY,true,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,3,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m=Move::PASS(WHITE);
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
@@ -747,25 +746,25 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(4,4),Square(3,3),SILVER,PTYPE_EMPTY,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,0,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,2),Square(7,3),SILVER,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,1,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(5,4),Square(5,3),PPAWN,PTYPE_EMPTY,true,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,2,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(7,3),Square(6,2),SILVER,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,3,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
@@ -793,25 +792,25 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(6,4),PAWN,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,0,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,3),Square(6,4),PAWN,PAWN,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,1,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,8),Square(6,4),ROOK,PAWN,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,2,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,3),PAWN,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,3,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
@@ -839,26 +838,26 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(6,6),Square(5,6),ROOK,PTYPE_EMPTY,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,0,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(2,4),Square(2,3),PBISHOP,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,1,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(5,6),Square(5,4),ROOK,PTYPE_EMPTY,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,2,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(2,3),Square(2,4),PBISHOP,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((MoveStackRejections::probe<WHITE>(state,history,3,m,-1,0)));
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,3,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
@@ -886,25 +885,25 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(8,8),BISHOP,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,0,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(3,3),BISHOP,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,1,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(8,8),Square(7,7),BISHOP,PTYPE_EMPTY,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,2,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(3,3),Square(7,7),PBISHOP,BISHOP,true,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,3,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
@@ -933,50 +932,50 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(7,4),PAWN,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,0,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(7,3),Square(7,4),KING,PAWN,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,1,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,1),Square(7,2),PBISHOP,GOLD,true,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,2,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,3),ROOK,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,3,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(5,3),Square(6,3),PBISHOP,ROOK,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,4,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(7,4),Square(7,5),KING,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,5,m,1,1)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,3),Square(5,3),PBISHOP,PTYPE_EMPTY,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,6,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(7,5),Square(7,4),KING,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((MoveStackRejections::probe<WHITE>(state,history,7,m,1,2)));
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,2,m,1,2)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
   }
@@ -1000,25 +999,25 @@ void MoveStackRejectionsTest::testProbe()
     {
       Move m(Square(6,4),PAWN,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,0,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,3),Square(6,4),PAWN,PAWN,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,1,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,8),Square(6,4),ROOK,PAWN,false,BLACK);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<BLACK>(state,history,2,m,-1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
       Move m(Square(6,3),PAWN,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,3,m,1,0)));
-      ApplyMoveOfTurn::doMove(state, m);    
+      state.makeMove(m);    
       history.push(m);
     }
     {
@@ -1054,7 +1053,7 @@ void MoveStackRejectionsTest::testBug20110212()
     }};
   BOOST_FOREACH(Move move, moves) {
     history.push(move);
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
   Move m83to(Square(8,4),Square(8,3),PPAWN,PTYPE_EMPTY,true,BLACK);
   for (int i=-1024; i<=1024; ++i)
@@ -1189,7 +1188,7 @@ bool isRejectMove(NumEffectState const& state,MoveStack const& history,Move move
    */
   {
     NumEffectState state1(state);
-    ApplyMoveOfTurn::doMove(state1, move);
+    state1.makeMove(move);
     MoveVector allMoves;
     {
       if(state1.inCheck())
@@ -1314,7 +1313,7 @@ static void testFile(const std::string& fileName)
 	testState<WHITE>(state,history,record,branches,repCounter,alpha,alpha==-1);
     }
     Move move=moves[i];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     hash=hash.newMakeMove(move);
     history.push(move);
   }
@@ -1448,7 +1447,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m72gi(Square(7,1),Square(7,2),SILVER,PSILVER,false,WHITE);//-7172GI
     CPPUNIT_ASSERT(!MoveStackRejections::probe<WHITE>(state,history,11,m72gi,0,0));
@@ -1478,7 +1477,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m18ry(Square(1,9),Square(1,8),PROOK,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(MoveStackRejections::probe<WHITE>(state,history,5,m18ry,0,0));
@@ -1507,7 +1506,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m18ry(Square(1,9),Square(1,8),PROOK,PTYPE_EMPTY,false,WHITE);
     // root loop
@@ -1540,7 +1539,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m18ry(Square(1,9),Square(1,8),PROOK,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(MoveStackRejections::probe<WHITE>(state,history,7,m18ry,0,0));
@@ -1570,7 +1569,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m97um(Square(4,2),Square(9,7),PBISHOP,PAWN,true,WHITE);
     CPPUNIT_ASSERT(MoveStackRejections::probe<WHITE>(state,history,4,m97um,0,0));
@@ -1599,7 +1598,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m72ry(Square(8,2),Square(7,2),PROOK,SILVER,true,BLACK);
     CPPUNIT_ASSERT(MoveStackRejections::probe<BLACK>(state,history,4,m72ry,0,0));
@@ -1626,7 +1625,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m84gi(Square(7,5),Square(8,4),SILVER,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(MoveStackRejections::probe<BLACK>(state,history,4,m84gi,0,0));
@@ -1651,7 +1650,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m82hi(Square(5,2),Square(8,2),ROOK,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(MoveStackRejections::probe<WHITE>(state,history,4,m82hi,0,0));
@@ -1680,7 +1679,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m59ke(Square(5,9),KNIGHT,BLACK);
     CPPUNIT_ASSERT(MoveStackRejections::probe<BLACK>(state,history,4,m59ke,0,0));
@@ -1709,7 +1708,7 @@ void MoveStackRejectionsTest::testBug20110215()
       }};
     BOOST_FOREACH(Move move, moves) {
       history.push(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
     }
     Move m17ky(Square(1,7),LANCE,BLACK);
     CPPUNIT_ASSERT(! MoveStackRejections::probe<BLACK>(state,history,4,m17ky,0,0));

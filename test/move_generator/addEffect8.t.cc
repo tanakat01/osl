@@ -7,7 +7,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/pieceVector.h"
 #include "osl/container/moveVector.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/oslConfig.h"
@@ -630,7 +629,7 @@ static bool isCheckMove(NumEffectState& state,Move move){
   Player pl=state.turn();
   Square kingSquare=state.kingSquare(alt(pl));
   NumEffectState next_state(state);
-  ApplyMoveOfTurn::doMove(next_state, move);
+  next_state.makeMove(move);
   // なるべく王手は生成したくないが，生成してしまうこともある．
   return next_state.hasEffectBy(pl,kingSquare);
 }
@@ -661,7 +660,7 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
      ptype==LANCE &&
      ((pl==BLACK && move.to().y()==2) ||
       (pl==WHITE && move.to().y()==8))) return true;
-  ApplyMoveOfTurn::doMove(state, move);
+  state.makeMove(move);
   // なるべく王手は生成したくないが，生成してしまうこともある．
   if(state.hasEffectBy(pl,kingSquare)) return true;
   for(int i=0;i<8;i++){
@@ -709,7 +708,7 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
   // 飛車角は相手の利きのあるところにはdropしない
   if(!move.from().isOnBoard() && (ptype==ROOK || ptype==BISHOP) &&
      state.hasEffectBy(alt(pl),move.to())) return false;
-  ApplyMoveOfTurn::doMove(state, move);
+  state.makeMove(move);
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
     Square pos=kingSquare+Board_Table.getOffsetForBlack(d);
@@ -819,7 +818,7 @@ static bool isAddEffect8Drop(const NumEffectState& state_org,Move move){
   Player pl=state.turn();
   Square kingSquare=state.kingSquare(alt(pl));
   NumEffectState savedState(state);
-  ApplyMoveOfTurn::doMove(state, move);
+  state.makeMove(move);
   if(state.hasEffectBy(pl,kingSquare)) return false;
   // ただ捨ての飛車角
   if(!move.from().isOnBoard() && 
@@ -894,7 +893,7 @@ static void testDropFile(const std::string& fileName){
       //      CPPUNIT_ASSERT(count == count1);
     }
     Move move=moves[i];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
 }
 
@@ -958,7 +957,7 @@ static void testMoveFile(const std::string& fileName){
       }
     }
     Move move=moves[i];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
 }
 

@@ -1,7 +1,6 @@
 #include "../recursiveDoUndoMove.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
 #include "osl/state/simpleState.tcc"
 #include "osl/oslConfig.h"
@@ -22,7 +21,7 @@ class pawnMaskStateTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testPieceConsistent );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::SimpleState state;
+  osl::NumEffectState state;
  public:
   void setUp();
   void testShow();
@@ -38,7 +37,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(pawnMaskStateTest);
 using namespace osl;
 
 void pawnMaskStateTest::setUp(){
-  state=SimpleState(CsaString(
+  state=NumEffectState(CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -139,7 +138,7 @@ struct CheckOnBoard{
 const Move b5364uma = Move(Square(5,3),Square(6,4),PBISHOP,PAWN,false,BLACK);
 void pawnMaskStateTest::testDoUndoMove(){
   CheckOnBoard<SimpleState> checkOnBoard(state);
-  ApplyMoveOfTurn::doUndoMove(state, b5364uma, checkOnBoard);
+  state.makeUnmakeMove(b5364uma, checkOnBoard);
   CPPUNIT_ASSERT(state.isConsistent());
   CPPUNIT_ASSERT_EQUAL(25, checkOnBoard.ret);
 }
@@ -158,20 +157,20 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
 
     fileName = OslConfig::testCsaFile(fileName);
     Record rec=CsaFile(fileName).getRecord();
-    SimpleState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     vector<osl::Move> moves=rec.getMoves();
     if (moves.empty())
       continue;
     size_t depth=0;
     if (moves.begin()->player()==BLACK){
-      RecursiveDoUndoMove<BLACK,SimpleState>
+      RecursiveDoUndoMove<BLACK,NumEffectState>
 	func(state, &*moves.begin(), &*moves.end(), &depth);
-      ApplyMove<BLACK>::doUndoMove(state, *moves.begin(), func);
+      state.makeUnmakeMove(*moves.begin(), func);
     }
     else{
-      RecursiveDoUndoMove<WHITE,SimpleState>
+      RecursiveDoUndoMove<WHITE,NumEffectState>
 	func(state, &*moves.begin(), &*moves.end(), &depth);
-      ApplyMove<WHITE>::doUndoMove(state, *moves.begin(), func);
+      state.makeUnmakeMove(*moves.begin(), func);
     }
     CPPUNIT_ASSERT_EQUAL(moves.size(), depth);
   }
@@ -195,10 +194,7 @@ void pieceNumConsistentBeforeCapture(SimpleState& state)
 
 void pawnMaskStateTest::testPieceConsistent()
 {
-#if 0
-  SimpleState s(HIRATE); // これでもよい?
-#endif
-  SimpleState s(CsaString(
+  NumEffectState s(CsaString(
 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 "P2 * -HI *  *  *  *  * -KA * \n"
 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -210,16 +206,12 @@ void pawnMaskStateTest::testPieceConsistent()
 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 "+\n").getInitialState());
   pieceNumConsistentBeforeCapture(s);
-  ApplyMoveOfTurn::doMove
-    (s,
-     Move(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
+  s.makeMove(Move(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
   pieceNumConsistentBeforeCapture(s);
-  ApplyMoveOfTurn::doMove
-    (s,
-     Move(Square(3,3),Square(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
+  s.makeMove(Move(Square(3,3),Square(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
   pieceNumConsistentBeforeCapture(s);
   const Move move = Move(Square(7,6),Square(7,5),PAWN,PTYPE_EMPTY,false,BLACK);
-  ApplyMoveOfTurn::doMove(s,move);
+  s.makeMove(move);
   const Piece expected = s.pieceAt(move.to());
   pieceNumConsistentBeforeCapture(s);
   for (int i=0; i<Piece::SIZE; ++i)
@@ -235,7 +227,7 @@ void pawnMaskStateTest::testPieceConsistent()
 
 void pawnMaskStateTest::testCaptureBug()
 {
-  SimpleState s(CsaString(
+  NumEffectState s(CsaString(
     "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
     "P2 * -HI *  *  *  *  * -KA * \n"
     "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -246,19 +238,15 @@ void pawnMaskStateTest::testCaptureBug()
     "P8 * +KA *  *  *  *  * +HI * \n"
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
     "+\n").getInitialState());
-  ApplyMoveOfTurn::doMove
-    (s,
-     Move(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
-  ApplyMoveOfTurn::doMove
-    (s,
-     Move(Square(3,3),Square(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
+  s.makeMove(Move(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK));
+  s.makeMove(Move(Square(3,3),Square(3,4),PAWN,PTYPE_EMPTY,false,WHITE));
   CPPUNIT_ASSERT(s.isConsistent());
 
   const Square from = Square(8,8);
   const Square to = Square(2,2);
   const Move move = Move(from,to,PBISHOP,BISHOP,true,BLACK);
   CPPUNIT_ASSERT(s.isValidMove(move,true));
-  ApplyMoveOfTurn::doMove(s, move);
+  s.makeMove(move);
   CPPUNIT_ASSERT(s.isConsistent());
   const Piece expected = s.pieceAt(move.to());
   for (int i=0; i<Piece::SIZE; ++i)

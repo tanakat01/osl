@@ -7,7 +7,6 @@
 #  include "osl/checkmate/dfpnParallel.h"
 #endif
 #include "osl/move_generator/legalMoves.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/threatmate/mlPredictor.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/eval/see.h"
@@ -159,7 +158,7 @@ CheckmateForCapture::match(AnalysesResult& shared,
   {
     DualDfpn dfpn;
     NumEffectState s(src);
-    ApplyMoveOfTurn::doMove(s, move);
+    s.makeMove(move);
     Move checkmate_move;
     const bool checkmate
 #ifdef OSL_DFPN_SMP
@@ -209,7 +208,7 @@ CheckmateForEscape::match(AnalysesResult& shared,
 
     DualDfpn dfpn;
     NumEffectState s(src);
-    ApplyMoveOfTurn::doMove(s, move);
+    s.makeMove(move);
     Move checkmate_move;
     const bool checkmate
 #ifdef OSL_DFPN_SMP

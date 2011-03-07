@@ -6,7 +6,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/move_classifier/safeMove.h"
 #include "osl/oslConfig.h"
 
@@ -143,7 +142,7 @@ static void testFile(const std::string& fileName)
 	}
       }
     Move move=moves[i];
-    ApplyMoveOfTurn::doMove(eState, move);
+    eState.makeMove(move);
   }
 }
 

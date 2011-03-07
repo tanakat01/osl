@@ -15,7 +15,6 @@
 #include "osl/hash/hashKey.h"
 #include "osl/repetitionCounter.h"
 #include "osl/container/moveStack.h"
-#include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/misc/fixedCapacityVector.h"
 #include "osl/misc/align16New.h"
 
@@ -279,15 +278,16 @@ namespace osl
 	makeMoveHook(move);
 #endif
 	UpdateWrapper<Function> wrapper(new_hash, this, f);
-	ApplyMoveWithPath<P>::doUndoMoveOrPass(current_state, current_path, 
-					       move, wrapper);
+	current_path.pushMove(move);
+	current_state.makeUnmakeMove(Player2Type<P>(), move, wrapper);
+	current_path.popMove(move);
 	popAfterApply();
       }
       void makeMove(Move move)	// for debug
       {
 	HashKey new_hash = currentHash().newHashWithMove(move);
 	pushBeforeApply(move);
-	ApplyMoveOfTurn::doMove(current_state, move);
+	current_state.makeMove(move);
 	updateRepetitionCounterAfterMove(new_hash);
       }
       
@@ -313,9 +313,9 @@ namespace osl
       template <Player P, class Function>
       void doUndoMoveLight(Move move, Function& f)
       {
-	ApplyMoveWithPath<P>::doUndoMoveOrPass
-	  (static_cast<NumEffectState&>(current_state), current_path, 
-	   move, f);
+	current_path.pushMove(move);
+	current_state.makeUnmakeMove(Player2Type<P>(), move, f);
+	current_path.popMove(move);
       }
 
       template <Player P>

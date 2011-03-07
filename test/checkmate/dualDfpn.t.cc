@@ -3,7 +3,6 @@
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -179,7 +178,7 @@ void DualDfpnTest::testPawnCheckmateDefense()
  */
 void DualDfpnTest::testCheck()
 {
-  SimpleState state=CsaString(
+  NumEffectState state(CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2 *  *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -192,9 +191,9 @@ void DualDfpnTest::testCheck()
     "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
     "P-00KI00KY00FU00FU\n"
     "P-00AL\n"
-    "+\n").getInitialState();
+    "+\n").getInitialState());
 
-  ApplyMoveOfTurn::doMove(state, Move(Square(9,2),PAWN,BLACK));
+  state.makeMove(Move(Square(9,2),PAWN,BLACK));
   NumEffectState hState(state);
 
   {
@@ -211,7 +210,7 @@ void DualDfpnTest::testCheck()
   
   {
     // 一手進めばすぐ詰む
-    ApplyMoveOfTurn::doMove(hState, Move(Square(8,8),GOLD,WHITE));
+    hState.makeMove(Move(Square(8,8),GOLD,WHITE));
     DualDfpn checker(limit);
     checker.setVerbose(OslConfig::verbose());
     const PathEncoding path(BLACK);

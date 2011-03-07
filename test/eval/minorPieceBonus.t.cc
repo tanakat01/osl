@@ -44,7 +44,7 @@ struct MinorPieceWithProgress
   int expect(const NumEffectState& state, Move move) const
   {
     NumEffectState new_state = state;
-    ApplyMoveOfTurn::doMove(new_state, move);
+    new_state.makeMove(move);
     progress_t next = current_progress;
     next.update(new_state, move);
     return minor_piece_bonus.expect(state, move,

@@ -1,7 +1,6 @@
 #include "osl/record/compactBoard.h"
 #include "osl/record/csaString.h"
 #include "osl/state/simpleState.h"
-#include "osl/apply_move/applyMove.h"
 #include <string>
 
 #include <cppunit/TestCase.h>
@@ -43,11 +42,11 @@ void CompactBoardTest::testBase64Decode(){
 
 void CompactBoardTest::testisEqual()
 {
-  SimpleState state1((HIRATE)); // hirate
+  NumEffectState state1;
   const Move m76fu(Square(7,7),Square(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  ApplyMoveOfTurn::doMove(state1, m76fu);
+  state1.makeMove(m76fu);
 
-  SimpleState state2(CsaString(
+  NumEffectState state2(CsaString(
 			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 			 "P2 * -HI *  *  *  *  * -KA * \n"
 			 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"

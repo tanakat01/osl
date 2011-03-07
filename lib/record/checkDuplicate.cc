@@ -1,5 +1,5 @@
 #include "osl/record/checkDuplicate.h"
-#include "osl/apply_move/applyMove.h"
+#include "osl/state/numEffectState.h"
 #include <boost/foreach.hpp>
 #include <boost/format.hpp>
 #include <iostream>
@@ -7,12 +7,12 @@
 std::pair<osl::HashKey,osl::PathEncoding> osl::record::
 CheckDuplicate::getLastState(const vector<Move>& moves)
 {
-  SimpleState state(HIRATE);
+  NumEffectState state;
   PathEncoding path(BLACK);
   
   BOOST_FOREACH(Move move, moves)
   {
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     path.pushMove(move);
     assert(state.isConsistent(true));
   }

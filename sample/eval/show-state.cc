@@ -109,7 +109,7 @@ void show(const char *filename, const std::string& eval_type)
     if (show_all_states)
       show(state, eval_type);
     const Move m = moves[i];
-    ApplyMoveOfTurn::doMove(state, m);
+    state.makeMove(m);
   }
   show(state, eval_type);
 }

@@ -125,7 +125,7 @@ void run(const std::string& filename)
       }
       ss << "\r\n";
 
-      ApplyMoveOfTurn::doMove(state, moves[i]);	
+      state.makeMove(moves[i]);	
 
       if (search_info.size() > i && ! search_info[i].moves.empty()) {
 	ss << IconvConvert::convert("UTF-8", "EUC-JP", "*読筋 ")
@@ -137,7 +137,7 @@ void run(const std::string& filename)
 	      || (! move.isPass() && ! copy.isValidMove(move)))
 	    break;
 	  ss << record::ki2::show(move, copy, j ? search_info[i].moves[j-1] : moves[i]);
-	  ApplyMoveOfTurn::doMove(copy, move);
+	  copy.makeMove(move);
 	}
 	ss << "\r\n";
       }

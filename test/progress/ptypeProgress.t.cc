@@ -2,7 +2,6 @@
  */
 
 #include "osl/progress/ptypeProgress.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
 #include "osl/record/csaRecord.h"
 #include "osl/oslConfig.h"
@@ -45,7 +44,7 @@ void PtypeProgressTest::testConsistent()
     PtypeProgress incremental(state);
     for (size_t i=0; i<moves.size(); ++i)
     {
-      ApplyMoveOfTurn::doMove(state, moves[i]);
+      state.makeMove(moves[i]);
       incremental.update(state, moves[i]);
       const PtypeProgress batch(state);
       CPPUNIT_ASSERT_EQUAL(incremental, batch);

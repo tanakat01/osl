@@ -3,7 +3,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/misc/random.h"
 #include "osl/record/csaRecord.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -278,14 +277,14 @@ void PieceStandTest::testNextPrev()
     const Record record=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=record.getMoves();
 
-    SimpleState state(record.getInitialState());
+    NumEffectState state(record.getInitialState());
     PieceStand black(BLACK, state);
     PieceStand white(WHITE, state);
     
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
 
       PieceStand black_new(BLACK, state);
       PieceStand white_new(WHITE, state);

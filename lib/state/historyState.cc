@@ -1,7 +1,6 @@
 /* historyState.cc
  */
 #include "osl/state/historyState.h"
-#include "osl/apply_move/applyMove.h"
 
 osl::state::HistoryState::HistoryState()
   : dirty(false)
@@ -33,7 +32,7 @@ void osl::state::HistoryState::makeMove(Move move)
   if (dirty)
     update();
   moves.push_back(move);
-  ApplyMoveOfTurn::doMove(current, move);
+  current.makeMove(move);
 }
 
 void osl::state::HistoryState::unmakeMove()
@@ -62,7 +61,7 @@ void osl::state::HistoryState::update() const
 {
   current = initial_state;
   for (size_t i=0; i<moves.size(); ++i)
-    ApplyMoveOfTurn::doMove(current, moves[i]);
+    current.makeMove(moves[i]);
   dirty = false;
 }
 

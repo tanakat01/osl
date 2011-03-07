@@ -45,7 +45,7 @@ void check_all(const char*filename, const char *output)
 	    --j;
 	  break;
 	}
-	osl::apply_move::ApplyMoveOfTurn::doMove(state, moves[j]);
+	state.makeMove(moves[j]);
       }
       moves.resize(j);
     }

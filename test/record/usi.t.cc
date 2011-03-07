@@ -5,7 +5,6 @@
 #include "osl/state/simpleState.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/pieceStand.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -90,9 +89,9 @@ void UsiTest::testParse()
 
     const std::string s763426 = "startpos moves 7g7f 3c3d 2g2f";
 
-    SimpleState state2;
+    NumEffectState state2;
     usi::parse(s763426, state2);
-    CPPUNIT_ASSERT_EQUAL(state, state2);
+    CPPUNIT_ASSERT_EQUAL(state, static_cast<const SimpleState&>(state2));
   }
   {
     SimpleState state(CsaString(
@@ -111,14 +110,14 @@ void UsiTest::testParse()
 
     const std::string stest = "sfen lnsgkgsnl/1r7/3pppppp/9/9/9/PPPPPPP2/1B5R1/LN1GKGSNL w S2Pb3p 1";
 
-    SimpleState state2;
+    NumEffectState state2;
     usi::parse(stest, state2);
-    CPPUNIT_ASSERT_EQUAL(state, state2);
+    CPPUNIT_ASSERT_EQUAL(state, static_cast<const SimpleState&>(state2));
 
     const std::string stest3 = "sfen lnsgkgsnl/1r7/3pppppp/9/9/9/PPPPPPP2/1B5R1/LN1GKGSNL w S2Pb3p";
-    SimpleState state3;
+    NumEffectState state3;
     usi::parse(stest3, state3);
-    CPPUNIT_ASSERT_EQUAL(state, state3);
+    CPPUNIT_ASSERT_EQUAL(state, static_cast<const SimpleState&>(state3));
   }
 }
 
@@ -148,7 +147,7 @@ void UsiTest::testParseBoardError()
 
 void UsiTest::testParseError()
 {
-  SimpleState state;
+  NumEffectState state;
 
   CPPUNIT_ASSERT_THROW(usi::parse("lnsgkgsnl/1r7/3pppppp/9/9/9/PPPPPPP2/1B5R1/LN1GKGSNL w S2Pb3p 1", state), // should start with sfen
     osl::record::usi::ParseError);
@@ -166,7 +165,7 @@ void UsiTest::testParseError()
 void UsiTest::testKingAbsence()
 {
 #ifdef ALLOW_KING_ABSENCE
-  SimpleState state;
+  NumEffectState state;
   usi::parse("sfen 3l+R4/1l1g5/2k1n4/1p+p2s3/4+r+B3/1G1s+p4/9/2N2+p3/9 b BGS2NPgs2l13p 1", state);
   usi::parse("sfen 6n2/+PS1+Ps1k2/3s+B1l2/1Lp1G1p1S/3p1n1+R+p/3+p1+nG2/4Pp1G1/6G+r1/5L1N+B b 2Pl7p 1", state);
 #endif
@@ -194,9 +193,9 @@ void UsiTest::testShowSquare()
 			"P-00HI00KI00KI00FU\n"
 			"+").getInitialState());
     CPPUNIT_ASSERT_EQUAL(str, usi::show(state));
-    SimpleState test;
+    NumEffectState test;
     usi::parse(str, test);
-    CPPUNIT_ASSERT_EQUAL(state, test);
+    CPPUNIT_ASSERT_EQUAL(state, static_cast<const SimpleState&>(test));
   }
   {
     std::string str = "sfen lnsg4l/2k2R+P2/pppp1s2p/9/4p1P2/2P2p+n2/PP1P4P/2KSG1p2/LN1G4L w BG2Prbsnp 1";
@@ -214,9 +213,9 @@ void UsiTest::testShowSquare()
 			"P-00HI00KA00GI00KE00FU\n"
 			"-\n").getInitialState());
     CPPUNIT_ASSERT_EQUAL(str, usi::show(state));
-    SimpleState test;
+    NumEffectState test;
     usi::parse(str, test);
-    CPPUNIT_ASSERT_EQUAL(state, test);
+    CPPUNIT_ASSERT_EQUAL(state, static_cast<const SimpleState&>(test));
   }
 }
 
@@ -238,7 +237,7 @@ void UsiTest::testHandicap()
       MoveVector all;
       LegalMoves::generate(state, all);
       CPPUNIT_ASSERT(all.isMember(move));
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
 
       for (int i = 0; i < Piece::SIZE; ++i) {
 	if (! state.usedMask().test(i)) {
@@ -250,7 +249,7 @@ void UsiTest::testHandicap()
   }
   {
     const std::string sfen = "position sfen lnsg1gsnl/1k7/ppppppp1p/7R1/9/9/PPPPPPP1P/1B7/LNSGKGSNL w Pp 1";
-    SimpleState state;
+    NumEffectState state;
     CPPUNIT_ASSERT_NO_THROW(usi::parse(sfen, state));
   }
 }

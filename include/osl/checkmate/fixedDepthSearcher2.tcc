@@ -15,7 +15,6 @@
 #include "osl/move_generator/escape_.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/neighboring8.h"
 #include "osl/stat/ratio.h"
 #include <boost/foreach.hpp>
@@ -74,7 +73,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   if (HasGuide)
   {
     states[depth-1].copyFrom(states[depth]);
-    ApplyMoveOfTurn::doMove(states[depth-1],best_move);
+    states[depth-1].makeMove(best_move);
     pdp=defense<P,SetPieces>(best_move,depth-1,proof_pieces);
     if (pdp.isCheckmateSuccess())
     {
@@ -105,7 +104,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
     if (HasGuide && move == best_move)
       continue;
     states[depth-1].copyFrom(states[depth]);
-    ApplyMoveOfTurn::doMove(states[depth-1],move);
+    states[depth-1].makeMove(move);
     pdp=defense<P,SetPieces>(move,depth-1,proof_pieces);
     int proof=pdp.proof();
     if (proof<minProof){
@@ -312,7 +311,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
 start_examine:
   for (;i<moves.size();i++){
     states[depth-1].copyFrom(states[depth]);
-    ApplyMoveOfTurn::doMove(states[depth-1],moves[i]);
+    states[depth-1].makeMove(moves[i]);
     pdp=attack<P,SetPieces,false>(depth-1, moves[i], child_proof);
     const int disproof=pdp.disproof();
     if (disproof<minDisproof){
@@ -373,7 +372,7 @@ hasEscapeByMove(Move next_move, int depth, Move& check_move,
   proof_pieces = PieceStand();
   ProofDisproof pdp;
   states[depth-1].copyFrom(states[depth]);
-  ApplyMoveOfTurn::doMove(states[depth-1],next_move);
+  states[depth-1].makeMove(next_move);
   pdp=attackMayUnsafe<P,true,false>(depth-1, check_move, proof_pieces);
   return pdp;
 }
@@ -386,7 +385,7 @@ hasEscapeByMove(Move next_move, int depth)
   PieceStand proof_pieces;
   ProofDisproof pdp;
   states[depth-1].copyFrom(states[depth]);
-  ApplyMoveOfTurn::doMove(states[depth-1],next_move);
+  states[depth-1].makeMove(next_move);
   pdp=attack<P,false,false>(depth-1, next_move, proof_pieces);
   return pdp;
 }

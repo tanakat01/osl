@@ -3,7 +3,6 @@
 
 #include "osl/state/simpleState.h"
 #include "osl/state/simpleState.tcc"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
 #include "osl/pieceTable.h"
@@ -429,62 +428,6 @@ bool osl::SimpleState::dump() const
 }
 #endif
   
-void osl::SimpleState::doSimpleMove(Square from, Square to, int promoteMask)
-{
-  Piece oldPiece;
-  int num;
-  if(turn()==BLACK) {
-    apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>::
-      prologue(*this, from, to, promoteMask, oldPiece, num);
-  }
-  else{
-    apply_move::ApplyDoUndoSimpleMove<WHITE,SimpleState>::
-      prologue(*this, from, to, promoteMask, oldPiece, num);
-  }
-  if (promoteMask!=0 && num<PtypeTraits<PAWN>::indexLimit)
-    clearPawn(turn(), from);
-}
-
-void osl::SimpleState::doDropMove(Square to,Ptype ptype)
-{
-  Piece oldPiece;
-  int num, numIndex, numLow;
-  if(turn()==BLACK) {
-    apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>::
-      prologue(*this, ptype, to, oldPiece, num, numIndex, numLow);
-  }
-  else{
-    apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>::
-      prologue(*this, ptype, to, oldPiece, num, numIndex, numLow);
-  }
-  if (ptype==PAWN)
-    setPawn(turn(),to);
-}
-
-void osl::SimpleState::doCaptureMove(Square from, Square to, Piece target,int promoteMask)
-
-{
-  Piece oldPiece;
-  int num0, num1;
-  int num1Index;
-  mask_t num1Mask;
-  Ptype capturePtype;
-  if(turn()==BLACK) {
-    apply_move::ApplyDoUndoCaptureMove<BLACK,SimpleState>::
-      prologue(*this, from, to, target, promoteMask,
-	       capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
-  }
-  else{
-    apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>::
-      prologue(*this, from, to, target, promoteMask,
-	       capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
-  }
-  if (capturePtype==PAWN)
-    clearPawn(alt(turn()),to);
-  if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
-    clearPawn(turn(),from);
-}
-
 /**
  * from で表現されたPieceをnew_ownerの持駒にした局面を作る.
  */

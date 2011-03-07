@@ -18,7 +18,6 @@
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
-#include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/record/csa.h"
 #include "osl/container/moveVector.h"
 #ifdef USE_TBB_HASH
@@ -1784,7 +1783,8 @@ Dfpn::attack()
 				   - (sum_disproof - node.children[next_i].disproof()));
     CallDefense<P> helper(this);
     tree->depth += 1;
-    ApplyMoveWithPath<P>::doUndoMove(tree->state, next.path, next.moved, helper);
+    next.path.pushMove(next.moved);
+    tree->state.makeUnmakeMove(Player2Type<P>(), next.moved, helper);
     tree->depth -= 1;
     node.children[next_i] = next.record;
     node.children_path[next_i] = next.path_record;
@@ -2276,7 +2276,8 @@ Dfpn::defense()
 					    (size_t)node.threshold.disproof()));
     CallAttack<P> helper(this);
     tree->depth += 1;
-    ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, node.moves[next_i], helper);
+    next.path.pushMove(node.moves[next_i]);
+    tree->state.makeUnmakeMove(Player2Type<PlayerTraits<P>::opponent>(), node.moves[next_i], helper);
     tree->depth -= 1;
     if (parallel_shared && parallel_shared->data[thread_id].restart) {
       if (tree->depth == 0)
@@ -2332,7 +2333,7 @@ Dfpn::analyze(const PathEncoding& path_src,
   for (size_t i=0; i<moves.size(); ++i) {
     if (! state.isAlmostValidMove(moves[i]))
       break;
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
     key = key.newMakeMove(moves[i]);
     path.pushMove(moves[i]);
     DfpnRecord record = table->probe(key, PieceStand(WHITE, state));
@@ -2510,7 +2511,8 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
 
     CallProofOracleDefense<P,UseTable> helper(this, key.newOracle(P, check_move));
     tree->depth += 1;
-    ApplyMoveWithPath<P>::doUndoMove(tree->state, next.path, next.moved, helper);
+    next.path.pushMove(next.moved);
+    tree->state.makeUnmakeMove(Player2Type<P>(), next.moved, helper);
     tree->depth -= 1;
     node.children[0] = next.record;
     node.children_path[0] = next.path_record;
@@ -2664,7 +2666,8 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 
     CallProofOracleAttack<P,UseTable> helper(this, key.newOracle(alt(P), node.moves[next_i]));
     tree->depth += 1;
-    ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, node.moves[next_i], helper);
+    next.path.pushMove(node.moves[next_i]);
+    tree->state.makeUnmakeMove(Player2Type<PlayerTraits<P>::opponent>(), node.moves[next_i], helper);
     tree->depth -= 1;
 
     node.children[next_i] = next.record;
@@ -2728,7 +2731,8 @@ Dfpn::blockingSimulation(int oracle_i, const ProofOracle& oracle)
     CallProofOracleAttack<P,true> helper(this, oracle);
 
     tree->depth += 1;
-    ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, node.moves[i], helper);
+    next.path.pushMove(node.moves[i]);
+    tree->state.makeUnmakeMove(Player2Type<PlayerTraits<P>::opponent>(), node.moves[i], helper);
     tree->depth -= 1;
 
     node.children[i] = next.record;
@@ -2767,7 +2771,8 @@ Dfpn::grandParentSimulation(int cur_i, const Node& gparent, int gp_i)
   CallProofOracleAttack<P,true> helper(this, oracle);
 
   tree->depth += 1;
-  ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, move, helper);
+  next.path.pushMove(move);
+  tree->state.makeUnmakeMove(Player2Type<PlayerTraits<P>::opponent>(), move, helper);
   tree->depth -= 1;
 
   node.children[cur_i] = next.record;

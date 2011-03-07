@@ -124,7 +124,7 @@ void test_file(const char *filename)
     if (i >= first_skip) {
       test_position(state);
     }
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
 }
 

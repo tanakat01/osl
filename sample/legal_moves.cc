@@ -75,7 +75,7 @@ int main(int argc, char **argv)
     const vector<Move> moves=record.getMoves();
     for (vector<Move>::const_iterator p=moves.begin(); p!=moves.end(); ++p)
     {
-      ApplyMoveOfTurn::doMove(state, *p);
+      state.makeMove(*p);
     }
     MoveVector legal_moves;
     if (generate_check)

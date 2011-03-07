@@ -147,7 +147,7 @@ void test_file(const FeatureSet& f, const char *filename)
       test_position(f, moves[i], (i>0 ? moves[i-1] : Move::PASS(alt(moves[i].player()))),
 		    env, state);
     }
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     env.update(state, move);
   }
 }

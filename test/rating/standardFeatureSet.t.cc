@@ -4,7 +4,6 @@
 #include "osl/rating/ratingEnv.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
 #include "osl/stat/histogram.h"
@@ -75,7 +74,7 @@ static void testFileMatch(std::string const& filename)
       }
     }
 
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     history.push(move);
   }
 }
@@ -131,7 +130,7 @@ static void testFile(std::string const& filename)
     stat.add(found->logProb());
     order_average.add(found - &*all_moves.begin());
 
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     history.push(move);
   }
   if (OslConfig::verbose()) {

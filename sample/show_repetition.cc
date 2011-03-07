@@ -24,7 +24,7 @@ void processRecord(osl::vector<Move> const& moves)
     std::cout << "(" 
 	      << counter.isAlmostSennichite(HashKey(state).newHashWithMove(moves[i]))
 	      << ")\n";
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
     counter.push(state);
     const int times = counter.countRepetition(HashKey(state));
     if (times > 1)

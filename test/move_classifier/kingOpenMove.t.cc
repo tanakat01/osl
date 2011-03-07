@@ -7,7 +7,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <iostream>
@@ -81,7 +80,7 @@ void KingOpenMoveTest::testIsKingOpenMove(){
 template<typename State> 
 static bool isKingOpenMove(const State& state_org,Move move){
   State state = state_org;
-  ApplyMoveOfTurn::doMove(state, move);  
+  state.makeMove(move);  
   return state.hasEffectBy(alt(move.player()),state.kingSquare(move.player()));
 }
 
@@ -115,7 +114,7 @@ static void testMoveFile(const std::string& fileName){
 			   PlayerMoveAdaptor<KingOpenMove>
 			   ::isMember(state,move));
     }
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
   }
 }
 

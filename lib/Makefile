@@ -101,7 +101,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/milliSeconds.o misc/random.o misc/perfmon.o \
 	misc/nonBlockDelete.o misc/align16New.o \
-	misc/ncores.o misc/base64.o misc/ctime.o misc/fastCopier.o\
+	misc/ncores.o misc/base64.o misc/ctime.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
 	misc/sjis2euc.o misc/iconvConvert.o \
 	enter_king/enterKing.o

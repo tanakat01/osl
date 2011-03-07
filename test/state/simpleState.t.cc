@@ -1,6 +1,5 @@
 #include "../recursiveDoUndoMove.h"
 #include "../doUndoMoveLockTest.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/state/simpleState.tcc"

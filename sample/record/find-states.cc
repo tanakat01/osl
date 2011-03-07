@@ -160,7 +160,7 @@ int main(int argc, char **argv)
       {
 	break;
       }
-      osl::apply_move::ApplyMoveOfTurn::doMove(state, moves[j]);
+      state.makeMove(moves[j]);
       if (predicate->match(state))
       {
 	std::cout << i << " " << j << std::endl << state;

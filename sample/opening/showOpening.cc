@@ -1,8 +1,7 @@
 #include "osl/game_playing/winCountTracer.h"
 #include "osl/record/opening/openingBook.h"
 #include "osl/record/psn.h"
-#include "osl/state/simpleState.h"
-#include "osl/apply_move/applyMove.h"
+#include "osl/state/numEffectState.h"
 
 #include <iostream>
 
@@ -20,7 +19,7 @@ void printStats(WinCountBook& book, int index)
 }
 
 void printNextMoves(WinCountBook& book, WinCountTracer& tracer,
-		    SimpleState* state)
+		    NumEffectState* state)
 {
   std::cout << "<moves>" << std::endl;
   vector<OBMove> moves = book.getMoves(tracer.stateIndex());
@@ -37,8 +36,8 @@ void printNextMoves(WinCountBook& book, WinCountTracer& tracer,
 
       if (state != NULL)
 	{
-	  SimpleState newState = *state;
-	  ApplyMoveOfTurn::doMove(newState, moves[i].getMove());
+	  NumEffectState newState(*state);
+	  newState.makeMove(moves[i].getMove());
 	  std::cout << "<board>" << std::endl;
 	  std::cout << newState << std::endl;
 	  std::cout << "</board>" << std::endl;
@@ -53,7 +52,7 @@ int main(int argc, char **argv)
   std::string bookFilename = "../data/joseki.dat";
   WinCountBook book(bookFilename.c_str());
   WinCountTracer tracer(book);
-  SimpleState state(HIRATE);
+  NumEffectState state;
 
   char *programName = argv[0];
   bool showNextMoves = false;
@@ -105,7 +104,7 @@ int main(int argc, char **argv)
     {
       Move move = psn::strToMove(line, state);
       tracer.update(move);
-      ApplyMoveOfTurn::doMove(state, move);
+      state.makeMove(move);
 
       if (trace)
 	{

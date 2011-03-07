@@ -110,7 +110,7 @@ void run(const std::string& filename)
   DualDfpn dfpn;
   size_t moved = 0;
   BOOST_FOREACH(Move move, moves) {
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     if (++moved < 50 || state.inCheck())
       continue;
     if (search_proof) {
@@ -119,10 +119,10 @@ void run(const std::string& filename)
       std::random_shuffle(legal_moves.begin(), legal_moves.end());
       BOOST_FOREACH(Move a, legal_moves) {
 	NumEffectState copy(state);
-	ApplyMoveOfTurn::doMove(copy, a);
+	copy.makeMove(a);
 	if (copy.inCheck())
 	  continue;
-	ApplyMoveOfTurn::doMove(copy, Move::PASS(copy.turn()));
+	copy.makeMove(Move::PASS(copy.turn()));
 	if (find_problem(dfpn, copy))
 	  return;
       }

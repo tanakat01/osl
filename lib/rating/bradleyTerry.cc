@@ -4,7 +4,6 @@
 #include "osl/rating/group.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/move_generator/legalMoves.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/kisen.h"
 #include "osl/container/moveVector.h"
 
@@ -128,7 +127,7 @@ BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, 
       if (! addSquare(g, state, env, moves[j], wins, denominator))
 	break;
     next:
-      ApplyMoveOfTurn::doMove(state, moves[j]);
+      state.makeMove(moves[j]);
       env.update(state, moves[j]);
     }
   }

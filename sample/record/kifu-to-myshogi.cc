@@ -15,7 +15,7 @@ int main(int argc, char **argv) {
   osl::NumEffectState state = record.getInitialState();
   for (size_t i=0; i<moves.size(); ++i) {
     osl::NumEffectState next(state);
-    osl::ApplyMoveOfTurn::doMove(next, moves[i]);
+    next.makeMove(moves[i]);
     std::cout << osl::record::myshogi::show(next, moves[i], state, true) << "\n";
     state = next;
   }

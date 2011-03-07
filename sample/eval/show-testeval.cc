@@ -150,7 +150,7 @@ void show(const char *filename)
   {
     show(state);
     const Move m = moves[i];
-    ApplyMoveOfTurn::doMove(state, m);
+    state.makeMove(m);
   }
   show(state);
 }

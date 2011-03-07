@@ -1,7 +1,6 @@
 /* testProgress.t.cc */
 #include "osl/progress/ml/newProgress.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/oslConfig.h"
@@ -53,7 +52,7 @@ void NewProgressTest::testConsistentUpdate()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       progress.update(state, m);
       const NewProgress new_progress(state);
       CPPUNIT_ASSERT_EQUAL(new_progress.progress16(BLACK).value(),
@@ -90,7 +89,7 @@ void NewProgressTest::testSymmetry()
     NewProgress progress(state);
     for (unsigned int i=0; i<moves.size(); i++) {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       progress.update(state, m);
 
       NumEffectState state_r(state.rotate180());

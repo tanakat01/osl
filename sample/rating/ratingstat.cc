@@ -693,7 +693,7 @@ void test_record(const FeatureSet& f,
       test_position(f, moves[i], (i>0 ? moves[i-1] : Move::PASS(alt(moves[i].player()))),
 		    env, state, eval);
     }
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
     eval.update(state, move);
     env.update(state, move);
   }

@@ -1,7 +1,6 @@
 #include "osl/record/opening/openingBook.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/compactBoard.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 #include <boost/foreach.hpp>
 
@@ -88,12 +87,12 @@ void OpeningBookTest::testCompactBoard()
 
     osl::Record rec=osl::CsaFile(fullFileName).getRecord();
     const osl::vector<osl::Move> moves=rec.getMoves();
-    osl::SimpleState state(rec.getInitialState());
+    osl::NumEffectState state(rec.getInitialState());
     // This doesn't test initial state itself but oh well...
     for (size_t i=0; i<moves.size(); ++i)
     {
       const osl::Move& m = moves[i];
-      osl::ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       for (int p_index = 0; p_index < osl::Piece::SIZE; p_index++)
       {
 	osl::Piece piece = state.pieceOf(p_index);
@@ -103,7 +102,7 @@ void OpeningBookTest::testCompactBoard()
 	CPPUNIT_ASSERT_EQUAL(piece.owner(), opiece.getOwner());
       }
       osl::record::CompactBoard board(state);
-      CPPUNIT_ASSERT_EQUAL(state, board.getState());
+      CPPUNIT_ASSERT_EQUAL(static_cast<const osl::SimpleState&>(state), board.getState());
 
       std::ostringstream oss(std::ostringstream::out);
       osl::record::CompactBoard reconstructed_board;
@@ -128,12 +127,12 @@ void OpeningBookTest::testCompactBoardOrder()
 
     osl::Record rec=osl::CsaFile(fullFileName).getRecord();
     const osl::vector<osl::Move> moves=rec.getMoves();
-    osl::SimpleState state(rec.getInitialState());
+    osl::NumEffectState state(rec.getInitialState());
     // This doesn't test initial state itself but oh well...
     for (size_t i=0; i<moves.size(); ++i)
     {
       const osl::Move& m = moves[i];
-      osl::ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
       osl::record::CompactBoard board(state);
 
       std::ostringstream oss(std::ostringstream::out);

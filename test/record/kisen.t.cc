@@ -1,7 +1,6 @@
 #include "osl/record/kisen.h"
 #include "osl/record/ki2.h"
 #include "osl/stl/vector.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 #include <boost/filesystem.hpp>
 
@@ -65,10 +64,10 @@ void KisenTest::testConsistent(){
   for (size_t i=0;i<count;i++) {
     if (i==172518) 
       continue;
-    SimpleState state=kisenFile.getInitialState();
+    NumEffectState state=kisenFile.getInitialState();
     vector<Move> moves=kisenFile.getMoves(i);
     for (size_t j=0;j<moves.size();j++) {
-      ApplyMoveOfTurn::doMove(state, moves[j]);
+      state.makeMove(moves[j]);
       CPPUNIT_ASSERT(state.isConsistent(true));
     }
   }

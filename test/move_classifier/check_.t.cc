@@ -6,7 +6,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/historyState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -72,7 +71,7 @@ template<typename State>
 static bool isCheckDoUndo(const State& state_org,Move move)
 {
   State state = state_org;
-  ApplyMoveOfTurn::doMove(state, move);
+  state.makeMove(move);
   return state.hasEffectBy(move.player(),state.kingSquare(alt(move.player())));
 }
 
@@ -105,7 +104,7 @@ static void testMoveFile(const std::string& fileName){
       Move move=allMoves[j];
       CPPUNIT_ASSERT(isCheckDoUndo(state,move) == isCheck(turn, state,move));
     }
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
   }
 }
 void CheckTest::testFile(){

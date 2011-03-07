@@ -12,7 +12,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/checkmate/king8Info.h"
@@ -1654,7 +1653,7 @@ static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Square pos
   if(move.from()==pos) return false;
   bool shadowFlag=hasShadowEffect(state_org,move.ptypeO(),move.from(),pos);
   NumEffectState state = state_org;
-  ApplyMoveOfTurn::doMove(state, move);
+  state.makeMove(move);
   bool flag=state.hasEffectBy(move.player(),pos);
   // 打ち歩詰めはfalseを返せ
   // 本当は相手が取りかえせない場所
@@ -1774,7 +1773,7 @@ static void testMoveFile(const std::string& fileName){
 	}
     }
     Move move=moves[i];
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
 }
 

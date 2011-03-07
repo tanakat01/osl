@@ -2,7 +2,6 @@
 #include "osl/progress/ml/newProgress.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/hash/hashKey.h"
 #include "osl/oslConfig.h"
 
@@ -45,8 +44,8 @@ void MPFeatureSetTest::testPass()
   NumEffectState state;
   const Move pass_b = Move::PASS(BLACK);
   const Move pass_w = Move::PASS(WHITE);
-  ApplyMoveOfTurn::doMove(state, pass_b);
-  ApplyMoveOfTurn::doMove(state, pass_w);
+  state.makeMove(pass_b);
+  state.makeMove(pass_w);
 
   MoveStack history;
   history.push(pass_b);
@@ -82,7 +81,7 @@ void MPFeatureSetTest::testGenerateLogProb()
       feature_set.generateLogProb(info, a);
       CPPUNIT_ASSERT(!a.empty());
 
-      ApplyMoveOfTurn::doMove(state, moves[i]);
+      state.makeMove(moves[i]);
       progress.update(state, moves[i]);
       history.push(moves[i]);
       info.reset(state, progress.progress16(), history);

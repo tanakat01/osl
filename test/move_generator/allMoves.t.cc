@@ -9,7 +9,6 @@
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -135,7 +134,7 @@ static void myStateTest(State& state0){
     CPPUNIT_ASSERT(!move.ignoreUnpromote(move.player()));
   }
   Move tmpMove=moves[0];
-  ApplyMoveOfTurn::doMove(state0, tmpMove);
+  state0.makeMove(tmpMove);
   moves.clear();
   {
     Store action(moves);
@@ -181,7 +180,7 @@ static void testMoveFile(const std::string& fileName){
       CPPUNIT_ASSERT(curMoves.isMember(move.promote()));
     else
       CPPUNIT_ASSERT(curMoves.isMember(move));
-    ApplyMoveOfTurn::doMove(state, move);
+    state.makeMove(move);
   }
 }
 

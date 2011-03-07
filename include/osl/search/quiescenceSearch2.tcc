@@ -13,8 +13,6 @@
 #include "osl/search/moveStackRejections.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/hash/hashCollision.h"
-#include "osl/apply_move/applyMove.h"
-#include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/move_order/captureSort.h"
 #include "osl/move_classifier/check_.h"

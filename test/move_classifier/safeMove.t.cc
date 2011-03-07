@@ -5,7 +5,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
 #include <iostream>
@@ -116,10 +115,10 @@ void SafeMoveTest::testIsSafe(){
     CPPUNIT_ASSERT(!(SafeMove<BLACK>::isMember(state,KING,Square(7,6),Square(8,6))));    
   }
 }
-template<typename State> 
-static bool isSafeMove(const State& state_org,Move move){
-  State state = state_org;
-  ApplyMoveOfTurn::doMove(state, move);
+
+static bool confirmSafeMove(const NumEffectState& state_org,Move move){
+  NumEffectState state = state_org;
+  state.makeMove(move);
   return !state.hasEffectBy(alt(move.player()),state.kingSquare(move.player()));
 }
 
@@ -145,13 +144,13 @@ static void testMoveFile(const std::string& fileName){
       // dropmoveは扱わない
       if (move.isDrop()) continue;
       if(turn==BLACK)
-	CPPUNIT_ASSERT(isSafeMove(state,move) ==
+	CPPUNIT_ASSERT(confirmSafeMove(state,move) ==
 		       (SafeMove<BLACK>::isMember(state,move.ptype(),move.from(),move.to())));
       else
-	CPPUNIT_ASSERT(isSafeMove(state,move) ==
+	CPPUNIT_ASSERT(confirmSafeMove(state,move) ==
 		       (SafeMove<WHITE>::isMember(state,move.ptype(),move.from(),move.to())));
     }
-    ApplyMoveOfTurn::doMove(state, moves[i]);
+    state.makeMove(moves[i]);
   }
 }
 void SafeMoveTest::testFile(){

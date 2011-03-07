@@ -71,7 +71,7 @@ void EndgameAttackDeffenseTest::testMax()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(state, m);
+      state.makeMove(m);
 
       for (int j=0; j<Piece::SIZE; ++j)
       {
