@@ -6,7 +6,6 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/misc/iconvConvert.h"
 #include <boost/program_options.hpp>
 #include <boost/lambda/lambda.hpp>

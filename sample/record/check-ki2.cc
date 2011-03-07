@@ -2,7 +2,6 @@
  * Validate moves in ki2 files.
  */
 
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/ki2.h"
 #include "osl/record/checkDuplicate.h"
 #include "osl/record/ki2IOError.h"

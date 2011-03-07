@@ -5,7 +5,6 @@
 #include "osl/record/record.h"
 #include "osl/record/ki2.h"
 #include "osl/record/psn.h"
-#include "osl/apply_move/applyMove.h"
 #include <boost/program_options.hpp>
 #include <iostream>
 #include <iomanip>

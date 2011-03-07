@@ -2,7 +2,6 @@
  */
 #include "osl/record/myshogi.h"
 #include "osl/record/kakinoki.h"
-#include "osl/apply_move/applyMove.h"
 #include <iostream>
 using namespace std;
 int main(int argc, char **argv) {

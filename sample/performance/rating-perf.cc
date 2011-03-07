@@ -5,7 +5,6 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/stat/average.h"
 #include "osl/misc/perfmon.h"
 

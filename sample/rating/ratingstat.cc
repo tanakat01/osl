@@ -6,7 +6,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
 #include "osl/record/kisen.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/misc/perfmon.h"
 #include "osl/stat/histogram.h"
 #include "osl/stat/variance.h"

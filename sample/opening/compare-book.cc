@@ -22,7 +22,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/record.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 #include <boost/shared_ptr.hpp>
 
 typedef std::vector<osl::record::opening::WMove> WMoveContainer;

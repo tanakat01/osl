@@ -6,7 +6,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/container/moveVector.h"
 

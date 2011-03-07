@@ -1,5 +1,4 @@
 #include "osl/move.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/hash/hashKey.h"
 #include "osl/misc/math.h"

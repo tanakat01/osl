@@ -8,7 +8,6 @@
 #include "osl/misc/milliSeconds.h"
 
 #include "osl/move_generator/legalMoves.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/checkmate/dfpnRecord.h"
 
 #include <boost/scoped_ptr.hpp>

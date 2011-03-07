@@ -3,7 +3,6 @@
 #include "osl/move_generator/legalMoves.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/applyMove.h"
 
 #include <boost/program_options.hpp>
 #include <boost/scoped_ptr.hpp>

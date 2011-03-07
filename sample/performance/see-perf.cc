@@ -5,7 +5,6 @@
 #include "osl/record/csaIOError.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/stat/average.h"
 #include "osl/misc/perfmon.h"
 

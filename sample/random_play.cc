@@ -3,7 +3,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/container/moveVector.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
 #include "osl/move_generator/legalMoves.h"
 #include <boost/random/mersenne_twister.hpp>
