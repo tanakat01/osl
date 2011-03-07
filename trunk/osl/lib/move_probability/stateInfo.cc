@@ -5,7 +5,6 @@
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/checkmate/immediateCheckmateTable.h"
 #include "osl/effect_util/sendOffSquare.h"
-#include "osl/misc/fastCopier.h"
 #include "osl/hash/hashKey.h"
 #include "osl/ptypeTraits.h"
 #include <iostream>
@@ -57,7 +56,7 @@ StateInfo::clearOldCache()
 void osl::move_probability::
 StateInfo::finishUpdate()
 {
-  misc::FastCopier::copy(&copy, state);
+  copy.copyFrom(*state);
   const osl::Player turn = state->turn();
   const Square king = state->kingSquare(alt(turn));
   effect_util::SendOffSquare::find(turn, *state, king, sendoffs);

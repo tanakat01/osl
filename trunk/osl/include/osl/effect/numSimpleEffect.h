@@ -8,7 +8,6 @@
 #include "osl/apply_move/applyDoUndoXMove.h"
 #include "osl/piece.h"
 #include "osl/state/simpleState.h"
-#include "osl/misc/fastCopier.h"
 #include "osl/mobility/mobilityTable.h"
 #include "osl/effect/effectedNumTable.h"
 
@@ -267,7 +266,8 @@ namespace osl
 	effected_changed_mask[0].resetAll();
 	effected_changed_mask[1].resetAll();
       }
-      friend class osl::misc::FastCopier;
+      /** 主要部分を高速にコピーする. 盤の外や直前の利きの変化などの情報はコピーされない*/
+      void copyFrom(const NumSimpleEffectTable& src);
     };
 
     inline bool operator!=(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2)

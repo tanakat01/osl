@@ -18,7 +18,6 @@
 #include "osl/misc/carray.h"
 #include "osl/effect_action/pieceFilter.h"
 #include "osl/apply_move/applyDoUndoXMove.h"
-#include "osl/misc/fastCopier.h"
 #include "osl/ptypeTable.h"
 
 #include <iosfwd>
@@ -72,7 +71,6 @@ namespace osl
       friend class osl::apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>;
       friend class osl::apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>;
       friend class osl::apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>;
-      friend class osl::misc::FastCopier;
     public:
       // 生成に関するもの
       explicit SimpleState();

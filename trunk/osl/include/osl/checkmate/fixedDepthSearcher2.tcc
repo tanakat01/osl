@@ -73,7 +73,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   int sumDisproof=0;
   if (HasGuide)
   {
-    copyState(&states[depth-1],&states[depth]);
+    states[depth-1].copyFrom(states[depth]);
     ApplyMoveOfTurn::doMove(states[depth-1],best_move);
     pdp=defense<P,SetPieces>(best_move,depth-1,proof_pieces);
     if (pdp.isCheckmateSuccess())
@@ -104,7 +104,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   BOOST_FOREACH(Move move, moves) {
     if (HasGuide && move == best_move)
       continue;
-    copyState(&states[depth-1],&states[depth]);
+    states[depth-1].copyFrom(states[depth]);
     ApplyMoveOfTurn::doMove(states[depth-1],move);
     pdp=defense<P,SetPieces>(move,depth-1,proof_pieces);
     int proof=pdp.proof();
@@ -311,7 +311,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   size_t i=0;
 start_examine:
   for (;i<moves.size();i++){
-    copyState(&states[depth-1],&states[depth]);
+    states[depth-1].copyFrom(states[depth]);
     ApplyMoveOfTurn::doMove(states[depth-1],moves[i]);
     pdp=attack<P,SetPieces,false>(depth-1, moves[i], child_proof);
     const int disproof=pdp.disproof();
@@ -372,7 +372,7 @@ hasEscapeByMove(Move next_move, int depth, Move& check_move,
 {
   proof_pieces = PieceStand();
   ProofDisproof pdp;
-  copyState(&states[depth-1],&states[depth]);
+  states[depth-1].copyFrom(states[depth]);
   ApplyMoveOfTurn::doMove(states[depth-1],next_move);
   pdp=attackMayUnsafe<P,true,false>(depth-1, check_move, proof_pieces);
   return pdp;
@@ -385,7 +385,7 @@ hasEscapeByMove(Move next_move, int depth)
 {
   PieceStand proof_pieces;
   ProofDisproof pdp;
-  copyState(&states[depth-1],&states[depth]);
+  states[depth-1].copyFrom(states[depth]);
   ApplyMoveOfTurn::doMove(states[depth-1],next_move);
   pdp=attack<P,false,false>(depth-1, next_move, proof_pieces);
   return pdp;

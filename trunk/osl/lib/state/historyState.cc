@@ -2,7 +2,6 @@
  */
 #include "osl/state/historyState.h"
 #include "osl/apply_move/applyMove.h"
-#include "osl/misc/fastCopier.h"
 
 osl::state::HistoryState::HistoryState()
   : dirty(false)
