@@ -1,5 +1,5 @@
-#ifndef _NUM_SIMPLE_EFFECT_TCC
-#define _NUM_SIMPLE_EFFECT_TCC
+#ifndef OSL_NUM_SIMPLE_EFFECT_TCC
+#define OSL_NUM_SIMPLE_EFFECT_TCC
 
 #include "osl/effect/numSimpleEffect.h"
 #include "osl/effect_util/pin.h"
@@ -76,7 +76,7 @@ NumSimpleEffectTable::doEffectBy(const SimpleState& state,Square pos,int num)
   doEffectLong<P,T,LONG_DR,OP,UC>(state,pos,num);
 }
 
-#endif /* _NUM_SIMPLE_EFFECT_TCC */
+#endif /* OSL_NUM_SIMPLE_EFFECT_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

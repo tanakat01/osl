@@ -5,7 +5,6 @@
 
 #include "osl/effect/numSimpleEffect.h"
 #include "osl/mobility/kingMobility.h"
-#include "osl/misc/fastCopier.h"
 #include "osl/misc/align16New.h"
 #include <boost/cstdint.hpp>
 
@@ -51,7 +50,6 @@ namespace osl
       friend class apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState>;
       friend class apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>;
       friend class apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>;
-      friend class osl::misc::FastCopier;
     public:
       const PieceMask& piecesOnBoard(Player p) const {
 	return pieces_onboard[p];
@@ -784,6 +782,8 @@ namespace osl
 	assert(hasEffectFromTo(p.ptypeO(),from,to));
 	return primDir(d)==primDirUnsafe(Board_Table.getShort8Unsafe<P>(from,to));
       }
+      /** 主要部分を高速にコピーする. 盤の外や直前の利きの変化などの情報はコピーされない*/
+      void copyFrom(const NumEffectState& src);
     };
 
     inline bool operator!=(const NumEffectState& s1,

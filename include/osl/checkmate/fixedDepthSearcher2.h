@@ -7,7 +7,6 @@
 #include "osl/move.h"
 #include "osl/pieceStand.h"
 #include "osl/misc/carray.h"
-#include "osl/misc/fastCopier.h"
 #include "osl/misc/align16New.h"
 
 namespace osl
@@ -32,9 +31,6 @@ namespace osl
       : public misc::Align16New
 #endif
     {
-      static void copyState(NumEffectState *dest,NumEffectState * src){
-	osl::misc::FastCopier::copy(dest,src);
-      }
     private:
       static const int MAXDEPTH=16;
       NumEffectState *original_state;
@@ -88,7 +84,7 @@ namespace osl
       const ProofDisproof hasCheckmateMove(int depth, Move& best_move,
 					   PieceStand& proof_pieces)
       {
-	copyState(&states[depth],original_state);
+	states[depth].copyFrom(*original_state);
 	return attack<P,true,false>(depth, best_move, proof_pieces);
       }
       /**
@@ -102,7 +98,7 @@ namespace osl
       const ProofDisproof hasCheckmateMove(int depth,Move& best_move)
       {
 	PieceStand proof_pieces;
-	copyState(&states[depth],original_state);
+	states[depth].copyFrom(*original_state);
 	return attack<P,false,false>(depth, best_move, proof_pieces);
       }
       template <Player P>

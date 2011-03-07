@@ -6,6 +6,8 @@
 #include "osl/effect/numSimpleEffect.tcc"
 
 #include <iostream>
+#include <emmintrin.h>
+typedef __v2di v2di;
 
 bool osl::state::operator==(const NumEffectState& st1,
 			    const NumEffectState& st2)
@@ -522,6 +524,122 @@ effectBit(Player attack, Ptype ptype, Square target) const
     assert(0);
   }
   return mask_t();
+}
+
+void osl::state::NumEffectState::copyFrom(const NumEffectState& src)
+{
+#ifndef MINIMAL
+  (*this).used_mask=src.used_mask;
+#endif
+  (*this).stand_mask=src.stand_mask;
+#if defined(i386) || defined(__x86_64)
+  {  
+    v2di b16=*((v2di*)&src.board[16]);
+    v2di b20=*((v2di*)&src.board[20]);
+    v2di b24=*((v2di*)&src.board[24]);
+    v2di b32=*((v2di*)&src.board[32]);
+    v2di b36=*((v2di*)&src.board[36]);
+    v2di b40=*((v2di*)&src.board[40]);
+    v2di b48=*((v2di*)&src.board[48]);
+    v2di b52=*((v2di*)&src.board[52]);
+    v2di b56=*((v2di*)&src.board[56]);
+
+    *((v2di*)&(*this).board[16])=b16;
+    *((v2di*)&(*this).board[20])=b20;
+    *((v2di*)&(*this).board[24])=b24;
+    *((v2di*)&(*this).board[32])=b32;
+    *((v2di*)&(*this).board[36])=b36;
+    *((v2di*)&(*this).board[40])=b40;
+    *((v2di*)&(*this).board[48])=b48;
+    *((v2di*)&(*this).board[52])=b52;
+    *((v2di*)&(*this).board[56])=b56;
+
+
+    v2di b64=*((v2di*)&src.board[64]);
+    v2di b68=*((v2di*)&src.board[68]);
+    v2di b72=*((v2di*)&src.board[72]);
+
+    v2di b80=*((v2di*)&src.board[80]);
+    v2di b84=*((v2di*)&src.board[84]);
+    v2di b88=*((v2di*)&src.board[88]);
+
+    v2di b96=*((v2di*)&src.board[96]);
+    v2di b100=*((v2di*)&src.board[100]);
+    v2di b104=*((v2di*)&src.board[104]);
+
+
+    *((v2di*)&(*this).board[64])=b64;
+    *((v2di*)&(*this).board[68])=b68;
+    *((v2di*)&(*this).board[72])=b72;
+
+    *((v2di*)&(*this).board[80])=b80;
+    *((v2di*)&(*this).board[84])=b84;
+    *((v2di*)&(*this).board[88])=b88;
+
+    *((v2di*)&(*this).board[96])=b96;
+    *((v2di*)&(*this).board[100])=b100;
+    *((v2di*)&(*this).board[104])=b104;
+
+    v2di b112=*((v2di*)&src.board[112]);
+    v2di b116=*((v2di*)&src.board[116]);
+    v2di b120=*((v2di*)&src.board[120]);
+
+    v2di b128=*((v2di*)&src.board[128]);
+    v2di b132=*((v2di*)&src.board[132]);
+    v2di b136=*((v2di*)&src.board[136]);
+
+    v2di b144=*((v2di*)&src.board[144]);
+    v2di b148=*((v2di*)&src.board[148]);
+    v2di b152=*((v2di*)&src.board[152]);
+
+    *((v2di*)&(*this).board[112])=b112;
+    *((v2di*)&(*this).board[116])=b116;
+    *((v2di*)&(*this).board[120])=b120;
+
+    *((v2di*)&(*this).board[128])=b128;
+    *((v2di*)&(*this).board[132])=b132;
+    *((v2di*)&(*this).board[136])=b136;
+
+    *((v2di*)&(*this).board[144])=b144;
+    *((v2di*)&(*this).board[148])=b148;
+    *((v2di*)&(*this).board[152])=b152;
+
+    v2di p0=*((v2di*)&src.pieces[0]);
+    v2di p4=*((v2di*)&src.pieces[4]);
+    v2di p8=*((v2di*)&src.pieces[8]);
+    v2di p12=*((v2di*)&src.pieces[12]);
+    v2di p16=*((v2di*)&src.pieces[16]);
+    v2di p20=*((v2di*)&src.pieces[20]);
+    v2di p24=*((v2di*)&src.pieces[24]);
+    v2di p28=*((v2di*)&src.pieces[28]);
+    v2di p32=*((v2di*)&src.pieces[32]);
+    v2di p36=*((v2di*)&src.pieces[36]);
+    *((v2di*)&(*this).pieces[0])=p0;
+    *((v2di*)&(*this).pieces[4])=p4;
+    *((v2di*)&(*this).pieces[8])=p8;
+    *((v2di*)&(*this).pieces[12])=p12;
+    *((v2di*)&(*this).pieces[16])=p16;
+    *((v2di*)&(*this).pieces[20])=p20;
+    *((v2di*)&(*this).pieces[24])=p24;
+    *((v2di*)&(*this).pieces[28])=p28;
+    *((v2di*)&(*this).pieces[32])=p32;
+    *((v2di*)&(*this).pieces[36])=p36;
+  }
+#else
+  for(int x=1;x<=9;x++)
+    for(int y=1;y<=9;y++)
+      (*this).board[Square(x,y).index()]=src.board[Square(x,y).index()];
+  (*this).pieces=src.pieces;
+#endif
+  (*this).pawnMask=src.pawnMask;
+  this->stand_count = src.stand_count;
+  this->player_to_move=src.player_to_move;
+  effects.copyFrom(src.effects);
+  this->pieces_onboard=src.pieces_onboard;
+  (*this).promoted=src.promoted;
+  (*this).pin_or_open=src.pin_or_open;
+  (*this).king_mobility=src.king_mobility;
+  (*this).king8infos=src.king8infos;
 }
 
 namespace osl
