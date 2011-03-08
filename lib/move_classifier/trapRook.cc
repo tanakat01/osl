@@ -16,7 +16,7 @@ TrapRook<P>::testDirection(const NumEffectState& state, Square initial)
     if (! focus.canMoveOn<Opponent>())
       break;
 
-    if (! state.hasEffectBy<P>(p))
+    if (! state.hasEffectAt<P>(p))
       return false;
     if (focus.isOnBoardByOwner<P>())
       return true;
@@ -37,7 +37,7 @@ TrapRook<P>::isMember(const NumEffectState& state,
     return false;
   if (! from.isPieceStand())
     return false;
-  if (! state.hasEffectBy<P>(to))
+  if (! state.hasEffectAt<P>(to))
     return false;
   const Square back_position = to + DirectionPlayerTraits<D,P>::offset();
   const Piece rook = state.pieceAt(back_position);
@@ -57,9 +57,9 @@ TrapRook<P>::isMember(const NumEffectState& state,
       break;
 
     if (focus.isOnBoardByOwner<P>())
-      return state.hasEffectBy<P>(p);
+      return state.hasEffectAt<P>(p);
     assert(focus.isEmpty());
-    if (state.hasEffectBy<P>(p))
+    if (state.hasEffectAt<P>(p))
       continue;
     if (p.canPromote<Opponent>())
       return false;

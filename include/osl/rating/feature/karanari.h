@@ -17,7 +17,7 @@ namespace osl
       Karanari(bool b, bool c) : Feature(b ? "Bishop" : "Rook"), bishop(b), can_promote_area(c) {}
       static bool matchGeneral(const NumEffectState& state, Move move)
       {
-	if (! (move.isPromote() && move.capturePtype() == PTYPE_EMPTY
+	if (! (move.isPromotion() && move.capturePtype() == PTYPE_EMPTY
 	       && move.from().canPromote(state.turn())))
 	  return false;
 	const Square op_king = state.kingSquare(alt(state.turn()));

@@ -684,7 +684,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   {
     --non_pawn_stand_count[P];
   }
-  if (last_move.ptype() == PPAWN && last_move.isPromote())
+  if (last_move.ptype() == PPAWN && last_move.isPromotion())
   {
     pawns[P][last_move.from().x() - 1] = 0;
   }

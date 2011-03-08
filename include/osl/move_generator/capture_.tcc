@@ -36,7 +36,7 @@ namespace osl
     generate(const NumEffectState& state,Square target,Action& action)
     {
       assert(target.isOnBoard());
-      PieceMask pieces=state.piecesOnBoard(P)&state.effectAt(target);
+      PieceMask pieces=state.piecesOnBoard(P)&state.effectSetAt(target);
       capture::generate<P,Action>(state,target,action,pieces);
     }
 
@@ -45,7 +45,7 @@ namespace osl
     void Capture<Action>::
     escapeByCapture(const NumEffectState& state,Square target,Piece piece,Action& action)
     {
-      PieceMask pieces=state.piecesOnBoard(P)&state.effectAt(target);
+      PieceMask pieces=state.piecesOnBoard(P)&state.effectSetAt(target);
       pieces.reset(piece.number());
       capture::generate<P,Action>(state,target,action,pieces);
     }
@@ -59,9 +59,9 @@ void osl::move_generator::Capture<Action>::
 generate1(const NumEffectState& state,Square target,
 	  Action& action)
 {
-  Piece move = state.findCheapThreatNotBy(P, target, state.pinOrOpen(P));
+  Piece move = state.findCheapAttackNotBy(P, target, state.pinOrOpen(P));
   if (! move.isPiece())
-    move = state.findCheapThreat(P, target);
+    move = state.findCheapAttack(P, target);
   if (move.isPiece())
     PieceOnBoard<Action>::template generatePiece<P>
       (state,move,target,state.pieceAt(target),action);

@@ -27,10 +27,10 @@ namespace osl
 	const Player turn = l.player();
 	
 	int value_l = eval::Ptype_Eval_Table.value(capture_ptype_l);
-	if (state.hasEffectBy(alt(turn), l.to()))
+	if (state.hasEffectAt(alt(turn), l.to()))
 	  value_l -= eval::Ptype_Eval_Table.value(old_ptype_l);
 	int value_r = eval::Ptype_Eval_Table.value(capture_ptype_r);
-	if (state.hasEffectBy(alt(turn), r.to()))
+	if (state.hasEffectAt(alt(turn), r.to()))
 	  value_r -= eval::Ptype_Eval_Table.value(old_ptype_r);
 	
 	// 実入の大きそうな手から指す

@@ -105,7 +105,7 @@ void run(const std::string& filename)
 	 << record::StandardCharacters::suji[to.x()]
 	 << record::StandardCharacters::dan[to.y()];
       ss << record::ki2::show(moves[i].oldPtype());
-      if (moves[i].isPromote())
+      if (moves[i].isPromotion())
 	ss << record::K_NARU;
       const Square from = moves[i].from();
       if (from.isPieceStand())

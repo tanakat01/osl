@@ -31,22 +31,22 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
   const Player attacker = state.turn();
   const Player defender = alt(attacker);
   const Square king = state.kingSquare(defender);
-  PieceMask pieces = state.effectAt(move.to())
+  PieceMask pieces = state.effectSetAt(move.to())
     & state.piecesOnBoard(defender);
   if (pieces.none())
     return false;
   if (Neighboring8::isNeighboring8(move.to(), king))
     return true;
   const Piece captured = state.pieceOnBoard(move.to());
-  if (move.capturePtype() != PTYPE_EMPTY) {
+  if (move.isCapture()) {
     if (Neighboring8Direct::hasEffect(state, captured.ptypeO(), 
 				      move.to(), king))
       return true;
   }
   if (! move.isDrop()
-      && (state.selectLong(move.from(), attacker).any() // todo: refinement 開き王手pinとか8近傍くらい?
+      && (state.longEffectAt(move.from(), attacker).any() // todo: refinement 開き王手pinとか8近傍くらい?
 	  || (Neighboring8::isNeighboring8(move.from(), king)
-	      && state.hasEffectBy(attacker, move.from()))))
+	      && state.hasEffectAt(attacker, move.from()))))
     return true;
 
   const King8Info info = state.king8Info(defender);
@@ -58,7 +58,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
       && (info.dropCandidate() || info.moveCandidate2()
 	  || /* only when has knight or knight effect */info.liberty() == 0))
     return true;
-  if (move.capturePtype() != PTYPE_EMPTY) {
+  if (move.isCapture()) {
     if (info.dropCandidate())
       return true;
     if (info.liberty() == 0) {
@@ -94,7 +94,7 @@ CheckmateIfCapture::effectiveAttackCandidate0(const NumEffectState& state, Move 
     if (Neighboring8Direct::hasEffectOrAdditional(state, p.ptypeO(), p.square(), king)
 	|| Neighboring8::isNeighboring8(p.square(), king))
       continue;		// i.e., need analyses
-    if (state.selectLong(p.square(), attacker).any()) // todo: refinement
+    if (state.longEffectAt(p.square(), attacker).any()) // todo: refinement
       continue;
     if (info.liberty() == 0) {
       int i=0;

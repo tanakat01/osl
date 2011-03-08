@@ -164,7 +164,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testCandidateSquare(NumEffectState&
   MoveVector moves;
   LegalMoves::generate(state, moves);
   for (size_t i=0; i<moves.size(); ++i) {
-    if (! state.hasEffectBy(alt(state.turn()), moves[i].to()))
+    if (! state.hasEffectAt(alt(state.turn()), moves[i].to()))
       continue;			// specification of rating::CheckmateIfCapture
     const bool effective = CheckmateIfCapture::effectiveAttack(state, moves[i], 0);
     const bool predicted = CheckmateIfCapture::effectiveAttackCandidate0(state, moves[i]);

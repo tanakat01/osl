@@ -311,7 +311,7 @@ void osl::progress::ml::NewProgress::updateAttack5x5PiecesAndState(
     for (int x = min_x; x <= max_x; ++x)
     {
       const Square target(x, y);
-      const NumBitmapEffect effect = state.effectAt(target);
+      const NumBitmapEffect effect = state.effectSetAt(target);
       const int effect_diff =
 	effect.countEffect(alt(P)) - effect.countEffect(P);
       const int x_diff = std::abs(x - king.x());

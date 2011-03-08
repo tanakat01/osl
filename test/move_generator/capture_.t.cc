@@ -106,7 +106,7 @@ static void testFile(const std::string& fileName)
 	generate(eState.turn(),eState,store);
     }
     // 王手がかかっているときはcaptureを呼ばない
-    if(eState.hasEffectBy(alt(eState.turn()),eState.kingSquare(eState.turn())))
+    if(eState.hasEffectAt(alt(eState.turn()),eState.kingSquare(eState.turn())))
       continue;
     for(int y=1;y<=9;y++)
       for(int x=9;x>0;x--)

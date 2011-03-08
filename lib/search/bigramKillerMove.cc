@@ -46,7 +46,7 @@ BigramKillerMove::getMove(const NumEffectState& state, Move last_move,
       const Square to = bigram_move.to();
       const Player player = state.turn();
       const PieceMask pieces 
-	= state.piecesOnBoard(player) & state.effectAt(to);
+	= state.piecesOnBoard(player) & state.effectSetAt(to);
       // to に同じptype の利きがあれば拾う
       for (int i=Ptype_Table.getIndexMin(unpromote(ptype)); 
 	   i<Ptype_Table.getIndexLimit(unpromote(ptype)); ++i)

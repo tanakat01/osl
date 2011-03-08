@@ -36,7 +36,7 @@ namespace osl
 	  const Piece target = state.pieceAt(to);
 	  if(!target.isOnBoardByOwner(alt(player)))
 	    continue;
-	  if (state.hasEffectBy(alt(player), to))
+	  if (state.hasEffectAt(alt(player), to))
 	  {
 	    if (abs(eval::PieceEval::captureValue(target.ptypeO()))
 		> attacker_value)

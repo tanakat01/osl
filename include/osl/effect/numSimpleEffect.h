@@ -220,7 +220,7 @@ namespace osl
        * ある位置の利きデータを取り出す.
        * @param pos - 位置
        */
-      const NumBitmapEffect effectAt(Square pos) const
+      const NumBitmapEffect effectSetAt(Square pos) const
       {
 	return effects[pos.index()];
       }

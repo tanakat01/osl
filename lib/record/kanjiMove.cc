@@ -416,7 +416,7 @@ KanjiMove::strToMove(const std::string& orig,
   {
     if (move.oldPtype()  == ptype  &&
         move.to()        == to_pos &&
-        move.isPromote() == is_promote)
+        move.isPromotion() == is_promote)
     {
       /** eliminate duplicate moves */
       if (std::find(found.begin(), found.end(), move) == found.end())

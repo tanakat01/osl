@@ -60,7 +60,7 @@ namespace osl
 	  for(;(p=state.pieceAt(from)).isEmpty();from+=offset){
 	    if(T==LANCE)
 	      action.dropMove(from,T,P);
-	    else if(!state.hasEffectBy<altP>(from)){
+	    else if(!state.hasEffectAt<altP>(from)){
 	      action.dropMove(from,T,P);
 	      if(++count>=countMax) return;
 	    }
@@ -277,7 +277,7 @@ namespace osl
        * 長い利きも持つ駒の手生成.
        * @param P(template) - 攻撃側のプレイヤー
        * @param T(template) - 攻撃側の駒の種類
-       * @param isPromote(template) - 成っての攻撃(成れるかは内部でチェック)
+       * @param isPromotion(template) - 成っての攻撃(成れるかは内部でチェック)
        * @param state - 局面
        * @param attacker - 攻撃しようとする駒
        * @param from - 攻撃しようとする駒の位置

@@ -87,7 +87,7 @@ public:
     CPPUNIT_ASSERT_EQUAL(to, m.to());
     CPPUNIT_ASSERT_EQUAL(ptype, m.ptype());
     CPPUNIT_ASSERT_EQUAL(capture_ptype, m.capturePtype());
-    CPPUNIT_ASSERT_EQUAL(promote, m.isPromote());
+    CPPUNIT_ASSERT_EQUAL(promote, m.isPromotion());
     CPPUNIT_ASSERT_EQUAL(player, m.player());
 
     m=m.newFrom(Square(7,7));

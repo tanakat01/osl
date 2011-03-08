@@ -28,7 +28,7 @@ attackMayUnsafe(int depth, Move& best_move, PieceStand& proof_pieces)
   assert(state->turn() == P);
   const Square target_king
     = state->template kingSquare<PlayerTraits<P>::opponent>();
-  if (state->hasEffectBy<P>(target_king))
+  if (state->hasEffectAt<P>(target_king))
     return ProofDisproof::NoEscape();
   return attack<P,SetPieces,HasGuide>(depth, best_move, proof_pieces);
 }
@@ -48,7 +48,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   addCount();
   const Square target_king
     = state->template kingSquare<PlayerTraits<P>::opponent>();
-  assert(! state->hasEffectBy<P>(target_king));
+  assert(! state->hasEffectAt<P>(target_king));
   const King8Info info(state->Iking8Info(alt(P)));
   if ((! state->inCheck())
       && ImmediateCheckmate::hasCheckmateMove<P>(*state, info, target_king,
@@ -188,7 +188,7 @@ generateBlockingWhenLiberty0(int depth,Piece defense_king, Square attack_from,
   {
     if (move.isDrop())
     {
-      if (! state->hasEffectBy<Defense>(move.to()))
+      if (! state->hasEffectAt<Defense>(move.to()))
 	continue;
     }
     else
@@ -196,7 +196,7 @@ generateBlockingWhenLiberty0(int depth,Piece defense_king, Square attack_from,
       // move
       if (! Neighboring8::isNeighboring8(move.from(), defense_king.square()))
       {
-	if (! state->hasMultipleEffectBy(Defense, move.to()))
+	if (! state->hasMultipleEffectAt(Defense, move.to()))
 	  continue;
       }
     }
@@ -226,12 +226,12 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   /**
    * 直前の攻め方の手が自殺手
    */
-  if (attackerKing.isOnBoard() && state->hasEffectBy<Defense>(attackerKing))
+  if (attackerKing.isOnBoard() && state->hasEffectAt<Defense>(attackerKing))
     return ProofDisproof::NoCheckmate();
   const Piece target_king
     = state->template kingPiece<Defense>();
   const Square target_position = target_king.square();
-  assert(state->hasEffectBy<P>(target_position));
+  assert(state->hasEffectAt<P>(target_position));
   Piece attacker_piece;
   state->template findCheckPiece<Defense>(attacker_piece);
   if (depth <= 0)

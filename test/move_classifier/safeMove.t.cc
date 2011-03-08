@@ -119,7 +119,7 @@ void SafeMoveTest::testIsSafe(){
 static bool confirmSafeMove(const NumEffectState& state_org,Move move){
   NumEffectState state = state_org;
   state.makeMove(move);
-  return !state.hasEffectBy(alt(move.player()),state.kingSquare(move.player()));
+  return !state.hasEffectAt(alt(move.player()),state.kingSquare(move.player()));
 }
 
 template<class State>
@@ -132,7 +132,7 @@ static void testMoveFile(const std::string& fileName){
     MoveVector allMoves;
     Player turn=state.turn();
     // 敵から王手がかかっている時は扱わない
-    if(state.hasEffectBy(alt(turn),state.kingSquare(turn)))
+    if(state.hasEffectAt(alt(turn),state.kingSquare(turn)))
       continue;
     {
       Store store(allMoves);

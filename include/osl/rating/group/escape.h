@@ -43,7 +43,7 @@ namespace osl
 	  return -1;
 	const int progress8 = env.progress.value()/2;
 	const Ptype self = move.oldPtype();
-	const Ptype attack = state.findCheapThreat(alt(move.player()), move.from()).ptype();
+	const Ptype attack = state.findCheapAttack(alt(move.player()), move.from()).ptype();
 	const int index = (self-PTYPE_PIECE_MIN)*(PTYPE_MAX+1-PTYPE_MIN)+attack;
 	return index*8 + progress8;
       }
@@ -86,7 +86,7 @@ namespace osl
 	  return -1;
 	const Move last_move = env.history.lastMove();
 	if (! last_move.isNormal()
-	    || ! state.hasEffectFromTo(last_move.ptypeO(), last_move.to(), move.from()))
+	    || ! state.hasEffectIf(last_move.ptypeO(), last_move.to(), move.from()))
 	  return -1;
 	return (move.ptype() - PTYPE_PIECE_MIN) * (PTYPE_MAX+1 - PTYPE_PIECE_MIN)
 	  + last_move.ptype() - PTYPE_PIECE_MIN;

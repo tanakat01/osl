@@ -325,7 +325,7 @@ searchRoot(int limit)
 	  if (decorate_csa_in_pv) {
 	    if (i && root.pv[i-1].move.to() == root.pv[i].move.to()) std::cerr << '!';
 	    else if (root.pv[i].move.capturePtype()) std::cerr << 'x' << record::csa::show(root.pv[i].move.capturePtype());
-	    if (root.pv[i].move.isPromote()) std::cerr << '*';
+	    if (root.pv[i].move.isPromotion()) std::cerr << '*';
 	    if (root.pv[i].in_check) std::cerr << '#';
 	    if (show_height_in_pv) std::cerr << "(" << root.pv[i].height/10 << ")";
 	  }
@@ -410,8 +410,7 @@ reductionOk() const
 {
   const SearchInfo& node = tree[depth];
   const Move m = node.moved;
-  if (m.capturePtype() != PTYPE_EMPTY
-      || m.isPromote())
+  if (m.isCaptureOrPromotion())
     return false;
   if (node.in_check || (depth > 0 && tree[depth-1].in_check))
     return false;
@@ -425,11 +424,11 @@ presearch()
   SearchInfo& node = tree[depth];
   assert(state.turn() == alt(P));
   const Player turn = alt(P);
-  if (state.hasEffectBy(turn, state.kingSquare(alt(turn)))) {
+  if (state.hasEffectAt(turn, state.kingSquare(alt(turn)))) {
     node.search_value = winByFoul(turn);
     return;
   }
-  node.in_check = state.hasEffectBy(alt(turn), state.kingSquare(turn));
+  node.in_check = state.hasEffectAt(alt(turn), state.kingSquare(turn));
   node.eval.update(state, node.moved);
 
   // heuristic extension
@@ -449,7 +448,7 @@ presearch()
   } 
   else if (depth > 1 && node.moved.to() == tree[depth-1].moved.to() && ! node.moved.isPass()) {
     const int ext = (node.alpha != node.beta
-		     || tree[depth-1].moved.capturePtype() != PTYPE_EMPTY)
+		     || tree[depth-1].moved.isCapture())
       ? 50 : 25;
     node.extended += ext;
     node.height += ext;
@@ -867,8 +866,8 @@ void osl::search::AlphaBeta3::
 quiesceRoot()
 {
   SearchInfo& node = tree[depth];
-  assert(! state.hasEffectBy(P, state.kingSquare(alt(P))));
-  assert(node.in_check == state.hasEffectBy(alt(P), state.kingSquare(P)));
+  assert(! state.hasEffectAt(P, state.kingSquare(alt(P))));
+  assert(node.in_check == state.hasEffectAt(alt(P), state.kingSquare(P)));
 
   node.search_value = evalValue();
   const int static_value = node.search_value;
@@ -962,12 +961,12 @@ quiesce()
   assert(state.turn() == P);
   recorder.addQuiescenceCount();
   SearchInfo& node = tree[depth];
-  if (state.hasEffectBy(P, state.kingSquare(alt(P)))) {
+  if (state.hasEffectAt(P, state.kingSquare(alt(P)))) {
     node.search_value = winByFoul(P);
     return;
   }
   node.eval.update(state, node.moved);
-  node.in_check = state.hasEffectBy(alt(P), state.kingSquare(P));
+  node.in_check = state.hasEffectAt(alt(P), state.kingSquare(P));
 
   const int static_value = evalValue();
   int best_value = static_value;

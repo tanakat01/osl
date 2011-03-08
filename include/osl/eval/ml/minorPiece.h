@@ -223,7 +223,7 @@ namespace osl
 		}
 	      }
 	    }
-	    if (moved.isPromote())
+	    if (moved.isPromotion())
 	    {
 	      const int attack_index = index(kings[1], moved.to().x());
 	      const int defense_index = index(kings[0], moved.to().x());
@@ -362,7 +362,7 @@ namespace osl
 				     defense_index_y, attack_index_x, defense_index_x);
 	      }
 	    }
-	    if (!(moved.ptype() == PPAWN && moved.isPromote())) // promote is already handled above
+	    if (!(moved.ptype() == PPAWN && moved.isPromotion())) // promote is already handled above
 	    {
 	      const int index_x =
 		(moved.to().x() > 5 ? 10 - moved.to().x() : moved.to().x());
@@ -630,10 +630,10 @@ namespace osl
 	  // check effect is from lesser pieces?
 	  if ((!r.isOnBoard() ||
 	       state.pieceAt(r).isOnBoardByOwner(gold.owner()) ||
-	       state.hasEffectBy(alt(gold.owner()), r)) &&
+	       state.hasEffectAt(alt(gold.owner()), r)) &&
 	      (!l.isOnBoard() ||
 	       state.pieceAt(l).isOnBoardByOwner(gold.owner()) ||
-	       state.hasEffectBy(alt(gold.owner()), l)))
+	       state.hasEffectAt(alt(gold.owner()), l)))
 	  {
 	    return false;
 	  }
@@ -659,9 +659,9 @@ namespace osl
 	  const Square uul =
 	    Board_Table.nextSquare(gold.owner(), gold.square(), UUL);
 	  if ((uul.isOnBoard() && state.pieceAt(uul).isEmpty() &&
-	       !state.hasEffectBy(gold.owner(), uul)) ||
+	       !state.hasEffectAt(gold.owner(), uul)) ||
 	      (uur.isOnBoard() && state.pieceAt(uur).isEmpty() &&
-	       !state.hasEffectBy(gold.owner(), uur)))
+	       !state.hasEffectAt(gold.owner(), uur)))
 	  {
 	    assert(state.kingSquare(gold.owner()) == kings[gold.owner()]);
 	    const Square king = kings[gold.owner()];
@@ -798,7 +798,7 @@ namespace osl
 	  if (ul.isOnBoard())
 	  {
 	    const Piece p = state.pieceAt(ul);
-	    if (!state.hasEffectBy<Defense>(ul) &&
+	    if (!state.hasEffectAt<Defense>(ul) &&
 		((p.isEmpty() && state.hasPieceOnStand<KNIGHT>(offense)) ||
 		 (!p.isOnBoardByOwner<offense>() &&
 		  state.hasEffectByPtypeStrict<KNIGHT>(offense, ul))))
@@ -807,7 +807,7 @@ namespace osl
 	  if (ur.isOnBoard())
 	  {
 	    const Piece p = state.pieceAt(ur);
-	    if (!state.hasEffectBy<Defense>(ur) &&
+	    if (!state.hasEffectAt<Defense>(ur) &&
 		((p.isEmpty() && state.hasPieceOnStand<KNIGHT>(offense)) ||
 		 (!p.isOnBoardByOwner<offense>() &&
 		  state.hasEffectByPtypeStrict<KNIGHT>(offense, ur))))
@@ -1171,7 +1171,7 @@ namespace osl
 	    const bool has_support =
 	      new_mask[P].test(piece.number());
 	    PieceMask attacking =
-	      state.effectAt(piece.square()) &
+	      state.effectSetAt(piece.square()) &
 	      state.piecesOnBoard(alt(P));
 	    attacked_mask[piece.number()] = attacking;
 	    while (attacking.any())
@@ -1190,7 +1190,7 @@ namespace osl
 	    const bool has_support =
 	      effected_mask[P].test(piece.number());
 	    PieceMask attacking = attacked_mask[piece.number()];
-	    if (moved.isPromote() && attacking.test(p.number()))
+	    if (moved.isPromotion() && attacking.test(p.number()))
 	    {
 	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.oldPtype(),
 				       has_support, result);
@@ -1218,7 +1218,7 @@ namespace osl
 	  {
 	    const Piece piece = state.pieceOf(self_old.takeOneBit());
 	    PieceMask old_attacking = attacked_mask[piece.number()];
-	    if (moved.isPromote() && old_attacking.test(p.number()))
+	    if (moved.isPromotion() && old_attacking.test(p.number()))
 	    {
 	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.oldPtype(),
 				       true, result);
@@ -1236,7 +1236,7 @@ namespace osl
 	      evalOnePiece<P != BLACK>(P, piece.ptype(), attack.ptype(),
 				       true, result);
 	    }
-	    PieceMask new_attacking = state.effectAt(piece.square())
+	    PieceMask new_attacking = state.effectSetAt(piece.square())
 	      & state.piecesOnBoard(alt(P));
 	    attacked_mask[piece.number()] = new_attacking;
 	    while (new_attacking.any())
@@ -1255,7 +1255,7 @@ namespace osl
 	  {
 	    const Piece piece = state.pieceOf(self_new_with.takeOneBit());
 	    PieceMask old_attacking = attacked_mask[piece.number()];
-	    if (moved.isPromote() && old_attacking.test(p.number()))
+	    if (moved.isPromotion() && old_attacking.test(p.number()))
 	    {
 	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.oldPtype(),
 				       false, result);
@@ -1273,7 +1273,7 @@ namespace osl
 	      evalOnePiece<P != BLACK>(P, piece.ptype(), attack.ptype(),
 				       false, result);
 	    }
-	    PieceMask new_attacking = state.effectAt(piece.square())
+	    PieceMask new_attacking = state.effectSetAt(piece.square())
 	      & state.piecesOnBoard(alt(P));
 	    attacked_mask[piece.number()] = new_attacking;
 	    while (new_attacking.any())
@@ -1296,7 +1296,7 @@ namespace osl
 	  {
 	    const Piece attacked = state.pieceOf(attack_changed.takeOneBit());
 	    PieceMask attack_old_mask = attacked_mask[attacked.number()];
-	    PieceMask attack_new_mask = state.effectAt(attacked.square()) & state.piecesOnBoard(alt(P));
+	    PieceMask attack_new_mask = state.effectSetAt(attacked.square()) & state.piecesOnBoard(alt(P));
 	    if (captured_number != -1 &&
 		attack_old_mask.test(captured_number))
 	    {
@@ -1306,7 +1306,7 @@ namespace osl
 				       result);
 	      attack_old_mask.reset(captured_number);
 	    }
-	    if (moved.isPromote() &&
+	    if (moved.isPromotion() &&
 		attack_old_mask.test(p.number()))
 	    {
 	      evalOnePiece<P != BLACK>(P, attacked.ptype(),
@@ -1315,7 +1315,7 @@ namespace osl
 				       result);
 	      attack_old_mask.reset(p.number());
 	    }
-	    if (moved.isPromote() &&
+	    if (moved.isPromotion() &&
 		attack_new_mask.test(p.number()))
 	    {
 	      evalOnePiece<P == BLACK>(P, attacked.ptype(),
@@ -1343,7 +1343,7 @@ namespace osl
 				       result);
 	    }
 
-	    attacked_mask[attacked.number()] = state.effectAt(attacked.square()) & state.piecesOnBoard(alt(P));
+	    attacked_mask[attacked.number()] = state.effectSetAt(attacked.square()) & state.piecesOnBoard(alt(P));
 	  }
 	}
 
@@ -1364,8 +1364,8 @@ namespace osl
 	static int index1(const NumEffectState &state, Piece piece)
 	{
 	  const Ptype attack_ptype
-	    = state.findCheapThreat(alt(piece.owner()), piece.square()).ptype();
-	  const bool has_support = state.hasEffectBy(piece.owner(),
+	    = state.findCheapAttack(alt(piece.owner()), piece.square()).ptype();
+	  const bool has_support = state.hasEffectAt(piece.owner(),
 						     piece.square());
 	  return (piece.ptype() + 
 		  (has_support ? 0 : PTYPE_SIZE)) * PTYPE_SIZE + attack_ptype;

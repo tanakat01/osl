@@ -34,7 +34,7 @@ namespace osl
       static bool find(const NumEffectState& state, Player defense, const PieceMask& remove);
       static bool find(const NumEffectState& state, Player defense, Square target)
       {
-	return find(state, defense, state.effectAt(target));
+	return find(state, defense, state.effectSetAt(target));
       }
     };
   }

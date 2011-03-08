@@ -139,7 +139,9 @@ namespace osl
       assert(isNormal());
       return (static_cast<int>(move)&(1<<BitOffsetPromote));
     }
-    bool isPromote() const { assert(isNormal()); return (move & (1<<BitOffsetPromote))!=0; }
+    bool isPromotion() const { assert(isNormal()); return (move & (1<<BitOffsetPromote))!=0; }
+    bool isCapture() const { assert(isNormal()); return capturePtype() != PTYPE_EMPTY; }
+    bool isCaptureOrPromotion() const { return isCapture() || isPromotion(); }
     bool isDrop() const { assert(isNormal()); return from().isPieceStand(); }
       
     Ptype ptype() const {
@@ -173,11 +175,11 @@ namespace osl
       return result;
     }
     PtypeO capturePtypeO() const {
-      assert(capturePtype() != PTYPE_EMPTY);
+      assert(isCapture());
       return newPtypeO(alt(player()), capturePtype());
     }
     PtypeO capturePtypeOSafe() const {
-      if (capturePtype() == PTYPE_EMPTY)
+      if (! isCapture())
 	return PTYPEO_EMPTY;
       return capturePtypeO();
     }
@@ -215,7 +217,7 @@ namespace osl
      */
     const Move newAddCapture(Piece capture) const
     {
-      assert(capturePtype()==PTYPE_EMPTY);
+      assert(! isCapture());
       return makeDirect(intValue()+(capture.intValue()&0xf0000));
     }
     const Move newCapture(Piece capture) const
@@ -232,7 +234,7 @@ namespace osl
      */
     const Move unpromote() const {
       assert(isNormal());
-      move_assert(isPromote() && isPromoted(ptype()));
+      move_assert(isPromotion() && isPromoted(ptype()));
       return makeDirect(intValue()^((1<<BitOffsetPromote)^(1<<27)));
     }
     /**
@@ -240,7 +242,7 @@ namespace osl
      */
     const Move promote() const {
       assert(isNormal());
-      move_assert(!isPromote() && canPromote(ptype()));
+      move_assert(!isPromotion() && canPromote(ptype()));
       return makeDirect(intValue()^((1<<BitOffsetPromote)^(1<<27)));
     }
     /**
@@ -298,7 +300,7 @@ namespace osl
     template<Player P>
     bool hasIgnoredUnpromote() const{
       assert(player()==P);
-      if(!isPromote()) return false;
+      if(!isPromotion()) return false;
       switch(ptype()){
       case PPAWN: 
 	return (P==BLACK ? to().y()!=1 : to().y()!=9);

@@ -93,8 +93,7 @@ void osl::search::StateElements::addMyMove(osl::Move move)
     addStand(move.ptype());
   }
   else{
-    Ptype capturePtype=move.capturePtype();
-    if(capturePtype!=PTYPE_EMPTY){
+    if(move.isCapture()){
       subOpBoard(move.to(),move.capturePtypeO());
       subStand(unpromote(getPtype(move.capturePtypeO()))); // 相手にとって
       addMyBoard(move.to(),move.ptypeO());
@@ -113,8 +112,7 @@ void osl::search::StateElements::addOpMove(osl::Move move)
     subStand(move.ptype());
   }
   else{
-    Ptype capturePtype=move.capturePtype();
-    if(capturePtype!=PTYPE_EMPTY){
+    if(move.isCapture()){
       subMyBoard(move.to(),move.capturePtypeO());
       addStand(unpromote(getPtype(move.capturePtypeO()))); // 相手にとって
       addOpBoard(move.to(),move.ptypeO());

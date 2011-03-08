@@ -22,15 +22,15 @@ namespace osl
     public:
       NoAddEffectFilter(const NumEffectState& s, OrigAction & action,Square target) : state(s), action(action),target(target) {}
       void simpleMove(Square from,Square to,Ptype ptype, bool isPromote,Player p,Move m){
-	if(!state.hasEffectFromTo(newPtypeO(p,ptype),to,target))
+	if(!state.hasEffectIf(newPtypeO(p,ptype),to,target))
 	  action.simpleMove(from,to,ptype,isPromote,p,m);
       }
       void unknownMove(Square from,Square to,Piece p1,Ptype ptype,bool isPromote,Player p,Move m){
-	if(!state.hasEffectFromTo(newPtypeO(p,ptype),to,target))
+	if(!state.hasEffectIf(newPtypeO(p,ptype),to,target))
 	  action.unknownMove(from,to,p1,ptype,isPromote,p,m);
       }
       void dropMove(Square to,Ptype ptype,Player p,Move m){
-	if(!state.hasEffectFromTo(newPtypeO(p,ptype),to,target))
+	if(!state.hasEffectIf(newPtypeO(p,ptype),to,target))
 	  action.dropMove(to,ptype,p,m);
       }
       // old interfaces

@@ -38,7 +38,7 @@ bool hasEnoughEffect(NumEffectState const& state,Square target,Square pos, const
 {
   assert(state.kingSquare(P)==target);
   assert(pos.isOnBoard());
-  PieceMask pieceMask = state.effectAt(pos)&on_board_defense;
+  PieceMask pieceMask = state.effectSetAt(pos)&on_board_defense;
   if(pieceMask.none()) return false;
   PieceMask pieceMask1=pieceMask&~pinned;
   if(pieceMask1.any()) return true;
@@ -69,7 +69,7 @@ King8Info::hasEffectMask(NumEffectState const& state,Square target, PieceMask pi
   Piece p=state.pieceAt(pos);
   if(p.isEdge())
     return 0ull;
-  if(!state.hasEffectBy(P,pos)){
+  if(!state.hasEffectAt(P,pos)){
     if(p.canMoveOn<altP>()){ // 自分の駒か空白
       if(p.isEmpty())
 	return 0x1000000000000ull+(0x100010100ull<<static_cast<int>(Dir));
@@ -118,7 +118,7 @@ osl::checkmate::King8Info::make(NumEffectState const& state,Square target, Piece
     hasEffectMask<P,UL>(state,target,pinned,on_board_defense)+
     hasEffectMask<P,L>(state,target,pinned,on_board_defense)+
     hasEffectMask<P,DL>(state,target,pinned,on_board_defense);
-  mask_t longMask=state.selectLong(target,P);
+  mask_t longMask=state.longEffectAt(target,P);
   while(longMask.any()){
     int num=longMask.takeOneBit()+PtypeFuns<LANCE>::indexNum*32;
     Piece attacker=state.pieceOf(num);

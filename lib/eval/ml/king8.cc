@@ -711,7 +711,7 @@ bool osl::eval::ml::KingXBlockedBase::isBlocked(
     Square target(target_x, y);
     Piece p(state.pieceAt(target));
     if ((!p.isEdge()) && ! p.isOnBoardByOwner<P>() &&
-	!state.hasEffectBy<PlayerTraits<P>::opponent>(target))
+	!state.hasEffectAt<PlayerTraits<P>::opponent>(target))
     {
       return false;
     }

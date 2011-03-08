@@ -77,7 +77,7 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
   }
   // block long
   {
-    mask_t attack = state.selectLong(target, alt(Turn));
+    mask_t attack = state.longEffectAt(target, alt(Turn));
     while (attack.any()) {
       BOOST_STATIC_ASSERT(PtypeFuns<LANCE>::indexNum == PtypeFuns<BISHOP>::indexNum);
       BOOST_STATIC_ASSERT(PtypeFuns<LANCE>::indexNum == PtypeFuns<ROOK>::indexNum);
@@ -113,7 +113,7 @@ generateAddEffect(int limit, const NumEffectState& state, Square target,
     const int me = state.countEffect(Turn, to) + (move.isDrop() ? 1 : 0);
     const int op = state.countEffect(alt(Turn), to);
     int prob = (move.isDrop() ? 100 : 100); // delay drop
-    if (move.capturePtype() != PTYPE_EMPTY)
+    if (move.isCapture())
     {
       prob -= 50;
     }
@@ -153,7 +153,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
 
   if (threatmate_move.isDrop())
   {
-    const int drop_prob = (state.hasEffectBy(alt(Turn), target) ? 400 : 100);
+    const int drop_prob = (state.hasEffectAt(alt(Turn), target) ? 400 : 100);
     generateBreakDrop(limit, state, target, drop_prob, out);
   }
   else
@@ -168,10 +168,10 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
       {
 	assert(to.isOnBoard());
 	assert(state.pieceOnBoard(to) == Piece::EMPTY());
-	const int drop_prob = (state.hasEffectBy(Turn, to) ? 100 : 400);
+	const int drop_prob = (state.hasEffectAt(Turn, to) ? 100 : 400);
 	generateBreakDrop(limit, state, to, drop_prob, out);
 
-	const int move_prob = (state.hasMultipleEffectBy(Turn, to) ? 100 : 400);
+	const int move_prob = (state.hasMultipleEffectAt(Turn, to) ? 100 : 400);
 	if (move_prob > limit)
 	  continue;
 	all_moves.clear();
@@ -212,7 +212,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
     }
     BOOST_FOREACH(Move move, all_moves)
     {
-      if (state.hasEffectBy(alt(Turn), move.to()))
+      if (state.hasEffectAt(alt(Turn), move.to()))
 	continue;
       out.push_back(MoveLogProb(move, king_prob));
     }
@@ -295,8 +295,8 @@ generateOpenRoad(int limit, const NumEffectState& state,
 
   BOOST_FOREACH(Move move, moves)
   {
-    const bool capture = (move.capturePtype() != PTYPE_EMPTY);
-    const bool sacrifice = state.hasEffectBy(alt(Turn), move.to());
+    const bool capture = move.isCapture();
+    const bool sacrifice = state.hasEffectAt(alt(Turn), move.to());
     const int prob = capture ? capture_prob
       : (sacrifice ? sacrifice_prob : default_prob);
     if (prob <= limit)

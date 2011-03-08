@@ -363,7 +363,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error)
   }
   else
   {
-    if (isBasic(move.ptype()) && move.isPromote()) 
+    if (isBasic(move.ptype()) && move.isPromotion()) 
     {
       if (show_error) std::cerr << " inconsistent promote " << move << std::endl;
       return false;
@@ -383,7 +383,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error)
       }
     }
     // promoteしている時にpromote可能か
-    if (move.isPromote())
+    if (move.isPromotion())
     {
       if (! (canPromote(unpromote(move.ptype()))
 	     && (to.canPromote(move.player()) 
@@ -397,7 +397,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error)
     // promoteしていない時に強制promoteでないか?
     if ((! isPromoted(ptype)
 	 && ! Ptype_Table.canDropTo(turn,getPtype(old_ptypeo),to)) 
-	&& !move.isPromote()) 
+	&& !move.isPromotion()) 
     {
       if (show_error) 
 	std::cerr << " must promote to this position : " << move << std::endl;

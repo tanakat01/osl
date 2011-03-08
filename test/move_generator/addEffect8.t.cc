@@ -631,7 +631,7 @@ static bool isCheckMove(NumEffectState& state,Move move){
   NumEffectState next_state(state);
   next_state.makeMove(move);
   // なるべく王手は生成したくないが，生成してしまうこともある．
-  return next_state.hasEffectBy(pl,kingSquare);
+  return next_state.hasEffectAt(pl,kingSquare);
 }
 
 /**
@@ -644,7 +644,7 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
   Square kingSquare=state.kingSquare(alt(pl));
   Ptype ptype=move.ptype();
   // 
-  if(move.isPromote()) return true;
+  if(move.isPromotion()) return true;
   if(move.capturePtype()!=PTYPE_EMPTY) return true;
   // 王が動いた時は生成しないことがある．
   if(ptype==KING) return true;
@@ -662,7 +662,7 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
       (pl==WHITE && move.to().y()==8))) return true;
   state.makeMove(move);
   // なるべく王手は生成したくないが，生成してしまうこともある．
-  if(state.hasEffectBy(pl,kingSquare)) return true;
+  if(state.hasEffectAt(pl,kingSquare)) return true;
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
     Square pos=kingSquare+Board_Table.getOffsetForBlack(d);
@@ -702,12 +702,12 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
   Square kingSquare=state.kingSquare(alt(pl));
   NumEffectState savedState(state);
   Ptype ptype=move.ptype();
-  if(move.isPromote()) return false;
+  if(move.isPromotion()) return false;
   if(move.capturePtype()!=PTYPE_EMPTY) return false;
   if(isCheckMove(state,move)) return false;
   // 飛車角は相手の利きのあるところにはdropしない
   if(!move.from().isOnBoard() && (ptype==ROOK || ptype==BISHOP) &&
-     state.hasEffectBy(alt(pl),move.to())) return false;
+     state.hasEffectAt(alt(pl),move.to())) return false;
   state.makeMove(move);
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
@@ -730,12 +730,12 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
       }
       continue;
     }
-    if(state.hasEffectBy(pl,pos) &&
+    if(state.hasEffectAt(pl,pos) &&
        (effect_util::AdditionalEffect::count2(savedState,pos,pl)<
 	effect_util::AdditionalEffect::count2(state,pos,pl))){
       return true;
     }
-    if(state.hasEffectBy(pl,pos) &&
+    if(state.hasEffectAt(pl,pos) &&
        (effect_util::AdditionalEffect::count(savedState,pl,pos)<
 	effect_util::AdditionalEffect::count(state,pl,pos))){
       return true;
@@ -819,11 +819,11 @@ static bool isAddEffect8Drop(const NumEffectState& state_org,Move move){
   Square kingSquare=state.kingSquare(alt(pl));
   NumEffectState savedState(state);
   state.makeMove(move);
-  if(state.hasEffectBy(pl,kingSquare)) return false;
+  if(state.hasEffectAt(pl,kingSquare)) return false;
   // ただ捨ての飛車角
   if(!move.from().isOnBoard() && 
      (move.ptype()==ROOK || move.ptype()==BISHOP) &&
-     state.hasEffectBy(alt(pl),move.to())) return false;
+     state.hasEffectAt(alt(pl),move.to())) return false;
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
     Square pos=kingSquare+Board_Table.getOffsetForBlack(d);
@@ -857,7 +857,7 @@ static void testDropFile(const std::string& fileName){
 	  generate(state.turn(),state,store);
       }
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
-	  //	if(state.hasEffectBy(state.turn(),pos)) continue;
+	  //	if(state.hasEffectAt(state.turn(),pos)) continue;
       MoveVector effectMoves;
       {
 	Store storeEffect(effectMoves);
@@ -929,7 +929,7 @@ static void testMoveFile(const std::string& fileName){
 	  generate(state.turn(),state,store);
       }
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
-	  //	if(state.hasEffectBy(state.turn(),pos)) continue;
+	  //	if(state.hasEffectAt(state.turn(),pos)) continue;
       MoveVector effectMoves;
       {
 	Store storeEffect(effectMoves);

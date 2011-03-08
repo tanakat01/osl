@@ -140,7 +140,7 @@ fancyShow(Move move)
   if (move.isNormal()) {
     if (move.capturePtype() != PTYPE_EMPTY)
       ret += "x" + show(move.capturePtype());
-    if (move.isPromote())
+    if (move.isPromotion())
       ret += '+';
   }
   return ret;

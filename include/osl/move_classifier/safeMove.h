@@ -26,7 +26,7 @@ namespace osl
 	 * 取り除いた上でhasEffectByを呼ばなくても良い
 	 */
 	if (ptype==KING)
-	  return ! state.template hasEffectBy<PlayerTraits<P>::opponent>(to);
+	  return ! state.template hasEffectAt<PlayerTraits<P>::opponent>(to);
 	return ! KingOpenMove<P>::isMember(state,ptype,from,to);
       }
     };

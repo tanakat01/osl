@@ -145,7 +145,7 @@ namespace osl
     {
 #if 0
       const Square pos = state.template kingSquare<P>();
-      const bool check = state.hasEffectBy(PlayerTraits<P>::opponent, pos);
+      const bool check = state.hasEffectAt(PlayerTraits<P>::opponent, pos);
       
       if (check)
       {

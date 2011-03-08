@@ -106,19 +106,19 @@ PatternBlock::find(const NumEffectState& state, Move move, Ptype ap)
 {
   Piece attack;
   if (ap == LANCE) {
-    attack = state.effectPtype<LANCE>(alt(state.turn()), move.to());
+    attack = state.findAttackAt<LANCE>(alt(state.turn()), move.to());
     if (attack.ptype() == LANCE) 
       return PatternLong::nextPieceOrEnd
 	(state, move.to(), 
 	 Board_Table.getShortOffset(Offset32(move.to(), attack.square())));
   } else if (ap == BISHOP) {
-    attack = state.effectPtype<BISHOP>(alt(state.turn()), move.to());
+    attack = state.findAttackAt<BISHOP>(alt(state.turn()), move.to());
     if (attack.isPiece()) 
       return PatternLong::nextPieceOrEnd
 	(state, move.to(), 
 	 Board_Table.getShortOffset(Offset32(move.to(), attack.square())));
   } else if (ap == ROOK) {
-    attack = state.effectPtype<ROOK>(alt(state.turn()), move.to());
+    attack = state.findAttackAt<ROOK>(alt(state.turn()), move.to());
     if (attack.isPiece()) 
       return PatternLong::nextPieceOrEnd
 	(state, move.to(), 

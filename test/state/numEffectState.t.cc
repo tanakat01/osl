@@ -9,11 +9,12 @@
 #include "osl/effect_action/storePiece.h"
 #include "osl/oslConfig.h"
 
+#include <boost/progress.hpp>
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
 #include <iomanip>
 #include <fstream>
 #include <vector>
-#include <cppunit/TestCase.h>
-#include <cppunit/extensions/HelperMacros.h>
 
 typedef osl::NumEffectState state_t;
 
@@ -29,7 +30,6 @@ class EffectTest : public CppUnit::TestFixture
    * foreachEffect系 
    */
   CPPUNIT_TEST(testForeachEffect);
-  CPPUNIT_TEST(testForeachEffectPtype);
   CPPUNIT_TEST(testForeachEffectNotBy);
   CPPUNIT_TEST(testForeachEffectOfPiece);
   CPPUNIT_TEST(testForSortedEffect);
@@ -75,7 +75,6 @@ public:
   void testPieceHasEffectTo();
 
   void testForeachEffect();
-  void testForeachEffectPtype();
   void testForeachEffectNotBy();
   void testForeachEffectOfPiece();
   void testForSortedEffect();
@@ -195,7 +194,7 @@ void EffectTest::testHasEffectFromTo()
 			   "P+00KI00GI00KY00FU\n"
 			   "P-00KE00KE00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PBISHOP),
+    CPPUNIT_ASSERT(state.hasEffectIf(newPtypeO(BLACK,PBISHOP),
 					 Square(8,2),
 					 Square(3,7)));
   }
@@ -215,13 +214,13 @@ void EffectTest::testHasEffectFromTo()
 			   "P-00AL\n"
 			   "+\n").getInitialState());
     // (8,3)の竜
-    CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Square(8,3),Square(8,9)));
-    CPPUNIT_ASSERT(!state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Square(8,3),Square(3,3)));
+    CPPUNIT_ASSERT(state.hasEffectIf(newPtypeO(BLACK,PROOK),Square(8,3),Square(8,9)));
+    CPPUNIT_ASSERT(!state.hasEffectIf(newPtypeO(BLACK,PROOK),Square(8,3),Square(3,3)));
     // (4,2)の銀
-    CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(WHITE,SILVER),Square(4,2),Square(5,3)));
-    CPPUNIT_ASSERT(!state.hasEffectFromTo(newPtypeO(WHITE,SILVER),Square(4,2),Square(3,2)));
+    CPPUNIT_ASSERT(state.hasEffectIf(newPtypeO(WHITE,SILVER),Square(4,2),Square(5,3)));
+    CPPUNIT_ASSERT(!state.hasEffectIf(newPtypeO(WHITE,SILVER),Square(4,2),Square(3,2)));
     // (8,2)の竜, 空白でも可能
-    CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Square(8,2),Square(7,1)));
+    CPPUNIT_ASSERT(state.hasEffectIf(newPtypeO(BLACK,PROOK),Square(8,2),Square(7,1)));
   }
 }
 
@@ -334,20 +333,6 @@ void EffectTest::testForeachEffect()
   }
 }
 
-void EffectTest::testForeachEffectPtype()
-{
-  PieceVector myPieces;
-  StorePiece myPiecesStore(&myPieces);
-  {
-    Square to=Square(2,8);
-    eState.forEachEffectPtype<BLACK,GOLD,StorePiece>
-      (to, myPiecesStore);
-    CPPUNIT_ASSERT(!myPieces.isMember(eState.pieceAt(Square(1,9))));
-    CPPUNIT_ASSERT(myPieces.isMember(eState.pieceAt(Square(3,8))));
-    CPPUNIT_ASSERT(!myPieces.isMember(eState.pieceAt(Square(2,8))));
-  }
-}
-
 void EffectTest::testForeachEffectNotBy()
 {
   PieceVector myPieces;
@@ -403,13 +388,13 @@ void EffectTest::testForSortedEffect()
 void EffectTest::testHasEffectBy()
 {
   // 7-3 には後手の利きがある．
-  CPPUNIT_ASSERT((eState.hasEffectBy(WHITE,Square(7,3))));
+  CPPUNIT_ASSERT((eState.hasEffectAt(WHITE,Square(7,3))));
   // 7-1 には後手の利きがない
-  CPPUNIT_ASSERT(!(eState.hasEffectBy(WHITE,Square(7,1))));
+  CPPUNIT_ASSERT(!(eState.hasEffectAt(WHITE,Square(7,1))));
   // 9-5 には先手の利きがある．
-  CPPUNIT_ASSERT((eState.hasEffectBy(BLACK,Square(9,5))));
+  CPPUNIT_ASSERT((eState.hasEffectAt(BLACK,Square(9,5))));
   // 9-8 には後手の利きがない
-  CPPUNIT_ASSERT(!(eState.hasEffectBy(BLACK,Square(9,8))));
+  CPPUNIT_ASSERT(!(eState.hasEffectAt(BLACK,Square(9,8))));
 }
 
 void EffectTest::testHasEffectByWithRemove()
@@ -485,39 +470,39 @@ void EffectTest::testHasEffectNotBy()
 void EffectTest::testHasMultipleEffectBy()
 {
   // 9-3 には後手の利きが複数ある．
-  CPPUNIT_ASSERT((eState.hasMultipleEffectBy(WHITE,Square(9,3))));
+  CPPUNIT_ASSERT((eState.hasMultipleEffectAt(WHITE,Square(9,3))));
   // 5-7 には後手の利きが複数ない
-  CPPUNIT_ASSERT(!(eState.hasMultipleEffectBy(WHITE,Square(5,7))));
+  CPPUNIT_ASSERT(!(eState.hasMultipleEffectAt(WHITE,Square(5,7))));
   // 2-8 には先手の利きが複数ある．
-  CPPUNIT_ASSERT((eState.hasMultipleEffectBy(BLACK,Square(2,8))));
+  CPPUNIT_ASSERT((eState.hasMultipleEffectAt(BLACK,Square(2,8))));
   // 2-3 には先手の利きが複数ない
-  CPPUNIT_ASSERT(!(eState.hasMultipleEffectBy(BLACK,Square(2,3))));
+  CPPUNIT_ASSERT(!(eState.hasMultipleEffectAt(BLACK,Square(2,3))));
 }
 
 void EffectTest::testHasEffectPiece()
 {
   {
-    Piece p=eState.findCheapThreat(WHITE,Square(5,7));
+    Piece p=eState.findCheapAttack(WHITE,Square(5,7));
     CPPUNIT_ASSERT(p==eState.pieceAt(Square(7,9)));
   }
   {
     // 2,3への利きはどちらでも良し
-    Piece p=eState.findCheapThreat(WHITE,Square(2,3));
+    Piece p=eState.findCheapAttack(WHITE,Square(2,3));
     CPPUNIT_ASSERT(p==eState.pieceAt(Square(2,2)) ||
 		   p==eState.pieceAt(Square(3,2)));
   }
   {
     //利きがない場合は呼んで良い
-    Piece p=eState.findCheapThreat(WHITE,Square(5,9));
+    Piece p=eState.findCheapAttack(WHITE,Square(5,9));
     CPPUNIT_ASSERT(p==Piece::EMPTY());
   }
 }
 
 void EffectTest::testHasEffectDir()
 {
-  CPPUNIT_ASSERT((eState.hasEffectDir<LONG_DR,WHITE>(Square(9,7))));
-  CPPUNIT_ASSERT((eState.hasEffectDir<LONG_UL,BLACK>(Square(7,7))));
-  CPPUNIT_ASSERT((! eState.hasEffectDir<LONG_UL,BLACK>(Square(4,8))));
+  CPPUNIT_ASSERT((eState.hasEffectInDirection<LONG_DR,WHITE>(Square(9,7))));
+  CPPUNIT_ASSERT((eState.hasEffectInDirection<LONG_UL,BLACK>(Square(7,7))));
+  CPPUNIT_ASSERT((! eState.hasEffectInDirection<LONG_UL,BLACK>(Square(4,8))));
 }
 
 void EffectTest::testHasEffectByPtype()
@@ -642,7 +627,7 @@ bool kingCanBeCaptured(state_t& s)
 {
   const int kingIndex=Ptype_Table.getKingIndex(P);
   const Square kingSquare=s.pieceOf(kingIndex).square();
-  return s.hasEffectBy(PlayerTraits<P>::opponent, kingSquare);
+  return s.hasEffectAt(PlayerTraits<P>::opponent, kingSquare);
 }
 bool kingCanBeCaptured(Player P, state_t& s)
 {
@@ -769,18 +754,23 @@ void EffectTest::testEffectPtype()
 			 "P8 * +KA *  *  *  *  * +HI * \n"
 			 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			 "+\n").getInitialState());
-  CPPUNIT_ASSERT_EQUAL(Square(2,2), state.effectPtype<BISHOP>(WHITE, Square(6,6)).square());
+  CPPUNIT_ASSERT_EQUAL(Square(2,2), state.findAttackAt<BISHOP>(WHITE, Square(6,6)).square());
 }
 void EffectTest::testChangedEffect()
 {
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
-  int count=100;
+  int count=3000;
   if (OslConfig::inUnitTestShort())
     count=10;
   std::string fileName;
+  boost::scoped_ptr<boost::progress_display> progress;
+  if (OslConfig::inUnitTest() >= 2)
+    progress.reset(new boost::progress_display(count, std::cerr));
   while ((ifs >> fileName) && (++i<count)) {
+    if (progress)
+      ++(*progress);
     if (fileName == "") 
       break;
     Record rec=CsaFile(OslConfig::testCsaFile(fileName)).getRecord();
@@ -793,10 +783,22 @@ void EffectTest::testChangedEffect()
 	for(int x=1;x<=9;x++)
 	  for(int y=1;y<=9;y++){
 	    const Square pos(x,y);
+	    CPPUNIT_ASSERT_EQUAL(state.hasLongEffectAt<LANCE>(BLACK, pos),
+				 state.longEffectAt<LANCE>(pos, BLACK).any());
+	    CPPUNIT_ASSERT_EQUAL(state.hasLongEffectAt<LANCE>(WHITE, pos),
+				 state.longEffectAt<LANCE>(pos, WHITE).any());
+	    CPPUNIT_ASSERT_EQUAL(state.hasLongEffectAt<BISHOP>(BLACK, pos),
+				 state.longEffectAt<BISHOP>(pos, BLACK).any());
+	    CPPUNIT_ASSERT_EQUAL(state.hasLongEffectAt<BISHOP>(WHITE, pos),
+				 state.longEffectAt<BISHOP>(pos, WHITE).any());
+	    CPPUNIT_ASSERT_EQUAL(state.hasLongEffectAt<ROOK>(BLACK, pos),
+				 state.longEffectAt<ROOK>(pos, BLACK).any());
+	    CPPUNIT_ASSERT_EQUAL(state.hasLongEffectAt<ROOK>(WHITE, pos),
+				 state.longEffectAt<ROOK>(pos, WHITE).any());
 	    for (int z=0; z<2; ++z) {
 	      const Player pl = indexToPlayer(z);
 	      before[x-1][y-1][z]=
-		ne_state.effectAt(pos)&ne_state.piecesOnBoard(pl);
+		ne_state.effectSetAt(pos)&ne_state.piecesOnBoard(pl);
 	    }
 	  }
       }
@@ -810,7 +812,7 @@ void EffectTest::testChangedEffect()
 	    for (int z=0; z<2; ++z) {
 	      const Player pl = indexToPlayer(z);
 	      after[x-1][y-1][z]=
-		ne_state.effectAt(pos)&ne_state.piecesOnBoard(pl);
+		ne_state.effectSetAt(pos)&ne_state.piecesOnBoard(pl);
 	    }
 	  }
 	for(int x=1;x<=9;x++)
@@ -865,9 +867,9 @@ void EffectTest::testSelectLong()
 			 "P8 * +KA *  *  *  *  * +HI * \n"
 			 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			 "+\n").getInitialState());
-  CPPUNIT_ASSERT(state.selectLong<LANCE>(Square(9,2)).any());
-  CPPUNIT_ASSERT(state.selectLong<ROOK>(Square(9,2)).any());
-  CPPUNIT_ASSERT(state.selectLong(Square(9,2), WHITE).countBit()==2);
+  CPPUNIT_ASSERT(state.longEffectAt<LANCE>(Square(9,2)).any());
+  CPPUNIT_ASSERT(state.longEffectAt<ROOK>(Square(9,2)).any());
+  CPPUNIT_ASSERT(state.longEffectAt(Square(9,2), WHITE).countBit()==2);
 }
 
 static void testEffectedState(NumEffectState const& state,Move move)
@@ -879,32 +881,32 @@ static void testEffectedState(NumEffectState const& state,Move move)
     if(p.isOnBoard()){
       Square pos=p.square();
       if(b_mask.test(num)){
-	if(!state.hasEffectBy(BLACK,pos)){
+	if(!state.hasEffectAt(BLACK,pos)){
 	  std::cerr << std::endl << state << std::endl;
 	  std::cerr << "b_mask=" << b_mask << ",num=" << num << ",pos=" << pos << ",move=" << move << std::endl;
 	}
-	CPPUNIT_ASSERT(state.hasEffectBy(BLACK,pos));
+	CPPUNIT_ASSERT(state.hasEffectAt(BLACK,pos));
       }
       else{
-	if(state.hasEffectBy(BLACK,pos)){
+	if(state.hasEffectAt(BLACK,pos)){
 	  std::cerr << std::endl << state << std::endl;
 	  std::cerr << "b_mask=" << b_mask << ",num=" << num << ",pos=" << pos << ",move=" << move << std::endl;
 	}
-	CPPUNIT_ASSERT(!state.hasEffectBy(BLACK,pos));
+	CPPUNIT_ASSERT(!state.hasEffectAt(BLACK,pos));
       }
       if(w_mask.test(num)){
-	if(!state.hasEffectBy(WHITE,pos)){
+	if(!state.hasEffectAt(WHITE,pos)){
 	  std::cerr << std::endl << state << std::endl;
 	  std::cerr << "w_mask=" << w_mask << ",num=" << num << ",pos=" << pos << ",move=" << move << std::endl;
 	}
-	CPPUNIT_ASSERT(state.hasEffectBy(WHITE,pos));
+	CPPUNIT_ASSERT(state.hasEffectAt(WHITE,pos));
       }
       else{
-	if(state.hasEffectBy(WHITE,pos)){
+	if(state.hasEffectAt(WHITE,pos)){
 	  std::cerr << std::endl << state << std::endl;
 	  std::cerr << "w_mask=" << w_mask << ",num=" << num << ",pos=" << pos << ",move=" << move << std::endl;
 	}
-	CPPUNIT_ASSERT(!state.hasEffectBy(WHITE,pos));
+	CPPUNIT_ASSERT(!state.hasEffectAt(WHITE,pos));
       }
     }
   }
@@ -1035,26 +1037,26 @@ void EffectTest::testLongEffectOfDirection()
       "P-00KI00KY00FU00FU\n"
       "P-00AL\n"
       "+\n").getInitialState();
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(5,3), UL));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(5,3), U));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(5,3), UR));
-    CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(8,3)), state.longEffectOfDirection(Square(5,3), L));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(5,3), R));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(5,3), DL));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(5,3), D));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(5,3), R));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(5,3), UL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(5,3), U));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(5,3), UR));
+    CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(8,3)), state.findLongAttackAt(Square(5,3), L));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(5,3), R));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(5,3), DL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(5,3), D));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(5,3), R));
 
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(4,2), UL));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(4,2), U));
-    CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(5,3)), state.longEffectOfDirection(Square(4,2), UR));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(4,2), L));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(4,2), R));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(4,2), DL));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(4,2), D));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(4,2), R));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(4,2), UL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(4,2), U));
+    CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(5,3)), state.findLongAttackAt(Square(4,2), UR));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(4,2), L));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(4,2), R));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(4,2), DL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(4,2), D));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(4,2), R));
 
     // king?
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(8,3), D));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(8,3), D));
   }
   {
     NumEffectState state=CsaString(
@@ -1071,10 +1073,10 @@ void EffectTest::testLongEffectOfDirection()
       "P-00KI00KI00GI00FU00FU\n"
       "-\n").getInitialState();
     CPPUNIT_ASSERT(state.isConsistent());
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(7,2), UR));
-    CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(6,1)), state.longEffectOfDirection(Square(7,2), DL));
-    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Square(3,2), D));
-    CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(3,1)), state.longEffectOfDirection(Square(3,2), U));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(7,2), UR));
+    CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(6,1)), state.findLongAttackAt(Square(7,2), DL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findLongAttackAt(Square(3,2), D));
+    CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(3,1)), state.findLongAttackAt(Square(3,2), U));
   }
 }
 
@@ -1095,28 +1097,28 @@ void EffectTest::testFindCheapThreat()
 			   "P-00GI00FU\n"
 			   "+\n").getInitialState());
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(5,3)), 
-			 state.findCheapThreat(BLACK, Square(5,2)));
+			 state.findCheapAttack(BLACK, Square(5,2)));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(6,3)), 
-			 state.findCheapThreat(BLACK, Square(6,2)));
+			 state.findCheapAttack(BLACK, Square(6,2)));
     CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(),
-			 state.findCheapThreat(BLACK, Square(5,1)));
+			 state.findCheapAttack(BLACK, Square(5,1)));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(2,9)), 
-			 state.findCheapThreat(BLACK, Square(3,7)));
+			 state.findCheapAttack(BLACK, Square(3,7)));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(5,8)), 
-			 state.findCheapThreat(BLACK, Square(4,9)));
+			 state.findCheapAttack(BLACK, Square(4,9)));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(5,8)), 
-			 state.findCheapThreat(BLACK, Square(4,7)));
+			 state.findCheapAttack(BLACK, Square(4,7)));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(1,9)), 
-			 state.findCheapThreat(BLACK, Square(1,7)));
+			 state.findCheapAttack(BLACK, Square(1,7)));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(5,9)), 
-			 state.findCheapThreat(BLACK, Square(9,9)));
+			 state.findCheapAttack(BLACK, Square(9,9)));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(5,9)), 
-			 state.findCheapThreat(BLACK, Square(2,9)));
+			 state.findCheapAttack(BLACK, Square(2,9)));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(2,8)), 
-			 state.findCheapThreat(BLACK, Square(1,9)));
+			 state.findCheapAttack(BLACK, Square(1,9)));
 
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(5,4)), 
-			 state.findCheapThreat(WHITE, Square(5,5)));
+			 state.findCheapAttack(WHITE, Square(5,5)));
   }
 }
 

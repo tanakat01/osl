@@ -66,7 +66,7 @@ namespace osl
 	      continue;
 	    Square p = king + Offset(dx,dy);
 	    if (! state.pieceAt(p).isEdge()
-		&& state.hasEffectBy(attack, p))
+		&& state.hasEffectAt(attack, p))
 	      ++count;
 	  }
 	}
@@ -77,15 +77,15 @@ namespace osl
       static bool blocking(const NumEffectState& state, Square king, Square to)
       {
 	const Player attacker = alt(state.turn());
-	Piece attack = state.effectPtype<BISHOP>(attacker, to);
+	Piece attack = state.findAttackAt<BISHOP>(attacker, to);
 	if (attack.isPiece() 
 	    && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, BISHOP), attack.square(), king))
 	  return true;
-	attack = state.effectPtype<ROOK>(attacker, to);
+	attack = state.findAttackAt<ROOK>(attacker, to);
 	if (attack.isPiece() 
 	    && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, ROOK), attack.square(), king))
 	  return true;
-	attack = state.effectPtype<LANCE>(attacker, to);
+	attack = state.findAttackAt<LANCE>(attacker, to);
 	return attack.isPiece() && attack.ptype() == LANCE
 	  && Neighboring8Direct::hasEffect(state, newPtypeO(attacker, LANCE), attack.square(), king);
       }

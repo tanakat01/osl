@@ -93,7 +93,7 @@ namespace osl
       Block(int s, int o) : Feature(name(s, o)), self(s), opponent(o) {}
       static int count(const NumEffectState& state, Square position, Player player) 
       {
-	return (state.effectPtype<LANCE>(player, position).ptype() == LANCE)
+	return (state.findAttackAt<LANCE>(player, position).ptype() == LANCE)
 	  + state.hasEffectByPtype<BISHOP>(player, position)
 	  + state.hasEffectByPtype<ROOK>(player, position);
       }
@@ -169,7 +169,7 @@ namespace osl
 	  break;
 	case ESCAPE:
 	  if (last_move.isDrop() || last_move.capturePtype() != PTYPE_EMPTY
-	      || ! state.hasEffectBy(state.turn(), last_move.from()))
+	      || ! state.hasEffectAt(state.turn(), last_move.from()))
 	    return false;
 	  break;
 	case OTHER:
@@ -177,7 +177,8 @@ namespace osl
 	    return false;
 	  break;
 	}
-	return state.hasEffectFromTo(move.ptypeO(), move.to(), last_move.to());
+	return state.hasEffectIf
+(move.ptypeO(), move.to(), last_move.to());
       }
       static const std::string name(Ptype, Ptype, bool, OpponentType);
     };
@@ -235,7 +236,7 @@ namespace osl
       {
 	const Square front = Board_Table.nextSquare(move.player(), move.to(), U);
 	return basicMatch(state, move, front)
-	  && ((!has_effect) ^ state.hasEffectBy(alt(move.player()), front));
+	  && ((!has_effect) ^ state.hasEffectAt(alt(move.player()), front));
       }
     };
 

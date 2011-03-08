@@ -41,7 +41,7 @@ double osl::threatmate::RichPredictor::predict(const NumEffectState& state,
       if (pos.isOnBoard()){
 	Piece pieceOnBoard = state.pieceOnBoard(pos);
 	if ((pieceOnBoard == Piece::EMPTY()) || (pieceOnBoard.owner() != alt(turn)))
-	  escapeKing += (!state.hasEffectBy(turn, pos));
+	  escapeKing += (!state.hasEffectAt(turn, pos));
       }
     }
 

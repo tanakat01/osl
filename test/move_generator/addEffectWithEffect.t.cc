@@ -1654,13 +1654,13 @@ static bool isAddEffectWithEffectMove(const NumEffectState& state_org,Square pos
   bool shadowFlag=hasShadowEffect(state_org,move.ptypeO(),move.from(),pos);
   NumEffectState state = state_org;
   state.makeMove(move);
-  bool flag=state.hasEffectBy(move.player(),pos);
+  bool flag=state.hasEffectAt(move.player(),pos);
   // 打ち歩詰めはfalseを返せ
   // 本当は相手が取りかえせない場所
   if(flag && state.pieceAt(pos).ptype()==KING &&
      state.pieceAt(pos).owner() != move.player() &&
      move.isDrop() && move.ptype()==PAWN &&
-     !state.hasMultipleEffectBy(alt(move.player()),move.to()) &&
+     !state.hasMultipleEffectAt(alt(move.player()),move.to()) &&
      King8Info(state.Iking8Info(alt(move.player()))).liberty()==0)
     return false;
   if(!flag && state.pieceAt(pos).ptype()!=KING){ // additional or shadow
@@ -1712,7 +1712,7 @@ static void testMoveFile(const std::string& fileName){
 	for(int x=9;x>0;x--){
 	  Square pos=Square(x,y);
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
-	  //	if(state.hasEffectBy(state.turn(),pos)) continue;
+	  //	if(state.hasEffectAt(state.turn(),pos)) continue;
 	  MoveVector effectMoves;
 	  if(pos==state.kingSquare(alt(state.turn()))){
 	    {
@@ -1752,7 +1752,7 @@ static void testMoveFile(const std::string& fileName){
 			    );
 	    if(!search::ShouldPromoteCut::canIgnoreAndNotDrop(effectMoves[j])) count1++;
 	  }
-	  if(state.hasEffectBy(state.turn(),pos)) continue;
+	  if(state.hasEffectAt(state.turn(),pos)) continue;
 	  // 
 	  size_t count=0;
 	  MoveVector tmpMoves;

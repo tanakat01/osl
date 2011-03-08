@@ -8,7 +8,7 @@ bool osl::effect_util::
 AdditionalEffect::hasEffect(const NumEffectState& state, Square target, 
 			       Player attack)
 {
-  PieceMask direct = state.effectAt(target) & state.piecesOnBoard(attack);
+  PieceMask direct = state.effectSetAt(target) & state.piecesOnBoard(attack);
   PieceMask mask;
   mask.setAll();
   mask.clearBit<KNIGHT>();

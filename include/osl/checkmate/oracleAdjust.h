@@ -31,7 +31,7 @@ namespace osl
 	    switch (unpromote(check_move.ptype())) {
 	    case ROOK:
 	    {
-	      mask_t m = state.effectBit<ROOK>(check_move.player(), check_move.to());
+	      mask_t m = state.allEffectAt<ROOK>(check_move.player(), check_move.to());
 	      while (m.any()) {
 		const int num = m.takeOneBit()+PtypeFuns<ROOK>::indexNum*32;
 		p = state.pieceOf(num);
@@ -43,7 +43,7 @@ namespace osl
 	    }
 	    case BISHOP: 
 	    {
-	      mask_t m = state.effectBit<BISHOP>(check_move.player(), check_move.to());
+	      mask_t m = state.allEffectAt<BISHOP>(check_move.player(), check_move.to());
 	      while (m.any()) {
 		const int num = m.takeOneBit()+PtypeFuns<BISHOP>::indexNum*32;
 		p = state.pieceOf(num);
@@ -53,7 +53,7 @@ namespace osl
 	      }
 	      break;
 	    }
-	    case LANCE:  p = state.effectPtype<LANCE>(check_move.player(), check_move.to()); 
+	    case LANCE:  p = state.findAttackAt<LANCE>(check_move.player(), check_move.to()); 
 	      break;
 	    default:
 	      assert(0);

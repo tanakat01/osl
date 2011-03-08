@@ -23,12 +23,12 @@ namespace osl
       Piece p;
       for(pos+=o;(p=state.pieceAt(pos)).isEmpty();pos+=o){
 	if(All) countAll++;
-	if(Safe && !state.hasEffectBy<PlayerTraits<P>::opponent>(pos)) 
+	if(Safe && !state.hasEffectAt<PlayerTraits<P>::opponent>(pos)) 
 	  countSafe++;
       }
       if(p.canMoveOn<P>()){
 	if(All) countAll++;
-	if(Safe && !state.hasEffectBy<PlayerTraits<P>::opponent>(pos)) 
+	if(Safe && !state.hasEffectAt<PlayerTraits<P>::opponent>(pos)) 
 	  countSafe++;
       }
     }

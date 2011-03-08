@@ -152,7 +152,7 @@ ChaseGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& e
   Move last_move = env.history.lastMove();
   if (! last_move.isNormal())
     return -1;
-  if (! state.hasEffectFromTo(move.ptypeO(), move.to(), last_move.to()))
+  if (! state.hasEffectIf(move.ptypeO(), move.to(), last_move.to()))
     return -1;
   int base = 0;
   const int unit = (PTYPE_MAX+1 - PTYPE_PIECE_MIN)*(PTYPE_MAX+1-PTYPE_PIECE_MIN+PTYPE_MAX+1-PTYPE_BASIC_MIN);
@@ -160,7 +160,7 @@ ChaseGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& e
     if (last_move.isDrop()) {
       base = unit;
     } else {
-      if (state.hasEffectBy(state.turn(), last_move.from()))
+      if (state.hasEffectAt(state.turn(), last_move.from()))
 	base = unit*2;
       else
 	base = unit*3;

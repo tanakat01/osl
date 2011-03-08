@@ -32,7 +32,7 @@ const osl::Move osl::Move::rotate180() const
   if (! isNormal())
     return *this;
   return Move(from().rotate180Safe(), to().rotate180(), ptype(),
-	      capturePtype(), isPromote(), alt(player()));
+	      capturePtype(), isPromotion(), alt(player()));
 }
 
 std::ostream& osl::operator<<(std::ostream& os,const Move move)

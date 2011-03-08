@@ -66,7 +66,7 @@ attackH(Player attacker, const State& state, King8Info info, Move move,
     (attacker, state, info, move, proof_number, disproof_number);
 
   // 功罪はあるが，速くなる問題の方が多そう
-  if (state.hasMultipleEffectBy(defender, move.to()))
+  if (state.hasMultipleEffectAt(defender, move.to()))
     ++proof_number;
 
   const Square from=move.from();

@@ -258,7 +258,7 @@ void Neighboring8DirectTest::testEqual()
       if (stable != current)
       {
 	// 以前の実装は to だけに利きをつける手を除いていた．例穴熊の銀の守り
-	if (! state.hasEffectFromTo(ptypeo, from, to))
+	if (! state.hasEffectIf(ptypeo, from, to))
 	{
 	  std::cerr << state << moves[i] << "\n";
 	  CPPUNIT_ASSERT_EQUAL(stable, current);

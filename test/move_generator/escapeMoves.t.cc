@@ -276,7 +276,7 @@ static void testEscape(NumEffectState& state){
   // 
   CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,9),Square(9,9),KING,PTYPE_EMPTY,false,BLACK)));
   //
-  CPPUNIT_ASSERT(eState.hasEffectBy(WHITE,Square(8,8)));
+  CPPUNIT_ASSERT(eState.hasEffectAt(WHITE,Square(8,8)));
   CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,9),Square(8,8),KING,PTYPE_EMPTY,false,BLACK)));
   CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,9),Square(7,8),KING,PTYPE_EMPTY,false,BLACK)));
 }
@@ -387,12 +387,12 @@ static void testMoveFile(const std::string& filename){
       const Player pl=state.turn();
       if (p.isOnBoard() && p.owner()==pl){
 	Square pos=p.square();
-	if (state.hasEffectBy(alt(pl),pos)){
+	if (state.hasEffectAt(alt(pl),pos)){
 	  if(p.ptype()!=KING &&
-	     state.hasEffectBy(alt(pl),state.kingSquare(pl)))
+	     state.hasEffectAt(alt(pl),state.kingSquare(pl)))
 	    continue;
 	  //
-	  Piece attacker=state.findCheapThreat(alt(pl),pos);
+	  Piece attacker=state.findCheapAttack(alt(pl),pos);
 	  if (p.ptype() == KING)
 	    pl == BLACK 
 	      ? state.findCheckPiece<BLACK>(attacker)
@@ -422,7 +422,7 @@ static void testMoveFile(const std::string& filename){
 	    NumEffectState next_state = state;
 	    next_state.makeMove(move);
 	    assert(next_state.isConsistent(true));
-	    if (!next_state.hasEffectBy(next_state.turn(),
+	    if (!next_state.hasEffectAt(next_state.turn(),
 					next_state.pieceOf(num).square()))
 	    {
 	      CPPUNIT_ASSERT(escapeMoves.isMember(move)

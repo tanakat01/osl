@@ -570,7 +570,7 @@ void test_position(const FeatureSet& f, Move next_move, Move last_move, const Ra
   }
   if (! nocapture_added
       && moves[0].move().capturePtype() == PTYPE_EMPTY
-      && ! moves[0].move().isPromote()) {
+      && ! moves[0].move().isPromotion()) {
     nocapture_added = true;
     max_nocapture.add(highest);
   }
@@ -628,7 +628,7 @@ void test_position(const FeatureSet& f, Move next_move, Move last_move, const Ra
     if (moves[i].move().to() == last_move.to())
       continue;
     if (! (moves[i].move().capturePtype() != PTYPE_EMPTY
-	   || moves[i].move().isPromote())
+	   || moves[i].move().isPromotion())
 	|| PieceEval::computeDiffAfterMoveForRP(state, moves[i].move()) <= 0)
       continue;
     if (i<order) {
@@ -655,7 +655,7 @@ void test_position(const FeatureSet& f, Move next_move, Move last_move, const Ra
       max_notakeback.add(moves[i].rating());
     }
     if (! nocapture_added && moves[i].move().capturePtype() == PTYPE_EMPTY
-	&& ! moves[i].move().isPromote()) {
+	&& ! moves[i].move().isPromotion()) {
       nocapture_added = true;
       max_nocapture.add(moves[i].rating());
     }

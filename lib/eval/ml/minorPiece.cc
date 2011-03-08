@@ -343,12 +343,12 @@ SilverFeatures::canRetreat(const osl::state::NumEffectState &state,
     Square dl = silver.square()+DirectionPlayerTraits<DL,P>::offset();
     Piece pdl = state.pieceAt(dl);
     if (!pdl.canMoveOn<P>() ||
-	state.hasEffectBy(alt(P), dl))
+	state.hasEffectAt(alt(P), dl))
     {
     Square dr = silver.square()+DirectionPlayerTraits<DR,P>::offset();
       Piece pdr = state.pieceAt(dr);
       if (!pdr.canMoveOn<P>() ||
-	  state.hasEffectBy(alt(P), dr))
+	  state.hasEffectAt(alt(P), dr))
       {
 	return false;
       }
@@ -431,7 +431,7 @@ GoldFeatures::canRetreat(const osl::state::NumEffectState &state,
   {
     Square d = gold.square()+DirectionPlayerTraits<D,P>::offset();
     if ((state.pieceAt(d).isOnBoardByOwner(P) ||
-	 state.hasEffectBy(alt(P), d)))
+	 state.hasEffectAt(alt(P), d)))
     {
       return false;
     }
@@ -1464,7 +1464,7 @@ NonPawnAttackedPtype::eval(const NumEffectState &state,
     const Piece piece = state.pieceOf(black_attacked.takeOneBit());
     const bool with_support = state.effectedMask(BLACK).test(piece.number());
     PieceMask attacking =
-      state.effectAt(piece.square()) & state.piecesOnBoard(WHITE);
+      state.effectSetAt(piece.square()) & state.piecesOnBoard(WHITE);
     attacked_mask[piece.number()] = attacking;
     
     while (attacking.any())
@@ -1487,7 +1487,7 @@ NonPawnAttackedPtype::eval(const NumEffectState &state,
     const Piece piece = state.pieceOf(white_attacked.takeOneBit());
     const bool with_support = state.effectedMask(WHITE).test(piece.number());
     PieceMask attacking =
-      state.effectAt(piece.square()) & state.piecesOnBoard(BLACK);
+      state.effectSetAt(piece.square()) & state.piecesOnBoard(BLACK);
     attacked_mask[piece.number()] = attacking;
     while (attacking.any())
     {
@@ -1582,7 +1582,7 @@ NonPawnAttackedPtype::evalWithUpdateBang(
   {
     const bool has_support = new_mask[P].test(p.number());
     PieceMask attacking =
-      state.effectAt(moved.to()) & state.piecesOnBoard(alt(P));
+      state.effectSetAt(moved.to()) & state.piecesOnBoard(alt(P));
     attacked_mask[p.number()] = attacking;
     while (attacking.any())
     {
@@ -1942,7 +1942,7 @@ void osl::eval::ml::PtypeCount::evalWithUpdateBang(
 	valueBoardAll(capturedPtype,board_count+1,kings_x[altP],kings_y[altP],kings_x[P],kings_y[P])+
 	valueAll(base_captured,c_count,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP]);
     }
-    if (last_move.isPromote())
+    if (last_move.isPromotion())
     {
       const Ptype old_ptype = last_move.oldPtype();
       const Ptype new_ptype = last_move.ptype();
@@ -2315,7 +2315,7 @@ SilverFork::matchRook(const NumEffectState& state, Piece rook,
     }};
   for (size_t i=0; i<offset.size(); ++i) {
     const Square next = sq+offset[i], next2 = next+offset[i];
-    if (! state.pieceAt(next).isEmpty() || state.hasEffectBy(owner, next))
+    if (! state.pieceAt(next).isEmpty() || state.hasEffectAt(owner, next))
       continue;
     const Piece p = state.pieceAt(next2);
     if (! p.isOnBoardByOwner(owner)) 
@@ -2324,7 +2324,7 @@ SilverFork::matchRook(const NumEffectState& state, Piece rook,
     if (p.ptype() == ROOK)
       return std::make_pair(playerToMul(owner), 0);
     if (p.ptype() == GOLD)
-      return std::make_pair(playerToMul(owner), state.hasEffectBy(owner, next2) ? 1 : 2);
+      return std::make_pair(playerToMul(owner), state.hasEffectAt(owner, next2) ? 1 : 2);
   }
   return std::make_pair(0,0);
 }
@@ -2342,14 +2342,14 @@ SilverFork::matchGold(const NumEffectState& state, Piece gold,
   const CArray<Offset,2> offset = {{
       Board_Table.getOffset(BLACK, L), Board_Table.getOffset(BLACK, R)
     }};
-  const bool guarded = state.hasEffectBy(owner, sq);
+  const bool guarded = state.hasEffectAt(owner, sq);
   for (size_t i=0; i<offset.size(); ++i) {
     const Square next = sq+offset[i], next2 = next+offset[i];
     const Piece np = state.pieceAt(next);
     if (np.isEdge())
       continue;
     const Square next_down = next + Board_Table.getOffset(owner, D);
-    if (! state.pieceAt(next_down).isEmpty() || state.hasEffectBy(owner, next_down))
+    if (! state.pieceAt(next_down).isEmpty() || state.hasEffectAt(owner, next_down))
       continue;
     const Piece p = state.pieceAt(next2);
     if (! p.isOnBoardByOwner(owner))
@@ -2357,8 +2357,8 @@ SilverFork::matchGold(const NumEffectState& state, Piece gold,
     if (p.ptype() == ROOK || p.ptype() == GOLD) {
       silver_drop = next_down;
       const bool recaputure = guarded
-	|| (p.ptype() == GOLD && state.hasEffectBy(owner, next2))
-	|| (np.canMoveOn(owner) && ! state.hasEffectBy(alt(owner), next));
+	|| (p.ptype() == GOLD && state.hasEffectAt(owner, next2))
+	|| (np.canMoveOn(owner) && ! state.hasEffectAt(alt(owner), next));
       return std::make_pair(playerToMul(owner), 3 + recaputure);
     }
   }
@@ -2468,8 +2468,8 @@ findDropInLine(const NumEffectState& state, Player defense,
   {
     if (! drop_position.isPieceStand())
       continue;
-    if (! state.hasEffectBy(defense, sq)
-	|| (state.hasEffectBy(alt(defense), sq)
+    if (! state.hasEffectAt(defense, sq)
+	|| (state.hasEffectAt(alt(defense), sq)
 	    && ! state.hasEffectNotBy(defense, king, sq)))
       drop_position = sq;
   }
@@ -2483,8 +2483,8 @@ testCenter(const NumEffectState& state, Player defense,
 {
   const Piece p = state.pieceAt(center);
   if (! p.isEmpty() 
-      || (state.hasEffectBy(defense, center)
-	  && (! state.hasEffectBy(alt(defense), center)
+      || (state.hasEffectAt(defense, center)
+	  && (! state.hasEffectAt(alt(defense), center)
 	      || state.hasEffectNotBy(defense, king, center))))
     return false;
   return state.isEmptyBetween(center, a, !maybe_empty)
@@ -2717,7 +2717,7 @@ KnightFork::isForkSquare(const NumEffectState& state, Player defense,
   if (abs(x0 -x1) != 2)
     return false;
   const Square drop = Square((x0+x1)/2, y);
-  return state.pieceAt(drop).isEmpty() && ! state.hasEffectBy(defense, drop);
+  return state.pieceAt(drop).isEmpty() && ! state.hasEffectAt(defense, drop);
 }
 
 osl::MultiIntPair osl::eval::ml::

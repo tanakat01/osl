@@ -66,7 +66,7 @@ NumEffectState::NumEffectState(const SimpleState& st)
 	promoted.set(num);
       for(int i=0;i<2;i++){
 	Player pl=indexToPlayer(i);
-	if(hasEffectBy(pl,p.square()))
+	if(hasEffectAt(pl,p.square()))
 	{
 	  effects.effected_mask[i].set(num);
 	  effects.effected_changed_mask[i].set(num);
@@ -339,11 +339,11 @@ prologueSimple(Player2Type<P>, Square from, Square to, int promoteMask,
   promoted_backup = promoted;
   if (promoteMask)
     promoted.set(num);
-  if(hasEffectBy(BLACK,to))
+  if(hasEffectAt(BLACK,to))
     effects.effected_mask[BLACK].set(num);
   else
     effects.effected_mask[BLACK].reset(num);
-  if(hasEffectBy(WHITE,to))
+  if(hasEffectAt(WHITE,to))
     effects.effected_mask[WHITE].set(num);
   else
     effects.effected_mask[WHITE].reset(num);
@@ -441,11 +441,11 @@ prologueDrop(Player2Type<P>, Square to, Ptype ptype,
     Direction lastD=UL;
     recalcPinOpen(to,lastD,alt(P));
   }
-  if(hasEffectBy(BLACK,to))
+  if(hasEffectAt(BLACK,to))
     effects.effected_mask[BLACK].set(num);
   else
     effects.effected_mask[BLACK].reset(num);
-  if (hasEffectBy(WHITE,to))
+  if (hasEffectAt(WHITE,to))
     effects.effected_mask[WHITE].set(num);
   else
     effects.effected_mask[WHITE].reset(num);
@@ -531,7 +531,7 @@ prologueCapture(Player2Type<P>, Square from, Square to, Piece target,
   stand_count[P][unpromote(getPtype(capturePtypeO))-PTYPE_BASIC_MIN]++;
   effects.clearChangedEffects();
   effects.clearEffectedChanged();
-  effects.setChangedPieces(effectAt(to));
+  effects.setChangedPieces(effectSetAt(to));
   effects.template doEffect<NumBitmapEffect::Sub,true>(*this,capturePtypeO,to,num1);
   effects.template doEffect<NumBitmapEffect::Sub,true>(*this,oldPtypeO,from,num0);
   setBoard(from,Piece::EMPTY());
@@ -563,11 +563,11 @@ prologueCapture(Player2Type<P>, Square from, Square to, Piece target,
   effects.effected_mask[WHITE].reset(num1);
   if (promoteMask)
     promoted.set(num0);
-  if(hasEffectBy(BLACK,to))
+  if(hasEffectAt(BLACK,to))
     effects.effected_mask[BLACK].set(num0);
   else
     effects.effected_mask[BLACK].reset(num0);
-  if(hasEffectBy(WHITE,to))
+  if(hasEffectAt(WHITE,to))
     effects.effected_mask[WHITE].set(num0);
   else
     effects.effected_mask[WHITE].reset(num0);
@@ -644,9 +644,9 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
 	for(int x=9;x>0;x--)
 	{
 	  Square pos(x,y);
-	  if (!(effects1.effectAt(pos)==effects.effectAt(pos)))
+	  if (!(effects1.effectSetAt(pos)==effects.effectSetAt(pos)))
 	  {
-	    std::cerr << pos << ",real=" << effects.effectAt(pos) << ",ideal=" << effects1.effectAt(pos) << std::endl;
+	    std::cerr << pos << ",real=" << effects.effectSetAt(pos) << ",ideal=" << effects1.effectSetAt(pos) << std::endl;
 	  }
 	}
       for(int num=0;num<=39;num++){
@@ -712,14 +712,14 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
     for (int y=1; y<=9; ++y) {
       const Square sq(x, y);
       for (int i=0; i<Piece::SIZE; ++i) {
-	if (effectAt(sq).test(i))
+	if (effectSetAt(sq).test(i))
 	  each_effect[i].set(sq);
-	if (prev.effectAt(sq).test(i))
+	if (prev.effectSetAt(sq).test(i))
 	  prev_effect[i].set(sq);
       }
       if (! changed_all.test(sq))
       {
-	if (effectAt(sq) != prev.effectAt(sq)) {
+	if (effectSetAt(sq) != prev.effectSetAt(sq)) {
 #ifndef MINIMAL
 	  if (show_error)
 	    std::cerr << "changedEffects unset\n" << *this << moved << sq << "\n";	  
@@ -732,8 +732,8 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
 	const Player pl = indexToPlayer(i);
 	if (! changed_squares[pl].test(sq))
 	{
-	  if ((effectAt(sq) & piecesOnBoard(pl))
-	      != (prev.effectAt(sq) & prev.piecesOnBoard(pl))) {
+	  if ((effectSetAt(sq) & piecesOnBoard(pl))
+	      != (prev.effectSetAt(sq) & prev.piecesOnBoard(pl))) {
 #ifndef MINIMAL
 	    if (show_error)
 	      std::cerr << "changedEffects unset for " << pl << "\n" << *this << moved << sq << "\n";
@@ -828,7 +828,7 @@ void osl::state::NumEffectState::showEffect(std::ostream& os) const
     os << 'P' << y;  
     for(int x=9;x>0;x--){
       Square pos(x,y);
-      os << record::csa::show(pieceAt(pos)) << effectAt(pos);
+      os << record::csa::show(pieceAt(pos)) << effectSetAt(pos);
     }
     os << std::endl;
   }
@@ -870,25 +870,25 @@ makePinOpen(osl::Player defense)
 }
 
 const osl::mask_t osl::state::NumEffectState::
-effectBit(Player attack, Ptype ptype, Square target) const
+allEffectAt(Player attack, Ptype ptype, Square target) const
 {
   switch (ptype) {
   case PAWN: case PPAWN:
-    return effectBit<PAWN>(attack, target);
+    return allEffectAt<PAWN>(attack, target);
   case LANCE: case PLANCE:
-    return effectBit<LANCE>(attack, target);
+    return allEffectAt<LANCE>(attack, target);
   case KNIGHT: case PKNIGHT:
-    return effectBit<KNIGHT>(attack, target);
+    return allEffectAt<KNIGHT>(attack, target);
   case SILVER: case PSILVER:
-    return effectBit<SILVER>(attack, target);
+    return allEffectAt<SILVER>(attack, target);
   case GOLD:
-    return effectBit<GOLD>(attack, target);
+    return allEffectAt<GOLD>(attack, target);
   case BISHOP: case PBISHOP:
-    return effectBit<BISHOP>(attack, target);
+    return allEffectAt<BISHOP>(attack, target);
   case ROOK: case PROOK:
-    return effectBit<ROOK>(attack, target);
+    return allEffectAt<ROOK>(attack, target);
   case KING:
-    return effectBit<KING>(attack, target);
+    return allEffectAt<KING>(attack, target);
   default:
     assert(0);
   }
