@@ -53,7 +53,7 @@ public:
 	CPPUNIT_ASSERT(moves[i].ptype() == ROOK);
 	CPPUNIT_ASSERT(moves[i].from().isPieceStand());
 	CPPUNIT_ASSERT(moves[i].to().y() <= 3);
-	CPPUNIT_ASSERT(!state.hasEffectBy(alt(state.turn()),
+	CPPUNIT_ASSERT(!state.hasEffectAt(alt(state.turn()),
 					 moves[i].to()));
       }
     }
@@ -87,7 +87,7 @@ public:
 	CPPUNIT_ASSERT(moves[i].ptype() == ROOK);
 	CPPUNIT_ASSERT(moves[i].from().isPieceStand());
 	CPPUNIT_ASSERT(moves[i].to().y() >= 7);
-	CPPUNIT_ASSERT(!state.hasEffectBy(alt(state.turn()),
+	CPPUNIT_ASSERT(!state.hasEffectAt(alt(state.turn()),
 					 moves[i].to()));
       }
     }
@@ -121,7 +121,7 @@ public:
 	CPPUNIT_ASSERT(moves[i].ptype() == BISHOP);
 	CPPUNIT_ASSERT(moves[i].from().isPieceStand());
 	CPPUNIT_ASSERT(moves[i].to().y() <= 3);
-	CPPUNIT_ASSERT(!state.hasEffectBy(alt(state.turn()),
+	CPPUNIT_ASSERT(!state.hasEffectAt(alt(state.turn()),
 					 moves[i].to()));
       }
     }
@@ -155,7 +155,7 @@ public:
 	CPPUNIT_ASSERT(moves[i].ptype() == BISHOP);
 	CPPUNIT_ASSERT(moves[i].from().isPieceStand());
 	CPPUNIT_ASSERT(moves[i].to().y() >= 7);
-	CPPUNIT_ASSERT(!state.hasEffectBy(alt(state.turn()),
+	CPPUNIT_ASSERT(!state.hasEffectAt(alt(state.turn()),
 					 moves[i].to()));
       }
     }

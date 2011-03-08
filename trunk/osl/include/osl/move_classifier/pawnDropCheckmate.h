@@ -48,7 +48,7 @@ namespace osl
         if (king_position != (to + DirectionPlayerTraits<U,P>::offset()))
 	  return false;
 	// 玉で取れない
-	if (! state.hasEffectBy(P, to))
+	if (! state.hasEffectAt(P, to))
 	  return false;
 	if (King8Info(state.Iking8Info(Opponent)).liberty() != 0)
 	  return false;
@@ -79,7 +79,7 @@ canEscape(const State& state, Square kingSquare,
   if (target.isEdge())
     return false;
   Piece attacker;
-  if (! state.template hasEffectBy<P>(target, attacker))
+  if (! state.template hasEffectAt<P>(target, attacker))
     return true;		// 利きがない
   if (attacker == Piece::EMPTY())
     return false;		// 攻撃側に複数の利き

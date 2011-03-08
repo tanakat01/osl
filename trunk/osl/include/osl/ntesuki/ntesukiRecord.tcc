@@ -350,7 +350,7 @@ generateMoves(NtesukiMoveList& move_list,
     const Ptype ptype = move.ptype();
 
     /* 駒のただ捨て(無駄合を含む)を記録 */
-    if (state->hasEffectBy(O, to))
+    if (state->hasEffectAt(O, to))
     {
       if (from.isPieceStand())
       {
@@ -358,15 +358,15 @@ generateMoves(NtesukiMoveList& move_list,
 	{
 	  move_it->setInterpose();
 	}
-	else if((! state->hasEffectBy(P, to))	// 自分の利きがない
-		&& (! state->hasMultipleEffectBy(O, to)))// 焦点でもない
+	else if((! state->hasEffectAt(P, to))	// 自分の利きがない
+		&& (! state->hasMultipleEffectAt(O, to)))// 焦点でもない
 	{
 	  move_it->setInterpose();
 	}
       }
       else if ((ptype != KING) &&
 	       (move.capturePtype() == PTYPE_EMPTY) &&
-	       (! state->hasMultipleEffectBy(P, to)))
+	       (! state->hasMultipleEffectAt(P, to)))
       {
 	move_it->setInterpose();
       }
@@ -376,7 +376,7 @@ generateMoves(NtesukiMoveList& move_list,
     if (delay_lame_long &&
 	from.isPieceStand() &&
 	(isMajor(ptype) || ptype == LANCE) &&
-	(! state->hasMultipleEffectBy(P, to)))
+	(! state->hasMultipleEffectAt(P, to)))
     {
       const Square opKingSquare = state->template kingSquare<O>();
       const Square myKingSquare = state->template kingSquare<P>();

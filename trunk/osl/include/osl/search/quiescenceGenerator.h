@@ -173,7 +173,7 @@ promoteN(const NumEffectState& state, MoveVector& moves, const HistoryTable& tab
   move_generator::Promote<P>::template generatePtype<PTYPE>(state, all);
   FixedCapacityVector<std::pair<int,Move>, 16*2> selected;
   BOOST_FOREACH(Move m, all) {
-    if (state.hasEffectBy(alt(P), m.to()))
+    if (state.hasEffectAt(alt(P), m.to()))
       continue;
     selected.push_back(std::make_pair(table.value(m), m));
   }

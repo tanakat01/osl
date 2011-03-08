@@ -75,10 +75,10 @@ void nextMoves(State& state,int level,Move lastMove)
       const Square opKingSquare
 	=state.template kingSquare<PlayerTraits<P>::opponent>();
 #if 1
-      if (state.hasEffectBy(P,opKingSquare)) // 逃げる手になっていない
+      if (state.hasEffectAt(P,opKingSquare)) // 逃げる手になっていない
 	return; // 詰
 #else
-      assert(!state.hasEffectBy(P,opKingSquare));
+      assert(!state.hasEffectAt(P,opKingSquare));
 #endif
       if(withEffect)
 	AddEffectWithEffect<typename State::effect_state_t,action_t>::
@@ -91,7 +91,7 @@ void nextMoves(State& state,int level,Move lastMove)
     }
     else
     {
-      assert(!state.hasEffectBy(P,state.template kingSquare<PlayerTraits<P>::opponent>()));
+      assert(!state.hasEffectAt(P,state.template kingSquare<PlayerTraits<P>::opponent>()));
 
       Escape<P,typename State::effect_state_t,Store>::
 	generateKingEscape((effect_t)state, lastMove,store);

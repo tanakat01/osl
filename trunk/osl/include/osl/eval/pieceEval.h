@@ -82,7 +82,7 @@ namespace osl
 	int ret = 0;
 	if (move.capturePtype() != PTYPE_EMPTY)
 	  ret += Ptype_Eval_Table.captureValue(move.capturePtypeO());
-	if (move.isPromote())
+	if (move.isPromotion())
 	  ret+=Ptype_Eval_Table.promoteValue(move.ptypeO());
 	return ret;
       }

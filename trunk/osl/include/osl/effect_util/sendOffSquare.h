@@ -22,7 +22,7 @@ namespace osl
 	const Piece p = state.pieceAt(target);
 	if (! p.isOnBoardByOwner<PlayerTraits<Attack>::opponent>())
 	  return false;
-	return state.hasEffectBy<Attack>(target) 
+	return state.hasEffectAt<Attack>(target) 
 	  && (state.countEffect(alt(Attack), target) == 1);
       }
       template <Player Attack>

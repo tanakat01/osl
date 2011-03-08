@@ -225,7 +225,7 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
   const Square from = m.from(), to = m.to();
   const Ptype ptype = m.oldPtype();
   const Player player = m.player();
-  mask_t pieces = state.effectBit(player, ptype, to);
+  mask_t pieces = state.allEffectAt(player, ptype, to);
   const mask_t promoted = state.promotedPieces().getMask(Ptype_Table.getIndex(ptype));
   if (isPromoted(ptype))
     pieces &= promoted;
@@ -311,9 +311,9 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
     }
   }
   if (canPromote(m.oldPtype()))
-    if (m.isPromote()
+    if (m.isPromotion()
 	|| to.canPromote(player) || from.canPromote(player)) {
-      ret += showPromote(m.isPromote());
+      ret += showPromote(m.isPromotion());
   }
   return ret;
 }

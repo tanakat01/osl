@@ -64,8 +64,8 @@ bool osl::rating::Threatmate::isCandidate(const NumEffectState& state, Move move
   const Square king = state.kingSquare(defender);
   if (Neighboring8Direct::hasEffectOrAdditional(state, move.ptypeO(), move.to(), king)
       || Neighboring8::isNeighboring8(move.to(), king)
-      || state.selectLong(move.to(), alt(state.turn())).any() // todo: refinement
-      || (! move.isDrop() && state.selectLong(move.from(), state.turn()).any()) // todo: refinement
+      || state.longEffectAt(move.to(), alt(state.turn())).any() // todo: refinement
+      || (! move.isDrop() && state.longEffectAt(move.from(), state.turn()).any()) // todo: refinement
     )
     return true;
   if (move.capturePtype() != PTYPE_EMPTY
@@ -85,7 +85,7 @@ bool osl::rating::Threatmate::isCandidate(const NumEffectState& state, Move move
       && (knight2Step(state, move, king)
 	  || (! move.isDrop()
 	      && ((state.hasPieceOnStand<KNIGHT>(state.turn())
-		   && state.hasEffectFromTo(newPtypeO(state.turn(),KNIGHT), move.from(), king))
+		   && state.hasEffectIf(newPtypeO(state.turn(),KNIGHT), move.from(), king))
 		  || state.hasEffectByPtypeStrict<KNIGHT>(state.turn(), move.from())))))
     return true;
   return false;

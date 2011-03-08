@@ -38,7 +38,7 @@ void check_all(const char*filename, const char *output)
       {
 	const osl::Square opKingSquare 
 	  = state.kingSquare(alt(state.turn()));
-	if (state.hasEffectBy(state.turn(), opKingSquare))
+	if (state.hasEffectAt(state.turn(), opKingSquare))
 	{
 	  if (j)
 	    --j;

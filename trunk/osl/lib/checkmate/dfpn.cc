@@ -252,7 +252,7 @@ namespace osl
     int attackProofCost(Player attacker, const NumEffectState& state, Move move)
     {
       int proof = 0;
-      if (move.capturePtype() == PTYPE_EMPTY)
+      if (! move.isCapture())
       {
 	const Square from=move.from(), to=move.to();
 	const int a = (state.countEffect(attacker,to) 
@@ -1300,7 +1300,7 @@ Dfpn::hasEscapeMove(const NumEffectState& state,
 		    size_t limit, Move last_move)
 {
   assert(table);
-  if (! state.hasEffectBy(alt(state.turn()), state.kingSquare(state.turn())))
+  if (! state.hasEffectAt(alt(state.turn()), state.kingSquare(state.turn())))
     return ProofDisproof::NoCheckmate();
   if (! table)
     return ProofDisproof();
@@ -1365,7 +1365,7 @@ namespace osl
 	const int to_y = playerToMul(Turn)*m.to().y();
 	const int to_x = (5 - abs(5-m.to().x()))*2 + (m.to().x() > 5);
 	const int from_to = (to_y*16+to_x)*256+m.from().index();
-	return boost::make_tuple(a > d, from_to, m.isPromote());
+	return boost::make_tuple(a > d, from_to, m.isPromotion());
       }
       bool operator()(Move l, Move r) const
       {
@@ -1707,9 +1707,9 @@ Dfpn::attack()
 #endif
 	    if (node.moves[i].isDrop()
 		|| (isMajor(node.moves[i].ptype())
-		    && node.moves[i].capturePtype() == PTYPE_EMPTY
-		    && ! node.moves[i].isPromote() && isPromoted(node.moves[i].ptype())
-		    && ! tree->state.hasEffectBy(alt(P), node.moves[i].to()))) {
+		    && ! node.moves[i].isCapture()
+		    && ! node.moves[i].isPromotion() && isPromoted(node.moves[i].ptype())
+		    && ! tree->state.hasEffectAt(alt(P), node.moves[i].to()))) {
 	      const EffectContent e
 		= Ptype_Table.getEffect(node.moves[i].ptypeO(),
 					Offset32(tree->king(alt(P)).square(), node.moves[i].to()));
@@ -1839,9 +1839,9 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
   const Player AltP=PlayerTraits<P>::opponent;
 #ifdef GRAND_PARENT_DELAY
   const bool delay_node = last_to != Square() 
-      && state.hasEffectBy(alt(P), last_to)
+      && state.hasEffectAt(alt(P), last_to)
       && (state.hasEffectNotBy(alt(P), state.kingPiece(alt(P)), last_to)
-	  || ! state.hasEffectBy(P, last_to));
+	  || ! state.hasEffectAt(P, last_to));
   if (delay_node)
   {
     DfpnMoveVector all;
@@ -1899,7 +1899,7 @@ Dfpn::grandParentSimulationSuitable() const
     const Move alm = node.moved; // attacker's last move
     const Move dlm = parent.moved; // defense's last move
     const Move alm2 = gparent.moved; // attacker's second-last move
-    if (dlm.isNormal() && alm.to() == dlm.to() && dlm.capturePtype() == PTYPE_EMPTY
+    if (dlm.isNormal() && alm.to() == dlm.to() && ! dlm.isCapture()
 	&& alm2.isNormal() && alm2.to() == alm.from()) {
       return true;
     }
@@ -2170,7 +2170,7 @@ Dfpn::defense()
 	    }
 	    else
 #endif
-	    if (node.moves[i].isDrop() && !tree->state.hasEffectBy(alt(P), node.moves[i].to())) {
+	    if (node.moves[i].isDrop() && !tree->state.hasEffectAt(alt(P), node.moves[i].to())) {
 	      max_drop_proof = std::max(max_drop_proof, proof);
 	      proof = SacrificeBlockCount;
 	    }
@@ -2192,7 +2192,7 @@ Dfpn::defense()
       if (false_branch_candidate && ! node.children[i].proof_disproof.isFinal()
 	  && (node.children[i].node_count == 0
 	      || ! node.children[i].best_move.isNormal()
-	      || ! (node.moves[i].ptype() == KING && node.moves[i].capturePtype() == PTYPE_EMPTY)))
+	      || ! (node.moves[i].ptype() == KING && ! node.moves[i].isCapture())))
 	false_branch_candidate = false;
       max_proof = std::max(max_proof, proof);
 #endif
@@ -2652,8 +2652,8 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
       continue;
     }
     const Square next_to = node.moves[next_i].to();
-    if (sum_proof && tree->state.hasEffectBy(P, next_to)
-	&& (! tree->state.hasEffectBy(alt(P), next_to)
+    if (sum_proof && tree->state.hasEffectAt(P, next_to)
+	&& (! tree->state.hasEffectAt(alt(P), next_to)
 	    || (tree->state.countEffect(alt(P), next_to) == 1
 		&& ! node.moves[next_i].isDrop())))
       continue;

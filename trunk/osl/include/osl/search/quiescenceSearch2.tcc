@@ -323,8 +323,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     if (move_type == CHECK)
     {
       if (depth() <= 0
-	  && move.capturePtype() == PTYPE_EMPTY
-	  && ! isMajor(move.ptype()))
+	  && ! move.isCapture() && ! isMajor(move.ptype()))
 	continue;
     }
 
@@ -428,7 +427,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	if (EvalTraits<P>::notLessThan(result, beta))
 	{
 	  state.setKillerMove(move);
-	  if (move.capturePtype() == PTYPE_EMPTY) 
+	  if (! move.isCapture()) 
 	  {
 	    const int d = depth();
 	    state.historyTable().add(move, d*d);
@@ -682,13 +681,13 @@ currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece)
       return static_value;
     // 王手の両取り
     int threat = eval_t::captureValue(targets[1].ptypeO());
-    if (state.state().hasEffectBy(alt(P), targets[1].square()))
+    if (state.state().hasEffectAt(alt(P), targets[1].square()))
       threat += eval_t::captureValue(last_move_piece.ptypeO());
     assert(eval::betterThan(P, threat, 0));
     return static_value + threat;
   }
   int first_threat = eval_t::captureValue(targets[0].ptypeO());
-  if (state.state().hasEffectBy(alt(P), targets[0].square()))
+  if (state.state().hasEffectAt(alt(P), targets[0].square()))
     first_threat += eval_t::captureValue(last_move_piece.ptypeO());
   assert(eval::betterThan(P, first_threat, 0));
   first_threat /= SecondThreat;
@@ -696,7 +695,7 @@ currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece)
     return static_value + (first_threat & (~0x1));
 
   int second_threat = eval_t::captureValue(targets[1].ptypeO());
-  if (state.state().hasEffectBy(alt(P), targets[1].square()))
+  if (state.state().hasEffectAt(alt(P), targets[1].square()))
     second_threat += eval_t::captureValue(last_move_piece.ptypeO());
   assert(eval::betterThan(P, second_threat, 0));
   return static_value + ((first_threat + second_threat) & (~0x1));
@@ -819,7 +818,7 @@ searchMain(QuiescenceRecord *record,
   MoveVector moves;
   if (is_king_in_check)
   {
-    if (last_move.isNormal() && last_move.capturePtype() != PTYPE_EMPTY
+    if (last_move.isNormal() && last_move.isCapture()
 	&& unpromote(last_move.capturePtype()) == ROOK
 	&& unpromote(last_move.ptype()) != ROOK)
       ++additional_depth;
@@ -1137,7 +1136,7 @@ searchMain(QuiescenceRecord *record,
 	  && unpromote(last2_move.ptype()) == BISHOP) // 合わせた角を取った
       {
 	const Square drop_again = last2_move.from();
-	if (! state.state().template hasEffectBy<PlayerTraits<P>::opponent>(drop_again)
+	if (! state.state().template hasEffectAt<PlayerTraits<P>::opponent>(drop_again)
 	    // これ以降は多分常にtrue
 	    && state.state().pieceOnBoard(drop_again) == Piece::EMPTY()
 	    && state.state().template hasPieceOnStand<BISHOP>(P))
@@ -1211,9 +1210,9 @@ searchMain(QuiescenceRecord *record,
   }
   if ((depthFromRoot() < QSearch2PrivateTraits::AttackMajorPieceDepthFromRoot)
       || (isMajor(last_move.ptype())
-	  && last_move.capturePtype() != PTYPE_EMPTY
+	  && last_move.isCapture()
 	  && last_to.template canPromote<P>())
-      || (state.state().hasEffectBy(P, last_to)
+      || (state.state().hasEffectAt(P, last_to)
 	  && (state.state().
 	      template hasEffectByPtype<ROOK>(alt(P), last_to)))
       || ((depthFromRoot() < QSearch2PrivateTraits::AttackMajorPieceDepthFromRoot+2)
@@ -1236,7 +1235,7 @@ searchMain(QuiescenceRecord *record,
       ? &(state.lastRecord(1)->qrecord) : 0;
     if ((depthFromRoot() < QSearch2PrivateTraits::AttackKing8DepthFromRoot)
 	|| (last_move.isNormal() && last_move.ptype() == KING
-	    && last_move.capturePtype() != PTYPE_EMPTY)
+	    && last_move.isCapture())
 	|| (((parent && parent->threatmate.isThreatmate(alt(P)))
 	     || (king_info.liberty() == 0))
 	    && depthFromRoot() < 2+QSearch2PrivateTraits::AttackKing8DepthFromRoot)
@@ -1413,7 +1412,7 @@ namespace osl
   {
     if (Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), op_king))
       return true;
-    return move.capturePtype() != PTYPE_EMPTY
+    return move.isCapture()
       && Neighboring8Direct::hasEffect(state, move.capturePtypeO(), move.to(), my_king);
   }
 }
@@ -1583,7 +1582,7 @@ examineTakeBack2(const MoveVector& moves,
     if (state.lastMove().isNormal())
     {
       // 直前の利きは逃げているはずなので，パスは pessimistic に
-      // TODO: escapeFromOtherThanPawnに合わせて hasEffectFromTo に変更
+      // TODO: escapeFromOtherThanPawnに合わせて hasEffectIf に変更
       const Offset32 offset32(to, state.lastMove().to());
       const EffectContent effect
 	= Ptype_Table.getEffect(state.lastMove().ptypeO(),offset32);

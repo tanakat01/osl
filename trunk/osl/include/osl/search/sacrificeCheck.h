@@ -26,14 +26,14 @@ namespace osl
 	  if ((! last_record) || (! last_record->inCheck()))
 	    break;
 	  const Move last_move = history.lastMove(i);
-	  if (last_move.capturePtype() == PTYPE_EMPTY)
+	  if (! last_move.isCapture())
 	    break;
 	  if (static_cast<int>(record_stack.size()) <= i)
 	    break;
 	  // ただで取られた王手
 	  const Move last_last_move = history.lastMove(i+1);
 	  if ((last_last_move.to() != last_move.to())
-	      || (last_last_move.capturePtype() != PTYPE_EMPTY)
+	      || (last_last_move.isCapture())
 	      || (unpromote(last_last_move.ptype()) == PAWN))
 	    break;
 	  i+=2;

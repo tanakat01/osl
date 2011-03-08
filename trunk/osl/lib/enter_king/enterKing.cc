@@ -20,7 +20,7 @@ osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
     = state.kingSquare(Turn);
 
   //王手がかかっていないか
-  if ( state.hasEffectBy(alt(Turn), myKingSquare) )
+  if ( state.hasEffectAt(alt(Turn), myKingSquare) )
     return false;
 
   //自玉が敵陣にいるか

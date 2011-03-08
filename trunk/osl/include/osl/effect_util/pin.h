@@ -99,7 +99,7 @@ namespace osl
 	  pos += diff;
 	if (! pin.isOnBoardByOwner<P>() )
 	  return;
-	NumBitmapEffect effect=state.effectAt(pos);
+	NumBitmapEffect effect=state.effectSetAt(pos);
 	mask_t mask=(effect.getMask(1)&mask_t::makeDirect(PtypeFuns<LANCE>::indexMask<<8));
 	if(mask.any()){
 	  pins.set(pin.number());

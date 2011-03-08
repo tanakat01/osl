@@ -209,7 +209,7 @@ NonPawnPieceStandCombination::evalWithUpdate(
   const CArray<bool, 2> &could_check,
   const CArray<bool, 2> &can_check)
 {
-  if (!moved.isDrop() && moved.capturePtype() == PTYPE_EMPTY &&
+  if (!moved.isDrop() && ! moved.isCapture() &&
       could_check[0] == can_check[0] && could_check[1] == can_check[1])
   {
     return last_value;
@@ -264,7 +264,7 @@ NonPawnPieceStandTurn::evalWithUpdateBang(
   Move moved, MultiIntPair &result)
 {
   assert(P==moved.player());
-  if (!moved.isDrop() && moved.capturePtype() == PTYPE_EMPTY)
+  if (!moved.isDrop() && ! moved.isCapture())
     return;
 
   if (moved.isDrop())
@@ -285,7 +285,7 @@ NonPawnPieceStandTurn::evalWithUpdateBang(
       result[WHITE] += table[index_white];
     }
   }
-  if (moved.capturePtype() != PTYPE_EMPTY &&
+  if (moved.isCapture() &&
       unpromote(moved.capturePtype()) != PAWN)
   {
     Ptype ptype = unpromote(moved.capturePtype());
@@ -400,7 +400,7 @@ PieceStandY::evalWithUpdate(
     else
       result += y_attack_table[attack_index] +y_defense_table[defense_index];
   }
-  if (moved.capturePtype() != PTYPE_EMPTY)
+  if (moved.isCapture())
   {
     Ptype ptype = unpromote(moved.capturePtype());
     const int count = state.countPiecesOnStand(P, ptype)-1;

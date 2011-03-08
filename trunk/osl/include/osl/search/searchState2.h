@@ -477,7 +477,7 @@ namespace osl
 	  if (lastRecord(i)->qrecord.threatmate.status(turn).status()
 	      != ThreatmateState::CHECK_AFTER_THREATMATE)
 	    break;
-	  if (lastMove(i-1).capturePtype() != PTYPE_EMPTY)
+	  if (lastMove(i-1).isCapture())
 	    ++result;
 	}
 	return result;

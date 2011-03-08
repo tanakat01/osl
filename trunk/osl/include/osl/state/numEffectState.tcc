@@ -13,7 +13,7 @@ hasEffectByWithRemove(Square target,Square removed) const
 {
   const Piece piece = pieceAt(removed);
   if (! piece.isPiece()) 
-    return hasEffectBy<P>(target);
+    return hasEffectAt<P>(target);
   if (piece.owner() == P) 
   {
     if (hasEffectNotBy(P, piece, target))
@@ -21,10 +21,10 @@ hasEffectByWithRemove(Square target,Square removed) const
   }
   else 
   {
-    if (hasEffectBy(P, target))
+    if (hasEffectAt(P, target))
       return true;
   }
-  if (! selectLong(removed, P).any())
+  if (! longEffectAt(removed, P).any())
     return false;
   const Direction d = Board_Table.getLongDirection<BLACK>(Offset32(target,removed));
   if (!isLong(d))

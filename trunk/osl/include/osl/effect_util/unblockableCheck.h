@@ -22,7 +22,7 @@ namespace osl
       {
 	const Square king_position = state.kingSquare(target);
 	Piece attacker_piece;
-	if (state.hasEffectBy(alt(target), king_position, attacker_piece))
+	if (state.hasEffectAt(alt(target), king_position, attacker_piece))
 	{
 	  if (attacker_piece == Piece::EMPTY())
 	    return true;	// multiple pieces

@@ -139,7 +139,7 @@ Effect5x3WithBonus::makeEffectMask(const NumEffectState &state)
     for (int dy = 0; dy < 3; ++dy)
     {
       const Square target(min_x+dx, min_y+dy);
-      mask = mask | state.effectAt(target);
+      mask = mask | state.effectSetAt(target);
     }
   }
   return mask;
@@ -178,7 +178,7 @@ namespace osl
 	++count;
       else if (pd.isEmpty()) 
       {
-	if (state.hasEffectLong<LANCE>(P, target))
+	if (state.hasLongEffectAt<LANCE>(P, target))
 	  ++count;
       }
       else if (pd.isEdge())

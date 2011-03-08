@@ -621,9 +621,9 @@ static bool noEscape(const NumEffectState &state)
 {
   Player pl=state.turn();
   // 自殺手
-  if(state.hasEffectBy(pl,state.kingSquare(alt(pl)))) return false;
+  if(state.hasEffectAt(pl,state.kingSquare(alt(pl)))) return false;
   // not 王手
-  if(!state.hasEffectBy(alt(pl),state.kingSquare(pl))) return false;
+  if(!state.hasEffectAt(alt(pl),state.kingSquare(pl))) return false;
   MoveVector moves;
   {
     Store action(moves);
@@ -634,7 +634,7 @@ static bool noEscape(const NumEffectState &state)
     next_state.makeMove(moves[i]);
     Player pl=next_state.turn();
     // 王手をのがれた
-    if(!next_state.hasEffectBy(pl,next_state.kingSquare(alt(pl)))) return false;
+    if(!next_state.hasEffectAt(pl,next_state.kingSquare(alt(pl)))) return false;
   }
   return true;
 }
@@ -1163,8 +1163,8 @@ static void level1(const NumEffectState &state_org)
     state.makeMove(moves[i]);
     Player pl=state.turn();
     state1Count++;
-    if(!state.hasEffectBy(pl,state.kingSquare(alt(pl))) &&
-       !state.hasEffectBy(alt(pl),state.kingSquare(pl))
+    if(!state.hasEffectAt(pl,state.kingSquare(alt(pl))) &&
+       !state.hasEffectAt(alt(pl),state.kingSquare(pl))
        ){
       stateCount++;
       Move bestMove1;
@@ -1246,7 +1246,7 @@ static void testFile(std::string filename)
     NumEffectState new_state = state;
     new_state.makeMove(moves[i]);
     Player pl=new_state.turn();
-    if(!new_state.hasEffectBy(pl,new_state.kingSquare(alt(pl)))){
+    if(!new_state.hasEffectAt(pl,new_state.kingSquare(alt(pl)))){
       level1(new_state);
     }
   }

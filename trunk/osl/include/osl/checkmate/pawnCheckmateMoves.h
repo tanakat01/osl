@@ -44,7 +44,7 @@ namespace osl
        */
       static bool hasParingNoPromote(Move m)
       {
-	return hasParingNoPromote(m.isPromote(), m.ptype());
+	return hasParingNoPromote(m.isPromotion(), m.ptype());
       }
     };
   } // namespace checkmate

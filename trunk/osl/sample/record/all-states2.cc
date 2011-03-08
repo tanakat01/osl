@@ -38,7 +38,7 @@ void find_all(const int num_ply, const int threshold,
       {
 	const osl::Square opKingSquare 
 	  = state.kingSquare(alt(state.turn()));
-	if (state.hasEffectBy(state.turn(), opKingSquare))
+	if (state.hasEffectAt(state.turn(), opKingSquare))
 	{
 	  break;
 	}

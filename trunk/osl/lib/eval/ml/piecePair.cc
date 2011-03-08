@@ -481,7 +481,7 @@ PiecePair::evalWithUpdate(const NumEffectState& state, Move moved, int last_valu
   }
   
   // adjust to
-  if (moved.capturePtype() == PTYPE_EMPTY) 
+  if (! moved.isCapture()) 
   {  
     for (size_t i=0; i<offsets.size(); ++i) {
       const Square target = to + offsets[i];
@@ -607,7 +607,7 @@ PiecePair::evalWithUpdateCompiled(const NumEffectState& state, Move moved, int l
   else{
     ret-=sum12(state,from,moved.oldPtypeO());
     // adjust to
-    if (moved.capturePtype() == PTYPE_EMPTY) {
+    if (! moved.isCapture()) {
       ret+=sum12(state,to,moved.ptypeO());
       const Offset diff = to-from;
       int capture_i = offset_index[diff.index()];

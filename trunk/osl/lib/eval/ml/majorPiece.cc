@@ -163,7 +163,7 @@ MajorGoldSilverAttacked<Opening>::evalOne(const NumEffectState &state)
   {
     const Piece piece = state.pieceOf(i);
     if (piece.isOnBoard() &&
-	state.hasEffectBy(alt(piece.owner()), piece.square()))
+	state.hasEffectAt(alt(piece.owner()), piece.square()))
     {
       const int weight = table[index(state, piece)];
       if (piece.owner() == BLACK)
@@ -409,7 +409,7 @@ RookPromoteDefense::eval(const NumEffectState &state)
 	  Square pos=state.mobilityOf(U,i);
 	  const Piece attacked = state.pieceAt(pos);
 	  if (attacked.canMoveOn<BLACK>()){
-	    const NumBitmapEffect effect = state.effectAt(pos);
+	    const NumBitmapEffect effect = state.effectSetAt(pos);
 	    if (effect.countEffect(WHITE) == 1){
 	      PieceMask mask = effect & state.piecesOnBoard(WHITE);
 	      const Piece effect_piece = state.pieceOf(mask.takeOneBit());
@@ -434,7 +434,7 @@ RookPromoteDefense::eval(const NumEffectState &state)
 	  Square pos=state.mobilityOf(D,i);
 	  const Piece attacked = state.pieceAt(pos);
 	  if (attacked.canMoveOn<WHITE>()){
-	    const NumBitmapEffect effect = state.effectAt(pos);
+	    const NumBitmapEffect effect = state.effectSetAt(pos);
 	    if (effect.countEffect(BLACK) == 1){
 	      PieceMask mask = effect & state.piecesOnBoard(BLACK);
 	      const Piece effect_piece = state.pieceOf(mask.takeOneBit());
@@ -716,7 +716,7 @@ BishopHead::eval(const NumEffectState &state)
       if (p.owner() == BLACK){
 	if(pos.y()>=2){
 	  const Square up = pos+DirectionPlayerTraits<U,BLACK>::offset();
-	  if (!state.hasEffectBy(BLACK, up)){
+	  if (!state.hasEffectAt(BLACK, up)){
 	    const Square king = state.kingSquare(BLACK);
 	    const PtypeO ptypeo = state.pieceAt(up).ptypeO();
 	    const int index_k = indexK(BLACK, ptypeo,
@@ -729,7 +729,7 @@ BishopHead::eval(const NumEffectState &state)
       }
       else if(pos.y()<=8) {
 	const Square up = pos+DirectionPlayerTraits<U,WHITE>::offset();
-	if (!state.hasEffectBy(WHITE, up)){
+	if (!state.hasEffectAt(WHITE, up)){
 	  const Square king = state.kingSquare(WHITE);
 	  const PtypeO ptypeo = state.pieceAt(up).ptypeO();
 	  const int index_k = indexK(WHITE, ptypeo,
@@ -976,10 +976,10 @@ BishopBishopPiece::eval(const NumEffectState &state)
   {
     const Piece p = state.pieceAt(p1);
     const bool black_with_support =
-      state.hasEffectBy<BLACK>(bishop1.owner() == BLACK ?
+      state.hasEffectAt<BLACK>(bishop1.owner() == BLACK ?
 			       bishop1.square() : bishop2.square());
     const bool white_with_support =
-      state.hasEffectBy<WHITE>(bishop1.owner() == WHITE ?
+      state.hasEffectAt<WHITE>(bishop1.owner() == WHITE ?
 			       bishop1.square() : bishop2.square());
     if (p.owner() == BLACK)
     {
@@ -1150,10 +1150,10 @@ RookRookPiece::eval(const NumEffectState &state)
   {
     const Piece p = state.pieceAt(p1);
     const bool black_with_support =
-      state.hasEffectBy<BLACK>(rook1.owner() == BLACK ?
+      state.hasEffectAt<BLACK>(rook1.owner() == BLACK ?
 			       rook1.square() : rook2.square());
     const bool white_with_support =
-      state.hasEffectBy<WHITE>(rook1.owner() == WHITE ?
+      state.hasEffectAt<WHITE>(rook1.owner() == WHITE ?
 			       rook1.square() : rook2.square());
     if (p.owner() == BLACK)
     {

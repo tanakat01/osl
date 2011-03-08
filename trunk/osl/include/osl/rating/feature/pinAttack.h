@@ -24,7 +24,7 @@ namespace osl
       {
 	if (target != p.ptype())
 	  return false;
-	return state.hasEffectFromTo(move.ptypeO(), move.to(), p.square())
+	return state.hasEffectIf(move.ptypeO(), move.to(), p.square())
 	  && (move.isDrop() 
 	      || ! state.hasEffectByPiece(state.pieceOnBoard(move.from()), p.square()));
       }
@@ -44,7 +44,7 @@ namespace osl
       }
       static int index(const NumEffectState& state, Move move, const RatingEnv&, bool attack, Piece p) 
       {
-	if (! (state.hasEffectFromTo(move.ptypeO(), move.to(), p.square())
+	if (! (state.hasEffectIf(move.ptypeO(), move.to(), p.square())
 	       && (move.isDrop()
 		   || ! state.hasEffectByPiece(state.pieceOnBoard(move.from()), p.square()))))
 	  return -1;

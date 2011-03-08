@@ -72,7 +72,7 @@ static bool isCheckDoUndo(const State& state_org,Move move)
 {
   State state = state_org;
   state.makeMove(move);
-  return state.hasEffectBy(move.player(),state.kingSquare(alt(move.player())));
+  return state.hasEffectAt(move.player(),state.kingSquare(alt(move.player())));
 }
 
 template<typename State> 

@@ -95,12 +95,12 @@ EscapeFromCheck::matchMain(const NumEffectState& src, const vector<Move>& moves,
     return false;
   if (moves[last_move].ptype() == KING) 
   {
-    if (src.hasEffectBy(src.turn(), moves[last_move].from()))
+    if (src.hasEffectAt(src.turn(), moves[last_move].from()))
       return true;
     if (moves[last_move].capturePtype() != PTYPE_EMPTY)
     {
       const PtypeO captured = moves[last_move].capturePtypeO();
-      if (src.hasEffectFromTo(captured, moves[last_move].to(),
+      if (src.hasEffectIf(captured, moves[last_move].to(),
 			      moves[last_move].from()))
 	return true;
     }
@@ -112,7 +112,7 @@ EscapeFromCheck::matchMain(const NumEffectState& src, const vector<Move>& moves,
   if (moves[last_move].capturePtype() != PTYPE_EMPTY)
   {
     const PtypeO captured = moves[last_move].capturePtypeO();
-    if (src.hasEffectFromTo(captured, moves[last_move].to(),
+    if (src.hasEffectIf(captured, moves[last_move].to(),
 			    src.kingSquare(alt(src.turn()))))
       return true;
   }
@@ -145,7 +145,7 @@ CheckmateForCapture::match(AnalysesResult& shared,
   if (last_move < 0 || shared.escape_from_check == True)
     return;
   const Square last_to = history[last_move].to();
-  if (! src.hasEffectBy(src.turn(), last_to))
+  if (! src.hasEffectAt(src.turn(), last_to))
     return;
   MoveVector all, moves;
   LegalMoves::generate(src, all);
@@ -187,7 +187,7 @@ CheckmateForEscape::match(AnalysesResult& shared,
   if (last_move < 0)
     return;
   const Square last_to = history[last_move].to();
-  if (! src.inCheck() || src.hasEffectBy(src.turn(), last_to))
+  if (! src.inCheck() || src.hasEffectAt(src.turn(), last_to))
     return;
   // 取れない王手
   MoveVector moves;
@@ -198,7 +198,7 @@ CheckmateForEscape::match(AnalysesResult& shared,
   {
     // treat chuai as safe
     const Square to = move.to();
-    if (src.hasEffectBy(alt(src.turn()), to)
+    if (src.hasEffectAt(alt(src.turn()), to)
 	&& (src.countEffect(src.turn(), to)
 	    - (move.isDrop() ? 0 : 1) == 0))
     {
@@ -231,9 +231,9 @@ ThreatmateIfMorePieces::suitable(const NumEffectState& state, Piece p)
   // 外す対象
   // - 取る側が長い利きで、守備側から利きあり ... 利きが外れると色々おこりやすい
   // - 取られる駒が玉の周囲に利いていて、守備側から利きあり .. 取り返しの影響が大きい
-  if (state.hasEffectBy(p.owner(), p.square()))
+  if (state.hasEffectAt(p.owner(), p.square()))
   {
-    if (state.selectLong(p.square(), alt(p.owner())).any())
+    if (state.longEffectAt(p.square(), alt(p.owner())).any())
       return false;
     if (Neighboring8Direct::hasEffect
 	(state, p.ptypeO(), p.square(), state.kingSquare(p.owner())))
@@ -354,7 +354,7 @@ Vision3::match(AnalysesResult& shared,
       return;
     const Piece p = s.pieceAt(pv.move.to());
     if (p.isPiece()
-	&& ! s.hasEffectBy(alt(s.turn()), pv.move.to())
+	&& ! s.hasEffectAt(alt(s.turn()), pv.move.to())
 	&& src.effectedChanged(alt(s.turn())).test(p.number()))
       return;
   }

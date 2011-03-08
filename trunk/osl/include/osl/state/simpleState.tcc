@@ -49,7 +49,7 @@ osl::SimpleState::testValidityOtherThanEffect(Move move) const
     return false;
   }
   // promoteしている時にpromote可能か
-  if (move.isPromote())
+  if (move.isPromotion())
   {
     // fromにあるのがその駒か
     if (from_piece.ptype() != unpromote(move.ptype()))

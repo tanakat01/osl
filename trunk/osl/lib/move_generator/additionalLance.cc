@@ -14,7 +14,7 @@ generate(const NumEffectState& state, Square pawn, MoveVector& out)
   Piece target = state.pieceAt(back_position);
   while (target.isEmpty())
   {
-    if (state.hasEffectBy<PlayerTraits<P>::opponent>(back_position))
+    if (state.hasEffectAt<PlayerTraits<P>::opponent>(back_position))
       break;
     out.push_back(Move(back_position, LANCE, P));
 	  

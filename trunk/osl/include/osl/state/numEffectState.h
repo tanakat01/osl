@@ -45,51 +45,101 @@ namespace osl
       friend bool operator==(const NumEffectState& st1,const NumEffectState& st2);
       typedef NumEffectState state_t;
     public:
-      const PieceMask& piecesOnBoard(Player p) const {
-	return pieces_onboard[p];
-      }
-      bool isOnBoardNum(int num) const
-      {
-	return piecesOnBoard(BLACK).test(num) ||
-	  piecesOnBoard(WHITE).test(num);
-      }
-
-      /** T は isBasic でなくても動くが unpromote(T) の結果と同じ.
-       */ 
-      template<Player P,Ptype T,typename F>
-      void forEachOnBoard(F& func) const {
-	mask_t onMask=piecesOnBoard(P).template selectBit<T>() ;    
-	while (onMask.any())
-	{
-	  int num=onMask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
-	  Piece p = pieceOf(num);
-	  func(p);
-	}
-      }
-      /** T の成不成を区別
-       */ 
-      template<Player P,Ptype T,typename F>
-      void forEachOnBoardPtypeStrict(F& func) const 
-      {
-	mask_t mask=piecesOnBoard(P).template selectBit<T>() ;    
-	if (isPromoted(T)) 
-	  mask &= promoted.getMask<T>();
-	else
-	  mask &= ~(promoted.getMask<T>());
-	while (mask.any())
-	{
-	  int num=mask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
-	  func(pieceOf(num));
-	}
-      }
-
+      // ----------------------------------------------------------------------
+      // 0. 将棋以外の操作
+      // ----------------------------------------------------------------------
       explicit NumEffectState(const state::SimpleState& st=SimpleState(HIRATE));
       ~NumEffectState();
-      
-      NumBitmapEffect effectAt(Square sq) const
+      /** 主要部分を高速にコピーする. 盤の外はコピーされない*/
+      void copyFrom(const NumEffectState& src);
+      void copyFrom(const SimpleState& src);
+      bool isConsistent(bool showError=true) const;
+      /** 局面更新に関する一貫性をテスト */
+      bool isConsistent(const NumEffectState& prev, Move moved, bool show_error=true) const;
+      void showEffect(std::ostream& os) const;
+
+
+      // ----------------------------------------------------------------------
+      // 1. 盤面全体の情報
+      // ----------------------------------------------------------------------
+      const PieceMask& piecesOnBoard(Player p) const { return pieces_onboard[p]; }
+      const PieceMask promotedPieces() const { return promoted; }
+      const PieceMask pin(Player king) const
       {
-	return effects.effectAt(sq);
+	return pin_or_open[king]&piecesOnBoard(king);
       }
+      PieceMask pinOrOpen(Player king) const
+      {
+	return pin_or_open[king];
+      }
+      uint64_t Iking8Info(Player king) const
+      {
+	return king8infos[king];
+      }
+      const checkmate::King8Info king8Info(Player king) const;
+      /** Pの玉が王手状態 */
+      bool inCheck(Player P) const 
+      {
+	const Square king = kingSquare(P);
+#ifdef ALLOW_KING_ABSENCE
+	if (king.isPieceStand())
+	  return false;
+#endif
+	return hasEffectAt(alt(P), king);
+      }
+      /** 手番の玉が王手状態 */
+      bool inCheck() const { return inCheck(turn()); }
+      const EffectedNumTable& longEffectNumTable() const
+      {
+	return effects.effectedNumTable;
+      }
+
+      /** pl からの利きが(1つ以上)ある駒一覧 */
+      const PieceMask effectedMask(Player pl) const
+      {
+	return effects.effected_mask[pl];
+      }
+      /** 前の指手でeffectedMask(pl)が変化したか.
+       * 取られた駒は現在の実装ではリストされないようだ.
+       */
+      const PieceMask effectedChanged(Player pl) const
+      {
+	return effects.effected_changed_mask[pl];
+      }
+      bool hasChangedEffects() const {
+	return ! effects.changedEffects(BLACK).isInvalid();
+      }
+      const BoardMask changedEffects(Player pl) const{
+	assert(hasChangedEffects());
+	return effects.changedEffects(pl);
+      }
+      const BoardMask changedEffects() const{
+	BoardMask ret = changedEffects(BLACK);
+	return ret |= changedEffects(WHITE);
+      }
+      const NumBitmapEffect changedPieces() const{
+	return effects.changedPieces();
+      }
+      template <Ptype PTYPE> bool longEffectChanged() const 
+      {
+	return changedPieces().template hasLong<PTYPE>();
+      }
+      template <Ptype PTYPE> bool anyEffectChanged() const 
+      {
+	return changedPieces().template hasAny<PTYPE>();
+      }
+
+      /** 取られそうなPの駒で価値が最大のもの */
+      const Piece findThreatenedPiece(Player P) const;
+
+      // ----------------------------------------------------------------------
+      // 2. 駒に関する情報
+      // ----------------------------------------------------------------------
+      bool isOnBoardNum(int num) const
+      {
+	return piecesOnBoard(BLACK).test(num) || piecesOnBoard(WHITE).test(num);
+      }
+
       Square mobilityOf(Direction d,int num) const
       {
 	return effects.mobilityTable.get(d,num);
@@ -113,157 +163,146 @@ namespace osl
 	  d = inverse(d);
 	return kingMobilityAbs(p, d);
       }
-      const EffectedNumTable& longEffectNumTable() const
-      {
-	return effects.effectedNumTable;
-      }
-      /** 
-       * pieceのd方向から長い利きがある場合にその駒を返す。
-       * @param d piece からみた向き
+      /**
+       * pinされた駒がPのKingから見てどの方向か?
+       * Pから見たdirectionを返す
        */
-      const Piece longEffectOfDirection(Player owner, int piece, Direction d) const
+      template<Player P>
+      Direction pinnedDir(Piece p) const
       {
-	assert(pieceOf(piece).isOnBoardByOwner(owner));
-	if (owner == BLACK)
-	  d = inverse(d);
-	const int num = effects.effectedNumTable[piece][d];
-	if (num == EMPTY_NUM)
-	  return Piece::EMPTY();
-	return pieceOf(num);
+	assert(pinOrOpen(P).test(p.number()));
+	Square king=kingSquare<P>();
+	return Board_Table.getShort8<P>(p.square(),king);
       }
-      const Piece longEffectOfDirection(Player owner, Piece piece, Direction d) const
+      /**
+       * pinされた駒pがtoに動けるか?
+       * pinに関係がなければtoへ動けるという前提
+       */
+      template<Player P>
+      bool pinnedCanMoveTo(Piece p,Square to) const
       {
-	assert(piece.isPiece());
-	assert(piece.owner() == owner);
-	return longEffectOfDirection(owner, piece.number(), d);
+	Direction d=pinnedDir<P>(p);
+	Square from=p.square();
+	assert(hasEffectIf(p.ptypeO(),from,to));
+	return primDir(d)==primDirUnsafe(Board_Table.getShort8Unsafe<P>(from,to));
       }
-      const Piece longEffectOfDirection(Piece piece, Direction d) const
+
+      // ----------------------------------------------------------------------
+      // 3. あるSquareへの利き
+      // ----------------------------------------------------------------------
+      const NumBitmapEffect effectSetAt(Square sq) const
       {
-	assert(piece.isPiece());
-	return longEffectOfDirection(piece.owner(), piece, d);
+	return effects.effectSetAt(sq);
       }
-      const Piece longEffectOfDirection(Square square, Direction d) const
+      /**
+       * 利きの数を数える. 
+       * targetが盤をはみ出してはいけない
+       */
+      int countEffect(Player player,Square target) const 
       {
-	return longEffectOfDirection(pieceOnBoard(square), d);
+	assert(target.isOnBoard());
+	return effectSetAt(target).countEffect(player);
       }
+      /**
+       * 利きの数を数える. 
+       * targetが盤をはみ出してはいけない
+       * @param pins この駒の利きは数えない
+       */
+      int countEffect(Player player,Square target, PieceMask pins) const 
+      {
+	assert(target.isOnBoard());
+	const NumBitmapEffect effect = effectSetAt(target);
+	const int all = effect.countEffect(player);
+	pins &= effect;
+	return all - pins.countBit();
+      }
+
+      // ----------------------------------------------------------------------
+      // 3.1 集合を返す
+      // ----------------------------------------------------------------------
       template <Ptype PTYPE>
-      const mask_t effectBit(Player P, Square target) const 
+      const mask_t allEffectAt(Player P, Square target) const 
       {
-	return effectAt(target).template selectBit<PTYPE>() & piecesOnBoard(P).template getMask<PTYPE>();
+	return effectSetAt(target).template selectBit<PTYPE>() & piecesOnBoard(P).template getMask<PTYPE>();
       }
-      const mask_t effectBit(Player P, Ptype ptype, Square target) const;
-      template <Ptype PTYPE> const mask_t selectLong(Square target) const 
+      const mask_t allEffectAt(Player P, Ptype ptype, Square target) const;
+      template <Ptype PTYPE> const mask_t longEffectAt(Square target) const 
       {
-	return effectAt(target).selectLong<PTYPE>() >> 8;
+	return effectSetAt(target).selectLong<PTYPE>() >> 8;
       }
-      template <Ptype PTYPE> const mask_t selectLong(Square target, Player owner) const 
+      template <Ptype PTYPE> const mask_t longEffectAt(Square target, Player owner) const 
       {
-	return selectLong<PTYPE>(target) & piecesOnBoard(owner).getMask(1);
+	return longEffectAt<PTYPE>(target) & piecesOnBoard(owner).getMask(1);
       }
-      const mask_t selectLong(Square target, Player owner) const 
+      const mask_t longEffectAt(Square target, Player owner) const 
       {
-	return (effectAt(target).selectLong() >> 8)
+	return (effectSetAt(target).selectLong() >> 8)
 	  & piecesOnBoard(owner).getMask(1);
       }
 
-      bool hasChangedEffects() const {
-	return ! effects.changedEffects(BLACK).isInvalid();
-      }
-      const BoardMask changedEffects(Player pl) const{
-	assert(hasChangedEffects());
-	return effects.changedEffects(pl);
-      }
-      const BoardMask changedEffects() const{
-	BoardMask ret = changedEffects(BLACK);
-	return ret |= changedEffects(WHITE);
-      }
-      const NumBitmapEffect changedPieces() const{
-	return effects.changedPieces();
-      }
-      template <Ptype PTYPE> bool longEffectChanged() const 
-      {
-	return changedPieces().template hasLong<PTYPE>();
-      }
-      template <Ptype PTYPE> bool anyEffectChanged() const 
-      {
-	return changedPieces().template hasAny<PTYPE>();
-      }
-      PieceMask pin(Player king) const
-      {
-	return pin_or_open[king]&piecesOnBoard(king);
-      }
-      PieceMask pinOrOpen(Player king) const
-      {
-	return pin_or_open[king];
-      }
-      uint64_t Iking8Info(Player king) const
-      {
-	return king8infos[king];
-      }
-      const checkmate::King8Info king8Info(Player king) const;
-      const PieceMask promotedPieces() const { return promoted; }
-    private:
-      template<Direction DIR>
-      void makePinOpenDir(Square target,
-			  PieceMask& pins, PieceMask const& onBoard,Player defense)
-      {
-	const Offset offset = DirectionTraits<DIR>::blackOffset();
-	Square sq=target-offset;
-	int num;
-	while(Piece::isEmptyNum(num=pieceAt(sq).number()))
-	  sq-=offset;
-	king_mobility[defense][DIR]=static_cast<unsigned char>(sq.uintValue());
-	if(Piece::isEdgeNum(num)) return;
-	int num1=longEffectNumTable()[num][DIR];
-	if(Piece::isPieceNum(num1) && onBoard.test(num1)){
-	  pins.set(num);
-	}
-      }
-      void recalcPinOpen(Square changed, Direction &lastDir, Player defense)
-      {
-	Square target=kingSquare(defense);
-#ifdef ALLOW_KING_ABSENCE
-	if (target.isPieceStand())
-	  return;
-#endif
-	const Direction longD=Board_Table.getLongDirection<BLACK>(changed,target);
-	if(!isLong(longD) || (lastDir!=UL && longD==lastDir)) return;
-	lastDir=longD;
-	Direction shortD=longToShort(longD);
-	{
-	  // reset old pins
-	  Square oldPos=Square::makeDirect(king_mobility[defense][shortD]);
-	  int oldNum=pieceAt(oldPos).number();
-	  if(Piece::isPieceNum(oldNum))
-	    pin_or_open[defense].reset(oldNum);
-	}
-	const Offset offset = Board_Table.getOffsetForBlack(longD);
-	Square sq=target-offset;
-	int num;
-	while(Piece::isEmptyNum(num=pieceAt(sq).number()))
-	  sq-=offset;
-	king_mobility[defense][shortD]=static_cast<unsigned char>(sq.uintValue());
-	if(Piece::isEdgeNum(num)) return;
-	int num1=longEffectNumTable()[num][shortD];
-	if(Piece::isPieceNum(num1) && piecesOnBoard(alt(defense)).test(num1)){
-	  pin_or_open[defense].set(num);
-	}
-      }
-      PieceMask makePinOpen(Square target,Player defense);
-    public:
-      void makePinOpen(Player defense);
+      // ----------------------------------------------------------------------
+      // 3.2 bool を返す
+      // ----------------------------------------------------------------------
+      /** 
+       * 対象とするマスにあるプレイヤーの利きがあるかどうか.
+       * @param player 攻撃側
+       * @param target 対象のマス
+       */
       template<Player P>
-      void makeKing8Info();
-    public:
-      bool isConsistent(bool showError=true) const;
-      /** 局面更新に関する一貫性をテスト */
-      bool isConsistent(const NumEffectState& prev, Move moved, bool show_error=true) const;
+      bool hasEffectAt(Square target) const {
+	assert(target.isOnBoard());
+	mask_t mask=effectSetAt(target).getMask(1);
+	mask&=NumBitmapEffect::playerEffectMask<P>();
+	return !mask.none();
+      }
+      /** 
+       * 対象とするマスにあるプレイヤーの利きがあるかどうか.
+       * @param player 攻撃側
+       * @param target 対象のマス
+       */
+      bool hasEffectAt(Player player,Square target) const {
+	assert(target.isOnBoard());
+	mask_t mask=effectSetAt(target).getMask(1);
+	mask&=NumBitmapEffect::playerEffectMask(player);
+	return !mask.none();
+      }
+    
+      /**
+       * あるマスにPTYPEの長い利きがあるかどうか.
+       */
+      template <Ptype PTYPE>
+      bool hasLongEffectAt(Player P, Square to) const {
+	BOOST_STATIC_ASSERT( (PTYPE == LANCE || PTYPE == BISHOP || PTYPE == ROOK) );
+	return longEffectAt<PTYPE>(to, P).any();
+      }
+
+      /**
+       * target に ptype の利きがあるか? 成不成を区別しない
+       */
+      template <Ptype PTYPE>
+      bool hasEffectByPtype(Player attack, Square target) const
+      {
+	return allEffectAt<PTYPE>(attack, target).any();
+      }
+      /**
+       * target に ptype の利きがあるか? 成不成を区別
+       */
+      template <Ptype PTYPE>
+      bool hasEffectByPtypeStrict(Player attack, Square target) const
+      {
+	mask_t mask=allEffectAt<PTYPE>(attack, target);
+	if (isPromoted(PTYPE)) 
+	  mask &= promoted.getMask<PTYPE>();
+	else
+	  mask &= ~(promoted.getMask<PTYPE>());
+	return mask.any();
+      }
       /**
        * あるマスにあるDirectionでの長い利きがあるかどうか.
        * 64bit版対応済み
        */
       template<Direction Dir,Player P>
-      bool hasEffectDir(Square to) const {
+      bool hasEffectInDirection(Square to) const {
 	BOOST_STATIC_ASSERT( (DirectionTraits<Dir>::isLong) );
 	const PieceMask& pieces_onboard=piecesOnBoard(P);
 	mask_t mask1=pieces_onboard.getMask(1);
@@ -278,7 +317,7 @@ namespace osl
 		     : mask_t::makeDirect(0)));
 	mask1 <<= 8;
 	// 短い利きを排除
-	mask1&=effectAt(to).getMask(1)& NumBitmapEffect::longEffectMask();
+	mask1&=effectSetAt(to).getMask(1)& NumBitmapEffect::longEffectMask();
 	while (mask1.any())
 	{
 	  int num=mask1.takeOneBit()+NumBitmapEffect::longToNumOffset;
@@ -289,43 +328,8 @@ namespace osl
 	}
 	return false;
       }
-      /**
-       * あるマスにPTYPEの長い利きがあるかどうか.
-       */
-      template <Ptype PTYPE>
-      bool hasEffectLong(Player P, Square to) const {
-	BOOST_STATIC_ASSERT( (PTYPE == LANCE || PTYPE == BISHOP || PTYPE == ROOK) );
-	const PieceMask& pieces_onboard=piecesOnBoard(P);
-	mask_t mask1=pieces_onboard.getMask(1);
-	mask1 &= mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
-	mask1 <<= 8;
-	// 短い利きを排除
-	mask1&=effectAt(to).getMask(1)& NumBitmapEffect::longEffectMask();
-	return mask1.any();
-      }
-      /** 
-       * 対象とするマスにあるプレイヤーの利きがあるかどうか.
-       * @param player 攻撃側
-       * @param target 対象のマス
-       */
-      bool hasEffectBy(Player player,Square target) const {
-	assert(target.isOnBoard());
-	mask_t mask=effectAt(target).getMask(1);
-	mask&=NumBitmapEffect::playerEffectMask(player);
-	return !mask.none();
-      }
-      /**
-       * pinされている駒以外からの利きがない
-       */
-      template<Player P>
-      bool hasEffectByNotPinned(Square target) const{
-	assert(target.isOnBoard());
-	PieceMask m=piecesOnBoard(P)& ~pinOrOpen(alt(P)) & effectAt(target);
-	return m.any();
-      }
       /** 
        * 対象とするマスにあるプレイヤーの(ただしある駒以外)利きがあるかどうか.
-       * 指定した駒の利きがあることが前提.
        * @param player 攻撃側
        * @param piece 攻撃側の駒
        * @param target 対象のマス
@@ -335,18 +339,26 @@ namespace osl
 	PieceMask pieces_onboard=piecesOnBoard(player);
 	int num=piece.number();
 	pieces_onboard.reset(num);
-	return (pieces_onboard&effectAt(target)).any();
+	return (pieces_onboard&effectSetAt(target)).any();
+      }
+      /**
+       * pinされている駒以外からの利きがない
+       */
+      template<Player P>
+      bool hasEffectByNotPinned(Square target) const{
+	assert(target.isOnBoard());
+	PieceMask m=piecesOnBoard(P)& ~pinOrOpen(alt(P)) & effectSetAt(target);
+	return m.any();
       }
       /** 
-       * 対象とするマスにあるプレイヤーの(ただしある駒以外)利きがあるかどうか.
-       * 指定した駒の利きがあることが前提.
+       * 対象とするマスにあるプレイヤーの(指定した駒以外の)利きがあるかどうか.
        * @param player 攻撃側
        * @param piece 攻撃側の駒
        * @param target 対象のマス
        */
       bool hasEffectNotMask(Player player,Square target,PieceMask const& notMask) const {
 	PieceMask pieces_onboard=piecesOnBoard(player);
-	return (pieces_onboard&effectAt(target)&notMask).any();
+	return (pieces_onboard&effectSetAt(target)&notMask).any();
       }
       /** 
        * 二つ以上の駒から利きがある.
@@ -354,9 +366,9 @@ namespace osl
        * @param player 攻撃側
        * @param target 対象のマス
        */
-      bool hasMultipleEffectBy(Player player,Square target) const 
+      bool hasMultipleEffectAt(Player player,Square target) const 
       {
-	mask_t mask=effectAt(target).getMask(1);
+	mask_t mask=effectSetAt(target).getMask(1);
 	mask&=NumBitmapEffect::playerEffectMask(player);
 	return NumBitmapEffect::playerEffect(player).getMask(1) < mask;
       }
@@ -369,169 +381,148 @@ namespace osl
       {
 	assert(attack.isPiece());
 	assert(target.isOnBoard());
-	return effectAt(target).test(attack.number());
+	return effectSetAt(target).test(attack.number());
       }
 
-      /**
-       * target に ptype の利きがあるか? 成不成を区別しない
-       */
-      template <Ptype PTYPE>
-      bool hasEffectByPtype(Player attack, Square target) const
-      {
-	return effectBit<PTYPE>(attack, target).any();
-      }
-      /**
-       * target に ptype の利きがあるか? 成不成を区別
-       */
-      template <Ptype PTYPE>
-      bool hasEffectByPtypeStrict(Player attack, Square target) const
-      {
-	mask_t mask=effectBit<PTYPE>(attack, target);
-	if (isPromoted(PTYPE)) 
-	  mask &= promoted.getMask<PTYPE>();
-	else
-	  mask &= ~(promoted.getMask<PTYPE>());
-	return mask.any();
-      }
-      /** return a piece s.t. owner == attack, ptype == PTYPE, has effect on target.  return Piece::EMPTY() otherwise */
-      template <Ptype PTYPE>
-      const Piece effectPtype(Player attack, Square target) const
-      {
-	mask_t mask=effectBit<PTYPE>(attack, target);
-	if (mask.none())
-	  return Piece::EMPTY();
-	return pieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
-      }
-      template <Ptype PTYPE>
-      const Piece effectPtypeStrict(Player attack, Square target) const
-      {
-	mask_t mask=effectBit<PTYPE>(attack, target);
-	if (isPromoted(PTYPE)) 
-	  mask &= promoted.getMask<PTYPE>();
-	else
-	  mask &= ~(promoted.getMask<PTYPE>());
-	if (mask.none())
-	  return Piece::EMPTY();
-	return pieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
-      }
 
       /**
-       * 利きの数を数える. 
-       * targetが盤をはみ出してはいけない
+       * attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか
+       * を stateをupdateしないで確かめる.
+       * targetSquareは空白でも良い
+       * 盤上の駒を動かす事を検討しているときはに，
+       * 自分自身の陰に入って利かないと見なされることがある
        */
-      int countEffect(Player player,Square target) const 
+      bool hasEffectIf(PtypeO ptypeo,Square attacker,
+			   Square target) const
       {
-	assert(target.isOnBoard());
-	return effectAt(target).countEffect(player);
+	Offset32 offset32=Offset32(target,attacker);
+	EffectContent effect=Ptype_Table.getEffect(ptypeo,offset32);
+	if (! effect.hasEffect()) 
+	  return false;
+	if (effect.hasUnblockableEffect())
+	  return true;
+	assert(Board_Table.getShortOffset(offset32) == effect.offset());
+	return this->isEmptyBetween(attacker,target,effect.offset());
       }
       /**
-       * 利きの数を数える. 
-       * targetが盤をはみ出してはいけない
-       * @param pins この駒の利きは数えない
-       */
-      int countEffect(Player player,Square target, PieceMask pins) const 
-      {
-	assert(target.isOnBoard());
-	const NumBitmapEffect effect = effectAt(target);
-	const int all = effect.countEffect(player);
-	pins &= effect;
-	return all - pins.countBit();
-      }
-      /**
-       * @param P 攻撃側
-       * @param Type 攻撃駒
-       */
-      template<Player P,Ptype Type,class Action>
-      void forEachEffectPtype(Square sq,Action & action) const {
-	mask_t mask=effectBit<Type>(P, sq);
-	while (mask.any())
-	{
-	  int num=mask.takeOneBit()+(PtypeFuns<Type>::indexNum<<5);
-	  action.template doActionPtype<P,Type>(pieceOf(num),sq);
-	}
-      }
-
-    private:
-      template<Player P,class Action>
-      void forEachEffect(const PieceMask& pieces, Square sq,Action & action) const
-      {
-#if OSL_WORDSIZE == 64
-	mask_t mask=pieces.getMask(0);
-	while (mask.any())
-	{
-	  const int num=mask.takeOneBit();
-	  action.template doAction<P>(pieceOf(num),sq);
-	}
-#elif OSL_WORDSIZE == 32
-	mask_t mask0=pieces.getMask(0);
-	while (mask0.any())
-	{
-	  const int num=mask0.takeOneBit();
-	  action.template doAction<P>(pieceOf(num),sq);
-	}
-	mask_t mask1=pieces.getMask(1);
-	while (mask1.any())
-	{
-	  const int num=mask1.takeOneBit()+32;
-	  action.template doAction<P>(pieceOf(num),sq);
-	}
-#endif
-      }      
-    public:
-      /** 
-       * sq への利きを持つ各駒に関して処理を行う.
-       * @param action たとえば AlwaysMoveAction
-       */
-      template<Player P,class Action>
-      void forEachEffect(Square sq,Action & action) const
-      {
-	const PieceMask pieceMask=piecesOnBoard(P)&effectAt(sq);
-	forEachEffect<P,Action>(pieceMask, sq, action);
-      }
-      /** 
-       * sq にある駒を取る move を生成して action の member を呼び出す.
-       * @param pin 無視する駒
-       * @param action たとえば AlwaysMoveAction
-       */
-      template<Player P,class Action>
-      void forEachEffect(Square sq,Action & action,const PieceMask& pin) const
-      {
-	PieceMask pieceMask=piecesOnBoard(P)&effectAt(sq);
-	pieceMask &= ~pin;
-	forEachEffect<P,Action>(pieceMask, sq, action);
-      }
-
-      /** 
-       * sq に移動する move を生成して action の member を呼び出す
-       * @param action たとえば AlwayMoveAction
-       * @param piece  これ以外の駒を使う
-       */
-      template<Player P,class Action>
-      void forEachEffectNotBy(Square sq,Piece piece,Action & action) const {
-	PieceMask pieces=piecesOnBoard(P)&effectAt(sq);
-	pieces.reset(piece.number());
-	forEachEffect<P,Action>(pieces, sq, action);
-      }
-
-      /** 
-       * 対象とするマスにあるプレイヤーの利きがあるかどうか.
-       * @param player 攻撃側
-       * @param target 対象のマス
+       * 
        */
       template<Player P>
-      bool hasEffectBy(Square target) const {
-	assert(target.isOnBoard());
-	mask_t mask=effectAt(target).getMask(1);
-	mask&=NumBitmapEffect::playerEffectMask<P>();
-	return !mask.none();
-      }
+      bool hasEffectByWithRemove(Square target,Square removed) const;
     
-      bool hasEffectBy(Player P, Square target,Piece& attackerPiece) const 
+      bool hasEffectByWithRemove(Player player, Square target,Square removed) const{
+	if (player==BLACK)
+	  return hasEffectByWithRemove<BLACK>(target,removed);
+	else
+	  return hasEffectByWithRemove<WHITE>(target,removed);
+      }
+
+
+      // ----------------------------------------------------------------------
+      // 3.3 pieceを探す
+      // ----------------------------------------------------------------------
+      /** return a piece s.t. owner == attack, ptype == PTYPE, has effect on target.  return Piece::EMPTY() otherwise */
+      template <Ptype PTYPE>
+      const Piece findAttackAt(Player attack, Square target) const
+      {
+	mask_t mask=allEffectAt<PTYPE>(attack, target);
+	if (mask.none())
+	  return Piece::EMPTY();
+	return pieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+      }
+      template <Ptype PTYPE>
+      const Piece findAttackAtStrict(Player attack, Square target) const
+      {
+	mask_t mask=allEffectAt<PTYPE>(attack, target);
+	if (isPromoted(PTYPE)) 
+	  mask &= promoted.getMask<PTYPE>();
+	else
+	  mask &= ~(promoted.getMask<PTYPE>());
+	if (mask.none())
+	  return Piece::EMPTY();
+	return pieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+      }
+      /** 
+       * pieceのd方向から長い利きがある場合にその駒を返す。
+       * @param d piece からみた向き
+       */
+      const Piece findLongAttackAt(Player owner, int piece, Direction d) const
+      {
+	assert(pieceOf(piece).isOnBoardByOwner(owner));
+	if (owner == BLACK)
+	  d = inverse(d);
+	const int num = effects.effectedNumTable[piece][d];
+	if (num == EMPTY_NUM)
+	  return Piece::EMPTY();
+	return pieceOf(num);
+      }
+      const Piece findLongAttackAt(Player owner, Piece piece, Direction d) const
+      {
+	assert(piece.isPiece());
+	assert(piece.owner() == owner);
+	return findLongAttackAt(owner, piece.number(), d);
+      }
+      const Piece findLongAttackAt(Piece piece, Direction d) const
+      {
+	assert(piece.isPiece());
+	return findLongAttackAt(piece.owner(), piece, d);
+      }
+      const Piece findLongAttackAt(Square square, Direction d) const
+      {
+	return findLongAttackAt(pieceOnBoard(square), d);
+      }
+      /**
+       * 利きの中から安そうな駒を選ぶ
+       */
+      const Piece selectCheapPiece(PieceMask effect) const;
+      /**
+       * @param P - 利きをつけている側のプレイヤ
+       * @param square - 調査する場所
+       * @return 利きを付けている中で安そうな駒 (複数の場合でもEMPTYにはしない)
+       */
+      const Piece findCheapAttack(Player P, Square square) const 
+      {
+	return selectCheapPiece(piecesOnBoard(P) & effectSetAt(square));
+      }
+      /**
+       * @param P - 利きをつけている側のプレイヤ
+       * @param square - 調査する場所
+       * @return 利きを付けている中で安そうな駒 (複数の場合でもEMPTYにはしない)
+       */
+      const Piece findCheapAttackNotBy(Player P, Square square, const PieceMask& ignore) const 
+      {
+	PieceMask pieces = piecesOnBoard(P);
+	pieces &= ~ignore;
+	return selectCheapPiece(pieces & effectSetAt(square));
+      }
+      const Piece findAttackNotBy(Player P, Square square, const PieceMask& ignore) const 
+      {
+	PieceMask pieces = piecesOnBoard(P);
+	pieces &= ~ignore;
+	pieces &= effectSetAt(square);
+	if (pieces.none())
+	  return Piece::EMPTY();
+	return pieceOf(pieces.takeOneBit());
+      }
+      /**
+       * 王手駒を探す
+       * @return 王手かどうか
+       * @param attack_piece
+       * 一つの駒による王手の場合はattck_pieceにその駒を入れる
+       * 複数の駒による王手の場合はPiece::EMPTY()を入れる
+       * @param P(template) 玉
+       */
+      template<Player P>
+      bool findCheckPiece(Piece& attack_piece) const
+      {
+	return hasEffectAt<PlayerTraits<P>::opponent>(kingSquare(P),attack_piece);
+      }
+      bool hasEffectAt(Player P, Square target,Piece& attackerPiece) const 
       {
 	if (P == BLACK)
-	  return hasEffectBy<BLACK>(target, attackerPiece);
+	  return hasEffectAt<BLACK>(target, attackerPiece);
 	else
-	  return hasEffectBy<WHITE>(target, attackerPiece);
+	  return hasEffectAt<WHITE>(target, attackerPiece);
       }
       /**
        * @param P(template) - 利きをつけている側のプレイヤ
@@ -540,9 +531,9 @@ namespace osl
        *        そうでないなら利きをつけている駒を返す
        */
       template<Player P>
-      bool hasEffectBy(Square target,Piece& attackerPiece) const {
+      bool hasEffectAt(Square target,Piece& attackerPiece) const {
 	attackerPiece=Piece::EMPTY();
-	const PieceMask& pieceMask=piecesOnBoard(P)&effectAt(target);
+	const PieceMask& pieceMask=piecesOnBoard(P)&effectSetAt(target);
 #if OSL_WORDSIZE == 64
 	mask_t mask=pieceMask.getMask(0);
 	if (mask.none()) return false;
@@ -578,68 +569,10 @@ namespace osl
 	  return false;
 #endif
       }
-      /**
-       * 利きの中から安そうな駒を選ぶ
-       */
-      const Piece selectCheapPiece(PieceMask effect) const;
-      /**
-       * @param P - 利きをつけている側のプレイヤ
-       * @param square - 調査する場所
-       * @return 利きを付けている中で安そうな駒 (複数の場合でもEMPTYにはしない)
-       */
-      const Piece findCheapThreat(Player P, Square square) const 
-      {
-	return selectCheapPiece(piecesOnBoard(P) & effectAt(square));
-      }
-      /**
-       * @param P - 利きをつけている側のプレイヤ
-       * @param square - 調査する場所
-       * @return 利きを付けている中で安そうな駒 (複数の場合でもEMPTYにはしない)
-       */
-      const Piece findCheapThreatNotBy(Player P, Square square, const PieceMask& ignore) const 
-      {
-	PieceMask pieces = piecesOnBoard(P);
-	pieces &= ~ignore;
-	return selectCheapPiece(pieces & effectAt(square));
-      }
-      const Piece findThreatNotBy(Player P, Square square, const PieceMask& ignore) const 
-      {
-	PieceMask pieces = piecesOnBoard(P);
-	pieces &= ~ignore;
-	pieces &= effectAt(square);
-	if (pieces.none())
-	  return Piece::EMPTY();
-	return pieceOf(pieces.takeOneBit());
-      }
 
-      /** 取られそうなPの駒で価値が最大のもの */
-      const Piece findThreatenedPiece(Player P) const;
-
-      /** Pの玉が王手状態 */
-      bool inCheck(Player P) const 
-      {
-	const Square king = kingSquare(P);
-#ifdef ALLOW_KING_ABSENCE
-	if (king.isPieceStand())
-	  return false;
-#endif
-	return hasEffectBy(alt(P), king);
-      }
-      /** 手番の玉が王手状態 */
-      bool inCheck() const { return inCheck(turn()); }
-      /**
-       * 王手駒を探す
-       * @return 王手かどうか
-       * @param attack_piece
-       * 一つの駒による王手の場合はattck_pieceにその駒を入れる
-       * 複数の駒による王手の場合はPiece::EMPTY()を入れる
-       * @param P(template) 玉
-       */
-      template<Player P>
-      bool findCheckPiece(Piece& attack_piece) const
-      {
-	return hasEffectBy<PlayerTraits<P>::opponent>(kingSquare(P),attack_piece);
-      }
+      // ----------------------------------------------------------------------
+      // 4. 指手
+      // ----------------------------------------------------------------------
       /**
        * 合法手かどうかを簡単に検査する．局面に依存するチェックのみ．
        * ルール上指せない手である可能性がある場合は，isValidMove を用いる．
@@ -653,122 +586,6 @@ namespace osl
       template <bool show_error>
       bool isAlmostValidMove(Move move) const;
       bool isAlmostValidMove(Move move,bool show_error=true) const;
-
-    private:
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Square, Action&, Int2Type<false>) const {}
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Square pieceSquare,Action & action,Int2Type<true>) const {
-	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	action.template doAction<P>(this->pieceAt(pieceSquare),pieceSquare+offset);
-      }
-
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Square pieceSquare,Action & action) const {
-	forEachEffectOfPieceDir<P,Type,Action,Dir>(pieceSquare,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
-      }
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Square, Action&, Int2Type<false>) const {}
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Square pieceSquare,Action & action,Int2Type<true>) const {
-	Piece piece=this->pieceAt(pieceSquare);
-	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	assert(offset.intValue() != 35);
-	Square sq=pieceSquare+offset;
-	for (;this->pieceAt(sq).isEmpty();sq+=offset)
-	  action.template doAction<P>(piece,sq);
-	action.template doAction<P>(piece,sq);
-      }
-
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Square pieceSquare,Action & action) const {
-	forEachEffectOfPieceLongDir<P,Type,Action,Dir>(pieceSquare,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
-      }
-    public:
-      /**
-       * pieceSquareにある駒によって利きを受けるすべてのsquare
-       * (空白含む)について
-       * actionを実行する
-       *
-       * SimpleState より移植: ImmediateAddSupportがなければ消せる
-       */
-      template<Player P,Ptype Type,class Action>
-      void forEachEffectOfPiece(Square pieceSquare,Action & action) const;
-      template<class Action>
-      void forEachEffectOfPiece(Piece piece,Action & action) const;
-
-      /**
-       * attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか
-       * を stateをupdateしないで確かめる.
-       * targetSquareは空白でも良い
-       * 盤上の駒を動かす事を検討しているときはに，
-       * 自分自身の陰に入って利かないと見なされることがある
-       */
-      bool hasEffectFromTo(PtypeO ptypeo,Square attacker,
-			   Square target) const
-      {
-	Offset32 offset32=Offset32(target,attacker);
-	EffectContent effect=Ptype_Table.getEffect(ptypeo,offset32);
-	if (! effect.hasEffect()) 
-	  return false;
-	if (effect.hasUnblockableEffect())
-	  return true;
-	assert(Board_Table.getShortOffset(offset32) == effect.offset());
-	return this->isEmptyBetween(attacker,target,effect.offset());
-      }
-      /**
-       * 
-       */
-      template<Player P>
-      bool hasEffectByWithRemove(Square target,Square removed) const;
-    
-      bool hasEffectByWithRemove(Player player, Square target,Square removed) const{
-	if (player==BLACK)
-	  return hasEffectByWithRemove<BLACK>(target,removed);
-	else
-	  return hasEffectByWithRemove<WHITE>(target,removed);
-      }
-
-      void showEffect(std::ostream& os) const;
-
-      /** pl からの利きが(1つ以上)ある駒一覧 */
-      const PieceMask effectedMask(Player pl) const
-      {
-	return effects.effected_mask[pl];
-      }
-      /** 前の指手でeffectedMask(pl)が変化したか.
-       * 取られた駒は現在の実装ではリストされないようだ.
-       */
-      const PieceMask effectedChanged(Player pl) const
-      {
-	return effects.effected_changed_mask[pl];
-      }
-      /**
-       * pinされた駒がPのKingから見てどの方向か?
-       * Pから見たdirectionを返す
-       */
-      template<Player P>
-      Direction pinnedDir(Piece p) const
-      {
-	assert(pinOrOpen(P).test(p.number()));
-	Square king=kingSquare<P>();
-	return Board_Table.getShort8<P>(p.square(),king);
-      }
-      /**
-       * pinされた駒pがtoに動けるか?
-       * pinに関係がなければtoへ動けるという前提
-       */
-      template<Player P>
-      bool pinnedCanMoveTo(Piece p,Square to) const
-      {
-	Direction d=pinnedDir<P>(p);
-	Square from=p.square();
-	assert(hasEffectFromTo(p.ptypeO(),from,to));
-	return primDir(d)==primDirUnsafe(Board_Table.getShort8Unsafe<P>(from,to));
-      }
-      /** 主要部分を高速にコピーする. 盤の外や直前の利きの変化などの情報はコピーされない*/
-      void copyFrom(const NumEffectState& src);
-      void copyFrom(const SimpleState& src);
       void makeMove(Move move);
       void makeMovePass()
       {
@@ -822,6 +639,143 @@ namespace osl
 	  }
 	}
       }
+
+      // ----------------------------------------------------------------------
+      // 5. forEachXXX
+      // ----------------------------------------------------------------------
+      /** T は isBasic でなくても動くが unpromote(T) の結果と同じ.
+       */ 
+      template<Player P,Ptype T,typename F>
+      void forEachOnBoard(F& func) const {
+	mask_t onMask=piecesOnBoard(P).template selectBit<T>() ;    
+	while (onMask.any())
+	{
+	  int num=onMask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
+	  Piece p = pieceOf(num);
+	  func(p);
+	}
+      }
+      /** T の成不成を区別
+       */ 
+      template<Player P,Ptype T,typename F>
+      void forEachOnBoardPtypeStrict(F& func) const 
+      {
+	mask_t mask=piecesOnBoard(P).template selectBit<T>() ;    
+	if (isPromoted(T)) 
+	  mask &= promoted.getMask<T>();
+	else
+	  mask &= ~(promoted.getMask<T>());
+	while (mask.any())
+	{
+	  int num=mask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
+	  func(pieceOf(num));
+	}
+      }
+    private:
+      template<Player P,class Action>
+      void forEachEffect(const PieceMask& pieces, Square sq,Action & action) const
+      {
+#if OSL_WORDSIZE == 64
+	mask_t mask=pieces.getMask(0);
+	while (mask.any())
+	{
+	  const int num=mask.takeOneBit();
+	  action.template doAction<P>(pieceOf(num),sq);
+	}
+#elif OSL_WORDSIZE == 32
+	mask_t mask0=pieces.getMask(0);
+	while (mask0.any())
+	{
+	  const int num=mask0.takeOneBit();
+	  action.template doAction<P>(pieceOf(num),sq);
+	}
+	mask_t mask1=pieces.getMask(1);
+	while (mask1.any())
+	{
+	  const int num=mask1.takeOneBit()+32;
+	  action.template doAction<P>(pieceOf(num),sq);
+	}
+#endif
+      }      
+    public:
+      /** 
+       * sq への利きを持つ各駒に関して処理を行う.
+       * @param action たとえば AlwaysMoveAction
+       */
+      template<Player P,class Action>
+      void forEachEffect(Square sq,Action & action) const
+      {
+	const PieceMask pieceMask=piecesOnBoard(P)&effectSetAt(sq);
+	forEachEffect<P,Action>(pieceMask, sq, action);
+      }
+      /** 
+       * sq にある駒を取る move を生成して action の member を呼び出す.
+       * @param pin 無視する駒
+       * @param action たとえば AlwaysMoveAction
+       */
+      template<Player P,class Action>
+      void forEachEffect(Square sq,Action & action,const PieceMask& pin) const
+      {
+	PieceMask pieceMask=piecesOnBoard(P)&effectSetAt(sq);
+	pieceMask &= ~pin;
+	forEachEffect<P,Action>(pieceMask, sq, action);
+      }
+
+      /** 
+       * sq に移動する move を生成して action の member を呼び出す
+       * @param action たとえば AlwayMoveAction
+       * @param piece  これ以外の駒を使う
+       */
+      template<Player P,class Action>
+      void forEachEffectNotBy(Square sq,Piece piece,Action & action) const {
+	PieceMask pieces=piecesOnBoard(P)&effectSetAt(sq);
+	pieces.reset(piece.number());
+	forEachEffect<P,Action>(pieces, sq, action);
+      }
+
+    private:
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceDir(Square, Action&, Int2Type<false>) const {}
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceDir(Square pieceSquare,Action & action,Int2Type<true>) const {
+	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+	action.template doAction<P>(this->pieceAt(pieceSquare),pieceSquare+offset);
+      }
+
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceDir(Square pieceSquare,Action & action) const {
+	forEachEffectOfPieceDir<P,Type,Action,Dir>(pieceSquare,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
+      }
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceLongDir(Square, Action&, Int2Type<false>) const {}
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceLongDir(Square pieceSquare,Action & action,Int2Type<true>) const {
+	Piece piece=this->pieceAt(pieceSquare);
+	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+	assert(offset.intValue() != 35);
+	Square sq=pieceSquare+offset;
+	for (;this->pieceAt(sq).isEmpty();sq+=offset)
+	  action.template doAction<P>(piece,sq);
+	action.template doAction<P>(piece,sq);
+      }
+
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceLongDir(Square pieceSquare,Action & action) const {
+	forEachEffectOfPieceLongDir<P,Type,Action,Dir>(pieceSquare,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
+      }
+    public:
+      /**
+       * pieceSquareにある駒によって利きを受けるすべてのsquare
+       * (空白含む)について
+       * actionを実行する
+       *
+       * SimpleState より移植: ImmediateAddSupportがなければ消せる
+       */
+      template<Player P,Ptype Type,class Action>
+      void forEachEffectOfPiece(Square pieceSquare,Action & action) const;
+      template<class Action>
+      void forEachEffectOfPiece(Piece piece,Action & action) const;
+
 
     private:
       void doSimpleMove(Square from, Square to, int promoteMask);
@@ -905,10 +859,60 @@ namespace osl
 			   const CArray<PieceMask,2>& effected_changed_mask_backup,
 			   const CArray<uint64_t,2>& king8infos_backup,
 			   const MobilityTable &mobility_backup);
+      // 
+      template<Direction DIR>
+      void makePinOpenDir(Square target,
+			  PieceMask& pins, PieceMask const& onBoard,Player defense)
+      {
+	const Offset offset = DirectionTraits<DIR>::blackOffset();
+	Square sq=target-offset;
+	int num;
+	while(Piece::isEmptyNum(num=pieceAt(sq).number()))
+	  sq-=offset;
+	king_mobility[defense][DIR]=static_cast<unsigned char>(sq.uintValue());
+	if(Piece::isEdgeNum(num)) return;
+	int num1=longEffectNumTable()[num][DIR];
+	if(Piece::isPieceNum(num1) && onBoard.test(num1)){
+	  pins.set(num);
+	}
+      }
+      void recalcPinOpen(Square changed, Direction &lastDir, Player defense)
+      {
+	Square target=kingSquare(defense);
+#ifdef ALLOW_KING_ABSENCE
+	if (target.isPieceStand())
+	  return;
+#endif
+	const Direction longD=Board_Table.getLongDirection<BLACK>(changed,target);
+	if(!isLong(longD) || (lastDir!=UL && longD==lastDir)) return;
+	lastDir=longD;
+	Direction shortD=longToShort(longD);
+	{
+	  // reset old pins
+	  Square oldPos=Square::makeDirect(king_mobility[defense][shortD]);
+	  int oldNum=pieceAt(oldPos).number();
+	  if(Piece::isPieceNum(oldNum))
+	    pin_or_open[defense].reset(oldNum);
+	}
+	const Offset offset = Board_Table.getOffsetForBlack(longD);
+	Square sq=target-offset;
+	int num;
+	while(Piece::isEmptyNum(num=pieceAt(sq).number()))
+	  sq-=offset;
+	king_mobility[defense][shortD]=static_cast<unsigned char>(sq.uintValue());
+	if(Piece::isEdgeNum(num)) return;
+	int num1=longEffectNumTable()[num][shortD];
+	if(Piece::isPieceNum(num1) && piecesOnBoard(alt(defense)).test(num1)){
+	  pin_or_open[defense].set(num);
+	}
+      }
+      PieceMask makePinOpen(Square target,Player defense);
+      void makePinOpen(Player defense);
+      template<Player P>
+      void makeKing8Info();
     };
 
-    inline bool operator!=(const NumEffectState& s1,
-			   const NumEffectState& s2)
+    inline bool operator!=(const NumEffectState& s1, const NumEffectState& s2)
     {
       return !(s1==s2);
     }  

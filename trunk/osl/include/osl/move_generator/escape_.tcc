@@ -52,7 +52,7 @@ namespace osl
       void
       blockByMoveOne(const NumEffectState& state, Square pos, Action &action)
       {
-	const PieceMask pieces = state.effectAt(pos) & state.piecesOnBoard(P);
+	const PieceMask pieces = state.effectSetAt(pos) & state.piecesOnBoard(P);
 	int offset = 0;
 	mask_t m = pieces.selectBit<PAWN>();
 	if (m.none()) { 
@@ -201,7 +201,7 @@ namespace osl
 #ifndef NDEBUG
       const bool is_attacked=
 #endif
-	state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attacker);
+	state.template hasEffectAt<PlayerTraits<P>::opponent>(target,attacker);
       assert(is_attacked); // 相手からの利きがないのに呼ぶな
       generateMovesBy<P,TYPE,CheapOnly>(state,p,attacker,action);
     }
@@ -238,7 +238,7 @@ namespace osl
       assert(piece.owner() == P);
       Square target=piece.square();
       Piece attacker;
-      state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attacker);
+      state.template hasEffectAt<PlayerTraits<P>::opponent>(target,attacker);
       generateMoves<P,CheapOnly>(state,piece,attacker,action);
     }
   } // namespace move_generator

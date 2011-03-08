@@ -62,7 +62,7 @@ struct osl::effect_util::EffectUtil::FindThreat
     assert(cur.isPiece());
     if (cur.owner() != target)
       return;
-    if (state.hasEffectBy(target, pos))
+    if (state.hasEffectAt(target, pos))
     {
       if (abs(EvalT::captureValue(cur.ptypeO()))
 	  > attacker_value)

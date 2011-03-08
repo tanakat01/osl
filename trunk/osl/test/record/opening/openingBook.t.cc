@@ -65,7 +65,7 @@ void OpeningBookTest::testMove()
       osl::record::opening::OMove om(m);
       CPPUNIT_ASSERT_EQUAL(m.from(), om.getFrom());
       CPPUNIT_ASSERT_EQUAL(m.to(), om.getTo());
-      CPPUNIT_ASSERT_EQUAL(m.isPromote(), om.isPromote());
+      CPPUNIT_ASSERT_EQUAL(m.isPromotion(), om.isPromotion());
       CPPUNIT_ASSERT_EQUAL(m.capturePtype(), om.getCapturePtype());
       CPPUNIT_ASSERT_EQUAL(m.ptype(), om.getPtype());
       CPPUNIT_ASSERT_EQUAL(m.player(), om.getPlayer());

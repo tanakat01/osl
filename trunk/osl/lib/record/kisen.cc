@@ -304,7 +304,7 @@ OKisenStream::save(const SimpleState& src, const vector<Move> &moves)
     {
       int from = KisenUtils::convertSquare(move.from());
       int to = KisenUtils::convertSquare(move.to());
-      if (move.isPromote())
+      if (move.isPromotion())
       {
 	to += 100;
       }

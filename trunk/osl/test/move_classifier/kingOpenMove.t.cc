@@ -81,7 +81,7 @@ template<typename State>
 static bool isKingOpenMove(const State& state_org,Move move){
   State state = state_org;
   state.makeMove(move);  
-  return state.hasEffectBy(alt(move.player()),state.kingSquare(move.player()));
+  return state.hasEffectAt(alt(move.player()),state.kingSquare(move.player()));
 }
 
 template<class State>
@@ -95,7 +95,7 @@ static void testMoveFile(const std::string& fileName){
     Player turn=state.turn();
     // 敵から王手がかかっている時は扱わない
     // 本当は扱った方が良いが
-    if(state.hasEffectBy(alt(turn),state.kingSquare(turn)))
+    if(state.hasEffectAt(alt(turn),state.kingSquare(turn)))
       continue;
     {
       Store store(allMoves);

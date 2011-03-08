@@ -21,8 +21,8 @@ namespace osl
       template<Player P>
       bool blockingVerticalAttack(NumEffectState const& state,Square pos)
       {
-	PieceMask effect=state.effectAt(pos)&
-	  state.effectAt(pos+DirectionPlayerTraits<U,P>::offset());
+	PieceMask effect=state.effectSetAt(pos)&
+	  state.effectSetAt(pos+DirectionPlayerTraits<U,P>::offset());
 	mask_t mask=effect.getMask(1);  // longは常に1
 	mask&=(state.piecesOnBoard(P).getMask(1)<<8);
 	if((mask&mask_t::makeDirect(PtypeFuns<LANCE>::indexMask<<8)).none()){
@@ -57,7 +57,7 @@ namespace osl
 	Square to=target-DirectionPlayerTraits<U,P>::offset();
 	// Uに相手の駒がある
 	if((canMoveMask.value&(0x10000<<U))==0) return false;
-	PieceMask effect=state.effectAt(to)&state.effectAt(pos);
+	PieceMask effect=state.effectSetAt(to)&state.effectSetAt(pos);
 	mask_t mask=effect.getMask(1);  // longは常に1
 	mask&=(state.piecesOnBoard(P).getMask(1)<<8);
 	mask&=mask_t::makeDirect(PtypeFuns<BISHOP>::indexMask<<8);
@@ -93,7 +93,7 @@ namespace osl
 	if(p.canMoveOn<P>() && 
 	   !state.hasEffectNotMask(altP,pos,~state.pinOrOpen(altP))
 	  ){
-	  mask_t mask=state.effectAt(pos).getMask<KNIGHT>()&mask1;
+	  mask_t mask=state.effectSetAt(pos).getMask<KNIGHT>()&mask1;
 	  if(mask.any()){
 	    if(blockingVerticalAttack<P>(state,pos) ||
 	       blockingDiagonalAttack<P>(state,pos,target,canMoveMask)) return false;
@@ -158,7 +158,7 @@ namespace osl
 	    (canMoveMask.value>>16);
 	  Square drop=target-Board_Table.getOffset<P>(d);
 	  if(blockingMask!=0){
-	    NumBitmapEffect effect=state.effectAt(drop);
+	    NumBitmapEffect effect=state.effectSetAt(drop);
 	    mask_t longEffect=effect.getMask(1)&NumBitmapEffect::longEffectMask();
 	    longEffect&=(state.piecesOnBoard(P).getMask(1)<<8);
 	    if(longEffect.any()){
@@ -166,7 +166,7 @@ namespace osl
 		int j=BitOp::takeOneBit(blockingMask);
 		Direction d1=static_cast<Direction>(j);
 		Square pos=target-Board_Table.getOffset<P>(d1);
-		NumBitmapEffect effect1=state.effectAt(pos);
+		NumBitmapEffect effect1=state.effectSetAt(pos);
 		if(effect1.countEffect(P)>1) continue;
 		mask_t longEffect1=effect1.getMask(1)&longEffect;
 		if(!longEffect1.any()) continue;
@@ -231,7 +231,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
 	    // (D) - 竜以外の利きなし 
 	    Square pos2=pos+Offset(2*dx,0);
 	    if(state.pieceAt(pos2).template canMoveOn<altP>()){
-	      NumBitmapEffect effect2=state.effectAt(pos2);
+	      NumBitmapEffect effect2=state.effectSetAt(pos2);
 	      if(effect2.countEffect(P)==0 ||
 		 (effect2.countEffect(P)==1 &&
 		  effect2.test(p.number())))
@@ -257,7 +257,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
 	  Square pos2=pos+Offset(0,2*dy);
 	  {
 	    if(state.pieceAt(pos2).template canMoveOn<altP>()){
-	      NumBitmapEffect effect2=state.effectAt(pos2);
+	      NumBitmapEffect effect2=state.effectSetAt(pos2);
 	      if(effect2.countEffect(P)==0 ||
 		 (effect2.countEffect(P)==1 &&
 		  effect2.test(p.number())))
@@ -289,14 +289,14 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
   mask_t mask=mask_t::makeDirect((canMoveMask.value>>16)&Immediate_Checkmate_Table.noEffectMask(ptype,d));
   if(mask.any()){
     int num=p.number();
-    NumBitmapEffect effect2=state.effectAt(pos);
+    NumBitmapEffect effect2=state.effectSetAt(pos);
     effect2.reset(num+8);
     mask_t longEffect2=effect2.getMask(1)&NumBitmapEffect::longEffectMask();
     longEffect2&=(state.piecesOnBoard(P).getMask(1)<<8);
     do {
       Direction d1=static_cast<Direction>(mask.takeOneBit());
       Square pos1=target-Board_Table.getOffset<P>(d1);
-      NumBitmapEffect effect1=state.effectAt(pos1);
+      NumBitmapEffect effect1=state.effectSetAt(pos1);
       int count=effect1.countEffect(P);
       // 自分の利きの除去
       if(effect1.test(num)) count--;
@@ -361,7 +361,7 @@ hasCheckmateMoveDir(NumEffectState const& state, Square target,
   Square pos=target-Board_Table.getOffset<P>(d);
   if(state.countEffect(P,pos)<2 &&
      !effect_util::AdditionalEffect::hasEffect(state,pos,P)) return false;
-  PieceMask pieceMask=state.piecesOnBoard(P)&state.effectAt(pos);
+  PieceMask pieceMask=state.piecesOnBoard(P)&state.effectSetAt(pos);
   assert(pos.isOnBoard());
   // 玉で王手をかけない
   pieceMask.reset(KingTraits<P>::index);

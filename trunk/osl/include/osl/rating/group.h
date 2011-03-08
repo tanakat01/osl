@@ -217,7 +217,7 @@ namespace osl
 	const Square front = Board_Table.nextSquare(move.player(), move.to(), U);
 	if (! BadLance::basicMatch(state, move, front))
 	  return -1;
-	const int index = state.hasEffectBy(alt(move.player()), front);
+	const int index = state.hasEffectAt(alt(move.player()), front);
 	return index;
       }
     };

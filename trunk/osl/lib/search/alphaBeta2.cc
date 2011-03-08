@@ -263,7 +263,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
       consumption_here = re_search;
     else if (consumption > 150
 	     && ((parent && parent->inCheck())
-		 || state().hasEffectBy(P, state().kingSquare(alt(P)))))
+		 || state().hasEffectAt(P, state().kingSquare(alt(P)))))
       consumption_here = 150;
     if (consumption_here <= consumption) {
       node_type[this->curDepth()] = PvNode;
@@ -465,7 +465,7 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
     checkmate_limit = countCheckAfterThreatmate(alt(P),2)*320 + 100;
 #ifdef MORE_CHECKMATE_IF_CAPTURE_MAJOR
     if (lastMove().isNormal() && isMajorNonPieceOK(lastMove().capturePtype())
-	&& ! state().hasEffectBy(P, lastMove().to()))
+	&& ! state().hasEffectAt(P, lastMove().to()))
       checkmate_limit += 20000;
 #endif
   }
@@ -738,7 +738,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	  if (this->move_type[this->curDepth()] >= common_t::ALL) {
 	    setKillerMove(best_move.move());
 	    if (best_move.isNormal()
-		&& best_move.move().capturePtype() == PTYPE_EMPTY)
+		&& ! best_move.move().isCapture())
 	    {
 	      const int d = (curLimit()+200)/100;
 	      this->historyTable().add(best_move.move(), d*d);
@@ -798,7 +798,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	    if (this->move_type[this->curDepth()] >= common_t::ALL) {
 	      setKillerMove(best_move.move());
 	      if (best_move.isNormal()
-		  && best_move.move().capturePtype() == PTYPE_EMPTY)
+		  && ! best_move.move().isCapture())
 	      {
 		const int d = (curLimit()+200)/100;
 		this->historyTable().add(best_move.move(), d*d);
@@ -836,7 +836,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	  if (this->move_type[this->curDepth()] >= common_t::ALL) {
 	    setKillerMove(best_move.move());
 	    if (best_move.isNormal()
-		&& best_move.move().capturePtype() == PTYPE_EMPTY)
+		&& ! best_move.move().isCapture())
 	    {
 	      const int d = (curLimit()+200)/100;
 	      this->historyTable().add(best_move.move(), d*d);
@@ -1150,7 +1150,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   // TODO: 玉の回りのtakeback延長
   if (depth_left <= 0) {
     if (record.inCheck()) {
-      if (lastMove().capturePtype() != PTYPE_EMPTY)
+      if (lastMove().isCapture())
 	depth_left +=2;
       else
 	depth_left = 0;
@@ -1503,13 +1503,13 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
     if (has_dominance == DominanceCheck::WIN)
       return this->winByLoop(P);
     // 連続王手駒捨て
-    if (move.capturePtype() == PTYPE_EMPTY) {
+    if (! move.isCapture()) {
       const int sacrifice_count = countSacrificeCheck2(this->curDepth());
       if (sacrifice_count == 2) {
 	// 3回目は指さない
 	const Square to = move.to();
 	int offence = state().countEffect(P, to) + (move.isDrop() ? 1 : 0);
-	const int deffense = state().hasEffectBy(alt(P), to); // max1
+	const int deffense = state().hasEffectAt(alt(P), to); // max1
 	if (offence <= deffense)
 	  offence += AdditionalEffect::count2(state(), to, P);
 	if (offence <= deffense) {
@@ -2202,7 +2202,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (checkmate_node > 0)
   {
     const bool my_king_in_check
-      = this->state().hasEffectBy(alt(P),this->state().kingSquare(P));
+      = this->state().hasEffectAt(alt(P),this->state().kingSquare(P));
     if (my_king_in_check)
     {
       // 相手から王手がかかっている

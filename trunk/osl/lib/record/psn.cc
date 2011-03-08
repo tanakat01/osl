@@ -72,7 +72,7 @@ showXP(Move m)
   if (m.capturePtype() != PTYPE_EMPTY)
     result += 'x';
   result += show(to);
-  if (m.isPromote())
+  if (m.isPromotion())
     result += '+';
   else if (canPromote(m.ptype())
 	   && (from.canPromote(m.player()) || to.canPromote(m.player())))

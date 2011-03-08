@@ -74,16 +74,16 @@ void EffectUtilTest::testCheapest()
   "+\n";
   const NumEffectState state(CsaString(endGameState).getInitialState());
   CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(8,3)),
-		       state.findCheapThreat
+		       state.findCheapAttack
 		       (BLACK, Square(9,3)));
   CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(9,6)),
-		       state.findCheapThreat
+		       state.findCheapAttack
 		       (WHITE, Square(8,8)));
   CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(),
-		       state.findCheapThreat
+		       state.findCheapAttack
 		       (BLACK, Square(2,8)));
   CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(3,2)),
-		       state.findCheapThreat
+		       state.findCheapAttack
 		       (WHITE, Square(2,2)));
 }
 
@@ -104,10 +104,10 @@ void EffectUtilTest::testCheapestPtype()
   "P-00AL\n"
   "+\n";
   const NumEffectState state(CsaString(endGameState).getInitialState());
-  CPPUNIT_ASSERT_EQUAL(PROOK, state.findCheapThreat(BLACK, Square(9,3)).ptype());
-  CPPUNIT_ASSERT_EQUAL(KNIGHT, state.findCheapThreat(WHITE, Square(8,8)).ptype());
-  CPPUNIT_ASSERT_EQUAL(PTYPE_EMPTY, state.findCheapThreat(BLACK, Square(2,8)).ptype());
-  CPPUNIT_ASSERT_EQUAL(GOLD, state.findCheapThreat(WHITE, Square(2,2)).ptype());
+  CPPUNIT_ASSERT_EQUAL(PROOK, state.findCheapAttack(BLACK, Square(9,3)).ptype());
+  CPPUNIT_ASSERT_EQUAL(KNIGHT, state.findCheapAttack(WHITE, Square(8,8)).ptype());
+  CPPUNIT_ASSERT_EQUAL(PTYPE_EMPTY, state.findCheapAttack(BLACK, Square(2,8)).ptype());
+  CPPUNIT_ASSERT_EQUAL(GOLD, state.findCheapAttack(WHITE, Square(2,2)).ptype());
 }
 
 

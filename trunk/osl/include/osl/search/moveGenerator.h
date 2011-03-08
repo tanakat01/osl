@@ -35,7 +35,7 @@ namespace osl
 	if (m.isPass() || m.isDrop()) 
 	  return Piece::SIZE*2+m.ptype();
 	int base = state.pieceOnBoard(m.from()).number();
-	if (m.isPromote())
+	if (m.isPromotion())
 	  return base+ Piece::SIZE;
 	return base;
       }

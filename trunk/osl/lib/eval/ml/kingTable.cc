@@ -420,7 +420,7 @@ void osl::eval::ml::King25Effect::countEffectAndPieces(
     {
       const Square target(x, y);
       count += state.countEffect(attack, target);
-      mask |= state.effectAt(target);
+      mask |= state.effectSetAt(target);
     }
   }
   effect = std::min(255, count);
@@ -550,7 +550,7 @@ void
 	const Square target(x, y);
 	const int count = state.countEffect(Attack, target);
 	defense_count += state.countEffect(alt(Attack), target);
-	mask |= state.effectAt(target);
+	mask |= state.effectSetAt(target);
 	if(count>0){
 	  attack_count += count;
 	  vertical_x |= y_mask;
@@ -570,7 +570,7 @@ void
 	const Square target(x, y);
 	const int count = state.countEffect(Attack, target);
 	defense_count += state.countEffect(alt(Attack), target);
-	mask |= state.effectAt(target);
+	mask |= state.effectSetAt(target);
 	if(count>0){
 	  attack_count += count;
 	  vertical_x |= y_mask;
@@ -650,7 +650,7 @@ King25EmptySquareNoEffect::evalOne(const NumEffectState &state, const CArray<int
       Square target(x, y);
       if (state.pieceAt(target).isEmpty()
 	  && ! /*state.hasEffectNotBy(defense, king_piece, target)*/
-	  (pieces & state.effectAt(target)).any())
+	  (pieces & state.effectSetAt(target)).any())
       {
 	if (defense == BLACK)
 	  result += table[index(x - king.x(), y - king.y())];
@@ -685,7 +685,7 @@ King25EmptySquareNoEffect::evalOne(const NumEffectState &state,
       Square target(x, y);
       if (state.pieceAt(target).isEmpty()
 	  && ! /*state.hasEffectNotBy(defense, king_piece, target)*/
-	  (pieces & state.effectAt(target)).any())
+	  (pieces & state.effectSetAt(target)).any())
       {
 	if (defense == BLACK) 
 	{
@@ -780,7 +780,7 @@ osl::eval::ml::King25EffectEach<Stage>::effectState(
   const NumEffectState &state,
   Square target)
 {
-  if (!state.hasEffectBy(alt(Defense), target))
+  if (!state.hasEffectAt(alt(Defense), target))
   {
     return static_cast<EffectState>(std::min(2, state.countEffect(Defense, target)));
   }
@@ -954,7 +954,7 @@ int
 osl::eval::ml::King25EffectEachBoth::effectStateIndex3(
   const NumEffectState &state, Square target)
 {
-  NumBitmapEffect effect=state.effectAt(target);
+  NumBitmapEffect effect=state.effectSetAt(target);
   const int d_effect=effect.countEffect(Defense);
   const int a_effect=effect.countEffect(PlayerTraits<Defense>::opponent);
   return effect_state_table[a_effect*16+d_effect];
@@ -1740,7 +1740,7 @@ King25Effect3::evalOne(const NumEffectState &state,
   while (attacked.any())
   {
     const Piece piece = state.pieceOf(attacked.takeOneBit());
-    attacking = attacking | state.effectAt(piece.square());
+    attacking = attacking | state.effectSetAt(piece.square());
   }
   attacking = (attacking & state.piecesOnBoard(Attack) & ~king25);
   const int attacked_count = std::min(5, attacking.countBit());

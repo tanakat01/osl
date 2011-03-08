@@ -55,9 +55,9 @@ namespace osl
 	if(p.ptype()==KING){
 	  // 王手がかかっているときには自分の影になっている手も生成してしまう
 	  const Player altP=PlayerTraits<P>::opponent;
-//	  assert(!state.hasEffectBy<altP>(p.square()));
+//	  assert(!state.hasEffectAt<altP>(p.square()));
 	  // 自殺手
-	  if(state.hasEffectBy<altP>(target)) return;
+	  if(state.hasEffectAt<altP>(target)) return;
 	}
 	if(state.pinOrOpen(P).test(p.number())){
 	  Direction d=state.pinnedDir<P>(p);
@@ -93,8 +93,8 @@ namespace osl
       static void generatePiecePtype(const NumEffectState& state,Piece p, Square target, Piece p1,Action& action)
       {
 	if(T==KING){
-	  assert(!state.hasEffectBy(alt(P),p.square()));
-	  if(state.hasEffectBy(alt(P),target)) return;
+	  assert(!state.hasEffectAt(alt(P),p.square()));
+	  if(state.hasEffectAt(alt(P),target)) return;
 	}
 	else if(state.pin(P).test(p.number())){
 	  Direction d=state.pinnedDir<P>(p);

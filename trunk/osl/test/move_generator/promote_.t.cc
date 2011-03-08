@@ -171,7 +171,7 @@ static void testFile(const std::string& fileName)
       }
       for(size_t j=0;j<allMoves.size();j++){
 	Move move=allMoves[j];
-	if(move.isPromote() && move.capturePtype()==PTYPE_EMPTY){
+	if(move.isPromotion() && move.capturePtype()==PTYPE_EMPTY){
 	  CPPUNIT_ASSERT(promoteMoves.isMember(move) ||
 			 (std::cerr << eState << promoteMoves << std::endl << move << std::endl,0)
 			 );
@@ -180,7 +180,7 @@ static void testFile(const std::string& fileName)
       for(size_t j=0;j<promoteMoves.size();j++){
 	Move move=promoteMoves[j];
 	CPPUNIT_ASSERT(eState.isValidMove(move,true)  
-		       && move.isPromote() 
+		       && move.isPromotion() 
 		       && move.capturePtype()==PTYPE_EMPTY);
       }
     }
@@ -198,13 +198,13 @@ static void testFile(const std::string& fileName)
       }
       for(size_t j=0;j<allMoves.size();j++){
 	const Move move=allMoves[j];
-	if (move.isPromote()){
+	if (move.isPromotion()){
 	  CPPUNIT_ASSERT(promoteMoves.isMember(move));
 	}
       }
       for(size_t j=0;j<promoteMoves.size();j++){
 	Move move=promoteMoves[j];
-	CPPUNIT_ASSERT(eState.isValidMove(move,true)  && move.isPromote());
+	CPPUNIT_ASSERT(eState.isValidMove(move,true)  && move.isPromotion());
       }
     }
     eState.makeMove(moves[i]);

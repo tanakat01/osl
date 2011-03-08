@@ -31,7 +31,7 @@ namespace osl
 	  {
 	    Square position(x, y);
 	    if (state.pieceOnBoard(position).isEmpty()
-		&& !state.hasEffectBy(alt(P), position))
+		&& !state.hasEffectAt(alt(P), position))
 	    {
 	      if (has_rook)
 	      {

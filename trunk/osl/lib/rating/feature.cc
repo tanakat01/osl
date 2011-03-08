@@ -58,7 +58,7 @@ struct osl::rating::ImmediateAddSupport::Test
   {
     const Piece attacked = state.pieceAt(last_attack);
     if (attacked.isOnBoardByOwner(state.turn())
-	&& state.hasEffectFromTo(move.ptypeO(), move.to(), last_attack))
+	&& state.hasEffectIf(move.ptypeO(), move.to(), last_attack))
       *result = true;
   }
 };
@@ -114,7 +114,7 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
     while (m.any()) {
       const Piece p = state.pieceOf(m.takeOneBit());
       if (state.hasEffectByPiece(last_piece, p.square())
-	  && state.hasEffectFromTo(move.ptypeO(), move.to(), p.square())) {
+	  && state.hasEffectIf(move.ptypeO(), move.to(), p.square())) {
 	result = true;
 	break;
       }
@@ -125,7 +125,7 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
       while (m.any()) {
 	const Piece p = state.pieceOf(m.takeOneBit()+32);
 	if (state.hasEffectByPiece(last_piece, p.square())
-	    && state.hasEffectFromTo(move.ptypeO(), move.to(), p.square())) {
+	    && state.hasEffectIf(move.ptypeO(), move.to(), p.square())) {
 	  result = true;
 	  break;
 	}

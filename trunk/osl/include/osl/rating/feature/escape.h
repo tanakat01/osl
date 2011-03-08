@@ -35,7 +35,7 @@ namespace osl
       {
 	return move.oldPtype() == self
 	  && ! move.isDrop()
-	  && state.findCheapThreat(alt(move.player()), move.from()).ptype()== attack;
+	  && state.findCheapAttack(alt(move.player()), move.from()).ptype()== attack;
       }
     };
 
@@ -45,7 +45,7 @@ namespace osl
       ToSupported() : Feature("TS") {}
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	return state.hasEffectBy(move.player(), move.to());
+	return state.hasEffectAt(move.player(), move.to());
       }
     };
 
@@ -67,7 +67,7 @@ namespace osl
 	const Move last_move = env.history.lastMove();
 	if (! last_move.isNormal() || last_move.ptype() != attack)
 	  return false;
-	return state.hasEffectFromTo(last_move.ptypeO(), last_move.to(), move.from());
+	return state.hasEffectIf(last_move.ptypeO(), last_move.to(), move.from());
       }
     };
 

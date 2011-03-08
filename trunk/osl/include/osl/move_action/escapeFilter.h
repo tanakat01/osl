@@ -28,7 +28,7 @@ namespace osl
 
       Piece findThreat(Square to) const
       {
-	Piece attack = state.findCheapThreatNotBy(alt(P), to, state.pinOrOpen(alt(P))); // == pin
+	Piece attack = state.findCheapAttackNotBy(alt(P), to, state.pinOrOpen(alt(P))); // == pin
 	if (! attack.isEmpty())
 	  return attack;
 	if (! has_long)
@@ -79,14 +79,14 @@ namespace osl
 	: state(s), action(action),
 	  attack_pin(state.pin(alt(P))), defense_pin(state.pin(P)),
 	  removed(state.pieceAt(pos)), 
-	  has_long(state.selectLong(pos, alt(P)).any()),
-	  has_long_support(state.selectLong(pos, P).any())
+	  has_long(state.longEffectAt(pos, alt(P)).any()),
+	  has_long_support(state.longEffectAt(pos, P).any())
       {
 	assert(removed.isPiece());
 	assert(removed.owner() == P);
 
 	if (ptype == PTYPE_EMPTY)
-	  ptype = state.findCheapThreatNotBy(alt(P), pos, state.pinOrOpen(alt(P))).ptype();
+	  ptype = state.findCheapAttackNotBy(alt(P), pos, state.pinOrOpen(alt(P))).ptype();
 	attacking = ptype;
 	value = eval::Ptype_Eval_Table.captureValue(newPtypeO(WHITE, ptype));
 	my_value = eval::Ptype_Eval_Table.captureValue(newPtypeO(WHITE, removed.ptype()))

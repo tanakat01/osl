@@ -33,7 +33,7 @@ namespace osl
 	BOOST_STATIC_ASSERT((PtypeFuns<T>::hasLongMove));
 	if(!state.pieceAt(to).isEmpty())return false;
 	mask_t e1=state.piecesOnBoard(PlayerTraits<P>::opponent).getMask(PtypeFuns<T>::indexNum);
-	mask_t e2=state.effectAt(to).getMask(PtypeFuns<T>::indexNum)>>8;
+	mask_t e2=state.effectSetAt(to).getMask(PtypeFuns<T>::indexNum)>>8;
 	mask_t e3=e1 & e2 & mask_t::makeDirect(PtypeFuns<T>::indexMask);
 	while(!e3.none()){
 	  int num=e3.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);

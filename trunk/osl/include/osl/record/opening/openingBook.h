@@ -26,7 +26,7 @@ namespace osl
 	  const int bitTo = (to.isPieceStand() ? 0 : 
 			     (to.x() << 12 | to.y() << 8));
 	  value = (bitFrom | bitTo |
-		   static_cast<unsigned int>(m.isPromote()) << 19 |
+		   static_cast<unsigned int>(m.isPromotion()) << 19 |
 		   static_cast<unsigned int>(m.capturePtype()) << 20 |
 		   static_cast<unsigned int>(m.ptype()) << 24 |
 		   static_cast<int>(m.player()) << 28);
@@ -45,7 +45,7 @@ namespace osl
 	  else
 	    return Square((value >> 12) & 0xf, (value >> 8) & 0xf);
 	}
-	bool isPromote()
+	bool isPromotion()
 	{
 	  return (value >> 19) & 1;
 	}
@@ -63,7 +63,7 @@ namespace osl
 	}
 
 	operator Move() { return Move(getFrom(), getTo(), getPtype(),
-					 getCapturePtype(), isPromote(),
+					 getCapturePtype(), isPromotion(),
 					 getPlayer()); }
 	operator int() { return value; }
       private:

@@ -256,7 +256,7 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
 
   const NumEffectState& state = sstate.state();
   const Piece king = state.kingPiece<P>();
-  assert(state.hasEffectBy(alt(P), king.square()));
+  assert(state.hasEffectAt(alt(P), king.square()));
 
   MoveVector src;
   move_generator::GenerateEscape<P>::generate(state,king,src);
@@ -461,8 +461,7 @@ MoveGenerator::generateAll(const SearchState2& sstate)
     int limit = move.logProb();
     if (this->limit >= 400) {
       using namespace move_classifier;
-      if (m.capturePtype() != PTYPE_EMPTY
-	  || m.isPromote()
+      if (m.isCaptureOrPromotion()
 	  || (in_pv && MoveAdaptor<Check<P> >::isMember(state, move.move())))
 	limit = std::min(limit, 400);
     }
@@ -472,7 +471,7 @@ MoveGenerator::generateAll(const SearchState2& sstate)
       if (! m.isDrop()) {
 	assert(! (env.my_pin.test(state.pieceOnBoard(m.from()).number())
 		  && move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to())));
-	assert(! (m.ptype() == KING && state.hasEffectBy(alt(P), m.to())));
+	assert(! (m.ptype() == KING && state.hasEffectAt(alt(P), m.to())));
       }
 #endif
       moves.push_back(MoveLogProb(move.move(), limit));

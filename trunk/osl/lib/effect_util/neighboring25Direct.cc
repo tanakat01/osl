@@ -8,8 +8,7 @@ Neighboring25Direct::hasEffectFromTo(const NumEffectState& state,
 				     Square target, Offset offset)
 {
   target += offset; // 25 近傍全て試すなら手番による符合変換は不要
-  return target.isOnBoard()
-    && state.hasEffectFromTo(ptypeo, from, target);
+  return target.isOnBoard() && state.hasEffectIf(ptypeo, from, target);
 }
 
 bool osl::effect_util::

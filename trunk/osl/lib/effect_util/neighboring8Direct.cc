@@ -85,7 +85,7 @@ hasEffectFromTo(const NumEffectState& state, PtypeO ptypeo, Square from,
 {
   target += Board_Table.getOffsetForBlack(d); // 8 近傍全て試すなら手番による符合変換は不要
   return target.isOnBoard()
-    && state.hasEffectFromTo(ptypeo, from, target);
+    && state.hasEffectIf(ptypeo, from, target);
 }
 
 bool osl::effect_util::Neighboring8Direct::
