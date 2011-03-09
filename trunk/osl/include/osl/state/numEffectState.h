@@ -342,23 +342,21 @@ namespace osl
 	return (pieces_onboard&effectSetAt(target)).any();
       }
       /**
-       * pinされている駒以外からの利きがない
+       * pinされている駒, 玉以外からの利きがない
        */
-      template<Player P>
-      bool hasEffectByNotPinned(Square target) const{
+      bool hasEffectByNotPinnedAndKing(Player pl,Square target) const{
 	assert(target.isOnBoard());
-	PieceMask m=piecesOnBoard(P)& ~pinOrOpen(alt(P)) & effectSetAt(target);
+	PieceMask m=piecesOnBoard(pl)& ~pinOrOpen(pl) & effectSetAt(target);
+	m.clearBit<KING>();
 	return m.any();
       }
-      /** 
-       * 対象とするマスにあるプレイヤーの(指定した駒以外の)利きがあるかどうか.
-       * @param player 攻撃側
-       * @param piece 攻撃側の駒
-       * @param target 対象のマス
+      /**
+       * pinされている駒以外からの利きがない
        */
-      bool hasEffectNotMask(Player player,Square target,PieceMask const& notMask) const {
-	PieceMask pieces_onboard=piecesOnBoard(player);
-	return (pieces_onboard&effectSetAt(target)&notMask).any();
+      bool hasEffectByNotPinned(Player pl,Square target) const{
+	assert(target.isOnBoard());
+	PieceMask m=piecesOnBoard(pl)& ~pinOrOpen(pl) & effectSetAt(target);
+	return m.any();
       }
       /** 
        * 二つ以上の駒から利きがある.

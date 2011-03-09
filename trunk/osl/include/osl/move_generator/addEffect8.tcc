@@ -35,7 +35,7 @@ namespace osl
 	  if(state.pieceAt(pos).isEmpty() &&
 	     (T!=PAWN || !state.isPawnMaskSet<P>(pos.x()))){
 	    if((T==BISHOP || T==ROOK) && 
-	       state.hasEffectByNotPinned<PlayerTraits<P>::opponent>(pos)) continue;
+	       state.hasEffectByNotPinnedAndKing(alt(P),pos)) continue;
 	    action.dropMove(pos,T,P);
 	  }
 	}

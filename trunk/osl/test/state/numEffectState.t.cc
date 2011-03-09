@@ -45,7 +45,8 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testHasEffectPiece);
   CPPUNIT_TEST(testHasEffectDir);
   CPPUNIT_TEST(testHasEffectByPtype);
-
+  CPPUNIT_TEST(testHasEffectByNotPinned);
+  CPPUNIT_TEST(testHasEffectByNotPinnedAndKing);
   CPPUNIT_TEST(testCountEffect2);
   CPPUNIT_TEST(testCountEffect);
   CPPUNIT_TEST(testCountEffectPin);
@@ -64,7 +65,6 @@ class EffectTest : public CppUnit::TestFixture
 
   CPPUNIT_TEST(testFindCheapThreat);
   CPPUNIT_TEST(testFindThreatenedPiece);
-
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::NumEffectState state;
@@ -88,6 +88,8 @@ public:
   void testHasEffectPiece();
   void testHasEffectDir();
   void testHasEffectByPtype();
+  void testHasEffectByNotPinned();
+  void testHasEffectByNotPinnedAndKing();
 
   void testCountEffect2();
   void testCountEffect();
@@ -558,6 +560,63 @@ void EffectTest::testHasEffectByPtype()
 }
 
 
+void EffectTest::testHasEffectByNotPinned()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI * -OU * -KE-KY\n"
+			   "P2 *  *  *  *  *  * -KI *  * \n"
+			   "P3-FU *  * -FU-FU-FU * -FU-FU\n"
+			   "P4 *  * -FU * -GI * -FU-GI * \n"
+			   "P5 * -FU * +FU *  *  *  *  * \n"
+			   "P6-KA+FU+FU-HI *  *  *  *  * \n"
+			   "P7+FU+KI+KE *  * +FU+FU * +FU\n"
+			   "P8 *  *  * +GI *  * +GI+HI+KA\n"
+			   "P9+KY *  * +OU * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00FU\n"
+			   "+\n").getInitialState());
+    // 68銀はpinned
+    CPPUNIT_ASSERT(!state.hasEffectByNotPinned(BLACK,Square(5,7)));
+    // 67は銀で取れるが，pinnedな銀なのでfalse
+    CPPUNIT_ASSERT(!state.hasEffectByNotPinned(BLACK,Square(6,7)));
+    // 98は関係ない香車による利きあり
+    CPPUNIT_ASSERT(state.hasEffectByNotPinned(BLACK,Square(9,8)));
+    // 88はpinnedの金による利きのみ
+    CPPUNIT_ASSERT(!state.hasEffectByNotPinned(BLACK,Square(8,8)));
+    
+  }
+}
+
+void EffectTest::testHasEffectByNotPinnedAndKing()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI * -OU * -KE-KY\n"
+			   "P2 *  *  *  *  *  * -KI *  * \n"
+			   "P3-FU *  * -FU-FU-FU * -FU-FU\n"
+			   "P4 *  * -FU * -GI * -FU-GI * \n"
+			   "P5 * -FU * +FU *  *  *  *  * \n"
+			   "P6-KA+FU+FU-HI *  *  *  *  * \n"
+			   "P7+FU+KI+KE *  * +FU+FU * +FU\n"
+			   "P8 *  *  * +GI *  * +GI+HI+KA\n"
+			   "P9+KY *  * +OU * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00FU\n"
+			   "+\n").getInitialState());
+    // 68銀はpinned
+    CPPUNIT_ASSERT(!state.hasEffectByNotPinnedAndKing(BLACK,Square(5,7)));
+    // 67は銀で取れるが，pinnedな銀なのでfalse
+    CPPUNIT_ASSERT(!state.hasEffectByNotPinnedAndKing(BLACK,Square(6,7)));
+    // 98は関係ない香車による利きあり
+    CPPUNIT_ASSERT(state.hasEffectByNotPinnedAndKing(BLACK,Square(9,8)));
+    // 88はpinnedの金による利きのみ
+    CPPUNIT_ASSERT(!state.hasEffectByNotPinnedAndKing(BLACK,Square(8,8)));
+    // 78は玉の利きのみ
+    CPPUNIT_ASSERT(!state.hasEffectByNotPinnedAndKing(BLACK,Square(7,8)));
+    
+  }
+}
 
 static void testFile(const std::string& fileName)
 {
