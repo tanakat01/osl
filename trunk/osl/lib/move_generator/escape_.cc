@@ -47,8 +47,10 @@ namespace osl
     template void Escape<move_action::Store>::generateKingEscape<WHITE, false>(osl::state::NumEffectState const&, osl::move_action::Store&);
     template void Escape<move_action::Store>::generateKingEscape<BLACK, true>(osl::state::NumEffectState const&, osl::move_action::Store&);
     template void Escape<move_action::Store>::generateKingEscape<WHITE, true>(osl::state::NumEffectState const&, osl::move_action::Store&);
-    template void Escape<move_action::Store>::generateBlockingKing<BLACK,false>(const NumEffectState& state,Piece p,Square from,move_action::Store &action);
-    template void Escape<move_action::Store>::generateBlockingKing<WHITE,false>(const NumEffectState& state,Piece p,Square from,move_action::Store &action);
+    template void Escape<move_action::Store>::generateBlockingKing<BLACK,false>(const NumEffectState&,Piece,Square,move_action::Store&);
+    template void Escape<move_action::Store>::generateBlockingKing<WHITE,false>(const NumEffectState&,Piece,Square,move_action::Store&);
+    template void Escape<move_action::Store>::generateBlocking<BLACK,true>(const NumEffectState&,Piece,Square,Square,move_action::Store&);
+    template void Escape<move_action::Store>::generateBlocking<WHITE,true>(const NumEffectState&,Piece,Square,Square,move_action::Store&);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

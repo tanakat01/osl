@@ -77,10 +77,10 @@ namespace osl
 				  Move& best_move, Move last_move=Move::INVALID());
 #endif
       template <Player P>
-      bool isLosingState(int node_limit, NumEffectState& state, 
+      bool isLosingState(int node_limit, const NumEffectState& state, 
 			 const HashKey& key, const PathEncoding& path,
 			 Move last_move=Move::INVALID());
-      bool isLosingState(int node_limit, NumEffectState& state, 
+      bool isLosingState(int node_limit, const NumEffectState& state, 
 			 const HashKey& key, const PathEncoding& path,
 			 Move last_move=Move::INVALID());
 
