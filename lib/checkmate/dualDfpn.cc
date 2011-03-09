@@ -372,11 +372,7 @@ DualDfpn::runGC(bool verbose, size_t memory_use_ratio_1000)
 
 
 template <osl::Player P>
-osl::ProofDisproof
-#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
-__attribute__ ((noinline))
-#endif
- osl::checkmate::
+osl::ProofDisproof osl::checkmate::
 DualDfpn::findProof(int node_limit, const NumEffectState& state, 
 		    const HashKey& key, const PathEncoding& path,
 		    Move& best_move, Move last_move)
@@ -500,11 +496,7 @@ DualDfpn::isWinningState(int node_limit, const NumEffectState& state,
 
 #ifdef OSL_DFPN_SMP
 template <osl::Player P>
-bool
-#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
-__attribute__ ((noinline))
-#endif
-osl::checkmate::
+bool osl::checkmate::
 DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state, 
 				 const HashKey& key, const PathEncoding& path,
 				 Move& best_move, Move last_move)
@@ -553,11 +545,8 @@ DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state,
 
 template <osl::Player P>
 bool
-#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
-__attribute__ ((noinline))
-#endif
  osl::checkmate::
-DualDfpn::isLosingState(int node_limit, NumEffectState& state, 
+DualDfpn::isLosingState(int node_limit, const NumEffectState& state, 
 			const HashKey& key, const PathEncoding& path,
 			Move last_move)
 {
@@ -572,7 +561,7 @@ DualDfpn::isLosingState(int node_limit, NumEffectState& state,
 }
 
 bool osl::checkmate::
-DualDfpn::isLosingState(int node_limit, NumEffectState& state, 
+DualDfpn::isLosingState(int node_limit, const NumEffectState& state, 
 			  const HashKey& key, const PathEncoding& path,
 			  Move last_move)
 {
@@ -649,6 +638,29 @@ const osl::checkmate::DfpnTable& osl::checkmate::
 DualDfpn::table(Player attack) const
 {
   return shared->table[attack];
+}
+
+namespace osl
+{
+  template ProofDisproof checkmate::DualDfpn::findProof<BLACK>
+  (int, const NumEffectState&, const HashKey&, const PathEncoding&,
+   Move&, Move);
+  template ProofDisproof checkmate::DualDfpn::findProof<WHITE>
+  (int, const NumEffectState&, const HashKey&, const PathEncoding&,
+   Move&, Move);
+
+
+  template bool checkmate::DualDfpn::isLosingState<BLACK>
+  (int, const NumEffectState&, const HashKey&, const PathEncoding&, Move);
+  template bool checkmate::DualDfpn::isLosingState<WHITE>
+  (int, const NumEffectState&, const HashKey&, const PathEncoding&, Move);
+
+#ifdef OSL_DFPN_SMP
+  template bool　checkmate::DualDfpn::isWinningStateParallel<BLACK>
+  (int, const NumEffectState&, const HashKey&, const PathEncoding&, Move&, Move);
+  template bool　checkmate::DualDfpn::isWinningStateParallel<WHITE>
+  (int, const NumEffectState&, const HashKey&, const PathEncoding&, Move&, Move);
+#endif
 }
 
 /* ------------------------------------------------------------------------- */

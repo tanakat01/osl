@@ -1070,7 +1070,7 @@ void osl::NumEffectState::
 forEachEffectOfPiece(Piece piece,Action & action) const 
 {
   Square pieceSquare = piece.square();
-  switch (piece.ptypeO()) {
+  switch ((int)piece.ptypeO()) {
   case NEW_PTYPEO(WHITE,PAWN): forEachEffectOfPiece<WHITE,PAWN,Action>(pieceSquare,action); break;
   case NEW_PTYPEO(WHITE,LANCE): forEachEffectOfPiece<WHITE,LANCE,Action>(pieceSquare,action); break;
   case NEW_PTYPEO(WHITE,KNIGHT): forEachEffectOfPiece<WHITE,KNIGHT,Action>(pieceSquare,action); break;
