@@ -251,6 +251,47 @@ void ImmediateCheckmateTest::testMoveShort()
   }
   {
     SimpleState sstate=CsaString(
+				 "P1-KY *  *  *  * -OU-GI * -KY\n"
+				 "P2 *  *  * +NK *  *  *  *  * \n"
+				 "P3 *  *  *  * -KI-KI+NK-FU * \n"
+				 "P4-FU * -FU *  *  *  * -KI-FU\n"
+				 "P5 *  *  * +KE-FU+FU-FU *  * \n"
+				 "P6+FU-HI+FU *  *  *  * +FU+FU\n"
+				 "P7 *  *  * -KA * -FU *  *  * \n"
+				 "P8 *  *  *  *  *  * +GI+OU * \n"
+				 "P9+KY *  *  *  * +KI *  * +KY\n"
+				 "P+00KA00GI00FU\n"
+				 "P-00HI00GI00KE00FU00FU00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // +6553KE is captured by 4353KI
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY *  *  *  * -OU-GI * -KY\n"
+				 "P2 *  *  * +NK *  *  *  *  * \n"
+				 "P3 *  *  *  * -KI-KI+NK-FU * \n"
+				 "P4-FU * -FU *  * +HI * -KI-FU\n"
+				 "P5 *  *  * +KE-FU+FU-FU *  * \n"
+				 "P6+FU-HI+FU *  *  *  * +FU+FU\n"
+				 "P7 *  *  * -KA * -FU *  *  * \n"
+				 "P8 *  *  *  *  *  * +GI+OU * \n"
+				 "P9+KY *  *  *  * +KI *  * +KY\n"
+				 "P+00KA00GI00FU\n"
+				 "P-00GI00KE00FU00FU00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // +6553KE is valid because 43KI is pinned
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove == Move(Square(6,5),Square(5,3),KNIGHT,GOLD,false,BLACK));
+  }
+  {
+    SimpleState sstate=CsaString(
 				 "P1-KY-KE * -FU *  *  *  * -KY\n"
 				 "P2 *  *  *  *  *  * -GI *  * \n"
 				 "P3-FU-FU-FU *  *  * -GI * -FU\n"

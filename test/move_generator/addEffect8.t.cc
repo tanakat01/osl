@@ -139,10 +139,10 @@ void AddEffect8Test::testDropShort()
 		"P4 *  * +FU-FU *  *  *  *  *\n"
 		"P5 *  * -KE * +FU *  * +FU *\n"
 		"P6+KE *  * +FU+GI-FU *  * +FU\n"
-		"P7 *  * -UM *  *  *  *  *  *\n"
+		"P7 *  *  *  *  *  *  *  *  *\n"
 		"P8 *  *  *  *  *  *  *  *  * \n"
 		"P9 * +OU * -GI *  *  *  * -NG\n"
-		"P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+		"P+00HI00KA00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
 		"P-00KI00KY00FU00FU\n"
 		"P-00AL\n"
 		"+\n"
@@ -162,6 +162,37 @@ void AddEffect8Test::testDropShort()
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(2,2),GOLD,BLACK)));
     // 二歩
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(2,2),PAWN,BLACK)));
+    // 玉以外から取られる飛車は生成しない
+    CPPUNIT_ASSERT(!moves.isMember(Move(Square(2,2),ROOK,BLACK)));
+    // 玉以外から取られない角生成する
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,1),BISHOP,BLACK)));
+  }
+  {
+    SimpleState state=
+      CsaString(
+		"P1+NY+TO *  *  *  * -OU * -KY\n"
+		"P2 *  *  *  *  * -KE-KI *  * \n"
+		"P3 *  *  *  * +UM *  * -FU-FU\n"
+		"P4 *  * +FU-FU *  *  *  * -KI\n"
+		"P5 *  * -KE * +FU *  * +FU-GI\n"
+		"P6+KE *  * +FU+GI-FU+HI * +FU\n"
+		"P7 *  *  *  *  *  *  *  *  *\n"
+		"P8 *  *  *  *  *  *  *  *  * \n"
+		"P9 * +OU * -GI *  *  *  * -NG\n"
+		"P+00HI00KA00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+		"P-00KI00KY00FU00FU\n"
+		"P-00AL\n"
+		"+\n"
+		).getInitialState();
+    NumEffectState eState(state);
+    MoveVector moves;
+    {
+      move_action::Store store(moves);
+      GenerateAddEffect8::generate(BLACK,eState,store);
+    }
+    // pinnedなら飛車角もdropする
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,2),ROOK,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(2,1),BISHOP,BLACK)));
   }
 }
 
@@ -246,7 +277,7 @@ void AddEffect8Test::testDropLong()
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(7,6),BISHOP,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(8,7),BISHOP,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Square(9,8),BISHOP,BLACK)));
-    CPPUNIT_ASSERT(!moves.isMember(Move(Square(4,1),BISHOP,BLACK)));
+    CPPUNIT_ASSERT(moves.isMember(Move(Square(4,1),BISHOP,BLACK)));
 
     CPPUNIT_ASSERT(!moves.isMember(Move(Square(2,4),BISHOP,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Square(1,5),BISHOP,BLACK)));
@@ -707,7 +738,7 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
   if(isCheckMove(state,move)) return false;
   // 飛車角は相手の利きのあるところにはdropしない
   if(!move.from().isOnBoard() && (ptype==ROOK || ptype==BISHOP) &&
-     state.hasEffectAt(alt(pl),move.to())) return false;
+     state.hasEffectByNotPinnedAndKing(alt(pl),move.to())) return false;
   state.makeMove(move);
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
@@ -823,7 +854,7 @@ static bool isAddEffect8Drop(const NumEffectState& state_org,Move move){
   // ただ捨ての飛車角
   if(!move.from().isOnBoard() && 
      (move.ptype()==ROOK || move.ptype()==BISHOP) &&
-     state.hasEffectAt(alt(pl),move.to())) return false;
+     state.hasEffectByNotPinnedAndKing(alt(pl),move.to())) return false;
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
     Square pos=kingSquare+Board_Table.getOffsetForBlack(d);

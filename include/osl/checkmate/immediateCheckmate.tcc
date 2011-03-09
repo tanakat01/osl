@@ -91,7 +91,7 @@ namespace osl
 	const Player altP=PlayerTraits<P>::opponent;
 	Piece p=state.pieceAt(pos);
 	if(p.canMoveOn<P>() && 
-	   !state.hasEffectNotMask(altP,pos,~state.pinOrOpen(altP))
+	   !state.hasEffectByNotPinned(altP,pos)
 	  ){
 	  mask_t mask=state.effectSetAt(pos).getMask<KNIGHT>()&mask1;
 	  if(mask.any()){
