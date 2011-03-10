@@ -342,7 +342,7 @@ namespace osl
 	return (pieces_onboard&effectSetAt(target)).any();
       }
       /**
-       * pinされている駒, 玉以外からの利きがない
+       * {pinされている駒, 玉以外}からの利きがある.
        */
       bool hasEffectByNotPinnedAndKing(Player pl,Square target) const{
 	assert(target.isOnBoard());
@@ -351,7 +351,7 @@ namespace osl
 	return m.any();
       }
       /**
-       * pinされている駒以外からの利きがない
+       * pinされている駒以外からの利きがある.
        */
       bool hasEffectByNotPinned(Player pl,Square target) const{
 	assert(target.isOnBoard());
