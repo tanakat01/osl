@@ -1179,7 +1179,7 @@ Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
 
   Node& root = tree->node[0];
   try {
-    tree->state = state;
+    tree->state.copyFrom(state);
     tree->depth = 0;
     root.hash_key = key;
     root.path = path;
@@ -1248,7 +1248,7 @@ Dfpn::tryProofMain(const NumEffectState& state, const HashKey& key,
     return ProofDisproof();
   path_table->clear();
   
-  tree->state = state;
+  tree->state.copyFrom(state);
   node_count = tree->depth = 0;
   node_count_limit = root_proof_simulation_limit;
 
@@ -1310,7 +1310,7 @@ Dfpn::hasEscapeMove(const NumEffectState& state,
 
   Node& root = tree->node[0];  
   try {
-    tree->state = state;
+    tree->state.copyFrom(state);
     tree->depth = 0;
     root.hash_key = key;
     root.path = path;
