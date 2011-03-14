@@ -115,8 +115,7 @@ void MPFeatureSetTest::testGenerateLogProb()
 	CPPUNIT_ASSERT(l.pin == r.pin);
 	CPPUNIT_ASSERT(l.threatmate_move == r.threatmate_move);
 	CPPUNIT_ASSERT(l.sendoffs == r.sendoffs);
-	CPPUNIT_ASSERT(l.pinned_gold == r.pinned_gold);
-	CPPUNIT_ASSERT(l.pinned_silver == r.pinned_silver);
+	CPPUNIT_ASSERT(l.exchange_pins == r.exchange_pins);
 	CPPUNIT_ASSERT(l.move_candidate_exists == r.move_candidate_exists);
 	CPPUNIT_ASSERT(HashKey(l.copy) == HashKey(r.copy));
       }

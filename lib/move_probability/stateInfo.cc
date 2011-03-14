@@ -61,8 +61,8 @@ StateInfo::finishUpdate()
   const Square king = state->kingSquare(alt(turn));
   effect_util::SendOffSquare::find(turn, *state, king, sendoffs);
 
-  LureGold::updateCache(*this);
-  LureSilver::updateCache(*this);
+  updatePinnedGenerals(BLACK);
+  updatePinnedGenerals(WHITE);
 
   makePinOfLongPieces();
   for (int d=SHORT8_DIRECTION_MIN; d<=SHORT8_DIRECTION_MAX; ++d) {
@@ -171,6 +171,75 @@ StateInfo::findCheckmateDefender(const NumEffectState& state, Player king)
   return std::make_pair(Piece::EMPTY(), Square());
 }
 
+void osl::move_probability::
+StateInfo::updatePinnedGenerals(Player owner)
+{
+  exchange_pins[owner].clear();
+  PieceMask attacked = state->piecesOnBoard(owner)
+    & state->effectedMask(owner) & state->effectedMask(alt(owner));
+  while (attacked.any()) {
+    const Piece p = state->pieceOf(attacked.takeOneBit());
+    const int a = state->countEffect(alt(owner), p.square());
+    const int d = state->countEffect(owner, p.square());
+    if (d != a)
+      continue;
+    const Piece attack_p = state->findCheapAttack(alt(owner), p.square());
+    const Piece support = state->findCheapAttack(owner, p.square());
+    if (support.ptype() == PAWN || support.ptype() == LANCE)
+      continue;
+    unsigned int directions = Ptype_Table.getMoveMask(support.ptype());
+    while (directions) {
+      Direction d = static_cast<Direction>(misc::BitOp::bsf(directions));
+      directions &= directions-1;
+      Square target = support.square() + Board_Table.getOffset(owner, d);
+      if (target == p.square())
+	continue;
+      Piece tp = state->pieceAt(target);
+      if (tp.isEmpty() || tp.isOnBoardByOwner(owner)) {
+	assert(state->hasEffectByPiece(support, target));
+	if (state->countEffect(owner, target)
+	    <= state->countEffect(alt(owner), target)+1
+	    - state->hasEffectByPiece(attack_p, target)
+	    && ! state->hasEffectIf(support.ptypeO(), target, p.square()))
+	  exchange_pins[owner].push_back
+	    (PinnedGeneral(support, p, target));
+      }
+    }
+  }
+}
+
+osl::Move osl::move_probability::
+StateInfo::findShortThreatmate(const NumEffectState& state, Move last_move)
+{
+  if (state.inCheck())
+    return Move();
+  NumEffectState copy(state);
+  copy.changeTurn();
+  checkmate::FixedDepthSearcher searcher(copy);
+
+  Move best_move;
+  const ProofDisproof pdp
+    = searcher.hasCheckmateMoveOfTurn(2, best_move);
+  if (pdp.isCheckmateSuccess())
+    return best_move;
+  if (pdp.isFinal())
+    return Move();
+  if (last_move.isNormal() && Neighboring8Direct::hasEffect
+      (state, last_move.ptypeO(), last_move.to(), state.kingSquare(state.turn()))) {
+    const ProofDisproof pdp4
+      = searcher.hasCheckmateMoveOfTurn(4, best_move);
+    if (pdp4.isCheckmateSuccess()) 
+      return best_move;
+    if (state.hasPieceOnStand<GOLD>(alt(state.turn()))) {
+      const ProofDisproof pdp6
+	= searcher.hasCheckmateMoveOfTurn(6, best_move);
+      if (pdp6.isCheckmateSuccess())
+	return best_move;
+    }
+  }
+  return Move();
+}
+
 bool osl::move_probability::operator==(const StateInfo& l, const StateInfo& r)
 {
   for (int x=1; x<=9; ++x) {
@@ -193,8 +262,7 @@ bool osl::move_probability::operator==(const StateInfo& l, const StateInfo& r)
     && l.last_add_effect == r.last_add_effect
     && l.pin == r.pin && l.threatmate_move == r.threatmate_move
     && l.sendoffs == r.sendoffs
-    && l.pinned_gold == r.pinned_gold
-    && l.pinned_silver == r.pinned_silver
+    && l.exchange_pins == r.exchange_pins
     && l.move_candidate_exists == r.move_candidate_exists
     && l.checkmate_defender == r.checkmate_defender
     && HashKey(l.copy) == HashKey(r.copy);

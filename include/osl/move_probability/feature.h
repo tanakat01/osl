@@ -1160,87 +1160,66 @@ namespace osl
       }
     };
 
-    class LureGold : public Feature
+    class LureDefender : public Feature
     {
     public:
       enum {
-	ONE_DIM = PTYPE_SIZE*PTYPE_SIZE*2,
-	ATTACK_DIM = ONE_DIM*2,
+	ATTACK_DIM = PTYPE_SIZE*PTYPE_SIZE*PTYPE_SIZE,
 	DIM = ATTACK_DIM*3,
       };
-      LureGold() : Feature("LureGold", DIM)
+      LureDefender() : Feature("LureDefender", DIM)
       {
       }
-      static double match(const NumEffectState& state, Move move, 
+      static double match(const NumEffectState& state, Move move, int see,
 			  const StateInfo::pinned_gs_t& pinned_list,
 			  int offset, const double *w)
       {
-	const Player turn = state.turn();
+	const Square to = move.to(), king = state.kingSquare(alt(state.turn()));
 	const Offset up = Board_Table.getOffset(state.turn(), U);
-	Square to = move.to();
+	const int basic_a = move.ptype() * PTYPE_SIZE*PTYPE_SIZE;
 	double sum = 0.0;
-	// on
-	BOOST_FOREACH(PinnedGeneral gold, pinned_list) {
-	  if (to != gold.attack) 
+	BOOST_FOREACH(PinnedGeneral defense, pinned_list) {
+	  if (to != defense.attack) 
 	    continue;
-	  if (gold.covered.owner() == turn)
-	    offset += ONE_DIM;
-	  if (gold.general.square() == move.to()+up)
+	  assert(defense.general.owner() != move.player());
+	  assert(defense.covered.owner() != move.player());
+	  if (defense.general.square() == move.to()+up)
 	    offset += ATTACK_DIM;
-	  else if (state.hasEffectIf(move.ptypeO(), move.to(), gold.general.square()))
+	  else if (state.hasEffectIf(move.ptypeO(), move.to(), defense.general.square()))
 	    offset += ATTACK_DIM*2;
-	  int a = gold.covered.ptype()*PTYPE_SIZE, b = move.ptype();
+	  int a = basic_a;
+	  if (defense.covered.square().canPromote(state.turn())
+	      && canPromote(move.ptype()))
+	    a = promote(move.ptype()) * PTYPE_SIZE*PTYPE_SIZE;
+	  const int b = defense.general.ptype() * PTYPE_SIZE;
+	  const int c = defense.covered.ptype();
 	  sum += w[offset];
+	  if (see < 0)
+	    sum += w[offset+1] * see/1024.0;
 	  sum += w[offset + a];
 	  sum += w[offset + b];
+	  sum += w[offset + c];
 	  sum += w[offset + a + b];
-	  return sum;
+	  sum += w[offset + a + c];
+	  sum += w[offset + b + c];
+	  if (defense.covered.square().canPromote(state.turn())) {
+	    sum += w[offset + a + PTYPE_EDGE];
+	    sum += w[offset + b + PTYPE_EDGE];
+	  }
+	  if (Neighboring8::isNeighboring8(defense.covered.square(), king)) {
+	    sum += w[offset + a + KING];
+	    sum += w[offset + b + KING];
+	  }
+	  sum += w[offset + a + b + c];
+	  break;
 	}
-	// add effect
-	BOOST_FOREACH(PinnedGeneral gold, pinned_list) {
-	  if (! state.hasEffectIf(move.ptypeO(), to, gold.attack))
-	    continue;
-	  if (gold.covered.owner() == turn)
-	    offset += ONE_DIM;
-	  if (gold.general.square() == move.to()+up)
-	    offset += ATTACK_DIM;
-	  else if (state.hasEffectIf(move.ptypeO(), move.to(), gold.general.square()))
-	    offset += ATTACK_DIM*2;
-	  int a = gold.covered.ptype()*PTYPE_SIZE, b = move.ptype();
-	  sum += w[offset];
-	  sum += w[offset + a];
-	  sum += w[offset + b];
-	  sum += w[offset + a + b];
-	  return sum;
-	}
-	return 0.0;
+	return sum;
       }
       double match(const StateInfo& info, const MoveInfo& move, int offset, const double *w) const
       {
-	return match(*info.state, move.move, info.pinned_gold, offset, w);
+	return match(*info.state, move.move, move.see,
+		     info.exchange_pins[alt(move.player)], offset, w);
       }
-      static void updateCache(StateInfo& info);
-      static void updateCacheOne(const NumEffectState& state, Piece gold,
-				 StateInfo& info);
-      static bool defending(Player gold_owner, Piece, const NumEffectState& state);
-      static bool tryAttack(Player gold_owner, Square, const NumEffectState& state);
-    };
-    class LureSilver : public Feature
-    {
-    public:
-      enum {
-	DIM = LureGold::DIM
-      };
-      LureSilver() : Feature("LureSilver", DIM)
-      {
-      }
-      double match(const StateInfo& info, const MoveInfo& move, int offset, const double *w) const
-      {
-	return LureGold::match(*info.state, move.move, info.pinned_silver, offset, w);
-      }
-      static void updateCache(StateInfo& info);
-      static void updateCacheOne(const NumEffectState& state, Piece gold,
-				 StateInfo& info);
     };
 
     class CheckmateIfCapture : public Feature
@@ -1373,6 +1352,47 @@ namespace osl
 	bool follow_pawn_capture = last_move.capturePtype() == PAWN;
 	int index = ((king_x * 3 + stand_pawn) * 2 + has_other) * 2 + follow_pawn_capture;
 	return w[offset + index];
+      }
+    };
+
+    class CoverPawn : public Feature
+    {
+    public:
+      enum {
+	DIM = 9 * 2 * PTYPE_SIZE * PTYPE_SIZE
+      };
+      CoverPawn() : Feature("CoverPawn", DIM)
+      {
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	if (! si.history->hasLastMove() || si.state->inCheck()
+	    || mi.move.isCaptureOrPromotion())
+	  return 0.0;
+	const Move last_move = si.history->lastMove();
+	if (last_move.ptype() != PAWN)
+	  return 0.0;
+	const Offset diff = Board_Table.getOffset(mi.player, U);
+	const Square front = last_move.to()-diff, front2 = front-diff;
+	if (si.state->pieceOnBoard(front).ptype() != PAWN // must be turn's pawn
+	    || si.state->pieceAt(front2).isOnBoardByOwner(alt(mi.player)))
+	  return 0.0;
+	const bool cover = si.state->hasEffectIf
+	  (mi.move.ptypeO(), mi.move.to(), front);
+	const Ptype moved = cover ? mi.move.ptype() : PTYPE_EDGE,
+	  threatened = si.state->pieceAt(front2).ptype();
+	const int a = std::min(2,si.state->countEffect(alt(mi.player), front) - 1);
+	assert(a >= 0);
+	const int b = std::min(2,si.state->countEffect(mi.player, front));
+	const int ptype_index = moved*PTYPE_SIZE+threatened;
+	const bool has_pawn = si.state->hasPieceOnStand(alt(mi.player),PAWN);
+	const int pawn_index = PTYPE_SIZE*PTYPE_SIZE;
+	const int effect_index = (a*3+b)*2*PTYPE_SIZE*PTYPE_SIZE
+	  + (has_pawn ? pawn_index : 0);
+	assert(effect_index >= 0);
+	return w[offset + threatened]
+	  + w[offset + ptype_index]
+	  + w[offset + effect_index + ptype_index];
       }
     };
     class SacrificeAttack : public Feature
@@ -1584,6 +1604,137 @@ namespace osl
 	sum += w[offset+captured];
 	sum += w[offset+move.ptype()*PTYPE_SIZE];
 	sum += w[offset+move.ptype()*PTYPE_SIZE+captured];
+	return sum;
+      }
+    };
+
+    class PromotionBySacrifice : public Feature
+    {
+    public:
+      enum {
+	DIM = 2*PTYPE_SIZE * PTYPE_SIZE
+      };
+      PromotionBySacrifice() : Feature("PromotionBySacrifice", DIM)
+      {
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	const Move move = mi.move;
+	if (mi.see >= 0 || move.isDrop()
+	    || si.state->inCheck()
+	    || si.threatmate_move.isNormal())
+	  return 0.0;
+	const NumEffectState& state = *si.state;
+	mask_t m = state.longEffectAt(move.from(), state.turn());
+	m &= ~mask_t::makeDirect(PtypeFuns<LANCE>::indexMask);
+	double sum = 0.0;
+	while (m.any()) {
+	  const Piece piece = state.pieceOf
+	    (m.takeOneBit() +PtypeFuns<LANCE>::indexNum*32);
+	  assert(piece.ptype() != LANCE);
+	  if (piece.isPromoted()
+	      || piece.square().canPromote(mi.player))
+	    continue;
+	  Offset o = Board_Table.getShortOffsetNotKnight(Offset32(move.from(), piece.square()));
+	  assert(! o.zero());
+	  bool can_promote = false;
+	  Square to = move.from()+o;
+	  if (to == move.to())
+	    continue;
+	  while (state[to].isEmpty()) {
+	    if (to.canPromote(mi.player)
+		&& ! state.hasEffectAt(alt(mi.player), to))
+	      can_promote = true;
+	    to += o;
+	  }
+	  assert(state[to] != piece);
+	  int index = 0;
+	  if (piece.ptype() == ROOK)
+	    index += PTYPE_SIZE*PTYPE_SIZE;
+	  index += move.ptype()*PTYPE_SIZE;
+	  if (to.canPromote(mi.player)
+	      && state[to].isOnBoardByOwner(alt(mi.player))
+	      && ! state.hasEffectAt(alt(mi.player), to)) {
+	    sum += w[offset];
+	    sum += w[offset+1]*mi.see/1024.0;
+	    if (mi.check)
+	      sum += w[offset+2];
+	    if (state.hasEffectAt(alt(mi.player), piece.square())) {
+	      sum += w[offset+3];
+	      if (mi.check)
+		sum += w[offset+4];
+	    }
+	    if (state.hasEffectIf(piece.ptypeO(), to,
+				  state.kingSquare(alt(mi.player))))
+	      sum += w[offset+5];
+	    sum += w[offset + index + state[to].ptype()];
+	  }
+	  else if (can_promote) {
+	    sum += w[offset];
+	    sum += w[offset+1]*mi.see/1024.0;
+	    if (mi.check)
+	      sum += w[offset+2];
+	    if (state.hasEffectAt(alt(mi.player), piece.square())) {
+	      sum += w[offset+3];
+	      if (mi.check)
+		sum += w[offset+4];
+	    }
+	    sum += w[offset + index];
+	  }
+	}
+	return sum;
+      }
+    };
+
+    class EscapeThreatened : public Feature
+    {
+    public:
+      enum {
+	DIM =(2*PTYPE_SIZE * PTYPE_SIZE) * 3 * PTYPE_SIZE
+      };
+      EscapeThreatened() : Feature("EscapeThreatened", DIM)
+      {
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	const NumEffectState& state = *si.state;
+	const Move move = mi.move;
+	const Piece target = si.threatened[mi.player];
+	if (mi.see > 0 || mi.check || mi.open_check
+	    || ! move.isNormal()
+	    || ! target.isPiece() || state.inCheck()
+	    || si.threatmate_move.isNormal()
+	    || Neighboring8Direct::hasEffect
+	    (state, move.ptypeO(), move.to(), state.kingSquare(alt(mi.player))))
+	  return 0.0;
+	const int t0 = target.ptype()*PTYPE_SIZE*2*PTYPE_SIZE*3;
+	const int t1 = t0 + state.findCheapAttack(alt(mi.player), target.square()).ptype()*2*PTYPE_SIZE*3;
+	const int t2 = t1 + state.hasEffectAt(mi.player, target.square())*PTYPE_SIZE*3;
+	double sum = 0.0;
+	if (! move.isDrop() && state[move.from()] == target) {
+	  sum += w[offset + t0];
+	  sum += w[offset + t1];
+	  sum += w[offset + t2];
+	  return sum;
+	}
+	if (state.hasEffectIf(move.ptypeO(), move.to(),
+			      target.square())) {
+	  if (move.isDrop()
+	      || ! state.hasEffectIf(move.oldPtypeO(), move.from(),
+				     target.square())) {
+	    sum += w[offset + t0 + move.ptype()];
+	    sum += w[offset + t1 + move.ptype()];
+	    sum += w[offset + t2 + move.ptype()];
+	    return sum;
+	  }
+	}
+	// not related move
+	offset += PTYPE_SIZE;
+	if (move.isDrop())
+	  offset += PTYPE_SIZE;
+	sum += w[offset + t0 + move.ptype()];
+	sum += w[offset + t1 + move.ptype()];
+	sum += w[offset + t2 + move.ptype()];
 	return sum;
       }
     };
