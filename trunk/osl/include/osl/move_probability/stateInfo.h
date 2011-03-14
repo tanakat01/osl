@@ -36,7 +36,7 @@ namespace osl
       Move threatmate_move;
       Square8 sendoffs;
       typedef FixedCapacityVector<PinnedGeneral,32> pinned_gs_t;
-      pinned_gs_t pinned_gold, pinned_silver;
+      CArray<pinned_gs_t,2> exchange_pins;
       CArray<bool,2> move_candidate_exists; // king => bool
       mutable NumEffectState copy;
       BoardMask changed_effects;
@@ -91,11 +91,13 @@ namespace osl
       }
       int progress8() const { return progress16.value()/2; }
       static std::pair<Piece,Square> findCheckmateDefender(const NumEffectState& state, Player king);
+      static Move findShortThreatmate(const NumEffectState&, Move last_move);
     private:
       void clearOldCache();
       void updateDelayed();
       void makePinOfLongPieces();
       void makeLongAttacks();
+      void updatePinnedGenerals(Player owner);
     };
     bool operator==(const StateInfo& l, const StateInfo& r);
   }

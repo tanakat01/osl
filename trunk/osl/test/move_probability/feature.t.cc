@@ -12,8 +12,7 @@ class MPFeatureTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testPatternCommon);
   CPPUNIT_TEST(testSupportAttack);
   CPPUNIT_TEST(testBlockLong);
-  CPPUNIT_TEST(testLureGold);
-  CPPUNIT_TEST(testLureSilver);
+  CPPUNIT_TEST(testLureDefender);
   CPPUNIT_TEST(testBreakThreatmate);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -24,8 +23,7 @@ public:
   void testPatternCommon();
   void testSupportAttack();
   void testBlockLong();
-  void testLureGold();
-  void testLureSilver();
+  void testLureDefender();
   void testBreakThreatmate();
 };
 
@@ -195,8 +193,9 @@ void MPFeatureTest::testBlockLong()
   } 
 }
 
-void MPFeatureTest::testLureGold()
+void MPFeatureTest::testLureDefender()
 {  
+  // gold
   MoveStack history;
   {
     NumEffectState state(CsaString(
@@ -212,16 +211,17 @@ void MPFeatureTest::testLureGold()
 			   "P-00AL\n"
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
-    CPPUNIT_ASSERT_EQUAL(6, (int)info.pinned_gold.size());
-    CPPUNIT_ASSERT_EQUAL(Square(5,3), info.pinned_gold[0].attack);
+    CPPUNIT_ASSERT_EQUAL(5, (int)info.exchange_pins[BLACK].size());
+    CPPUNIT_ASSERT_EQUAL(2, (int)info.exchange_pins[WHITE].size());
+    CPPUNIT_ASSERT_EQUAL(Square(5,3), info.exchange_pins[WHITE][0].attack);
     CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(5,1)),
-			 info.pinned_gold[0].covered);
+			 info.exchange_pins[WHITE][0].covered);
 
-    CPPUNIT_ASSERT_EQUAL(Square(4,7), info.pinned_gold[1].attack);
-    CPPUNIT_ASSERT_EQUAL(Square(3,7), info.pinned_gold[2].attack);
-    CPPUNIT_ASSERT_EQUAL(Square(2,7), info.pinned_gold[3].attack);
+    CPPUNIT_ASSERT_EQUAL(Square(4,7), info.exchange_pins[BLACK][0].attack);
+    CPPUNIT_ASSERT_EQUAL(Square(3,7), info.exchange_pins[BLACK][1].attack);
+    CPPUNIT_ASSERT_EQUAL(Square(2,7), info.exchange_pins[BLACK][2].attack);
     CPPUNIT_ASSERT_EQUAL(state.pieceOnBoard(Square(3,9)),
-			 info.pinned_gold[1].covered);
+			 info.exchange_pins[BLACK][1].covered);
   }
   {
     NumEffectState state(CsaString(
@@ -237,7 +237,7 @@ void MPFeatureTest::testLureGold()
 			   "P-00KA00GI00KE00FU00FU00FU00FU\n"
 			   "-\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
-    CPPUNIT_ASSERT(info.pinned_gold.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[BLACK].isMember
 		   (PinnedGeneral(state[Square(6,8)],state[Square(6,9)],Square(5,8))));
   }
   {
@@ -255,15 +255,11 @@ void MPFeatureTest::testLureGold()
 			   "P-00KI00FU\n"
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
-    CPPUNIT_ASSERT(info.pinned_gold.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
 		   (PinnedGeneral(state[Square(3,2)],state[Square(4,3)],Square(2,2))));
   }
-}
 
-
-void MPFeatureTest::testLureSilver()
-{  
-  MoveStack history;
+  // silver
   {
     NumEffectState state(CsaString(
 			   "P1-OU-TO *  *  * -KI * +RY * \n"
@@ -278,15 +274,16 @@ void MPFeatureTest::testLureSilver()
 			   "P-00AL\n"
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
-    CPPUNIT_ASSERT(info.pinned_silver.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[BLACK].isMember
 		   (PinnedGeneral(state[Square(5,8)], state[Square(4,9)], Square(5,7))));
-    CPPUNIT_ASSERT(info.pinned_silver.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[BLACK].isMember
 		   (PinnedGeneral(state[Square(5,8)], state[Square(4,9)], Square(4,7))));
-    CPPUNIT_ASSERT(info.pinned_silver.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
 		(PinnedGeneral(state[Square(5,2)], state[Square(4,1)], Square(6,3))));
-    CPPUNIT_ASSERT(info.pinned_silver.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
 		(PinnedGeneral(state[Square(5,2)], state[Square(4,1)], Square(4,3))));
-    CPPUNIT_ASSERT_EQUAL(4, (int)info.pinned_silver.size());
+    CPPUNIT_ASSERT_EQUAL(2, (int)info.exchange_pins[BLACK].size());
+    CPPUNIT_ASSERT_EQUAL(3, (int)info.exchange_pins[WHITE].size());
   }
   {
     NumEffectState state(CsaString(
@@ -303,9 +300,9 @@ void MPFeatureTest::testLureSilver()
 			   "P-00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
-    CPPUNIT_ASSERT(info.pinned_silver.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
 		   (PinnedGeneral(state[Square(6,2)], state[Square(5,1)], Square(6,3))));
-    CPPUNIT_ASSERT(info.pinned_silver.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
 		   (PinnedGeneral(state[Square(6,2)], state[Square(5,1)],Square(7,3))));
   }
   {
@@ -323,7 +320,7 @@ void MPFeatureTest::testLureSilver()
 			   "P-00KI00GI\n"
 			   "-\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
-    CPPUNIT_ASSERT(info.pinned_silver.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[BLACK].isMember
 		   (PinnedGeneral(state[Square(7,9)], state[Square(8,8)], Square(7,8))));
   }
   {
@@ -341,8 +338,89 @@ void MPFeatureTest::testLureSilver()
 			   "P-00KA00KI00FU00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
     StateInfo info(state,Progress16(0),history);
-    CPPUNIT_ASSERT(info.pinned_silver.isMember
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
 		   (PinnedGeneral(state[Square(3,5)], state[Square(4,6)], Square(3,6))));
+  }
+
+  // others
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  *  *  * -KE-KY\n"
+			   "P2 * -HI *  *  *  * -KI-OU * \n"
+			   "P3-FU *  *  *  * -KI-GI-FU-FU\n"
+			   "P4 * -KA *  *  * -FU-FU *  * \n"
+			   "P5 *  *  * +FU+KI *  * +FU+FU\n"
+			   "P6 * +FU-FU *  *  * +FU *  * \n"
+			   "P7+FU-FU * +GI+GI+FU+KE *  * \n"
+			   "P8 *  * +KI+KA *  *  * +HI * \n"
+			   "P9+KY+KE+OU *  *  *  *  * +KY\n"
+			   "P+00KE00FU00FU00FU\n"
+			   "P-00GI00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    StateInfo info(state,Progress16(0),history);
+    CPPUNIT_ASSERT(info.exchange_pins[BLACK].isMember
+		(PinnedGeneral(state[Square(6,8)], state[Square(5,7)], Square(5,9))));
+  }
+
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  *  *  * +TO-KY\n"
+			   "P2 *  *  * -KI-KI * -KI *  * \n"
+			   "P3 *  *  *  * -FU-FU-OU-FU * \n"
+			   "P4 *  *  *  * -GI * +KE * -FU\n"
+			   "P5-FU * +OU *  *  *  *  *  * \n"
+			   "P6+FU-HI *  * +FU *  *  * +FU\n"
+			   "P7 * -TO * +FU-NK+FU+FU *  * \n"
+			   "P8 *  *  *  *  *  * +GI *  * \n"
+			   "P9+KY * -TO *  * +KI * +KE+KY\n"
+			   "P+00HI00KA00KA00GI00KE00FU00FU00FU\n"
+			   "P-00GI00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    StateInfo info(state,Progress16(0),history);
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
+		(PinnedGeneral(state[Square(8,7)], state[Square(8,6)], Square(7,7))));
+  }
+
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-OU-KE+HI *  * -KE * \n"
+			   "P2 *  * -GI *  *  *  *  * -KY\n"
+			   "P3 * -FU-FU * -KY+KA * -FU * \n"
+			   "P4-FU *  * -FU *  * -FU * -FU\n"
+			   "P5 *  *  *  *  *  *  * +FU * \n"
+			   "P6+FU *  *  * +GI * +FU * +FU\n"
+			   "P7 * +FU * +FU *  *  *  *  * \n"
+			   "P8 *  * +OU+UM+KI+KI *  *  * \n"
+			   "P9+KY+KE *  * +FU * -RY *  * \n"
+			   "P+00KI00FU00FU\n"
+			   "P-00KI00GI00GI00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    StateInfo info(state,Progress16(0),history);
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
+		(PinnedGeneral(state[Square(7,2)], state[Square(6,1)], Square(6,3))));
+  }
+  
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  * -OU * -KE-KY\n"
+			   "P2 * -HI * -GI-KI *  * -KI * \n"
+			   "P3-FU * -KE * -FU *  * -FU-FU\n"
+			   "P4 *  * +HI-FU * -FU+FU *  * \n"
+			   "P5 *  *  *  *  * -GI *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7+FU+FU * +FU * +FU *  * +FU\n"
+			   "P8 *  * +KI+GI+KI *  *  *  * \n"
+			   "P9+KY+KE+OU *  *  *  *  * +KY\n"
+			   "P+00KA00GI00FU00FU00FU00FU\n"
+			   "P-00KA00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    StateInfo info(state,Progress16(0),history);
+    CPPUNIT_ASSERT(info.exchange_pins[WHITE].isMember
+		(PinnedGeneral(state[Square(6,2)], state[Square(7,3)], Square(7,1))));
   }
 }
 
