@@ -18,7 +18,7 @@ namespace osl
   namespace stl
   {
 #if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
-    template<class Value, class HashFun=std::tr1::hash<Value>,
+    template<class Value, class HashFun=osl::stl::hash<Value>,
 	     class Equal=std::equal_to<Value> >
     struct hash_set
       : public std::tr1::unordered_set<Value, HashFun, Equal, pool_allocator<Value> >
@@ -30,7 +30,7 @@ namespace osl
       }
     };
 #elif defined __GNUC__
-    template<class Value, class HashFun=__gnu_cxx::hash<Value>,
+    template<class Value, class HashFun=osl::stl::hash<Value>,
 	     class Equal=std::equal_to<Value> >
     struct hash_set
       : public __gnu_cxx::hash_set<Value, HashFun, Equal, pool_allocator<Value> >
