@@ -339,6 +339,14 @@ namespace osl
   }
 
   std::ostream& operator<<(std::ostream& os, Move move);
+  namespace stl
+  {
+    template <typename T> struct hash;
+    template <> struct hash<Move>
+    {
+      unsigned long operator()(Move m) const { return m.intValue(); }
+    };
+  } // namespace stl
 }
 #endif /* OSL_MOVE_H */
 // ;;; Local Variables:

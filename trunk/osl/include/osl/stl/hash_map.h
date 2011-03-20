@@ -21,7 +21,7 @@ namespace osl
     struct hash;
   
 #if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
-    template<class Key, class Value, class HashFun=hash<Key>,
+    template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
 	     class EqualKey=std::equal_to<Key>,
 	     class Alloc=pool_allocator<std::pair<const Key, Value> > >
     struct hash_map
@@ -41,10 +41,6 @@ namespace osl
     {
     }
 
-    template <class T>
-    struct hash : public std::tr1::hash<T>
-    {
-    };
 #elif defined __GNUC__
     template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
 	     class EqualKey=std::equal_to<Key>,class Alloc=pool_allocator<Value> >
