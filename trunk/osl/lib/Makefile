@@ -118,7 +118,8 @@ MOVE_GENERATOR_OBJS = open.o drop.o allMoves.o escape_.o \
 MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o \
 	blockLongEffect.o trapRook.o canAttackInNMoves.o 
 MOVE_PROBABILITY_OBJS = stateInfo.o feature.o featureSet.o moveInfo.o
-RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
+RECORD_OBJS = record.o csa.o csaString.o kisen.o \
+	opening/openingBook.o opening/bookInMemory.o psn.o \
 	csaRecord.o compactBoard.o miniBoard.o kanjiPrint.o usi.o kanjiMove.o \
 	ki2.o checkDuplicate.o kakinoki.o miniBoardChar50.o myshogi.o
 SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \

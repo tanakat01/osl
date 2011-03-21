@@ -1738,6 +1738,24 @@ namespace osl
 	return sum;
       }
     };
+    class BookMove : public Feature
+    {
+    public:
+      enum {
+	DIM = 2
+      };
+      BookMove() : Feature("BookMove", DIM)
+      {
+      }
+      double match(const StateInfo& si, const MoveInfo& mi, int offset, const double *w) const
+      {
+	if (! si.bookmove[0].isNormal())
+	  return 0.0;
+	if (mi.move == si.bookmove[0] || mi.move == si.bookmove[1])
+	  return w[offset];
+	return w[offset+1];
+      }
+    };
   }
 }
 #endif /* OSL_MOVE_PROBABILITY_FEATURE_H */
