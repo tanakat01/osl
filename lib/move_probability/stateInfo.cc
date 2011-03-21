@@ -5,6 +5,7 @@
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/checkmate/immediateCheckmateTable.h"
 #include "osl/effect_util/sendOffSquare.h"
+#include "osl/record/opening/bookInMemory.h"
 #include "osl/hash/hashKey.h"
 #include "osl/ptypeTraits.h"
 #include <iostream>
@@ -51,6 +52,7 @@ StateInfo::clearOldCache()
 	  p &= ~(1<<p);
     }
   }
+  bookmove.fill(Move());
 }
 
 void osl::move_probability::
@@ -86,6 +88,14 @@ StateInfo::finishUpdate()
       & state->effectedChanged(alt(turn));
   }  
   PatternCommon::updateCache(*this); // depends on attack_shadow, last_add_effect
+  {
+    MoveVector all;
+    static const BookInMemory& book = BookInMemory::instance();
+    book.find(HashKey(*state), all);
+    for (size_t i=0; i<bookmove.size(); ++i)
+      if (all.size() > i)
+	bookmove[i] = all[i];
+  }
   dirty = false;
 }
 

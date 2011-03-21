@@ -42,6 +42,7 @@ namespace osl
       BoardMask changed_effects;
       CArray<std::pair<Piece,Square>,2> checkmate_defender;
       unsigned int possible_threatmate_ptype;
+      CArray<Move,2> bookmove;
       bool dirty;
 
       StateInfo() : state(0), history(0), progress16(0), dirty(true)
