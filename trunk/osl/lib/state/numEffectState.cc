@@ -163,6 +163,33 @@ NumEffectState::findThreatenedPiece(Player P) const
   return Piece::EMPTY();
 }
 
+bool osl::state::
+NumEffectState::wasCheckEvasion(Move last_move) const
+{
+  if (! last_move.isNormal())
+    return false;
+  const Square from = last_move.from(), to = last_move.to();
+  if (last_move.ptype() == KING) {
+    if (last_move.isCapture()
+	&& hasEffectIf(last_move.capturePtypeO(), to, from))
+      return true;
+    return hasEffectAt(turn(), from);
+  }
+  if (last_move.isCapture())
+    return hasEffectIf(last_move.capturePtypeO(), to,
+		       kingSquare(alt(turn())))
+      && !Board_Table.isBetweenSafe(from, to, 
+				    kingSquare(alt(turn())));
+  const Piece piece = pieceOnBoard(to);
+  if (! pin(alt(turn())).test(piece.number()))
+    return false;
+  if (last_move.isDrop() || last_move.oldPtype() == KNIGHT)
+    return true;
+  const Direction d=pinnedDir(piece);
+  return primDir(d)
+    !=primDirUnsafe(Board_Table.getShort8Unsafe(piece.owner(), from,to));
+}
+
 void osl::state::NumEffectState::makeMove(Move move)
 {
   assert(turn() == move.player());

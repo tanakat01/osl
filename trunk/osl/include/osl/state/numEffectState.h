@@ -170,9 +170,17 @@ namespace osl
       template<Player P>
       Direction pinnedDir(Piece p) const
       {
+	assert(p.owner() == P);
 	assert(pinOrOpen(P).test(p.number()));
 	Square king=kingSquare<P>();
 	return Board_Table.getShort8<P>(p.square(),king);
+      }
+      Direction pinnedDir(Piece p) const
+      {
+	if (p.owner() == BLACK)
+	  return pinnedDir<BLACK>(p);
+	else
+	  return pinnedDir<WHITE>(p);
       }
       /**
        * pinされた駒pがtoに動けるか?
@@ -181,12 +189,19 @@ namespace osl
       template<Player P>
       bool pinnedCanMoveTo(Piece p,Square to) const
       {
+	assert(p.owner() == P);
 	Direction d=pinnedDir<P>(p);
 	Square from=p.square();
 	assert(hasEffectIf(p.ptypeO(),from,to));
 	return primDir(d)==primDirUnsafe(Board_Table.getShort8Unsafe<P>(from,to));
       }
-
+      bool pinnedCanMoveTo(Piece p,Square to) const
+      {
+	if (p.owner() == BLACK)
+	  return pinnedCanMoveTo<BLACK>(p, to);
+	else
+	  return pinnedCanMoveTo<WHITE>(p, to);
+      }
       // ----------------------------------------------------------------------
       // 3. あるSquareへの利き
       // ----------------------------------------------------------------------
@@ -637,7 +652,7 @@ namespace osl
 	  }
 	}
       }
-
+      bool wasCheckEvasion(Move last_move) const;
       // ----------------------------------------------------------------------
       // 5. forEachXXX
       // ----------------------------------------------------------------------

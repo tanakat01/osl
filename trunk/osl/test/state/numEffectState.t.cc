@@ -10,6 +10,7 @@
 #include "osl/oslConfig.h"
 
 #include <boost/progress.hpp>
+#include <boost/foreach.hpp>
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iomanip>
@@ -65,6 +66,7 @@ class EffectTest : public CppUnit::TestFixture
 
   CPPUNIT_TEST(testFindCheapThreat);
   CPPUNIT_TEST(testFindThreatenedPiece);
+  CPPUNIT_TEST(testWasCheckEvasion);
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::NumEffectState state;
@@ -106,6 +108,7 @@ public:
 
   void testFindCheapThreat();
   void testFindThreatenedPiece();
+  void testWasCheckEvasion();
 };
 
 
@@ -1299,6 +1302,39 @@ void EffectTest::testFindThreatenedPiece()
 			   "+\n").getInitialState()); 
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(9,4)), state.findThreatenedPiece(BLACK));
     CPPUNIT_ASSERT_EQUAL(state.pieceAt(Square(1,6)), state.findThreatenedPiece(WHITE));
+  }
+}
+
+static void testFileEvasion(const std::string& filename)
+{
+  Record record=CsaFile(filename).getRecord();
+  NumEffectState state(record.getInitialState());
+  const vector<Move> moves=record.getMoves();
+  if (moves.empty())
+    return;
+  bool in_check = false;
+  BOOST_FOREACH(Move move, moves) {    
+    state.makeMove(move);
+    if (in_check != state.wasCheckEvasion(move))
+      std::cerr << state << move << ' ' << in_check << "\n";
+    CPPUNIT_ASSERT_EQUAL(in_check, state.wasCheckEvasion(move));
+    in_check = state.inCheck();
+  }
+}
+
+void EffectTest::testWasCheckEvasion()
+{
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=10000;
+  if (OslConfig::inUnitTestShort())
+    count=10;
+  std::string filename;
+  while ((ifs >> filename) && (++i<count)) {
+    if (filename == "") 
+      break;
+    testFileEvasion(OslConfig::testCsaFile(filename));
   }
 }
 

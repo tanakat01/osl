@@ -137,6 +137,12 @@ namespace osl
       else
 	return static_cast<Direction>(short8Dir[(int)(from.uintValue())-(int)(to.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
     }
+    Direction getShort8Unsafe(Player P, Square from,Square to) const{
+      if(P==BLACK)
+	return getShort8Unsafe<BLACK>(from, to);
+      else
+	return getShort8Unsafe<WHITE>(from, to);
+    }
     template<Player P>
     Direction getShort8(Square from,Square to) const{
       assert(from.isOnBoard() && to.isOnBoard());
@@ -169,6 +175,12 @@ namespace osl
       int i2=(int)(p1.uintValue())-(int)(t.uintValue())-Offset::ONBOARD_OFFSET_MIN;
       assert(short8Dir[i1]!=DIRECTION_INVALID_VALUE || short8Dir[i2]!=DIRECTION_INVALID_VALUE);
       return short8Dir[i1]==short8Dir[i2];
+    }
+    bool isBetweenSafe(Square t,Square p0,Square p1) const
+    {
+      if (getShortOffsetNotKnight(Offset32(t, p0)).zero())
+	return false;
+      return isBetween(t, p0, p1);
     }
   };
 
