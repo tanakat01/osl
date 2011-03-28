@@ -1165,17 +1165,17 @@ int osl::eval::ml::King25EmptyAbs<Opening>::evalWithUpdate(
   if (!moved.isDrop())
   {
     const Square from = moved.from();
-    if (std::abs(self_king.x() - moved.from().x()) <= 2 &&
-	std::abs(self_king.y() - moved.from().y()) <= 2)
+    if (std::abs(self_king.x() - from.x()) <= 2 &&
+	std::abs(self_king.y() - from.y()) <= 2)
     {
       result += table[index(self_king, moved.from(), moved.player())] *
 	(moved.player() == BLACK ? 1 : -1);
     }
 
-    if (std::abs(opp_king.x() - moved.from().x()) <= 2 &&
-	std::abs(opp_king.y() - moved.from().y()) <= 2)
+    if (std::abs(opp_king.x() - from.x()) <= 2 &&
+	std::abs(opp_king.y() - from.y()) <= 2)
     {
-      result -= table[index(opp_king, moved.from(), alt(moved.player()))] *
+      result -= table[index(opp_king, from, alt(moved.player()))] *
 	(moved.player() == BLACK ? 1 : -1);
     }
   }
@@ -1184,16 +1184,16 @@ int osl::eval::ml::King25EmptyAbs<Opening>::evalWithUpdate(
   if (captured == PTYPE_EMPTY)
   {
     const Square to = moved.to();
-    if (std::abs(self_king.x() - moved.to().x()) <= 2 &&
-	std::abs(self_king.y() - moved.to().y()) <= 2)
+    if (std::abs(self_king.x() - to.x()) <= 2 &&
+	std::abs(self_king.y() - to.y()) <= 2)
     {
-      result -= table[index(self_king, moved.to(), moved.player())] *
+      result -= table[index(self_king, to, moved.player())] *
 	(moved.player() == BLACK ? 1 : -1);
     }
-    if (std::abs(opp_king.x() - moved.to().x()) <= 2 &&
-	std::abs(opp_king.y() - moved.to().y()) <= 2)
+    if (std::abs(opp_king.x() - to.x()) <= 2 &&
+	std::abs(opp_king.y() - to.y()) <= 2)
     {
-      result += table[index(opp_king, moved.to(), alt(moved.player()))] *
+      result += table[index(opp_king, to, alt(moved.player()))] *
 	(moved.player() == BLACK ? 1 : -1);
     }
   }

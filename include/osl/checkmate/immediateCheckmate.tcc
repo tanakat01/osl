@@ -410,7 +410,9 @@ bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(NumEffectState const& state)
 {
   const Player altP=PlayerTraits<P>::opponent;
+#ifndef NDEBUG
   const Square target=state.kingSquare(altP);
+#endif
   assert(target.isOnBoard());
   King8Info canMoveMask(state.Iking8Info(altP));
   return hasCheckmateMove<P>(state, canMoveMask);

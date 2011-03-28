@@ -478,11 +478,6 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
       if ((result = results->find(last_move))) {
 #ifndef GPSONE
 	if (wait_count == 0 && OslConfig::usiMode()) {
-	  double elapsed = wait_for.standard.toSeconds();
-	  if (! already_finished) {
-	    MilliSeconds now = MilliSeconds::now();
-	    elapsed = (now - started).toSeconds();
-	  }
 	  search::UsiReporter::showPV(result->root_limit/200, result->node_count, result->elapsed,
 				      last_move.player() == BLACK ? -result->value : result->value,
 				      result->move, &*result->moves.begin(), &*result->moves.end(),

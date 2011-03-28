@@ -313,7 +313,6 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
   if (from.isPieceStand()) // 打つ手
     return isAlmostValidDrop<show_error>(move);
   const Square to=move.to();
-  const Piece to_piece=pieceAt(to);
     
   if (! testValidityOtherThanEffect<show_error>(move))
     return false;

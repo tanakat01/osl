@@ -12,7 +12,7 @@
 #else
 #  include <boost/unordered_map.hpp>
 #endif
-
+#include <cstddef>
 namespace osl
 {
   namespace stl

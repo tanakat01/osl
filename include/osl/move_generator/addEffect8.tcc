@@ -242,7 +242,6 @@ namespace osl
       template<Player P,Ptype T>
       bool canAddLongEffect(NumEffectState const& state,Square from,Square to,Piece& blocker,Offset offset)
       {
-	Piece p;
 	for(Square pos=to+offset;pos!=from;pos+=offset){
 	  Piece p=state.pieceAt(pos);
 	  if(!p.isEmpty()){
@@ -411,7 +410,6 @@ namespace osl
 	 */
 	void operator()(Piece p)
 	{
-	  Square from=p.square();
 	  if (p.isPromotedNotKingGold())
 	  {
 	    if (T==LANCE)

@@ -154,20 +154,27 @@ showSummary(const double * weights) const
 {
   for (size_t i=0; i<features.size(); ++i) {
     const Feature& f = features[i];
+#if (__GNUC_MINOR__ < 6)
     using namespace boost::accumulators;
     accumulator_set<double, stats<tag::mean, tag::min, tag::max> > acc;
+#endif
     int zero = 0;
     for (int j=offsets[i]; j<offsets[i+1]; ++j)
-      if (weights[j])
+      if (weights[j]) {
+#if (__GNUC_MINOR__ < 6)
 	acc(weights[j]);
+#endif
+      }
       else 
 	++zero;
     std::cerr << std::setw(16) << f.name() 
 	      << " dim " << std::setw(5) << f.dimension() - zero
 	      << "/" << std::setw(5) << f.dimension()
+#if (__GNUC_MINOR__ < 6)
 	      << " min " << std::setw(6) << min(acc)
 	      << " max " << std::setw(6) << max(acc)
 	      << " mean " << std::setw(6) << mean(acc)
+#endif
 	      << "\n";
   }
 }

@@ -719,10 +719,13 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   if (! m.validMove() || m.logProb() > curLimit()) {
     goto move_generation_failure;
   }
+#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
   int first_move_node;
+#endif
   {
+#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
     const int previous_node_count = nodeCount();
-
+#endif
     assert(eval::betterThan(P, w.alpha(P), best_value));
     const int result = alphaBetaSearch<P>(m, w, in_pv);
     if (eval::betterThan(P, result, best_value)) {
@@ -753,7 +756,9 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	}
       }
     }
+#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
     first_move_node = nodeCount() - previous_node_count;
+#endif
   }
   testStop();
 

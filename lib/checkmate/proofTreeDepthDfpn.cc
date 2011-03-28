@@ -100,12 +100,10 @@ ProofTreeDepthDfpn::retrievePV
   pv.clear();
   for (int i=0; i<Dfpn::MaxDepth; ++i) {
     Move next;
-    int depth;
     if (is_or_node ^ (i%2))
-      depth = orNode(key, next);
+      orNode(key, next);
     else
-      depth = andNode(key, next);
-    // std::cerr << "hello " << i << ' ' << key << ' ' << depth << ' ' << next << "\n";
+      andNode(key, next);
     if (! next.isNormal())
       return;
     pv.push_back(next);
@@ -181,8 +179,6 @@ ProofTreeDepthDfpn::andNode(const HashKey& key, Move& best_move, int height) con
   best_move = Move();
   if (height >= Dfpn::MaxDepth)
     return -1;
-  const PieceStand white_stand = PieceStand(WHITE, table->state[height]);
-  DfpnRecord record = table->table.probe(key, white_stand);
   {
     int recorded;
     if (table->find(key, recorded, best_move)) 
