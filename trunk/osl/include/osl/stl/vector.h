@@ -3,9 +3,9 @@
 #ifndef VECTOR_H
 #define VECTOR_H
 
-#include <vector>
 #include "osl/stl/pool_allocator.h"
-
+#include <vector>
+#include <cstddef>
 namespace osl
 {
   namespace stl

@@ -1768,7 +1768,6 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   threat2.value = static_value;
   
   assert(state.state().turn() == P);
-  const Move last_move = state.lastMove();
   state.pushPass();
 
   assert(! state.state().inCheck());

@@ -299,7 +299,6 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     counter.push(state, move);
     CPPUNIT_ASSERT(counter.isConsistent());
     const RepetitionCounter copy(counter);
-    const HashKey new_key = HashKey(state).newHashWithMove(move);
     counter.pop();
     counter.push(state, move);
     CPPUNIT_ASSERT(RepetitionCounter::maybeEqual(copy,counter));

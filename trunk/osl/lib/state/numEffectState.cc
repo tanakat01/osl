@@ -1054,6 +1054,42 @@ namespace osl
   template void NumEffectState::makeKing8Info<BLACK>();
   template void NumEffectState::makeKing8Info<WHITE>();
 
+
+  template void NumEffectState::
+  prologueSimple(Player2Type<BLACK>, Square, Square, int, Piece&, int&, 
+		 PtypeO&, PtypeO&, CArray<PieceMask,2>&, KingMobility&,
+		 PieceMask&, CArray<PieceMask,2>&, CArray<PieceMask,2>&,
+		 CArray<uint64_t,2>&, MobilityTable&);
+  template void NumEffectState::
+  prologueSimple(Player2Type<WHITE>, Square, Square, int, Piece&, int&, 
+		 PtypeO&, PtypeO&, CArray<PieceMask,2>&, KingMobility&,
+		 PieceMask&, CArray<PieceMask,2>&, CArray<PieceMask,2>&,
+		 CArray<uint64_t,2>&, MobilityTable&);
+
+  template void NumEffectState::
+  prologueCapture(Player2Type<BLACK>, Square, Square, Piece, int, Piece&,
+		  PtypeO&, PtypeO&, PtypeO&, int&, int&, int&, mask_t&,
+		  CArray<PieceMask,2>&, KingMobility&, PieceMask&,
+		  CArray<PieceMask,2>&, CArray<PieceMask,2>&,
+		  CArray<uint64_t,2>&, MobilityTable&);
+  template void NumEffectState::
+  prologueCapture(Player2Type<WHITE>, Square, Square, Piece, int, Piece&,
+		  PtypeO&, PtypeO&, PtypeO&, int&, int&, int&, mask_t&,
+		  CArray<PieceMask,2>&, KingMobility&, PieceMask&,
+		  CArray<PieceMask,2>&, CArray<PieceMask,2>&,
+		  CArray<uint64_t,2>&, MobilityTable&);
+
+  template void NumEffectState::
+  prologueDrop(Player2Type<BLACK>, Square, Ptype, Piece&, int&, PtypeO&, 
+	       int&, mask_t&, CArray<PieceMask,2>&, KingMobility&,
+	       CArray<PieceMask,2>&, CArray<PieceMask,2>&,
+	       CArray<uint64_t,2>&, MobilityTable&);
+  template void NumEffectState::
+  prologueDrop(Player2Type<WHITE>, Square, Ptype, Piece&, int&, PtypeO&, 
+	       int&, mask_t&, CArray<PieceMask,2>&, KingMobility&,
+	       CArray<PieceMask,2>&, CArray<PieceMask,2>&,
+	       CArray<uint64_t,2>&, MobilityTable&);
+
   template void NumEffectState::
   epilogueCapture(Player2Type<BLACK>, Square, Square, Piece, Piece, PtypeO, PtypeO, 
 		  PtypeO, int, int, int, mask_t, const CArray<PieceMask,2>&,

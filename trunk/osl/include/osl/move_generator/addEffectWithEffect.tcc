@@ -241,7 +241,6 @@ namespace osl
 	  Piece p1=state.findLongAttackAt(altP,p,Dir);
 	  if(p1.isOnBoardByOwner<P>()){
 	    if(pos!=nextSquare){
-	      Square from=p1.square();
 	      if(p1.ptype()==LANCE){
 		int num=p1.number();
 		if(!state.pinOrOpen(P).test(num) ||

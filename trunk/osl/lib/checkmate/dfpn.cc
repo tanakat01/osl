@@ -2600,7 +2600,6 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 	FixedDepthSearcher fixed_searcher(tree->state);
 	PieceStand proof_pieces;
 	Move check_move;
-	DfpnRecord old_child = node.children[i];
 	node.children[i].proof_disproof
 	  = fixed_searcher.hasEscapeByMove<P>(node.moves[i], 0, check_move, proof_pieces);
 	if (node.children[i].proof_disproof.isCheckmateSuccess()) {	  
