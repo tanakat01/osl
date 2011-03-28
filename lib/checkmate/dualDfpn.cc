@@ -656,9 +656,9 @@ namespace osl
   (int, const NumEffectState&, const HashKey&, const PathEncoding&, Move);
 
 #ifdef OSL_DFPN_SMP
-  template bool　checkmate::DualDfpn::isWinningStateParallel<BLACK>
+  template bool checkmate::DualDfpn::isWinningStateParallel<BLACK>
   (int, const NumEffectState&, const HashKey&, const PathEncoding&, Move&, Move);
-  template bool　checkmate::DualDfpn::isWinningStateParallel<WHITE>
+  template bool checkmate::DualDfpn::isWinningStateParallel<WHITE>
   (int, const NumEffectState&, const HashKey&, const PathEncoding&, Move&, Move);
 #endif
 }
