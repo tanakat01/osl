@@ -1364,7 +1364,11 @@ namespace osl
 	const int d = state->countEffect(alt(Turn), m.to());
 	const int to_y = playerToMul(Turn)*m.to().y();
 	const int to_x = (5 - abs(5-m.to().x()))*2 + (m.to().x() > 5);
-	const int from_to = (to_y*16+to_x)*256+m.from().index();
+	int from_to = (to_y*16+to_x)*256;
+	if (m.isDrop())
+          from_to += m.ptype();
+        else
+          from_to += m.from().index();
 	return boost::make_tuple(a > d, from_to, m.isPromotion());
       }
       bool operator()(Move l, Move r) const
