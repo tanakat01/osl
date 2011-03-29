@@ -450,7 +450,11 @@ namespace osl
       }
       void makePV(PVVector& parent, Move m, PVVector& pv) const;
       /** turn の側が連続王手で詰ろを逃れている回数 */
-      int countCheckAfterThreatmate(Player turn, int depth=1) const
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      countCheckAfterThreatmate(Player turn, int depth=1) const
       {
 	assert(((depth % 2) && state().turn() == turn)
 	       || ((depth % 2) == 0 && state().turn() != turn));

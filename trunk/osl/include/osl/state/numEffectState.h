@@ -76,7 +76,11 @@ namespace osl
       {
 	return king8infos[king];
       }
-      const checkmate::King8Info king8Info(Player king) const;
+      const checkmate::King8Info
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      king8Info(Player king) const;
       /** Pの玉が王手状態 */
       bool inCheck(Player P) const 
       {
@@ -223,7 +227,11 @@ namespace osl
        * targetが盤をはみ出してはいけない
        * @param pins この駒の利きは数えない
        */
-      int countEffect(Player player,Square target, PieceMask pins) const 
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      countEffect(Player player,Square target, PieceMask pins) const 
       {
 	assert(target.isOnBoard());
 	const NumBitmapEffect effect = effectSetAt(target);
@@ -407,6 +415,9 @@ namespace osl
        */
       bool hasEffectIf(PtypeO ptypeo,Square attacker,
 			   Square target) const
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
       {
 	Offset32 offset32=Offset32(target,attacker);
 	EffectContent effect=Ptype_Table.getEffect(ptypeo,offset32);
@@ -421,7 +432,11 @@ namespace osl
        * 
        */
       template<Player P>
-      bool hasEffectByWithRemove(Square target,Square removed) const;
+      bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      hasEffectByWithRemove(Square target,Square removed) const;
     
       bool hasEffectByWithRemove(Player player, Square target,Square removed) const{
 	if (player==BLACK)

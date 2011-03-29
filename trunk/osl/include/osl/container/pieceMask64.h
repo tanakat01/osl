@@ -72,7 +72,11 @@ namespace osl
 	return 0;
       return mask.countBit2();
     }
-    int countBit() const 
+    int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+    countBit() const 
     {
       return mask.countBit();
     }

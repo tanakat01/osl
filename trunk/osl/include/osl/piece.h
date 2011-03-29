@@ -47,7 +47,11 @@ namespace osl
     /**
      * 玉を作る
      */
-    static const Piece makeKing(Player owner, Square square);
+    static const Piece
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+    makeKing(Player owner, Square square);
 
     Ptype ptype() const {
       return static_cast<Ptype>((piece>>BitOffsetPtype)&0xf);

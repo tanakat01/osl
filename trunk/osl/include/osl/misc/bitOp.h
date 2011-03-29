@@ -152,7 +152,11 @@ namespace osl
     }
 
     template <class Integer>
-    static int countBit(Integer mask)
+    static int
+#ifdef __GNUC__
+	__attribute__ ((const))
+#endif
+    countBit(Integer mask)
     {
       int count=0;
       while (mask) 

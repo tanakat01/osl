@@ -3,6 +3,7 @@
 #ifndef OSL_ALIGN16NEW_H
 #define OSL_ALIGN16NEW_H
 #include <memory>
+#include <cstddef>
 namespace osl
 {
   namespace misc

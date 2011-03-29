@@ -28,8 +28,13 @@ namespace osl
        * @param from - 動かす駒の移動前の位置
        * @param to - 動かす駒の移動後の位置
        */
-      static bool isMember(NumEffectState const& state,
-			   Ptype /*ptype*/,Square /*from*/,Square to){
+      static bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      isMember(NumEffectState const& state,
+	       Ptype /*ptype*/,Square /*from*/,Square to)
+      {
 	BOOST_STATIC_ASSERT((PtypeFuns<T>::hasLongMove));
 	if(!state.pieceAt(to).isEmpty())return false;
 	mask_t e1=state.piecesOnBoard(PlayerTraits<P>::opponent).getMask(PtypeFuns<T>::indexNum);

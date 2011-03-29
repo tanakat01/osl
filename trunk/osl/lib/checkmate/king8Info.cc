@@ -32,7 +32,11 @@ namespace osl
  * @param dir - dir方向へのattack
  */
 template<Player P> inline
-bool hasEnoughEffect(NumEffectState const& state,Square target,Square pos, const PieceMask& pinned,
+bool
+#ifdef __GNUC__
+__attribute__ ((pure))
+#endif
+ hasEnoughEffect(NumEffectState const& state,Square target,Square pos, const PieceMask& pinned,
 		     const PieceMask& on_board_defense,
   Direction dir)
 {

@@ -254,6 +254,9 @@ namespace osl
        * @param pieceExistsAtTo - toに必ず駒がある (toが空白でも動く)
        */
       bool isEmptyBetween(Square from, Square to,Offset offset,bool pieceExistsAtTo=false) const
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
       {
 	assert(from.isOnBoard());
 	assert(! offset.zero());
@@ -272,7 +275,11 @@ namespace osl
        * fromとtoがクイーンで利きがある位置関係にあるという前提
        * で，間が全部空白かをチェック
        */
-      bool isEmptyBetween(Square from, Square to,bool noSpaceAtTo=false) const{
+      bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      isEmptyBetween(Square from, Square to,bool noSpaceAtTo=false) const{
 	assert(from.isOnBoard());
 	Offset offset=Board_Table.getShortOffset(Offset32(to,from));
 	assert(! offset.zero());

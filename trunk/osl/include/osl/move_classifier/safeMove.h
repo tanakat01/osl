@@ -36,7 +36,11 @@ namespace osl
       static const bool drop_suitable = false;
       static const bool result_if_drop = true;
     };
-    bool isSafeMove(const NumEffectState& state, Move move);
+    bool isSafeMove(const NumEffectState& state, Move move)
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      ;
   }
 }
 #endif /* OSL_MOVE_CLASSIFIER_SAFE_MOVE_H */

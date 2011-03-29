@@ -41,8 +41,16 @@ namespace osl
     {
     }
     static const Offset ZERO() { return Offset(OFFSET_ZERO); }
-    int dx() const;
-    int dy() const;
+    int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+    dx() const;
+    int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+    dy() const;
     unsigned int index() const { return offset - OFFSET_MIN; }
 
     Offset& operator+=(Offset other)
