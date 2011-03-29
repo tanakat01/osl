@@ -631,6 +631,25 @@ namespace osl
       private:
 	static CArray<MultiInt, 32> table;
       };
+
+      class MajorCheckWithCapture
+      {
+      public:
+	enum {
+	  ONE_DIM = PTYPE_SIZE * 2/*bishop or rook*/ * 2 /*promotable*/,
+	  DIM = ONE_DIM * EvalStages
+	};
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static CArray<MultiInt, ONE_DIM> table;	
+	template <Player Owner>
+	static MultiInt addOne(const NumEffectState &state);
+	static size_t index(Ptype ptype, bool is_rook, bool can_promote) 
+	{
+	  return ptype * 4 + is_rook * 2 + can_promote;
+	}
+      };
     }
   }
 }

@@ -1201,6 +1201,57 @@ BishopStandFile5::eval(const NumEffectState &state)
 }
 
 
+
+osl::misc::CArray<MultiInt, osl::eval::ml::MajorCheckWithCapture::ONE_DIM>
+osl::eval::ml::MajorCheckWithCapture::table;
+
+void osl::eval::ml::
+MajorCheckWithCapture::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+template <osl::Player Owner>
+osl::MultiInt osl::eval::ml::
+MajorCheckWithCapture::addOne(const NumEffectState &state)
+{
+  const Square king = state.kingSquare(Owner);
+  PieceMask pieces = state.effectedMask(alt(Owner));
+  pieces &= state.piecesOnBoard(Owner);
+  pieces &= ~state.effectedMask(Owner);
+  MultiInt sum;
+  while (pieces.any()) {
+    const Piece p = state.pieceOf(pieces.takeOneBit());
+    const Square sq = p.square();
+    if (state.hasLongEffectAt<ROOK>(alt(Owner), sq)
+	&& state.hasEffectIf(newPtypeO(BLACK,ROOK), sq, king)) {
+      if (Owner == BLACK)
+	sum += table[index(p.ptype(), true, sq.canPromote(alt(Owner)))];
+      else
+	sum -= table[index(p.ptype(), true, sq.canPromote(alt(Owner)))];
+    }
+    if (state.hasLongEffectAt<BISHOP>(alt(Owner), sq)
+	&& state.hasEffectIf(newPtypeO(BLACK,BISHOP), sq, king)) {
+      if (Owner == BLACK)
+	sum += table[index(p.ptype(), false, sq.canPromote(alt(Owner)))];
+      else
+	sum -= table[index(p.ptype(), false, sq.canPromote(alt(Owner)))];
+    }
+  }
+  return sum;
+}
+
+osl::MultiInt osl::eval::ml::
+MajorCheckWithCapture::eval(const NumEffectState &state)
+{
+  return addOne<BLACK>(state) + addOne<WHITE>(state);
+}
+
+
 namespace osl
 {
   namespace eval
