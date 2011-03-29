@@ -6,7 +6,7 @@ all : third-party
 	$(MAKE) -C lib
 	$(MAKE) -C test
 	$(MAKE) -C sample
-third-party: lib/third_party/$(GTEST)/Makefile lib/third_party/$(PROTOBUF)/Makefile
+third-party: lib/third_party/$(TCMALLOC)/Makefile lib/third_party/$(GTEST)/Makefile lib/third_party/$(PROTOBUF)/Makefile
 ifeq ($(USE_TCMALLOC),1)
 	$(MAKE) -C lib/third_party/$(TCMALLOC)
 endif
@@ -38,6 +38,8 @@ tags:
 html:
 	cd doc; $(MAKE)
 
+lib/third_party/$(TCMALLOC)/Makefile: lib/third_party/$(TCMALLOC)/configure
+	cd lib/third_party/$(TCMALLOC); env CXX=$(CXX) ./configure --disable-cpu-profiler --disable-heap-profiler --disable-heap-checker --disable-debugalloc --enable-minimal --enable-shared=no
 lib/third_party/$(GTEST)/Makefile: lib/third_party/$(GTEST)/configure
 	cd lib/third_party/$(GTEST); env CXX=$(CXX) ./configure 
 lib/third_party/$(PROTOBUF)/Makefile: lib/third_party/$(PROTOBUF)/configure

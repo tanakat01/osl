@@ -24,6 +24,9 @@ CXX_HOME = /usr/local/gcc-4.4
 ###### path to library
 INCLUDES += -I/usr/include/boost-1_40_0
 
+###### new tcmalloc!
+TCMALLOC = google-perftools-1.7
+FILE_TCMALLOC ?= $(OSL_HOME)/lib/third_party/$(TCMALLOC)/.libs/libtcmalloc_minimal.a
 
 ### --------  --------  --------  --------  -------- 
 ### examples
