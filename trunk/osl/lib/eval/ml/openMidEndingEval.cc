@@ -323,6 +323,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<BishopStandFile5>(is);
   read_count += setUpOne<KnightFork>(is);
   read_count += setUpOne<NonPawnAttackedPtypePair>(is);
+  read_count += setUpOne<MajorCheckWithCapture>(is);
 
   initialized_flag = is ? Loaded : Zero;
   if (initialized_flag != Loaded)
@@ -498,6 +499,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 						   black_king_vertical,
 						   white_king_vertical);
   recalculated_stage_value += BishopStandFile5::eval(state);
+  recalculated_stage_value += MajorCheckWithCapture::eval(state);
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -917,6 +919,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += RookRookPiece::eval(new_state);
   recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
   recalculated_stage_value += BishopStandFile5::eval(new_state);
+  recalculated_stage_value += MajorCheckWithCapture::eval(new_state);
 #ifdef USE_TEST_PROGRESS
   recalculated_stage_value += progress.rawData().non_pawn_ptype_attacked_pair_eval[BLACK]
     + progress.rawData().non_pawn_ptype_attacked_pair_eval[WHITE];
@@ -1245,6 +1248,7 @@ setRandom()
   setRandomOne<LanceEffectPieceKingRelative>();
   setRandomOne<KingMobility>();
   setRandomOne<KingMobilitySum>();
+  setRandomOne<MajorCheckWithCapture>();
 
 }
 #endif
