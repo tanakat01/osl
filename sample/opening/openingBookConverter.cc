@@ -1,7 +1,6 @@
 #include "openingBookConverter.h"
 
 #include "osl/state/simpleState.h"
-#include "osl/apply_move/applyMove.h"
 #include "osl/stl/vector.h"
 #include "osl/record/compactBoard.h"
 #include "osl/record/record.h"

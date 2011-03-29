@@ -66,7 +66,11 @@ namespace osl
 
 template <osl::Player P>
 template <class State>
-bool osl::move_classifier::PawnDropCheckmate<P>::
+bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+ osl::move_classifier::PawnDropCheckmate<P>::
 canEscape(const State& state, Square kingSquare, 
 	  Direction dir, Square dropAt) 
 {
@@ -99,7 +103,11 @@ canEscape(const State& state, Square kingSquare,
 
 template <osl::Player P>
 template <class State>
-bool osl::move_classifier::PawnDropCheckmate<P>::
+bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+ osl::move_classifier::PawnDropCheckmate<P>::
 escape7(const State& state, Square king_position, Square to)
 {
   // U は歩

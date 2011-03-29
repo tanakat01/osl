@@ -52,9 +52,13 @@ namespace osl
       }
     private:
       template <bool hasException>
-      static bool isMemberMain(const NumEffectState& state, 
-			       Ptype ptype,Square from,Square to,
-			       Square exceptFor);
+      static bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      isMemberMain(const NumEffectState& state, 
+		   Ptype ptype,Square from,Square to,
+		   Square exceptFor);
     };
 
     template <Player P> struct ClassifierTraits<KingOpenMove<P> >

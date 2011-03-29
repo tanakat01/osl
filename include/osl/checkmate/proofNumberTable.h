@@ -158,22 +158,54 @@ namespace osl
       int countLiberty(const NumEffectState& state, Move move) const;
 
       /** drop のみ */
-      int libertyAfterAllDrop(const NumEffectState& state) const;
-      int libertyAfterAllDrop(const NumEffectState& state, Player attack,
-			      King8Info info) const;
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      libertyAfterAllDrop(const NumEffectState& state) const;
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      libertyAfterAllDrop(const NumEffectState& state, Player attack,
+			  King8Info info) const;
       /** 移動 のみ */
-      int libertyAfterAllMove(const NumEffectState& state) const;
-      int libertyAfterAllMove(const NumEffectState& state, Player attack,
-			      King8Info info, Square king) const;
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      libertyAfterAllMove(const NumEffectState& state) const;
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      libertyAfterAllMove(const NumEffectState& state, Player attack,
+			  King8Info info, Square king) const;
       /** 全て */
-      int libertyAfterAllCheck(const NumEffectState& state) const;
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      libertyAfterAllCheck(const NumEffectState& state) const;
 
-      int disproofAfterAllCheck(const NumEffectState&, Player, King8Info) const;
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      disproofAfterAllCheck(const NumEffectState&, Player, King8Info) const;
       /** 全て */
-      const ProofDisproof attackEstimation(const NumEffectState& state) const;
-      const ProofDisproof attackEstimation(const NumEffectState& state,
-					   Player attack,
-					   King8Info info, Square king) const;
+      const ProofDisproof
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      attackEstimation(const NumEffectState& state) const;
+      const ProofDisproof
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      attackEstimation(const NumEffectState& state,
+		       Player attack,
+		       King8Info info, Square king) const;
     };
     extern const ProofNumberTable Proof_Number_Table;
   }

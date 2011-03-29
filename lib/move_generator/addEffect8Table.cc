@@ -6,28 +6,44 @@ namespace osl
   namespace move_generator
   {
 namespace addeffect8{
-  bool sameDirection(int dx0, int dy0, int dx1, int dy1)
+  bool
+#ifdef __GNUC__
+  __attribute__ ((const))
+#endif
+  sameDirection(int dx0, int dy0, int dx1, int dy1)
   {
     return dx0*dy1==dx1*dy0;
   }
   /**
    * targetから(+dx,+dy)の位置にある黒の種類ptypeの駒がdirectな利きを持つか.
    */
-  bool hasUnblockableEffect(Ptype ptype,int dx,int dy)
+  bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+  hasUnblockableEffect(Ptype ptype,int dx,int dy)
   {
     if(std::abs(dx)>8 || std::abs(dy)>8) return false;
     const EffectContent effect
       =Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(dx,dy));
     return effect.hasUnblockableEffect();
   }
-  bool hasShortEffect(Ptype ptype,int dx,int dy)
+  bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+  hasShortEffect(Ptype ptype,int dx,int dy)
   {
     if(std::abs(dx)>8 || std::abs(dy)>8) return false;
     const EffectContent effect
       =Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(dx,dy));
     return effect.hasEffect() && effect.offset().zero();
   }
-  bool hasEffect(Ptype ptype,int dx,int dy)
+  bool
+#ifdef __GNUC__
+  __attribute__ ((pure))
+#endif
+  hasEffect(Ptype ptype,int dx,int dy)
   {
     if(std::abs(dx)>8 || std::abs(dy)>8) return false;
     return Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(dx,dy)).hasEffect();

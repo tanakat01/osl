@@ -50,8 +50,12 @@ namespace osl
 	return false;
       }
       template<Player P>
-      bool blockingDiagonalAttack(NumEffectState const& state,Square pos,Square target,
-				  King8Info canMoveMask)
+      bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      blockingDiagonalAttack(NumEffectState const& state,Square pos,Square target,
+			     King8Info canMoveMask)
       {
 	const Player altP=PlayerTraits<P>::opponent;
 	Square to=target-DirectionPlayerTraits<U,P>::offset();

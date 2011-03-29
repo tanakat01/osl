@@ -90,7 +90,11 @@ namespace osl
        * 敵玉の前に歩を置いた場合に遮った利きで敵玉にlibertyが生まれるかどうか?
        */
       template<osl::Player P>
-      bool blockingU(const NumEffectState& state,Square pos)
+      bool
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      blockingU(const NumEffectState& state,Square pos)
       {
 	const osl::Player altP=PlayerTraits<P>::opponent;
 	NumBitmapEffect effect=state.effectSetAt(pos);

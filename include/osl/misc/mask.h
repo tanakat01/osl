@@ -85,7 +85,11 @@ namespace osl
        * mask にセットされているビットの数を数える．
        * あまり速くない．
        */
-      int countBit() const { return BitOp::countBit(mask); }
+      int
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      countBit() const { return BitOp::countBit(mask); }
       /**
        * non-zeroのmaskのsetされているビットをLSBから探し，そのビットだけがsetされたmaskを返す.
        * @param mask - 対象とするデータ(non-zero)

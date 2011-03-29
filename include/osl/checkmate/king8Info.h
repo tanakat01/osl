@@ -148,8 +148,12 @@ namespace osl
        * @param target - alt(P)の玉があるpotision
        */
       template<Player P,Direction Dir>
-      static uint64_t hasEffectMask(NumEffectState const& state,Square target, PieceMask pinned,
-					PieceMask on_board_defense);
+      static uint64_t
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      hasEffectMask(NumEffectState const& state,Square target, PieceMask pinned,
+		    PieceMask on_board_defense);
     };
 
     class EdgeTable
@@ -158,7 +162,11 @@ namespace osl
     public:
       EdgeTable();
       /** liberty から盤の淵(xかyが1か9)を取り除く.  libertyCount()==0になっても詰みとは限らない */
-      const King8Info resetEdgeFromLiberty(Player king_player, Square king, King8Info info) const
+      const King8Info
+#ifdef __GNUC__
+	__attribute__ ((pure))
+#endif
+      resetEdgeFromLiberty(Player king_player, Square king, King8Info info) const
       {
 	uint64_t ret = info.value;
 	ret &= edge_mask[king_player][king.index()];
