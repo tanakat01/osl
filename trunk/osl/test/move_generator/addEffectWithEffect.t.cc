@@ -5,7 +5,7 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
-#include "osl/move_classifier/safeMove.h"
+#include "osl/move_classifier/classifier.h"
 #include "osl/move_action/store.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
@@ -64,7 +64,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(AddEffectWithEffectTest);
 using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
-using osl::move_classifier::isSafeMove;
 
 AddEffectWithEffectTest::AddEffectWithEffectTest()
 {
@@ -1640,10 +1639,10 @@ void AddEffectWithEffectTest::testPinned(){
 	generate<false>(state.turn(),state,Square(6,1),store);
     }
     BOOST_FOREACH(Move move, moves) {
-      if (! isSafeMove(state, move)) {
+      if (! Classifier::isSafeMove(state, move)) {
 	std::cerr << state << move << "\n";
       }
-      CPPUNIT_ASSERT(isSafeMove(state, move));
+      CPPUNIT_ASSERT(Classifier::isSafeMove(state, move));
     }
   }
 }
@@ -1723,7 +1722,7 @@ static void testMoveFile(const std::string& fileName){
 	    for(MoveVector::iterator it=effectMoves.begin();
 		it!=effectMoves.end();){
 	      Move m= *it; ++it;
-	      CPPUNIT_ASSERT(isSafeMove(state,m));
+	      CPPUNIT_ASSERT(Classifier::isSafeMove(state,m));
 	      CPPUNIT_ASSERT(!m.ignoreUnpromote(m.player())||
 			     (std::cerr << "\n" << state << "\n" << m << std::endl,0)
 		);
@@ -1744,7 +1743,7 @@ static void testMoveFile(const std::string& fileName){
 	
 	  size_t count1=0;
 	  for(size_t j=0;j<effectMoves.size();j++){
-	    CPPUNIT_ASSERT(isSafeMove(state,effectMoves[j]));
+	    CPPUNIT_ASSERT(Classifier::isSafeMove(state,effectMoves[j]));
 	    CPPUNIT_ASSERT(!effectMoves[j].ignoreUnpromote(effectMoves[j].player()));
 	    CPPUNIT_ASSERT((state.isValidMove(effectMoves[j],true)  
 			    && isAddEffectWithEffectMove(state,pos,effectMoves[j]))
@@ -1836,10 +1835,10 @@ void AddEffectWithEffectTest::testBug20110116()
       generate<false>(state.turn(),state,Square(6,1),store);
   }
   BOOST_FOREACH(Move move, moves) {
-    if (! isSafeMove(state, move)) {
+    if (! Classifier::isSafeMove(state, move)) {
       std::cerr << state << move << "\n";
     }
-    CPPUNIT_ASSERT(isSafeMove(state, move));
+    CPPUNIT_ASSERT(Classifier::isSafeMove(state, move));
   }
 }
 void AddEffectWithEffectTest::testBug20110121()

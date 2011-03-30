@@ -1,7 +1,7 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/voidAction.h"
-#include "osl/move_classifier/safeMove.h"
+#include "osl/move_classifier/classifier.h"
 #include "osl/state/simpleState.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
@@ -35,7 +35,6 @@ class generateAllMovesTest : public CppUnit::TestFixture {
 using namespace osl;
 using namespace osl::move_generator;
 using namespace osl::move_action;
-using osl::move_classifier::isSafeMove;
 
 CPPUNIT_TEST_SUITE_REGISTRATION(generateAllMovesTest);
 
@@ -130,7 +129,7 @@ static void myStateTest(State& state0){
   for(size_t i=0;i<moves.size();i++){
     const Move move=moves[i];
     CPPUNIT_ASSERT(state0.isValidMove(move));
-    CPPUNIT_ASSERT(isSafeMove(state0,move));
+    CPPUNIT_ASSERT(Classifier::isSafeMove(state0,move));
     CPPUNIT_ASSERT(!move.ignoreUnpromote(move.player()));
   }
   Move tmpMove=moves[0];
@@ -163,7 +162,7 @@ static void testMoveFile(const std::string& fileName){
     }
     // 動いた結果王が取られる手は生成しない
     for(size_t j=0;j<curMoves.size();j++){
-      CPPUNIT_ASSERT(isSafeMove(state,curMoves[j]) ||
+      CPPUNIT_ASSERT(Classifier::isSafeMove(state,curMoves[j]) ||
 		     (std::cerr << "\n" << state << "\n" << curMoves[j] << std::endl,0)
 	);
       if(!state.isValidMove(curMoves[j])){

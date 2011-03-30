@@ -1,7 +1,7 @@
 /* kingOpenMove.h
  */
-#ifndef _MOVE_CLASSIFIER_KING_OPEN_MOVE_H
-#define _MOVE_CLASSIFIER_KING_OPEN_MOVE_H
+#ifndef OSL_MOVE_CLASSIFIER_KING_OPEN_MOVE_H
+#define OSL_MOVE_CLASSIFIER_KING_OPEN_MOVE_H
 
 #include "osl/move_classifier/classifierTraits.h"
 #include "osl/state/numEffectState.h"
@@ -69,8 +69,7 @@ namespace osl
     
   } // namespace move_classifier
 } // namespace osl
-#endif /* _MOVE_CLASSIFIER_NOT_KING_OPEN_MOVE_H */
-
+#endif /* OSL_MOVE_CLASSIFIER_NOT_KING_OPEN_MOVE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

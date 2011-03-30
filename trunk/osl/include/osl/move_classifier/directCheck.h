@@ -1,7 +1,7 @@
 /* directCheck.h
  */
-#ifndef _MOVE_CLASSIFIER_DIRECTCHECK_H
-#define _MOVE_CLASSIFIER_DIRECTCHECK_H
+#ifndef OSL_MOVE_CLASSIFIER_DIRECTCHECK_H
+#define OSL_MOVE_CLASSIFIER_DIRECTCHECK_H
 
 #include "osl/ptype.h"
 #include "osl/square.h"
@@ -13,8 +13,7 @@ namespace osl
     template <Player P>
     struct DirectCheck
     {
-      template<class State>
-      static bool isMember(const State& state, Ptype ptype, Square to)
+      static bool isMember(const NumEffectState& state, Ptype ptype, Square to)
       {
 	/**
 	 * 最初から王手ということはない．

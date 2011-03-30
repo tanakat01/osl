@@ -1,6 +1,7 @@
 #include "osl/move_generator/escape_.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
+#include "osl/move_classifier/classifier.h"
 #include "osl/move_classifier/safeMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
@@ -50,7 +51,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(EscapeMovesTest);
 using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
-using osl::move_classifier::isSafeMove;
 
 void assertSafe(const NumEffectState& state, const MoveVector& moves)
 {
@@ -417,7 +417,7 @@ static void testMoveFile(const std::string& filename){
 	  }
 	  // 逃げる手は全部生成する
 	  BOOST_FOREACH (Move move, allMoves) {
-	    if(!isSafeMove(state,move)) continue;
+	    if(!Classifier::isSafeMove(state,move)) continue;
 	    assert(state.isConsistent(true));
 	    NumEffectState next_state = state;
 	    next_state.makeMove(move);

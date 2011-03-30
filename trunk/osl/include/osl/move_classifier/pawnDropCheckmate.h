@@ -3,13 +3,8 @@
 #ifndef OSL_MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H
 #define OSL_MOVE_CLASSIFIER_PAWNDROPCHECKMATE_H
 
-#include "osl/ptype.h"
-#include "osl/player.h"
-#include "osl/square.h"
-#include "osl/direction.h"
-#include "osl/piece.h"
-#include "osl/effect_util/effectUtil.h"
 #include "osl/state/numEffectState.h"
+#include "osl/effect_util/effectUtil.h"
 #include "osl/checkmate/king8Info.h"
 namespace osl
 {
@@ -25,12 +20,10 @@ namespace osl
       /**
        * kingSquare に居る alt(P)の玉が dir 方向に逃げられるか.
        */
-      template <class State>
-      static bool canEscape(const State& state, Square kingSquare, 
+      static bool canEscape(const NumEffectState& state, Square kingSquare, 
 			    Direction dir, Square dropAt);
       /** 王が前以外に移動可能か */
-      template <class State>
-      static bool escape7(const State& state, 
+      static bool escape7(const NumEffectState& state, 
 			  Square kingSquare, Square to);
       static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Square from,Square to)
@@ -65,13 +58,12 @@ namespace osl
 } // namespace osl
 
 template <osl::Player P>
-template <class State>
 bool
 #ifdef __GNUC__
 	__attribute__ ((pure))
 #endif
  osl::move_classifier::PawnDropCheckmate<P>::
-canEscape(const State& state, Square kingSquare, 
+canEscape(const NumEffectState& state, Square kingSquare, 
 	  Direction dir, Square dropAt) 
 {
   const Player Opponent = PlayerTraits<P>::opponent;
@@ -102,13 +94,12 @@ canEscape(const State& state, Square kingSquare,
 }
 
 template <osl::Player P>
-template <class State>
 bool
 #ifdef __GNUC__
 	__attribute__ ((pure))
 #endif
  osl::move_classifier::PawnDropCheckmate<P>::
-escape7(const State& state, Square king_position, Square to)
+escape7(const NumEffectState& state, Square king_position, Square to)
 {
   // U は歩
   if (canEscape(state, king_position, UL, to))

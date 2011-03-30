@@ -6,7 +6,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/move_classifier/safeMove.h"
+#include "osl/move_classifier/classifier.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -39,7 +39,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(generateCaptureMovesTest);
 using namespace osl;
 using namespace osl::move_generator;
 using namespace osl::move_action;
-using osl::move_classifier::isSafeMove;
 
 generateCaptureMovesTest::generateCaptureMovesTest()
 {
@@ -128,13 +127,13 @@ static void testFile(const std::string& fileName)
 			    (std::cerr << eState << captureMoves[j] << std::endl,0)
 	      );
 	    CPPUNIT_ASSERT( !captureMoves[j].ignoreUnpromote(eState.turn()));
-	    CPPUNIT_ASSERT( isSafeMove(eState,captureMoves[j]));
+	    CPPUNIT_ASSERT( Classifier::isSafeMove(eState,captureMoves[j]));
 	  }
 	  for(size_t j=0;j<allMoves.size();j++)
 	  {
 	    if(allMoves[j].to()==pos)
 	    {
-	      if(!isSafeMove(eState,allMoves[j])) continue;
+	      if(!Classifier::isSafeMove(eState,allMoves[j])) continue;
 	      CPPUNIT_ASSERT(captureMoves.isMember(allMoves[j])||
 			     (std::cerr << eState << pos << std::endl << allMoves[j] << std::endl << captureMoves << std::endl,0));
 	    }
