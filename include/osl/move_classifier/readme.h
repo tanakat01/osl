@@ -13,8 +13,7 @@ namespace osl
    * template <Player P>
    * struct XXX
    * {
-   *   template <class State>
-   *   static bool isMember(const State& state, 
+   *   static bool isMember(const NumEffectState& state, 
    *                        Ptype ptype,Square from,Square to)
    * };
    * @endcode

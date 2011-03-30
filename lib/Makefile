@@ -116,7 +116,7 @@ MOVE_GENERATOR_OBJS = open.o drop.o allMoves.o escape_.o \
 	addEffect8.o addEffect8Table.o attackToPinned.o additionalLance.o \
 	addEffectWithEffect.o 
 MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o \
-	blockLongEffect.o trapRook.o canAttackInNMoves.o 
+	blockLongEffect.o trapRook.o canAttackInNMoves.o classifier.o
 MOVE_PROBABILITY_OBJS = stateInfo.o feature.o featureSet.o moveInfo.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o \
 	opening/openingBook.o opening/bookInMemory.o psn.o \

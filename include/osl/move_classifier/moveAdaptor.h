@@ -3,9 +3,7 @@
 #ifndef OSL_MOVE_CLASSIFIER_MOVE_ADAPTOR_H
 #define OSL_MOVE_CLASSIFIER_MOVE_ADAPTOR_H
 
-#include "osl/move.h"
-#include "osl/square.h"
-#include "osl/ptype.h"
+#include "osl/state/numEffectState.h"
 #include "osl/move_classifier/classifierTraits.h"
 namespace osl
 {
@@ -14,8 +12,7 @@ namespace osl
     template <class Classifier>
     struct MoveAdaptor
     {
-      template <class State>
-      static bool isMember(const State& state, Move m) 
+      static bool isMember(const NumEffectState& state, Move m) 
       {
 	return Classifier::isMember(state, m.ptype(), m.from(), m.to());
       }

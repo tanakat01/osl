@@ -1,7 +1,7 @@
+#include "osl/move_generator/addEffect8.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
-#include "osl/move_classifier/safeMove.h"
-#include "osl/move_generator/addEffect8.h"
+#include "osl/move_classifier/classifier.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
@@ -52,7 +52,6 @@ using namespace osl;
 using namespace osl::state;
 using namespace osl::move_generator;
 using namespace osl::move_action;
-using osl::move_classifier::isSafeMove;
 
 static bool isAddEffect8Move(const NumEffectState& state_org,Move move);
 static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move);
@@ -971,7 +970,7 @@ static void testMoveFile(const std::string& fileName){
       for(size_t j=0;j<effectMoves.size();j++){
 	CPPUNIT_ASSERT(state.isValidMove(effectMoves[j],true) ||
 		       (std::cerr << std::endl << state << std::endl << effectMoves[j] << std::endl,0));
-	CPPUNIT_ASSERT(isSafeMove(state,effectMoves[j]) ||
+	CPPUNIT_ASSERT(Classifier::isSafeMove(state,effectMoves[j]) ||
 		       (std::cerr << std::endl << state << std::endl << effectMoves[j] << std::endl,0));
 	if(!isAddEffect8Move(state,effectMoves[j]) &&
 	   !isCheckMove(state,effectMoves[j])){
