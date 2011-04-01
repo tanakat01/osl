@@ -24,10 +24,6 @@ CXX_HOME = /usr/local/gcc-4.4
 ###### path to library
 INCLUDES += -I/usr/include/boost-1_40_0
 
-###### new tcmalloc!
-TCMALLOC = google-perftools-1.7
-FILE_TCMALLOC ?= $(OSL_HOME)/lib/third_party/$(TCMALLOC)/.libs/libtcmalloc_minimal.a
-
 ### --------  --------  --------  --------  -------- 
 ### examples
 ### --------  --------  --------  --------  -------- 
@@ -58,6 +54,10 @@ QMAKEPATH = /Developer/Tools/Qt
 ##### memory allocator
 ### tcmalloc (recommended in Linux) (default: 1)
 USE_TCMALLOC = 1 
+### specify version
+TCMALLOC = google-perftools-1.7
+# TCMALLOC = tcmalloc-0.93
+
 ### TBB allocator (intel threading building blocks) (recommended in Mac OS X) (default: 0)
 USE_TBB_SCALABLE_ALLOCATOR = 1
 ### boost::fast_pool_allocator (maybe useful in Windows XP) (default: 0)
