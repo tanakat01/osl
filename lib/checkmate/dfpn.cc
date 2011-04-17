@@ -1149,7 +1149,7 @@ void osl::checkmate::Dfpn::setIllegal(const HashKey& key, PieceStand white_stand
   // こちらが重要
   DfpnRecord result(key.blackStand(), white_stand);
   result.proof_disproof = ProofDisproof::NoCheckmate();
-  result.setDisproofPieces(key.isPlayerOfTurn(BLACK) ? key.blackStand() : white_stand);
+  result.setDisproofPieces((table->attack() == WHITE) ? key.blackStand() : white_stand);
   table->store(key, result);
 }
 
