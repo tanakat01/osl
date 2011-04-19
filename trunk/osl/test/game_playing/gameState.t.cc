@@ -139,23 +139,43 @@ void GameStateTest::testRootHistoryFiles()
 
 void GameStateTest::testGenerateNotLosingMoves()
 {
-  GameState state(CsaString(
-		    "P1 *  *  *  *  *  *  * -KE-OU\n"
-		    "P2 *  *  * -GI * -KI-KI *  * \n"
-		    "P3 *  *  * -FU *  * -GI-FU+UM\n"
-		    "P4-KY-FU *  * -FU+FU-FU * -KY\n"
-		    "P5 *  *  *  *  * -FU * +KE * \n"
-		    "P6-HI * -FU+FU+FU *  * +GI * \n"
-		    "P7+KE+FU * +KI *  * +KE+FU * \n"
-		    "P8+FU+OU+KI+KA * -NY *  *  * \n"
-		    "P9 *  *  *  *  *  *  *  *  * \n"
-		    "P+00FU00FU\n"
-		    "P-00HI00GI00KY00FU00FU00FU\n"
-		    "+\n").getInitialState());
-  MoveVector normal_or_win_or_draw, loss;
-  state.generateNotLosingMoves(normal_or_win_or_draw, loss);
-  const Move m12fu(Square(1,2),PAWN,BLACK);
-  CPPUNIT_ASSERT(! normal_or_win_or_draw.isMember(m12fu));
+  {
+    GameState state(CsaString(
+		      "P1 *  *  *  *  *  *  * -KE-OU\n"
+		      "P2 *  *  * -GI * -KI-KI *  * \n"
+		      "P3 *  *  * -FU *  * -GI-FU+UM\n"
+		      "P4-KY-FU *  * -FU+FU-FU * -KY\n"
+		      "P5 *  *  *  *  * -FU * +KE * \n"
+		      "P6-HI * -FU+FU+FU *  * +GI * \n"
+		      "P7+KE+FU * +KI *  * +KE+FU * \n"
+		      "P8+FU+OU+KI+KA * -NY *  *  * \n"
+		      "P9 *  *  *  *  *  *  *  *  * \n"
+		      "P+00FU00FU\n"
+		      "P-00HI00GI00KY00FU00FU00FU\n"
+		      "+\n").getInitialState());
+    MoveVector normal_or_win_or_draw, loss;
+    state.generateNotLosingMoves(normal_or_win_or_draw, loss);
+    const Move m12fu(Square(1,2),PAWN,BLACK);
+    CPPUNIT_ASSERT(! normal_or_win_or_draw.isMember(m12fu));
+  }
+  {
+    // loss by kachi
+    GameState state(CsaString(
+		      "P1 *  * +RY *  * +KI * -KE * \n"
+		      "P2+OU+TO+UM+UM+TO * -KI-OU * \n"
+		      "P3-FU+FU+FU+FU+FU-GI-GI *  * \n"
+		      "P4 *  *  *  * -FU-FU-FU-FU * \n"
+		      "P5 *  * -RY-NY-GI *  *  *  * \n"
+		      "P6 *  *  *  *  * +FU+FU+FU * \n"
+		      "P7 *  *  *  *  * +KI+KE * -NY\n"
+		      "P8 *  *  *  *  * +KI+GI *  * \n"
+		      "P9 *  *  *  * -NY *  *  *  * \n"
+		      "P+00FU00FU00FU00FU00KY00KE00KE\n"
+		      "-\n").getInitialState());
+    MoveVector normal_or_win_or_draw, loss;
+    state.generateNotLosingMoves(normal_or_win_or_draw, loss);
+    CPPUNIT_ASSERT(normal_or_win_or_draw.size() == 2); // -7573RY or -4352GI
+  }  
 }
 
 // ;;; Local Variables:

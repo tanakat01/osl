@@ -70,12 +70,13 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
       maximum_memory_use_ratio = 0.82;
     }
 #ifndef GPSONE
-    boost::mutex::scoped_lock lk(OslConfig::lock_io);
-    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
-		  this->monitors())
-    {
-      monitor->timeInfo(node_count, elapsed);
-      monitor->hashInfo(memory_use_ratio);
+    if (elapsed > 1.0) {
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
+      BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		    this->monitors()) {
+	monitor->timeInfo(node_count, elapsed);
+	monitor->hashInfo(memory_use_ratio);
+      }
     }
 #endif
   }

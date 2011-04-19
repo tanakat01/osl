@@ -869,7 +869,7 @@ all_moves_done:
     this->last_alpha_update.add(last_alpha_update);
   }
   // 宣言勝
-  if (((this->curDepth() % 2) == 0)
+  if (((this->curDepth() % 2) == 0 || OslConfig::usiMode())
       && EnterKing::canDeclareWin<P>(state())) {
     best_value = this->brinkmatePenalty(alt(P), std::max(1,16-this->curDepth())*256)
       + this->eval.value();
@@ -1568,6 +1568,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 
     const MoveLogProb& m = moves[i];
 #ifndef GPSONE
+    if (this->elapsed() > 1.0)
     {
       boost::mutex::scoped_lock lk(OslConfig::lock_io);
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
