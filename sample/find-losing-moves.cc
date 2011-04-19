@@ -23,16 +23,18 @@ void run(const NumEffectState& initial, const vector<Move>& moves)
       std::cerr << state.state();
       std::cerr << "history ";
       for (size_t j=0; j<=i; ++j)
-	std::cerr << "  " << record::csa::show(moves[j]);
+	std::cerr << record::csa::show(moves[j]);
+      std::cerr << "\n";
     }
     if (! loss.empty()) {
+      std::cerr << "losing moves ";
       BOOST_FOREACH(Move m, loss) {
-	std::cerr << "  " << record::csa::show(m);
+	std::cerr << record::csa::show(m);
       }
       std::cerr << "\n";
     }
     if (! normal.isMember(moves[i]))
-      std::cerr << " error? " << moves[i] << "\n";
+      std::cerr << "error? " << moves[i] << "\n";
     state.pushMove(moves[i]);
     
   }

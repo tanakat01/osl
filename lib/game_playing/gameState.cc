@@ -2,6 +2,7 @@
  */
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/openingBookTracer.h"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_generator/legalMoves.h"
@@ -12,6 +13,7 @@
 #include "osl/misc/align16New.h"
 #include "osl/repetitionCounter.h"
 #include "osl/sennichite.h"
+#include "osl/enter_king/enterKing.h"
 #include <boost/foreach.hpp>
 
 struct osl::game_playing::GameState::State
@@ -153,6 +155,7 @@ GameState::generateNotLosingMoves(MoveVector& normal_or_win_or_draw,
 {
   MoveVector all;
   LegalMoves::generate(state(), all);
+  NumEffectState copy;
   BOOST_FOREACH(Move m, all) {
     if (isIllegal(m) != VALID) {
       loss.push_back(m);
@@ -165,6 +168,15 @@ GameState::generateNotLosingMoves(MoveVector& normal_or_win_or_draw,
       loss.push_back(m);
       continue;
     } 
+    copy.copyFrom(state());
+    copy.makeMove(m);
+    if (! copy.inCheck()) {
+      if (checkmate::ImmediateCheckmate::hasCheckmateMove(copy.turn(), copy)
+	  || EnterKing::canDeclareWin(copy)) {
+	loss.push_back(m);
+	continue;
+      }
+    }
     normal_or_win_or_draw.push_back(m);
   }
 }
