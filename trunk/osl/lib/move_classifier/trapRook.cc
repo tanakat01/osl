@@ -70,8 +70,8 @@ namespace osl
 {
   namespace move_classifier
   {
-    template class TrapRook<BLACK>;
-    template class TrapRook<WHITE>;
+    template struct TrapRook<BLACK>;
+    template struct TrapRook<WHITE>;
   }
 } // namespace osl
 

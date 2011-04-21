@@ -139,7 +139,7 @@ namespace osl
 
     class SearchRecorder : public CountRecorder
     {
-      class Recorder;
+      struct Recorder;
       /** hide implementation */
       boost::scoped_ptr<Recorder> recorder;
     public:

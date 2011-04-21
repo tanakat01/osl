@@ -12,7 +12,7 @@ namespace osl
   class Sennichite;
   namespace search
   {
-    class MoveWithComment;    
+    struct MoveWithComment;    
   }
   namespace game_playing
   {

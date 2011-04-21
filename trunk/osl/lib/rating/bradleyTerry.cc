@@ -76,9 +76,10 @@ BradleyTerry::addSquare(size_t g, const NumEffectState& state,
   return true;
 }
 
-struct osl::rating::
+class osl::rating::
   BradleyTerry::Thread
 {
+public:
   const BradleyTerry *features;
   size_t target;
   size_t first, last;

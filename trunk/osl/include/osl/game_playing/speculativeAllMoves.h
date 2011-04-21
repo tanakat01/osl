@@ -21,7 +21,7 @@ namespace osl
   }
   namespace search
   {
-    class TimeAssigned;
+    struct TimeAssigned;
   }
   namespace game_playing
   {
@@ -32,8 +32,8 @@ namespace osl
     class SpeculativeAllMoves : public SpeculativeModel
     {
     public:
-      struct SearchAllMoves;
-      struct ResultVector;
+      class SearchAllMoves;
+      class ResultVector;
     private:
       boost::shared_ptr<SearchAllMoves> searcher;
       boost::scoped_ptr<boost::thread> thread;
@@ -65,7 +65,7 @@ namespace osl
       void clearResource();
       const HashKey searchState() const { return search_state; }
     private:
-      class Runner;
+      struct Runner;
     };
 
     class SpeculativeAllMoves::ResultVector
@@ -94,8 +94,8 @@ namespace osl
       enum Status { 
 	INITIAL, RUNNING, PREDICTION1, PREDICTION2, SEARCH1, SEARCH2, FINISHED
       };
-      class Generator;
-      friend class Generator;
+      struct Generator;
+      friend struct Generator;
       friend class SpeculativeAllMoves;
     private:
       boost::shared_ptr<GameState> state;
@@ -132,7 +132,7 @@ namespace osl
       SearchPlayer* currentPlayer() { return player.get(); }
     private:
       const MoveWithComment testMove(Move);
-      class StatusLock;
+      struct StatusLock;
     };
   } // game_playing
 } // osl

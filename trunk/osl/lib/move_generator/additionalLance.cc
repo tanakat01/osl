@@ -35,8 +35,8 @@ namespace osl
 {
   namespace move_generator
   {
-    template class AdditionalLance<BLACK>;
-    template class AdditionalLance<WHITE>;
+    template struct AdditionalLance<BLACK>;
+    template struct AdditionalLance<WHITE>;
   }
 }
 

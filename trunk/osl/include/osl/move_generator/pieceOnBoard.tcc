@@ -319,7 +319,7 @@ namespace osl
     template <class Action,bool notPromoteCapture>
   template <Player P,Ptype T,bool useDirMask>
     void PieceOnBoard<Action,notPromoteCapture>::
-  generatePtypeUnsafe(const NumEffectState& state,Piece p, Action& action,int dirMask=0)
+  generatePtypeUnsafe(const NumEffectState& state,Piece p, Action& action,int dirMask)
   {
     using piece_on_board::generatePtypePromote;
     using piece_on_board::generateKing;
@@ -352,7 +352,7 @@ namespace osl
     template <class Action,bool notPromoteCapture>
 template <Player P,Ptype T,bool useDirMask>
     void PieceOnBoard<Action,notPromoteCapture>::
-generatePtype(const NumEffectState& state,Piece p, Action& action,int dirMask=0)
+generatePtype(const NumEffectState& state,Piece p, Action& action,int dirMask)
 {
   int num=p.number();
 //  if(T==SILVER) std::cerr << "p=" << p << std::endl;

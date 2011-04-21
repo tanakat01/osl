@@ -13,8 +13,9 @@ namespace osl
 {
   namespace rating
   {
-    struct RatingEnv
+    class RatingEnv
     {
+    public:
       MoveStack history;
       Square8 sendoffs;
       PieceMask my_pin, op_pin;

@@ -12,7 +12,7 @@ struct osl::rating::Threatmate::Helper
   {
     if (state->inCheck(state->turn())
 	|| state->inCheck(alt(state->turn()))) {
-      result = false;
+      *result = false;
       return;
     }
     state->changeTurn();

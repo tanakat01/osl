@@ -13,10 +13,11 @@ namespace osl
   namespace rating
   {
     /** mutually exclusive set of features */
-    struct Group : public boost::ptr_vector<Feature> 
+    class Group : public boost::ptr_vector<Feature> 
     {
+    public:
       std::string group_name;
-  
+
       Group(const std::string& name);
       Group(Feature *f) : group_name(f->name()) { push_back(f); }
       virtual ~Group();
@@ -93,8 +94,9 @@ namespace osl
       bool effectiveInCheck() const { return true; }
     };
 
-    struct SendOffGroup : public Group
+    class SendOffGroup : public Group
     {
+    public:
       SendOffGroup() : Group("SendOff")
       {
 	for (int p=0; p<8; ++p)	// progress8

@@ -720,7 +720,7 @@ PawnPtypeOPtypeO::eval(const NumEffectState &state)
 
 template<osl::Player P>
 MultiInt
-#ifdef __GNUC__
+#if (defined __GNUC__ && ! defined __clang__)
     __attribute__((__flatten__))
 #endif
  osl::eval::ml::
@@ -1837,7 +1837,7 @@ evalPlayerPtype(const osl::CArray2d<int, 2, osl::PTYPE_SIZE> &ptype_count,
 }
 
 void
-#ifdef __GNUC__
+#if (defined __GNUC__ && ! defined __clang__)
     __attribute__((__flatten__))
 #endif
  osl::eval::ml::PtypeCount::eval(

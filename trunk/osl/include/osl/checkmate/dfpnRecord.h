@@ -55,8 +55,9 @@ namespace osl
       }
     };
 
-    struct DfpnRecord : public DfpnRecordBase
+    class DfpnRecord : public DfpnRecordBase
     {
+    public:
       CArray<PieceStand,2> stands;
 
       DfpnRecord() {}

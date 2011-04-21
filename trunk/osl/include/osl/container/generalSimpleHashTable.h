@@ -39,7 +39,7 @@ namespace osl
   class GeneralSimpleHashTable
   {
   protected:
-    class Table;
+    struct Table;
     boost::scoped_ptr<Table> table;
   public:
     typedef hash::HashKey HashKey;

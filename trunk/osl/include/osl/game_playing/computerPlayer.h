@@ -16,7 +16,7 @@ namespace osl
   }
   namespace search
   {
-    class TimeAssigned;
+    struct TimeAssigned;
   }
   namespace game_playing
   {

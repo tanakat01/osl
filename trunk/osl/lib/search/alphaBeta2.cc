@@ -1435,9 +1435,8 @@ showPV(std::ostream& os, int result, Move m, char stable_char) const
 
 template <class EvalT>
 template <osl::Player P>
-class osl::search::AlphaBeta2Tree<EvalT>::NextMove
+struct osl::search::AlphaBeta2Tree<EvalT>::NextMove
 {
-public:
   AlphaBeta2Tree *searcher;
   const MoveLogProb& moved;
   Window window;

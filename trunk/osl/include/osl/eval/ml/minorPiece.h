@@ -533,7 +533,7 @@ namespace osl
 	enum { DIM = 9 };
       private:
 	static CArray<MultiInt, 9> table;
-	friend class PawnAdvanceAll;
+	friend struct PawnAdvanceAll;
       public:
 	static void setUp(const Weights &weights,int stage);
 	static MultiInt eval(const NumEffectState &state);

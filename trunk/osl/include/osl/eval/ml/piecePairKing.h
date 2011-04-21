@@ -11,7 +11,7 @@ namespace osl
   {
     namespace ml
     {
-      class Weights;
+      struct Weights;
       class PiecePairKing
       {
       public:

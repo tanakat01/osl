@@ -9,7 +9,7 @@ namespace osl
 {
   namespace move_probability
   {
-    class StateInfo;
+    struct StateInfo;
     struct MoveInfo
     {
       Move move;

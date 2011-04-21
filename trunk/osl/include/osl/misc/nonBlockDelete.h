@@ -58,8 +58,8 @@ namespace osl
       class Queue;
       boost::shared_ptr<Queue> queue;
 
-      class Runner;
-      friend class Runner;
+      struct Runner;
+      friend struct Runner;
     };
     
   }

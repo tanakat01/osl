@@ -10,7 +10,7 @@ namespace osl
   namespace checkmate
   {
     enum { CheckOrEscapeMaxUniqMoves = Move::MaxUniqMoves/4 }; // 150
-    struct CheckMoveVector : public FixedCapacityVector<Move,CheckOrEscapeMaxUniqMoves> 
+    class CheckMoveVector : public FixedCapacityVector<Move,CheckOrEscapeMaxUniqMoves> 
     {
     };
   }

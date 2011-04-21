@@ -17,7 +17,7 @@ namespace osl
   namespace game_playing
   {
     class GameState;
-    class PVHistory;
+    struct PVHistory;
     struct HistoryToTable
     {
       /** table に書き込む深さ */

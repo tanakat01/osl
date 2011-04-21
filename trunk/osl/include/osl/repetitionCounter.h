@@ -21,7 +21,7 @@ namespace osl
    */
   class RepetitionCounter
   {
-    class Table;
+    struct Table;
     boost::scoped_ptr<Table> table;
     CArray<osl::vector<int>, 2> continuous_check;
     HashKeyStack hash_history;

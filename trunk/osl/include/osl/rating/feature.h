@@ -185,7 +185,7 @@ namespace osl
 
     class ImmediateAddSupport : public Feature
     {
-      class Test;
+      struct Test;
       Ptype self, attack;
     public:
       ImmediateAddSupport(Ptype self, Ptype attack);

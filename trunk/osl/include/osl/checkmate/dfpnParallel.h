@@ -10,8 +10,9 @@ namespace osl
 {
   namespace checkmate
   {
-    struct DfpnShared
+    class DfpnShared
     {
+    public:
       struct ThreadData
       {
 	HashKey restart_key;
@@ -104,10 +105,10 @@ namespace osl
 	shared.stop_all = true;
       }
 
-      class AttackWorker;
-      class DefenseWorker;
-      friend class AttackWorker;
-      friend class DefenseWorker;
+      struct AttackWorker;
+      struct DefenseWorker;
+      friend struct AttackWorker;
+      friend struct DefenseWorker;
     };
 #endif
   }
