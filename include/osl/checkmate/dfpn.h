@@ -103,7 +103,7 @@ namespace osl
       const List *find(const HashKey& key, int subindex) const;
     };
     /** 詰探索局面表 -- thread local */
-    struct DfpnPathTable;
+    class DfpnPathTable;
     /** DfpnParallel の協調動作用 */
     class DfpnShared;
     /** 詰探索 */

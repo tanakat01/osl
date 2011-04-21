@@ -4,8 +4,9 @@
 #include "osl/stat/average.h"
 #include <cmath>
 
-struct osl::stat::TwoDimensionalStatistics::Data 
+class osl::stat::TwoDimensionalStatistics::Data 
 {
+public:
   Average m_x, m_y, m_x2, m_y2, m_xy;
 
   // MANIPULATORS

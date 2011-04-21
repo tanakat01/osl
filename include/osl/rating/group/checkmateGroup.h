@@ -10,8 +10,9 @@ namespace osl
 {
   namespace rating
   {
-    struct CheckmateIfCaptureGroup : public Group
+    class CheckmateIfCaptureGroup : public Group
     {
+    public:
       CheckmateIfCaptureGroup() : Group("CheckmateCap")
       {
 	for (int p=0; p<8; ++p)	// progress8

@@ -95,8 +95,9 @@ namespace osl
 						  const CArray<int,2>& last_value);
       };
 
-      struct King8EffectEmptySquareBoth : public King8EffectBase
+      class King8EffectEmptySquareBoth : public King8EffectBase
       {
+      public:
 	static std::pair<CArray<int,2>, CArray<int,2> >
 	evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
 		       const CArray<int,2>& last_value_opening,
@@ -124,8 +125,9 @@ namespace osl
 	static const CArray<int,2> evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
 						  const CArray<int,2>& last_value);
       };
-      struct King8EffectDefenseSquareBoth : public King8EffectBase
+      class King8EffectDefenseSquareBoth : public King8EffectBase
       {
+      public:
 	static std::pair<CArray<int,2>, CArray<int,2> >
 	evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
 		       const CArray<int,2>& last_value_opening,
@@ -212,8 +214,9 @@ namespace osl
 	static table_t table;
       };
 
-      struct KingXBlockedYBase// : public KingXBlockedBase
+      class KingXBlockedYBase// : public KingXBlockedBase
       {
+      public:
 	enum { DIM = 90 };
 	typedef CArray<MultiInt, 90> table_t;
 	static const MultiIntPair eval(const NumEffectState &state,
@@ -242,8 +245,9 @@ namespace osl
 	static table_t table;
       };
 
-      struct KingXBlockedBoth : public KingXBlockedBase
+      class KingXBlockedBoth : public KingXBlockedBase
       {
+      public:
 	static void
 	evalWithUpdateBang(const NumEffectState &new_state, Move last_move,
 			   MultiIntPair& last_values_and_out);

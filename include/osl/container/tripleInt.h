@@ -8,7 +8,7 @@
 #include "osl/config.h"
 #include <iosfwd>
 
-#ifdef __INTEL_COMPILER
+#if (defined __INTEL_COMPILER || defined __clang__)
 #  include <emmintrin.h>
 #  define __builtin_ia32_pxor128 _mm_xor_si128
 #  define __builtin_ia32_psubd128 _mm_sub_epi32

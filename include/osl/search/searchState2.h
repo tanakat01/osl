@@ -80,7 +80,7 @@ namespace osl
     };
 #define search_assert(x) assert(((x) || (SearchState2Core::abort())))
 #define search_assert2(x, m) assert(((x) || (SearchState2Core::abort(m))))
-    class AlphaBeta2ParallelCommon;
+    struct AlphaBeta2ParallelCommon;
     /**
      */
     class SearchState2Core
@@ -88,7 +88,7 @@ namespace osl
       : public misc::Align16New
 #endif
     {
-      friend class AlphaBeta2ParallelCommon;
+      friend struct AlphaBeta2ParallelCommon;
     public:
       enum { MaxDepth = 64 };
       typedef DualDfpn checkmate_t;
@@ -245,7 +245,7 @@ namespace osl
 	  function(to);
 	}
       };
-      friend class Updator;
+      friend struct Updator;
       /**
        * pushBeforeApply の後，ApplyMoveの中，Functionを呼ぶ前に呼ばれる
        */

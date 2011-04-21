@@ -100,6 +100,7 @@ forEachEffectOfPtypeO(const NumEffectState& state, Square from, PtypeO ptypeo,
 
 struct osl::effect_util::EffectUtil::SafeCapture
 {
+public:
   const NumEffectState& state;
   Piece safe_one;
   SafeCapture(const NumEffectState& s) : state(s), safe_one(Piece::EMPTY())

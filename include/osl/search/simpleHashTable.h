@@ -9,7 +9,7 @@ namespace osl
 {
   namespace search
   {
-    struct SimpleHashRecord;
+    class SimpleHashRecord;
 
     /**
      * 基本的な hash table.

@@ -140,7 +140,7 @@ namespace osl
       class LanceMobility
       {
 	static CArray<MultiInt, 9> lance_table;
-	friend class LanceMobilityAll;
+	friend struct LanceMobilityAll;
       public:
 	enum { DIM = 9 };
 	LanceMobility() { };

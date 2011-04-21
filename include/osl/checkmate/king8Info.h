@@ -27,9 +27,10 @@ namespace osl
      * 40-47 : 味方の利き(kingの利きも含んでいる)がある空白，敵駒
      * 48-51 : 敵玉がDirに移動可能(王手がかかっている場合は長い利きも延ばす)な数
      */
-    struct King8Info
+    class King8Info
     {
       uint64_t value;
+    public:
       explicit King8Info(uint64_t v) : value(v)
       {
       }
@@ -44,7 +45,8 @@ namespace osl
       /** alt(attack) のking について計算. pinが既に求まっている */
       static const King8Info makeWithPin(Player attack, NumEffectState const& state,
 					 const PieceMask& pinned);
-
+      uint64_t uint64Value() const { return value; }
+      
       /** 0-7 bit 目を返す */
       unsigned int dropCandidate() const
       {
@@ -168,7 +170,7 @@ namespace osl
 #endif
       resetEdgeFromLiberty(Player king_player, Square king, King8Info info) const
       {
-	uint64_t ret = info.value;
+	uint64_t ret = info.uint64Value();
 	ret &= edge_mask[king_player][king.index()];
 	const uint64_t count = misc::BitOp::countBit((ret>>8)&0xffull);
 	ret |= count << 48;

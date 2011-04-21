@@ -82,8 +82,8 @@ namespace osl
 			   PtypeO ptypeo, PieceVector& out);
 
     template <class EvalT>
-    class FindThreat;
-    class SafeCapture;
+    struct FindThreat;
+    struct SafeCapture;
   };
 
   } // namespace effect_util

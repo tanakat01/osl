@@ -10,8 +10,9 @@ namespace osl
 {
   namespace rating
   {
-    struct CaptureGroup : public Group
+    class CaptureGroup : public Group
     {
+    public:
       vector<int> see_range;
       CaptureGroup();
       void show(std::ostream& os, int name_width, const range_t& range, 

@@ -923,7 +923,7 @@ namespace osl
   namespace search
   {
 #ifndef MINIMAL
-    template class AlphaBeta2Parallel<eval::ProgressEval>;
+    template struct AlphaBeta2Parallel<eval::ProgressEval>;
 
     template 
     bool AlphaBeta2Tree<eval::ProgressEval>::examineMovesOther<BLACK>(Window&, MoveLogProb&, int&, int&, int&, int&);
@@ -935,7 +935,7 @@ namespace osl
     template
     void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRootPar<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
 #endif
-    template class AlphaBeta2Parallel<eval::ml::OpenMidEndingEval>;
+    template struct AlphaBeta2Parallel<eval::ml::OpenMidEndingEval>;
 
     template 
     bool AlphaBeta2Tree<eval::ml::OpenMidEndingEval>::examineMovesOther<BLACK>(Window&, MoveLogProb&, int&, int&, int&, int&);

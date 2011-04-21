@@ -7,8 +7,9 @@ namespace osl
 {
   CArray<signed char, Square::SIZE> SquareCompressor::positionToIndex;
 
-  struct SquareCompressor::Initializer
+  class SquareCompressor::Initializer
   {
+  public:
     Initializer()
     {
       std::fill(positionToIndex.begin(), positionToIndex.end(), -1);

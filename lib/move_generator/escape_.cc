@@ -38,7 +38,7 @@ namespace osl
   // explicit template instantiation
   namespace move_generator
   {
-    template struct Escape<move_action::Store>;
+    template class Escape<move_action::Store>;
     template void Escape<move_action::Store>::generate<BLACK,true,false>(const NumEffectState& state,Piece piece,move_action::Store& action);
     template void Escape<move_action::Store>::generate<WHITE,true,false>(const NumEffectState& state,Piece piece,move_action::Store& action);
     template void Escape<move_action::Store>::generateMoves<BLACK,true>(osl::state::NumEffectState const&, osl::Piece, osl::Piece, osl::move_action::Store&);

@@ -857,7 +857,7 @@ DfpnTable::find(const HashKey& key, int subindex)
     return 0;
   return &it->second;
 #else
-  Table::const_iterator p = table[subindex].find(key.boardKey());
+  Table::iterator p = table[subindex].find(key.boardKey());
   if (p == table[subindex].end())
     return 0;
   return &p->second;

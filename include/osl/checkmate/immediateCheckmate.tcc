@@ -60,7 +60,7 @@ namespace osl
 	const Player altP=PlayerTraits<P>::opponent;
 	Square to=target-DirectionPlayerTraits<U,P>::offset();
 	// Uに相手の駒がある
-	if((canMoveMask.value&(0x10000<<U))==0) return false;
+	if((canMoveMask.uint64Value()&(0x10000<<U))==0) return false;
 	PieceMask effect=state.effectSetAt(to)&state.effectSetAt(pos);
 	mask_t mask=effect.getMask(1);  // longは常に1
 	mask&=(state.piecesOnBoard(P).getMask(1)<<8);
@@ -126,7 +126,7 @@ namespace osl
 				  King8Info canMoveMask,Move& bestMove)
       {
 	// 8近傍に移動できる時は桂馬の一手詰めはない
-	if((canMoveMask.value&0xff00)!=0) return false;
+	if((canMoveMask.uint64Value()&0xff00)!=0) return false;
 	mask_t mask=mask_t::makeDirect(PtypeFuns<KNIGHT>::indexMask);
 	mask&=state.piecesOnBoard(P).getMask<KNIGHT>();
 	mask&= ~state.promotedPieces().getMask<KNIGHT>();
@@ -151,7 +151,7 @@ namespace osl
       bool slowCheckDrop(NumEffectState const& state,Square target,
 			 Ptype ptype,King8Info canMoveMask,Move& bestMove)
       {
-	unsigned int dropMask=(canMoveMask.value&0xff)
+	unsigned int dropMask=(canMoveMask.uint64Value()&0xff)
 	  &Immediate_Checkmate_Table.ptypeDropMask(ptype,canMoveMask);
 	// dropMaskが0ならここに来ない
 	assert(dropMask!=0);
@@ -159,7 +159,7 @@ namespace osl
 	  int i=BitOp::takeOneBit(dropMask);
 	  Direction d=static_cast<Direction>(i);
 	  unsigned int blockingMask=Immediate_Checkmate_Table.blockingMask(ptype,d) &
-	    (canMoveMask.value>>16);
+	    (canMoveMask.uint64Value()>>16);
 	  Square drop=target-Board_Table.getOffset<P>(d);
 	  if(blockingMask!=0){
 	    NumBitmapEffect effect=state.effectSetAt(drop);
@@ -290,7 +290,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
   //  *  -OU (B)
   //  *   *   *
   // で金がAに移動して王手をかけると，Bの利きが2から0になる．
-  mask_t mask=mask_t::makeDirect((canMoveMask.value>>16)&Immediate_Checkmate_Table.noEffectMask(ptype,d));
+  mask_t mask=mask_t::makeDirect((canMoveMask.uint64Value()>>16)&Immediate_Checkmate_Table.noEffectMask(ptype,d));
   if(mask.any()){
     int num=p.number();
     NumBitmapEffect effect2=state.effectSetAt(pos);
@@ -344,14 +344,14 @@ hasCheckmateMoveDirPiece(NumEffectState const& state, Square target,
   if(canPromote(ptype) &&
      (from.canPromote<P>() || pos.canPromote<P>())){
     Ptype pptype=promote(ptype);
-    if((((canMoveMask.value>>8)|0x100)&
+    if((((canMoveMask.uint64Value()>>8)|0x100)&
 	Immediate_Checkmate_Table.noEffectMask(pptype,d))==0){
       if(slowHasCheckmateMoveDirPiece<P,setBestMove>(state,target,canMoveMask,d,pos,p,pptype,bestMove)) return true;
     }
     if (ptype==PAWN || /*basic because canpromote*/isMajorBasic(ptype)) 
       return false;
   }
-  if((((canMoveMask.value>>8)|0x100)&
+  if((((canMoveMask.uint64Value()>>8)|0x100)&
       Immediate_Checkmate_Table.noEffectMask(ptype,d))==0){
     if(slowHasCheckmateMoveDirPiece<P,setBestMove>(state,target,canMoveMask,d,pos,p,ptype,bestMove)) return true;
   }
@@ -387,7 +387,7 @@ hasCheckmateMove(NumEffectState const& state, Square target,
 {
   assert(! state.inCheck());
   typedef misc::GeneralMask<unsigned int> mask_t;
-  mask_t mask2=mask_t::makeDirect((canMoveMask.value>>24)&0xff);
+  mask_t mask2=mask_t::makeDirect((canMoveMask.uint64Value()>>24)&0xff);
   while(mask2.any()){
     Direction d=static_cast<Direction>(mask2.takeOneBit());
     if(hasCheckmateMoveDir<P,setBestMove>(state,target,canMoveMask,d,bestMove)) return true;

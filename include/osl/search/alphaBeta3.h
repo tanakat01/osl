@@ -17,7 +17,7 @@ namespace osl
   {
     class CountRecorder;
     class SimpleHashTable;
-    class MoveWithComment;
+    struct MoveWithComment;
     class AlphaBeta3 : public SearchTimer, FixedEval
     {
     public:
@@ -46,7 +46,7 @@ namespace osl
       enum MoveCategory { Initial, KingEscape, Pass, TakeBack, Capture, Killer, CaptureAll, All };
       enum { MaxDepth = 64 };
       enum NodeType { PvNode = 0, CutNode = 1, AllNode = -1 };
-      class SearchInfo;
+      struct SearchInfo;
       struct PVInfo
       {
 	Move move;
@@ -82,10 +82,10 @@ namespace osl
     private:
       template <Player P> struct CallSearch;
       template <Player P> struct CallQuiesce;
-      friend class CallSearch<BLACK>;
-      friend class CallSearch<WHITE>;
-      friend class CallQuiesce<BLACK>;
-      friend class CallQuiesce<WHITE>;
+      friend struct CallSearch<BLACK>;
+      friend struct CallSearch<WHITE>;
+      friend struct CallQuiesce<BLACK>;
+      friend struct CallQuiesce<WHITE>;
       Move searchRoot(int limit);
       template <Player P> int makeMoveAndSearch(Move, int consume);
       template <Player P> void presearch();

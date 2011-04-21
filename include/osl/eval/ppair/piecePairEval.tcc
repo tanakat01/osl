@@ -239,17 +239,17 @@ expect(const SimpleState& state, Move m) const
   const Player player = state.turn();
   if (m.isDrop()) {
     piece_pair_assert(state.pieceAt(to) == Piece::EMPTY());    
-    return roundUp(this->val + Eval::diffAfterDropMove(state, to, newPtypeO(player, ptype)));
+    return this->roundUp(this->val + Eval::diffAfterDropMove(state, to, newPtypeO(player, ptype)));
   }
   
   const Square from = m.from();
   piece_pair_assert(state.pieceAt(from) != Piece::EMPTY());
   if (m.capturePtype() == PTYPE_EMPTY) {
     piece_pair_assert(state.pieceAt(to) == Piece::EMPTY());
-    return roundUp(this->val + Eval::diffAfterSimpleMove(state, from, to, m.promoteMask()));
+    return this->roundUp(this->val + Eval::diffAfterSimpleMove(state, from, to, m.promoteMask()));
   }
   piece_pair_assert(state.pieceAt(to) != Piece::EMPTY());
-  return roundUp(this->val + Eval::diffAfterCaptureMove(state, from, to, m.capturePtypeO(), m.promoteMask()));
+  return this->roundUp(this->val + Eval::diffAfterCaptureMove(state, from, to, m.capturePtypeO(), m.promoteMask()));
 }
 
 #endif /* EVAL_PIECE_PAIR_EVAL_TCC */

@@ -44,7 +44,7 @@ void osl::state::NumEffectState::makeKing8Info()
   if (kingSquare<P>().isPieceStand())
     return;
 #endif
-  king8infos[P]=King8Info::make<altP>(*this,kingSquare<P>()).value;
+  king8infos[P]=King8Info::make<altP>(*this,kingSquare<P>()).uint64Value();
 }
 
 osl::state::
@@ -701,7 +701,7 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
       return false;
     }
     King8Info king8info2 = King8Info::make(alt(p), *this);
-    if (King8Info(Iking8Info(p)).value != king8info2.value) {
+    if (King8Info(Iking8Info(p)).uint64Value() != king8info2.uint64Value()) {
       if (showError)
 	std::cerr << "king8info for " << p << " differs \n" << King8Info(Iking8Info(p)) << "\n" << king8info2 << "\n";
       return false;

@@ -1701,7 +1701,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
   if (state.state().inCheck())
   {
     const bool check_by_lance = state.state().hasEffectByPtypeStrict<LANCE>
-      (alt(P), state.state().kingSquare<P>());
+      (alt(P), state.state().template kingSquare<P>());
     const bool has_safe_move
       = QuiescenceGenerator<P>::escapeKingInTakeBack(state.state(), moves, check_by_lance);
     cur_val = (has_safe_move 

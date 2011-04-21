@@ -112,7 +112,7 @@ namespace osl
        * @param action - 手生成用のAction
        */
       template <Player P,Ptype T,bool useDirMask>
-      static void generatePtype(const NumEffectState& state,Piece p, Action& action,int dirMask);
+      static void generatePtype(const NumEffectState& state,Piece p, Action& action,int dirMask=0);
 
       template <Player P,Ptype T>
       static void generatePtype(const NumEffectState& state,Piece p, Action& action)

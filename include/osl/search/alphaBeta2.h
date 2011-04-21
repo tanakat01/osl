@@ -28,7 +28,7 @@ namespace osl
     class SimpleHashRecord;
     class SimpleHashTable;
     class MoveGenerator;
-    class MoveWithComment;
+    struct MoveWithComment;
 
     class AlphaBeta2Window
     {
@@ -134,7 +134,7 @@ namespace osl
       }
     };
 
-    template <class EvalT> class AlphaBeta2Parallel;
+    template <class EvalT> struct AlphaBeta2Parallel;
     /**
      * "tree" of AlphaBeta2, copied by split
      */
@@ -192,11 +192,11 @@ namespace osl
       void showPV(std::ostream&, int, Move, char stable) const;
     public:
       template <Player P> struct NextMove;
-      friend class NextMove<BLACK>;
-      friend class NextMove<WHITE>;
-      template <Player P> class NextQMove;
-      friend class NextQMove<BLACK>;
-      friend class NextQMove<WHITE>;
+      friend struct NextMove<BLACK>;
+      friend struct NextMove<WHITE>;
+      template <Player P> struct NextQMove;
+      friend struct NextQMove<BLACK>;
+      friend struct NextQMove<WHITE>;
     protected:
       /**
        * alphaBetaSearch (move)
@@ -252,14 +252,14 @@ namespace osl
       static void dealloc(MoveGenerator *);
 #ifdef OSL_SMP
     public:
-      friend class AlphaBeta2Parallel<EvalT>;
+      friend struct AlphaBeta2Parallel<EvalT>;
       struct NodeProperty;
       template <Player P> struct SearchJob;
       struct SearchJobData;
       struct Shared;
-      friend class Shared;
-      friend class SearchJob<BLACK>;
-      friend class SearchJob<WHITE>;
+      friend struct Shared;
+      friend struct SearchJob<BLACK>;
+      friend struct SearchJob<WHITE>;
     protected:
       template <Player P>
       void examineMovesRootPar(const MoveLogProbVector&, size_t, Window,

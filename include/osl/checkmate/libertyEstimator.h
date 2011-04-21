@@ -26,7 +26,7 @@ namespace osl
       }
       /** @return move 後の玉のまわりの利きのあるマス(の予想) */
       template <class State>
-      static void defenseH(Player attacker, const State&, Move move, 
+      static void defenseH(Player /*attacker*/, const State&, Move /*move*/, 
 			   unsigned int& proof_number, 
 			   unsigned int& disproof_number)
       {

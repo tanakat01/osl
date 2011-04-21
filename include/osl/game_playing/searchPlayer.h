@@ -18,7 +18,7 @@ namespace osl
   {
     class CountRecorder;
     class SimpleHashTable;
-    class TimeAssigned;
+    struct TimeAssigned;
     class SearchMonitor;
   }
   namespace checkmate
@@ -29,7 +29,7 @@ namespace osl
   {
     struct Config;
     bool operator==(const Config& l, const Config& r);
-    class PVHistory;
+    struct PVHistory;
     /**
      * MtdfPlayer と AlphaBetaPlayer の共通部分
      */

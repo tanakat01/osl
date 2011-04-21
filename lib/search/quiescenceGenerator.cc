@@ -9,8 +9,8 @@ namespace osl
 {
   namespace search
   {
-    template class QuiescenceGenerator<BLACK>;
-    template class QuiescenceGenerator<WHITE>;
+    template struct QuiescenceGenerator<BLACK>;
+    template struct QuiescenceGenerator<WHITE>;
 
     template void QuiescenceGenerator<BLACK>::capture<PAWN, true>(const NumEffectState&, MoveVector&, Piece);
     template void QuiescenceGenerator<BLACK>::capture<LANCE, true>(const NumEffectState&, MoveVector&, Piece);
