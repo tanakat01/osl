@@ -115,6 +115,8 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<King25EffectAttack>(is);
   read_count += setUpOne<King25EffectYAttack>(is);
   read_count += setUpOne<PiecePairKing>(is);
+  read_count += setUpOne<BishopExchangeSilverKing>(is);
+  read_count += setUpOne<EnterKingDefense>(is);
 
   // opening
   read_count += setUpOne<PieceStand>(is,0);
@@ -435,6 +437,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 						    black_vertical,
 						    black_king_vertical);
   recalculated_value =
+    BishopExchangeSilverKing::eval(state) + 
     King25EffectAttack::eval(state,
 			     black_attack_effect,
 			     black_attack_piece,
@@ -773,6 +776,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
 				       king25_effect_each);
   
   recalculated_value =
+    BishopExchangeSilverKing::eval(new_state) + 
     King25EffectAttack::eval(new_state,
 			     black_attack_effect,
 			     black_attack_piece,

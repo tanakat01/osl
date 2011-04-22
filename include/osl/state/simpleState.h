@@ -104,6 +104,20 @@ namespace osl
 	else
 	  return kingSquare<WHITE>();
       }
+      template <Ptype PTYPE>
+      static int nthLimit() {
+	return PtypeTraits<PTYPE>::indexLimit - PtypeTraits<PTYPE>::indexMin;
+      }
+      /**
+       * unpromote(PTYPE)のn番目の駒を帰す.  
+       * 
+       * 駒番号に依存するので順番は不定.
+       */
+      template <Ptype PTYPE>
+      const Piece nth(int n) const {
+	assert(0 <= n && n < nthLimit<PTYPE>());
+	return pieceOf(PtypeTraits<PTYPE>::indexMin+n);
+      }
 
       void setBoard(Square sq,Piece piece)
       {

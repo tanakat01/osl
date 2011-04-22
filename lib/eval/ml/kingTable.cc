@@ -1,4 +1,5 @@
 #include "osl/eval/ml/kingTable.h"
+#include "osl/misc/fixedCapacityVector.h"
 using osl::MultiInt;
 
 osl::misc::CArray2d<MultiInt, osl::PTYPE_SIZE, 17 * 9> osl::eval::ml::KingPieceRelative::attack_table;
@@ -1905,6 +1906,81 @@ King25EffectCountCombination::eval(const NumEffectState &state,
 }
 
 
+osl::CArray<int, 18*81*(45*2)> osl::eval::ml::BishopExchangeSilverKing::table;
+void osl::eval::ml::
+BishopExchangeSilverKing::setUp(const Weights & weights)
+{
+  for (size_t i=0; i<weights.dimension(); ++i)
+    table[i] = weights.value(i);
+}
+
+int osl::eval::ml::
+BishopExchangeSilverKing::eval(const NumEffectState &state)
+{
+  if (state.promotedPieces().any())
+    return 0;
+  PieceMask stand_all = state.standMask(BLACK) | state.standMask(WHITE);
+  stand_all.clearBit<BISHOP>();
+  stand_all.clearBit<PAWN>();
+  if (stand_all.any())
+    return 0;
+  if (state.nth<BISHOP>(0).isOnBoard()
+      || state.nth<BISHOP>(1).isOnBoard()
+      || state.nth<BISHOP>(0).owner() == state.nth<BISHOP>(1).owner())
+    return 0;
+  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+}
+
+template <osl::Player KingOwner>
+int osl::eval::ml::
+BishopExchangeSilverKing::evalOne(const NumEffectState &state)
+{
+  Square king = state.kingSquare(KingOwner);
+  int king_index = indexKing(king.squareForBlack(alt(KingOwner))); // rotate if king is black
+  if (king_index < 0)
+    return 0;
+  CArray<Piece,2> rook = {{
+      state.nth<ROOK>(0), state.nth<ROOK>(1),
+    }};
+  if (rook[0].owner() == rook[1].owner())
+    return 0;
+  if (rook[0].owner() == KingOwner)
+    std::swap(rook[0], rook[1]);
+  int rook_index0 = indexKing(rook[0].square().squareForBlack(KingOwner)); // rotate if attaking rook is black
+  if (rook_index0 < 0)
+    return 0;
+  int rook_index1 = indexKing(rook[1].square().squareForBlack(alt(KingOwner))); // rotate if defending rook is black
+  if (rook_index1 < 0)
+    return 0;  
+  FixedCapacityVector<Square, 4> silver;
+  for (int i=0; i<state.nthLimit<SILVER>(); ++i) {
+    Piece p = state.nth<SILVER>(i);
+    assert(p.isOnBoard());
+    if (p.owner() == KingOwner)
+      continue;
+    silver.push_back(p.square().squareForBlack(KingOwner)); // rotate if silver is black
+  }
+  if (silver.size() != 2 || silver[0].x() == silver[1].x())
+    return 0;
+  int silver_index
+    = indexSilver((silver[0].x() > silver[1].x()) ? silver[0] : silver[1]);
+  int index = (king_index*81+silver_index)*90;
+  return table[index + rook_index0] * playerToMul(KingOwner)
+    + table[index + 45 + rook_index1] * playerToMul(KingOwner);
+}
+
+
+
+osl::CArray<int, (8+8+8+8)*3> osl::eval::ml::EnterKingDefense::table;
+void osl::eval::ml::
+EnterKingDefense::setUp(const Weights & weights)
+{
+  for (size_t i=0; i<weights.dimension(); ++i)
+    table[i] = weights.value(i);
+}
+
+
+
 namespace osl
 {
   namespace eval
@@ -1929,6 +2005,7 @@ namespace osl
     }
   }
 }
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
