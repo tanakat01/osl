@@ -975,6 +975,46 @@ namespace osl
 	enum { ONE_DIM = 900, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
+
+      class BishopExchangeSilverKing
+      {
+	static int indexKing(Square king) 
+	{
+	  const int y = king.y();
+	  if (y >= 3)
+	    return -1;
+	  return (y-1)*9 + king.x()-1;
+	}
+	static int indexRook(Square rook) 
+	{
+	  assert(rook.isOnBoard());
+	  const int y = rook.y();
+	  if (y >= 6)
+	    return -1;
+	  return (y-1)*9 + rook.x()-1;
+	}
+	static int indexSilver(Square silver) 
+	{
+	  return (silver.y()-1)*9 + silver.x()-1;
+	}
+      public:
+	enum { DIM = 18 * 81 * (45*2) };
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState& state);
+      private:
+	template <Player KingOwner>
+	static int evalOne(const NumEffectState &state);
+	static CArray<int, DIM> table;
+      };
+
+      class EnterKingDefense
+      {
+      public:
+	enum { DIM = (8+8+8+8)*3 };
+	static void setUp(const Weights &weights);
+      private:
+	static CArray<int, DIM> table;
+      };
     }
   }
 }
