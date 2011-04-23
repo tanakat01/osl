@@ -1,5 +1,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csa.h"
+#include "osl/record/csaIOError.h"
 #include "osl/stl/vector.h"
 #include "osl/record/csaString.h"
 #include "osl/state/simpleState.h"
@@ -22,6 +23,7 @@ class CsaTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testSearchInfo );
   CPPUNIT_TEST( testResult );
   CPPUNIT_TEST( testStr2Move );
+  CPPUNIT_TEST( testError );
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
@@ -40,6 +42,7 @@ class CsaTest : public CppUnit::TestFixture
   void testSearchInfo();
   void testResult();
   void testStr2Move();
+  void testError();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CsaTest);
@@ -246,6 +249,28 @@ void CsaTest::testStr2Move()
   CPPUNIT_ASSERT_EQUAL(Move(), csa::strToMove("%TORYO", state));
   CPPUNIT_ASSERT_EQUAL(Move::DeclareWin(), csa::strToMove("%KACHI", state));
   CPPUNIT_ASSERT_EQUAL(Move::PASS(BLACK), csa::strToMove("%PASS", state));
+}
+
+void CsaTest::testError()
+{
+  try
+  {
+    // missing P1
+    const Record record(CsaString("P2 * -HI *  *  *  *  * -KA * \n"
+				  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+				  "P4 *  *  *  *  *  *  *  *  * \n"
+				  "P5 *  *  *  *  *  *  *  *  * \n"
+				  "P6 *  *  *  *  *  *  *  *  * \n"
+				  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+				  "P8 * +KA *  *  *  *  * +HI * \n"
+				  "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+				  "+\n").getRecord());
+    CPPUNIT_FAIL("failed to detect errors");
+  }
+  catch (CsaIOError& e) {
+    CPPUNIT_ASSERT(e.what()
+		   == std::string("incomplete position description in csaParseLine"));
+  }
 }
 
 // ;;; Local Variables:

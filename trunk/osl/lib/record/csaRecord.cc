@@ -54,6 +54,7 @@ namespace osl
 	return info;
       }
       void csaParseLine(boost::shared_ptr<RecordVisitor>& rv, std::string s,
+			CArray<bool,9>& line_parsed,
 			bool parse_move_comment=true)
       {
 	Record *rec=rv->getRecord();
@@ -97,6 +98,7 @@ namespace osl
 	case 'P': /* 開始盤面 */
 	  switch(s.at(1)){
 	  case 'I': /* 平手初期配置 */
+	    line_parsed.fill(true);
 	    state->init(HIRATE);
 	    break;
 	  case '+': /* 先手の駒 */
@@ -116,7 +118,8 @@ namespace osl
 	  }
 	  default:
 	    if(isdigit(s.at(1))){
-	      int y=s.at(1)-'0';
+	      const int y=s.at(1)-'0';
+	      line_parsed[y-1] = true;
 	      for(unsigned int x=9,i=2;i<s.length();i+=3,x--){
 		if(s.at(i)==' ') continue;
 		Player pl=csa::charToPlayer(s.at(i));
@@ -208,14 +211,17 @@ InputStream::load(Record* rec)
   rv->setState(&state);
   rv->setRecord(rec);
   std::string line;
+  CArray<bool, 9> line_parsed = {{ false }};
   while (std::getline(is, line)) 
   {
     // quick hack for \r
     if ((! line.empty())
 	&& (line[line.size()-1] == 13))
       line.erase(line.size()-1);
-    csaParseLine(rv, line, !OslConfig::inUnitTest());
+    csaParseLine(rv, line, line_parsed, !OslConfig::inUnitTest());
   }
+  if (*std::min_element(line_parsed.begin(), line_parsed.end()) == false)
+    throw CsaIOError("incomplete position description in csaParseLine");
   assert(state.isConsistent());
 }
 

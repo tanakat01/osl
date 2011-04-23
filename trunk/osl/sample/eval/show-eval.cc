@@ -1,4 +1,4 @@
-/* show-testeval.cc
+/* show-eval.cc
  */
 #include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/progress/ml/newProgress.h"
@@ -133,9 +133,12 @@ void show(const NumEffectState& state)
     }
   }
   std::cout << "total " << (int)(eval.value()*scale)
+	    << " " << eval.value() 
 	    << " (progress: " << eval.progress16().value()
-	    << ", open-mid-endgame: " << eval.openingValue()
+	    << " " << progress::ml::NewProgress(state).progress()
+	    << ", open-mid-mid2-endgame: " << eval.openingValue()
 	    << " " << eval.midgameValue()
+	    << " " << eval.midgame2Value()
 	    << " " << eval.endgameValue()
 	    << " )\n";
 }
