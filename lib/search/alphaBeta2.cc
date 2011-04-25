@@ -308,16 +308,21 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
 {
   if ((! record->inCheck())
       && (! (record && record->threatmate().isThreatmate(P)))
-      && (in_pv || this->node_type[this->curDepth()] == CutNode)
+      && (in_pv || (this->curDepth() > 0 
+		    && this->node_type[this->curDepth()-1] != CutNode))
       && tryThreatmate())
   {
     int threatmate_limit = 0;
-
+    const SimpleHashRecord *parent = lastRecord(1);
+    size_t node_count = record->nodeCount();
+    if (parent)
+      node_count = std::max(node_count, parent->nodeCount()/32);
     threatmate_limit = 4500-this->curDepth()*1000;
     int threatmate_max = 0;
-    if ((record->nodeCount() >= 1000 && this->recorder.checkmateRatio() < 0.5)
-	|| (record->nodeCount() >= 200 
-	    && (state().king8Info(P).dropCandidate()
+    if ((node_count >= 1000 && this->recorder.checkmateRatio() < 0.5)
+	|| (node_count >= 200 
+	    && (state().king8Info(P).libertyCount() == 0
+		|| state().king8Info(P).dropCandidate()
 		|| state().king8Info(P).template hasMoveCandidate<PlayerTraits<P>::opponent>(state()))))
       threatmate_max = 100;
     threatmate_limit = std::max(threatmate_limit, threatmate_max);
