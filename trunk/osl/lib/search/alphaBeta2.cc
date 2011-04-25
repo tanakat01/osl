@@ -635,7 +635,9 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     if (in_pv) {
       if (record->hasLowerBound(SearchTable::HistorySpecialDepth)) {
 	int lower_bound = record->lowerBound();
-	if (this->isWinValue(P, lower_bound))
+	if (this->isWinValue(P, lower_bound)
+	    || (record->hasUpperBound(SearchTable::HistorySpecialDepth)
+		&& record->upperBound() == lower_bound))
 	  return lower_bound;
       }
       if (record->hasUpperBound(SearchTable::HistorySpecialDepth)) {
