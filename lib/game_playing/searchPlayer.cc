@@ -26,7 +26,7 @@ osl::game_playing::SearchPlayer::
 Config::Config()
   : limit(1200), node_limit(800000), table_size(10000),
     table_record_limit(0), initial_limit(600), deepening_step(200),
-    verbose(0), next_iteration_coefficient(3), draw_coef(-1),
+    verbose(0), next_iteration_coefficient(3), draw_coef(0),
     save_pv(true), node_count_hard_limit(std::numeric_limits<uint64_t>::max()),
     multi_pv_width(0)
 {
