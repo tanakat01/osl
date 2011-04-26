@@ -31,6 +31,8 @@ osl::misc::CArray<osl::MultiInt, 10>
 osl::eval::ml::PawnDropBoth::drop_non_drop_table;
 osl::misc::CArray<osl::MultiInt, 36>
 osl::eval::ml::PawnDropBoth::state_king_relative_table;
+osl::CArray<osl::MultiInt, 1>
+osl::eval::ml::SilverAdvance26::table;
 
 void osl::eval::ml::PawnDrop::setUp(const Weights &weights,int stage)
 {
@@ -2773,6 +2775,54 @@ KnightFork::eval(const NumEffectState &state, CArray<std::pair<Square,int>,2>& k
   }
   return result;
 }
+
+
+void osl::eval::ml::SilverAdvance26::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+osl::MultiInt osl::eval::ml::
+SilverAdvance26::eval(const NumEffectState &state) 
+{
+  const CArray<std::pair<Square,Ptype>,5> pattern = {{
+      std::make_pair( Square(2,6), SILVER ),
+      std::make_pair( Square(1,5), PAWN ),
+      std::make_pair( Square(3,7), KNIGHT ),
+      std::make_pair( Square(2,5), PAWN ),
+      std::make_pair( Square(3,6), PAWN ),
+    }};
+  MultiInt sum;
+  bool match = state.kingSquare(BLACK).x() >= 5;
+  if (match) {
+    for (size_t i=0; i<pattern.size(); ++i) {
+      const Piece p = state.pieceAt(pattern[i].first);
+      if (p.ptype() != pattern[i].second || p.owner() != BLACK) {
+	match = false;
+	break;
+      }
+    }
+    if (match)
+      sum += table[0];
+  }
+  match = state.kingSquare(WHITE).x() <= 5;
+  if (match) {
+    for (size_t i=0; i<pattern.size(); ++i) {
+      const Piece p = state.pieceAt(pattern[i].first.rotate180());
+      if (p.ptype() != pattern[i].second || p.owner() != WHITE) {
+	match = false;
+	break;
+      }
+    }
+    if (match)
+      sum += -table[0];
+  }
+  return sum;
+}
+
 
 
 namespace osl

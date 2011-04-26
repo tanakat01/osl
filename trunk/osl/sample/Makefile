@@ -58,7 +58,7 @@ BOARD_SRCS = random_play.cc legal_moves.cc \
 	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) \
 	$(patsubst %.cc,misc/%.cc,$(MISC_SRCS))
 SEARCH_SRCS = 	sort.cc \
-	find-losing-moves.cc \
+	find-losing-moves.cc find-uplevel-king.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	quiescence/quiescence2stat.cc \
 	$(patsubst %.cc,checkmate/%.cc,$(CHECKMATE_SRCS)) \

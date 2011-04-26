@@ -326,6 +326,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<KnightFork>(is);
   read_count += setUpOne<NonPawnAttackedPtypePair>(is);
   read_count += setUpOne<MajorCheckWithCapture>(is);
+  read_count += setUpOne<SilverAdvance26>(is);
 
   initialized_flag = is ? Loaded : Zero;
   if (initialized_flag != Loaded)
@@ -438,6 +439,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 						    black_king_vertical);
   recalculated_value =
     BishopExchangeSilverKing::eval(state) + 
+    EnterKingDefense::eval(state) + 
     King25EffectAttack::eval(state,
 			     black_attack_effect,
 			     black_attack_piece,
@@ -503,6 +505,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
 						   white_king_vertical);
   recalculated_stage_value += BishopStandFile5::eval(state);
   recalculated_stage_value += MajorCheckWithCapture::eval(state);
+  recalculated_stage_value += SilverAdvance26::eval(state);
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -777,6 +780,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   
   recalculated_value =
     BishopExchangeSilverKing::eval(new_state) + 
+    EnterKingDefense::eval(new_state) + 
     King25EffectAttack::eval(new_state,
 			     black_attack_effect,
 			     black_attack_piece,
@@ -924,6 +928,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
   recalculated_stage_value += BishopStandFile5::eval(new_state);
   recalculated_stage_value += MajorCheckWithCapture::eval(new_state);
+  recalculated_stage_value += SilverAdvance26::eval(new_state);
 #ifdef USE_TEST_PROGRESS
   recalculated_stage_value += progress.rawData().non_pawn_ptype_attacked_pair_eval[BLACK]
     + progress.rawData().non_pawn_ptype_attacked_pair_eval[WHITE];
