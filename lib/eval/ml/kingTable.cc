@@ -1906,7 +1906,7 @@ King25EffectCountCombination::eval(const NumEffectState &state,
 }
 
 
-osl::CArray<int, 18*81*(45*2)> osl::eval::ml::BishopExchangeSilverKing::table;
+osl::CArray<int, 18*81*(45*2)*3> osl::eval::ml::BishopExchangeSilverKing::table;
 void osl::eval::ml::
 BishopExchangeSilverKing::setUp(const Weights & weights)
 {
@@ -1924,16 +1924,23 @@ BishopExchangeSilverKing::eval(const NumEffectState &state)
   stand_all.clearBit<PAWN>();
   if (stand_all.any())
     return 0;
-  if (state.nth<BISHOP>(0).isOnBoard()
-      || state.nth<BISHOP>(1).isOnBoard()
-      || state.nth<BISHOP>(0).owner() == state.nth<BISHOP>(1).owner())
+  if (state.nth<BISHOP>(0).owner() == state.nth<BISHOP>(1).owner())
     return 0;
-  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+  if (state.nth<BISHOP>(0).isOnBoard() != state.nth<BISHOP>(1).isOnBoard())
+    return 0;
+  int offset = 0;
+  if (state.nth<BISHOP>(0).isOnBoard()) {
+    offset += BISHOP_ONE_DIM;
+    if (state.hasEffectByPiece(state.nth<BISHOP>(0),
+			       state.nth<BISHOP>(1).square()))
+      offset += BISHOP_ONE_DIM;
+  }
+  return evalOne<BLACK>(state, offset) + evalOne<WHITE>(state, offset);
 }
 
 template <osl::Player KingOwner>
 int osl::eval::ml::
-BishopExchangeSilverKing::evalOne(const NumEffectState &state)
+BishopExchangeSilverKing::evalOne(const NumEffectState &state, int offset)
 {
   Square king = state.kingSquare(KingOwner);
   int king_index = indexKing(king.squareForBlack(alt(KingOwner))); // rotate if king is black
@@ -1964,13 +1971,45 @@ BishopExchangeSilverKing::evalOne(const NumEffectState &state)
     return 0;
   int silver_index
     = indexSilver((silver[0].x() > silver[1].x()) ? silver[0] : silver[1]);
-  int index = (king_index*81+silver_index)*90;
+  int index = offset + (king_index*81+silver_index)*90;
   return table[index + rook_index0] * playerToMul(KingOwner)
     + table[index + 45 + rook_index1] * playerToMul(KingOwner);
 }
 
 
 
+
+template <osl::Player KingOwner>
+int osl::eval::ml::
+EnterKingDefense::evalOne(const NumEffectState &state)
+{
+  Square king = state.kingSquare(KingOwner);
+  if (king.y() < 4 || king.y() > 6) // target: [4,6]
+    return 0;
+  CArray2d<int, 2, 2> count = {{{ 0 }}};
+  for (int x=std::max(1, king.x()-2); x<=std::min(9, king.x()+2); ++x) {
+    for (int y=king.y()-2*playerToMul(KingOwner); 1; y-=playerToMul(KingOwner)) {
+      const Piece p = state.pieceAt(Square(x, y));
+      if (p.isEdge())
+	break;
+      if (p.isEmpty())
+	continue;
+      count[p.owner() == KingOwner][p.ptype() == PAWN]++;
+    }
+  }
+  const int c = king.squareForBlack(KingOwner).y() - 4;
+  return table[c*(std::min(7, count[0][0]))] * playerToMul(KingOwner)
+    + table[c*(8 +std::min(7, count[0][1]))] * playerToMul(KingOwner)
+    + table[c*(16+std::min(7, count[1][0]))] * playerToMul(KingOwner)
+    + table[c*(24+std::min(7, count[1][1]))] * playerToMul(KingOwner);
+}
+
+int osl::eval::ml::
+EnterKingDefense::eval(const NumEffectState &state)
+{
+  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+}
+
 osl::CArray<int, (8+8+8+8)*3> osl::eval::ml::EnterKingDefense::table;
 void osl::eval::ml::
 EnterKingDefense::setUp(const Weights & weights)

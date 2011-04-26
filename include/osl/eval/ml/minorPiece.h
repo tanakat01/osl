@@ -1694,6 +1694,16 @@ namespace osl
 	}
       };
 
+      class SilverAdvance26
+      {
+      public:
+	enum { ONE_DIM = 1, DIM = ONE_DIM*EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static CArray<MultiInt, ONE_DIM> table;
+      };
+
     }
   }
 }

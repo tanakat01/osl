@@ -998,12 +998,12 @@ namespace osl
 	  return (silver.y()-1)*9 + silver.x()-1;
 	}
       public:
-	enum { DIM = 18 * 81 * (45*2) };
+	enum { BISHOP_ONE_DIM = 18 * 81 * (45*2), DIM = BISHOP_ONE_DIM*3 };
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState& state);
       private:
 	template <Player KingOwner>
-	static int evalOne(const NumEffectState &state);
+	static int evalOne(const NumEffectState &state, int offset);
 	static CArray<int, DIM> table;
       };
 
@@ -1012,7 +1012,10 @@ namespace osl
       public:
 	enum { DIM = (8+8+8+8)*3 };
 	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
       private:
+	template <Player KingOwner>
+	static int evalOne(const NumEffectState &state);
 	static CArray<int, DIM> table;
       };
     }
