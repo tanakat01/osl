@@ -324,7 +324,7 @@ namespace osl
 	  dst.push_back(best_moves[i]);
       }
       void dump(std::ostream&) const;
-      const QuiescenceThreat staticThreat(int index) 
+      const QuiescenceThreat staticThreat(int index) const
       {
 	return (index == 0) ? threat1 : threat2;
       }
