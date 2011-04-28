@@ -2179,19 +2179,21 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
   }
 
-  if (moves.size() == 1 
-      || (moves.size() == 2 && moves[0].move() == moves[1].move()))
-  {
-    best_move = moves[0];
+  if (! OslConfig::searchExactValueInOneReply()) {
+    if (moves.size() == 1 
+	|| (moves.size() == 2 && moves[0].move() == moves[1].move()))
+    {
+      best_move = moves[0];
 #ifndef GPSONE
-    if (this->hasMonitor() && !this->prediction_for_speculative_search) {
-      boost::mutex::scoped_lock lk(OslConfig::lock_io);
-      BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
-		    this->monitors())
-	monitor->rootForcedMove(best_move.move());
-    }
+      if (this->hasMonitor() && !this->prediction_for_speculative_search) {
+	boost::mutex::scoped_lock lk(OslConfig::lock_io);
+	BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		      this->monitors())
+	  monitor->rootForcedMove(best_move.move());
+      }
 #endif
-    return 0;	// XXX
+      return 0;	// XXX
+    }
   }
 
 #ifndef DONT_USE_CHECKMATE

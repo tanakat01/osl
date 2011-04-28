@@ -45,6 +45,9 @@ namespace osl
     static bool usiModeInSilent();
     static void setUsiSilent(bool silent=true);
 
+    static bool searchExactValueInOneReply();
+    static void setSearchExactValueInOneReply(bool new_value);
+
     static size_t residentMemoryUse();
     static size_t memoryUseLimit()
     {
@@ -109,6 +112,7 @@ namespace osl
     static int num_cpu;
     static volatile bool usi_mode, usi_mode_silent;
     static int usi_output_pawn_value;
+    static bool search_exact_value_in_one_reply;
     static volatile bool force_root_window;
     static volatile int root_window_alpha, root_window_beta;
     static volatile int in_unit_test;
