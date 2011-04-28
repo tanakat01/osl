@@ -54,6 +54,7 @@ int osl::OslConfig::usi_output_pawn_value = 100;
 volatile int osl::OslConfig::root_window_alpha = 0; 
 volatile int osl::OslConfig::root_window_beta = 0; 
 volatile int osl::OslConfig::in_unit_test = 0;
+bool osl::OslConfig::search_exact_value_in_one_reply = false;
 boost::mutex osl::OslConfig::lock_io;
 
 namespace
@@ -158,6 +159,14 @@ bool osl::OslConfig::usiModeInSilent()
 void osl::OslConfig::setUsiSilent(bool enable)
 {
   usi_mode_silent = enable;
+}
+bool osl::OslConfig::searchExactValueInOneReply()
+{
+  return search_exact_value_in_one_reply;
+}
+void osl::OslConfig::setSearchExactValueInOneReply(bool enable)
+{
+  search_exact_value_in_one_reply = enable;
 }
 
 void osl::OslConfig::showOslHome(const std::string& home)
