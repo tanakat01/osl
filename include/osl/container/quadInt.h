@@ -189,6 +189,10 @@ namespace osl
       ret-=si1;
       return ret;
     }
+    inline bool operator==(QuadIntPair const& l,QuadIntPair const& r)
+    {
+      return l[0] == r[0] && l[1] == r[1];
+    }
   }
   
   using container::QuadInt;

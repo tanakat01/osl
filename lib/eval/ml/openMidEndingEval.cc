@@ -407,8 +407,6 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
     non_pawn_stand_count[WHITE] += 
       state.countPiecesOnStand(osl::WHITE, ptype);
   }
-  pin_mask[WHITE] = state.pin(WHITE);
-  pin_mask[BLACK] = state.pin(BLACK);
   progress_independent_value = PieceEval::eval(state);
   piece_stand_value = PieceStand::eval(state);
   piece_pair_value = PiecePair::eval(state, piece_pair_weights);
@@ -568,7 +566,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   recalculated_stage_value += NonPawnAttackedPtypePair::eval(state);
   piece_fork_turn = SilverFork::eval(state, silver_drop);
   piece_fork_turn += BishopRookFork::eval(state, bishop_drop, rook_drop);
-  piece_fork_turn += KnightFork::eval(state, knight_drop);
+  piece_fork_turn += KnightFork::eval(state, knight_fork_squares, knight_drop);
   invalidateCache();
 }
 
@@ -738,8 +736,6 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   progress.update(new_state, last_move);
 #endif
 
-  pin_mask[WHITE] = new_state.pin(WHITE);
-  pin_mask[BLACK] = new_state.pin(BLACK);
   progress_independent_value =
     PieceEval::evalWithUpdate<P>(new_state, last_move, progress_independent_value);
   piece_stand_value =
@@ -937,7 +933,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
 #endif
   piece_fork_turn = SilverFork::eval(new_state, silver_drop);
   piece_fork_turn += BishopRookFork::eval(new_state, bishop_drop, rook_drop);
-  piece_fork_turn += KnightFork::eval(new_state, knight_drop);
+  piece_fork_turn += KnightFork::evalWithUpdate<P>(new_state, last_move, knight_fork_squares, knight_drop);
   invalidateCache();
 }
 
@@ -1020,13 +1016,9 @@ osl::eval::ml::OpenMidEndingEval::debugInfo(const NumEffectState &state)
   debug_info.values[OpenMidEndingEvalDebugInfo::KINGX_BLOCKED_ENDING] =
     kingx_blocked[BLACK][EndgameIndex] + kingx_blocked[WHITE][EndgameIndex];
   debug_info.values[OpenMidEndingEvalDebugInfo::PIN_OPENING] =
-    Pin::eval(state,
-	      pin_mask[BLACK],
-	      pin_mask[WHITE])[0];
+    Pin::eval(state, state.pin(BLACK), state.pin(WHITE))[0];
   debug_info.values[OpenMidEndingEvalDebugInfo::PIN_ENDING] =
-    Pin::eval(state,
-	      pin_mask[BLACK],
-	      pin_mask[WHITE])[EndgameIndex];
+    Pin::eval(state, state.pin(BLACK), state.pin(WHITE))[EndgameIndex];
   debug_info.values[OpenMidEndingEvalDebugInfo::ALL_GOLD_OPENING] =
     AllGold::eval(black_gold_count)[0];
   debug_info.values[OpenMidEndingEvalDebugInfo::ALL_GOLD_ENDING] =

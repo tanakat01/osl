@@ -2667,25 +2667,47 @@ void osl::eval::ml::KnightFork::setUp(const Weights &weights)
 
 template <osl::Player Defense>
 osl::MultiIntPair osl::eval::ml::
-KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& pieces,
-		    bool has_knight, std::pair<Square,int>& knight_drop)
+KnightFork::evalOne(const NumEffectState &state, bool has_knight, 
+		    BoardMask& knight_fork_squares, 
+		    std::pair<Square,int>& knight_drop)
 {
-  MultiIntPair result;
+  knight_fork_squares.clear();
   const int z = playerToIndex(Defense);
-  for (int y=3-z*2; y<=9-z*2; ++y) {
+  const int y_min = 3-z*2, y_max = 9-z*2;
+  CArray<PieceVector,10> pieces;
+  {
+    PieceMask target = state.piecesOnBoard(Defense);
+    target.clearBit<PAWN>();
+    target.clearBit<LANCE>();
+    target.clearBit<KNIGHT>();
+    while (target.any()) {
+      const Piece p = state.pieceOf(target.takeOneBit());
+      const int y = p.square().y();
+      pieces[y].push_back(p);
+    }
+  }
+  MultiIntPair result;
+  for (int y=y_min; y<=y_max; ++y){
+    if (pieces[y].size() < 2)
+      continue;
     const int y_drop = y - playerToMul(Defense)*2;
     for (size_t i=0; i<pieces[y].size(); ++i) 
     {
       const Piece pi = pieces[y][i];
       assert(pi.isOnBoardByOwner(Defense));
       assert(pi.square().y() == y);
+      const int xi = pi.square().x();
       for (size_t j=i+1; j<pieces[y].size(); ++j) 
       {
 	const Piece pj = pieces[y][j];
 	assert(pj.isOnBoardByOwner(Defense));
 	assert(pj.square().y() == y);
-	if (! isForkSquare(state, Defense, y_drop,
-			     pi.square().x(), pj.square().x()))
+	const int xj = pj.square().x();
+	if (abs(xi -xj) != 2)
+	  continue;
+	const Square drop = Square((xi+xj)/2, y_drop);
+	knight_fork_squares.set(drop); 
+	if (! state[drop].isEmpty() || state.hasEffectAt(Defense, drop))
 	  continue;
  	int found = index(pi.ptype(), pj.ptype());
 	if (! has_knight)
@@ -2712,18 +2734,10 @@ KnightFork::evalOne(const NumEffectState &state, const CArray<PieceVector,10>& p
   return result;
 }
 
-inline bool osl::eval::ml::
-KnightFork::isForkSquare(const NumEffectState& state, Player defense, 
-			   int y, int x0, int x1)
-{
-  if (abs(x0 -x1) != 2)
-    return false;
-  const Square drop = Square((x0+x1)/2, y);
-  return state.pieceAt(drop).isEmpty() && ! state.hasEffectAt(defense, drop);
-}
-
 osl::MultiIntPair osl::eval::ml::
-KnightFork::eval(const NumEffectState &state, CArray<std::pair<Square,int>,2>& knight_drop)
+KnightFork::eval(const NumEffectState &state,
+		 CArray<BoardMask,2>& knight_fork_squares, 
+		 CArray<std::pair<Square,int>,2>& knight_drop)
 {
   knight_drop.fill(std::make_pair(Square(),0));
   MultiIntPair result;
@@ -2743,35 +2757,178 @@ KnightFork::eval(const NumEffectState &state, CArray<std::pair<Square,int>,2>& k
 	  & state.piecesOnBoard(BLACK).getMask(PtypeFuns<KNIGHT>::indexNum)).any(),
     }};
   if (has_knight[BLACK] + has_knight[WHITE]
-      + may_have_knight[BLACK] + may_have_knight[WHITE] == 0)
+      + may_have_knight[BLACK] + may_have_knight[WHITE] == 0) {
+    knight_fork_squares[BLACK].invalidate();
+    knight_fork_squares[WHITE].invalidate();
     return result;
-  CArray<CArray<PieceVector,10>,2> pieces;
-  {
-    PieceMask not_target;
-    not_target.setBit<PAWN>();
-    not_target.setBit<LANCE>();
-    not_target.setBit<KNIGHT>();
-    for (int z=0; z<2; ++z) 
-    {
-      PieceMask target = state.piecesOnBoard(indexToPlayer(z));
-      target &= ~not_target;
-      while (target.any()) {
-	const Piece p = state.pieceOf(target.takeOneBit());
-	pieces[z][p.square().y()].push_back(p);
-      }
-    }
   }
   {
     const Player Defense = BLACK;
     if (has_knight[alt(Defense)] + may_have_knight[alt(Defense)] > 0)
-      result += evalOne<Defense>(state, pieces[Defense], has_knight[alt(Defense)],
+      result += evalOne<Defense>(state, has_knight[alt(Defense)],
+				 knight_fork_squares[alt(Defense)],
 				 knight_drop[alt(Defense)]);
+    else
+      knight_fork_squares[alt(Defense)].invalidate();
   }
   {
     const Player Defense = WHITE;
     if (has_knight[alt(Defense)] + may_have_knight[alt(Defense)] > 0)
-      result += evalOne<Defense>(state, pieces[Defense], has_knight[alt(Defense)],
+      result += evalOne<Defense>(state, has_knight[alt(Defense)],
+				 knight_fork_squares[alt(Defense)],
 				 knight_drop[alt(Defense)]);
+    else
+      knight_fork_squares[alt(Defense)].invalidate();
+  }
+  return result;
+}
+
+template <osl::Player P, osl::Player Defense>
+void osl::eval::ml::
+KnightFork::updateSquares(const NumEffectState& state, Move moved,
+			  BoardMask& knight_fork_squares)
+{
+  assert(! knight_fork_squares.isInvalid());
+  const Square to = moved.to();
+  if (P != Defense) {
+    if (! moved.isCapture())
+      return;
+    if ((Defense == BLACK && to.y() >= 3)
+	|| (Defense == WHITE && to.y() <= 7)) {
+      knight_fork_squares.reset(to.neighbor<Defense,UUL>());
+      knight_fork_squares.reset(to.neighbor<Defense,UUR>());
+    }
+    return;
+  }
+  if (! moved.isDrop()) {
+    if ((P == BLACK && moved.from().y() >= 3)
+	|| (P == WHITE && moved.from().y() <= 7)) {
+      knight_fork_squares.reset(moved.from().neighbor<P,UUL>());
+      knight_fork_squares.reset(moved.from().neighbor<P,UUR>());
+    }
+  }
+  if ((P == BLACK && to.y() < 3)
+      || (P == WHITE && to.y() > 7))
+    return;
+  if (to.x() <= 7)
+  {
+    const Square l = to.neighbor<BLACK,L>(), l2 = l.neighbor<BLACK,L>();
+    if (state[l2].isOnBoardByOwner<P>()) {
+      knight_fork_squares.set(l.neighbor<P,U>().template neighbor<P,U>());
+    }
+  }
+  if (to.x() >= 3)
+  {
+    const Square r = to.neighbor<BLACK,R>(), r2 = r.neighbor<BLACK,R>();
+    if (state[r2].isOnBoardByOwner<P>()){
+      knight_fork_squares.set(r.neighbor<P,U>().template neighbor<P,U>());
+    }
+  }
+}
+
+template <osl::Player Defense>
+osl::MultiIntPair osl::eval::ml::
+KnightFork::accumulate(const NumEffectState& state,
+		       bool has_knight,
+		       const BoardMask& knight_fork_squares,
+		       std::pair<Square,int>& knight_drop)
+{
+  MultiIntPair result;
+  BoardMask mask = knight_fork_squares;
+  while (mask.any()) {
+    Square sq = mask.takeOneBit();
+    if (! state[sq].isEmpty() || state.hasEffectAt(Defense, sq))
+      continue;
+    const Piece pi = state[sq.back<Defense,UUL>()];
+    const Piece pj = state[sq.back<Defense,UUR>()];
+    if (! pi.isOnBoardByOwner<Defense>() || ! pj.isOnBoardByOwner<Defense>())
+      std::cerr << state << Defense << ' ' << pi << ' ' << pj << "\n";
+    assert(pi.isOnBoardByOwner<Defense>());
+    assert(pj.isOnBoardByOwner<Defense>());
+    int found = index(pi.ptype(), pj.ptype());
+    if (! has_knight)
+      found += DROP_DIM;
+    found *= 2;
+    const MultiInt value_attack = table[found];
+    if (Defense == BLACK)
+    {
+      result[BLACK] += table[found+1];
+      result[WHITE] += value_attack;
+    }
+    else
+    {
+      result[BLACK] -= value_attack;
+      result[WHITE] -= table[found+1];
+    }
+    if (has_knight && -value_attack[0] > knight_drop.second) {
+      knight_drop.second = -value_attack[0];
+      knight_drop.first = sq;
+    }    
+  }
+  return result;
+}
+
+template <osl::Player P>
+osl::MultiIntPair osl::eval::ml::
+KnightFork::evalWithUpdate(const NumEffectState &state, Move moved,
+			   CArray<BoardMask,2>& knight_fork_squares, 
+			   CArray<std::pair<Square,int>,2>& knight_drop)
+{
+  knight_drop.fill(std::make_pair(Square(),0));
+  MultiIntPair result;
+  const CArray<bool,2> has_knight = {{ 
+      state.hasPieceOnStand<KNIGHT>(BLACK), 
+      state.hasPieceOnStand<KNIGHT>(WHITE),
+    }};  
+  const CArray<bool,2> may_have_knight = {{ 
+      has_knight[BLACK] 
+      || (state.effectedMask(BLACK).selectBit<KNIGHT>() 
+	  & ~state.effectedMask(WHITE).selectBit<KNIGHT>() 
+	  & state.piecesOnBoard(WHITE).getMask(PtypeFuns<KNIGHT>::indexNum)).any(),
+      has_knight[WHITE]
+      || (state.effectedMask(WHITE).selectBit<KNIGHT>() 
+	  & ~state.effectedMask(BLACK).selectBit<KNIGHT>() 
+	  & state.piecesOnBoard(BLACK).getMask(PtypeFuns<KNIGHT>::indexNum)).any(),
+    }};
+  if (has_knight[BLACK] + has_knight[WHITE]
+      + may_have_knight[BLACK] + may_have_knight[WHITE] == 0) {
+    knight_fork_squares[BLACK].invalidate();
+    knight_fork_squares[WHITE].invalidate();
+    return result;
+  }
+  {
+    const Player Defense = BLACK;
+    if (has_knight[alt(Defense)] + may_have_knight[alt(Defense)] > 0) {
+      if (knight_fork_squares[alt(Defense)].isInvalid())
+	result += evalOne<Defense>(state, has_knight[alt(Defense)],
+				   knight_fork_squares[alt(Defense)],
+				   knight_drop[alt(Defense)]);
+      else {
+	updateSquares<P,Defense>(state, moved, knight_fork_squares[alt(Defense)]);
+	result += accumulate<Defense>(state, has_knight[alt(Defense)],
+				      knight_fork_squares[alt(Defense)],
+				      knight_drop[alt(Defense)]);
+      }
+    }
+    else
+      knight_fork_squares[alt(Defense)].invalidate();
+  }
+  {
+    const Player Defense = WHITE;
+    if (has_knight[alt(Defense)] + may_have_knight[alt(Defense)] > 0) {
+      if (knight_fork_squares[alt(Defense)].isInvalid())
+	result += evalOne<Defense>(state, has_knight[alt(Defense)],
+				   knight_fork_squares[alt(Defense)],
+				   knight_drop[alt(Defense)]);
+      else {
+	updateSquares<P,Defense>(state, moved, knight_fork_squares[alt(Defense)]);
+	result += accumulate<Defense>(state, has_knight[alt(Defense)],
+				      knight_fork_squares[alt(Defense)],
+				      knight_drop[alt(Defense)]);
+      }
+    }
+    else
+      knight_fork_squares[alt(Defense)].invalidate();
   }
   return result;
 }
@@ -2894,6 +3051,13 @@ namespace osl
 				CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
 				MultiInt &last_value_and_out,
 				unsigned int &ptypeo_mask);
+
+      template MultiIntPair KnightFork::
+      evalWithUpdate<BLACK>(const NumEffectState&, Move, CArray<BoardMask,2>&,
+			    CArray<std::pair<Square,int>,2>&);
+      template MultiIntPair KnightFork::
+      evalWithUpdate<WHITE>(const NumEffectState&, Move, CArray<BoardMask,2>&,
+			    CArray<std::pair<Square,int>,2>&);
     }
   }
 }

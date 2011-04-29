@@ -64,50 +64,50 @@ namespace osl
 	enum LoadStatus { Zero=0, Loaded, Random };
 	static volatile LoadStatus initialized_flag;
 	static Weights piece_pair_weights;
-	mutable int cache;
 #ifdef USE_TEST_PROGRESS
 	typedef osl::progress::ml::NewProgress progress_t;
 #else
 	typedef osl::progress::Effect5x3 progress_t;
 #endif
 	progress_t progress;
-	CArray<PieceMask, 2> pin_mask;
-	CArray<PieceMask, 2> effect25; // index: owner of king
-	CArray<PieceMask, 2> effect25_supported; // index: owner of king
-	CArray<int, 5>  black_vertical, white_vertical,
-	  black_king_vertical, white_king_vertical;
-	// flat
-	int progress_independent_value, // should be renamed to piece
-	  recalculated_value, piece_pair_value;
-	CArray<int,2> piece_pair_king_value;
+	MultiIntPair kingx_blocked, king25_effect_each;
+	MultiIntPair king25_both_side,king_rook_bishop;
+	MultiIntPair piece_stand_turn, non_pawn_attacked,
+	  non_pawn_attacked_ptype, piece_fork_turn;
 	MultiInt ptypey, ptypex, king_table_value;
 	MultiInt piece_stand_value, recalculated_stage_value, pawn_advance;
 	MultiInt rook_mobility, bishop_mobility, lance_mobility;
-	MultiIntPair kingx_blocked, king25_effect_each;
-	MultiIntPair king25_both_side,king_rook_bishop;
-	int black_pawn_count;
-	int black_major_count, black_gold_count;
-	CArray<int, 2> non_pawn_stand_count;
-	CArray2d<int, 2, 3> gs_near_king_count;
-	int black_attack_effect, black_attack_piece,
-	  white_attack_effect, white_attack_piece,
-	  black_attack_supported_piece, white_attack_supported_piece;
-	int black_defense_effect, black_defense_piece,
-	  white_defense_effect, white_defense_piece;
 	MultiInt knight_advance, pawn_drop, promoted_minor_piece, rook_pawn,
 	  rook_effect, bishop_effect, bishop_head, nosupport, ptype_yy, king3pieces;
 	MultiInt rook_promote_defense;
 	MultiInt piece_stand_combination, piece_stand_y, knight_check,
 	  knight_head, pawn_ptypeo, ptype_count_value, lance_effect_piece,
 	  ptype_y_pawn_y, bishop_and_king;
-	MultiIntPair piece_stand_turn, non_pawn_attacked,
-	  non_pawn_attacked_ptype, piece_fork_turn;
+	CArray<BoardMask, 2> knight_fork_squares;
+	CArray<PieceMask, 2> effect25; // index: owner of king
+	CArray<PieceMask, 2> effect25_supported; // index: owner of king
 	CArray<PieceMask, 2> effected_mask;
 	CArray<PieceMask, 2> effected_mask_for_attacked;
 	CArray<PieceMask, 40> attacked_mask;
+	CArray<int, 5>  black_vertical, white_vertical,
+	  black_king_vertical, white_king_vertical;
+	// flat
+	CArray<int,2> piece_pair_king_value;
+	CArray<int, 2> non_pawn_stand_count;
+	CArray2d<int, 2, 3> gs_near_king_count;
 	CArray2d<int, 2, PTYPE_SIZE> ptype_count, ptype_board_count;
 	CArray<std::pair<Square,int>, 2> knight_drop, silver_drop, bishop_drop, rook_drop;
 	CArray2d<int, 2, 9> pawns;
+	int progress_independent_value, // should be renamed to piece
+	  recalculated_value, piece_pair_value;
+	int black_pawn_count;
+	int black_major_count, black_gold_count;
+	int black_attack_effect, black_attack_piece,
+	  white_attack_effect, white_attack_piece,
+	  black_attack_supported_piece, white_attack_supported_piece;
+	int black_defense_effect, black_defense_piece,
+	  white_defense_effect, white_defense_piece;
+	mutable int cache;
 	Player turn;
 	unsigned int ptypeo_mask;
 	CArray<bool, 2> can_check; // king is defense
@@ -169,6 +169,22 @@ namespace osl
 	    + piece_pair_king_value[BLACK] + piece_pair_king_value[WHITE];
 	}
 	void debug() const;
+	MultiInt stageValue() const 
+	{
+	  return king_table_value + piece_stand_value +
+	    king25_effect_each[BLACK] + king25_effect_each[WHITE] +
+	    ptypex + ptypey + rook_mobility + bishop_mobility + lance_mobility +
+	    rook_effect + bishop_effect +
+	    piece_stand_combination + piece_stand_turn[turn] +
+	    rook_pawn + pawn_drop + piece_stand_y + knight_check +
+	    pawn_advance + pawn_ptypeo + promoted_minor_piece +
+	    nosupport +
+	    non_pawn_attacked[turn] + non_pawn_attacked_ptype[turn] +
+	    ptype_yy + king3pieces + bishop_head + knight_head
+	    + rook_promote_defense +
+	    ptype_count_value + lance_effect_piece + ptype_y_pawn_y +
+	    bishop_and_king + piece_fork_turn[turn] + recalculated_stage_value;
+	}
 	int openingValue() const 
 	{
 	  return (king_table_value[0] +
@@ -342,20 +358,21 @@ namespace osl
 #endif
 	  assert(c0 == w2);
 	  int sum = progressIndependentValue() * c0;
+	  const MultiInt stage_sum = stageValue();
 	  if (progress < c0) 
 	  {
-	    sum += openingValue() * (c0 - progress);
-	    sum += midgameValue() * progress;
+	    sum += stage_sum[0] * (c0 - progress);
+	    sum += stage_sum[1] * progress;
 	  }
 	  else if (progress < c1) 
 	  {
-	    sum += midgameValue()  * (c1 - progress);
-	    sum += midgame2Value() * (progress-c0);
+	    sum += stage_sum[1] * (c1 - progress);
+	    sum += stage_sum[2] * (progress-c0);
 	  }
 	  else 
 	  {
-	    sum += midgame2Value() * (progress_max - progress);
-	    sum += endgameValue()  * (progress - c1);
+	    sum += stage_sum[2] * (progress_max - progress);
+	    sum += stage_sum[3] * (progress - c1);
 	  }
 	  return sum;
 	}
@@ -423,10 +440,6 @@ namespace osl
 			    + progress.progress16(WHITE).value()); 
 	}
 	const Progress16 progress16() const { return progress.progress16(); }
-	const PieceMask pins(Player player) const
-	{
-	  return pin_mask[playerToIndex(player)];
-	}
       public:
 	static int infty()
 	{
