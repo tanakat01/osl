@@ -5,6 +5,7 @@
 
 #include "osl/misc/loki.h"
 #include "osl/offset.h"
+#include "osl/directionTraits.h"
 #include <boost/utility/enable_if.hpp>
 
 namespace osl 
@@ -278,6 +279,14 @@ namespace osl
     template<int Y>
     bool yGe(typename boost::enable_if_c<Y==7>::type * =0) {
       return (uintValue()&0x8)!=0;
+    }
+    template <Player P, Direction D>
+    const Square neighbor() const {
+      return *this + DirectionPlayerTraits<D,P>::offset();
+    }
+    template <Player P, Direction D>
+    const Square back() const {
+      return neighbor<PlayerTraits<P>::opponent,D>();
     }
   };
 

@@ -180,7 +180,6 @@ namespace osl
 		 - Ptype_Eval_Table.value(capture_ptypeo));
 	}
       }
-      const PieceMask pins(Player) const { return PieceMask(); }
     };
 
   } // namespace eval

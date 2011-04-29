@@ -207,6 +207,10 @@ namespace osl
       ret-=si1;
       return ret;
     }
+    inline bool operator==(TripleIntPair const& l,TripleIntPair const& r)
+    {
+      return l[0] == r[0] && l[1] == r[1];
+    }
     std::ostream& operator<<(std::ostream& os,TripleInt const& ti);
   }
   using container::TripleInt;

@@ -849,7 +849,7 @@ searchMain(QuiescenceRecord *record,
   }
   assert(! is_king_in_check);
   King8Info king_info(state.state().Iking8Info(alt(P)));
-  PieceMask pins = ev.pins(alt(P));
+  PieceMask pins = state.state().pin(alt(P));
   Move checkmate_move=Move::INVALID();
   Square kingSquare=state.state().template kingSquare<PlayerTraits<P>::opponent>();
   if ((depth() <= 4)
@@ -1436,7 +1436,7 @@ examineTakeBack(const MoveVector& moves,
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), move, 0);
 #endif
-    const int see = See::see(state.state(), move, ev.pins(P), ev.pins(alt(P)));
+    const int see = See::see(state.state(), move, state.state().pin(P), state.state().pin(alt(P)));
     int result;
     if (see > 0 && importantMove(state.state(), move, my_king, op_king)) 
     {
@@ -1497,7 +1497,7 @@ examineTakeBack2(const MoveVector& moves,
     QuiescenceLog::pushMove(depth(), move, 0);
 #endif
     int result;
-    const int see = See::see(state.state(), move, ev.pins(P), ev.pins(alt(P)));
+    const int see = See::see(state.state(), move, state.state().pin(P), state.state().pin(alt(P)));
     if (see > 0 && importantMove(state.state(), move, my_king, op_king)) 
     {
       eval_t new_ev = ev;

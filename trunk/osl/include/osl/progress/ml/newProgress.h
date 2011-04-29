@@ -15,11 +15,11 @@ namespace osl
     {
       struct NewProgressData
       {
+	CArray<MultiInt,2> non_pawn_ptype_attacked_pair_eval;
 	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
 	  effect_progresses, defenses;
 	CArray<int, 2> rook, bishop, gold, silver, promoted,
 	  king_relative_attack, king_relative_defense, non_pawn_ptype_attacked_pair;
-	CArray<MultiInt,2> non_pawn_ptype_attacked_pair_eval;
       };
       class NewProgress : private NewProgressData
       {

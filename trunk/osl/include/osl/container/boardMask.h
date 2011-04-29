@@ -1,12 +1,13 @@
 /* boardMask.h
  */
-#ifndef _BOARDMASK_H
-#define _BOARDMASK_H
+#ifndef OSL_BOARDMASK_H
+#define OSL_BOARDMASK_H
 
 #include "osl/square.h"
 #include "osl/directionTraits.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/cstdint.h"
+#include "osl/misc/bitOp.h"
 #include <iosfwd>
 
 namespace osl 
@@ -20,7 +21,7 @@ namespace osl
     class BoardMask
     {
       /** the third one is only for edge */
-      CArray<uint64_t,3> contents;
+      CArray<unsigned long long,3> contents;
     public:
       BoardMask() { invalidate(); }
       BoardMask(const BoardMask& src) { 
@@ -44,6 +45,11 @@ namespace osl
       void set(Square pos) {
 	set(index(pos));
       }
+      void reset(unsigned int i) {
+	int j=(i>>6);
+	contents[j] &= ~(1ull<<(i&63));
+      }
+      void reset(Square pos) { reset(index(pos)); }
       bool test(unsigned int i) const {
 	int j=(i>>6);
 	return (contents[j]&(1ull<<(i&63)))!=0;
@@ -60,6 +66,18 @@ namespace osl
 	contents[1] |= mask.contents[1];
 	return *this;
       }
+      bool any() const
+      {
+	assert(! isInvalid());
+	return contents[0] || contents[1];
+      }
+      Square takeOneBit()
+      {
+	assert(! isInvalid() && any());
+	if (contents[0])
+	  return toSquare(misc::BitOp::takeOneBit(contents[0]));
+	return toSquare(misc::BitOp::takeOneBit(contents[1])+64);
+      }
       static int index(int x,int y){ return x*12+y+1; }
       static int index(Square pos) {
 	int v=pos.index();
@@ -73,6 +91,7 @@ namespace osl
 	if(P==BLACK) return val;
 	else return -val;
       }
+      static Square toSquare(int n) { return Square(n/12, n%12-1); }
       friend bool operator==(const BoardMask&, const BoardMask&);
     };
     inline const BoardMask operator|(const BoardMask& l, const BoardMask& r)
@@ -123,7 +142,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _BOARDMASK_H */
+#endif /* OSL_BOARDMASK_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

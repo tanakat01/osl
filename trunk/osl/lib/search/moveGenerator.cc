@@ -180,7 +180,7 @@ MoveGenerator::init(int l, const SimpleHashRecord *r,
   eval_suggestion = eval.suggestMove(state);
 
   marker.clear();
-  env.make(state, eval.pins(state.turn()), eval.pins(alt(state.turn())),
+  env.make(state, state.pin(state.turn()), state.pin(alt(state.turn())),
 	   eval.progress16());
   if (hash_move.isNormal())
     marker.registerMove(state, hash_move);

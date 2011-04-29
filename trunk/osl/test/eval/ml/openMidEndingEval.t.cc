@@ -38,6 +38,9 @@ using namespace osl::eval::ml;
 
 void OpenMidEndingEvalTest::testInit()
 {
+  std::cerr << "SIZE " << sizeof(progress::ml::NewProgress)
+	    << " "  << sizeof(progress::ml::NewProgressData)
+	    << " " << sizeof(OpenMidEndingEval) << "\n";
   CPPUNIT_ASSERT(OpenMidEndingEval::setUp());
   CPPUNIT_ASSERT(osl::progress::ml::NewProgress::setUp());
   CPPUNIT_ASSERT(OpenMidEndingEval::infty() < EvalTraits<BLACK>::MAX_VALUE - 10); 
