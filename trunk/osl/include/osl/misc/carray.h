@@ -3,6 +3,7 @@
 #ifndef OSL_CARRAY_H
 #define OSL_CARRAY_H
 #include "osl/player.h"
+#include "osl/ptype.h"
 #include "osl/config.h"
 #include <cstddef>
 #include <cassert>
@@ -146,9 +147,9 @@ namespace osl
 
     T& operator[] (Player p) 
     {
+      assert(1 < Capacity);
 #ifndef CONSERVATIVE_PLAYER_ACCESS
       // equivalent to operator[](playerToIndex(p))
-      assert(1 < Capacity);
       return *((T*)((char *)&elements[0] + 
 		    (p & ((char *)&elements[1]-(char *)&elements[0]))));
 #else
@@ -157,15 +158,25 @@ namespace osl
     }
     const T& operator[] (Player p) const
     {
-#ifndef CONSERVATIVE_PLAYER_ACCESS
       assert(1 < Capacity);
+#ifndef CONSERVATIVE_PLAYER_ACCESS
       return *((T*)((char *)&elements[0] + 
 		    (p & ((char *)&elements[1]-(char *)&elements[0]))));
 #else
       return operator[](playerToIndex(p));
 #endif
     }
-
+    T& operator[] (PtypeO ptypeo) 
+    {
+      assert(PTYPEO_SIZE <= (int)Capacity);
+      return operator[](ptypeOIndex(ptypeo));
+    }
+    const T& operator[] (PtypeO ptypeo) const
+    {
+      assert(PTYPEO_SIZE <= (int)Capacity);
+      return operator[](ptypeOIndex(ptypeo));
+    }
+    
     T& front() { return *begin(); }
     T& back() { return *(end() - 1); }
     const T& front() const { return *begin(); }

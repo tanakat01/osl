@@ -18,6 +18,28 @@
 #include <boost/thread/mutex.hpp>
 #include <fstream>
 
+osl::eval::ml::OpenMidEndingPtypeTable::
+OpenMidEndingPtypeTable()
+{
+  ptypeO2Val[PTYPEO_EMPTY]=0;
+  ptypeO2Val[PTYPEO_EDGE]=0;
+  ptypeO2Val[newPtypeO(BLACK,PAWN)]   =128;
+  ptypeO2Val[newPtypeO(BLACK,PPAWN)]  =583;
+  ptypeO2Val[newPtypeO(BLACK,LANCE)]  =318;
+  ptypeO2Val[newPtypeO(BLACK,PLANCE)] =493;
+  ptypeO2Val[newPtypeO(BLACK,KNIGHT)] =361;
+  ptypeO2Val[newPtypeO(BLACK,PKNIGHT)]=491;
+  ptypeO2Val[newPtypeO(BLACK,SILVER)] =540;
+  ptypeO2Val[newPtypeO(BLACK,PSILVER)]=467;
+  ptypeO2Val[newPtypeO(BLACK,GOLD)]   =585;
+  ptypeO2Val[newPtypeO(BLACK,KING)]   =PtypeEvalTraits<KING>::val;
+  ptypeO2Val[newPtypeO(BLACK,BISHOP)] =959;
+  ptypeO2Val[newPtypeO(BLACK,PBISHOP)]=1279;
+  ptypeO2Val[newPtypeO(BLACK,ROOK)]   =1059;
+  ptypeO2Val[newPtypeO(BLACK,PROOK)]  =1351;
+  init();
+}
+
 volatile osl::eval::ml::OpenMidEndingEval::LoadStatus
 osl::eval::ml::OpenMidEndingEval::initialized_flag = osl::eval::ml::OpenMidEndingEval::Zero;
 static boost::mutex initialize_mutex;
