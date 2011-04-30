@@ -8,6 +8,7 @@ class BoardMaskTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(BoardMaskTest);
   CPPUNIT_TEST(testIndex);
+  CPPUNIT_TEST(testTakeOneBit);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testIndex();
@@ -29,6 +30,7 @@ void BoardMaskTest::testIndex()
 void BoardMaskTest::testTakeOneBit()
 {
   BoardMask squares;
+  squares.clear();
   for(int x=1;x<=9;x++){
     for(int y=1;y<=9;y++){
       Square sq(x,y);
