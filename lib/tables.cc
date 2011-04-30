@@ -27,6 +27,8 @@
 #include "osl/eval/endgame/attackKing.h"
 #include "osl/eval/endgame/defenseKing.h"
 #include "osl/eval/mobilityTable.h"
+#include "osl/eval/progressEval.h"
+#include "osl/eval/ml/openMidEndingEval.h"
 
 #include "osl/container/boardMask.h"
 namespace osl
@@ -109,6 +111,9 @@ namespace osl
   const effect::Liberty8Table effect::Liberty8_Table;
 #ifndef DFPNSTATONE
   const eval::PtypeEvalTable eval::Ptype_Eval_Table;
+  const eval::PtypeEvalTable eval::PieceEval::Piece_Value = eval::Ptype_Eval_Table;
+  const eval::PtypeEvalTable eval::ProgressEval::Piece_Value = eval::Ptype_Eval_Table;
+  const eval::ml::OpenMidEndingPtypeTable eval::ml::OpenMidEndingEval::Piece_Value;
 #endif
   const hash::HashGenTable hash::Hash_Gen_Table;
   // PtypeTable, BoardTable -> AddEffectTable

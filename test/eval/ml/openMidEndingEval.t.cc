@@ -20,6 +20,7 @@ class OpenMidEndingEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testSymmetry);
   CPPUNIT_TEST(testIcc);
   CPPUNIT_TEST(testKing25EmptySquareNoEffect);
+  CPPUNIT_TEST(testCaptureValue);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testInit();
@@ -28,6 +29,7 @@ public:
   void testIcc();
   void testBasic();
   void testKing25EmptySquareNoEffect();
+  void testCaptureValue();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(OpenMidEndingEvalTest);
@@ -216,6 +218,22 @@ void OpenMidEndingEvalTest::testKing25EmptySquareNoEffect()
     }
   }
 }
+
+void OpenMidEndingEvalTest::testCaptureValue()
+{
+  OpenMidEndingEval::setUp();
+  for (int ptype=PTYPE_PIECE_MIN; ptype<=PTYPE_MAX; ++ptype) {
+    PtypeO ptypeo = newPtypeO(BLACK, static_cast<Ptype>(ptype));
+    CPPUNIT_ASSERT_EQUAL(OpenMidEndingEval::Piece_Value.captureValue(ptypeo)
+			 * OpenMidEndingEval::seeScale(),
+			 OpenMidEndingEval::captureValue(ptypeo));
+    ptypeo = newPtypeO(WHITE, static_cast<Ptype>(ptype));
+    CPPUNIT_ASSERT_EQUAL(OpenMidEndingEval::Piece_Value.captureValue(ptypeo)
+			 * OpenMidEndingEval::seeScale(),
+			 OpenMidEndingEval::captureValue(ptypeo));
+  }
+}
+
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

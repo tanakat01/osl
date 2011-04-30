@@ -1,7 +1,7 @@
 /* quiescenceSearch2.tcc
  */
-#ifndef _QUIESCENCESEARCH2_TCC
-#define _QUIESCENCESEARCH2_TCC
+#ifndef OSL_QUIESCENCESEARCH2_TCC
+#define OSL_QUIESCENCESEARCH2_TCC
 
 #include "osl/search/quiescenceSearch2.h"
 #include "osl/search/quiescenceGenerator.h"
@@ -25,6 +25,7 @@
 #include "osl/stat/ratio.h"
 #include "osl/hash/hashRandom.h"
 #include "osl/oslConfig.h"
+#include "osl/centering3x3.h"
 
 #ifdef STAT_WIDTH_VS_LIMIT
 #  include "osl/stat/average.h"
@@ -1410,10 +1411,17 @@ namespace osl
   inline bool importantMove(const NumEffectState& state, Move move,
 			    Square my_king, Square op_king)
   {
-    if (Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), op_king))
+    if (move.ptype() == KING)
+      return true;
+    my_king = Centering3x3::adjustCenter(my_king);
+    op_king = Centering3x3::adjustCenter(op_king);
+    if (Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), op_king)
+	|| Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), my_king))
       return true;
     return move.isCapture()
-      && Neighboring8Direct::hasEffect(state, move.capturePtypeO(), move.to(), my_king);
+      && ((! move.isDrop() && state.longEffectAt(move.from()).any())
+	  || Neighboring8Direct::hasEffect(state, move.capturePtypeO(), move.to(), my_king)
+	  || Neighboring8Direct::hasEffect(state, move.capturePtypeO(), move.to(), op_king));
   }
 }
 
@@ -1436,7 +1444,7 @@ examineTakeBack(const MoveVector& moves,
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), move, 0);
 #endif
-    const int see = See::see(state.state(), move, state.state().pin(P), state.state().pin(alt(P)));
+    const int see = See::see(state.state(), move, state.state().pin(P), state.state().pin(alt(P)), &eval_t::Piece_Value);
     int result;
     if (see > 0 && importantMove(state.state(), move, my_king, op_king)) 
     {
@@ -1497,7 +1505,7 @@ examineTakeBack2(const MoveVector& moves,
     QuiescenceLog::pushMove(depth(), move, 0);
 #endif
     int result;
-    const int see = See::see(state.state(), move, state.state().pin(P), state.state().pin(alt(P)));
+    const int see = See::see(state.state(), move, state.state().pin(P), state.state().pin(alt(P)), &eval_t::Piece_Value);
     if (see > 0 && importantMove(state.state(), move, my_king, op_king)) 
     {
       eval_t new_ev = ev;
@@ -1831,7 +1839,7 @@ finish:
   return result;
 }
 
-#endif /* _QUIESCENCESEARCH2_TCC */
+#endif /* OSL_QUIESCENCESEARCH2_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

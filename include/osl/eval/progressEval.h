@@ -269,6 +269,7 @@ namespace osl
 	: ProgressEvalGeneral<progress_eval_opening_t>(state)
       {
       }
+      static const PtypeEvalTable Piece_Value;
     };
   } // namespace eval
 } // namespace osl

@@ -113,7 +113,8 @@ template <osl::Player P>
 int osl::eval::
 See::computeValue(Square target, PtypeO ptypeO, 
 		  const PtypeOSquareVector& my_pieces, 
-		  const PtypeOSquareVector& op_pieces)
+		  const PtypeOSquareVector& op_pieces,
+		  const eval::PtypeEvalTable& table)
 {
   int val = 0;
   CArray<int,Piece::SIZE> vals;
@@ -123,7 +124,7 @@ See::computeValue(Square target, PtypeO ptypeO,
   {
     vals[i*2]=val;
     // opponent moves
-    val+=Ptype_Eval_Table.captureValue(ptypeO);
+    val+=table.captureValue(ptypeO);
     {
       ptypeO = op_pieces[i].first;
       const bool promotable = canPromote(ptypeO) 
@@ -132,7 +133,7 @@ See::computeValue(Square target, PtypeO ptypeO,
       if (promotable)
       {
 	ptypeO=promote(ptypeO);
-	val+=Ptype_Eval_Table.promoteValue(ptypeO);
+	val+=table.promoteValue(ptypeO);
       }
     }
     vals[i*2+1]=val;
@@ -140,7 +141,7 @@ See::computeValue(Square target, PtypeO ptypeO,
     if (i>=my_pieces.size()){
       break;
     }
-    val+=Ptype_Eval_Table.captureValue(ptypeO);
+    val+=table.captureValue(ptypeO);
     {
       ptypeO=my_pieces[i].first;
       const bool promotable = canPromote(ptypeO) 
@@ -149,7 +150,7 @@ See::computeValue(Square target, PtypeO ptypeO,
       if (promotable)
       {
 	ptypeO=promote(ptypeO);
-	val+=Ptype_Eval_Table.promoteValue(ptypeO);
+	val+=table.promoteValue(ptypeO);
       }
     }
   }
@@ -162,8 +163,9 @@ See::computeValue(Square target, PtypeO ptypeO,
 }
 
 template <osl::Player P>
-int osl::eval::See::seeInteral(const NumEffectState& state, Move move,
-			       const PieceMask& my_pin, const PieceMask& op_pin)
+int osl::eval::See::seeInternal(const NumEffectState& state, Move move,
+				const PieceMask& my_pin, const PieceMask& op_pin,
+				const eval::PtypeEvalTable& table)
 {
   assert(state.isAlmostValidMove(move));
   
@@ -182,16 +184,19 @@ int osl::eval::See::seeInteral(const NumEffectState& state, Move move,
   }
   if (op_pieces.empty())
     return val;
-  return val + computeValue<P>(to, move.ptypeO(), my_pieces, op_pieces);  
+  return val + computeValue<P>(to, move.ptypeO(), my_pieces, op_pieces, table);
 }
 
 int osl::eval::See::see(const NumEffectState& state, Move move,
-			const PieceMask& my_pin, const PieceMask& op_pin)
+			const PieceMask& my_pin, const PieceMask& op_pin,
+			const eval::PtypeEvalTable *table)
 {
+  if (! table)
+    table = &Ptype_Eval_Table;
   if (move.player() == BLACK)
-    return seeInteral<BLACK>(state, move, my_pin, op_pin);
+    return seeInternal<BLACK>(state, move, my_pin, op_pin, *table);
   else
-    return -seeInteral<WHITE>(state, move, my_pin, op_pin);
+    return -seeInternal<WHITE>(state, move, my_pin, op_pin, *table);
 }
 
 void osl::eval::

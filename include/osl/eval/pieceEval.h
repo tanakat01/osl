@@ -17,14 +17,14 @@ namespace osl
   {
     class PtypeEvalTable
     {
-    private:
+    protected:
       CArray<int, PTYPEO_SIZE> ptypeO2Val;
       CArray<int, PTYPEO_SIZE> promoteVal;
       CArray<int, PTYPEO_SIZE> captureVal;
     public:
       PtypeEvalTable();
       ~PtypeEvalTable();
-    private:
+    protected:
       void init();
     public:
       /**
@@ -180,6 +180,8 @@ namespace osl
 		 - Ptype_Eval_Table.value(capture_ptypeo));
 	}
       }
+
+      static const PtypeEvalTable Piece_Value;
     };
 
   } // namespace eval

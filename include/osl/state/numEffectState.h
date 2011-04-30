@@ -263,8 +263,7 @@ namespace osl
       }
       const mask_t longEffectAt(Square target, Player owner) const 
       {
-	return (effectSetAt(target).selectLong() >> 8)
-	  & piecesOnBoard(owner).getMask(1);
+	return longEffectAt(target) & piecesOnBoard(owner).getMask(1);
       }
 
       // ----------------------------------------------------------------------

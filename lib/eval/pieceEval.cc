@@ -36,14 +36,6 @@ osl::PieceEval::PieceEval(const NumEffectState& state)
 
 osl::eval::PtypeEvalTable::PtypeEvalTable()
 { 
-  init();
-}
-osl::eval::PtypeEvalTable::~PtypeEvalTable()
-{ 
-}
-
-void osl::eval::PtypeEvalTable::init()
-{
   ptypeO2Val[PTYPE_EMPTY-PTYPEO_MIN]=0;
   ptypeO2Val[PTYPE_EDGE-PTYPEO_MIN]=0;
   ptypeO2Val[PAWN-PTYPEO_MIN]=PtypeEvalTraits<PAWN>::val;
@@ -60,6 +52,14 @@ void osl::eval::PtypeEvalTable::init()
   ptypeO2Val[PBISHOP-PTYPEO_MIN]=PtypeEvalTraits<PBISHOP>::val;
   ptypeO2Val[ROOK-PTYPEO_MIN]=PtypeEvalTraits<ROOK>::val;
   ptypeO2Val[PROOK-PTYPEO_MIN]=PtypeEvalTraits<PROOK>::val;
+  init();
+}
+osl::eval::PtypeEvalTable::~PtypeEvalTable()
+{ 
+}
+
+void osl::eval::PtypeEvalTable::init()
+{
   for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++)
   {
     Ptype ptype=static_cast<Ptype>(i);
@@ -71,8 +71,7 @@ void osl::eval::PtypeEvalTable::init()
     PtypeO ptypeO=static_cast<PtypeO>(i);
     PtypeO basicPtypeO=unpromote(ptypeO);
     // note: value() depends on ptypeO2Val
-    promoteVal[i-PTYPEO_MIN]=Ptype_Eval_Table.value(ptypeO)-
-      Ptype_Eval_Table.value(basicPtypeO);
+    promoteVal[i-PTYPEO_MIN]=this->value(ptypeO)-this->value(basicPtypeO);
   }
   // EMPTYのcapture
   captureVal[0]=0;
@@ -81,8 +80,8 @@ void osl::eval::PtypeEvalTable::init()
     PtypeO ptypeO=static_cast<PtypeO>(i);
     // note: value() depends on ptypeO2Val
     if(isPiece(ptypeO))
-      captureVal[i-PTYPEO_MIN]=Ptype_Eval_Table.value(captured(ptypeO))-
-	Ptype_Eval_Table.value(ptypeO);
+      captureVal[i-PTYPEO_MIN]=this->value(captured(ptypeO))-
+	this->value(ptypeO);
     else
       captureVal[i-PTYPEO_MIN]=0;
   }

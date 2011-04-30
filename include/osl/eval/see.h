@@ -9,15 +9,17 @@ namespace osl
 {
   namespace eval
   {
+    class PtypeEvalTable;
     struct See
     {
       static int see(const NumEffectState& state, Move move,
-		     const PieceMask& my_pin=PieceMask(), const PieceMask& op_pin=PieceMask());
+		     const PieceMask& my_pin=PieceMask(), const PieceMask& op_pin=PieceMask(), const PtypeEvalTable *table=0);
 
       // public for test
       template <Player P>
-      static int seeInteral(const NumEffectState& state, Move move,
-			    const PieceMask& my_pin, const PieceMask& op_pin);
+      static int seeInternal(const NumEffectState& state, Move move,
+			     const PieceMask& my_pin, const PieceMask& op_pin,
+			     const PtypeEvalTable &table);
       template <Player P>
       static void findEffectPieces(const NumEffectState& state, Square effect_to,
 				   const PieceMask& my_pin, const PieceMask& op_pin,
@@ -38,7 +40,8 @@ namespace osl
       template <Player P>
       static int computeValue(Square target, PtypeO ptypeO, 
 			      const PtypeOSquareVector& my_pieces, 
-			      const PtypeOSquareVector& op_pieces);
+			      const PtypeOSquareVector& op_pieces,
+			      const PtypeEvalTable &table);
       struct StorePtypeO;
       struct FindEffectMore;
 

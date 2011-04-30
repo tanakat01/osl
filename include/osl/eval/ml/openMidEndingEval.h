@@ -8,6 +8,7 @@
 #include "osl/eval/ml/pieceEval.h"
 #include "osl/eval/ml/evalStagePair.h"
 #include "osl/eval/evalTraits.h"
+#include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
 #include "osl/progress/progress32.h"
 #include "osl/progress/effect5x3.h"
@@ -25,6 +26,11 @@ namespace osl
     namespace ml
     {
       using namespace osl::progress::ml;
+      class OpenMidEndingPtypeTable : public PtypeEvalTable
+      {
+      public:
+	OpenMidEndingPtypeTable();
+      };
 
       struct OpenMidEndingEvalDebugInfo
       {
@@ -474,6 +480,7 @@ namespace osl
 
 	OpenMidEndingEvalDebugInfo debugInfo(const NumEffectState &state);
 	static void setRandom();
+	static const OpenMidEndingPtypeTable Piece_Value;
       };
     }
   }
