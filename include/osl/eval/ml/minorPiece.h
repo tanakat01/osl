@@ -1696,6 +1696,11 @@ namespace osl
 	{
 	  return a * PTYPE_SIZE + b;
 	}
+	static bool isTarget(Ptype ptype) 
+	{
+	  ptype = unpromote(ptype);
+	  return ptype != PAWN && ptype != LANCE && ptype != KNIGHT;
+	}
       private:
 	template <Player P, Player Defense>
 	static void updateSquares
