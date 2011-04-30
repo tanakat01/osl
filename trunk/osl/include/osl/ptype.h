@@ -91,6 +91,12 @@ namespace osl
     assert(isPiece(ret));
     return ret;
   }
+  inline Ptype unpromoteSafe(Ptype ptype)
+  {
+    if (! isPiece(ptype))
+      return ptype;
+    return unpromote(ptype);
+  }
   
   /** 
    * promote可能なptypeに対して，promote後の型を返す

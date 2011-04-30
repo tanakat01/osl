@@ -2625,23 +2625,24 @@ BishopRookFork::eval(const NumEffectState &state,
   if (has_bishop[BLACK] + has_bishop[WHITE]
       + has_rook[BLACK] + has_rook[WHITE] == 0)
     return result;
-  CArray<PieceVector,2> pieces;
-  {
-    PieceMask notcovered = ~state.effectedMask(BLACK); 
-    notcovered &= ~state.effectedMask(WHITE);
-    notcovered.clearBit<PAWN>();
-    notcovered.setBit<KING>();
-    for (int z=0; z<2; ++z) 
-    {
-      PieceMask target = notcovered & state.piecesOnBoard(indexToPlayer(z));
-      while (target.any())
-	pieces[z].push_back(state.pieceOf(target.takeOneBit()));
-    }
+  PieceMask notcovered = ~state.effectedMask(BLACK); 
+  notcovered &= ~state.effectedMask(WHITE);
+  notcovered.clearBit<PAWN>();
+  notcovered.setBit<KING>();
+  if (has_bishop[WHITE] + has_rook[WHITE]) {
+    PieceVector pieces;
+    PieceMask target = notcovered & state.piecesOnBoard(BLACK);
+    while (target.any())
+      pieces.push_back(state.pieceOf(target.takeOneBit()));
+    result += evalOne<BLACK>(state, pieces, bishop_drop[WHITE], rook_drop[WHITE]);
   }
-  if (has_bishop[WHITE] + has_rook[WHITE])
-    result += evalOne<BLACK>(state, pieces[BLACK], bishop_drop[WHITE], rook_drop[WHITE]);
-  if (has_bishop[BLACK] + has_rook[BLACK])
-    result += evalOne<WHITE>(state, pieces[WHITE], bishop_drop[BLACK], rook_drop[BLACK]);
+  if (has_bishop[BLACK] + has_rook[BLACK]) {
+    PieceVector pieces;
+    PieceMask target = notcovered & state.piecesOnBoard(WHITE);
+    while (target.any())
+      pieces.push_back(state.pieceOf(target.takeOneBit()));
+    result += evalOne<WHITE>(state, pieces, bishop_drop[BLACK], rook_drop[BLACK]);
+  }
   return result;
 }
 
@@ -2807,8 +2808,8 @@ KnightFork::updateSquares(const NumEffectState& state, Move moved,
       knight_fork_squares.reset(moved.from().neighbor<P,UUR>());
     }
   }
-  if ((P == BLACK && to.y() < 3)
-      || (P == WHITE && to.y() > 7))
+  if (! isTarget(moved.ptype())
+      || (P == BLACK && to.y() < 3) || (P == WHITE && to.y() > 7))
     return;
   if (to.x() <= 7)
   {
