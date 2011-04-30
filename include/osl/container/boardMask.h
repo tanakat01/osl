@@ -91,7 +91,7 @@ namespace osl
 	if(P==BLACK) return val;
 	else return -val;
       }
-      static Square toSquare(int n) { return Square(n/12, n%12-1); }
+      static Square toSquare(int n) { return Square::makeDirect(n+(((n*21)>>8)<<2)); } 
       friend bool operator==(const BoardMask&, const BoardMask&);
     };
     inline const BoardMask operator|(const BoardMask& l, const BoardMask& r)
