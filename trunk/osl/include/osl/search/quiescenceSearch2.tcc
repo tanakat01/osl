@@ -528,16 +528,18 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
   }
 #endif
   if (! in_pv && has_record) {
-    if (record->hasStaticValue()) {
+    int static_value, static_value_depth;
+    QuiescenceRecord::StaticValueType type;
+    if (record->hasStaticValue(static_value, static_value_depth, type)) {
       // upper bound は depth に因らない
-      if (EvalTraits<P>::betterThan(alpha, record->staticValue())) {
-	assert(record->staticValue() % 2 == 0);
-	return record->staticValue();
+      if (EvalTraits<P>::betterThan(alpha, static_value)) {
+	assert(static_value % 2 == 0);
+	return static_value;
       }
-      if (record->staticValueType() == QuiescenceRecord::EXACT
-	  && (record->staticValueDepth() >= depth())) {
-	assert(record->staticValue() % 2 == 0);
-	return record->staticValue();
+      if (type == QuiescenceRecord::EXACT
+	  && (static_value_depth >= depth())) {
+	assert(static_value % 2 == 0);
+	return static_value;
       }
     }
   }

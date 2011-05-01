@@ -22,6 +22,9 @@ namespace osl
     public:
       /** XXX: QuiescenceRecord への詰め込みのため */
       mutable SendOffSquare::SendOff8 sendoffs;
+#ifdef OSL_SMP
+      volatile
+#endif
       struct Flags {
 	bool is_king_in_check:4;
 	char static_value_type:4;
