@@ -1108,7 +1108,7 @@ searchMain(QuiescenceRecord *record,
     goto finish;
   // futility pruning
   if (! in_pv
-      && EvalTraits<P>::betterThan(alpha, ev.value() + (400+350*2+100*depth())*ev.captureValue(newPtypeO(alt(P),PAWN))/200))
+      && EvalTraits<P>::betterThan(alpha, ev.value() + (200+350+50*depth())*ev.captureValue(newPtypeO(alt(P),PAWN))/200))
     goto king_walk;
   if ((depth() >= QSearch2PrivateTraits::AttackPinnedDepth)
       || QSearch2Util<has_record>::moreMoves(record))
