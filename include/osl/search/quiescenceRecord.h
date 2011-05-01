@@ -245,8 +245,8 @@ namespace osl
 	static_value = value;
 	threat1 = t1;
 	threat2 = t2;
-	threatmate.flags.static_value_type = type;
 	static_value_depth = depth;
+	threatmate.flags.static_value_type = type;
       }
     public:
       void setLowerBound(int depth, int bound, Move best_move)
@@ -301,6 +301,18 @@ namespace osl
 	return static_cast<StaticValueType>(threatmate.flags.static_value_type); 
       }
       bool hasStaticValue() const { return staticValueType() != UNKNOWN; }
+      bool hasStaticValue(int& value, int& depth, StaticValueType& type) const {
+	type = staticValueType();
+	if (type == UNKNOWN)
+	  return false;
+#ifdef OSL_SMP
+	SCOPED_LOCK_CHAR(lk,mutex);
+#endif	
+	type = staticValueType();	
+	value = static_value;
+	depth = static_value_depth;
+	return type != UNKNOWN;
+      }
       int staticValue() const { assert(hasStaticValue()); return static_value; }
       int staticValueDepth() const { return static_value_depth; }
       int upperDepth() const { return upper_depth; }
