@@ -67,6 +67,10 @@ namespace osl
       {
       private:
 	enum { INVALID=EvalTraits<BLACK>::MAX_VALUE+1 };
+	enum {
+	  /** one should attack king after when he captured almost all pieces */
+	  ProgressIndependentValueLimit = 4000
+	};
 	enum LoadStatus { Zero=0, Loaded, Random };
 	static volatile LoadStatus initialized_flag;
 	static Weights piece_pair_weights;
@@ -336,11 +340,28 @@ namespace osl
 		  recalculated_stage_value[EndgameIndex]);
 	}
 	void invalidateCache() { cache=INVALID; }
+	static int progressIndependentValueAdjusted(int value, int progress,
+						    int progress_max)
+	{
+	  if (value > ProgressIndependentValueLimit) {
+	    int diff = value - ProgressIndependentValueLimit;
+	    value = ProgressIndependentValueLimit
+	      + diff * progress/progress_max;
+	  }
+	  else if (value < -ProgressIndependentValueLimit) {
+	    int diff = value + ProgressIndependentValueLimit;
+	    value = -ProgressIndependentValueLimit
+	      + diff * progress/progress_max;
+	  }
+	  return value;
+	}
 	int composeOpenMidEndgame() const
 	{
 	  const int progress_max = NewProgress::maxProgress(), c = progress_max/2;
 	  const int progress = this->progress.progress();
-	  int sum = progressIndependentValue() * progress_max;
+	  int progress_independent = progressIndependentValueAdjusted
+	    (progressIndependentValue(), progress, progress_max);
+	  int sum = progress_independent * progress_max;
 	  if (progress < c) 
 	  {
 	    sum += openingValue() * 2*(c - progress);
@@ -363,7 +384,9 @@ namespace osl
 	  const int w2 = progress_max - c1;
 #endif
 	  assert(c0 == w2);
-	  int sum = progressIndependentValue() * c0;
+	  int progress_independent = progressIndependentValueAdjusted
+	    (progressIndependentValue(), progress, progress_max);
+	  int sum = progress_independent * c0;
 	  const MultiInt stage_sum = stageValue();
 	  if (progress < c0) 
 	  {
