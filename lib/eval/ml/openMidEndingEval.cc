@@ -70,32 +70,32 @@ namespace
     Eval::setUp(weights, stage);
   }
 #endif
-  typedef std::vector<int>::const_iterator const_iterator;
+  typedef osl::misc::BinaryElementReader<int> reader_t;
   template <class Eval>
-  static int setUpOne(const_iterator&p, const_iterator last)
+  static int setUpOne(reader_t& p)
   {
     osl::eval::ml::Weights weights(Eval::DIM);
     // std::cerr << typeid(Eval).name() << " " << Eval::DIM << "\n";
     for (size_t i = 0; i < weights.dimension(); ++i)
     {
-      if (p==last)
+      if (! p.hasNext())
 	break;
-      int val = *p++;
+      int val = p.read();
       weights.setValue(i, val);
     }
     Eval::setUp(weights);
     return weights.dimension();
   }
   template <class Eval>
-  static int setUpOne(const_iterator&p, const_iterator last,int stage)
+  static int setUpOne(reader_t& p, int stage)
   {
     osl::eval::ml::Weights weights(Eval::DIM);
     // std::cerr << typeid(Eval).name() << " " << Eval::DIM << "\n";
     for (size_t i = 0; i < weights.dimension(); ++i)
     {
-      if (p==last)
+      if (!p.hasNext())
 	break;
-      int val = *p++;
+      int val = p.read();
       weights.setValue(i, val);
     }
     Eval::setUp(weights,stage);
@@ -108,27 +108,23 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   if (initialized_flag == Loaded)
     return true;
   boost::mutex::scoped_lock lk(initialize_mutex);
-  std::vector<int> data;
-  {
-    std::ifstream is(filename);
-    misc::BinaryIO::read(is, data);
-    if (! is) {
-      initialized_flag = Zero;
-      return false;
-    }
+  std::ifstream is(filename);
+  reader_t reader(is);
+  if (! reader.hasNext()) {
+    initialized_flag = Zero;
+    return false;
   }
   Weights weights(PTYPE_SIZE);
-  size_t dimension = 0;
+  size_t read_count = 0;
 
   // flat
-  const_iterator p = data.begin(), q = data.end();
   for (int i = 0; i < PTYPE_SIZE; ++i)
   {
-    if (p == data.end())
+    if (! reader.hasNext())
       break;
-    int val = *p++;
+    int val = reader.read();
     weights.setValue(i, val);
-    ++dimension;
+    ++read_count;
   }
   PieceEval::setUp(weights);
 
@@ -136,236 +132,236 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   piece_pair_weights.resetDimension(PiecePair::DIM);
   for (size_t i = 0; i < piece_pair_weights.dimension(); ++i)
   {
-    if (p == data.end())
+    if (! reader.hasNext())
       break;
-    int val = *p++;
+    int val = reader.read();
     piece_pair_weights.setValue(i, val);
-    ++dimension;
+    ++read_count;
   }
   PiecePair::sanitize(piece_pair_weights);
   PiecePair::compile(piece_pair_weights);
 
-  dimension += setUpOne<King25EffectAttack>(p, q);
-  dimension += setUpOne<King25EffectYAttack>(p, q);
-  dimension += setUpOne<PiecePairKing>(p, q);
-  dimension += setUpOne<BishopExchangeSilverKing>(p, q);
-  dimension += setUpOne<EnterKingDefense>(p, q);
+  read_count += setUpOne<King25EffectAttack>(reader);
+  read_count += setUpOne<King25EffectYAttack>(reader);
+  read_count += setUpOne<PiecePairKing>(reader);
+  read_count += setUpOne<BishopExchangeSilverKing>(reader);
+  read_count += setUpOne<EnterKingDefense>(reader);
 
   // opening
-  dimension += setUpOne<PieceStand>(p,q,0);
-  dimension += setUpOne<King25EffectEachBothOpening>(p,q);
-  dimension += setUpOne<PawnDrop>(p,q,0);
-  dimension += setUpOne<NoPawnOnStand>(p,q,0);
-  dimension += setUpOne<GoldRetreat>(p,q,0);
-  dimension += setUpOne<SilverRetreat>(p,q,0);
-  dimension += setUpOne<KnightAdvance>(p,q,0);
-  dimension += setUpOne<AllMajor>(p,q,0);
-  dimension += setUpOne<KingXBlocked>(p,q,0);
-  dimension += setUpOne<KingXBlockedY>(p,q,0);
-  dimension += setUpOne<AllGold>(p,q,0);
-  dimension += setUpOne<PtypeX>(p,q,0);
-  dimension += setUpOne<PtypeY>(p,q,0);
-  dimension += setUpOne<AnagumaEmpty>(p,q,0);
-  dimension += setUpOne<NonPawnPieceStand>(p,q,0);
-  dimension += setUpOne<King25EffectDefense>(p,q,0);
-  dimension += setUpOne<King25EffectYDefense>(p,q,0);
-  dimension += setUpOne<RookMobility>(p,q,0);
-  dimension += setUpOne<BishopMobility>(p,q,0);
-  dimension += setUpOne<LanceMobility>(p,q,0);
-  dimension += setUpOne<RookEffect>(p,q,0);
-  dimension += setUpOne<BishopEffect>(p,q,0);
-  dimension += setUpOne<PawnAdvance>(p,q,0);
-  dimension += setUpOne<PawnDropY>(p,q,0);
-  dimension += setUpOne<KnightCheck>(p,q,0);
+  read_count += setUpOne<PieceStand>(reader,0);
+  read_count += setUpOne<King25EffectEachBothOpening>(reader);
+  read_count += setUpOne<PawnDrop>(reader,0);
+  read_count += setUpOne<NoPawnOnStand>(reader,0);
+  read_count += setUpOne<GoldRetreat>(reader,0);
+  read_count += setUpOne<SilverRetreat>(reader,0);
+  read_count += setUpOne<KnightAdvance>(reader,0);
+  read_count += setUpOne<AllMajor>(reader,0);
+  read_count += setUpOne<KingXBlocked>(reader,0);
+  read_count += setUpOne<KingXBlockedY>(reader,0);
+  read_count += setUpOne<AllGold>(reader,0);
+  read_count += setUpOne<PtypeX>(reader,0);
+  read_count += setUpOne<PtypeY>(reader,0);
+  read_count += setUpOne<AnagumaEmpty>(reader,0);
+  read_count += setUpOne<NonPawnPieceStand>(reader,0);
+  read_count += setUpOne<King25EffectDefense>(reader,0);
+  read_count += setUpOne<King25EffectYDefense>(reader,0);
+  read_count += setUpOne<RookMobility>(reader,0);
+  read_count += setUpOne<BishopMobility>(reader,0);
+  read_count += setUpOne<LanceMobility>(reader,0);
+  read_count += setUpOne<RookEffect>(reader,0);
+  read_count += setUpOne<BishopEffect>(reader,0);
+  read_count += setUpOne<PawnAdvance>(reader,0);
+  read_count += setUpOne<PawnDropY>(reader,0);
+  read_count += setUpOne<KnightCheck>(reader,0);
 
   // midgame
-  dimension += setUpOne<PieceStand>(p,q,1);
-  dimension += setUpOne<King25EffectEachBothMidgame>(p,q);
-  dimension += setUpOne<PawnDrop>(p,q,1);
-  dimension += setUpOne<NoPawnOnStand>(p,q,1);
-  dimension += setUpOne<GoldRetreat>(p,q,1);
-  dimension += setUpOne<SilverRetreat>(p,q,1);
-  dimension += setUpOne<KnightAdvance>(p,q,1);
-  dimension += setUpOne<AllMajor>(p,q,1);
-  dimension += setUpOne<KingXBlocked>(p,q,1);
-  dimension += setUpOne<KingXBlockedY>(p,q,1);
-  dimension += setUpOne<AllGold>(p,q,1);
-  dimension += setUpOne<PtypeX>(p,q,1);
-  dimension += setUpOne<PtypeY>(p,q,1);
-  dimension += setUpOne<AnagumaEmpty>(p,q,1);
-  dimension += setUpOne<NonPawnPieceStand>(p,q,1);
-  dimension += setUpOne<King25EffectDefense>(p,q,1);
-  dimension += setUpOne<King25EffectYDefense>(p,q,1);
-  dimension += setUpOne<RookMobility>(p,q,1);
-  dimension += setUpOne<BishopMobility>(p,q,1);
-  dimension += setUpOne<LanceMobility>(p,q,1);
-  dimension += setUpOne<RookEffect>(p,q,1);
-  dimension += setUpOne<BishopEffect>(p,q,1);
-  dimension += setUpOne<PawnAdvance>(p,q,1);
-  dimension += setUpOne<PawnDropY>(p,q,1);
-  dimension += setUpOne<KnightCheck>(p,q,1);
+  read_count += setUpOne<PieceStand>(reader,1);
+  read_count += setUpOne<King25EffectEachBothMidgame>(reader);
+  read_count += setUpOne<PawnDrop>(reader,1);
+  read_count += setUpOne<NoPawnOnStand>(reader,1);
+  read_count += setUpOne<GoldRetreat>(reader,1);
+  read_count += setUpOne<SilverRetreat>(reader,1);
+  read_count += setUpOne<KnightAdvance>(reader,1);
+  read_count += setUpOne<AllMajor>(reader,1);
+  read_count += setUpOne<KingXBlocked>(reader,1);
+  read_count += setUpOne<KingXBlockedY>(reader,1);
+  read_count += setUpOne<AllGold>(reader,1);
+  read_count += setUpOne<PtypeX>(reader,1);
+  read_count += setUpOne<PtypeY>(reader,1);
+  read_count += setUpOne<AnagumaEmpty>(reader,1);
+  read_count += setUpOne<NonPawnPieceStand>(reader,1);
+  read_count += setUpOne<King25EffectDefense>(reader,1);
+  read_count += setUpOne<King25EffectYDefense>(reader,1);
+  read_count += setUpOne<RookMobility>(reader,1);
+  read_count += setUpOne<BishopMobility>(reader,1);
+  read_count += setUpOne<LanceMobility>(reader,1);
+  read_count += setUpOne<RookEffect>(reader,1);
+  read_count += setUpOne<BishopEffect>(reader,1);
+  read_count += setUpOne<PawnAdvance>(reader,1);
+  read_count += setUpOne<PawnDropY>(reader,1);
+  read_count += setUpOne<KnightCheck>(reader,1);
 
 #ifdef EVAL_QUAD
   // midgame2
-  dimension += setUpOne<PieceStand>(p,q,2);
-  dimension += setUpOne<King25EffectEachBothMidgame2>(p,q);
-  dimension += setUpOne<PawnDrop>(p,q,2);
-  dimension += setUpOne<NoPawnOnStand>(p,q,2);
-  dimension += setUpOne<GoldRetreat>(p,q,2);
-  dimension += setUpOne<SilverRetreat>(p,q,2);
-  dimension += setUpOne<KnightAdvance>(p,q,2);
-  dimension += setUpOne<AllMajor>(p,q,2);
-  dimension += setUpOne<KingXBlocked>(p,q,2);
-  dimension += setUpOne<KingXBlockedY>(p,q,2);
-  dimension += setUpOne<AllGold>(p,q,2);
-  dimension += setUpOne<PtypeX>(p,q,2);
-  dimension += setUpOne<PtypeY>(p,q,2);
-  dimension += setUpOne<AnagumaEmpty>(p,q,2);
-  dimension += setUpOne<NonPawnPieceStand>(p,q,2);
-  dimension += setUpOne<King25EffectDefense>(p,q,2);
-  dimension += setUpOne<King25EffectYDefense>(p,q,2);
-  dimension += setUpOne<RookMobility>(p,q,2);
-  dimension += setUpOne<BishopMobility>(p,q,2);
-  dimension += setUpOne<LanceMobility>(p,q,2);
-  dimension += setUpOne<RookEffect>(p,q,2);
-  dimension += setUpOne<BishopEffect>(p,q,2);
-  dimension += setUpOne<PawnAdvance>(p,q,2);
-  dimension += setUpOne<PawnDropY>(p,q,2);
-  dimension += setUpOne<KnightCheck>(p,q,2);
+  read_count += setUpOne<PieceStand>(reader,2);
+  read_count += setUpOne<King25EffectEachBothMidgame2>(reader);
+  read_count += setUpOne<PawnDrop>(reader,2);
+  read_count += setUpOne<NoPawnOnStand>(reader,2);
+  read_count += setUpOne<GoldRetreat>(reader,2);
+  read_count += setUpOne<SilverRetreat>(reader,2);
+  read_count += setUpOne<KnightAdvance>(reader,2);
+  read_count += setUpOne<AllMajor>(reader,2);
+  read_count += setUpOne<KingXBlocked>(reader,2);
+  read_count += setUpOne<KingXBlockedY>(reader,2);
+  read_count += setUpOne<AllGold>(reader,2);
+  read_count += setUpOne<PtypeX>(reader,2);
+  read_count += setUpOne<PtypeY>(reader,2);
+  read_count += setUpOne<AnagumaEmpty>(reader,2);
+  read_count += setUpOne<NonPawnPieceStand>(reader,2);
+  read_count += setUpOne<King25EffectDefense>(reader,2);
+  read_count += setUpOne<King25EffectYDefense>(reader,2);
+  read_count += setUpOne<RookMobility>(reader,2);
+  read_count += setUpOne<BishopMobility>(reader,2);
+  read_count += setUpOne<LanceMobility>(reader,2);
+  read_count += setUpOne<RookEffect>(reader,2);
+  read_count += setUpOne<BishopEffect>(reader,2);
+  read_count += setUpOne<PawnAdvance>(reader,2);
+  read_count += setUpOne<PawnDropY>(reader,2);
+  read_count += setUpOne<KnightCheck>(reader,2);
 #endif
 
   // endgame
-  dimension += setUpOne<PieceStand>(p,q,EndgameIndex);
-  dimension += setUpOne<King25EffectEachBothEnding>(p,q);
-  dimension += setUpOne<PawnDrop>(p,q,EndgameIndex);
-  dimension += setUpOne<NoPawnOnStand>(p,q,EndgameIndex);
-  dimension += setUpOne<GoldRetreat>(p,q,EndgameIndex);
-  dimension += setUpOne<SilverRetreat>(p,q,EndgameIndex);
-  dimension += setUpOne<KnightAdvance>(p,q,EndgameIndex);
-  dimension += setUpOne<AllMajor>(p,q,EndgameIndex);
-  dimension += setUpOne<KingXBlocked>(p,q,EndgameIndex);
-  dimension += setUpOne<KingXBlockedY>(p,q,EndgameIndex);
-  dimension += setUpOne<AllGold>(p,q,EndgameIndex);
-  dimension += setUpOne<PtypeX>(p,q,EndgameIndex);
-  dimension += setUpOne<PtypeY>(p,q,EndgameIndex);
-  dimension += setUpOne<AnagumaEmpty>(p,q,EndgameIndex);
-  dimension += setUpOne<NonPawnPieceStand>(p,q,EndgameIndex);
-  dimension += setUpOne<King25EffectDefense>(p,q,EndgameIndex);
-  dimension += setUpOne<King25EffectYDefense>(p,q,EndgameIndex);
-  dimension += setUpOne<RookMobility>(p,q,EndgameIndex);
-  dimension += setUpOne<BishopMobility>(p,q,EndgameIndex);
-  dimension += setUpOne<LanceMobility>(p,q,EndgameIndex);
-  dimension += setUpOne<RookEffect>(p,q,EndgameIndex);
-  dimension += setUpOne<BishopEffect>(p,q,EndgameIndex);
-  dimension += setUpOne<PawnAdvance>(p,q,EndgameIndex);
-  dimension += setUpOne<PawnDropY>(p,q,EndgameIndex);
-  dimension += setUpOne<KnightCheck>(p,q,EndgameIndex);
+  read_count += setUpOne<PieceStand>(reader,EndgameIndex);
+  read_count += setUpOne<King25EffectEachBothEnding>(reader);
+  read_count += setUpOne<PawnDrop>(reader,EndgameIndex);
+  read_count += setUpOne<NoPawnOnStand>(reader,EndgameIndex);
+  read_count += setUpOne<GoldRetreat>(reader,EndgameIndex);
+  read_count += setUpOne<SilverRetreat>(reader,EndgameIndex);
+  read_count += setUpOne<KnightAdvance>(reader,EndgameIndex);
+  read_count += setUpOne<AllMajor>(reader,EndgameIndex);
+  read_count += setUpOne<KingXBlocked>(reader,EndgameIndex);
+  read_count += setUpOne<KingXBlockedY>(reader,EndgameIndex);
+  read_count += setUpOne<AllGold>(reader,EndgameIndex);
+  read_count += setUpOne<PtypeX>(reader,EndgameIndex);
+  read_count += setUpOne<PtypeY>(reader,EndgameIndex);
+  read_count += setUpOne<AnagumaEmpty>(reader,EndgameIndex);
+  read_count += setUpOne<NonPawnPieceStand>(reader,EndgameIndex);
+  read_count += setUpOne<King25EffectDefense>(reader,EndgameIndex);
+  read_count += setUpOne<King25EffectYDefense>(reader,EndgameIndex);
+  read_count += setUpOne<RookMobility>(reader,EndgameIndex);
+  read_count += setUpOne<BishopMobility>(reader,EndgameIndex);
+  read_count += setUpOne<LanceMobility>(reader,EndgameIndex);
+  read_count += setUpOne<RookEffect>(reader,EndgameIndex);
+  read_count += setUpOne<BishopEffect>(reader,EndgameIndex);
+  read_count += setUpOne<PawnAdvance>(reader,EndgameIndex);
+  read_count += setUpOne<PawnDropY>(reader,EndgameIndex);
+  read_count += setUpOne<KnightCheck>(reader,EndgameIndex);
 
   // triple
-  dimension += setUpOne<KingPieceRelative>(p,q,0);
-  dimension += setUpOne<KingPieceRelative>(p,q,1);
+  read_count += setUpOne<KingPieceRelative>(reader,0);
+  read_count += setUpOne<KingPieceRelative>(reader,1);
 #ifdef EVAL_QUAD
-  dimension += setUpOne<KingPieceRelative>(p,q,2);
+  read_count += setUpOne<KingPieceRelative>(reader,2);
 #endif
-  dimension += setUpOne<KingPieceRelative>(p,q,EndgameIndex);
-  dimension += setUpOne<NonPawnPieceStandTurn>(p,q);
-  dimension += setUpOne<King25EffectEachXY>(p,q);
-  dimension += setUpOne<RookPawnY>(p,q);
-  dimension += setUpOne<RookEffectPiece>(p,q);
-  dimension += setUpOne<BishopEffectPiece>(p,q);
-  dimension += setUpOne<PieceStandY>(p,q);
-  dimension += setUpOne<RookEffectPieceKingRelative>(p,q);
-  dimension += setUpOne<BishopEffectPieceKingRelative>(p,q);
-  dimension += setUpOne<RookPawnYX>(p,q);
-  dimension += setUpOne<PawnPtypeOPtypeO>(p,q);
-  dimension += setUpOne<PromotedMinorPieces>(p,q);
-  dimension += setUpOne<KingPieceRelativeNoSupport>(p,q);
-  dimension += setUpOne<NonPawnAttacked>(p,q);
-  dimension += setUpOne<PtypeYY>(p,q);
-  dimension += setUpOne<PawnPtypeOPtypeOY>(p,q);
-  dimension += setUpOne<PawnDropX>(p,q);
-  dimension += setUpOne<King3Pieces>(p,q);
-  dimension += setUpOne<King3PiecesXY>(p,q);
-  dimension += setUpOne<King25EffectEachKXY>(p,q);
-  dimension += setUpOne<BishopHead>(p,q);
-  dimension += setUpOne<BishopHeadKingRelative>(p,q);
-  dimension += setUpOne<KnightCheckY>(p,q);
-  dimension += setUpOne<KnightHead>(p,q);
-  dimension += setUpOne<RookPromoteDefense>(p,q);
-  dimension += setUpOne<PawnDropPawnStand>(p,q);
-  dimension += setUpOne<PawnDropPawnStandX>(p,q);
-  dimension += setUpOne<PawnDropPawnStandY>(p,q);
-  dimension += setUpOne<KnightHeadOppPiecePawnOnStand>(p,q);
-  dimension += setUpOne<KingXBothBlocked>(p,q);
-  dimension += setUpOne<KingXBothBlockedY>(p,q);
-  dimension += setUpOne<KingRookBishop>(p,q);
-  dimension += setUpOne<PromotedMinorPiecesY>(p,q);
-  dimension += setUpOne<King25EffectSupported>(p,q);
-  dimension += setUpOne<King25EffectSupportedY>(p,q);
-  dimension += setUpOne<NonPawnAttackedKingRelative>(p,q);
-  dimension += setUpOne<NonPawnAttackedPtype>(p,q);
-  dimension += setUpOne<PtypeCount>(p,q);
-  dimension += setUpOne<KingXBlocked3>(p,q);
-  dimension += setUpOne<KingXBlocked3Y>(p,q);
-  dimension += setUpOne<PtypeCountXY>(p,q);
-  dimension += setUpOne<PtypeCountXYAttack>(p,q);
-  dimension += setUpOne<LanceEffectPieceKingRelative>(p,q);
-  dimension += setUpOne<KingMobility>(p,q);
-  dimension += setUpOne<KingMobilitySum>(p,q);
-  dimension += setUpOne<PtypeYPawnY>(p,q);
-  dimension += setUpOne<GoldAndSilverNearKing>(p,q);
-  dimension += setUpOne<PtypeCombination>(p,q);
-  dimension += setUpOne<PieceStandCombinationBoth>(p,q);
-  dimension += setUpOne<King25BothSide>(p,q);
-  dimension += setUpOne<King25BothSideX>(p,q);
-  dimension += setUpOne<King25BothSideY>(p,q);
-  dimension += setUpOne<GoldAndSilverNearKingCombination>(p,q);
-  dimension += setUpOne<KingMobilityWithRook>(p,q);
-  dimension += setUpOne<KingMobilityWithBishop>(p,q);
-  dimension += setUpOne<NumPiecesBetweenBishopAndKingSelf>(p,q);
-  dimension += setUpOne<NumPiecesBetweenBishopAndKingOpp>(p,q);
-  dimension += setUpOne<NumPiecesBetweenBishopAndKingAll>(p,q);
-  dimension += setUpOne<King25Effect3>(p,q);
-  dimension += setUpOne<SilverHeadPawnKingRelative>(p,q);
-  dimension += setUpOne<GoldKnightKingRelative>(p,q);
-  dimension += setUpOne<RookMobilitySum>(p,q);
-  dimension += setUpOne<RookMobilityX>(p,q);
-  dimension += setUpOne<RookMobilityY>(p,q);
-  dimension += setUpOne<RookMobilitySumKingX>(p,q);
-  dimension += setUpOne<RookMobilityXKingX>(p,q);
-  dimension += setUpOne<PinPtype>(p,q);
-  dimension += setUpOne<PinPtypeDistance>(p,q);
-  dimension += setUpOne<BishopMobilityEach>(p,q);
-  dimension += setUpOne<BishopBishopPiece>(p,q);
-  dimension += setUpOne<NonPawnPieceStandCombination>(p,q);
-  dimension += setUpOne<CanCheckNonPawnPieceStandCombination>(p,q);
-  dimension += setUpOne<King25Effect3Y>(p,q);
-  dimension += setUpOne<RookRook>(p,q);
-  dimension += setUpOne<RookRookPiece>(p,q);
-  dimension += setUpOne<PinPtypePawnAttack>(p,q);
-  dimension += setUpOne<King25Mobility>(p,q);
-  dimension += setUpOne<King25MobilityX>(p,q);
-  dimension += setUpOne<King25MobilityY>(p,q);
-  dimension += setUpOne<King25EffectCountCombination>(p,q);
-  dimension += setUpOne<GoldSideMove>(p,q);
-  dimension += setUpOne<King25EffectCountCombinationY>(p,q);
-  dimension += setUpOne<RookPromoteDefenseRookH>(p,q);
-  dimension += setUpOne<BishopHeadX>(p,q);
-  dimension += setUpOne<PawnDropNonDrop>(p,q);
-  dimension += setUpOne<PawnStateKingRelative>(p,q);
-  dimension += setUpOne<SilverFork>(p,q);
-  dimension += setUpOne<BishopRookFork>(p,q);
-  dimension += setUpOne<BishopStandFile5>(p,q);
-  dimension += setUpOne<KnightFork>(p,q);
-  dimension += setUpOne<NonPawnAttackedPtypePair>(p,q);
-  dimension += setUpOne<MajorCheckWithCapture>(p,q);
-  dimension += setUpOne<SilverAdvance26>(p,q);
+  read_count += setUpOne<KingPieceRelative>(reader,EndgameIndex);
+  read_count += setUpOne<NonPawnPieceStandTurn>(reader);
+  read_count += setUpOne<King25EffectEachXY>(reader);
+  read_count += setUpOne<RookPawnY>(reader);
+  read_count += setUpOne<RookEffectPiece>(reader);
+  read_count += setUpOne<BishopEffectPiece>(reader);
+  read_count += setUpOne<PieceStandY>(reader);
+  read_count += setUpOne<RookEffectPieceKingRelative>(reader);
+  read_count += setUpOne<BishopEffectPieceKingRelative>(reader);
+  read_count += setUpOne<RookPawnYX>(reader);
+  read_count += setUpOne<PawnPtypeOPtypeO>(reader);
+  read_count += setUpOne<PromotedMinorPieces>(reader);
+  read_count += setUpOne<KingPieceRelativeNoSupport>(reader);
+  read_count += setUpOne<NonPawnAttacked>(reader);
+  read_count += setUpOne<PtypeYY>(reader);
+  read_count += setUpOne<PawnPtypeOPtypeOY>(reader);
+  read_count += setUpOne<PawnDropX>(reader);
+  read_count += setUpOne<King3Pieces>(reader);
+  read_count += setUpOne<King3PiecesXY>(reader);
+  read_count += setUpOne<King25EffectEachKXY>(reader);
+  read_count += setUpOne<BishopHead>(reader);
+  read_count += setUpOne<BishopHeadKingRelative>(reader);
+  read_count += setUpOne<KnightCheckY>(reader);
+  read_count += setUpOne<KnightHead>(reader);
+  read_count += setUpOne<RookPromoteDefense>(reader);
+  read_count += setUpOne<PawnDropPawnStand>(reader);
+  read_count += setUpOne<PawnDropPawnStandX>(reader);
+  read_count += setUpOne<PawnDropPawnStandY>(reader);
+  read_count += setUpOne<KnightHeadOppPiecePawnOnStand>(reader);
+  read_count += setUpOne<KingXBothBlocked>(reader);
+  read_count += setUpOne<KingXBothBlockedY>(reader);
+  read_count += setUpOne<KingRookBishop>(reader);
+  read_count += setUpOne<PromotedMinorPiecesY>(reader);
+  read_count += setUpOne<King25EffectSupported>(reader);
+  read_count += setUpOne<King25EffectSupportedY>(reader);
+  read_count += setUpOne<NonPawnAttackedKingRelative>(reader);
+  read_count += setUpOne<NonPawnAttackedPtype>(reader);
+  read_count += setUpOne<PtypeCount>(reader);
+  read_count += setUpOne<KingXBlocked3>(reader);
+  read_count += setUpOne<KingXBlocked3Y>(reader);
+  read_count += setUpOne<PtypeCountXY>(reader);
+  read_count += setUpOne<PtypeCountXYAttack>(reader);
+  read_count += setUpOne<LanceEffectPieceKingRelative>(reader);
+  read_count += setUpOne<KingMobility>(reader);
+  read_count += setUpOne<KingMobilitySum>(reader);
+  read_count += setUpOne<PtypeYPawnY>(reader);
+  read_count += setUpOne<GoldAndSilverNearKing>(reader);
+  read_count += setUpOne<PtypeCombination>(reader);
+  read_count += setUpOne<PieceStandCombinationBoth>(reader);
+  read_count += setUpOne<King25BothSide>(reader);
+  read_count += setUpOne<King25BothSideX>(reader);
+  read_count += setUpOne<King25BothSideY>(reader);
+  read_count += setUpOne<GoldAndSilverNearKingCombination>(reader);
+  read_count += setUpOne<KingMobilityWithRook>(reader);
+  read_count += setUpOne<KingMobilityWithBishop>(reader);
+  read_count += setUpOne<NumPiecesBetweenBishopAndKingSelf>(reader);
+  read_count += setUpOne<NumPiecesBetweenBishopAndKingOpp>(reader);
+  read_count += setUpOne<NumPiecesBetweenBishopAndKingAll>(reader);
+  read_count += setUpOne<King25Effect3>(reader);
+  read_count += setUpOne<SilverHeadPawnKingRelative>(reader);
+  read_count += setUpOne<GoldKnightKingRelative>(reader);
+  read_count += setUpOne<RookMobilitySum>(reader);
+  read_count += setUpOne<RookMobilityX>(reader);
+  read_count += setUpOne<RookMobilityY>(reader);
+  read_count += setUpOne<RookMobilitySumKingX>(reader);
+  read_count += setUpOne<RookMobilityXKingX>(reader);
+  read_count += setUpOne<PinPtype>(reader);
+  read_count += setUpOne<PinPtypeDistance>(reader);
+  read_count += setUpOne<BishopMobilityEach>(reader);
+  read_count += setUpOne<BishopBishopPiece>(reader);
+  read_count += setUpOne<NonPawnPieceStandCombination>(reader);
+  read_count += setUpOne<CanCheckNonPawnPieceStandCombination>(reader);
+  read_count += setUpOne<King25Effect3Y>(reader);
+  read_count += setUpOne<RookRook>(reader);
+  read_count += setUpOne<RookRookPiece>(reader);
+  read_count += setUpOne<PinPtypePawnAttack>(reader);
+  read_count += setUpOne<King25Mobility>(reader);
+  read_count += setUpOne<King25MobilityX>(reader);
+  read_count += setUpOne<King25MobilityY>(reader);
+  read_count += setUpOne<King25EffectCountCombination>(reader);
+  read_count += setUpOne<GoldSideMove>(reader);
+  read_count += setUpOne<King25EffectCountCombinationY>(reader);
+  read_count += setUpOne<RookPromoteDefenseRookH>(reader);
+  read_count += setUpOne<BishopHeadX>(reader);
+  read_count += setUpOne<PawnDropNonDrop>(reader);
+  read_count += setUpOne<PawnStateKingRelative>(reader);
+  read_count += setUpOne<SilverFork>(reader);
+  read_count += setUpOne<BishopRookFork>(reader);
+  read_count += setUpOne<BishopStandFile5>(reader);
+  read_count += setUpOne<KnightFork>(reader);
+  read_count += setUpOne<NonPawnAttackedPtypePair>(reader);
+  read_count += setUpOne<MajorCheckWithCapture>(reader);
+  read_count += setUpOne<SilverAdvance26>(reader);
 
-  initialized_flag = (dimension == data.size()) ? Loaded : Zero;
+  initialized_flag = reader.failed() ? Zero : Loaded;
   if (initialized_flag != Loaded)
   {
-    std::cerr << "Failed to load OpenMidEndingEval data " << data.size()
-	      << ' ' << dimension << std::endl;
+    std::cerr << "Failed to load OpenMidEndingEval data "
+	      << ' ' << read_count << std::endl;
   }
   return initialized_flag == Loaded;
 }
