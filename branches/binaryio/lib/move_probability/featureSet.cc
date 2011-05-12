@@ -156,13 +156,15 @@ load_binary(const char *base_filename, double * weights) const
   std::string filename = std::string(base_filename) + ".bin";
   std::fill(weights, weights+dimension(), 0.0);
   std::ifstream is(filename.c_str());
-  std::vector<double> data;
-  misc::BinaryIO::read(is, data);
-  if (!is || data.size() != (size_t)dimension()) {
-    std::cerr << "load failed at " << data.size() << " in " << dimension() << "\n";
-    return false;
+  misc::BinaryElementReader<double> reader(is);
+  for (int i=0; i<dimension(); ++i) {
+    if (! reader.hasNext()) {
+      std::cerr << "load failed at " << i << " in " << dimension() << "\n";
+      return false;
+    }
+    double value = reader.read();
+    weights[i] = value;
   }
-  std::copy(data.begin(), data.end(), weights);
   return true;
 }
 
