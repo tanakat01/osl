@@ -5,6 +5,7 @@
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
 #include "osl/record/csa.h"
+#include "osl/misc/binaryIO.h"
 #include "osl/oslConfig.h"
 #include <boost/accumulators/accumulators.hpp>
 #include <boost/accumulators/statistics/stats.hpp>
@@ -149,6 +150,22 @@ load(const char *base_filename, double * weights) const
   return is;
 }
 
+bool osl::move_probability::FeatureSet::
+load_binary(const char *base_filename, double * weights) const
+{
+  std::string filename = std::string(base_filename) + ".bin";
+  std::fill(weights, weights+dimension(), 0.0);
+  std::ifstream is(filename.c_str());
+  std::vector<double> data;
+  misc::BinaryIO::read(is, data);
+  if (!is || data.size() != (size_t)dimension()) {
+    std::cerr << "load failed at " << data.size() << " in " << dimension() << "\n";
+    return false;
+  }
+  std::copy(data.begin(), data.end(), weights);
+  return true;
+}
+
 void osl::move_probability::FeatureSet::
 showSummary(const double * weights) const
 {
@@ -265,7 +282,7 @@ setUp()
   weights.reset(new double[dimension()]);
   std::string filename = OslConfig::home();
   filename += "/data/move-order";
-  const bool success = load(filename.c_str(), &weights[0]);
+  const bool success = load_binary(filename.c_str(), &weights[0]);
 
   filename = OslConfig::home();
   filename += "/data/move-tactical.txt";

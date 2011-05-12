@@ -36,6 +36,7 @@ namespace osl
       double matchLight(const StateInfo&, Move, const double *weights) const;
 
       bool load(const char *base_filename, double *weights) const;
+      bool load_binary(const char *base_filename, double *weights) const;
       void showSummary(const double *weights) const;
       void analyze(const StateInfo& state, Move move, const double *weights) const;
       // for fine control
