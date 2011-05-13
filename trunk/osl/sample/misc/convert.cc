@@ -18,19 +18,23 @@ void to_binary()
     data.push_back(value);
     assert(value == data.back());
   }
-  osl::misc::BinaryIO::write(std::cout, data);
+  osl::misc::BinaryWriter::write(std::cout, data);
 }
 
 template <class T>
 void to_text()
 {
   std::vector<T> data;
-  osl::misc::BinaryIO::read(std::cin, data);  
-  BOOST_FOREACH(T value, data) {
-    if (boost::is_same<double,T>::value)
-      printf("%.8f\n", value);
-    else
-      std::cout << value << std::endl;
+  osl::misc::BinaryReader<T> reader(std::cin);
+  while (reader.read(data)) {
+    BOOST_FOREACH(T value, data) {
+      if (boost::is_same<double,T>::value)
+	printf("%.8f\n", value);
+      else
+	std::cout << value << std::endl;
+    }
+    if (data.size() < reader.blockSize())
+      break;
   }
 }
 
