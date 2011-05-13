@@ -4,8 +4,8 @@
 #include "osl/oslConfig.h"
 #include <boost/serialization/serialization.hpp>
 #include <boost/serialization/vector.hpp>
-#include <boost/archive/binary_iarchive.hpp>
-#include <boost/archive/binary_oarchive.hpp>
+#include <boost/archive/text_iarchive.hpp>
+#include <boost/archive/text_oarchive.hpp>
 #include <boost/iostreams/filtering_streambuf.hpp>
 #include <boost/iostreams/filter/bzip2.hpp>
 #include <iostream>
@@ -14,7 +14,7 @@ namespace osl
 {
   namespace
   {
-    const size_t split_limit = 16*1024;
+    const size_t split_limit = 8*1024;
     template <class T>
     void write_vector(std::ostream& os, const std::vector<T>& data)
     {
@@ -23,7 +23,7 @@ namespace osl
       filter.push(os);
       std::ostream out(&filter);
     
-      boost::archive::binary_oarchive oa(out);
+      boost::archive::text_oarchive oa(out);
       if (data.size() <= split_limit) {
 	oa << data;
       }
@@ -66,13 +66,13 @@ struct osl::misc::BinaryReader<T>::State
 {
   boost::iostreams::filtering_streambuf<boost::iostreams::input> filter;
   boost::scoped_ptr<std::istream> in;
-  boost::scoped_ptr<boost::archive::binary_iarchive> ia;
+  boost::scoped_ptr<boost::archive::text_iarchive> ia;
   explicit State(std::istream &is)
   {
     filter.push(boost::iostreams::bzip2_decompressor());
     filter.push(is);
     in.reset(new std::istream(&filter));
-    ia.reset(new boost::archive::binary_iarchive(*in));
+    ia.reset(new boost::archive::text_iarchive(*in));
   }
   bool read_vector(std::vector<T>& data)
   {
