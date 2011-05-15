@@ -69,6 +69,8 @@ struct osl::misc::BinaryReader<T>::State
   boost::scoped_ptr<boost::archive::text_iarchive> ia;
   explicit State(std::istream &is)
   {
+    if (!is)
+      return;
     filter.push(boost::iostreams::bzip2_decompressor());
     filter.push(is);
     in.reset(new std::istream(&filter));
@@ -76,6 +78,8 @@ struct osl::misc::BinaryReader<T>::State
   }
   bool read_vector(std::vector<T>& data)
   {
+    if (! in || ! *in)
+      return false;
     return (*ia) >> data, *in;
   }
 };
@@ -101,7 +105,7 @@ struct osl::misc::BinaryElementReader<T>::State
   std::vector<T> data;
   size_t cur;
   bool failed;
-  explicit State(std::istream& is) : reader(is), cur(0), failed(false)
+  explicit State(std::istream& is) : reader(is), cur(0), failed(!is)
   {
   }
   bool hasNext() 
@@ -122,7 +126,7 @@ struct osl::misc::BinaryElementReader<T>::State
     data.clear();
     cur = 0;
     try {
-      reader.read(data);
+      failed = ! reader.read(data);
     } catch (boost::archive::archive_exception& e) {
       if (OslConfig::verbose() || 1)
 	std::cerr << "read failed in BinaryReader " << e.what();
