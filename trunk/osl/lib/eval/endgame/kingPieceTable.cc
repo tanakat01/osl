@@ -39,8 +39,10 @@ KingPieceTable::loadText(const char *filename)
 {
   CArray<int, EffectiveDimension> w;
   FILE *fp = fopen(filename, "r");
-  if (! fp)
+  if (! fp) {
+    std::cerr << "open failed " << filename << "\n";
     return;
+  }
   for (int i=0; i<EffectiveDimension; ++i) {
     if (fscanf(fp, "%d", &w[i]) != 1) {
       std::cerr << "read failed " << i << "\n";

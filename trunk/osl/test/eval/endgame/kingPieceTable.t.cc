@@ -33,6 +33,7 @@ void KingPieceTableTest::testLoad()
   t1->randomize();
   CPPUNIT_ASSERT(! (*t1 == *t2));
   t1->saveText("KingPieceTableTest.txt");
+  sleep(1);
   t2->loadText("KingPieceTableTest.txt");
   CPPUNIT_ASSERT(*t1 == *t2);
 }
