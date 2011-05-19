@@ -80,7 +80,7 @@ namespace osl
       void initializeCheckPieceDir(const NumEffectState &state, int count);
       template <Player P, Ptype PTYPE>
       void initializeCheckPiece(const NumEffectState &state);
-      static void setUpInternal();
+      static void setUpInternal(const char *filename=0);
     public:
       ProgressEvalGeneral(const NumEffectState& state);
       void changeTurn() {}
@@ -90,9 +90,9 @@ namespace osl
       } 
       static bool setUp(const char *filename)
       {
-	if (! opening_eval_t::setUp(filename))
+	if (! opening_eval_t::setUp())
 	  return false;
-	setUpInternal();
+	setUpInternal(filename);
 	return true;
       }
       static bool setUp()

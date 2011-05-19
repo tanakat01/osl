@@ -37,11 +37,16 @@ ProgressEvalGeneral<Opening>::expect(const NumEffectState& state, Move move) con
 
 template <class Opening>
 void osl::eval::
-ProgressEvalGeneral<Opening>::setUpInternal()
+ProgressEvalGeneral<Opening>::setUpInternal(const char *filename_given)
 {
   // read weights if exists
-  std::string filename = OslConfig::home();
-  filename += "/data/progresseval.txt";
+  std::string filename;
+  if (filename_given)
+    filename = filename_given;
+  else {
+    filename = OslConfig::home();
+    filename += "/data/progresseval.txt";
+  }
   if (boost::filesystem::exists(filename.c_str())) {
     if (OslConfig::verbose())
       std::cerr << "loading " << filename << "\n";
