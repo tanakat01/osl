@@ -66,8 +66,7 @@ void PiecePairPieceEvalTest::testPieces()
 	const PtypeO ptypeo = static_cast<PtypeO>(p);
 	const unsigned int index = PiecePairIndex::indexOf(position, ptypeo);
 	const int value = PiecePairPieceTable::Table.valueOf(index, index);
-	const int ptype_value = Ptype_Eval_Table.value(ptypeo);
-	CPPUNIT_ASSERT((abs(value - ptype_value) <= 150+PtypeEvalTraits<GOLD>::val*4/5));
+	CPPUNIT_ASSERT((abs(value) <= 150+PtypeEvalTraits<GOLD>::val*4/5));
       }
     }
   }

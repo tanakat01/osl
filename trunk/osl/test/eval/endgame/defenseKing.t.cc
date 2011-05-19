@@ -19,6 +19,7 @@ class EndgameDefenseKingTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testKing);
   CPPUNIT_TEST(testPawnLance);
   CPPUNIT_TEST(testSymmetry);
+  CPPUNIT_TEST(testSave);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testStand();
@@ -32,6 +33,7 @@ public:
   void testKing();
   void testPawnLance();
   void testSymmetry();
+  void testSave();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EndgameDefenseKingTest);
@@ -175,6 +177,11 @@ void EndgameDefenseKingTest::testStand() {
     = DefenseKing::valueOf(white_king, newPtypeO(WHITE,GOLD), 
 			   Square::STAND());
   CPPUNIT_ASSERT_EQUAL(-Ptype_Eval_Table.value(GOLD), white_defense);
+}
+
+void EndgameDefenseKingTest::testSave()
+{
+  DefenseKing::saveText("EndgameDefenseKingTest.txt");
 }
 
 // ;;; Local Variables:

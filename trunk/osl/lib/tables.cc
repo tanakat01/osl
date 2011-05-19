@@ -147,9 +147,11 @@ namespace osl
 #ifndef MINIMAL
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;
+  eval::PtypeEvalTable eval::ppair::PiecePairPieceTable::Piece_Value
+  = eval::Ptype_Eval_Table;
 
-  const eval::endgame::AttackKing::Table eval::endgame::AttackKing::table;
-  const eval::endgame::DefenseKing::Table eval::endgame::DefenseKing::table;
+  eval::endgame::AttackKing::Table eval::endgame::AttackKing::table;
+  eval::endgame::DefenseKing::Table eval::endgame::DefenseKing::table;
 #endif
 #ifndef DFPNSTATONE
   const progress::Effect5x3Table progress::Effect5x3_Table;

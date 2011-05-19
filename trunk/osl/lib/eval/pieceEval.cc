@@ -36,30 +36,28 @@ osl::PieceEval::PieceEval(const NumEffectState& state)
 
 osl::eval::PtypeEvalTable::PtypeEvalTable()
 { 
-  ptypeO2Val[PTYPE_EMPTY-PTYPEO_MIN]=0;
-  ptypeO2Val[PTYPE_EDGE-PTYPEO_MIN]=0;
-  ptypeO2Val[PAWN-PTYPEO_MIN]=PtypeEvalTraits<PAWN>::val;
-  ptypeO2Val[PPAWN-PTYPEO_MIN]=PtypeEvalTraits<PPAWN>::val;
-  ptypeO2Val[LANCE-PTYPEO_MIN]=PtypeEvalTraits<LANCE>::val;
-  ptypeO2Val[PLANCE-PTYPEO_MIN]=PtypeEvalTraits<PLANCE>::val;
-  ptypeO2Val[KNIGHT-PTYPEO_MIN]=PtypeEvalTraits<KNIGHT>::val;
-  ptypeO2Val[PKNIGHT-PTYPEO_MIN]=PtypeEvalTraits<PKNIGHT>::val;
-  ptypeO2Val[SILVER-PTYPEO_MIN]=PtypeEvalTraits<SILVER>::val;
-  ptypeO2Val[PSILVER-PTYPEO_MIN]=PtypeEvalTraits<PSILVER>::val;
-  ptypeO2Val[GOLD-PTYPEO_MIN]=PtypeEvalTraits<GOLD>::val;
-  ptypeO2Val[KING-PTYPEO_MIN]=PtypeEvalTraits<KING>::val;
-  ptypeO2Val[BISHOP-PTYPEO_MIN]=PtypeEvalTraits<BISHOP>::val;
-  ptypeO2Val[PBISHOP-PTYPEO_MIN]=PtypeEvalTraits<PBISHOP>::val;
-  ptypeO2Val[ROOK-PTYPEO_MIN]=PtypeEvalTraits<ROOK>::val;
-  ptypeO2Val[PROOK-PTYPEO_MIN]=PtypeEvalTraits<PROOK>::val;
-  init();
+  const CArray<int, PTYPE_SIZE> values = {{
+      0, 0,
+      PtypeEvalTraits<PPAWN>::val, PtypeEvalTraits<PLANCE>::val,
+      PtypeEvalTraits<PKNIGHT>::val, PtypeEvalTraits<PSILVER>::val,
+      PtypeEvalTraits<PBISHOP>::val, PtypeEvalTraits<PROOK>::val,
+      //
+      PtypeEvalTraits<KING>::val, PtypeEvalTraits<GOLD>::val,
+      //
+      PtypeEvalTraits<PAWN>::val, PtypeEvalTraits<LANCE>::val,
+      PtypeEvalTraits<KNIGHT>::val, PtypeEvalTraits<SILVER>::val, 
+      PtypeEvalTraits<BISHOP>::val, PtypeEvalTraits<ROOK>::val,
+    }};
+  reset(values);
 }
 osl::eval::PtypeEvalTable::~PtypeEvalTable()
 { 
 }
 
-void osl::eval::PtypeEvalTable::init()
+void osl::eval::PtypeEvalTable::reset(const CArray<int,PTYPE_SIZE>& values)
 {
+  ptypeO2Val.fill(0);
+  std::copy(values.begin(), values.end(), ptypeO2Val.begin()+16);
   for(int i=PTYPE_MIN;i<=PTYPE_MAX;i++)
   {
     Ptype ptype=static_cast<Ptype>(i);

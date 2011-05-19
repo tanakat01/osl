@@ -365,6 +365,12 @@ Table::Table()
   }
 }
 
+void osl::eval::endgame::AttackKing::
+saveText(const char *filename)
+{
+  table.saveText(filename);
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

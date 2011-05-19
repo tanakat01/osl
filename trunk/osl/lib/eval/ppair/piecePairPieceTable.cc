@@ -43,6 +43,7 @@ setUp(const char *filename) const
       *128/100; // scale up according to pawn value change
   }
 
+  // add once, decrease later
   for (int y=1; y<=9; ++y)
   {
     for (int x=1; x<=9; ++x)
@@ -113,7 +114,33 @@ setUp(const char *filename) const
     values[selfIndexOf(index_r)] = values[selfIndexOf(index_r)]*7/8;
     values[selfIndexOf(index_l)] = values[selfIndexOf(index_l)]*7/8;
   }
+
+  // undo piece values
+  for (int y=1; y<=9; ++y)
+  {
+    for (int x=1; x<=9; ++x)
+    {
+      const Square position(x,y);
+      for (int p=PTYPEO_MIN; p<=PTYPEO_MAX; ++p)
+      {
+	const PtypeO ptypeo = static_cast<PtypeO>(p);
+	if (! isPiece(ptypeo))
+	  continue;
+	const unsigned int index = indexOf(position, ptypeo);
+	values[indexOf(index, index)] -= Ptype_Eval_Table.value(ptypeo);
+      }
+    }
+  }
+
   return true;
+}
+
+void osl::eval::ppair::
+PiecePairPieceEval::resetWeights(const int *w)
+{
+  CArray<int, PTYPE_SIZE> values;
+  std::copy(w, w+(int)PTYPE_SIZE, values.begin());
+  PiecePairPieceTable::Piece_Value.reset(values);
 }
 
 /* ------------------------------------------------------------------------- */
