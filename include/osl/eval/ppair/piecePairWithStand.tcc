@@ -15,13 +15,13 @@ setValues(const SimpleState& state, container::PieceValues& values)
   for (int i=0; i<Piece::SIZE; i++) 
   {
     const Piece piece = state.pieceOf(i);
+    values[i] += Table::Piece_Value.value(piece.ptypeO());
     if (piece.isOnBoard())
       continue;
-    values[i] += Ptype_Eval_Table.value(piece.ptypeO());
     assert(isBasic(piece.ptype()));
     if (isMajorBasic(piece.ptype()))
     {
-      values[i] += Ptype_Eval_Table.value(newPtypeO(piece.owner(), PAWN));
+      values[i] += Table::Piece_Value.value(newPtypeO(piece.owner(), PAWN));
     }
   }
 }
@@ -49,9 +49,7 @@ PiecePairWithStand(const SimpleState& state)
   for (int i=0; i<Piece::SIZE; i++) 
   {
     const Piece piece = state.pieceOf(i);
-    if (piece.isOnBoard())
-      continue;
-    base_t::val += Ptype_Eval_Table.value(piece.ptypeO());
+    base_t::val += Table::Piece_Value.value(piece.ptypeO());
   }
   base_t::val += standBonus(state);
 }

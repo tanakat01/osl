@@ -90,13 +90,17 @@ namespace osl
       } 
       static bool setUp(const char *filename)
       {
+	if (! opening_eval_t::setUp(filename))
+	  return false;
 	setUpInternal();
-	return opening_eval_t::setUp(filename);
+	return true;
       }
       static bool setUp()
       {
+	if (! opening_eval_t::setUp())
+	  return false;
 	setUpInternal();
-	return opening_eval_t::setUp();
+	return true;
       }
 
       /** roundup は 2^n であること */
@@ -126,9 +130,6 @@ namespace osl
 	assert(progress16.isValid());
 	assert(black.isValid());
 	assert(white.isValid());
-	assert(value_opening % 2 == 0);
-	assert(value_endgame % 2 == 0);
-	
 	/*
 	  value_opening * (16 - progress16) + value_endgame * progress16
 	  + bonus * (white_progress - black_progress) * prorgress16 / 16 */
@@ -259,6 +260,9 @@ namespace osl
 	return val * current_progress.progress16(alt(attack)).value() / 16 * 4;
       }
       void debug() const {}
+      enum { AdjustableDimension
+	     = PTYPE_SIZE + endgame::KingPieceTable::EffectiveDimension*2 };
+      static void resetWeights(const int *weight);
     };
 
     typedef PiecePairPieceEval progress_eval_opening_t;

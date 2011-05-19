@@ -22,7 +22,7 @@ namespace osl
 	{
 	  Table();
 	};
-	static const Table table;
+	static Table table;
       public:
 	static int valueOf(const Piece king, const Piece defender)
 	{
@@ -36,6 +36,9 @@ namespace osl
 	  return table.valueOf(king.square(), king.owner(), 
 			       position, getPtype(ptypeo));
 	}
+	static void saveText(const char *filename) { table.saveText(filename); }
+	static void loadText(const char *filename) { table.loadText(filename); }
+	static void resetWeights(const int *w) { table.resetWeights(w); }
       };
     } // namespace endgame
   } // namespace endgame

@@ -3,6 +3,10 @@
 #include "osl/eval/progressEval.h"
 #include "osl/container/pieceValues.h"
 #include "osl/state/numEffectState.h"
+#include "osl/oslConfig.h"
+#include <boost/filesystem.hpp>
+#include <iostream>
+#include <cstdio>
 
 BOOST_STATIC_ASSERT((osl::eval::ProgressEval::ROUND_UP 
 		     & (osl::eval::ProgressEval::ROUND_UP-1))
@@ -35,6 +39,25 @@ template <class Opening>
 void osl::eval::
 ProgressEvalGeneral<Opening>::setUpInternal()
 {
+  // read weights if exists
+  std::string filename = OslConfig::home();
+  filename += "/data/progresseval.txt";
+  if (boost::filesystem::exists(filename.c_str())) {
+    if (OslConfig::verbose())
+      std::cerr << "loading " << filename << "\n";
+    CArray<int, AdjustableDimension> w;
+    FILE *fp = fopen(filename.c_str(), "r");
+    for (size_t i=0; i<w.size(); ++i) {
+      if (fscanf(fp, "%d", &w[i]) != 1) {
+	std::cerr << filename << " read failed " << i << "\n";
+	break;
+      }
+    }
+    fclose(fp);
+    resetWeights(&w[0]);
+  }
+
+  // others
   for (int i=0; i<PTYPEO_SIZE; ++i) {
     // 序盤を使用
     const PtypeO ptypeo = static_cast<PtypeO>(i+PTYPEO_MIN);
@@ -42,6 +65,14 @@ ProgressEvalGeneral<Opening>::setUpInternal()
 				     Progress16(0), Progress16(0), Progress16(0),
 				     Progress16(0), Progress16(0), 0, 0, 0);
   }
+}
+
+template <class Opening>
+void osl::eval::
+ProgressEvalGeneral<Opening>::resetWeights(const int *w)
+{
+  opening_eval_t::resetWeights(w);
+  endgame_eval_t::resetWeights(w+PTYPE_SIZE);
 }
 
 template <class Opening>

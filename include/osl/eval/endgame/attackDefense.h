@@ -85,6 +85,7 @@ namespace osl
 	  return max(player, attack, defense);
 	}
 	static void setValues(const SimpleState&, container::PieceValues&);
+	static void resetWeights(const int *w);
       };
     } // namespace endgame
   } // namespace endgame

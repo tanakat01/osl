@@ -19,6 +19,7 @@ class EndgameAttackKingTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testGold);
   CPPUNIT_TEST(testDirection);
   CPPUNIT_TEST(testSymmetry);
+  CPPUNIT_TEST(testSave);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testShow();
@@ -31,6 +32,7 @@ public:
     testDirection(LANCE);
   }
   void testSymmetry();
+  void testSave();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EndgameAttackKingTest);
@@ -199,6 +201,11 @@ void EndgameAttackKingTest::testShow()
     }
     std::cerr << "\n";
   }    
+}
+
+void EndgameAttackKingTest::testSave()
+{
+  AttackKing::saveText("EndgameAttackKingTest.txt");
 }
 
 // ;;; Local Variables:

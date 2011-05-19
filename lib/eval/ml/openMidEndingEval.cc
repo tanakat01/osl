@@ -22,23 +22,13 @@
 osl::eval::ml::OpenMidEndingPtypeTable::
 OpenMidEndingPtypeTable()
 {
-  ptypeO2Val[PTYPEO_EMPTY]=0;
-  ptypeO2Val[PTYPEO_EDGE]=0;
-  ptypeO2Val[newPtypeO(BLACK,PAWN)]   =128;
-  ptypeO2Val[newPtypeO(BLACK,PPAWN)]  =583;
-  ptypeO2Val[newPtypeO(BLACK,LANCE)]  =318;
-  ptypeO2Val[newPtypeO(BLACK,PLANCE)] =493;
-  ptypeO2Val[newPtypeO(BLACK,KNIGHT)] =361;
-  ptypeO2Val[newPtypeO(BLACK,PKNIGHT)]=491;
-  ptypeO2Val[newPtypeO(BLACK,SILVER)] =540;
-  ptypeO2Val[newPtypeO(BLACK,PSILVER)]=467;
-  ptypeO2Val[newPtypeO(BLACK,GOLD)]   =585;
-  ptypeO2Val[newPtypeO(BLACK,KING)]   =PtypeEvalTraits<KING>::val;
-  ptypeO2Val[newPtypeO(BLACK,BISHOP)] =959;
-  ptypeO2Val[newPtypeO(BLACK,PBISHOP)]=1279;
-  ptypeO2Val[newPtypeO(BLACK,ROOK)]   =1059;
-  ptypeO2Val[newPtypeO(BLACK,PROOK)]  =1351;
-  init();
+  const CArray<int, PTYPE_SIZE> values = {{
+      0, 0,
+      583, 493, 491, 467, 1279, 1351,
+      PtypeEvalTraits<KING>::val, 585,
+      128, 318, 361, 540, 959, 1059
+    }};
+  reset(values);
 }
 
 volatile osl::eval::ml::OpenMidEndingEval::LoadStatus

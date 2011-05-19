@@ -42,7 +42,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	eval/ppair/piecePairIndex.t.o eval/ppair/piecePairRawEval.t.o \
 	eval/ppair/piecePairPieceEval.t.o \
 	eval/endgame/attackKing.t.o eval/endgame/defenseKing.t.o \
-	eval/endgame/attackDefense.t.o \
+	eval/endgame/attackDefense.t.o eval/endgame/kingPieceTable.t.o \
 	eval/ml/piecePair.t.o \
 	eval/ml/openMidEndingEval.t.o \
 	state/simpleState.t.o \

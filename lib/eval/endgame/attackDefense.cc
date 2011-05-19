@@ -166,6 +166,13 @@ AttackDefense::expect(const SimpleState& state, Move move) const
   return value() + inc - dec + inc_capture - dec_capture;
 }
 
+void osl::eval::endgame::
+AttackDefense::resetWeights(const int *w)
+{
+  AttackKing::resetWeights(w);
+  DefenseKing::resetWeights(w+KingPieceTable::dimension());
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

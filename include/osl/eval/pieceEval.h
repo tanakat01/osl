@@ -1,7 +1,7 @@
 /* pieceEval.h
  */
-#ifndef _PIECEEVAL_H
-#define _PIECEEVAL_H
+#ifndef OSL_PIECEEVAL_H
+#define OSL_PIECEEVAL_H
 
 #include "osl/eval/ptypeEvalTraits.h"
 #include "osl/eval/evalTraits.h"
@@ -24,8 +24,7 @@ namespace osl
     public:
       PtypeEvalTable();
       ~PtypeEvalTable();
-    protected:
-      void init();
+
     public:
       /**
        * 先手から見たptypeOの駒の価値
@@ -55,6 +54,7 @@ namespace osl
 	assert(isValidPtypeO(ptypeO));
 	return captureVal[ptypeO-PTYPEO_MIN];
       }
+      void reset(const CArray<int, PTYPE_SIZE>& values);
     };
     extern const PtypeEvalTable Ptype_Eval_Table;
 
@@ -188,7 +188,7 @@ namespace osl
   using eval::PieceEval;
 } // namespace osl
 
-#endif /* _PIECEEVAL_H */
+#endif /* OSL_PIECEEVAL_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
