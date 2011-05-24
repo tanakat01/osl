@@ -55,6 +55,7 @@ volatile int osl::OslConfig::root_window_alpha = 0;
 volatile int osl::OslConfig::root_window_beta = 0; 
 volatile int osl::OslConfig::in_unit_test = 0;
 bool osl::OslConfig::search_exact_value_in_one_reply = false;
+bool osl::OslConfig::has_byoyomi = false;
 boost::mutex osl::OslConfig::lock_io;
 
 namespace
@@ -167,6 +168,16 @@ bool osl::OslConfig::searchExactValueInOneReply()
 void osl::OslConfig::setSearchExactValueInOneReply(bool enable)
 {
   search_exact_value_in_one_reply = enable;
+}
+
+bool osl::OslConfig::hasByoyomi()
+{
+  return has_byoyomi;
+}
+
+void osl::OslConfig::setHasByoyomi(bool value)
+{
+  has_byoyomi = value;
 }
 
 void osl::OslConfig::showOslHome(const std::string& home)
