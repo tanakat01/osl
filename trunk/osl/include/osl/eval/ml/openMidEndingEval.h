@@ -121,6 +121,7 @@ namespace osl
 	Player turn;
 	unsigned int ptypeo_mask;
 	CArray<bool, 2> can_check; // king is defense
+	bool use_progress_independent_value_limit;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
@@ -359,8 +360,10 @@ namespace osl
 	{
 	  const int progress_max = NewProgress::maxProgress(), c = progress_max/2;
 	  const int progress = this->progress.progress();
-	  int progress_independent = progressIndependentValueAdjusted
-	    (progressIndependentValue(), progress, progress_max);
+	  int progress_independent = use_progress_independent_value_limit
+	    ? progressIndependentValueAdjusted
+	    (progressIndependentValue(), progress, progress_max)
+	    : progressIndependentValue();
 	  int sum = progress_independent * progress_max;
 	  if (progress < c) 
 	  {
@@ -421,8 +424,8 @@ namespace osl
 #    error "not supported"
 #  else
 	    cache = roundUp(progressIndependentValue() * 16 +
-			 openingValue() * (16 - progress.progress16().value()) + 
-			 endgameValue() * progress.progress16().value());
+			    openingValue() * (16 - progress.progress16().value()) + 
+			    endgameValue() * progress.progress16().value());
 #  endif
 #endif
 	  }

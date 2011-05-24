@@ -96,6 +96,8 @@ namespace osl
 
     /** 標準の設定で評価関数等を初期化 */
     static void setUp();
+    static bool hasByoyomi();
+    static void setHasByoyomi(bool);
   private:
     static const std::string makeHome();
     static const std::string makeTest();
@@ -112,7 +114,7 @@ namespace osl
     static int num_cpu;
     static volatile bool usi_mode, usi_mode_silent;
     static int usi_output_pawn_value;
-    static bool search_exact_value_in_one_reply;
+    static bool search_exact_value_in_one_reply, has_byoyomi;
     static volatile bool force_root_window;
     static volatile int root_window_alpha, root_window_beta;
     static volatile int in_unit_test;
