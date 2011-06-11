@@ -31,7 +31,7 @@ namespace osl
 	enum { EffectiveDimension = 81*2*82*PTYPE_SIZE };
       protected:
 	CArray2d<int,Square::SIZE*2,Square::SIZE*PTYPE_SIZE> data;
-	KingPieceTable() {}
+	KingPieceTable() { data.fill(0); }
       public:
 	static int otherIndex(Square other, Ptype ptype)
 	{
