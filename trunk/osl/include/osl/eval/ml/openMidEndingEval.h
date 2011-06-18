@@ -14,6 +14,7 @@
 #include "osl/progress/effect5x3.h"
 #include "osl/progress/ml/newProgress.h"
 #include "osl/container/tripleInt.h"
+#include "osl/oslConfig.h"
 
 #define USE_TEST_PROGRESS
 // NewProgressが学習可能な場合に定義 (現在はosl側に変更はないので常に定義)
@@ -166,7 +167,7 @@ namespace osl
 	  }
 	}
       public:
-	OpenMidEndingEval(const NumEffectState &state);
+	explicit OpenMidEndingEval(const NumEffectState &state, bool limit_progress_independent_value=! OslConfig::hasByoyomi());
 	void changeTurn() { }
 	static bool initialized()
 	{
@@ -387,8 +388,10 @@ namespace osl
 	  const int w2 = progress_max - c1;
 #endif
 	  assert(c0 == w2);
-	  int progress_independent = progressIndependentValueAdjusted
-	    (progressIndependentValue(), progress, progress_max);
+	  int progress_independent = use_progress_independent_value_limit
+	    ? progressIndependentValueAdjusted
+	    (progressIndependentValue(), progress, progress_max)
+	    : progressIndependentValue();
 	  int sum = progress_independent * c0;
 	  const MultiInt stage_sum = stageValue();
 	  if (progress < c0) 
@@ -507,6 +510,9 @@ namespace osl
 	OpenMidEndingEvalDebugInfo debugInfo(const NumEffectState &state);
 	static void setRandom();
 	static const OpenMidEndingPtypeTable Piece_Value;
+	bool progressIndependentValueLimit() const {
+	  return use_progress_independent_value_limit;
+	}
       };
     }
   }
