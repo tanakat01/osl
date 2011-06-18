@@ -364,8 +364,8 @@ bool osl::eval::ml::OpenMidEndingEval::setUp()
 }
 
 osl::eval::ml::
-OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
-  : progress(state), use_progress_independent_value_limit(! OslConfig::hasByoyomi())
+OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state, bool use_limit)
+  : progress(state), use_progress_independent_value_limit(use_limit)
 {
   assert(initialized_flag != Zero);
   
