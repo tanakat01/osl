@@ -61,11 +61,11 @@ namespace
   }
 #endif
   typedef osl::misc::BinaryElementReader<int> reader_t;
-  template <class Eval>
-  static int setUpOne(reader_t& p)
+  template <class Eval, class Reader>
+  static int setUpOneWithDim(Reader& p, int dim)
   {
-    osl::eval::ml::Weights weights(Eval::DIM);
-    // std::cerr << typeid(Eval).name() << " " << Eval::DIM << "\n";
+    osl::eval::ml::Weights weights(dim);
+    // std::cerr << typeid(Eval).name() << " " << dim << "\n";
     for (size_t i = 0; i < weights.dimension(); ++i)
     {
       if (! p.hasNext())
@@ -76,8 +76,13 @@ namespace
     Eval::setUp(weights);
     return weights.dimension();
   }
-  template <class Eval>
-  static int setUpOne(reader_t& p, int stage)
+  template <class Eval, class Reader>
+  static int setUpOne(Reader& p)
+  {
+    return setUpOneWithDim<Eval>(p, Eval::DIM);
+  }
+  template <class Eval, class Reader>
+  static int setUpOne(Reader& p, int stage)
   {
     osl::eval::ml::Weights weights(Eval::DIM);
     // std::cerr << typeid(Eval).name() << " " << Eval::DIM << "\n";
@@ -93,21 +98,51 @@ namespace
   }
 }
 
+namespace osl
+{
+  struct IntArrayReader
+  {
+    size_t cur, length;
+    const int *array;
+    IntArrayReader(const int *a, size_t l) : cur(0), length(l), array(a)
+    {
+    }
+    bool hasNext() const { return cur < length; }
+    bool failed() const { return false; }
+    int read() { return array[cur++]; }
+  };
+}
+
+void osl::eval::ml::
+OpenMidEndingEval::resetWeights(const int *w, size_t length)
+{
+  IntArrayReader reader(w, length);
+  doResetWeights(reader);
+}
+
 bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
 {
+  boost::mutex::scoped_lock lk(initialize_mutex);
   if (initialized_flag == Loaded)
     return true;
-  boost::mutex::scoped_lock lk(initialize_mutex);
   std::ifstream is(filename);
   reader_t reader(is);
   if (! reader.hasNext()) {
     initialized_flag = Zero;
     return false;
   }
-  Weights weights(PTYPE_SIZE);
+  doResetWeights(reader);
+  return initialized_flag == Loaded;
+}
+
+template <class Reader>
+void osl::eval::ml::
+OpenMidEndingEval::doResetWeights(Reader& reader)
+{
   size_t read_count = 0;
 
   // flat
+  Weights weights(PTYPE_SIZE);
   for (int i = 0; i < PTYPE_SIZE; ++i)
   {
     if (! reader.hasNext())
@@ -353,7 +388,6 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
     std::cerr << "Failed to load OpenMidEndingEval data "
 	      << ' ' << read_count << std::endl;
   }
-  return initialized_flag == Loaded;
 }
 
 bool osl::eval::ml::OpenMidEndingEval::setUp()
