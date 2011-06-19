@@ -509,10 +509,14 @@ namespace osl
 
 	OpenMidEndingEvalDebugInfo debugInfo(const NumEffectState &state);
 	static void setRandom();
+	static void resetWeights(const int *w, size_t length);
 	static const OpenMidEndingPtypeTable Piece_Value;
 	bool progressIndependentValueLimit() const {
 	  return use_progress_independent_value_limit;
 	}
+      private:
+	template <class Reader>
+	static void doResetWeights(Reader& reader);
       };
     }
   }
