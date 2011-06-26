@@ -142,16 +142,23 @@ OpenMidEndingEval::doResetWeights(Reader& reader)
   size_t read_count = 0;
 
   // flat
+  CArray<int, PTYPE_SIZE> piece_values = {{0}};
   Weights weights(PTYPE_SIZE);
   for (int i = 0; i < PTYPE_SIZE; ++i)
   {
     if (! reader.hasNext())
       break;
     int val = reader.read();
+    if (i == KING) {
+      assert(val == 0);
+      val = PtypeEvalTraits<KING>::val;
+    }
     weights.setValue(i, val);
+    piece_values[i] = val;
     ++read_count;
   }
   PieceEval::setUp(weights);
+  Piece_Value.reset(piece_values);
 
   PiecePair::init();
   piece_pair_weights.resetDimension(PiecePair::DIM);
