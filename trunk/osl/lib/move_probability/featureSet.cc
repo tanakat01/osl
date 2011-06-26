@@ -14,6 +14,7 @@
 #include <boost/accumulators/statistics/max.hpp>
 #include <boost/foreach.hpp>
 #include <boost/format.hpp>
+#include <boost/thread/mutex.hpp>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -143,7 +144,8 @@ load(const char *base_filename, double * weights) const
   for (int i=0; i<dimension(); ++i) {
     is >> weights[i];
     if (! is) {
-      std::cerr << "load failed at " << i << " in " << dimension() << "\n";
+      std::cerr << "load failed at " << i << " in " << dimension()
+		<< " file " << filename << "\n";
       break;
     }
   }
@@ -159,7 +161,8 @@ load_binary(const char *base_filename, double * weights) const
   misc::BinaryElementReader<double> reader(is);
   for (int i=0; i<dimension(); ++i) {
     if (! reader.hasNext()) {
-      std::cerr << "load failed at " << i << " in " << dimension() << "\n";
+      std::cerr << "load failed at " << i << " in " << dimension()
+		<< " file " << filename << "\n";
       return false;
     }
     double value = reader.read();
@@ -274,9 +277,17 @@ instance()
   return the_instance;
 }
 
+namespace osl
+{
+  namespace move_probability 
+  {
+    boost::mutex standardfeatureset_lock;
+  }
+}
 bool osl::move_probability::StandardFeatureSet::
 setUp()
 {
+  boost::mutex::scoped_lock lk(standardfeatureset_lock);
   static bool initialized = false;
   if (initialized)
     return true;
