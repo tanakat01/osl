@@ -93,7 +93,7 @@ namespace osl
 	MultiInt rook_promote_defense;
 	MultiInt piece_stand_combination, piece_stand_y, knight_check,
 	  knight_head, pawn_ptypeo, ptype_count_value, lance_effect_piece,
-	  ptype_y_pawn_y, bishop_and_king, rook_silver_knight;
+	  ptype_y_pawn_y, bishop_and_king, rook_silver_knight, bishop_silver_knight;
 	CArray<BoardMask, 2> knight_fork_squares;
 	CArray<PieceMask, 2> effect25; // index: owner of king
 	CArray<PieceMask, 2> effect25_supported; // index: owner of king
@@ -195,7 +195,8 @@ namespace osl
 	    ptype_yy + king3pieces + bishop_head + knight_head
 	    + rook_promote_defense +
 	    ptype_count_value + lance_effect_piece + ptype_y_pawn_y +
-	    bishop_and_king + piece_fork_turn[turn] + rook_silver_knight + recalculated_stage_value;
+	    bishop_and_king + piece_fork_turn[turn] + rook_silver_knight + bishop_silver_knight +
+	    recalculated_stage_value;
 	}
 	int openingValue() const 
 	{
@@ -232,6 +233,7 @@ namespace osl
 		  bishop_and_king[0] +
 		  piece_fork_turn[turn][0] +
 		  rook_silver_knight[0] +
+		  bishop_silver_knight[0] +
 		  recalculated_stage_value[0]);
 	}
 	int midgameValue() const 
@@ -269,6 +271,7 @@ namespace osl
 		  bishop_and_king[1] +
 		  piece_fork_turn[turn][1] +
 		  rook_silver_knight[1] +
+		  bishop_silver_knight[1] +
 		  recalculated_stage_value[1]);
 	}
 	int midgame2Value() const 
@@ -306,6 +309,7 @@ namespace osl
 		  bishop_and_king[2] +
 		  piece_fork_turn[turn][2] +
 		  rook_silver_knight[2] +
+		  bishop_silver_knight[2] +
 		  recalculated_stage_value[2]);
 	}
 	int endgameValue() const 
@@ -343,6 +347,7 @@ namespace osl
 		  bishop_and_king[EndgameIndex] +
 		  piece_fork_turn[turn][EndgameIndex] +
 		  rook_silver_knight[EndgameIndex] +
+		  bishop_silver_knight[EndgameIndex] +
 		  recalculated_stage_value[EndgameIndex]);
 	}
 	void invalidateCache() { cache=INVALID; }
