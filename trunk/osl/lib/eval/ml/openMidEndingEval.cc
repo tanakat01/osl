@@ -389,6 +389,7 @@ OpenMidEndingEval::doResetWeights(Reader& reader)
   read_count += setUpOne<MajorCheckWithCapture>(reader);
   read_count += setUpOne<SilverAdvance26>(reader);
   read_count += setUpOne<RookSilverKnight>(reader);
+  read_count += setUpOne<BishopSilverKnight>(reader);
 
   initialized_flag = reader.failed() ? Zero : Loaded;
   if (initialized_flag != Loaded)
@@ -627,6 +628,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state, bool use_limit
   recalculated_stage_value += King25EffectCountCombination::eval(state, effect25);
   recalculated_stage_value += NonPawnAttackedPtypePair::eval(state);
   rook_silver_knight = RookSilverKnight::eval(state);
+  bishop_silver_knight = BishopSilverKnight::eval(state);
   piece_fork_turn = SilverFork::eval(state, silver_drop);
   piece_fork_turn += BishopRookFork::eval(state, bishop_drop, rook_drop);
   piece_fork_turn += KnightFork::eval(state, knight_fork_squares, knight_drop);
@@ -997,6 +999,15 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   {
     rook_silver_knight = RookSilverKnight::eval(new_state);
   }
+  if (base_ptype == BISHOP || last_move.ptype() == SILVER ||
+      last_move.ptype() == KNIGHT ||
+      captured == BISHOP || captured == PBISHOP || captured == SILVER ||
+      captured == KNIGHT ||
+      (last_move.isPromotion() &&
+       (base_ptype == SILVER || base_ptype == KNIGHT)))
+  {
+    bishop_silver_knight = BishopSilverKnight::eval(new_state);
+  }
 #ifdef USE_TEST_PROGRESS
   recalculated_stage_value += progress.rawData().non_pawn_ptype_attacked_pair_eval[BLACK]
     + progress.rawData().non_pawn_ptype_attacked_pair_eval[WHITE];
@@ -1323,6 +1334,7 @@ setRandom()
   setRandomOne<KingMobilitySum>();
   setRandomOne<MajorCheckWithCapture>();
   setRandomOne<RookSilverKnight>();
+  setRandomOne<BishopSilverKnight>();
 }
 #endif
 

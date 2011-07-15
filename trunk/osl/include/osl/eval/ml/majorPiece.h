@@ -668,6 +668,24 @@ namespace osl
 	  return knight_y + 9 * (knight_x + 9 * (silver_y + 9 * (silver_x + 9 * (rook_y + 9 * rook_x))));
 	}
       };
+
+      class BishopSilverKnight
+      {
+      public:
+	enum {
+	  ONE_DIM = 5 * 9 * 9 * 9 * 9 * 9,
+	  DIM = ONE_DIM * EvalStages
+	};
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static CArray<MultiInt, ONE_DIM> table;	
+	static size_t index(int bishop_x, int bishop_y, int silver_x, int silver_y,
+			    int knight_x, int knight_y)
+	{
+	  return knight_y + 9 * (knight_x + 9 * (silver_y + 9 * (silver_x + 9 * (bishop_y + 9 * bishop_x))));
+	}
+      };
     }
   }
 }
