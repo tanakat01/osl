@@ -209,7 +209,7 @@ boost::scoped_array<double> osl::move_probability::
 StandardFeatureSet::tactical_weights;
 
 osl::move_probability::StandardFeatureSet::
-StandardFeatureSet()
+StandardFeatureSet() : initialized(false)
 {
   pushBack(new TakeBackFeature, 1);
   pushBack(new CheckFeature, 1);
@@ -270,11 +270,17 @@ osl::move_probability::StandardFeatureSet::
 
 const osl::move_probability::StandardFeatureSet& 
 osl::move_probability::StandardFeatureSet::
-instance()
+instance(bool verbose)
 {
   static StandardFeatureSet the_instance;
-  the_instance.setUp();
+  the_instance.setUp(verbose);
   return the_instance;
+}
+
+bool osl::move_probability::StandardFeatureSet::
+healthCheck()
+{
+  return instance(true).ok();
 }
 
 namespace osl
@@ -285,7 +291,7 @@ namespace osl
   }
 }
 bool osl::move_probability::StandardFeatureSet::
-setUp()
+setUp(bool verbose)
 {
   boost::mutex::scoped_lock lk(standardfeatureset_lock);
   static bool initialized = false;
@@ -295,16 +301,25 @@ setUp()
   weights.reset(new double[dimension()]);
   std::string filename = OslConfig::home();
   filename += "/data/move-order";
+  if (verbose)
+    std::cerr << "loading " << filename << ".bin ";
   const bool success = load_binary(filename.c_str(), &weights[0]);
+  if (verbose)
+    std::cerr << (success ? "success" : "failed\a") << "\n";
 
   filename = OslConfig::home();
   filename += "/data/move-tactical.txt";
   const int tactical_dimension = 8*4;
   tactical_weights.reset(new double[tactical_dimension]);
+  if (verbose)
+    std::cerr << "loading " << filename << " ";
   std::ifstream is(filename.c_str());
   for (int i=0; i<tactical_dimension; ++i)
     is >> tactical_weights[i];
-  return success && is;
+  if (verbose)
+    std::cerr << (is ? "success" : "failed\a") << "\n";
+  this->initialized = success && is;
+  return this->initialized;
 }
 
 void osl::move_probability::StandardFeatureSet::

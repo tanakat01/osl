@@ -98,6 +98,8 @@ namespace osl
     static void setUp();
     static bool hasByoyomi();
     static void setHasByoyomi(bool);
+
+    static bool healthCheck();
   private:
     static const std::string makeHome();
     static const std::string makeTest();

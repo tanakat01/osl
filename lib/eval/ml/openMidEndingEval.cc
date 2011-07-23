@@ -399,11 +399,16 @@ OpenMidEndingEval::doResetWeights(Reader& reader)
   }
 }
 
-bool osl::eval::ml::OpenMidEndingEval::setUp()
+std::string osl::eval::ml::OpenMidEndingEval::defaultFilename()
 {
   std::string filename = OslConfig::home();
   filename += "/data/eval.bin";
-  return setUp(filename.c_str());  
+  return filename;
+}
+
+bool osl::eval::ml::OpenMidEndingEval::setUp()
+{
+  return setUp(defaultFilename().c_str());  
 }
 
 osl::eval::ml::

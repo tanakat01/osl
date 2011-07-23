@@ -175,6 +175,7 @@ namespace osl
 	}
 	static bool setUp(const char *filename);
 	static bool setUp();
+	static std::string defaultFilename();
 	int progressIndependentValue() const 
 	{
 	  return progress_independent_value + recalculated_value + piece_pair_value
