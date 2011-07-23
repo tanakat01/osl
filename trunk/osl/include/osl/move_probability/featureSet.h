@@ -49,18 +49,21 @@ namespace osl
     class StandardFeatureSet : public FeatureSet
     {
       static boost::scoped_array<double> weights, tactical_weights;
+      bool initialized;
     public:
       StandardFeatureSet();
       ~StandardFeatureSet();
       
-      static const StandardFeatureSet& instance();
+      static const StandardFeatureSet& instance(bool verbose=false);
+      static bool healthCheck();
       void generateLogProb(const StateInfo& state, MoveLogProbVector& out) const;
       void generateLogProb2(const StateInfo& state, MoveLogProbVector& out) const;
       void generateLogProb(const StateInfo& state, int limit, MoveLogProbVector& out, bool in_pv) const;
       int logProbTakeBack(const StateInfo& state, Move target) const;
       int logProbSeePlus(const StateInfo& state, Move target) const;      
       double matchLight(const StateInfo&, Move) const;    
-      bool setUp();
+      bool setUp(bool verbose=false);
+      bool ok() const { return initialized; }
     private:
       int tacticalLogProb(int offset, double sum) const;
     };

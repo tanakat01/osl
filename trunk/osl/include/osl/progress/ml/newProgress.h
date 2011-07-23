@@ -246,6 +246,7 @@ namespace osl
 	}
 	static bool setUp(const char *filename);
 	static bool setUp();
+	static std::string defaultFilename();
 	const NewProgressData rawData() const { return *this; }
       };
       bool operator==(const NewProgressData& l, const NewProgressData& r);

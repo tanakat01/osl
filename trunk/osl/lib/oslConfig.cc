@@ -5,9 +5,9 @@
 #include "osl/misc/ncores.h"
 #include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/progress/ml/newProgress.h"
-#include <map>
 #include <boost/filesystem/operations.hpp>
 #include <boost/static_assert.hpp>
+#include <map>
 #include <limits>
 #include <iostream>
 #include <fstream>
@@ -424,6 +424,40 @@ void osl::OslConfig::setUp()
   progress::ml::NewProgress::setUp();
 }
 #endif
+
+bool osl::OslConfig::healthCheck()
+{
+  bool old_verbose = verbose();
+  setVerbose(true);
+  std::cerr << "health check\n";
+  showOslHome(home());
+#ifndef DFPNSTATONE
+  {
+    std::string filename = eval::ml::OpenMidEndingEval::defaultFilename();
+    std::cerr << "loading " << filename << ' ';
+    bool success = eval::ml::OpenMidEndingEval::setUp(filename.c_str());
+    std::cerr << (success ? "success" : "failed\a") << "\n";
+    if (! success) {
+      std::cerr << "exists?  " << boost::filesystem::exists(filename.c_str()) << "\n";
+      std::cerr << "regular? " << boost::filesystem::is_regular_file(filename.c_str()) << "\n";
+      return false;
+    }
+  }
+  {
+    std::string filename = progress::ml::NewProgress::defaultFilename();
+    std::cerr << "loading " << filename << ' ';
+    bool success = progress::ml::NewProgress::setUp(filename.c_str());
+    std::cerr << (success ? "success" : "failed\a") << "\n";
+    if (! success) {
+      std::cerr << "exists?  " << boost::filesystem::exists(filename.c_str()) << "\n";
+      std::cerr << "regular? " << boost::filesystem::is_regular_file(filename.c_str()) << "\n";
+      return false;
+    }
+  }
+#endif
+  setVerbose(old_verbose);
+  return true;
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
