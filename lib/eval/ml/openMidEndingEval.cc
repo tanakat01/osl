@@ -60,7 +60,6 @@ namespace
     Eval::setUp(weights, stage);
   }
 #endif
-  typedef osl::misc::BinaryElementReader<int> reader_t;
   template <class Eval, class Reader>
   static int setUpOneWithDim(Reader& p, int dim)
   {
@@ -125,7 +124,8 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   boost::mutex::scoped_lock lk(initialize_mutex);
   if (initialized_flag == Loaded)
     return true;
-  std::ifstream is(filename);
+  typedef osl::misc::BinaryElementReader<int> reader_t;
+  std::ifstream is(filename, std::ios_base::binary);
   reader_t reader(is);
   if (! reader.hasNext()) {
     initialized_flag = Zero;
