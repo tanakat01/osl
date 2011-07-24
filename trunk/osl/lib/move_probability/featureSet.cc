@@ -157,7 +157,7 @@ load_binary(const char *base_filename, double * weights) const
 {
   std::string filename = std::string(base_filename) + ".bin";
   std::fill(weights, weights+dimension(), 0.0);
-  std::ifstream is(filename.c_str());
+  std::ifstream is(filename.c_str(), std::ios_base::binary);
   misc::BinaryElementReader<double> reader(is);
   for (int i=0; i<dimension(); ++i) {
     if (! reader.hasNext()) {
