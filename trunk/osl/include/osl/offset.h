@@ -4,6 +4,7 @@
 #define OSL_OFFSET_H
 
 #include "osl/player.h"
+#include "osl/direction.h"
 #include "osl/misc/loki.h"
 #include <iosfwd>
 
@@ -37,6 +38,7 @@ namespace osl
     Offset(int dx,int dy) : offset(makeOffset(dx,dy))
     {
     }
+    Offset(Player, Direction);
     Offset() : offset(OFFSET_ZERO)
     {
     }

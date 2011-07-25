@@ -1,9 +1,15 @@
 /* offset.cc
  */
 #include "osl/offset.h"
+#include "osl/boardTable.h"
 #include <iostream>
 
 #define OFFSET_INDEX(dx,dy) ((dx*BOARD_HEIGHT + dy) - OFFSET_MIN)
+
+osl::Offset::Offset(Player player, Direction direction)
+{
+  *this = Board_Table.getOffset(player, direction);
+}
 
 /** 
  * Offsetから一般に dxは求まらないので,
