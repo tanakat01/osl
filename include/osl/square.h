@@ -288,6 +288,8 @@ namespace osl
     const Square back() const {
       return neighbor<PlayerTraits<P>::opponent,D>();
     }
+    const Square neighbor(Player P, Direction D) const;
+    const Square back(Player P, Direction D) const;
   };
 
   inline bool operator==(Square l, Square r)

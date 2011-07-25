@@ -1,5 +1,6 @@
 #include "osl/eval/ml/majorPiece.h"
 #include "osl/mobility/rookMobility.h"
+#include <boost/foreach.hpp>
 #include <algorithm>
 using osl::MultiInt;
 
@@ -1414,6 +1415,73 @@ BishopSilverKnight::eval(const NumEffectState &state)
           }
         }
       }
+    }
+  }
+  return result;
+}
+
+
+osl::misc::CArray<MultiInt, osl::eval::ml::AttackMajorsInBase::ONE_DIM>
+osl::eval::ml::AttackMajorsInBase::table;
+
+void osl::eval::ml::
+AttackMajorsInBase::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i) {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+    if (i > 0)
+      table[i] += table[0];
+  }
+}
+
+osl::MultiInt osl::eval::ml::
+AttackMajorsInBase::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  for (int i=0; i<state.nthLimit<ROOK>(); ++i) {
+    const Piece rook = state.nth<ROOK>(i);
+    if (! rook.isOnBoard() || rook.isPromoted())
+      continue;
+    Player P = rook.owner();
+    Square sq = rook.square();
+    if (state.hasEffectAt(alt(P), sq)
+	|| sq.squareForBlack(P).y() < 8)
+      continue;
+    typedef std::pair<Offset,Square> pair_t;
+    const CArray<pair_t, 7> bishop_attack =
+      {{
+	  pair_t(Offset(P, U), sq.neighbor(P, UL)),
+	  pair_t(Offset(P, U), sq.neighbor(P, UR)),
+	  pair_t(Offset(P, L), sq.neighbor(P, UL)),
+	  pair_t(Offset(P, R), sq.neighbor(P, UR)),
+	  pair_t(Offset(P, D), sq.neighbor(P, UL)),
+	  pair_t(Offset(P, D), sq.neighbor(P, UR)),
+	  pair_t(Offset(P, U), sq.neighbor(P,U)),
+	}};
+    const bool has_gold = state.hasPieceOnStand(alt(P), GOLD);
+    const bool rook_support = state.hasEffectAt(P, sq);
+    BOOST_FOREACH(pair_t pair, bishop_attack) {
+      const Square attack_square = pair.second;
+      if (! state[attack_square].isEmpty()
+	  || state.countEffect(P, attack_square) > 1)
+	continue;
+      const Square bishop_square = attack_square + pair.first;
+      Piece p = state[bishop_square];
+      if (! p.isOnBoardByOwner(P) || p.ptype() != BISHOP
+	  || state.hasEffectAt(alt(P), bishop_square))
+	continue;
+      int a = state.countEffect(alt(P), attack_square) + has_gold;
+      if (a <= state.countEffect(P, attack_square))
+	continue;
+      const int i = index(state.findCheapAttack(P, attack_square).ptype(),
+			  state.findCheapAttack(alt(P), attack_square).ptype(),
+			  has_gold, rook_support,
+			  state.hasEffectNotBy(P, rook, bishop_square));
+      if (P == BLACK)
+	result += table[i];
+      else
+	result -= table[i];
     }
   }
   return result;
