@@ -262,7 +262,11 @@ namespace osl
     };
   template<Direction Dir> 
   const Direction DirectionPlayerTraits<Dir,WHITE>::directionByBlack;
-  
+
+  template <Player P, Direction D>
+  Offset Offset::make() {
+    return DirectionPlayerTraits<D,P>::offset();
+  }
 } // namespace osl
 
 #endif /* OSL_DIRECTIONTRAITS_H */

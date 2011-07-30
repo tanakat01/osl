@@ -705,6 +705,8 @@ namespace osl
 	  return (unpromoteSafe(support)*16 + unpromoteSafe(attack))*8+has_gold*4
 	    +rook_support*2+bishop_support;
 	}
+	template <Player Owner>
+	static void addOne(const NumEffectState &state, Piece rook, MultiInt&);
       };
     }
   }
