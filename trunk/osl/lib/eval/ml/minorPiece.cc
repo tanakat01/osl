@@ -272,23 +272,20 @@ PawnAdvanceAll::evalWithUpdateBang(const osl::state::NumEffectState &state,
   {
     const Piece piece = state.pieceAt(
       moved.to() + DirectionPlayerTraits<D, Opponent>::offset());
-    if (piece.isOnBoardByOwner<Opponent>() &&
-	piece.ptype() == PAWN)
+    if (piece.isPlayerPtype(Opponent,PAWN))
       adjust<P>(index(Opponent, piece.square()), values);
   }
   if (!moved.isDrop())
   {
     const Piece piece = state.pieceAt(
       moved.from() + DirectionPlayerTraits<D, P>::offset());
-    if (piece.isOnBoardByOwner<P>() &&
-	piece.ptype() == PAWN)
+    if (piece.isPlayerPtype(P,PAWN))
       adjust<Opponent>(index(P, piece.square()), values);
   }
   {
     const Piece piece = state.pieceAt(
       moved.to()+DirectionPlayerTraits<D,P>::offset());
-    if (piece.isOnBoardByOwner<P>() &&
-	piece.ptype() == PAWN)
+    if (piece.isPlayerPtype(P,PAWN))
       adjust<P>(index(P, piece.square()), values);
   }
 }

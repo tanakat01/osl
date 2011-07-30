@@ -1468,7 +1468,7 @@ AttackMajorsInBase::eval(const NumEffectState &state)
 	continue;
       const Square bishop_square = attack_square + pair.first;
       Piece p = state[bishop_square];
-      if (! p.isOnBoardByOwner(P) || p.ptype() != BISHOP
+      if (!p.isPlayerPtype(P,BISHOP) 
 	  || state.hasEffectAt(alt(P), bishop_square))
 	continue;
       int a = state.countEffect(alt(P), attack_square) + has_gold;
