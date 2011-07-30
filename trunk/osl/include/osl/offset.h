@@ -42,6 +42,8 @@ namespace osl
     Offset() : offset(OFFSET_ZERO)
     {
     }
+    template <Player, Direction>
+    static Offset make();	// defined in directionTraits.h
     static const Offset ZERO() { return Offset(OFFSET_ZERO); }
     int
 #ifdef __GNUC__
