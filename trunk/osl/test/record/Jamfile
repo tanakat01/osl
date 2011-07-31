@@ -1,6 +1,0 @@
-build-project opening ;
-
-run-tests [ glob *.t.cc ]
-         : $(TOP)/test/testOne.cc
-         ; 
-
