@@ -1,3 +1,0 @@
-osl-sources osl-eval-ml
-        : [ glob *.cc ]
-        ;
