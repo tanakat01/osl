@@ -6,6 +6,9 @@
 #include "osl/container/pieceValues.h"
 #include <cstdio>
 #include <iostream>
+#if defined(_WIN32)
+#   include <stdlib.h>
+#endif
 
 void osl::eval::endgame::
 KingPieceTable::saveText(const char *filename) const
@@ -96,7 +99,13 @@ KingPieceTable::randomize()
 	      sq2 = Square::STAND();
 	    for (int j=0; j<PTYPE_SIZE; ++j) {
 	      data[sq.index()*2+i][sq2.index()*PTYPE_SIZE+j]
-		= (random()%1024)-512;
+		= (
+#ifndef _WIN32
+                   random()
+#else
+                   rand()
+#endif
+                   %1024)-512;
 	    }
 	    if (sq2.isPieceStand())
 	      break;
