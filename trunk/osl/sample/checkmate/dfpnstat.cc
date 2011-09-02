@@ -11,6 +11,7 @@
 #include "osl/checkmate/dfpnRecord.h"
 
 #include <boost/scoped_ptr.hpp>
+#include <boost/foreach.hpp>
 #include <string>
 #include <iostream>
 #include <iomanip>
@@ -33,6 +34,7 @@ double total_nodes=0, total_tables=0;
 int limit = 100000;
 bool blocking_verify = true;
 bool debug = false;
+bool goto_final_state = false;
 
 template<class DfpnSearch>
 void search(DfpnSearch&, const char *filename);
@@ -49,13 +51,15 @@ int main(int argc, char **argv)
   extern int optind;
 
   char c;
-  while ((c = getopt(argc, argv, "dfl:N:vh")) != EOF)
+  while ((c = getopt(argc, argv, "dfl:N:Fvh")) != EOF)
   {
     switch(c)
     {
     case 'd':	debug = true;
       break;
     case 'f':	force_attack = true;
+      break;
+    case 'F':	goto_final_state = true;
       break;
     case 'l':	limit = atoi(optarg);
       break;
@@ -236,6 +240,11 @@ void search(DfpnSearch& searcher, const char *filename)
     CsaFile file(filename);
     state = file.getInitialState();
     moves = file.getRecord().getMoves();
+    if (goto_final_state) {
+      BOOST_FOREACH(Move move, moves)
+	state.makeMove(move);
+      moves.clear();
+    }
   }
   catch (CsaIOError&) {
     std::cerr << "\nskipping " << filename << "\n";
