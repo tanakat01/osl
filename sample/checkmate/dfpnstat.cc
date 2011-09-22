@@ -9,6 +9,7 @@
 
 #include "osl/move_generator/legalMoves.h"
 #include "osl/checkmate/dfpnRecord.h"
+#include "osl/oslConfig.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <boost/foreach.hpp>
@@ -34,7 +35,7 @@ double total_nodes=0, total_tables=0;
 int limit = 100000;
 bool blocking_verify = true;
 bool debug = false;
-bool goto_final_state = false;
+int forward_moves = 0;
 
 template<class DfpnSearch>
 void search(DfpnSearch&, const char *filename);
@@ -51,7 +52,7 @@ int main(int argc, char **argv)
   extern int optind;
 
   char c;
-  while ((c = getopt(argc, argv, "dfl:N:Fvh")) != EOF)
+  while ((c = getopt(argc, argv, "dfl:N:F:vh")) != EOF)
   {
     switch(c)
     {
@@ -59,7 +60,7 @@ int main(int argc, char **argv)
       break;
     case 'f':	force_attack = true;
       break;
-    case 'F':	goto_final_state = true;
+    case 'F':	forward_moves = atoi(optarg);
       break;
     case 'l':	limit = atoi(optarg);
       break;
@@ -81,7 +82,7 @@ int main(int argc, char **argv)
     usage(program_name);
     return 1;
   }
-
+  OslConfig::setDfpnMaxDepth(1600);	// sufficient for microcosmos
   try
   {
     for (int i=0; i<argc; ++i)
@@ -240,11 +241,10 @@ void search(DfpnSearch& searcher, const char *filename)
     CsaFile file(filename);
     state = file.getInitialState();
     moves = file.getRecord().getMoves();
-    if (goto_final_state) {
-      BOOST_FOREACH(Move move, moves)
-	state.makeMove(move);
-      moves.clear();
-    }
+    int forward_here = std::min(forward_moves, (int)moves.size());
+    for (int i=0; i<forward_here; ++i)
+      state.makeMove(moves[i]);
+    moves.erase(moves.begin(), moves.begin()+forward_here);
   }
   catch (CsaIOError&) {
     std::cerr << "\nskipping " << filename << "\n";
@@ -285,4 +285,5 @@ void search(DfpnSearch& searcher, const char *filename)
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

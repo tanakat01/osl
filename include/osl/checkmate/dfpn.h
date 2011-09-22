@@ -25,16 +25,6 @@
 #  include <boost/thread/mutex.hpp>
 #endif
 
-#ifndef OSL_DFPN_MAX_DEPTH
-#  if (OSL_WORDSIZE == 32)
-#    define OSL_DFPN_MAX_DEPTH 256
-#  elif defined MINIMAL
-#    define OSL_DFPN_MAX_DEPTH 256
-#  else
-#    define OSL_DFPN_MAX_DEPTH 512
-#  endif
-#endif
-
 namespace osl
 {
   namespace checkmate
@@ -47,6 +37,7 @@ namespace osl
       struct List;
       boost::scoped_array<Table> table;
       size_t total_size;
+      int dfpn_max_depth;
     public:
       DfpnTable(Player attack);
       DfpnTable();
@@ -74,6 +65,9 @@ namespace osl
       void clear();
       size_t totalSize() { return total_size; }
       Player attack() const;
+
+      void setMaxDepth(int);
+      int maxDepth() const;
 
       void testTable();
       size_t smallTreeGC(size_t threshold=10);
@@ -110,7 +104,6 @@ namespace osl
     class Dfpn : boost::noncopyable
     {
     public:
-      enum { MaxDepth = OSL_DFPN_MAX_DEPTH };
       enum { DfpnMaxUniqMoves = CheckOrEscapeMaxUniqMoves };
       typedef CheckMoveVector DfpnMoveVector;
       typedef DfpnTable table_t;
@@ -129,7 +122,7 @@ namespace osl
     public:
       Dfpn();
       ~Dfpn();
-      void setTable(DfpnTable *new_table) { table = new_table; }
+      void setTable(DfpnTable *new_table);
       void setIllegal(const HashKey& key, PieceStand white);
       void setBlockingVerify(bool enable=true) { blocking_verify = enable; }
       void setParallel(int id, DfpnShared *s) 
@@ -204,6 +197,9 @@ namespace osl
       static void sort(const NumEffectState&, DfpnMoveVector&);
     private:
       void findDagSource();
+      void findDagSource(const HashKey& terminal_key,
+			 DfpnRecord& terminal_record,
+			 PieceStand terminal_stand, int offset=0);
     };
 
   }
