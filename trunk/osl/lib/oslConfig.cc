@@ -54,6 +54,7 @@ int osl::OslConfig::usi_output_pawn_value = 100;
 volatile int osl::OslConfig::root_window_alpha = 0; 
 volatile int osl::OslConfig::root_window_beta = 0; 
 volatile int osl::OslConfig::in_unit_test = 0;
+int osl::OslConfig::dfpn_max_depth = 256;
 bool osl::OslConfig::search_exact_value_in_one_reply = false;
 bool osl::OslConfig::has_byoyomi = false;
 boost::mutex osl::OslConfig::lock_io;
@@ -457,6 +458,15 @@ bool osl::OslConfig::healthCheck()
 #endif
   setVerbose(old_verbose);
   return true;
+}
+
+int osl::OslConfig::dfpnMaxDepth()
+{
+  return dfpn_max_depth;
+}
+void osl::OslConfig::setDfpnMaxDepth(int new_depth)
+{
+  dfpn_max_depth = new_depth;
 }
 
 /* ------------------------------------------------------------------------- */

@@ -56,6 +56,9 @@
 #define KAKINOKI_FALSE_BRANCH_SEARCH
 #define IGNORE_MONSTER_CHILD
 #define KISHIMOTO_WIDEN_THRESHOLD
+#define ADHOC_SUM_RESTRICTION
+#define AGGRESSIVE_FIND_DAG
+#define AGGRESSIVE_FIND_DAG2
 #define CHECKMATE_A3_GOLD
 #define CHECKMATE_A3_SIMULLATION
 
@@ -65,7 +68,11 @@
 // #define DFPN_STAT
 
 static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
+#ifdef MINIMAL
 static const int MaxDagTraceDepth = 64;
+#else
+static const int MaxDagTraceDepth = 1600;
+#endif
 static const unsigned int NoPromoeIgnoreProofThreshold = 100;
 static const unsigned int NoPromoeIgnoreDisproofThreshold = 200;
 static const unsigned int IgnoreUpwardProofThreshold = 100;
@@ -76,6 +83,8 @@ static const unsigned int InitialDominanceProofMax = 35;
 static const unsigned int InitialDominanceProofMax = 20;
 #endif
 static const unsigned int InitialDominanceDisproofMax = 110;
+static const unsigned int DagFindThreshold = 64;
+static const unsigned int DagFindThreshold2 = 256;
 
 // #define DFPN_DEBUG
 
@@ -89,6 +98,10 @@ namespace osl
 {
   namespace checkmate
   {
+    int log2(uint32_t n) 
+    {
+      return (n <= 1) ? 1 : 32 - __builtin_clz(n);
+    }
 #ifdef DFPN_DEBUG
     struct NodeIDTable : public hash_map<HashKey, int> 
     {
@@ -411,9 +424,29 @@ struct osl::checkmate::Dfpn::Tree
 {
   NumEffectState state;
   int depth;
-  Node node[MaxDepth];
-  Tree() : state(SimpleState(HIRATE))
+#ifdef MINIMAL
+  enum { MinimalMaxDepth = 256 };
+  Node node[MinimalMaxDepth];
+#else
+  boost::scoped_array<Node> node;
+#endif
+  const int MaxDepth;
+  Tree(int
+#ifndef MINIMAL
+       max_depth
+#endif
+    ) : state(SimpleState(HIRATE)),
+	MaxDepth(
+#ifndef MINIMAL
+	  max_depth
+#else
+	  MinimalMaxDepth
+#endif
+	  )
   {
+#ifndef MINIMAL
+    node.reset(new Node[max_depth]);
+#endif
   }
   bool inCheck(Player P) const
   {
@@ -807,14 +840,14 @@ struct osl::checkmate::DfpnTable::Table : public hash_map
 
 osl::checkmate::
 DfpnTable::DfpnTable(Player attack) 
-  : table(new Table[DIVSIZE]), total_size(0)
+  : table(new Table[DIVSIZE]), total_size(0), dfpn_max_depth(0)
 {
   setAttack(attack);
 }
 
 osl::checkmate::
 DfpnTable::DfpnTable() 
-  : table(new Table[DIVSIZE]), total_size(0)
+  : table(new Table[DIVSIZE]), total_size(0), dfpn_max_depth(0)
 {
 }
 osl::checkmate::
@@ -829,6 +862,17 @@ DfpnTable::showStats() const
     for (int i=0; i<DIVSIZE; ++i)
       std::cerr << "DfpnTable " << i << " " << table[i].size() << "\n";
   }
+}
+
+void osl::checkmate::
+DfpnTable::setMaxDepth(int new_depth)
+{
+  dfpn_max_depth = new_depth;
+}
+int osl::checkmate::
+DfpnTable::maxDepth() const
+{
+  return dfpn_max_depth;
 }
 
 void osl::checkmate::
@@ -1123,12 +1167,18 @@ struct osl::checkmate::Dfpn::CallDefense
 
 
 osl::checkmate::Dfpn::Dfpn()
-  : table(0), tree(new Tree), path_table(new DfpnPathTable), parallel_shared(0),
+  : table(0), tree(new Tree(OslConfig::dfpnMaxDepth())), path_table(new DfpnPathTable), parallel_shared(0),
     thread_id(-1), blocking_verify(true)
 {
 }
 osl::checkmate::Dfpn::~Dfpn()
 {
+}
+
+void osl::checkmate::Dfpn::setTable(DfpnTable *new_table)
+{
+  table = new_table; 
+  table->setMaxDepth(tree->MaxDepth);
 }
 
 void osl::checkmate::Dfpn::clear()
@@ -1433,26 +1483,24 @@ Dfpn::generateCheck(const NumEffectState& state, DfpnMoveVector& moves, bool &ha
 }
 
 void osl::checkmate::
-Dfpn::findDagSource()
+Dfpn::findDagSource(const HashKey& terminal_key,
+		    DfpnRecord& terminal_record,
+		    PieceStand terminal_stand, int offset)
 {
 #ifdef NAGAI_DAG_TEST
-  Node& node = tree->node[tree->depth];
-  if (node.record.dag_terminal)
-    return;
-  PieceStand white_stand = node.white_stand;
-  HashKey key = node.hash_key;
-  DfpnRecord cur = node.record;
+  PieceStand white_stand = terminal_stand;
+  HashKey key = terminal_key;
+  DfpnRecord cur = terminal_record;
   
-  for (int d=1; d<MaxDagTraceDepth; ++d) {
+  for (int d=offset; d<std::min(tree->MaxDepth,MaxDagTraceDepth); ++d) {
     HashKey parent_key = key.newUnmakeMove(cur.last_move);
     white_stand = white_stand.previousStand(WHITE, cur.last_move);
     DfpnRecord parent = table->probe(parent_key, white_stand);
-    if (parent.proof_disproof.isFinal())
-      return;
     // loop invariants
     // { parent, parent_key, white_stand } --(cur.last_move)-> { cur, key }
-    if (parent.best_move != cur.last_move)
-      return;
+
+    // some implementation test (parent.best_move == cur.last_move) here
+    // but it seems to be not suitable for gpsshogi
     for (int i=tree->depth - 4 - (d%2); i>=0; i-=2) {
       if (parent_key == tree->node[i].hash_key) {
 	for (size_t m=0; m<std::min(tree->node[i].moves.size(), (size_t)64); ++m) {
@@ -1462,7 +1510,7 @@ Dfpn::findDagSource()
 	}
 	if (parallel_shared)
 	  table->addDag(tree->node[i].hash_key, tree->node[i].record);
-	node.record.dag_terminal = true;
+	terminal_record.dag_terminal = true;
 	return;
       }
     }
@@ -1472,6 +1520,13 @@ Dfpn::findDagSource()
       return;
   }
 #endif
+}
+
+void osl::checkmate::
+Dfpn::findDagSource()
+{
+  findDagSource(tree->node[tree->depth].hash_key, tree->node[tree->depth].record, 
+		tree->node[tree->depth].white_stand, 1);
 }
 
 // P は攻撃側
@@ -1509,11 +1564,11 @@ Dfpn::attack()
     return;
   }
 #endif
-  if (tree->depth + 2 >= MaxDepth) {
+  if (tree->depth + 2 >= tree->MaxDepth) {
     std::cerr << "throw " << thread_id << "\n";
     throw DepthLimitReached();
   }
-  assert(tree->depth + 2 < MaxDepth);
+  assert(tree->depth + 2 < tree->MaxDepth);
   record = table->probe<P>(node.hash_key, node.white_stand);
   assert(record.stands[BLACK] == node.hash_key.blackStand());
   assert(record.stands[WHITE] == node.white_stand);
@@ -1628,7 +1683,16 @@ Dfpn::attack()
 	record.last_move = node.moved;
 	table->store(node.hash_key, record);
 	return;
-      }      
+      }
+#ifdef AGGRESSIVE_FIND_DAG2
+      else if (!node.children[i].proof_disproof.isFinal()
+	       && std::max(node.children[i].proof(), node.children[i].disproof()) >= DagFindThreshold2
+	       && node.children[i].last_move.isNormal()
+	       && node.children[i].last_move != node.moves[i]) {
+	findDagSource(node.hashes[i], node.children[i],
+		      node.nextWhiteStand(P, node.moves[i]));
+      }
+#endif
       node.children_path[i] = path_table->probe(new_key);
       node.proof_cost[i] = attackProofCost(P, tree->state, node.moves[i]);
     }
@@ -1638,9 +1702,7 @@ Dfpn::attack()
   if (parallel_shared)
     table->setWorking(node.hash_key, record, thread_id);
 
-  // dag analyses
-  if (record.last_move.isNormal() && record.last_move != node.moved)
-    findDagSource();
+  const Move recorded_last_move = record.last_move;
   record.last_move = node.moved;
 
   assert(node.children.size() == node.moves.size());
@@ -1759,6 +1821,11 @@ Dfpn::attack()
     if (loop == 0 && sum_disproof >= node.threshold.disproof() && sum_disproof > IgnoreUpwardDisproofThreshold)
       node.threshold = ProofDisproof(node.threshold.proof(), sum_disproof+1);
 #endif
+#ifdef ADHOC_SUM_RESTRICTION
+    if (sum_disproof < ROOT_DISPROOF_TOL && min_proof > 0 && sum_disproof > min_proof*128) {
+      sum_disproof = min_proof*128+log2(sum_disproof-min_proof*128);
+    }
+#endif
     if (min_proof >= node.threshold.proof()
 	|| sum_disproof >= node.threshold.disproof()
 	|| next_i >= node.children.size()
@@ -1768,6 +1835,19 @@ Dfpn::attack()
 	node.setLoopDetection();
       else if (record.proof_disproof.isCheckmateFail()) {
 	node.setNoCheckmateAttack(P, tree->state);
+      } else if (! record.proof_disproof.isFinal()) {
+	if (recorded_last_move.isNormal() && recorded_last_move != node.moved
+	    && std::max(record.proof(), record.disproof()) >= DagFindThreshold)
+	  findDagSource();
+#ifdef AGGRESSIVE_FIND_DAG
+	if (std::max(node.children[next_i].proof(), node.children[next_i].disproof()) >= DagFindThreshold
+	    && node.children[next_i].last_move.isNormal()
+	    && node.children[next_i].last_move != node.moves[next_i]) {
+	  findDagSource(node.hashes[next_i], node.children[next_i],
+			node.nextWhiteStand(P, node.moves[next_i]));
+	  node.children[next_i].last_move = node.moves[next_i];
+	}
+#endif
       }
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record, thread_id);
@@ -1781,10 +1861,16 @@ Dfpn::attack()
     record.best_move = node.moves[next_i];
     tree->newVisit(P, node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
+    unsigned int disproof_c = node.threshold.disproof()
+      - (sum_disproof - node.children[next_i].disproof());
+#ifdef ADHOC_SUM_RESTRICTION
+    if (disproof_c > node.threshold.disproof())
+      disproof_c = node.children[next_i].disproof()
+	+ (node.threshold.disproof() - sum_disproof);
+#endif    
     next.threshold = ProofDisproof(std::min(min_proof2+proof_average, (size_t)node.threshold.proof())
 				   - node.proof_cost[next_i], 
-				   node.threshold.disproof()
-				   - (sum_disproof - node.children[next_i].disproof()));
+				   disproof_c);
     CallDefense<P> helper(this);
     tree->depth += 1;
     next.path.pushMove(next.moved);
@@ -2058,7 +2144,16 @@ Dfpn::defense()
 	tree->setNoCheckmateDefense(P, i);
 	table->store(node.hash_key, record);
 	return;
-      }      
+      }
+#ifdef AGGRESSIVE_FIND_DAG2
+      if (!node.children[i].proof_disproof.isFinal()
+	  && std::max(node.children[i].proof(),node.children[i].disproof()) >= DagFindThreshold2
+	  && node.children[i].last_move.isNormal()
+	  && node.children[i].last_move != node.moves[i]) {
+	findDagSource(node.hashes[i], node.children[i],
+		      node.nextWhiteStand(alt(P), node.moves[i]));
+      }
+#endif
     }
     if (record.need_full_width==1) {
       record.need_full_width++;
@@ -2084,9 +2179,8 @@ Dfpn::defense()
   if (parallel_shared)
     table->setWorking(node.hash_key, record, thread_id);
 
-  // dag analyses
-  if (record.last_move.isNormal() && record.last_move != node.moved)
-    findDagSource();
+  // for dag analyses
+  const Move recorded_last_move = node.moved;
   record.last_move = node.moved;
 
 #ifdef DISPROOF_AVERAGE
@@ -2245,6 +2339,11 @@ Dfpn::defense()
     if (loop == 0 && sum_proof >= node.threshold.proof() && sum_proof > IgnoreUpwardProofThreshold)
       node.threshold = ProofDisproof(sum_proof+1, node.threshold.disproof());
 #endif
+#ifdef ADHOC_SUM_RESTRICTION
+    if (sum_proof < ROOT_PROOF_TOL && min_disproof > 0 && sum_proof > min_disproof*128) {
+      sum_proof = min_disproof*128 + log2(sum_proof-min_disproof*128);
+    }
+#endif
     if (min_disproof >= node.threshold.disproof()
 	|| sum_proof >= node.threshold.proof()
 	|| next_i >= node.children.size()
@@ -2261,6 +2360,20 @@ Dfpn::defense()
 	  return;
 	}
 	node.setCheckmateDefense(P, tree->state);
+      } else if (! record.proof_disproof.isFinal()) {
+	if (recorded_last_move.isNormal() && recorded_last_move != node.moved
+	    && std::max(record.proof(), record.disproof()) >= DagFindThreshold)
+	  findDagSource();
+#ifdef AGGRESSIVE_FIND_DAG
+	if (std::max(node.children[next_i].proof(), node.children[next_i].disproof()) >= DagFindThreshold
+	    && node.children[next_i].last_move.isNormal()
+	    && node.children[next_i].last_move != node.moves[next_i]) {
+	  findDagSource(node.hashes[next_i], node.children[next_i],
+			node.nextWhiteStand(alt(P), node.moves[next_i]));
+	  node.children[next_i].last_move = node.moves[next_i];
+	  table->store(node.hashes[next_i], node.children[next_i]);
+	}
+#endif
       }
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record, thread_id);
@@ -2274,8 +2387,14 @@ Dfpn::defense()
     record.best_move = node.moves[next_i];
     tree->newVisit(alt(P), node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
-    next.threshold = ProofDisproof(node.threshold.proof()
-				   - (sum_proof - node.children[next_i].proof()),
+    unsigned int proof_c = node.threshold.proof()
+      - (sum_proof - node.children[next_i].proof());
+#ifdef ADHOC_SUM_RESTRICTION
+    if (proof_c > node.threshold.proof())
+      proof_c = node.children[next_i].proof()
+	+ (node.threshold.proof() - sum_proof);
+#endif
+    next.threshold = ProofDisproof(proof_c,
 				   std::min(min_disproof2+disproof_average,
 					    (size_t)node.threshold.disproof()));
     CallAttack<P> helper(this);
@@ -2369,7 +2488,8 @@ Dfpn::analyze(const PathEncoding& path_src,
       else
 	generateEscape<BLACK>(state, true, grand_parent_delay_last_to, moves);
     }
-    BOOST_FOREACH(Move m, moves) {
+    for (size_t i=0; i<moves.size(); ++i) {
+      const Move m = moves[i];
       std::cerr << "    " << m;
       DfpnRecord child = table->probe(key.newMakeMove(m), 
 				      PieceStand(WHITE, state).nextStand(WHITE, m));
@@ -2381,6 +2501,8 @@ Dfpn::analyze(const PathEncoding& path_src,
 	  std::cerr << ' ' << path;
 	}
       }
+      if (record.dag_moves & (1ull << i))
+	std::cerr << " (*)";
       std::cerr << "\n";
     }
   }
@@ -2441,8 +2563,8 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
     std::cerr << "dfpn proof simulation > 100000 throw " << thread_id << "\n";
     throw DepthLimitReached();
   }
-  assert(tree->depth + 2 < MaxDepth);
-  if (tree->depth + 2 >= MaxDepth) {
+  assert(tree->depth + 2 < tree->MaxDepth);
+  if (tree->depth + 2 >= tree->MaxDepth) {
     std::cerr << "throw " << thread_id << "\n";
     throw DepthLimitReached();
   }
@@ -2532,6 +2654,13 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
       record.last_move = node.moved;
       table->store(node.hash_key, record);
     }
+  }
+  else if (UseTable) {
+    // dag analyses
+    if (record.last_move.isNormal() && record.last_move != node.moved
+	&& std::max(record.proof(), record.disproof()) >= 128)
+      findDagSource();
+    record.last_move = node.moved;
   }
 }
 
@@ -2697,6 +2826,13 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
   if (sum_proof == 0) {
     node.record.proof_disproof = ProofDisproof(sum_proof, min_disproof);
     node.setCheckmateDefense(P, tree->state);
+  }
+  else if (UseTable) {
+    // dag analyses
+    if (record.last_move.isNormal() && record.last_move != node.moved
+	&& std::max(record.proof(), record.disproof()) >= 128)
+      findDagSource();
+    record.last_move = node.moved;
   }
 }
 
