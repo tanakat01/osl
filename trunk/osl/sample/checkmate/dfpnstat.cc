@@ -34,6 +34,7 @@ int num_checkmate=0, num_nocheckmate=0, num_escape=0, num_unkown=0;
 double total_nodes=0, total_tables=0;
 int limit = 100000;
 bool blocking_verify = true;
+size_t table_growth_limit = 8000000;
 bool debug = false;
 int forward_moves = 0;
 
@@ -52,7 +53,7 @@ int main(int argc, char **argv)
   extern int optind;
 
   char c;
-  while ((c = getopt(argc, argv, "dfl:N:F:vh")) != EOF)
+  while ((c = getopt(argc, argv, "dfl:N:F:t:vh")) != EOF)
   {
     switch(c)
     {
@@ -65,6 +66,8 @@ int main(int argc, char **argv)
     case 'l':	limit = atoi(optarg);
       break;
     case 'N':	parallel = atoi(optarg);
+      break;
+    case 't':	table_growth_limit = atoi(optarg);
       break;
 #if 0
     case 'V':	blocking_verify = false;
@@ -258,6 +261,7 @@ void search(DfpnSearch& searcher, const char *filename)
     || state.kingSquare(state.turn()).isPieceStand()
     || ! state.inCheck(state.turn());
   DfpnTable table(attack ? state.turn() : alt(state.turn()));
+  table.setGrowthLimit(table_growth_limit);
   searcher.setTable(&table);
   ProofDisproof result;
   Move best_move;
