@@ -66,9 +66,10 @@ namespace osl
       void setFrom(const DfpnRecordBase& src) 
       {
 	static_cast<DfpnRecordBase*>(this)->operator=(src);
-	node_count = 0;
+	node_count = 1;
 	solved = 0;
 	last_to = Square();
+	last_move = Move();
 	need_full_width = false_branch = false;
 #ifdef NAGAI_DAG_TEST
 	dag_moves = 0;
