@@ -1247,8 +1247,8 @@ DfpnTable::runGC()
   const size_t removed = smallTreeGC(gc_threshold);
   double memory = OslConfig::memoryUseRatio();
   std::cerr << " GC " << removed
-	    << " entries " << std::setprecision(3)
-	    << " collected "
+	    << " entries "
+	    << "collected " << std::setprecision(3)
 	    << ((sizeof(HashKey)+sizeof(DfpnRecord)+sizeof(char*)*2)
 		* removed / (1<<20)) << "MB "
 	    << 100.0*removed/before << "%"
@@ -1256,10 +1256,16 @@ DfpnTable::runGC()
     // << " (" << elapsed << " s)"
 	    << "\n";
   gc_threshold += 15;
-  if (memory > 0.8) {
+  static double memory_limit = 0.8;
+  if (memory > memory_limit) {
     growth_limit -= growth_limit/8;
     gc_threshold += 15;
+    memory_limit += 0.01;
   }
+  if (removed < before*2/3)
+    gc_threshold += 15 + gc_threshold/2;
+  if (removed < before*3/5)
+    throw Dfpn::DepthLimitReached();
   return true;
 }
 
@@ -1744,28 +1750,35 @@ Dfpn::attack()
   }
 #ifndef MINIMAL
   if (tree->MaxDepth > EnableGCDepth && thread_id <= 0) {
-    const size_t removed = table->runGC();
-    if (removed > 0) {
+    try {
+      const size_t removed = table->runGC();
+      if (removed > 0) {
 #ifdef DFPN_DEBUG
-      for (int i=1; i<tree->depth; ++i)
-	std::cerr << tree->node[i].threshold.proof() << ' '
-		  << record::csa::show(tree->node[i].moved) << ' ';
-      std::cerr << "\n";
+	for (int i=1; i<tree->depth; ++i)
+	  std::cerr << tree->node[i].threshold.proof() << ' '
+		    << record::csa::show(tree->node[i].moved) << ' ';
+	std::cerr << "\n";
 #endif
+      }
+    }
+    catch (...) { //  fail
+      if (parallel_shared)
+	parallel_shared->stop_all = true;
+      throw;
     }
   }
   if (tree->MaxDepth > EnableGCDepth
-      && path_table->size() > table->growthLimit()
+      && (path_table->size() > table->growthLimit()
 #ifdef OSL_DFPN_SMP
-      || (parallel_shared
-	  && path_table->size() > table->growthLimit()/4)
+	  || (parallel_shared
+	      && path_table->size() > table->growthLimit()/4)
 #endif
-    ) {
+	)) {
     const size_t before = path_table->size();
     const size_t removed = path_table->runGC();
     if (removed > 0) {
       if (thread_id <= 0)
-	std::cerr << " GC-path collected"
+	std::cerr << " GC-path collected "
 		  << std::setprecision(3)
 		  << ((sizeof(HashKey)+sizeof(DfpnPathRecord)+sizeof(char*)*2)
 		      * removed / (1<<20)) << "MB "
