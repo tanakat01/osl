@@ -73,7 +73,8 @@ namespace osl
 
       void testTable();
       size_t smallTreeGC(size_t threshold=10);
-      void setGrowthLimit(size_t new_limit) { growth_limit = new_limit; }
+      /** set the maximum size of table (otherwise infinity).  this is one of preconditions to enable GC inside dfpn. */
+      void setGrowthLimit(size_t new_limit);
       size_t growthLimit() const { return growth_limit; }
       bool runGC();
     private:
