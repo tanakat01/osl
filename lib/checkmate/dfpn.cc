@@ -87,6 +87,7 @@ static const unsigned int DagFindThreshold = 64;
 static const unsigned int DagFindThreshold2 = 256;
 static const int EnableGCDepth = 512;
 static const int AdHocSumScale = 128;
+static const size_t GrowthLimitInfty = std::numeric_limits<size_t>::max();
 
 // #define DFPN_DEBUG
 
@@ -312,12 +313,16 @@ namespace osl
 	  removed += p->second.runGC(gc_threshold);
 	total_size -= removed;
 	gc_threshold += 15;
+	static double memory_threshold = 0.8;
 	double memory = OslConfig::memoryUseRatio();
-	if (memory > 0.8)
+	if (memory > memory_threshold) {
 	  gc_threshold += 15;
+	  memory_threshold += 1.0/128;
+	}
 	return removed;
       }
       size_t size() const { return total_size; }
+      void rehash(size_t bucket_size) { table.rehash(bucket_size); }
     };
 
     int attackProofCost(Player attacker, const NumEffectState& state, Move move)
@@ -925,7 +930,7 @@ struct osl::checkmate::DfpnTable::Table : public hash_map
 osl::checkmate::
 DfpnTable::DfpnTable(Player attack) 
   : table(new Table[DIVSIZE]), total_size(0), dfpn_max_depth(0),
-    growth_limit(std::numeric_limits<size_t>::max()), 
+    growth_limit(GrowthLimitInfty), 
     gc_threshold(10)    
 {
   setAttack(attack);
@@ -940,6 +945,15 @@ osl::checkmate::
 DfpnTable::~DfpnTable()
 {
 }
+
+void osl::checkmate::
+DfpnTable::setGrowthLimit(size_t new_limit)
+{
+  growth_limit = new_limit; 
+  for (int i=0; i<DIVSIZE; ++i)
+    table[i].rehash(new_limit/DIVSIZE+new_limit/DIVSIZE/128+1);
+}
+
 void osl::checkmate::
 DfpnTable::showStats() const
 {
@@ -1256,15 +1270,15 @@ DfpnTable::runGC()
     // << " (" << elapsed << " s)"
 	    << "\n";
   gc_threshold += 15;
-  static double memory_limit = 0.8;
+  static double memory_limit = 0.75;
   if (memory > memory_limit) {
     growth_limit -= growth_limit/8;
-    gc_threshold += 15;
+    gc_threshold += 15 + gc_threshold/4;
     memory_limit += 0.01;
   }
   if (removed < before*2/3)
     gc_threshold += 15 + gc_threshold/2;
-  if (removed < before*3/5)
+  if ((removed < before*3/5 && memory > 0.75) || removed < before/2)
     throw Dfpn::DepthLimitReached();
   return true;
 }
@@ -1320,6 +1334,9 @@ void osl::checkmate::Dfpn::setTable(DfpnTable *new_table)
 {
   table = new_table; 
   table->setMaxDepth(tree->MaxDepth);
+  if (tree->MaxDepth > EnableGCDepth
+      && table->growthLimit() < GrowthLimitInfty)
+    path_table->rehash(parallel_shared ? table->growthLimit()/4 : table->growthLimit());
 }
 
 void osl::checkmate::Dfpn::clear()
