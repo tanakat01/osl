@@ -88,6 +88,7 @@ static const unsigned int DagFindThreshold2 = 256;
 static const int EnableGCDepth = 512;
 static const int AdHocSumScale = 128;
 static const size_t GrowthLimitInfty = std::numeric_limits<size_t>::max();
+const int ProofSimulationTolerance = 1024;
 
 // #define DFPN_DEBUG
 
@@ -1478,9 +1479,9 @@ Dfpn::tryProofMain(const NumEffectState& state, const HashKey& key,
 
   try {
     if (state.turn() == BLACK)
-      proofOracleAttack<BLACK,UseTable>(oracle);
+      proofOracleAttack<BLACK,UseTable>(oracle, ProofSimulationTolerance);
     else
-      proofOracleAttack<WHITE,UseTable>(oracle);
+      proofOracleAttack<WHITE,UseTable>(oracle, ProofSimulationTolerance);
   }
   catch (DepthLimitReached&) {
     for (int i=0; i<=tree->depth; ++i)
@@ -2731,12 +2732,13 @@ struct osl::checkmate::Dfpn::CallProofOracleAttack
 {
   Dfpn *search;
   ProofOracle oracle;
-  CallProofOracleAttack(Dfpn *s, const ProofOracle& o) : search(s), oracle(o)
+  int proof_limit;
+  CallProofOracleAttack(Dfpn *s, const ProofOracle& o, int pl) : search(s), oracle(o), proof_limit(pl)
   {
   }
   void operator()(Square) const 
   {
-    search->proofOracleAttack<P,UseTable>(oracle);
+    search->proofOracleAttack<P,UseTable>(oracle, proof_limit);
   }
 };
 
@@ -2745,18 +2747,19 @@ struct osl::checkmate::Dfpn::CallProofOracleDefense
 {
   Dfpn *search;
   ProofOracle oracle;
-  CallProofOracleDefense(Dfpn *s, const ProofOracle& o) : search(s), oracle(o)
+  int proof_limit;
+  CallProofOracleDefense(Dfpn *s, const ProofOracle& o, int pl) : search(s), oracle(o), proof_limit(pl)
   {
   }
   void operator()(Square) const 
   {
-    search->proofOracleDefense<P,UseTable>(oracle);
+    search->proofOracleDefense<P,UseTable>(oracle, proof_limit);
   }
 };
 
 template <osl::Player P, bool UseTable> 
 void osl::checkmate::
-Dfpn::proofOracleAttack(const ProofOracle& key)
+Dfpn::proofOracleAttack(const ProofOracle& key, int proof_limit)
 {
 #ifdef DFPN_DEBUG
   Tree::Logging logging(tree.get(), table, UseTable ? "tpatta" : "pattac");
@@ -2851,7 +2854,7 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
     Node& next = tree->node[tree->depth+1];
     tree->newVisit(P, node.moves[0], new_key);
 
-    CallProofOracleDefense<P,UseTable> helper(this, key.newOracle(P, check_move));
+    CallProofOracleDefense<P,UseTable> helper(this, key.newOracle(P, check_move), proof_limit);
     tree->depth += 1;
     next.path.pushMove(next.moved);
     tree->state.makeUnmakeMove(Player2Type<P>(), next.moved, helper);
@@ -2882,7 +2885,7 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
 
 template <osl::Player P, bool UseTable> 
 void osl::checkmate::
-Dfpn::proofOracleDefense(const ProofOracle& key)
+Dfpn::proofOracleDefense(const ProofOracle& key, int proof_limit)
 {
 #ifdef DFPN_DEBUG
   Tree::Logging logging(tree.get(), table, UseTable ? "tpdefe" : "pdefen");
@@ -2915,6 +2918,8 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
   record = table->probe<P>(node.hash_key, node.white_stand);
   if (record.proof_disproof.isFinal())
     return;
+  if (proof_limit > ProofSimulationTolerance)
+    proof_limit = ProofSimulationTolerance;
   // move generation
   const bool grand_parent_simulation = grandParentSimulationSuitable();
   if (record.last_to == Square())
@@ -3012,7 +3017,7 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 #endif
     tree->newVisit(alt(P), node.moves[next_i], node.hashes[next_i]);
 
-    CallProofOracleAttack<P,UseTable> helper(this, key.newOracle(alt(P), node.moves[next_i]));
+    CallProofOracleAttack<P,UseTable> helper(this, key.newOracle(alt(P), node.moves[next_i]), proof_limit-sum_proof);
     tree->depth += 1;
     next.path.pushMove(node.moves[next_i]);
     tree->state.makeUnmakeMove(Player2Type<PlayerTraits<P>::opponent>(), node.moves[next_i], helper);
@@ -3036,7 +3041,7 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
     }
     sum_proof += next.record.proof();
     min_disproof = std::min(min_disproof, next.record.disproof());
-    if (sum_proof && ! UseTable)
+    if ((sum_proof && ! UseTable) || (int)sum_proof > proof_limit)
       break;
   }
   if (sum_proof == 0) {
@@ -3083,7 +3088,7 @@ Dfpn::blockingSimulation(int oracle_i, const ProofOracle& oracle)
     assert(! (node.record.solved & (1ull << i)));
 #endif
     tree->newVisit(alt(P), node.moves[i], node.hashes[i]);
-    CallProofOracleAttack<P,true> helper(this, oracle);
+    CallProofOracleAttack<P,true> helper(this, oracle, node.threshold.proof());
 
     tree->depth += 1;
     next.path.pushMove(node.moves[i]);
@@ -3123,7 +3128,7 @@ Dfpn::grandParentSimulation(int cur_i, const Node& gparent, int gp_i)
   const ProofOracle oracle(oracle_hash, gparent.nextWhiteStand(alt(P), move));
 
   tree->newVisit(alt(P), node.moves[cur_i], node.hashes[cur_i]);
-  CallProofOracleAttack<P,true> helper(this, oracle);
+  CallProofOracleAttack<P,true> helper(this, oracle, gparent.threshold.proof());
 
   tree->depth += 1;
   next.path.pushMove(move);
