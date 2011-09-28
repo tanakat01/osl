@@ -166,8 +166,8 @@ namespace osl
       struct DepthLimitReached {};
 
       struct ProofOracle;
-      template <Player P, bool UseTable> void proofOracleAttack(const ProofOracle& oracle);
-      template <Player P, bool UseTable> void proofOracleDefense(const ProofOracle& oracle);
+      template <Player P, bool UseTable> void proofOracleAttack(const ProofOracle& oracle, int proof_limit);
+      template <Player P, bool UseTable> void proofOracleDefense(const ProofOracle& oracle, int proof_limit);
       template <Player P, bool UseTable> struct CallProofOracleAttack;      
       template <Player P, bool UseTable> struct CallProofOracleDefense;      
       /** 合駒が詰と判った直後に、同じような合駒を詰める */
