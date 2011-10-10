@@ -856,7 +856,6 @@ template <class EvalT>
 void osl::search::AlphaBeta2Tree<EvalT>::
 examineMovesOther(int tree_id)
 {
-  bool cut = false;
   AlphaBeta2ParallelCommon::TreeInfo *parent = shared->parent(tree_id);
   for (std::pair<MoveLogProb,size_t> m = shared->nextMove(tree_id); m.first.validMove() && !stopping(); 
        m = shared->nextMove(tree_id)) {
@@ -871,7 +870,6 @@ examineMovesOther(int tree_id)
 	? testMoveOther<BLACK>(tree_id, m.first, m.second, in_pv)
 	: testMoveOther<WHITE>(tree_id, m.first, m.second, in_pv);
       if (cut_by_move) {
-	cut = true;
 	break;
       }
       testStop();
