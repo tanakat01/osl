@@ -5,7 +5,10 @@ release
 *.swp
 *.vim
 *.o
+*.lo
 *.a
+*.pb.h
+*.pb.cc
 .deps
 build
 dist
