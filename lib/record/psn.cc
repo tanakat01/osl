@@ -85,6 +85,11 @@ const osl::Move osl::record::psn::
 strToMove(const std::string& str, const SimpleState& s)
 {
   assert(str.size() >= 4);
+  if (str == "pass")
+  {
+    return Move::PASS(s.turn());
+  }
+
   const Square to = strToPos(str.substr(2,2));
   if (str[1] == '*')
   {
