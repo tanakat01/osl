@@ -47,8 +47,8 @@ BOOST_STATIC_ASSERT(OSL_NCPUS <= osl::OslConfig::MaxThreads);
 const int osl::OslConfig::default_ncpus = OSL_NCPUS;
 #endif
 int osl::OslConfig::num_cpu = default_ncpus;
-volatile bool osl::OslConfig::usi_mode = false, 
-  osl::OslConfig::usi_mode_silent = false, 
+volatile osl::OslConfig::UsiMode osl::OslConfig::usi_mode = osl::OslConfig::NoUSI;
+volatile bool osl::OslConfig::usi_mode_silent = false, 
   osl::OslConfig::force_root_window = false;
 int osl::OslConfig::usi_output_pawn_value = 100; 
 volatile int osl::OslConfig::root_window_alpha = 0; 
@@ -146,11 +146,11 @@ bool osl::OslConfig::verbose()
   return is_verbose;
 }
 
-bool osl::OslConfig::usiMode()
+osl::OslConfig::UsiMode osl::OslConfig::usiMode()
 {
   return usi_mode;
 }
-void osl::OslConfig::setUsiMode(bool enable)
+void osl::OslConfig::setUsiMode(UsiMode enable)
 {
   usi_mode = enable;
 }

@@ -11,7 +11,7 @@ void osl::search::SearchMonitor::newDepth(int)
 {
 }
 
-void osl::search::SearchMonitor::showPV(int, size_t, double, int, Move, const Move *, const Move *)
+void osl::search::SearchMonitor::showPV(int, size_t, double, int, Move, const Move *, const Move *, const bool*, const bool*)
 {
 }
 

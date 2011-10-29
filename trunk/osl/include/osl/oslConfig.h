@@ -43,8 +43,9 @@ namespace osl
     static int dfpnMaxDepth();
     static void setDfpnMaxDepth(int);
 
-    static bool usiMode();
-    static void setUsiMode(bool enable=true);
+    enum UsiMode { NoUSI, PortableUSI, ExtendedUSI };
+    static UsiMode usiMode();
+    static void setUsiMode(UsiMode new_mode=PortableUSI);
     static bool usiModeInSilent();
     static void setUsiSilent(bool silent=true);
 
@@ -117,7 +118,8 @@ namespace osl
     static bool is_verbose;
     static const int default_ncpus;
     static int num_cpu;
-    static volatile bool usi_mode, usi_mode_silent;
+    static volatile UsiMode usi_mode;
+    static volatile bool usi_mode_silent;
     static int usi_output_pawn_value;
     static bool search_exact_value_in_one_reply, has_byoyomi;
     static volatile bool force_root_window;

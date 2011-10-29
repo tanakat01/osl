@@ -1317,6 +1317,24 @@ stableThreshold(Player P, int last_value)
   return last_value - width - eval::delta(P);
 }
 
+namespace osl
+{
+  namespace
+  {
+    void find_threatmate(const SimpleHashTable& table, HashKey key,
+			 const search::SearchState2::PVVector& pv,
+			 CArray<bool, search::SearchState2::MaxDepth>& threatmate)
+    {
+      for (size_t i=0; i<pv.size(); ++i) {
+	key = key.newMakeMove(pv[i]);
+	const SimpleHashRecord *record = table.find(key);
+	threatmate[i] = record
+	  && record->threatmate().isThreatmate(key.turn());
+      }
+    }
+  }
+}
+
 template <class EvalT>
 void osl::search::AlphaBeta2Tree<EvalT>::
 updateRootPV(Player P, std::ostream& os, int result, Move m)
@@ -1346,11 +1364,14 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   if (this->hasMonitor() && !this->prediction_for_speculative_search) {
     const double scale = OslConfig::usiOutputPawnValue()*2.0
       / eval_t::captureValue(newPtypeO(alt(P),PAWN));
+    CArray<bool, MaxDepth> threatmate = {{ 0 }};
+    find_threatmate(*this->table, currentHash(), pv[0], threatmate);
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
       monitor->showPV(root_limit/200, this->recorder.allNodeCount(),
-		     this->elapsed(), static_cast<int>(result*scale), 
-		     m, &*pv[0].begin(), &*pv[0].end());
+		      this->elapsed(), static_cast<int>(result*scale), 
+		      m, &*pv[0].begin(), &*pv[0].end(),
+		      &threatmate[0], &threatmate[0]+pv[0].size());
   }
 #endif
   if (this->table->isVerbose()) {
@@ -1370,11 +1391,14 @@ addMultiPV(Player P, int result, Move m)
   if (this->hasMonitor() && !this->prediction_for_speculative_search) {
     const double scale = OslConfig::usiOutputPawnValue()*2.0
       / eval_t::captureValue(newPtypeO(alt(P),PAWN));
+    CArray<bool, MaxDepth> threatmate = {{ 0 }};
+    find_threatmate(*this->table, currentHash(), pv[0], threatmate);
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
       monitor->showPV(root_limit/200, this->recorder.allNodeCount(),
-		     this->elapsed(), static_cast<int>(result*scale), 
-		     m, &*pv[0].begin(), &*pv[0].end());
+		      this->elapsed(), static_cast<int>(result*scale), 
+		      m, &*pv[0].begin(), &*pv[0].end(),
+		      &threatmate[0], &threatmate[0]+pv[0].size());
   }
 
   if (this->table->isVerbose()) {
@@ -1628,8 +1652,10 @@ AlphaBeta2(const NumEffectState& s, checkmate_t& c,
 {
   MoveGenerator::initOnce();
 #ifndef GPSONE
-  if (OslConfig::usiMode()) {
-    boost::shared_ptr<SearchMonitor> monitor(new UsiMonitor);
+  OslConfig::UsiMode usi_mode = OslConfig::usiMode();
+  if (usi_mode) {
+    boost::shared_ptr<SearchMonitor> monitor
+      (new UsiMonitor(usi_mode == OslConfig::ExtendedUSI));
     this->addMonitor(monitor);
   }
 #endif
@@ -2123,7 +2149,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 		    this->monitors())
 	monitor->showPV(1, this->recorder.allNodeCount(),
 			this->elapsed(), static_cast<int>(result*scale), 
-			best_move.move(), 0, 0);
+			best_move.move(), 0, 0, 0, 0);
     }
 #endif
     return result;
@@ -2447,7 +2473,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 		  this->monitors())
       monitor->showPV(limit/200, this->recorder.allNodeCount(),
 		      this->elapsed(), static_cast<int>(value*scale), 
-		      Move::INVALID(), 0, 0);
+		      Move::INVALID(), 0, 0, 0, 0);
   }
 #endif
   return best_value;
