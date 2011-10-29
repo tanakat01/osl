@@ -2392,6 +2392,14 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	assert(best_move.move() == this->shared_root->last_pv.back().pv[0]);
       }
     }
+#ifndef GPSONE
+    {
+      boost::mutex::scoped_lock lk(OslConfig::lock_io);
+      BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		    this->monitors())
+	monitor->depthFinishedNormaly(limit/200);
+    }
+#endif
   } catch (std::runtime_error& e) {
     if (this->table->isVerbose())
       std::cerr << e.what() << "\n";
