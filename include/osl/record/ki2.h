@@ -53,6 +53,7 @@ namespace osl
       const std::string showPromote(bool);
       const std::string show(Move move, const NumEffectState& state, Move prev=Move());
       const std::string show(const Move *first, const Move *last, const NumEffectState& state, Move prev=Move());
+      const std::string show(const Move *first, const Move *last, const char *threatmate_first, const char *threatmate_last, const NumEffectState& state, Move prev=Move());
     } // namespace ki2
   } // namespace record
   using record::ki2::Ki2File;

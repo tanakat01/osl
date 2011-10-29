@@ -319,19 +319,34 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
 }
 
 const std::string osl::record::
-ki2::show(const Move *first, const Move *last, const NumEffectState& initial, Move prev)
+ki2::show(const Move *first, const Move *last,
+	  const char *threatmate_first, const char *threatmate_last,
+	  const NumEffectState& initial, Move prev)
 {
   if (first == last || first->isInvalid())
     return "";
   NumEffectState state(initial);
   std::string ret = show(*first, state, prev);
+  if (threatmate_first != threatmate_last
+      && *threatmate_first++)
+    ret += "(" + record::K_TSUMERO + ")";
   for (; first+1 != last; ++first) {
     if (first->isInvalid())
       break;
     state.makeMove(*first);
     ret += show(*(first+1), state, *first);
+    if (threatmate_first != threatmate_last
+	&& *threatmate_first++)
+      ret += "(" + record::K_TSUMERO + ")";
   }
   return ret;
+}
+
+const std::string osl::record::
+ki2::show(const Move *first, const Move *last, const NumEffectState& initial, Move prev)
+{
+  vector<char> threatmate(last-first, false);
+  return show(first, last, &*threatmate.begin(), &*threatmate.end(), initial, prev);
 }
 
 // ;;; Local Variables:

@@ -44,6 +44,32 @@ UsiReporter::showPV(int depth, size_t node_count, double elapsed, int value, Mov
   os << "\n";
 }
 
+void osl::search::
+UsiReporter::showPVExtended(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last, const bool *tfirst, const bool *tlast)
+{
+  if (OslConfig::usiModeInSilent())
+    return;
+  int seldepth = last-first;
+  assert(seldepth == tlast-tfirst);
+  if (last - first && *first != cur)
+    ++seldepth;
+  std::ostream& os = std::cout;
+  os << "info depth " << depth << " seldepth " << seldepth
+     << " time " << static_cast<int>(elapsed*1000) << " score cp " << value
+     << " nodes " << node_count << " nps " << static_cast<int>(node_count/elapsed);
+  os << " pv " << record::usi::show(cur);
+  if (first != last) {
+    if (cur == *first)
+      ++first, ++tfirst;
+    while (first != last) {
+      os << ' ' << record::usi::show(*first++);
+      if (tfirst != tlast && *tfirst++)
+	os << "(^)";
+    }
+  }
+  os << "\n";
+}
+
 static osl::misc::LightMutex usi_root_move_mutex;
 void osl::search::
 UsiReporter::rootMove(Move cur, bool allow_frequent_display)
@@ -89,6 +115,11 @@ UsiReporter::hashInfo(double ratio)
 
 
 osl::search::
+UsiMonitor::UsiMonitor(bool ex) : extended(ex)
+{
+}
+
+osl::search::
 UsiMonitor::~UsiMonitor()
 {
 }
@@ -101,9 +132,14 @@ UsiMonitor::newDepth(int depth)
 }
 
 void osl::search::
-UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last)
+UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
+		   const bool *threatmate_first, const bool *threatmate_last)
 {
-  UsiReporter::showPV(depth, node_count, elapsed, value, cur, first, last);
+  if (extended)
+    UsiReporter::showPVExtended(depth, node_count, elapsed, value, cur, first, last, 
+				threatmate_first, threatmate_last);
+  else
+    UsiReporter::showPV(depth, node_count, elapsed, value, cur, first, last);
 }
 
 void osl::search::
