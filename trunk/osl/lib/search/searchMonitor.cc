@@ -40,6 +40,10 @@ void osl::search::SearchMonitor::rootLossByCheckmate()
 {
 }
 
+void osl::search::SearchMonitor::depthFinishedNormaly(int)
+{
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

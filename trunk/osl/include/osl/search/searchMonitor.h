@@ -21,6 +21,7 @@ namespace osl
       virtual void hashInfo(double ratio);
       virtual void rootForcedMove(Move the_move);
       virtual void rootLossByCheckmate();
+      virtual void depthFinishedNormaly(int depth);
     };
 
   }
