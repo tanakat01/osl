@@ -1652,6 +1652,8 @@ Dfpn::findDagSource(const HashKey& terminal_key,
   DfpnRecord cur = terminal_record;
   
   for (int d=offset; d<std::min(tree->MaxDepth,MaxDagTraceDepth); ++d) {
+    if (! cur.last_move.isNormal())
+      return;
     assert(key.turn() == alt(cur.last_move.player()));
     HashKey parent_key = key.newUnmakeMove(cur.last_move);
     white_stand = white_stand.previousStand(WHITE, cur.last_move);
@@ -1676,8 +1678,6 @@ Dfpn::findDagSource(const HashKey& terminal_key,
     }
     key = parent_key;
     cur = parent;
-    if (! cur.last_move.isNormal())
-      return;
   }
 #endif
 }
