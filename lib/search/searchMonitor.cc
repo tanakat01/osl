@@ -40,7 +40,7 @@ void osl::search::SearchMonitor::rootLossByCheckmate()
 {
 }
 
-void osl::search::SearchMonitor::depthFinishedNormaly(int)
+void osl::search::SearchMonitor::depthFinishedNormally(int)
 {
 }
 
