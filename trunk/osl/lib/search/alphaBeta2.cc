@@ -2423,7 +2423,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       boost::mutex::scoped_lock lk(OslConfig::lock_io);
       BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		    this->monitors())
-	monitor->depthFinishedNormaly(limit/200);
+	monitor->depthFinishedNormally(limit/200);
     }
 #endif
   } catch (std::runtime_error& e) {
