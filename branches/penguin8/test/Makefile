@@ -107,8 +107,8 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o feature/patternLong.t.o \
 	feature/threatmate.t.o
 OPENING_OBJS = openingBook.t.o
-MOVE_PROBABILITY_OBJS = feature.t.o featureSet.t.o moveInfo.t.o \
-	stateInfo.t.o
+MOVE_PROBABILITY_OBJS = # feature.t.o featureSet.t.o moveInfo.t.o \
+#	stateInfo.t.o
 MISC_OBJS = 
 
 # qualified objects

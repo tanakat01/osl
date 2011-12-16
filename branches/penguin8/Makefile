@@ -2,16 +2,16 @@
 include makefile.conf
 ETAGS ?= etags
 
-all : third-party
+all : # third-party
 	$(MAKE) -C lib
 	$(MAKE) -C test
 	$(MAKE) -C sample
-third-party: lib/third_party/$(TCMALLOC)/Makefile lib/third_party/$(GTEST)/Makefile lib/third_party/$(PROTOBUF)/Makefile
-ifeq ($(USE_TCMALLOC),1)
-	$(MAKE) -C lib/third_party/$(TCMALLOC)
-endif
-	$(MAKE) -C lib/third_party/$(GTEST)
-	$(MAKE) -C lib/third_party/$(PROTOBUF)
+# third-party: lib/third_party/$(TCMALLOC)/Makefile lib/third_party/$(GTEST)/Makefile lib/third_party/$(PROTOBUF)/Makefile
+#ifeq ($(USE_TCMALLOC),1)
+#	$(MAKE) -C lib/third_party/$(TCMALLOC)
+#endif
+#	$(MAKE) -C lib/third_party/$(GTEST)
+#	$(MAKE) -C lib/third_party/$(PROTOBUF)
 
 prof : 
 	$(MAKE) PROFILE=true -C lib
@@ -38,12 +38,12 @@ tags:
 html:
 	cd doc; $(MAKE)
 
-lib/third_party/$(TCMALLOC)/Makefile: lib/third_party/$(TCMALLOC)/configure
-	cd lib/third_party/$(TCMALLOC); env CXX=$(CXX) ./configure --disable-cpu-profiler --disable-heap-profiler --disable-heap-checker --disable-debugalloc --enable-minimal --enable-shared=no
-lib/third_party/$(GTEST)/Makefile: lib/third_party/$(GTEST)/configure
-	cd lib/third_party/$(GTEST); env CXX=$(CXX) ./configure 
-lib/third_party/$(PROTOBUF)/Makefile: lib/third_party/$(PROTOBUF)/configure
-	cd lib/third_party/$(PROTOBUF); env CXX=$(CXX) ./configure 
+#lib/third_party/$(TCMALLOC)/Makefile: lib/third_party/$(TCMALLOC)/configure
+#	cd lib/third_party/$(TCMALLOC); env CXX=$(CXX) ./configure --disable-cpu-profiler --disable-heap-profiler --disable-heap-checker --disable-debugalloc --enable-minimal --enable-shared=no
+#lib/third_party/$(GTEST)/Makefile: lib/third_party/$(GTEST)/configure
+#	cd lib/third_party/$(GTEST); env CXX=$(CXX) ./configure 
+# lib/third_party/$(PROTOBUF)/Makefile: lib/third_party/$(PROTOBUF)/configure
+#	cd lib/third_party/$(PROTOBUF); env CXX=$(CXX) ./configure 
 
 add-utf-8-bom:
 	find . \( -name "*.h" -o -name "*.tcc" -o -name "*.cc" \) -exec nkf -w8 --overwrite {} \;
