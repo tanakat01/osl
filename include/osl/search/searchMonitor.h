@@ -24,8 +24,8 @@ namespace osl
       virtual void rootLossByCheckmate();
       virtual void depthFinishedNormally(int depth);
     };
-
   }
+  using search::SearchMonitor;
 }
 
 #endif /* OSL_SEARCHMONITOR_H */

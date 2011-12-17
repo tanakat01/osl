@@ -3,27 +3,30 @@
 #ifndef OSL_USIREPORTER_H
 #define OSL_USIREPORTER_H
 #include "osl/search/searchMonitor.h"
+#include <iosfwd>
+
 namespace osl
 {
   namespace search
   {
     struct UsiReporter
     {
-      static void newDepth(int depth);
-      static void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last, bool ignore_silent=false);
-      static void showPVExtended(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
+      static void newDepth(std::ostream& os, int depth);
+      static void showPV(std::ostream& os, int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last, bool ignore_silent=false);
+      static void showPVExtended(std::ostream& os, int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
 				 const bool *threatmate_first, const bool *threatmate_last);
-      static void rootMove(Move cur, bool allow_frequent_display=false);
-      static void timeInfo(size_t node_count, double elapsed);
-      static void hashInfo(double ratio);
+      static void rootMove(std::ostream& os, Move cur, bool allow_frequent_display=false);
+      static void timeInfo(std::ostream& os, size_t node_count, double elapsed);
+      static void hashInfo(std::ostream& os, double ratio);
     };
 
     class UsiMonitor : public SearchMonitor
     {
       Move last_root_move;
       bool extended;
+      std::ostream& os;
     public:
-      explicit UsiMonitor(bool extended);
+      UsiMonitor(bool extended, std::ostream& os);
       ~UsiMonitor();
       void newDepth(int depth);
       void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
@@ -36,6 +39,7 @@ namespace osl
       void rootLossByCheckmate();
     };
   }
+  using search::UsiMonitor;
 }
 
 

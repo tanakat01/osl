@@ -8,15 +8,14 @@
 #include <iostream>
 
 void osl::search::
-UsiReporter::newDepth(int depth)
+UsiReporter::newDepth(std::ostream& os, int depth)
 {
   if (OslConfig::usiModeInSilent())
     return;
-  std::ostream& os = std::cout;
   os << "info depth " << depth << "\n";
 }
 void osl::search::
-UsiReporter::showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last, bool ignore_silent)
+UsiReporter::showPV(std::ostream& os, int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last, bool ignore_silent)
 {
   if (OslConfig::usiModeInSilent() && ! ignore_silent)
     return;
@@ -29,7 +28,6 @@ UsiReporter::showPV(int depth, size_t node_count, double elapsed, int value, Mov
 	      << " nodes " << node_count
 	      << " nps " << static_cast<int>(node_count/elapsed)
 	      << " pv " << record::usi::show(cur) << "\n";
-  std::ostream& os = std::cout;
   os << "info depth " << depth << " seldepth " << seldepth
      << " time " << static_cast<int>(elapsed*1000) << " score cp " << value
      << " nodes " << node_count << " nps " << static_cast<int>(node_count/elapsed);
@@ -45,7 +43,7 @@ UsiReporter::showPV(int depth, size_t node_count, double elapsed, int value, Mov
 }
 
 void osl::search::
-UsiReporter::showPVExtended(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last, const bool *tfirst, const bool *tlast)
+UsiReporter::showPVExtended(std::ostream& os, int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last, const bool *tfirst, const bool *tlast)
 {
   if (OslConfig::usiModeInSilent())
     return;
@@ -53,7 +51,6 @@ UsiReporter::showPVExtended(int depth, size_t node_count, double elapsed, int va
   assert(seldepth == tlast-tfirst);
   if (last - first && *first != cur)
     ++seldepth;
-  std::ostream& os = std::cout;
   os << "info depth " << depth << " seldepth " << seldepth
      << " time " << static_cast<int>(elapsed*1000) << " score cp " << value
      << " nodes " << node_count << " nps " << static_cast<int>(node_count/elapsed);
@@ -72,7 +69,7 @@ UsiReporter::showPVExtended(int depth, size_t node_count, double elapsed, int va
 
 static osl::misc::LightMutex usi_root_move_mutex;
 void osl::search::
-UsiReporter::rootMove(Move cur, bool allow_frequent_display)
+UsiReporter::rootMove(std::ostream& os, Move cur, bool allow_frequent_display)
 {
   if (OslConfig::usiModeInSilent())
     return;
@@ -87,35 +84,32 @@ UsiReporter::rootMove(Move cur, bool allow_frequent_display)
       prev = now;
     }
   }
-  std::ostream& os = std::cout;
   os << "info currmove " << record::usi::show(cur) << "\n";
 }
 
 void osl::search::
-UsiReporter::timeInfo(size_t node_count, double elapsed)
+UsiReporter::timeInfo(std::ostream& os, size_t node_count, double elapsed)
 {
   if (OslConfig::usiModeInSilent())
     return;
-  std::ostream& os = std::cout;
-    os << "info time " << static_cast<int>(elapsed*1000)
-       << " nodes " << node_count << " nps " << static_cast<int>(node_count/elapsed) << "\n";
+  os << "info time " << static_cast<int>(elapsed*1000)
+     << " nodes " << node_count << " nps " << static_cast<int>(node_count/elapsed) << "\n";
   os << std::flush;
 }
 
 void osl::search::
-UsiReporter::hashInfo(double ratio)
+UsiReporter::hashInfo(std::ostream& os, double ratio)
 {
   if (OslConfig::usiModeInSilent())
     return;
-  std::ostream& os = std::cout;
-    os << "info hashfull " << static_cast<int>(ratio*1000) << "\n";
+  os << "info hashfull " << static_cast<int>(ratio*1000) << "\n";
   os << std::flush;
 }
 
 
 
 osl::search::
-UsiMonitor::UsiMonitor(bool ex) : extended(ex)
+UsiMonitor::UsiMonitor(bool ex, std::ostream& o) : extended(ex), os(o)
 {
 }
 
@@ -127,7 +121,7 @@ UsiMonitor::~UsiMonitor()
 void osl::search::
 UsiMonitor::newDepth(int depth)
 {
-  UsiReporter::newDepth(depth);
+  UsiReporter::newDepth(os, depth);
   last_root_move = Move();
 }
 
@@ -136,10 +130,10 @@ UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move
 		   const bool *threatmate_first, const bool *threatmate_last)
 {
   if (extended)
-    UsiReporter::showPVExtended(depth, node_count, elapsed, value, cur, first, last, 
+    UsiReporter::showPVExtended(os, depth, node_count, elapsed, value, cur, first, last, 
 				threatmate_first, threatmate_last);
   else
-    UsiReporter::showPV(depth, node_count, elapsed, value, cur, first, last);
+    UsiReporter::showPV(os, depth, node_count, elapsed, value, cur, first, last);
 }
 
 void osl::search::
@@ -152,20 +146,20 @@ void osl::search::
 UsiMonitor::rootFirstMove(Move cur)
 {
   last_root_move = cur;
-  UsiReporter::rootMove(cur, true);
+  UsiReporter::rootMove(os, cur, true);
 }
 
 void osl::search::
 UsiMonitor::timeInfo(size_t node_count, double elapsed)
 {
-  UsiReporter::timeInfo(node_count, elapsed);
-  UsiReporter::rootMove(last_root_move);
+  UsiReporter::timeInfo(os, node_count, elapsed);
+  UsiReporter::rootMove(os, last_root_move);
 }
 
 void osl::search::
 UsiMonitor::hashInfo(double ratio)
 {
-  UsiReporter::hashInfo(ratio);
+  UsiReporter::hashInfo(os, ratio);
 }
 
 void osl::search::
@@ -173,7 +167,6 @@ UsiMonitor::rootForcedMove(Move the_move)
 {
   if (OslConfig::usiModeInSilent())
     return;
-  std::ostream& os = std::cout;
   os << "info string forced move at the root: "
      << record::usi::show(the_move) << "\n";
   os << std::flush;
@@ -184,7 +177,6 @@ UsiMonitor::rootLossByCheckmate()
 {
   if (OslConfig::usiModeInSilent())
     return;
-  std::ostream& os = std::cout;
   os << "info string loss by checkmate\n";
   os << std::flush;
 }
