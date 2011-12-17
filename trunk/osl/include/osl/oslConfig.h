@@ -80,18 +80,6 @@ namespace osl
 
     static void setUsiOutputPawnValue(int new_value) { usi_output_pawn_value = new_value; }
     static int usiOutputPawnValue() { return usi_output_pawn_value; }
-    static bool forceRootWindow() { return force_root_window; }
-    static std::pair<int,int> rootWindow() 
-    { 
-      return std::make_pair(root_window_alpha, root_window_beta); 
-    }
-    static void setRootWindow(int alpha, int beta) 
-    {
-      root_window_alpha = alpha;
-      root_window_beta  = beta;
-      force_root_window = true;
-    }
-    static void resetRootWindow() { force_root_window = false; }
     /** @return 0 not testing, 1 short test, 2 long test */
     static int inUnitTest() { return in_unit_test; }
     static bool inUnitTestShort() { return in_unit_test == 1; }

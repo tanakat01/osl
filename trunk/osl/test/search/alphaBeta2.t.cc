@@ -65,7 +65,6 @@ testProblems(const Problem *problems, int numProblems, int depth)
 
 void AlphaBeta2Test::testProblems1()
 {
-  CPPUNIT_ASSERT(! OslConfig::forceRootWindow());
   testProblems(problems1, numProblems1, 600);
 }
 void AlphaBeta2Test::testProblems2()

@@ -1651,14 +1651,6 @@ AlphaBeta2(const NumEffectState& s, checkmate_t& c,
   : AlphaBeta2Tree<EvalT>(s, c, t, r)
 {
   MoveGenerator::initOnce();
-#ifndef GPSONE
-  OslConfig::UsiMode usi_mode = OslConfig::usiMode();
-  if (usi_mode) {
-    boost::shared_ptr<SearchMonitor> monitor
-      (new UsiMonitor(usi_mode == OslConfig::ExtendedUSI));
-    this->addMonitor(monitor);
-  }
-#endif
 }
 
 template <class EvalT>
@@ -1755,21 +1747,6 @@ int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
 {
   const Player Turn = this->state().turn();
-  if (OslConfig::forceRootWindow()) {
-    const double scale = this->eval.captureValue(newPtypeO(WHITE,PAWN))/2;
-    std::pair<int,int> ab = OslConfig::rootWindow();
-    ab = std::make_pair((int)(ab.first*scale/OslConfig::usiOutputPawnValue()),
-			(int)(ab.second*scale/OslConfig::usiOutputPawnValue()));
-    if (ab.first % 2 == 0) 
-      ab.first += (ab.first > 0) ? 1 : -1;
-    if (ab.second % 2 == 0) 
-      ab.second += (ab.second > 0) ? 1 : -1;
-    if (eval::betterThan(Turn, ab.first, ab.second))
-      ab = std::make_pair(ab.second, ab.first);
-    Window root_window(Turn, ab.first, ab.second);
-    assert(root_window.isConsistent());
-    return alphaBetaSearchRoot(root_window, best_move, limit);
-  }
   Window root_window = this->fullWindow(Turn);
   return alphaBetaSearchRoot(root_window, best_move, limit);
 }
@@ -1796,18 +1773,6 @@ computeBestMoveIteratively(int limit, const int step,
 	      << " iteration " << this->nextIterationCoefficient()
 	      << " mem " << std::fixed << std::setprecision(2)
 	      << OslConfig::memoryUseRatio()*100.0 << "%";
-    if (OslConfig::forceRootWindow()) {
-      std::pair<int,int> ab = OslConfig::rootWindow();
-      if (ab.first == ab.second)
-	std::cerr << " root-null-window "
-		  << (ab.first*100.0/OslConfig::usiOutputPawnValue());
-      else
-	std::cerr << " root-window ["
-		  << (ab.first*100.0/OslConfig::usiOutputPawnValue())
-		  << ", "
-		  << (ab.second*100.0/OslConfig::usiOutputPawnValue())
-		  << "]";
-    }
     std::cerr << "\n";
   }
   initial_limit = std::min(initial_limit, limit);
@@ -2467,8 +2432,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     const double scale = OslConfig::usiOutputPawnValue()*2.0
       / this->eval.captureValue(newPtypeO(alt(P),PAWN));
-    const int value = OslConfig::forceRootWindow() 
-      ? ValueNone : this->winByCheckmate(alt(P));
+    const int value = this->winByCheckmate(alt(P));
     BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
 		  this->monitors())
       monitor->showPV(limit/200, this->recorder.allNodeCount(),
