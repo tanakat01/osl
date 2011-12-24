@@ -28,6 +28,7 @@
 #include "osl/stl/vector.h"
 #include "osl/stl/slist.h"
 #include "osl/stat/ratio.h"
+#include "osl/hash/hashRandomPair.h"
 #include "osl/misc/align16New.h"
 #include "osl/oslConfig.h"
 #include <boost/tuple/tuple.hpp>
@@ -1861,6 +1862,14 @@ Dfpn::attack()
 	unsigned int proof, disproof;
 	LibertyEstimator::attackH(P, tree->state, info_modified, 
 				  node.moves[i], proof, disproof);
+#ifndef MINIMAL
+	if (HashRandomPair::initialized()) {
+	  // randomness presented by Hoki2011 (zero by default)
+	  std::pair<char,char> randomness = HashRandomPair::value(new_key);
+	  proof    += randomness.first;
+	  disproof += randomness.second;
+	}
+#endif
 	node.children[i].proof_disproof = ProofDisproof(proof, disproof);
       }
       if (node.children[i].proof_disproof == ProofDisproof::NoEscape()
@@ -2319,6 +2328,21 @@ Dfpn::defense()
 	    }
 	    break;
 	  }
+	  else {
+#ifndef MINIMAL
+	    if (HashRandomPair::initialized()) {
+	      // randomness presented by Hoki2011 (zero by default)
+	      std::pair<char,char> randomness = HashRandomPair::value(new_key);
+	      if (randomness.first || randomness.second) {
+		unsigned int proof    = node.children[i].proof();
+		unsigned int disproof = node.children[i].disproof();
+		proof    += randomness.first;
+		disproof += randomness.second;
+		node.children[i].proof_disproof = ProofDisproof( proof, disproof );
+	      }
+	    }
+#endif
+	  }	  
 #ifdef DISPROOF_AVERAGE
 	  ++frontier_count;
 	  sum_frontier_disproof += node.children[i].proof_disproof.disproof();
