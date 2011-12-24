@@ -8,7 +8,7 @@
 #include <boost/noncopyable.hpp>
 #include <cmath>
 
-int osl::hash::HashRandom::table[osl::hash::HashRandom::Length];
+osl::CArray<int,osl::hash::HashRandom::Length> osl::hash::HashRandom::table;
 
 // ---------------------------------------------------------------
 // 2009-06-12 A slightly modified version of boost::normal_distribution is defined here.
