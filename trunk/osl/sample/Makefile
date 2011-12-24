@@ -35,7 +35,7 @@ PERFORMANCE_SRCS = isCheckPerf.cc \
   pin_perf.cc uniqueStorePerf.cc \
   progress_perf.cc rating-perf.cc see-perf.cc simpleMovePerf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc  fixedDepthSearchPerf.cc
-EVAL_SRCS = show-state.cc show-progresseval.cc show-eval.cc 
+EVAL_SRCS = show-state.cc show-progresseval.cc show-eval.cc  show-eval2.cc 
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc printNcores.cc hash-dump.cc
@@ -47,7 +47,8 @@ RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc csa-to-kisen.cc kisen-to-csa.cc \
 	      count-win-loss.cc win-rate-openingbook-weight-level.cc \
               all-states2.cc find-states.cc check-ki2.cc showRecord.cc \
-	      kakinoki-to-csa.cc csa-to-kifu.cc kifu-to-myshogi.cc showRecord.cc
+	      kakinoki-to-csa.cc csa-to-kifu.cc kifu-to-myshogi.cc showRecord.cc \
+	last-position.cc 
 MISC_SRCS = showCores.cc showMemory.cc convert.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \

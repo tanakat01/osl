@@ -30,7 +30,7 @@ namespace osl
 
         if (line.empty() || line.at(0) == '*')
           return OK;
-        else if (line.size() > 10 && line.substr(0,10) == (K_KAISHI+K_NICHIJI+K_COLON))
+        else if (line.size() > 10 && line.substr(0,10) == (K_KAISHI K_NICHIJI K_COLON))
         {
           Record *record = rv.getRecord();
           std::string date_str(line.substr(10)); // this may or may not include HH:MM
@@ -46,27 +46,27 @@ namespace osl
           // you can check it date.is_special()
           return OK;
         }
-        else if (line.size() > 6 && line.substr(0,6) == (K_BLACK+K_COLON))
+        else if (line.size() > 6 && line.substr(0,6) == (K_BLACK K_COLON))
         {
           Record *record = rv.getRecord();
           const std::string player_name(line.substr(6));
           record->setPlayer(osl::BLACK, player_name);
           return OK;
         }
-        else if (line.size() > 6 && line.substr(0,6) == (K_WHITE+K_COLON))
+        else if (line.size() > 6 && line.substr(0,6) == (K_WHITE K_COLON))
         {
           Record *record = rv.getRecord();
           const std::string player_name(line.substr(6));
           record->setPlayer(osl::WHITE, player_name);
           return OK;
         }
-        else if (line.size() > 6 && line.substr(0,6) == (K_KISEN+K_COLON))
+        else if (line.size() > 6 && line.substr(0,6) == (K_KISEN K_COLON))
         {
           Record *record = rv.getRecord();
           record->setTounamentName(line.substr(6));
           return OK;
         }
-        else if (line.size() > 8 && line.substr(0,8) == (K_TEAIWARI+K_COLON))
+        else if (line.size() > 8 && line.substr(0,8) == (K_TEAIWARI K_COLON))
           return KOMAOCHI;
         else if (line.substr(0,2) != K_BLACK_SIGN && line.substr(0,2) != K_WHITE_SIGN)
           return OK;
@@ -329,7 +329,7 @@ ki2::show(const Move *first, const Move *last,
   std::string ret = show(*first, state, prev);
   if (threatmate_first != threatmate_last
       && *threatmate_first++)
-    ret += "(" + record::K_TSUMERO + ")";
+    ret += "(" K_TSUMERO ")";
   for (; first+1 != last; ++first) {
     if (first->isInvalid())
       break;
@@ -337,7 +337,7 @@ ki2::show(const Move *first, const Move *last,
     ret += show(*(first+1), state, *first);
     if (threatmate_first != threatmate_last
 	&& *threatmate_first++)
-      ret += "(" + record::K_TSUMERO + ")";
+      ret += "(" K_TSUMERO ")";
   }
   return ret;
 }

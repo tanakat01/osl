@@ -47,6 +47,7 @@ namespace osl
       void showRatio(std::ostream& os, const Histogram& numerator) const;
     };
   } // namespace stat
+  using stat::Histogram;
 } // namespace osl
 
 #endif /* _HISTOGRAM_H */

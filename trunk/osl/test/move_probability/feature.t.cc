@@ -199,7 +199,7 @@ void MPFeatureTest::testLureDefender()
   MoveStack history;
   {
     NumEffectState state(CsaString(
-			   "P1 * -OU *  * -GI * +RY  *  * \n"
+			   "P1 * -OU *  * -GI * +RY *  * \n"
 			   "P2 *  *  *  * -KI *  *  *  * \n"
 			   "P3 *  *  * +FU *  *  *  *  * \n"
 			   "P4 *  *  *  *  *  * -GI *  * \n"

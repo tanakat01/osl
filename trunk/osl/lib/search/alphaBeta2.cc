@@ -1449,7 +1449,7 @@ showPV(std::ostream& os, int result, Move m, char stable_char) const
 	= this->table->find(HashKey(state));
       if (record && 
 	  record->threatmate().isThreatmate(state.turn()))
-	str += "(" + record::K_TSUMERO + ")";
+	str += "(" K_TSUMERO ")";
     }
     std::string converted = IconvConvert::eucToLang(str);
     if (! converted.empty())

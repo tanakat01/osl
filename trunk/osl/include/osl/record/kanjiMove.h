@@ -40,6 +40,8 @@ namespace osl
 
       Square toSquare(const std::string&) const;
       Ptype toPtype(const std::string&) const;
+
+      static const KanjiMove& instance();
     private:
       typedef std::list<Move> found_moves_t;
       void selectCandidates(found_moves_t& found, 
@@ -53,7 +55,6 @@ namespace osl
       str2piece_t str2piece;
       bool verbose;
     };
-
   } // record
 } // osl
 
