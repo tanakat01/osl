@@ -58,7 +58,7 @@ namespace osl
 	return info;
       }
       void csaParseLine(boost::shared_ptr<RecordVisitor>& rv, std::string s,
-			CArray<bool,9>& line_parsed,
+			CArray<bool,9>& board_parsed,
 			bool parse_move_comment=true)
       {
 	Record *rec=rv->getRecord();
@@ -102,7 +102,7 @@ namespace osl
 	case 'P': /* 開始盤面 */
 	  switch(s.at(1)){
 	  case 'I': /* 平手初期配置 */
-	    line_parsed.fill(true);
+	    board_parsed.fill(true);
 	    state->init(HIRATE);
 	    break;
 	  case '+': /* 先手の駒 */
@@ -123,9 +123,11 @@ namespace osl
 	  default:
 	    if(isdigit(s.at(1))){
 	      const int y=s.at(1)-'0';
-	      line_parsed[y-1] = true;
+	      board_parsed[y-1] = true;
 	      for(unsigned int x=9,i=2;i<s.length();i+=3,x--){
-		if(s.at(i)==' ') continue;
+		if (s.at(i) == ' ' && s.substr(i,2)!=" *")
+		  throw CsaIOError("parse board error " + s);
+		if (s.substr(i,2)==" *") continue;
 		Player pl=csa::charToPlayer(s.at(i));
 		Square pos(x,y);
 		Ptype ptype=csa::strToPtype(s.substr(i+1,2));
@@ -215,7 +217,7 @@ InputStream::load(Record* rec)
   rv->setState(&state);
   rv->setRecord(rec);
   std::string line;
-  CArray<bool, 9> line_parsed = {{ false }};
+  CArray<bool, 9> board_parsed = {{ false }};
   while (std::getline(is, line)) 
   {
     // quick hack for \r
@@ -228,10 +230,10 @@ InputStream::load(Record* rec)
     BOOST_FOREACH(std::string e, elements) {
       boost::algorithm::trim(e);
       boost::algorithm::trim_left(e);
-      csaParseLine(rv, e, line_parsed, !OslConfig::inUnitTest());
+      csaParseLine(rv, e, board_parsed, !OslConfig::inUnitTest());
     }
   }
-  if (*std::min_element(line_parsed.begin(), line_parsed.end()) == false)
+  if (*std::min_element(board_parsed.begin(), board_parsed.end()) == false)
     throw CsaIOError("incomplete position description in csaParseLine");
   assert(state.isConsistent());
 }

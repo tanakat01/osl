@@ -424,7 +424,7 @@ void OracleProverTest::testCheck()
       "P5 *  * -KE * +FU *  * +FU *\n"
       "P6-KE *  * +FU+GI-FU *  * +FU\n"
       "P7 *  * -UM+GI *  * -FU *  *\n"
-      "P8 *  *  *  *  *  * -KI  *  * \n"
+      "P8 *  *  *  *  *  * -KI *  * \n"
       "P9 * +OU *  *  *  *  *  * -NG\n"
       "P+00HI00KI00KE00KY00FU00FU00FU00FU\n"
       "P-00KY00FU\n"

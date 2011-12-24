@@ -125,7 +125,7 @@ void PawnDropCheckmateTest::testOne()
     "P5 *  *  *  *  *  *  *  *  * \n"
     "P6 *  *  * -KI *  *  *  *  * \n"
     "P7 *  *  *  *  *  *  *  *  * \n"
-    "P8 *  * +KY+OU+KE  *  *  *  * \n"
+    "P8 *  * +KY+OU+KE *  *  *  * \n"
     "P9-RY *  *  *  *  *  *  *  * \n"
     "P+00FU\n"
     "P-00AL\n"

@@ -18,6 +18,7 @@ namespace osl
     {
       Move strToMove(const std::string&, const SimpleState&, 
 		     Move last_move=Move());
+      std::pair<Player,Ptype> strToPiece(const std::string&);
 
       class InputStream : public IRecordStream
       {
