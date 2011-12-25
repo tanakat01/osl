@@ -125,9 +125,13 @@ namespace osl
 	      const int y=s.at(1)-'0';
 	      board_parsed[y-1] = true;
 	      for(unsigned int x=9,i=2;i<s.length();i+=3,x--){
-		if (s.at(i) == ' ' && s.substr(i,2)!=" *")
-		  throw CsaIOError("parse board error " + s);
-		if (s.substr(i,2)==" *") continue;
+		if (s.at(i) != '+' && s.at(i) != '-' && s.find(" *",i)!=i) {
+		  if (OslConfig::inUnitTest())
+		    throw CsaIOError("parse board error " + s);
+		  else
+		    std::cerr << "possible typo for empty square " << s << "\n";
+		}   
+		if (s.at(i) != '+' && s.at(i) != '-') continue;
 		Player pl=csa::charToPlayer(s.at(i));
 		Square pos(x,y);
 		Ptype ptype=csa::strToPtype(s.substr(i+1,2));
