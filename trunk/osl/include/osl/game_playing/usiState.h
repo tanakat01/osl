@@ -4,6 +4,7 @@
 #define OSL_USISTATE_H
 #include "osl/state/numEffectState.h"
 #include "osl/stl/vector.h"
+#include "osl/container/moveVector.h"
 
 namespace osl
 {
@@ -18,8 +19,15 @@ namespace osl
       UsiState();
       ~UsiState();
 
+      void parseUsi(const std::string&);
+      void openFile(std::string);
       bool isSuccessorOf(const UsiState& parent);
       const NumEffectState currentState() const;
+
+      const std::string usiString() const;
+      const std::string usiBoard() const;
+      void parseIgnoreMoves(const std::string& line,
+			    MoveVector& ignore_moves) const;
     };
   }
   using game_playing::UsiState;
