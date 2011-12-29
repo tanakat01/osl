@@ -1,6 +1,12 @@
 /* usiState.cc
  */
 #include "osl/game_playing/usiState.h"
+#include "osl/record/ki2.h"
+#include "osl/record/kakinoki.h"
+#include "osl/record/csaRecord.h"
+#include "osl/record/usi.h"
+#include <boost/algorithm/string/predicate.hpp>
+#include <boost/algorithm/string/trim.hpp>
 #include <boost/foreach.hpp>
 osl::game_playing::
 UsiState::UsiState() : initial_state(HIRATE), aborted(false) 
@@ -29,6 +35,77 @@ UsiState::currentState() const
     state.makeMove(m);
   return state;
 }
+
+void osl::game_playing::
+UsiState::parseUsi(const std::string& line)
+{
+  assert(line.find("position") == 0);
+  record::usi::parse(line.substr(8), initial_state, moves);
+}
+
+void osl::game_playing::
+UsiState::openFile(std::string filename)
+{
+  boost::algorithm::trim(filename);
+  boost::algorithm::trim_left(filename);
+  Record record;
+  if (boost::algorithm::iends_with(filename, ".ki2"))
+  {
+    const Ki2File ki2(filename);
+    record = ki2.getRecord();
+  }
+  else if (boost::algorithm::iends_with(filename, ".kif"))
+  {
+    const KakinokiFile kif(filename);
+    record = kif.getRecord();
+  }
+  else
+  {
+    const CsaFile csa(filename.c_str());
+    record = csa.getRecord();
+  }
+  initial_state = record.getInitialState();
+  moves = record.getMoves();
+}
+
+const std::string osl::game_playing::
+UsiState::usiString() const
+{
+  std::string ret;
+  ret.reserve(16+90+10+5*moves.size());
+  ret = "position ";
+  ret += record::usi::show(initial_state);
+  ret += " moves";
+  BOOST_FOREACH(Move move, moves) {
+    ret += " ";
+    ret += record::usi::show(move);
+  }
+  return ret;
+}
+
+const std::string osl::game_playing::
+UsiState::usiBoard() const
+{
+  std::string ret = "position ";
+  ret += record::usi::show(currentState());
+  return ret;
+}
+
+void osl::game_playing::
+UsiState::parseIgnoreMoves(const std::string& line,
+			   MoveVector& ignore_moves) const
+{
+  assert(line.find("ignore_moves") == 0);
+  std::istringstream is(line);
+  std::string word;
+  is >> word;
+  NumEffectState state(currentState());
+  ignore_moves.clear();
+  while (is >> word) {
+    ignore_moves.push_back(record::usi::strToMove(word, state));
+  }
+}
+
 
 // ;;; Local Variables:
 // ;;; mode:c++
