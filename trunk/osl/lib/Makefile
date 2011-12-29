@@ -161,7 +161,8 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	alphaBetaPlayer.o bookPlayer.o timeKeeper.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	speculativeSearchPlayer.o speculativeModel.o \
-	speculativeAllMoves.o 
+	speculativeAllMoves.o \
+	usiState.o usiResponse.o
 ANNOTATE_OBJS = analyzer.o facade.o analysesResult.o
 THREATMATE_OBJS = kfendPredictor.o richPredictor.o treePredictor.o mlPredictor.o 
 
