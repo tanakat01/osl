@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <cassert>
 #include <string>
+#include <sstream>
 
 /* ------------------------------------------------------------------------- */
 
@@ -179,6 +180,18 @@ show(Piece piece)
   assert(unpromote(piece.ptype()) == Piece_Table.getPtypeOf(piece.number()));
   return show(piece.owner()) 
     + show(piece.ptype());
+}
+
+const std::string osl::record::csa::
+show(const Move *first, const Move *last)
+{
+  std::ostringstream out;
+  for (; first != last; ++first) {
+    if (first->isInvalid())
+      break;
+    out << show(*first);
+  }
+  return out.str();
 }
 
 /* ------------------------------------------------------------------------- */

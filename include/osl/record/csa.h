@@ -32,6 +32,7 @@ namespace osl
       const std::string show(Ptype);
       const std::string show(Piece);
       const std::string show(Player);
+      const std::string show(const Move *first, const Move *last);
 
       const std::string show(Move, std::string& buf);
       const std::string show(Square, std::string& buf, size_t offset=0);
