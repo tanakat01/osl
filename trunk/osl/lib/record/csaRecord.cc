@@ -70,11 +70,16 @@ namespace osl
 	switch(s.at(0)){
  	case '\'': /* コメント行 */
 	  if (s.substr(1,2) == "* ")
-	    rv->getLastMove()->addComment(s.substr(3));
+          {
+	    MoveRecord *mr = rv->getLastMove();
+            if (mr)
+              mr->addComment(s.substr(3));
+          }
 	  else if (s.substr(1,2) == "**" && parse_move_comment) 
 	  {
 	    MoveRecord *mr = rv->getLastMove();
-	    rv->getLastMove()->info = makeInfo(*state, s.substr(3), mr ? mr->getMove() : Move::INVALID());
+            if (mr)
+              mr->info = makeInfo(*state, s.substr(3), mr->getMove());
 	  }
 	  return;
 	case '$': /* コメント行 */
@@ -161,8 +166,12 @@ namespace osl
 	  break;
 	}
 	case 'T':
-	  (rv->getLastMove())->setTime(atoi(s.c_str()+1));
+        {
+          MoveRecord *mr = rv->getLastMove();
+          if (mr)
+            mr->setTime(atoi(s.c_str()+1));
 	  return;
+        }
 	case '%':
 	  if (s.find("%TORYO") == 0 || s.find("%ILLEGAL_MOVE") == 0)
 	    rec->setResult((state->turn() == BLACK) 
