@@ -5,6 +5,7 @@
 #include "osl/game_playing/usiState.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
+#include "osl/container/moveLogProbVector.h"
 #include <string>
 namespace osl
 {
@@ -21,9 +22,10 @@ namespace osl
       
       bool hasImmediateResponse(const std::string& command,
 				std::string& out);
+      void genmoveProbability(int limit, MoveLogProbVector& out);
     private:
-      MoveVector generate_good_moves();
-      void genmove_probability(int limit, std::string& out);
+      MoveVector generateGoodMoves();
+      void genmoveProbability(int limit, std::string& out);
       void genmove(std::string& out);
       void csashow(const NumEffectState& state, std::string& out);
       void csamove(const NumEffectState& state, const std::string& str,
