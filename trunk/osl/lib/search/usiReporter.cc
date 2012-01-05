@@ -109,7 +109,8 @@ UsiReporter::hashInfo(std::ostream& os, double ratio)
 
 
 osl::search::
-UsiMonitor::UsiMonitor(bool ex, std::ostream& o) : extended(ex), os(o)
+UsiMonitor::UsiMonitor(bool ex, std::ostream& o, double s)
+  : silent_period(s), extended(ex), os(o)
 {
 }
 
@@ -119,32 +120,59 @@ UsiMonitor::~UsiMonitor()
 }
 
 void osl::search::
+UsiMonitor::showDeferred()
+{
+  if (depth0.elapsedSeconds() < silent_period || deferred.empty())
+    return;
+  os << deferred << std::flush;
+  deferred.clear();
+}
+
+void osl::search::
 UsiMonitor::newDepth(int depth)
 {
-  UsiReporter::newDepth(os, depth);
   last_root_move = Move();
+  if (depth == 0) {
+    depth0 = MilliSeconds::now();
+    return;
+  }
+  if (depth0.elapsedSeconds() >= silent_period) {
+    showDeferred();
+    UsiReporter::newDepth(os, depth);
+  }
 }
 
 void osl::search::
 UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
 		   const bool *threatmate_first, const bool *threatmate_last)
 {
+  std::ostream *os = &(this->os);
+  const bool defer = depth0.elapsedSeconds() < silent_period;
+  std::ostringstream ss;
+  if (defer)
+    os = &ss;
   if (extended)
-    UsiReporter::showPVExtended(os, depth, node_count, elapsed, value, cur, first, last, 
+    UsiReporter::showPVExtended(*os, depth, node_count, elapsed, value, cur, first, last, 
 				threatmate_first, threatmate_last);
   else
-    UsiReporter::showPV(os, depth, node_count, elapsed, value, cur, first, last);
+    UsiReporter::showPV(*os, depth, node_count, elapsed, value, cur, first, last);
+  if (defer)
+    deferred = ss.str();
+  else
+    deferred.clear();
 }
 
 void osl::search::
 UsiMonitor::rootMove(Move cur)
 {
+  showDeferred();
   last_root_move = cur;
 }
 
 void osl::search::
 UsiMonitor::rootFirstMove(Move cur)
 {
+  showDeferred();
   last_root_move = cur;
   UsiReporter::rootMove(os, cur, true);
 }
@@ -152,6 +180,7 @@ UsiMonitor::rootFirstMove(Move cur)
 void osl::search::
 UsiMonitor::timeInfo(size_t node_count, double elapsed)
 {
+  showDeferred();
   UsiReporter::timeInfo(os, node_count, elapsed);
   UsiReporter::rootMove(os, last_root_move);
 }
@@ -159,6 +188,7 @@ UsiMonitor::timeInfo(size_t node_count, double elapsed)
 void osl::search::
 UsiMonitor::hashInfo(double ratio)
 {
+  showDeferred();
   UsiReporter::hashInfo(os, ratio);
 }
 
@@ -167,6 +197,7 @@ UsiMonitor::rootForcedMove(Move the_move)
 {
   if (OslConfig::usiModeInSilent())
     return;
+  showDeferred();
   os << "info string forced move at the root: "
      << record::usi::show(the_move) << "\n";
   os << std::flush;
@@ -177,6 +208,7 @@ UsiMonitor::rootLossByCheckmate()
 {
   if (OslConfig::usiModeInSilent())
     return;
+  deferred.clear();
   os << "info string loss by checkmate\n";
   os << std::flush;
 }

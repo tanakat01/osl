@@ -3,6 +3,7 @@
 #ifndef OSL_USIREPORTER_H
 #define OSL_USIREPORTER_H
 #include "osl/search/searchMonitor.h"
+#include "osl/misc/milliSeconds.h"
 #include <iosfwd>
 
 namespace osl
@@ -23,10 +24,13 @@ namespace osl
     class UsiMonitor : public SearchMonitor
     {
       Move last_root_move;
+      std::string deferred;
+      double silent_period;
       bool extended;
+      MilliSeconds depth0;
       std::ostream& os;
     public:
-      UsiMonitor(bool extended, std::ostream& os);
+      UsiMonitor(bool extended, std::ostream& os, double silent=0.5);
       ~UsiMonitor();
       void newDepth(int depth);
       void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
@@ -37,6 +41,8 @@ namespace osl
       void hashInfo(double ratio);
       void rootForcedMove(Move the_move);
       void rootLossByCheckmate();
+    private:
+      void showDeferred();
     };
   }
   using search::UsiMonitor;
