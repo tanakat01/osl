@@ -26,7 +26,7 @@ UsiResponse::~UsiResponse()
 }
 
 osl::MoveVector osl::game_playing::
-UsiResponse::generate_good_moves()
+UsiResponse::generateGoodMoves()
 {
   GameState state(usi_state.initial_state);
   BOOST_FOREACH(Move m, usi_state.moves) 
@@ -44,7 +44,7 @@ UsiResponse::generate_good_moves()
 }
 
 void osl::game_playing::
-UsiResponse::genmove_probability(int limit, std::string& out)
+UsiResponse::genmoveProbability(int limit, MoveLogProbVector& out)
 {
   GameState gstate(usi_state.initial_state);
   BOOST_FOREACH(Move m, usi_state.moves) 
@@ -74,22 +74,30 @@ UsiResponse::genmove_probability(int limit, std::string& out)
     if (moves[i].logProb() <= moves[i-1].logProb() && moves[i-1].logProb()+1<=limit)
       moves[i].setLogProb(moves[i-1].logProb()+1);
 
-  MoveVector good_moves = generate_good_moves();
+  MoveVector good_moves = generateGoodMoves();
+  BOOST_FOREACH(MoveLogProb move, moves) 
+    if (good_moves.isMember(move.move())) 
+      out.push_back(move);
+}
+
+void osl::game_playing::
+UsiResponse::genmoveProbability(int limit, std::string& out)
+{
+  MoveLogProbVector moves;
+  genmoveProbability(limit, moves);
   out = "genmove_probability";
   BOOST_FOREACH(MoveLogProb move, moves) {
-    if (good_moves.isMember(move.move())) {
-      out += " ";
-      out += record::usi::show(move.move());
-      out += " ";
-      out += boost::lexical_cast<std::string>(move.logProb());
-    }
+    out += " ";
+    out += record::usi::show(move.move());
+    out += " ";
+    out += boost::lexical_cast<std::string>(move.logProb());
   }
 }
 
 void osl::game_playing::
 UsiResponse::genmove(std::string& out)
 {
-  MoveVector moves = generate_good_moves();
+  MoveVector moves = generateGoodMoves();
   out = "genmove";
   BOOST_FOREACH(Move move, moves) {
     out += " ";
@@ -192,7 +200,7 @@ UsiResponse::hasImmediateResponse(const std::string& command,
     std::istringstream is(command.substr(strlen("genmove_probability")));
     if (is >> value)
       limit = value;
-    genmove_probability(limit, out);
+    genmoveProbability(limit, out);
     return true;
   }
   if (command.find("genmove") == 0) {
