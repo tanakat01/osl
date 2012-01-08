@@ -6,8 +6,8 @@ my %options=();
 getopts("t:w:p:s:",\%options);
 
 my $total = $options{t} ? $options{t} : 20;
-my $win   = $options{w} ? $options{w} : $total/2;
-my $p     = $options{p} ? $options{p} : 0.5;
+my $win   = defined $options{w} ? $options{w} : $total/2;
+my $p     = defined $options{p} ? $options{p} : 0.5;
 my $significance = $options{'s'} ? $options{'s'} : 0.05;
 
 my $prob = &probability_cumulative($p, $total, $win);
