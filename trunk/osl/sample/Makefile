@@ -35,7 +35,8 @@ PERFORMANCE_SRCS = isCheckPerf.cc \
   pin_perf.cc uniqueStorePerf.cc \
   progress_perf.cc rating-perf.cc see-perf.cc simpleMovePerf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc  fixedDepthSearchPerf.cc
-EVAL_SRCS = show-state.cc show-progresseval.cc show-eval.cc  show-eval2.cc 
+EVAL_SRCS = show-state.cc show-progresseval.cc show-eval.cc  show-eval2.cc \
+  openmidending-stat.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc printNcores.cc hash-dump.cc
