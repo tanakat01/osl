@@ -35,7 +35,7 @@ namespace osl
 
       struct OpenMidEndingEvalDebugInfo
       {
-        enum
+        enum StageFeature
         {
           KING_PIECE_RELATIVE,
           PIECE_STAND,
@@ -100,7 +100,7 @@ namespace osl
           ATTACK_MAJORS_IN_BASE,
           STAGE_FEATURE_LIMIT
         };
-        enum
+        enum ProgressIndependentFeature
         {
           PIECE,
           BISHOP_EXCHANGE_SILVER_KING, // recalculated_value
@@ -114,6 +114,9 @@ namespace osl
         int progress;
         CArray<int, PROGRESS_INDEPENDENT_FEATURE_LIMIT> progress_independent_values;
         CArray<MultiInt, STAGE_FEATURE_LIMIT> stage_values;
+
+	static const char *name(ProgressIndependentFeature);
+	static const char *name(StageFeature);
       };
 
       class OpenMidEndingEval
