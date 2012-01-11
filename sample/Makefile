@@ -39,7 +39,7 @@ EVAL_SRCS = show-state.cc show-progresseval.cc show-eval.cc  show-eval2.cc \
   openmidending-stat.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
-	printPtypeO.cc printNcores.cc hash-dump.cc
+	printPtypeO.cc hash-dump.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc openingStatistics.cc \
 	compare-book.cc show-moves.cc
 RATING_SRCS = ratingstat.cc probability.cc topn.cc
