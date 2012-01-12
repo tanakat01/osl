@@ -54,12 +54,12 @@ MISC_SRCS = showCores.cc showMemory.cc convert.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
 	show_repetition.cc show-effect.cc \
-	progress/show-state.cc \
+	progress/show-state.cc progress/progress.cc\
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
 	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) \
 	$(patsubst %.cc,misc/%.cc,$(MISC_SRCS))
-SEARCH_SRCS = 	sort.cc \
+SEARCH_SRCS = 	sort.cc pass.cc  \
 	find-losing-moves.cc find-uplevel-king.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	quiescence/quiescence2stat.cc \
