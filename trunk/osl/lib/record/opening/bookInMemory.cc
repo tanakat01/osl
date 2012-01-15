@@ -18,13 +18,13 @@ BookInMemory::~BookInMemory()
 }
 
 int osl::record::opening::
-BookInMemory::readRecursive(const HashKey& key, int index, WeightedBook& book, int depth, int parent_visit)
+BookInMemory::readRecursive(const HashKey& key, int index, WeightedBook& book, int depth, int /*parent_visit*/)
 {
-  const int depth_threshold = 60, visit_threshold = 10, scale = 8;
+  const int depth_threshold = 60, visit_threshold = 4, scale = 16;
   if (depth > depth_threshold || table.find(key) != table.end())
     return 0;
   const int visit = book.getBlackWinCount(index)+book.getWhiteWinCount(index);
-  if (visit < visit_threshold || (depth > 0 && visit*scale < parent_visit))
+  if (visit < visit_threshold)
     return 0;
   const vector<record::opening::WMove>& moves = book.getMoves(index);
   FixedCapacityVector<std::pair<int, Move>, 40> children;
@@ -32,7 +32,7 @@ BookInMemory::readRecursive(const HashKey& key, int index, WeightedBook& book, i
   {
     const HashKey child = key.newMakeMove(move.getMove());
     const int cv = readRecursive(child, move.getStateIndex(), book, depth+1, visit);
-    if (cv < visit_threshold)
+    if (cv < visit_threshold || cv*scale < visit)
       continue;
     children.push_back(std::make_pair(cv, move.getMove()));
     if (children.size() == children.capacity())
