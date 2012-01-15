@@ -4,6 +4,7 @@
 #define OSL_USIREPORTER_H
 #include "osl/search/searchMonitor.h"
 #include "osl/misc/milliSeconds.h"
+#include <boost/asio/ip/udp.hpp>
 #include <iosfwd>
 
 namespace osl
@@ -29,9 +30,13 @@ namespace osl
       bool extended;
       MilliSeconds depth0;
       std::ostream& os;
+      boost::asio::ip::udp::socket *udp_socket;
+      boost::asio::ip::udp::endpoint *udp_endpoint;
     public:
       UsiMonitor(bool extended, std::ostream& os, double silent=0.5);
       ~UsiMonitor();
+      void setUdpLogging(boost::asio::ip::udp::socket *,
+			 boost::asio::ip::udp::endpoint *);
       void newDepth(int depth);
       void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
 		  const bool *threatmate_first, const bool *threatmate_last);

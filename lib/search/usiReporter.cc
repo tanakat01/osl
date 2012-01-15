@@ -110,7 +110,7 @@ UsiReporter::hashInfo(std::ostream& os, double ratio)
 
 osl::search::
 UsiMonitor::UsiMonitor(bool ex, std::ostream& o, double s)
-  : silent_period(s), extended(ex), os(o)
+  : silent_period(s), extended(ex), os(o), udp_socket(0), udp_endpoint(0)
 {
 }
 
@@ -125,6 +125,11 @@ UsiMonitor::showDeferred()
   if (depth0.elapsedSeconds() < silent_period || deferred.empty())
     return;
   os << deferred << std::flush;
+  if (udp_socket) {
+    boost::system::error_code ignored_error;
+    udp_socket->send_to(boost::asio::buffer(deferred.c_str()), *udp_endpoint,
+			0, ignored_error);
+  }
   deferred.clear();
 }
 
@@ -146,20 +151,25 @@ void osl::search::
 UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
 		   const bool *threatmate_first, const bool *threatmate_last)
 {
-  std::ostream *os = &(this->os);
   const bool defer = depth0.elapsedSeconds() < silent_period;
   std::ostringstream ss;
-  if (defer)
-    os = &ss;
   if (extended)
-    UsiReporter::showPVExtended(*os, depth, node_count, elapsed, value, cur, first, last, 
+    UsiReporter::showPVExtended(ss, depth, node_count, elapsed, value, cur, first, last, 
 				threatmate_first, threatmate_last);
   else
-    UsiReporter::showPV(*os, depth, node_count, elapsed, value, cur, first, last);
+    UsiReporter::showPV(ss, depth, node_count, elapsed, value, cur, first, last);
   if (defer)
     deferred = ss.str();
-  else
+  else {
+    std::string msg = ss.str();
+    os << msg << std::flush;
+    if (udp_socket) {
+      boost::system::error_code ignored_error;
+      udp_socket->send_to(boost::asio::buffer(msg.c_str()), *udp_endpoint, 0,
+			  ignored_error);
+    }
     deferred.clear();
+  }
 }
 
 void osl::search::
@@ -181,7 +191,17 @@ void osl::search::
 UsiMonitor::timeInfo(size_t node_count, double elapsed)
 {
   showDeferred();
-  UsiReporter::timeInfo(os, node_count, elapsed);
+  {
+    std::ostringstream ss;
+    UsiReporter::timeInfo(ss, node_count, elapsed);
+    std::string msg = ss.str();
+    os << msg << std::flush;
+    if (udp_socket) {
+      boost::system::error_code ignored_error;
+      udp_socket->send_to(boost::asio::buffer(msg.c_str()), *udp_endpoint, 0,
+			  ignored_error);
+    }    
+  }
   UsiReporter::rootMove(os, last_root_move);
 }
 
@@ -211,6 +231,14 @@ UsiMonitor::rootLossByCheckmate()
   deferred.clear();
   os << "info string loss by checkmate\n";
   os << std::flush;
+}
+
+void osl::search::
+UsiMonitor::setUdpLogging(boost::asio::ip::udp::socket *s,
+			  boost::asio::ip::udp::endpoint *e)
+{
+  udp_socket = s;
+  udp_endpoint = e;
 }
 
 // ;;; Local Variables:
