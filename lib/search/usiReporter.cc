@@ -127,7 +127,8 @@ UsiMonitor::showDeferred()
   os << deferred << std::flush;
   if (udp_socket) {
     boost::system::error_code ignored_error;
-    udp_socket->send_to(boost::asio::buffer(deferred.c_str()), *udp_endpoint,
+    udp_socket->send_to(boost::asio::buffer(deferred.c_str(), deferred.length()),
+                        *udp_endpoint,
 			0, ignored_error);
   }
   deferred.clear();
@@ -165,7 +166,8 @@ UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move
     os << msg << std::flush;
     if (udp_socket) {
       boost::system::error_code ignored_error;
-      udp_socket->send_to(boost::asio::buffer(msg.c_str()), *udp_endpoint, 0,
+      udp_socket->send_to(boost::asio::buffer(msg.c_str(), msg.length()),
+                          *udp_endpoint, 0,
 			  ignored_error);
     }
     deferred.clear();
@@ -198,7 +200,8 @@ UsiMonitor::timeInfo(size_t node_count, double elapsed)
     os << msg << std::flush;
     if (udp_socket) {
       boost::system::error_code ignored_error;
-      udp_socket->send_to(boost::asio::buffer(msg.c_str()), *udp_endpoint, 0,
+      udp_socket->send_to(boost::asio::buffer(msg.c_str(), msg.length()),
+                          *udp_endpoint, 0,
 			  ignored_error);
     }    
   }
