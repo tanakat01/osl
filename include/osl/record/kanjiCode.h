@@ -86,6 +86,7 @@ namespace osl
 #define K_PROOK2       "\xCE\xB5" // 竜
 #define K_PROOK_R      "\xA7\xA3" // В
 #define K_KING         "\xB6\xCC" // 玉
+#define K_KING2        "\xB2\xA6" // 王
 #define K_KING_R       "\xA7\xA1" // А
     //
 #define K_BLACK        "\xC0\xE8\xBC\xEA" // 先手

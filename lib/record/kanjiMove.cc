@@ -250,6 +250,7 @@ KanjiMove::KanjiMove()
   str2piece[K_PROOK]     = PROOK;
   str2piece[K_PROOK2]    = PROOK;
   str2piece[K_KING]      = KING;
+  str2piece[K_KING2]     = KING;
 
   // pieces in kakinoki-style board specification
   str2piece[K_PLANCE]  = PLANCE;
