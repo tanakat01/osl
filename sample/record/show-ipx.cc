@@ -10,6 +10,10 @@ int main(int argc, char **argv)
   for (int i=1; i<argc; ++i) {
     KisenIpxFile ipx(argv[i]);
     for (size_t j=0; j<ipx.size(); ++j) {
+      if (ipx.getStartDate(j).is_special())
+	std::cout << "N/A\t";
+      else
+	std::cout << ipx.getStartDate(j).year() << "\t";
       std::cout << ipx.getPlayer(j, BLACK) << "\t" 
 		<< ipx.getTitle(j, BLACK) << "\t"
 		<< ipx.getRating(j, BLACK) << "\t";

@@ -8,6 +8,7 @@
 #include <boost/algorithm/string/split.hpp>
 #include <boost/algorithm/string/replace.hpp>
 #include <boost/algorithm/string/classification.hpp>
+#include <boost/date_time/gregorian/gregorian.hpp>
 #include <boost/foreach.hpp>
 #include <iostream>
 #include <fstream>
@@ -60,19 +61,25 @@ namespace osl
       }
       if (s.size() > 6)
       {
-	if (s == K_BLACK K_COLON) {
+	if (s.find(K_BLACK K_COLON) == 0) {
 	  record->setPlayer(BLACK, s.substr(6));
 	  return;
 	}
-	if (s == K_WHITE K_COLON) {
+	if (s.find(K_WHITE K_COLON) == 0) {
 	  record->setPlayer(WHITE, s.substr(6));
 	  return;
 	}
-        if (s.substr(0,6) == (K_KISEN K_COLON))
+        if (s.find(K_KISEN K_COLON) == 0)
         {
           record->setTounamentName(s.substr(6));
           return;
         }
+	if (s.find(K_KAISHI K_NICHIJI K_COLON) == 0) {
+	  boost::gregorian::date date =
+	    boost::gregorian::from_string(s.substr(strlen(K_KAISHI K_NICHIJI K_COLON)));
+	  record->setDate(date);
+	  return;
+	}
 	if (s.find(K_MOCHIGOMA K_COLON) != s.npos
 	    && s.find(K_NASHI) == s.npos) {
 	  std::string piece_str = s.substr(s.find(K_COLON)+2);

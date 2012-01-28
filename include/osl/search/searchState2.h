@@ -274,9 +274,6 @@ namespace osl
 			    Move move, Function& f)
       {
 	pushBeforeApply(move);
-#ifndef NDEBUG
-	makeMoveHook(move);
-#endif
 	UpdateWrapper<Function> wrapper(new_hash, this, f);
 	current_path.pushMove(move);
 	current_state.makeUnmakeMove(Player2Type<P>(), move, wrapper);

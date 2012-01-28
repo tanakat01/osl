@@ -9,11 +9,14 @@
 
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/algorithm/string/trim.hpp>
+#include <boost/date_time/gregorian/gregorian.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/program_options.hpp>
 #include <boost/filesystem/convenience.hpp>
 #include <boost/foreach.hpp>
 #include <boost/format.hpp>
+#include <boost/progress.hpp>
+#include <boost/regex.hpp>
 #include <deque>
 #include <exception>
 #include <iostream>
@@ -35,7 +38,7 @@ static void convert(const std::string &kisen_filename,
 		    const std::vector<std::string> &files,
 		    bool output_ipx,
                     osl::record::CheckDuplicate& check_duplicates,
-		    int default_rating)
+		    int default_rating, int min_year, int max_year)
 {
   std::ofstream ofs(kisen_filename.c_str());
   osl::record::OKisenStream ks(ofs);
@@ -55,7 +58,10 @@ static void convert(const std::string &kisen_filename,
     ipx_writer.reset(new osl::record::KisenIpxWriter(*ipx_ofs));
   }
 
-  for (size_t i = 0; i < files.size(); ++i)
+  boost::progress_display progress(files.size());
+  boost::regex date_time_regex("/(20[0-9][0-9]/[0-9][0-9]/[0-9][0-9])/");
+  // boost::regex date_time_regex(".");
+  for (size_t i = 0; i < files.size(); ++i, ++progress)
   {
     try
     {
@@ -83,7 +89,20 @@ static void convert(const std::string &kisen_filename,
         std::cerr << "Unknown file type: " << filename << "\n";
         continue;
       }
-
+      boost::gregorian::date date = record.getDate();
+      if (date.is_special()) {
+	boost::smatch match;
+	if (boost::regex_search(filename, match, date_time_regex)) {
+	  std::string s(match[1].first, match[1].second);
+	  std::cerr << "use date in path " << s << "\n";
+	  date = boost::gregorian::from_string(s);
+	  record.setDate(date);
+	}
+      }
+      if (min_year > 0 && (date.is_special() || date.year() < min_year))
+	continue;
+      if (max_year > 0 && (date.is_special() || date.year() > max_year))
+	continue;
       // 重複チェック 
       const osl::vector<osl::Move>& moves = record.getMoves();
       if (check_duplicates.regist(moves))
@@ -108,7 +127,7 @@ int main(int argc, char **argv)
 {
   bool output_ipx;
   std::string kisen_filename, tournament_filename;
-  int default_rating;
+  int default_rating, year, min_year, max_year;
   boost::program_options::options_description command_line_options;
   command_line_options.add_options()
     ("output-ipx",
@@ -117,6 +136,12 @@ int main(int argc, char **argv)
     ("tournament-file", boost::program_options::value<std::string>(&tournament_filename)
      ->default_value(""),
      "ignore records unless the name of their tournament is listed in the file in EUC-JP")
+    ("year", boost::program_options::value<int>(&year)->default_value(0),
+     "year to select (0 for all)")
+    ("min-year", boost::program_options::value<int>(&min_year)->default_value(0),
+     "min year to select (0 for all)")
+    ("max-year", boost::program_options::value<int>(&max_year)->default_value(0),
+     "max year to select (0 for all)")
     ("kisen-filename,o",
      boost::program_options::value<std::string>(&kisen_filename)->
      default_value("test.kif"),
@@ -165,6 +190,8 @@ int main(int argc, char **argv)
       good_tournaments.push_back(name);
     }
   }
+  if (year)
+    min_year = max_year = year;
 
   std::vector<std::string> files;
   if (vm.count("input-file"))
@@ -183,7 +210,8 @@ int main(int argc, char **argv)
   }
 
   osl::record::CheckDuplicate check_duplicate;
-  convert(kisen_filename, files, output_ipx, check_duplicate, default_rating);
+  convert(kisen_filename, files, output_ipx, check_duplicate, default_rating,
+	  min_year, max_year);
 
   std::locale::global(std::locale(""));
   check_duplicate.print(std::cout);
