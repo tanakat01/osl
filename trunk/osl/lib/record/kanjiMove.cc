@@ -383,6 +383,11 @@ KanjiMove::strToMove(const std::string& orig,
     if (str.substr(0,2) == K_SPACE)
       str.erase(0,2);
   }
+  else if (isdigit(str[0]) && isdigit(str[1]))
+  {
+    to_pos = Square(str[0]-'0', str[1]-'0');
+    str.erase(0,2);
+  }
   else
   {
     to_pos = toSquare(str.substr(0,4));
@@ -482,6 +487,8 @@ KanjiMove::strToMove(const std::string& orig,
 
   // Multiple candidates
   assert(found.size() >= 2);
+  if (str.empty())
+    return Move();
   assert(!str.empty());
   selectCandidates(found, str, to_pos, player);
   assert(found.size() == 1);
