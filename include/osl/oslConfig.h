@@ -92,6 +92,7 @@ namespace osl
     static void setHasByoyomi(bool);
 
     static bool healthCheck();
+    static int resignThreshold();
   private:
     static const std::string makeHome();
     static const std::string makeTest();

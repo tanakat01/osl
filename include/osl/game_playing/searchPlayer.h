@@ -74,6 +74,7 @@ namespace osl
       const MoveVector *root_ignore_moves; // acquaintance
       bool prediction_for_speculative_search;
       boost::scoped_ptr<PVHistory> pv_history;
+      int almost_resign_count;
     public:
       SearchPlayer();
       SearchPlayer(const SearchPlayer&);

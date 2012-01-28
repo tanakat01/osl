@@ -106,7 +106,6 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
 					  msec,
 					  &best_move);
   searching = false;
-  
 #ifdef USE_NTESUKI
   if (ntesuki_thread_finished)
   {
@@ -127,6 +126,18 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
   }
 #endif
   saveSearchResult(state, best_move);
+  static const int resign_value = OslConfig::resignThreshold();
+  if (! state.state().inCheck() && best_move.move.isNormal()
+      && best_move.value*playerToMul(state.state().turn()) < -resign_value) 
+  {
+    ++almost_resign_count;
+    if (almost_resign_count >= 3)
+      best_move.move = Move();
+  }
+  else 
+  {
+    almost_resign_count = 0;
+  }
   return best_move;
 }
 
