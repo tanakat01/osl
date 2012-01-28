@@ -395,6 +395,9 @@ KisenIpxWriter::save(const Record &record,
 #ifndef _WIN32
   writeString(misc::IconvConvert::convert("EUC-JP", "SJIS", record.getPlayer(BLACK)), 14);
   writeString(misc::IconvConvert::convert("EUC-JP", "SJIS", record.getPlayer(WHITE)), 14);
+#else
+  writeString("", 14);
+  writeString("", 14);
 #endif
   writeString(black_title, 8);
   writeString(white_title, 8);
