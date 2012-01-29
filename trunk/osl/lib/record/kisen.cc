@@ -2,6 +2,7 @@
 #include "osl/record/csaIOError.h"
 #include "osl/pieceStand.h"
 #include "osl/misc/iconvConvert.h"
+#include "osl/misc/sjis2euc.h"
 #include <boost/filesystem/convenience.hpp>
 #include <boost/foreach.hpp>
 #include <iostream>
@@ -155,7 +156,7 @@ namespace record
     CArray<char,15> buf;
     buf[14]='\0';
     strncpy(&buf[0],reinterpret_cast<char *>(&cbuf[startIndex]),14);
-    return std::string(&buf[0]);
+    return misc::sjis2euc(std::string(&buf[0]));
   }
   unsigned int KisenIpxFile::getRating(size_t index,Player pl)
   {
@@ -188,7 +189,7 @@ namespace record
     CArray<char,9> buf;
     buf[8]='\0';
     strncpy(&buf[0],reinterpret_cast<const char*>(&cbuf[startIndex]),8);
-    return std::string(&buf[0]);
+    return misc::sjis2euc(std::string(&buf[0]));
   }
   boost::gregorian::date KisenIpxFile::getStartDate(size_t index)
   {
@@ -393,14 +394,16 @@ KisenIpxWriter::save(const Record &record,
   // total 256 bytes
   // Player name: 14 bytes each
 #ifndef _WIN32
-  writeString(misc::IconvConvert::convert("EUC-JP", "SJIS", record.getPlayer(BLACK)), 14);
-  writeString(misc::IconvConvert::convert("EUC-JP", "SJIS", record.getPlayer(WHITE)), 14);
+  writeString(IconvConvert::convert("EUC-JP", "SJIS", record.getPlayer(BLACK)), 14);
+  writeString(IconvConvert::convert("EUC-JP", "SJIS", record.getPlayer(WHITE)), 14);
+  writeString(IconvConvert::convert("EUC-JP", "SJIS", black_title), 8);
+  writeString(IconvConvert::convert("EUC-JP", "SJIS", white_title), 8);
 #else
   writeString("", 14);
   writeString("", 14);
+  writeString("", 8);
+  writeString("", 8);
 #endif
-  writeString(black_title, 8);
-  writeString(white_title, 8);
   for (int i = 44; i < 84; ++i)
   {
     os << '\0';
