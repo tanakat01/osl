@@ -4,6 +4,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/stl/copy_if.h"
+#include "osl/misc/iconvConvert.h"
 #include <boost/foreach.hpp>
 #include <boost/mem_fn.hpp>
 #include <boost/lambda/lambda.hpp>
@@ -361,7 +362,7 @@ KanjiMove::selectCandidates(found_moves_t& found,
 
   assert(found.size() == 1);
   if (!str.empty())
-    std::cerr << "WARNING: A single candidate is selected, but the input string still has some characters: " << str << std::endl;
+    std::cerr << "WARNING: A single candidate is selected, but the input string still has some characters: " << IconvConvert::eucToLang(str) << std::endl;
 }
 
 const osl::Move osl::record::

@@ -99,13 +99,22 @@ namespace osl
 #define K_SENKEI       "\xC0\xEF\xB7\xBF"  // 戦型
 #define K_TORYO        "\xc5\xea\xce\xbb"  // 投了
 #define K_HENKA        "\xca\xd1\xb2\xbd" // 変化
-#define K_KISEN        "\xb4\xfd\xc0\xef" // 棋戦
-#define K_KIFU         "\xb4\xfd\xc9\xe8" // 棋譜
+#define K_KI	       "\xb4\xfd"	  // 棋
+#define K_KISEN        K_KI "\xc0\xef" // 棋戦
+#define K_KIFU         K_KI "\xc9\xe8" // 棋譜
 #define K_TSUMERO      "\xb5\xcd\xa4\xe1\xa4\xed" // 詰めろ
 #define K_KAISHI       "\xb3\xab\xbb\xcf" // 開始
 #define K_NICHIJI      "\xc6\xfc\xbb\xfe" // 日時
 #define K_TESUU        "\xbc\xea\xbf\xf4" // 手数
 #define K_NASHI        "\xa4\xca\xa4\xb7" // なし
+#define K_DAN          "\xc3\xca"	  // 段
+#define K_KANMURI      "\xb4\xa7"	  // 冠
+#define K_KURAI        "\xb0\xcc"	  // 位
+#define K_SHOU         "\xbe\xad"	  // 将
+#define K_SEI          "\xc0\xbb"	  // 聖
+#define K_ZA           "\xba\xc2"	  // 座
+#define K_MEIJIN       "\xcc\xbe\xbf\xcd"  // 名人
+#define K_JORYUU       "\xbd\xf7\xce\xae"  // 女流
   } // namespace record
 } // namespace osl
 

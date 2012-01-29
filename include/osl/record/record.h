@@ -108,6 +108,7 @@ namespace osl
       boost::gregorian::date start_date; // default : not_a_date_time
     public:
       Record();
+      Record(const SimpleState& initial, const vector<Move>& moves);
       void init();
       void setVersion(const std::string& str);
       const std::string getVersion() const { return version; }
