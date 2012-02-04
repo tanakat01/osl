@@ -39,6 +39,9 @@ namespace osl
       void inc(){
 	count.fetch_and_increment();
       }
+      void inc(int value){
+	count.fetch_and_add(value);
+      }
       int valueAndinc(){
 	return count.fetch_and_increment();
       }
@@ -72,27 +75,27 @@ namespace osl
     public:
       explicit AtomicCounter(int count=0) :count(count){}
       void inc(){
-	Mutex::scoped_lock lk(m);
+	SCOPED_LOCK(lk,m);
 	count++;
       }
       int valueAndinc(){
-	Mutex::scoped_lock lk(m);
+	SCOPED_LOCK(lk,m);
 	return count++;
       }
       void dec(){
-	Mutex::scoped_lock lk(m);
+	SCOPED_LOCK(lk,m);
 	count--;
       }
       void max(int val){
-	Mutex::scoped_lock lk(m);
+	SCOPED_LOCK(lk,m);
 	count=std::max(count,val);
       }
       int value() const{ 
-	Mutex::scoped_lock lk(m);
+	SCOPED_LOCK(lk,m);
 	return count; 
       }
       void setValue(int value) { 
-	Mutex::scoped_lock lk(m);
+	SCOPED_LOCK(lk,m);
 	count = value; 
       }
       typedef IncrementLock<AtomicCounter> IncLock;
