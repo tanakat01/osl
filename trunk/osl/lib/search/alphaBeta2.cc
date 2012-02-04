@@ -1260,7 +1260,8 @@ void osl::search::AlphaBeta2Tree<EvalT>::updateCheckmateCount()
 {
 #ifdef OSL_SMP
   if (shared) {
-    this->recorder.setCheckmateCount(shared->checkmateCount());
+    const size_t new_count = shared->checkmateCount();
+    this->recorder.setCheckmateCount(new_count);
     return;
   }
 #endif
@@ -2075,9 +2076,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   setRoot(limit);
   assert(this->curDepth() == 0);
   this->node_type[this->curDepth()] = base_t::PvNode;
-#ifdef NEW_DFPN
   this->checkmate_searcher->setRootPlayer(P);
-#endif
 #ifdef OSL_SMP
   if (this->shared)
     this->shared->threadStart();

@@ -94,7 +94,11 @@ private:
     return &pos->second;
 #endif
   }
-  static int keyToIndex(const HashKey& key)
+  static int keyToIndex(const HashKey&
+#ifndef USE_TBB_HASH
+			key
+#endif
+    )
   {
 #ifdef USE_TBB_HASH
     return 0;
