@@ -540,6 +540,8 @@ namespace osl
 			    + progress.progress16(WHITE).value()); 
 	}
 	const Progress16 progress16() const { return progress.progress16(); }
+	int progressValue() const { return progress.progress(); }
+	int progressMax() const { return progress.maxProgress(); }
       public:
 	static int infty()
 	{
