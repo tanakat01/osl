@@ -110,7 +110,8 @@ UsiReporter::hashInfo(std::ostream& os, double ratio)
 
 osl::search::
 UsiMonitor::UsiMonitor(bool ex, std::ostream& o, double s)
-  : silent_period(s), extended(ex), os(o), udp_socket(0), udp_endpoint(0)
+  : silent_period(s), extended(ex), os(o), udp_socket(0), udp_endpoint(0),
+    client_id("")
 {
 }
 
@@ -126,6 +127,8 @@ UsiMonitor::showDeferred()
     return;
   os << deferred << std::flush;
   if (udp_socket) {
+    if (client_id != "")
+      deferred = client_id + " " + deferred;
     boost::system::error_code ignored_error;
     udp_socket->send_to(boost::asio::buffer(deferred.c_str(), deferred.length()),
                         *udp_endpoint,
@@ -165,6 +168,8 @@ UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move
     std::string msg = ss.str();
     os << msg << std::flush;
     if (udp_socket) {
+      if (client_id != "")
+	deferred = client_id + " " + deferred;
       boost::system::error_code ignored_error;
       udp_socket->send_to(boost::asio::buffer(msg.c_str(), msg.length()),
                           *udp_endpoint, 0,
@@ -199,6 +204,8 @@ UsiMonitor::timeInfo(size_t node_count, double elapsed)
     std::string msg = ss.str();
     os << msg << std::flush;
     if (udp_socket) {
+      if (client_id != "")
+	msg = client_id + " " + msg;
       boost::system::error_code ignored_error;
       udp_socket->send_to(boost::asio::buffer(msg.c_str(), msg.length()),
                           *udp_endpoint, 0,
@@ -237,9 +244,11 @@ UsiMonitor::rootLossByCheckmate()
 }
 
 void osl::search::
-UsiMonitor::setUdpLogging(boost::asio::ip::udp::socket *s,
+UsiMonitor::setUdpLogging(std::string& udp_client_id,
+			  boost::asio::ip::udp::socket *s,
 			  boost::asio::ip::udp::endpoint *e)
 {
+  client_id = udp_client_id;
   udp_socket = s;
   udp_endpoint = e;
 }
