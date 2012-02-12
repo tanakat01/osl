@@ -123,11 +123,17 @@ namespace record
     boost::algorithm::split(values, date_str, boost::algorithm::is_any_of("/"));
     if (values.size() < 3) {
       std::cerr << "ERROR: Invalid date format found: "
-		<< IconvConvert::eucToLang(date_str) << "\n";
+#ifndef MINIMAL
+		<< IconvConvert::eucToLang(date_str)
+#endif
+		<< "\n";
       return;
     } else if (values.size() > 3) {
       std::cerr << "WARNING: Invalid date format found: "
-		<< IconvConvert::eucToLang(date_str) << "\n";
+#ifndef MINIMAL
+		<< IconvConvert::eucToLang(date_str)
+#endif
+		<< "\n";
       // go through
     }
     BOOST_FOREACH(std::string& value, values) {
@@ -146,12 +152,18 @@ namespace record
       if (month == 0) month = 1;
       if ("??" == values[2]) {
         std::cerr << "WARNING: Invalid date format found: "
-		  << IconvConvert::eucToLang(values[2]) << "\n";
+#ifndef MINIMAL
+		  << IconvConvert::eucToLang(values[2])
+#endif
+		  << "\n";
         // go through
         day = 1;
       } else if (values[2].size() > 2) {
         std::cerr << "WARNING: Invalid date format found: "
-		  << IconvConvert::eucToLang(values[2]) << "\n";
+#ifndef MINIMAL
+		  << IconvConvert::eucToLang(values[2])
+#endif
+		  << "\n";
         // go through
         day = boost::lexical_cast<int>(values[2].substr(0,2));
       } else {
@@ -162,10 +174,17 @@ namespace record
       assert(!start_date.is_special());
     } catch (boost::bad_lexical_cast& e) {
       std::cerr << "Invalid date format found: "
-		<< IconvConvert::eucToLang(date_str) << "\n"
+#ifndef MINIMAL
+		<< IconvConvert::eucToLang(date_str)
+#endif
+		<< "\n"
                 << e.what() << std::endl;
     } catch (boost::gregorian::bad_day_of_month& ebdm) {
-      std::cerr << "Bad day of month: " << IconvConvert::eucToLang(date_str) << "\n"
+      std::cerr << "Bad day of month: "
+#ifndef MINIMAL
+		<< IconvConvert::eucToLang(date_str)
+#endif
+		<< "\n"
                 << ebdm.what() << std::endl;
     }
     return;

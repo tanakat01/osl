@@ -49,6 +49,7 @@ UsiState::openFile(std::string filename)
   boost::algorithm::trim(filename);
   boost::algorithm::trim_left(filename);
   Record record;
+#ifndef MINIMAL
   if (boost::algorithm::iends_with(filename, ".ki2"))
   {
     const Ki2File ki2(filename);
@@ -60,6 +61,7 @@ UsiState::openFile(std::string filename)
     record = kif.getRecord();
   }
   else
+#endif
   {
     const CsaFile csa(filename.c_str());
     record = csa.getRecord();
