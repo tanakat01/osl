@@ -9,7 +9,9 @@
 #include "osl/sennichite.h"
 #include "osl/record/csa.h"
 #include "osl/record/usi.h"
-#include "osl/record/ki2.h"
+#ifndef MINIMAL
+#  include "osl/record/ki2.h"
+#endif
 #include <boost/foreach.hpp>
 #include <boost/lexical_cast.hpp>
 #include <sstream>
@@ -123,6 +125,7 @@ UsiResponse::csamove(const NumEffectState& state, const std::string& str,
   out += record::csa::show(move);
 }
 
+#ifndef MINIMAL
 /**
  * Convert a usi moves string to a ki2 (Kanji) moves string. 
  */
@@ -173,6 +176,7 @@ UsiResponse::ki2currentinfo(const NumEffectState& current, std::string& out)
     out = "ki2currentinfo";
   }
 }
+#endif
 
 void osl::game_playing::
 UsiResponse::isValidPosition(const std::string& line, std::string& out)
@@ -216,6 +220,7 @@ UsiResponse::hasImmediateResponse(const std::string& command,
     csamove(state, command.substr(8), out);
     return true;
   }
+#ifndef MINIMAL
   if (command.find("ki2moves ") == 0) {
     ki2moves(state, command.substr(9), out);
     return true;
@@ -224,6 +229,7 @@ UsiResponse::hasImmediateResponse(const std::string& command,
     ki2currentinfo(state, out);
     return true;
   }
+#endif
   if (command.find("isvalidposition ") == 0) {
     isValidPosition(command.substr(16), out);
     return true;
