@@ -42,6 +42,8 @@ osl::misc::CArray<int, 4284>
 osl::progress::ml::NewProgress::king_relative_weight;
 osl::CArray<int, 262144> 
 osl::progress::ml::NewProgress::attacked_ptype_pair_weight;
+osl::CArray<int, 10> 
+osl::progress::ml::NewProgress::pawn_facing_weight;
 int osl::progress::ml::NewProgress::max_progress;
 bool osl::progress::ml::NewProgress::initialized_flag;
 
@@ -178,6 +180,14 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
     attacked_ptype_pair_weight[i] = val;
     ++read_count;
   }
+  weights.resetDimension(10);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    pawn_facing_weight[i] = val;
+    ++read_count;
+  }
   {
     int val;
     is >> val;
@@ -237,7 +247,9 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
       attacked_ptype_pair_weight[eval::ml::NonPawnAttackedPtypePair::index2(j,i)]
 	= attacked_ptype_pair_weight[eval::ml::NonPawnAttackedPtypePair::index2(i,j)];
     }
-	      
+  // set sum of [1..i] into [i], keep [0] as is.
+  for (int i=2; i<10; ++i)
+    pawn_facing_weight[i] += pawn_facing_weight[i-1];
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -416,8 +428,9 @@ updateNonPawnAttackedPtypePairOne(const NumEffectState& state)
   typedef eval::ml::NonPawnAttackedPtypePair feature_t;
   int result = 0;
   MultiInt result_eval;
-  for (size_t i=0; i+1<pieces.size(); ++i) {
+  for (size_t i=0; i<pieces.size(); ++i) {
     const int i0 = feature_t::index1(state, pieces[i]);
+    result += attacked_ptype_pair_weight[feature_t::index2(0,i0)];
     for (size_t j=i+1; j<pieces.size(); ++j) {
       const int i1 = feature_t::index1(state, pieces[j]);
       result += attacked_ptype_pair_weight[feature_t::index2(i0,i1)];
@@ -436,6 +449,21 @@ updateNonPawnAttackedPtypePair(const NumEffectState& state)
 {
   updateNonPawnAttackedPtypePairOne<BLACK>(state);
   updateNonPawnAttackedPtypePairOne<WHITE>(state);
+}
+
+void osl::progress::ml::NewProgress::
+updatePawnFacing(const NumEffectState& state)
+{
+  PieceMask attacked = state.effectedMask(WHITE) & state.piecesOnBoard(BLACK);
+  mask_t pawn = attacked.selectBit<PAWN>()
+    & ~(state.promotedPieces().getMask<PAWN>());
+  int count = 0;
+  while (pawn.any()) {
+    const Piece p(state.pieceOf(pawn.takeOneBit()+PtypeFuns<PAWN>::indexNum*32));
+    if (state.hasEffectByPtypeStrict<PAWN>(WHITE, p.square()))
+      ++count;
+  }
+  pawn_facing = pawn_facing_weight[count];
 }
 
 osl::progress::ml::NewProgress::NewProgress(
@@ -475,6 +503,7 @@ osl::progress::ml::NewProgress::NewProgress(
   }
   updatePieceKingRelativeBonus(state);
   updateNonPawnAttackedPtypePair(state);
+  updatePawnFacing(state);
 }
 
 template<osl::Player P>
@@ -567,6 +596,7 @@ void osl::progress::ml::NewProgress::updateMain(
     }
   }
   updateNonPawnAttackedPtypePair(new_state);
+  updatePawnFacing(new_state);
 }
 
 template<osl::Player P>
