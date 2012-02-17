@@ -22,6 +22,10 @@ namespace osl
 	__attribute__ ((pure))
 #endif
       canDeclareWin(const NumEffectState& state);
+
+      static bool canDeclareWin(const NumEffectState& state, int &drops);
+      template <Player P>
+      static bool canDeclareWin(const NumEffectState& state, int &drops);
     };
 
   } // namespace enter_king
