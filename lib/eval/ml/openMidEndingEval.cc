@@ -475,6 +475,7 @@ OpenMidEndingEval::doResetWeights(Reader& reader)
   read_count += setUpOne<BishopSilverKnight>(reader);
   read_count += setUpOne<AttackMajorsInBase>(reader);
   read_count += setUpOne<CheckShadowPtype>(reader);
+  read_count += setUpOne<Promotion37>(reader);
 
   initialized_flag = reader.failed() ? Zero : Loaded;
   if (initialized_flag != Loaded)
@@ -721,6 +722,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state, bool use_limit
   bishop_silver_knight = BishopSilverKnight::eval(state);
   recalculated_stage_value += AttackMajorsInBase::eval(state);
   recalculated_stage_value += CheckShadowPtype::eval(state);
+  recalculated_stage_value += Promotion37::eval(state);
   piece_fork_turn = SilverFork::eval(state, silver_drop);
   piece_fork_turn += BishopRookFork::eval(state, bishop_drop, rook_drop);
   piece_fork_turn += KnightFork::eval(state, knight_fork_squares, knight_drop);
@@ -1102,6 +1104,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   }
   recalculated_stage_value += AttackMajorsInBase::eval(new_state);
   recalculated_stage_value += CheckShadowPtype::eval(new_state);
+  recalculated_stage_value += Promotion37::eval(new_state);
 #ifdef USE_TEST_PROGRESS
   recalculated_stage_value += progress.rawData().non_pawn_ptype_attacked_pair_eval[BLACK]
     + progress.rawData().non_pawn_ptype_attacked_pair_eval[WHITE];
