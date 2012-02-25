@@ -119,7 +119,6 @@ static void convert(const std::vector<std::string> &input_filename,
       accumulator(moves.size() - new_moves.size());
       if (new_moves.size() >= 256)
 	std::cerr << "long record " << j << ' ' << new_moves.size() << "\n";
-      assert(new_record_moves == new_moves);
       ks.save(&new_record);
       if (output_ipx)
       {
