@@ -3,8 +3,9 @@
 #ifndef OSL_BOARDKEY128_H
 #define OSL_BOARDKEY128_H
 
-#include "osl/misc/carray.h"
 #include "osl/pieceStand.h"
+#include "osl/move.h"
+#include "osl/misc/carray.h"
 #include <cstddef>
 
 namespace osl
@@ -86,6 +87,7 @@ namespace osl
 	piece_stand = new_stand.getFlags();
 	return *this;
       }
+      void add(Move move) { board64 += move.intValue(); }
       void changeTurn() { board64 ^= static_cast<uint64_t>(1); }
       void setPlayer(Player p) 
       { 
