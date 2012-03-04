@@ -1,4 +1,4 @@
-/* find-illegal-moves.cc
+/* find-uplevel-king.cc
  */
 #include "osl/game_playing/gameState.h"
 #include "osl/record/kisen.h"
