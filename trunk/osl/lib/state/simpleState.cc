@@ -443,7 +443,7 @@ bool osl::SimpleState::isValidMove(Move move,bool show_error) const
     }
     return false;
   }
-  if (! isValidMoveByRule(move, show_error))
+  if (! isValidMoveByRule(move, show_error) || ! move.isValid())
     return false;
   return isAlmostValidMove(move, show_error);
 }
