@@ -17,7 +17,6 @@ charToPlayer(char c)
     return BLACK;
   if(c=='-') 
     return WHITE;
-  std::cerr << "oops " << (int)c << "\n";
   throw CsaIOError("not a csa PlayerCharacter "+std::string(1,c));
 }
 
