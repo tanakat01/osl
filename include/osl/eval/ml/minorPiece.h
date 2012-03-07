@@ -1734,7 +1734,7 @@ namespace osl
 	template<Player P>
 	static MultiInt evalWithUpdate(const NumEffectState &, Move moved,
 				       MultiInt const& last_value);
-      private:
+
 	static CArray<MultiInt, ONE_DIM> table;
       };
     }
