@@ -1104,11 +1104,12 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   }
   recalculated_stage_value += AttackMajorsInBase::eval(new_state);
   recalculated_stage_value += CheckShadowPtype::eval(new_state);
-  recalculated_stage_value += Promotion37::eval(new_state);
 #ifdef USE_TEST_PROGRESS
+  recalculated_stage_value += progress.rawData().promotion37_eval;
   recalculated_stage_value += progress.rawData().non_pawn_ptype_attacked_pair_eval[BLACK]
     + progress.rawData().non_pawn_ptype_attacked_pair_eval[WHITE];
 #else
+  recalculated_stage_value += Promotion37::eval(new_state);
   recalculated_stage_value += NonPawnAttackedPtypePair::eval(new_state);
 #endif
   piece_fork_turn = SilverFork::eval(new_state, silver_drop);

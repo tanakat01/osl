@@ -2,6 +2,7 @@
 #include "osl/eval/ml/weights.h"
 #include "osl/eval/ml/midgame.h"
 #include "osl/eval/ml/minorPiece.h"
+#include "osl/effect_util/additionalEffect.h"
 #include "osl/pieceStand.h"
 #include "osl/oslConfig.h"
 #include <boost/foreach.hpp>
@@ -44,6 +45,8 @@ osl::CArray<int, 262144>
 osl::progress::ml::NewProgress::attacked_ptype_pair_weight;
 osl::CArray<int, 10> 
 osl::progress::ml::NewProgress::pawn_facing_weight;
+osl::CArray<int, 16> 
+osl::progress::ml::NewProgress::promotion37_weight;
 int osl::progress::ml::NewProgress::max_progress;
 bool osl::progress::ml::NewProgress::initialized_flag;
 
@@ -186,6 +189,14 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
     int val;
     is >> val;
     pawn_facing_weight[i] = val;
+    ++read_count;
+  }
+  weights.resetDimension(16);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    promotion37_weight[i] = val;
     ++read_count;
   }
   {
@@ -466,6 +477,47 @@ updatePawnFacing(const NumEffectState& state)
   pawn_facing = pawn_facing_weight[count];
 }
 
+template <osl::Player P>
+void osl::progress::ml::
+NewProgress::promotion37One(const NumEffectState& state, int rank)
+{
+  typedef eval::ml::Promotion37 feature_t;
+  CArray<int,PTYPE_SIZE> count = {{ 0 }};
+  for (int x=1; x<=9; ++x) {
+    const Square target(x, rank);
+    if (! state[target].isEmpty())
+      continue;
+    int a = state.countEffect(P, target);
+    const int d = state.countEffect(alt(P), target);
+    if (a > 0 && a == d)
+      a += AdditionalEffect::hasEffect(state, target, P);
+    if (a < d)
+      continue;
+    const Ptype ptype = state.findCheapAttack(P, target).ptype();
+    if (isPiece(ptype) && ! isPromoted(ptype))
+      count[ptype]++;
+  }
+  for (int p=PTYPE_BASIC_MIN; p<=PTYPE_MAX; ++p) {
+    if (count[p] > 0) {
+      promotion37 += promotion37_weight[p];
+      promotion37_eval += feature_t::table[p]*playerToMul(P);
+    }
+    if (count[p] > 1) {
+      promotion37 += promotion37_weight[p-8]*(count[p]-1);
+      promotion37_eval += feature_t::table[p-8]*(playerToMul(P)*(count[p]-1));
+    }
+  }
+}
+
+void osl::progress::ml::NewProgress::
+updatePromotion37(const NumEffectState& state)
+{
+  promotion37 = 0;
+  promotion37_eval = MultiInt();
+  promotion37One<BLACK>(state, 3);
+  promotion37One<WHITE>(state, 7);
+}
+
 osl::progress::ml::NewProgress::NewProgress(
   const NumEffectState &state)
 {
@@ -504,6 +556,7 @@ osl::progress::ml::NewProgress::NewProgress(
   updatePieceKingRelativeBonus(state);
   updateNonPawnAttackedPtypePair(state);
   updatePawnFacing(state);
+  updatePromotion37(state);
 }
 
 template<osl::Player P>
@@ -597,6 +650,7 @@ void osl::progress::ml::NewProgress::updateMain(
   }
   updateNonPawnAttackedPtypePair(new_state);
   updatePawnFacing(new_state);
+  updatePromotion37(new_state);
 }
 
 template<osl::Player P>
