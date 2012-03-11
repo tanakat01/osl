@@ -18,6 +18,14 @@ UsiState::~UsiState()
 {
 }
 
+void osl::game_playing::
+UsiState::reset(const SimpleState& i, const vector<Move>& m)
+{
+  initial_state = i;
+  moves = m;
+  aborted = false;
+}
+
 bool osl::game_playing::
 UsiState::isSuccessorOf(const UsiState& parent)
 {
