@@ -19,6 +19,7 @@ namespace osl
       UsiState();
       ~UsiState();
 
+      void reset(const SimpleState&, const vector<Move>&);
       void parseUsi(const std::string&);
       void openFile(std::string);
       bool isSuccessorOf(const UsiState& parent);
