@@ -15,6 +15,10 @@ void osl::search::SearchMonitor::showPV(int, size_t, double, int, Move, const Mo
 {
 }
 
+void osl::search::SearchMonitor::showFailLow(int, size_t, double, int, Move)
+{
+}
+
 void osl::search::SearchMonitor::rootMove(Move)
 {
 }

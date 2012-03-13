@@ -20,7 +20,7 @@ UsiReporter::showPV(std::ostream& os, int depth, size_t node_count, double elaps
   if (OslConfig::usiModeInSilent() && ! ignore_silent)
     return;
   int seldepth = last-first;
-  if (last - first && *first != cur)
+  if (last == first || *first != cur)
     ++seldepth;
   if (ignore_silent)
     std::cerr << "info depth " << depth << " seldepth " << seldepth
@@ -178,6 +178,12 @@ UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move
     }
     deferred.clear();
   }
+}
+
+void osl::search::UsiMonitor::
+showFailLow(int depth, size_t node_count, double elapsed, int value, Move cur)
+{
+  showPV(depth, node_count, elapsed, value, cur, 0, 0, 0, 0);
 }
 
 void osl::search::
