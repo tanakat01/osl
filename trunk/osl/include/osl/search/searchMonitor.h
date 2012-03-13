@@ -23,6 +23,7 @@ namespace osl
       virtual void rootForcedMove(Move the_move);
       virtual void rootLossByCheckmate();
       virtual void depthFinishedNormally(int depth);
+      virtual void searchFinished();
     };
   }
   using search::SearchMonitor;

@@ -2054,6 +2054,14 @@ finish:
       }
     }
   }
+#ifndef GPSONE
+  {
+    boost::mutex::scoped_lock lk(OslConfig::lock_io);
+    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+		  this->monitors())
+      monitor->searchFinished();
+  }
+#endif
   return last_best_move;
 }
 

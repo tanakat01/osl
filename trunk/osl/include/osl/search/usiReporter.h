@@ -48,8 +48,9 @@ namespace osl
       void hashInfo(double ratio);
       void rootForcedMove(Move the_move);
       void rootLossByCheckmate();
+      void searchFinished();
     private:
-      void showDeferred();
+      void showDeferred(bool forced=false);
     };
   }
   using search::UsiMonitor;

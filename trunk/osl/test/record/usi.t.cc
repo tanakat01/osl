@@ -51,6 +51,10 @@ void UsiTest::testMove()
 
   const Move m76fu2 = usi::strToMove(usi76fu, state);
   CPPUNIT_ASSERT_EQUAL(m76fu, m76fu2);
+
+  const std::string usi_win = "win";
+  const Move win = usi::strToMove(usi_win, state);
+  CPPUNIT_ASSERT_EQUAL(win, Move::DeclareWin());
 }
 
 void UsiTest::testParseBoard()

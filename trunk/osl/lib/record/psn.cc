@@ -86,10 +86,6 @@ strToMove(const std::string& str, const SimpleState& s)
 {
   if (str.size() < 4)
     throw ParseError("Invalid move string: " + str);
-  if (str == "pass")
-  {
-    return Move::PASS(s.turn());
-  }
 
   const Square to = strToPos(str.substr(2,2));
   if (str[1] == '*')
