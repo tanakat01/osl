@@ -2347,6 +2347,17 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	{
 	  if (this->table->isVerbose())
 	    this->showFailLow(result, moves[0].move());
+#ifndef GPSONE
+	  if (this->hasMonitor() && !this->prediction_for_speculative_search) {
+	    const double scale = OslConfig::usiOutputPawnValue()*2.0
+	      / this->eval.captureValue(newPtypeO(alt(P),PAWN));
+	    BOOST_FOREACH(const boost::shared_ptr<SearchMonitor>& monitor,
+			  this->monitors())
+	      monitor->showFailLow(this->root_limit/200, this->recorder.allNodeCount(),
+				   this->elapsed(),static_cast<int>(result*scale),
+				   moves[0].move());
+	  }
+#endif
 	  this->setStable(false);
 	  window = window_copy;
 	}
