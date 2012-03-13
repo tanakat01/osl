@@ -44,6 +44,10 @@ void osl::search::SearchMonitor::depthFinishedNormally(int)
 {
 }
 
+void osl::search::SearchMonitor::searchFinished()
+{
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

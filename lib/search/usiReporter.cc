@@ -121,9 +121,10 @@ UsiMonitor::~UsiMonitor()
 }
 
 void osl::search::
-UsiMonitor::showDeferred()
+UsiMonitor::showDeferred(bool forced)
 {
-  if (depth0.elapsedSeconds() < silent_period || deferred.empty())
+  if ((!forced && depth0.elapsedSeconds() < silent_period)
+      || deferred.empty())
     return;
   os << deferred << std::flush;
   if (udp_socket) {
@@ -251,6 +252,12 @@ UsiMonitor::setUdpLogging(std::string& udp_client_id,
   client_id = udp_client_id;
   udp_socket = s;
   udp_endpoint = e;
+}
+
+void osl::search::
+UsiMonitor::searchFinished()
+{
+  showDeferred(true);
 }
 
 // ;;; Local Variables:
