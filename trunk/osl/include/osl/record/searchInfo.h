@@ -18,6 +18,8 @@ namespace osl
       SearchInfo() : value(0)
       {
       }
+
+      bool isValid() const {return !moves.empty();}
     };
   }
 } // namespace osl
