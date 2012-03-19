@@ -49,7 +49,7 @@ RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
 	      count-win-loss.cc win-rate-openingbook-weight-level.cc \
               all-states2.cc find-states.cc check-ki2.cc showRecord.cc \
 	      kakinoki-to-csa.cc csa-to-kifu.cc kifu-to-myshogi.cc showRecord.cc \
-	last-position.cc 
+	      last-position.cc unique-csa.cc first-search-eval.cc
 MISC_SRCS = showCores.cc showMemory.cc convert.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
