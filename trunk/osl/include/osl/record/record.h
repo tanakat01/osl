@@ -139,6 +139,7 @@ namespace osl
 		    vector<SearchInfo>&) const;
       const NodeRecord* nodeOf(int index) const;
       const MoveRecord* moveOf(int index) const;
+      size_t moveRecordSize() const {return mrs.size();}
       void setResult(ResultType new_result) { result = new_result; }
       ResultType getResult() const { return result; }
       void setTounamentName(const std::string& name) { tounament_name = name; }
