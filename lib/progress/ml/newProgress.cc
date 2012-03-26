@@ -47,6 +47,8 @@ osl::CArray<int, 10>
 osl::progress::ml::NewProgress::pawn_facing_weight;
 osl::CArray<int, 16> 
 osl::progress::ml::NewProgress::promotion37_weight;
+osl::CArray<int, 56> 
+osl::progress::ml::NewProgress::piecestand7_weight;
 int osl::progress::ml::NewProgress::max_progress;
 bool osl::progress::ml::NewProgress::initialized_flag;
 
@@ -197,6 +199,14 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
     int val;
     is >> val;
     promotion37_weight[i] = val;
+    ++read_count;
+  }
+  weights.resetDimension(56);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    piecestand7_weight[i] = val;
     ++read_count;
   }
   {
@@ -518,6 +528,21 @@ updatePromotion37(const NumEffectState& state)
   promotion37One<WHITE>(state, 7);
 }
 
+void osl::progress::ml::NewProgress::
+updatePieceStand7(const NumEffectState& state)
+{
+  piecestand7 = 0;
+  for (int z=0; z<2; ++z) {
+    CArray<int,7> stand = {{ 0 }};
+    int filled = 0;
+    BOOST_FOREACH(Ptype ptype, PieceStand::order)
+      if (state.hasPieceOnStand(indexToPlayer(z), ptype))
+	stand[filled++] = ptype-PTYPE_BASIC_MIN;
+    for (int i=0; i<std::min(7,filled+1); ++i)
+      piecestand7 += piecestand7_weight[stand[i] + 8*i];
+  }
+}
+
 osl::progress::ml::NewProgress::NewProgress(
   const NumEffectState &state)
 {
@@ -557,6 +582,7 @@ osl::progress::ml::NewProgress::NewProgress(
   updateNonPawnAttackedPtypePair(state);
   updatePawnFacing(state);
   updatePromotion37(state);
+  updatePieceStand7(state);
 }
 
 template<osl::Player P>
@@ -651,6 +677,7 @@ void osl::progress::ml::NewProgress::updateMain(
   updateNonPawnAttackedPtypePair(new_state);
   updatePawnFacing(new_state);
   updatePromotion37(new_state);
+  updatePieceStand7(new_state);
 }
 
 template<osl::Player P>
