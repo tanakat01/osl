@@ -39,7 +39,7 @@ namespace osl
 	  effect_progresses, defenses;
 	CArray<int, 2> rook, bishop, gold, silver, promoted,
 	  king_relative_attack, king_relative_defense, non_pawn_ptype_attacked_pair;
-	int pawn_facing, promotion37;
+	int pawn_facing, promotion37, piecestand7;
       };
       class NewProgress : private NewProgressData
       {
@@ -58,6 +58,7 @@ namespace osl
 	static CArray<int, 262144> attacked_ptype_pair_weight;
 	static CArray<int, 10> pawn_facing_weight;
 	static CArray<int, 16> promotion37_weight;
+	static CArray<int, 56> piecestand7_weight;
 	static int max_progress;
 	void updatePieceKingRelativeBonus(const NumEffectState &state);
 	void updateNonPawnAttackedPtypePair(const NumEffectState& state);
@@ -67,6 +68,7 @@ namespace osl
 	template <Player Attack>	
 	void promotion37One(const NumEffectState& state, int rank);
 	void updatePromotion37(const NumEffectState& state);
+	void updatePieceStand7(const NumEffectState& state);
 	template <Player P>
 	static void progressOne(const NumEffectState &state,
 				int &attack, int &defense);
@@ -204,7 +206,7 @@ namespace osl
 			      king_relative_defense[1] +
 			      non_pawn_ptype_attacked_pair[0] +
 			      non_pawn_ptype_attacked_pair[1] +
-			      pawn_facing + promotion37,
+			      pawn_facing + promotion37 + piecestand7,
 			      max_progress-ProgressScale), 0) / ProgressScale;
 	}
 	static int maxProgress() { return max_progress / ProgressScale; }
