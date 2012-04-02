@@ -170,13 +170,13 @@ UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move
     os << msg << std::flush;
     if (udp_socket) {
       if (client_id != "")
-	deferred = client_id + " " + deferred;
+	msg = client_id + " " + msg;
       boost::system::error_code ignored_error;
       udp_socket->send_to(boost::asio::buffer(msg.c_str(), msg.length()),
                           *udp_endpoint, 0,
 			  ignored_error);
     }
-    deferred.clear();
+    deferred.clear();		// msg sent was newer than deferred
   }
 }
 
