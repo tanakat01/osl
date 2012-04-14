@@ -97,6 +97,8 @@ strToMove(const std::string& str, const SimpleState& s)
   const Square from = strToPos(str.substr(0,2));
   const Ptype ptype = s.pieceOnBoard(from).ptype();
   const Ptype captured = s.pieceOnBoard(to).ptype();
+  if (! isPiece(ptype))
+    throw ParseError("No piece on square: " + str);    
   bool promotion = false;
   if (str.size() > 4)
   {
