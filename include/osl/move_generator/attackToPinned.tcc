@@ -5,7 +5,6 @@
 #include "osl/effectContent.h"
 #include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/misc/loki.h"
-using namespace osl;
 
 namespace osl
 {

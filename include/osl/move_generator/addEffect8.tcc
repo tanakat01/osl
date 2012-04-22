@@ -7,7 +7,6 @@
 
 #include <boost/static_assert.hpp>
 
-using namespace osl;
 
 namespace osl
 {
