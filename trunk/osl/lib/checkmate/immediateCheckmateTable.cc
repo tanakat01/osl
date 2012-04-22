@@ -5,23 +5,22 @@
 #include "osl/ptypeTable.h"
 namespace
 {
-  using namespace osl;
-  bool canCheckmate(Ptype ptype,Direction dir,unsigned int mask)
+  bool canCheckmate(osl::Ptype ptype,osl::Direction dir,unsigned int mask)
   {
     // 王はdropできない, 打ち歩詰め
-    if(ptype==KING || ptype==PAWN) return false;
+    if(ptype==osl::KING || ptype==osl::PAWN) return false;
     // ptypeがdir方向に利きを持たない == 王手をかけられない
-    if(!(Ptype_Table.getMoveMask(ptype)&
-	 (dirToMask(dir) | dirToMask(shortToLong(dir))))) return false;
-    int dx=Board_Table.getDxForBlack(dir);
-    int dy=Board_Table.getDyForBlack(dir);
+    if(!(osl::Ptype_Table.getMoveMask(ptype)&
+	 (osl::dirToMask(dir) | osl::dirToMask(osl::shortToLong(dir))))) return false;
+    int dx=osl::Board_Table.getDxForBlack(dir);
+    int dy=osl::Board_Table.getDyForBlack(dir);
     for(int l=0;l<8;l++){
       if((mask&(1<<l))==0) continue;
-      Direction dir1=static_cast<Direction>(l);
-      int dx1=Board_Table.getDxForBlack(dir1);
-      int dy1=Board_Table.getDyForBlack(dir1);
-      Offset32 o32(dx-dx1,dy-dy1);
-      if(!Ptype_Table.getEffect(newPtypeO(BLACK,ptype),o32).hasEffect())
+      osl::Direction dir1=static_cast<osl::Direction>(l);
+      int dx1=osl::Board_Table.getDxForBlack(dir1);
+      int dy1=osl::Board_Table.getDyForBlack(dir1);
+      osl::Offset32 o32(dx-dx1,dy-dy1);
+      if(!osl::Ptype_Table.getEffect(osl::newPtypeO(osl::BLACK,ptype),o32).hasEffect())
 	return false;
     }
     return true;
