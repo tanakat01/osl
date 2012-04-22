@@ -1,6 +1,6 @@
 #ifndef MISC_PERFMON_H
 #define MISC_PERFMON_H
-#if defined(i386) || defined(__x86_64) || defined(_MSC_VER)
+#if defined(__i386__) || defined(__x86_64__) || defined(_MSC_VER)
 #  define HAVE_TSC 1
 #endif
 #ifndef _MSC_VER
