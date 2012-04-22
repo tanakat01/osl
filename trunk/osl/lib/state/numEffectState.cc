@@ -723,9 +723,6 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
 
 bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move moved, bool show_error) const
 {
-#ifdef MINIMAL
-  show_error=false;
-#endif
   // test changedEffects
   const CArray<BoardMask,2> changed_squares
     = {{ changedEffects(BLACK), changedEffects(WHITE) }};
