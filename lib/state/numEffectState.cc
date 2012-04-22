@@ -928,7 +928,7 @@ void osl::state::NumEffectState::copyFrom(const NumEffectState& src)
   (*this).used_mask=src.used_mask;
 #endif
   (*this).stand_mask=src.stand_mask;
-#if defined(i386) || defined(__x86_64)
+#if defined(__i386__) || defined(__x86_64__)
   {  
     v2di b16=*((v2di*)&src.board[16]);
     v2di b20=*((v2di*)&src.board[20]);

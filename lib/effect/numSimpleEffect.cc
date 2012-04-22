@@ -29,7 +29,7 @@ NumSimpleEffectTable::copyFrom(const NumSimpleEffectTable& src)
   this->changed_effect_pieces = src.changed_effect_pieces;
   this->effected_changed_mask = src.effected_changed_mask;
 
-#if defined(i386) || defined(__x86_64)
+#if defined(__i386__) || defined(__x86_64__)
   {  
     v2di en0=*((v2di*)&src.effectedNumTable[0]);
     v2di en2=*((v2di*)&src.effectedNumTable[2]);
@@ -80,7 +80,7 @@ NumSimpleEffectTable::copyFrom(const NumSimpleEffectTable& src)
     (*this).effectedNumTable[i]=src.effectedNumTable[i];
 #endif
 
-#if defined(i386) || defined(__x86_64)
+#if defined(__i386__) || defined(__x86_64__)
   {  
     v2di e18=*((v2di*)&src.effects[18]);
     v2di e20=*((v2di*)&src.effects[20]);
