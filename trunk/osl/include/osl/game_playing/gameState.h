@@ -63,6 +63,10 @@ namespace osl
       const vector<int>& evalStack() const;
       void generateNotLosingMoves(container::MoveVector& normal_or_win_or_draw, 
 				  container::MoveVector& loss) const;
+      void generateMoves(container::MoveVector& normal_moves, 
+			 container::MoveVector& win, 
+			 container::MoveVector& draw, 
+			 container::MoveVector& loss) const;
     };
   } // namespace game_playing
 } // namespace osl
