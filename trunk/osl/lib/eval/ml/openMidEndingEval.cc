@@ -10,6 +10,7 @@
 #include "osl/eval/ml/king8.h"
 #include "osl/eval/ml/progress.h"
 #include "osl/effect_util/pin.h"
+#include "osl/effect_util/effectUtil.tcc"
 #include "osl/misc/random.h"
 #include "osl/misc/binaryIO.h"
 #include "osl/oslConfig.h"
@@ -1494,6 +1495,18 @@ setRandom()
   setRandomOne<MajorCheckWithCapture>();
   setRandomOne<RookSilverKnight>();
   setRandomOne<BishopSilverKnight>();
+}
+#endif
+
+#ifndef DFPNSTATONE
+namespace osl
+{
+  template void
+  EffectUtil::findThreat<osl::eval::ml::OpenMidEndingEval>(
+    const NumEffectState& state,
+    Square position,
+    PtypeO ptypeo,
+    PieceVector& out);
 }
 #endif
 
