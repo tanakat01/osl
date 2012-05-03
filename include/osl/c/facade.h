@@ -9,6 +9,15 @@ extern "C" {
   extern int checkmate_attack(const char *state, int& limit, char *move);
   extern int checkmate_escape(const char *state, int limit);
   extern int search(const char *state, int seconds, int verbose, char *move);
+
+  /**
+   * Returns the output size, which does not include a null terminator.
+   */
+  extern int usiMovesToKanji(const char *command, char *out, int out_size);
+  /**
+   * Returns the output size, which does not include a null terminator.
+   */
+  extern int usiMovesToPositionString(const char *moves_str, char *out, int out_size);
 }
 
 #endif /* OSL_FACADE_H */
