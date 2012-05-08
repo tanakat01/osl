@@ -82,7 +82,11 @@ static void convert(const std::vector<std::string> &input_filename,
   {
     const boost::filesystem::path ipx_path =
       boost::filesystem::change_extension(boost::filesystem::path(output_kisen_filename), ".ipx");
+#if BOOST_FILESYSTEM_VERSION >= 3
+    const std::string ipx = ipx_path.string();
+#else
     const std::string ipx = ipx_path.file_string();
+#endif
     ipx_ofs.reset(new std::ofstream(ipx.c_str()));
     ipx_writer.reset(new osl::record::KisenIpxWriter(*ipx_ofs));
   }

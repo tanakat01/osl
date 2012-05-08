@@ -98,6 +98,7 @@ namespace osl
     };
     
   } // namespace move_generator
+  using move_generator::GenerateCapture;
 } // namespace osl
 
 
