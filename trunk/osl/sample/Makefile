@@ -51,6 +51,7 @@ RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
 	      kakinoki-to-csa.cc csa-to-kifu.cc kifu-to-myshogi.cc showRecord.cc \
 	      last-position.cc unique-csa.cc first-search-eval.cc
 MISC_SRCS = showCores.cc showMemory.cc convert.cc
+LEARN_SRCS = show-sibling.cc learn-piece.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
 	show_repetition.cc show-effect.cc \
@@ -69,6 +70,7 @@ SEARCH_SRCS = 	sort.cc pass.cc  \
 	$(patsubst %.cc,rating/%.cc,$(RATING_SRCS)) \
 	annotate/annotate.cc \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
+	$(patsubst %.cc,learn/%.cc,$(LEARN_SRCS)) \
 	record/checkmate-kisen.cc
 
 BOARD_PROGRAMS = $(BOARD_SRCS:.cc=) 
