@@ -1,6 +1,7 @@
 #include "osl/record/kisen.h"
 #include "osl/record/csaIOError.h"
 #include "osl/pieceStand.h"
+#include "osl/misc/filePath.h"
 #include "osl/misc/iconvConvert.h"
 #include "osl/misc/sjis2euc.h"
 #include <boost/filesystem/convenience.hpp>
@@ -128,11 +129,7 @@ namespace record
   {
     namespace bf = boost::filesystem;
     const bf::path ipxfilename = bf::change_extension(bf::path(filename), ".ipx");
-#if BOOST_FILESYSTEM_VERSION >= 3
-    return ipxfilename.string();
-#else
-    return ipxfilename.file_string();
-#endif
+    return misc::file_string(ipxfilename);
   }
 
   KisenIpxFile::KisenIpxFile(const std::string& fileName) 
