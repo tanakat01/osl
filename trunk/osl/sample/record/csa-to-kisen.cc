@@ -8,6 +8,7 @@
 #include "osl/record/checkDuplicate.h"
 #include "osl/record/csaIOError.h"
 #include "osl/record/kanjiCode.h"
+#include "osl/misc/filePath.h"
 #include "osl/misc/iconvConvert.h"
 
 #include <boost/algorithm/string/predicate.hpp>
@@ -101,11 +102,7 @@ static void convert(const std::string &kisen_filename,
   {
     const boost::filesystem::path ipx_path =
       boost::filesystem::change_extension(boost::filesystem::path(kisen_filename), ".ipx");
-#if BOOST_FILESYSTEM_VERSION >= 3
-    const std::string ipx = ipx_path.string();
-#else
-    const std::string ipx = ipx_path.file_string();
-#endif
+    const std::string ipx = osl::misc::file_string(ipx_path);
     ipx_ofs.reset(new std::ofstream(ipx.c_str()));
     ipx_writer.reset(new osl::record::KisenIpxWriter(*ipx_ofs));
   }

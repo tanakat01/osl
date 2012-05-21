@@ -6,6 +6,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/eval/see.h"
+#include "osl/misc/filePath.h"
 
 #include <boost/accumulators/accumulators.hpp>
 #include <boost/accumulators/statistics/mean.hpp>
@@ -82,11 +83,7 @@ static void convert(const std::vector<std::string> &input_filename,
   {
     const boost::filesystem::path ipx_path =
       boost::filesystem::change_extension(boost::filesystem::path(output_kisen_filename), ".ipx");
-#if BOOST_FILESYSTEM_VERSION >= 3
-    const std::string ipx = ipx_path.string();
-#else
-    const std::string ipx = ipx_path.file_string();
-#endif
+    const std::string ipx = osl::misc::file_string(ipx_path);
     ipx_ofs.reset(new std::ofstream(ipx.c_str()));
     ipx_writer.reset(new osl::record::KisenIpxWriter(*ipx_ofs));
   }
