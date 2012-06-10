@@ -31,7 +31,7 @@ endif
 OTHERFLAGS += -pipe $(CPUOPTION)
 
 OSL_HOME_FLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\"
-CXXFLAGS = $(OSL_HOME_FLAGS) $(CXXOPTFLAGS) $(OTHERFLAGS) \
+CXXFLAGS += $(OSL_HOME_FLAGS) $(CXXOPTFLAGS) $(OTHERFLAGS) \
 	$(WARNING_FLAGS) $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 # all : update-headers clean-objects
