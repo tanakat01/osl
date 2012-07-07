@@ -1,7 +1,7 @@
 #include "osl/record/record.h"
 #include "osl/record/csaIOError.h"
 #include "osl/record/kanjiCode.h"
-#include "osl/misc/iconvConvert.h"
+#include "osl/misc/eucToLang.h"
 #include <boost/algorithm/string/classification.hpp>
 #include <boost/algorithm/string/split.hpp>
 #include <boost/algorithm/string/replace.hpp>
@@ -124,14 +124,14 @@ namespace record
     if (values.size() < 3) {
       std::cerr << "ERROR: Invalid date format found: "
 #ifndef MINIMAL
-		<< IconvConvert::eucToLang(date_str)
+		<< misc::eucToLang(date_str)
 #endif
 		<< "\n";
       return;
     } else if (values.size() > 3) {
       std::cerr << "WARNING: Invalid date format found: "
 #ifndef MINIMAL
-		<< IconvConvert::eucToLang(date_str)
+		<< misc::eucToLang(date_str)
 #endif
 		<< "\n";
       // go through
@@ -153,7 +153,7 @@ namespace record
       if ("??" == values[2]) {
         std::cerr << "WARNING: Invalid date format found: "
 #ifndef MINIMAL
-		  << IconvConvert::eucToLang(values[2])
+		  << misc::eucToLang(values[2])
 #endif
 		  << "\n";
         // go through
@@ -161,7 +161,7 @@ namespace record
       } else if (values[2].size() > 2) {
         std::cerr << "WARNING: Invalid date format found: "
 #ifndef MINIMAL
-		  << IconvConvert::eucToLang(values[2])
+		  << misc::eucToLang(values[2])
 #endif
 		  << "\n";
         // go through
@@ -175,14 +175,14 @@ namespace record
     } catch (boost::bad_lexical_cast& e) {
       std::cerr << "Invalid date format found: "
 #ifndef MINIMAL
-		<< IconvConvert::eucToLang(date_str)
+		<< misc::eucToLang(date_str)
 #endif
 		<< "\n"
                 << e.what() << std::endl;
     } catch (boost::gregorian::bad_day_of_month& ebdm) {
       std::cerr << "Bad day of month: "
 #ifndef MINIMAL
-		<< IconvConvert::eucToLang(date_str)
+		<< misc::eucToLang(date_str)
 #endif
 		<< "\n"
                 << ebdm.what() << std::endl;

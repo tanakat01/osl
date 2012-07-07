@@ -4,11 +4,7 @@
 #include "osl/pieceStand.h"
 #include "osl/move.h"
 #include "osl/misc/carray.h"
-#ifndef _WIN32
-#include "osl/misc/iconvConvert.h"
-#else
-#include "osl/misc/characterEncodingConvertWin32.h"
-#endif
+#include "osl/misc/eucToLang.h"
 #include <boost/foreach.hpp>
 #include <iostream>
 #include <string>
@@ -185,20 +181,12 @@ void osl::record::KanjiPrint::
 print(const osl::state::SimpleState& state, 
       const osl::Move *last_move) const
 {
-  os <<
-#ifndef _WIN32
-    IconvConvert::
-#endif
-    eucToLang(K_WHITE_STAND) << " ";
+  os << misc::eucToLang(K_WHITE_STAND) << " ";
   BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
     const int count = state.countPiecesOnStand(WHITE, ptype);
     if (count)
-      os <<
-#ifndef _WIN32
-        IconvConvert::
-#endif
-        eucToLang(pieces->stand_kanji(newPtypeO(BLACK, ptype)))
+      os << misc::eucToLang(pieces->stand_kanji(newPtypeO(BLACK, ptype)))
 	 << count << " ";
   }
   os << std::endl;  
@@ -206,11 +194,7 @@ print(const osl::state::SimpleState& state,
   os << " ";
   for(int x=9;x>0;x--)
   {
-    os <<
-#ifndef _WIN32
-      IconvConvert::
-#endif
-      eucToLang(pieces->getSuji(x));
+    os << misc::eucToLang(pieces->getSuji(x));
   }
   os << std::endl;  
 
@@ -227,11 +211,7 @@ print(const osl::state::SimpleState& state,
     for(int x=9;x>0;x--)
     {
       const PtypeO ptypeo = state.pieceOnBoard(Square(x,y)).ptypeO();
-      const std::string piece =
-#ifndef _WIN32
-	IconvConvert::
-#endif
-        eucToLang(pieces->kanji(ptypeo));
+      const std::string piece = misc::eucToLang(pieces->kanji(ptypeo));
       if (last_move && 
           !last_move->isInvalid() && 
           last_move->to() == Square(x,y))
@@ -255,11 +235,7 @@ print(const osl::state::SimpleState& state,
       }
     }
     os << '|';  
-    os <<
-#ifndef _WIN32
-      IconvConvert::
-#endif
-      eucToLang(pieces->getDan(y));
+    os << misc::eucToLang(pieces->getDan(y));
 
     os << std::endl;
   }
@@ -272,20 +248,12 @@ print(const osl::state::SimpleState& state,
   os << "+" << std::endl;
 
   // 持ち駒の表示
-  os <<
-#ifndef _WIN32
-    IconvConvert::
-#endif
-    eucToLang(K_BLACK_STAND) << " ";
+  os << misc::eucToLang(K_BLACK_STAND) << " ";
   BOOST_FOREACH(Ptype ptype, PieceStand::order)
   {
     const int count = state.countPiecesOnStand(BLACK, ptype);
     if (count)
-      os <<
-#ifndef _WIN32
-        IconvConvert::
-#endif
-        eucToLang(pieces->stand_kanji(newPtypeO(BLACK, ptype)))
+      os << misc::eucToLang(pieces->stand_kanji(newPtypeO(BLACK, ptype)))
 	 << count << " ";
   }
   os << std::endl;  

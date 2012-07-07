@@ -9,7 +9,7 @@
 #include "osl/record/csaIOError.h"
 #include "osl/record/kanjiCode.h"
 #include "osl/misc/filePath.h"
-#include "osl/misc/iconvConvert.h"
+//#include "osl/misc/eucToLang.h"
 
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/algorithm/string/trim.hpp>
@@ -149,7 +149,7 @@ static void convert(const std::string &kisen_filename,
       {
         const osl::Ki2File ki2(filename);
         record = ki2.getRecord();
-	// std::cerr << osl::IconvConvert::eucToLang(record.tounamentName()) << "\n";
+	// std::cerr << osl::misc::eucToLang(record.tounamentName()) << "\n";
 	if (! accept_tournament(record.tounamentName()))
 	  continue;
       }
