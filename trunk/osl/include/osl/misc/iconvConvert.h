@@ -9,6 +9,8 @@ namespace osl
 {
   namespace misc
   {
+    // Since IconvConvert uses iconv, this does not work on Windows.
+    // If you just want to use eucToLang, use osl/misc/eucToLang.h instead.
     struct IconvConvert
     {
       static std::string eucToLang(const std::string& src);
