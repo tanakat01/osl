@@ -15,6 +15,7 @@
 #include "osl/progress/ml/newProgress.h"
 #include "osl/container/tripleInt.h"
 #include "osl/oslConfig.h"
+#include <cstring>
 
 #define USE_TEST_PROGRESS
 // NewProgressが学習可能な場合に定義 (現在はosl側に変更はないので常に定義)
@@ -222,7 +223,15 @@ namespace osl
 	  }
 	}
       public:
-	explicit OpenMidEndingEval(const NumEffectState &state, bool limit_progress_independent_value=! OslConfig::hasByoyomi());
+	explicit OpenMidEndingEval
+	(const NumEffectState &state=NumEffectState(),
+	 bool limit_progress_independent_value=! OslConfig::hasByoyomi());
+	OpenMidEndingEval& operator=(const OpenMidEndingEval& src)
+	{
+	  if (this != &src)
+	    memcpy(this, &src, sizeof(OpenMidEndingEval));
+	  return *this;
+	}
 	void changeTurn() { }
 	static bool initialized()
 	{
@@ -450,7 +459,9 @@ namespace osl
 	static void doResetWeights(Reader& reader);
       };
     }
+    using ml::OpenMidEndingEval;
   }
+  using eval::OpenMidEndingEval;
 }
 
 #endif // EVAL_ML_OPENMIDENDINGEVAL_H

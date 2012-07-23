@@ -70,6 +70,7 @@ namespace osl
     public:
       explicit PieceEval(const NumEffectState& state);
       explicit PieceEval(int v) : val(v) {}
+      PieceEval();
       static bool initialized() { return true; }
       void changeTurn() {}
       int value() const

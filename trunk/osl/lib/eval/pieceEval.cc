@@ -45,6 +45,12 @@ osl::PieceEval::PieceEval(const NumEffectState& state)
   val=ret;
 }
 
+osl::eval::
+PieceEval::PieceEval()
+{
+  *this = PieceEval(NumEffectState());
+}
+
 osl::eval::PtypeEvalTable::PtypeEvalTable()
 { 
   const CArray<int, PTYPE_SIZE> values = {{
