@@ -285,7 +285,9 @@ namespace osl
 	return l.rawData() == r.rawData();
       }
     }
+    using ml::NewProgress;
   }
+  using progress::NewProgress;
 }
 
 #endif // PROGRESS_EXPERIMENTAL_NEW_PROGRESS_H
