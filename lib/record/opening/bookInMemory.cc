@@ -21,11 +21,10 @@ int osl::record::opening::
 BookInMemory::readRecursive(const HashKey& key, int index, WeightedBook& book, int depth, int /*parent_visit*/)
 {
   const int depth_threshold = 60, visit_threshold = 4, scale = 16;
-  if (depth > depth_threshold || table.find(key) != table.end())
-    return 0;
   const int visit = book.getBlackWinCount(index)+book.getWhiteWinCount(index);
-  if (visit < visit_threshold)
-    return 0;
+  if (depth > depth_threshold || table.find(key) != table.end()
+      || visit < visit_threshold)
+    return visit;
   const vector<record::opening::WMove>& moves = book.getMoves(index);
   FixedCapacityVector<std::pair<int, Move>, 40> children;
   BOOST_FOREACH(WMove move, moves)
