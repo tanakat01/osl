@@ -22,6 +22,7 @@ class GameStateTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testRootHistoryFiles);
   CPPUNIT_TEST(testRootHistoryImmediateUse);
   CPPUNIT_TEST(testGenerateNotLosingMoves);
+  CPPUNIT_TEST(testGenerateMoves);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testRepetition();
@@ -30,6 +31,7 @@ public:
   void testRootHistoryImmediateUse();
   void testRootHistoryRecord(const SimpleState& state, const vector<osl::Move>&);
   void testGenerateNotLosingMoves();
+  void testGenerateMoves();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(GameStateTest);
@@ -176,6 +178,33 @@ void GameStateTest::testGenerateNotLosingMoves()
     state.generateNotLosingMoves(normal_or_win_or_draw, loss);
     CPPUNIT_ASSERT(normal_or_win_or_draw.size() == 2); // -7573RY or -4352GI
   }  
+}
+
+void GameStateTest::testGenerateMoves()
+{
+  {
+    CsaString csa("P1-KY-KE-OU-KI *  *  *  * -KY\n"
+		  "P2 *  * -GI *  *  *  * -KI * \n"
+		  "P3-FU * -FU-FU-FU-FU *  *  * \n"
+		  "P4 *  *  *  *  *  * -HI-GI-FU\n"
+		  "P5 *  * +FU *  * +KE *  *  * \n"
+		  "P6 *  * +KE *  * +FU-FU *  * \n"
+		  "P7+FU+FU * +FU+FU *  * +HI+FU\n"
+		  "P8 * +GI+KI+OU *  *  *  *  * \n"
+		  "P9+KY+KE *  *  * +KI *  * +KY\n"
+		  "P+00KA00FU00FU00FU\n"
+		  "P-00KA00GI00FU\n"
+		  "+\n"
+		  "+0035FU\n"
+		  "-3494HI\n");
+    GameState state(csa.getInitialState());
+    BOOST_FOREACH(Move move, csa.getRecord().getMoves())
+      state.pushMove(move);
+    MoveVector normal, win, draw, loss;
+    state.generateMoves(normal, win, draw, loss);
+    CPPUNIT_ASSERT(loss.isMember(Move(Square(3,5),Square(3,4),PAWN,PTYPE_EMPTY,false,BLACK)));
+    CPPUNIT_ASSERT(loss.size() == 1);    
+  }
 }
 
 // ;;; Local Variables:

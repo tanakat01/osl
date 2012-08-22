@@ -3,6 +3,7 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/openingBookTracer.h"
 #include "osl/checkmate/immediateCheckmate.h"
+#include "osl/search/moveStackRejections.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_generator/legalMoves.h"
@@ -176,6 +177,10 @@ GameState::generateMoves(container::MoveVector& normal,
       }
       continue;
     } 
+    if (rejectByStack(m)) {
+      loss.push_back(m);
+      continue;
+    }
     copy.copyFrom(state());
     copy.makeMove(m);
     if (! copy.inCheck()) {
@@ -197,6 +202,20 @@ GameState::generateNotLosingMoves(MoveVector& normal_or_win_or_draw,
   generateMoves(normal_or_win_or_draw, win, draw, loss);
   normal_or_win_or_draw.push_back(win.begin(), win.end());
   normal_or_win_or_draw.push_back(draw.begin(), draw.end());
+}
+
+bool osl::game_playing::
+GameState::rejectByStack(Move move) const
+{
+  const int max_depth = 8;
+  if (move.player() == BLACK)
+    return search::MoveStackRejections::probe<BLACK>
+      (state(), moveHistory(), std::min(max_depth,moves()), move, 0,
+       counter().checkCount(alt(move.player())));
+  else
+    return search::MoveStackRejections::probe<WHITE>
+      (state(), moveHistory(), std::min(max_depth,moves()), move, 0,
+       counter().checkCount(alt(move.player())));
 }
 
 /* ------------------------------------------------------------------------- */
