@@ -178,3 +178,7 @@ namespace osl
   }
 }
 #endif /* _MOVE_STACKREJECTIONS_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

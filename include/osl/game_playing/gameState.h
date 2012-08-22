@@ -67,6 +67,7 @@ namespace osl
 			 container::MoveVector& win, 
 			 container::MoveVector& draw, 
 			 container::MoveVector& loss) const;
+      bool rejectByStack(Move move) const;
     };
   } // namespace game_playing
 } // namespace osl
