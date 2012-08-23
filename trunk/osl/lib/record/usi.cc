@@ -103,6 +103,9 @@ strToMove(const std::string& str, const SimpleState& s)
   try {
     return psn::strToMove(str, s);
   }
+  catch (std::exception& e) {
+    throw ParseError("usi::strToMove failed for " + str + " by "+ e.what());
+  }
   catch (...) {
     throw ParseError("usi::strToMove failed for " + str);
   }
