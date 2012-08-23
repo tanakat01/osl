@@ -198,7 +198,8 @@ void GameStateTest::testGenerateMoves()
 		  "+0035FU\n"
 		  "-3494HI\n");
     GameState state(csa.getInitialState());
-    BOOST_FOREACH(Move move, csa.getRecord().getMoves())
+    const vector<Move> moves = csa.getRecord().getMoves();
+    BOOST_FOREACH(Move move, moves)
       state.pushMove(move);
     MoveVector normal, win, draw, loss;
     state.generateMoves(normal, win, draw, loss);
