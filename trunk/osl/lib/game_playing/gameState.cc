@@ -159,13 +159,14 @@ GameState::generateMoves(container::MoveVector& normal,
   MoveVector all;
   LegalMoves::generate(state(), all);
   NumEffectState copy;
+  const HashKey key(state());
   BOOST_FOREACH(Move m, all) {
     if (isIllegal(m) != VALID) {
       loss.push_back(m);
       continue;
     }
     const Sennichite result
-      = counter().isSennichite(state(), m);
+      = counter().isAlmostSennichite(key.newMakeMove(m));
     if (! result.isNormal()) {
       if (! result.hasWinner())
 	draw.push_back(m);

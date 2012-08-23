@@ -204,7 +204,35 @@ void GameStateTest::testGenerateMoves()
     MoveVector normal, win, draw, loss;
     state.generateMoves(normal, win, draw, loss);
     CPPUNIT_ASSERT(loss.isMember(Move(Square(3,5),Square(3,4),PAWN,PTYPE_EMPTY,false,BLACK)));
-    CPPUNIT_ASSERT(loss.size() == 1);    
+    CPPUNIT_ASSERT(loss.size() == 1);
+  }
+  {
+    CsaString csa("P1-KY *  * -KI *  *  * -KE-KY\n"
+		  "P2 * -OU-GI * -KI-HI *  *  * \n"
+		  "P3 * -FU-KE * -FU * -KA-FU * \n"
+		  "P4-FU * -FU-FU-GI * -FU * -FU\n"
+		  "P5 *  *  *  *  * -FU * +FU * \n"
+		  "P6+FU+FU+FU+FU+FU * +FU *  * \n"
+		  "P7 * +GI+KA+KI+GI+FU *  * +FU\n"
+		  "P8 * +OU+KI *  *  *  * +HI * \n"
+		  "P9+KY+KE *  *  *  *  * +KE+KY\n"
+		  "+\n"
+		  "+2838HI\n"
+		  "-3344KA\n"
+		  "+3828HI\n");
+    GameState state(csa.getInitialState());
+    const vector<Move> moves = csa.getRecord().getMoves();
+    BOOST_FOREACH(Move move, moves)
+      state.pushMove(move);
+    const Move m33ka(Square(4,4),Square(3,3),BISHOP,PTYPE_EMPTY,false,WHITE);
+
+    MoveVector normal, win, draw, loss;
+    state.generateMoves(normal, win, draw, loss);
+
+    CPPUNIT_ASSERT(! loss.isMember(m33ka));
+    CPPUNIT_ASSERT(draw.isMember(m33ka));
+    CPPUNIT_ASSERT(loss.empty());
+    CPPUNIT_ASSERT_EQUAL((size_t)1u, draw.size());
   }
 }
 
