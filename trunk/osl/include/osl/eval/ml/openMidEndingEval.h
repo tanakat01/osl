@@ -14,6 +14,7 @@
 #include "osl/progress/effect5x3.h"
 #include "osl/progress/ml/newProgress.h"
 #include "osl/container/tripleInt.h"
+#include "osl/misc/align16New.h"
 #include "osl/oslConfig.h"
 #include <cstring>
 
@@ -121,6 +122,9 @@ namespace osl
       };
 
       class OpenMidEndingEval
+#if OSL_WORDSIZE == 32
+	: public misc::Align16New
+#endif
       {
       private:
 	enum { INVALID=EvalTraits<BLACK>::MAX_VALUE+1 };
