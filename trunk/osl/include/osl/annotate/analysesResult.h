@@ -56,7 +56,8 @@ namespace osl
 	vector<Move> pv;
 	int eval, cur_eval;
       };
-      
+
+      vector<int> repetition;
       Trivalent checkmate, checkmate_win, threatmate, escape_from_check;
       Move checkmate_move, threatmate_move;
       double threatmate_probability;

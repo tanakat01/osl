@@ -6,7 +6,8 @@
 
 bool osl::annotate::operator==(const AnalysesResult& l, const AnalysesResult& r)
 {
-  return l.checkmate == r.checkmate
+  return l.repetition == r.repetition
+    && l.checkmate == r.checkmate
     && l.checkmate_win == r.checkmate_win
     && l.threatmate == r.threatmate
     && l.escape_from_check == r.escape_from_check
@@ -33,6 +34,12 @@ template <class T> void outt(std::ostream& os, const T& a, const char *str)
 #define outif(os, shared, x) outt(os, shared.x, #x)
 std::ostream& osl::annotate::operator<<(std::ostream& os, const AnalysesResult& shared)
 {
+  if (! shared.repetition.empty()) {
+    os << "repetition ";
+    BOOST_FOREACH(int p, shared.repetition)
+      os << p << " ";
+    os << " ";
+  }
   if (shared.checkmate != False)
     out(os, shared, checkmate);
   if (shared.threatmate != False)
