@@ -22,6 +22,14 @@ namespace osl
       static Trivalent isCheckmate(NumEffectState& state, Move& best_move, bool attack=true,
 				   size_t *node_count=0);
     };
+    /** 千日手模様(同一局面)の検知 */
+    class RepetitionAnalyzer : public Analyzer
+    {
+    public:
+      void match(AnalysesResult&,
+		 const NumEffectState& src, const vector<Move>& moves,
+		 int last_move);
+    };
     /** 指した王手が正解で詰み */
     class CheckmateAnalyzer : public Analyzer
     {

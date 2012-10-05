@@ -14,6 +14,7 @@ analyze(const NumEffectState& src, const vector<Move>& moves,
   static bool initialized = false;
   if (! initialized) 
   {
+    analyzers.push_back(new RepetitionAnalyzer);
     analyzers.push_back(new CheckmateAnalyzer);
     analyzers.push_back(new CheckmateWin);
     analyzers.push_back(new EscapeFromCheck);
