@@ -386,7 +386,8 @@ Vision3::match(AnalysesResult& shared,
   shared.vision.cur_eval
     = eval_t(s).value() * 200.0/eval_t::captureValue(newPtypeO(WHITE,PAWN));
   if (pv.value*eval::delta(s.turn()) 
-      < shared.vision.cur_eval*eval::delta(s.turn())+200)
+      < shared.vision.cur_eval*eval::delta(s.turn())+200
+      || abs(shared.vision.cur_eval) >= 1000)
     return;
   shared.vision.eval = pv.value;
   shared.vision.pv.push_back(pv.move);
