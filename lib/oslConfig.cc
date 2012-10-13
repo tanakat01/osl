@@ -211,7 +211,6 @@ void osl::OslConfig::trySetDir(std::string& dir, const std::string& candidate)
 
 const std::string osl::OslConfig::makeHome(const std::string& first_try)
 {
-  std::cerr << "makeHome " << first_try << "\n";
   std::string result;
   if (first_try != "")
     trySetDir(result, first_try);
