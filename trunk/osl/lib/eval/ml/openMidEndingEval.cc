@@ -213,6 +213,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   reader_t reader(is);
   if (! reader.hasNext()) {
     initialized_flag = Zero;
+    std::cerr << "file " << filename << std::endl;
     return false;
   }
   doResetWeights(reader);

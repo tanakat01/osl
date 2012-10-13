@@ -209,9 +209,13 @@ void osl::OslConfig::trySetDir(std::string& dir, const std::string& candidate)
     std::cerr << "skipping " << candidate << std::endl;
 }
 
-const std::string osl::OslConfig::makeHome()
+const std::string osl::OslConfig::makeHome(const std::string& first_try)
 {
+  std::cerr << "makeHome " << first_try << "\n";
   std::string result;
+  if (first_try != "")
+    trySetDir(result, first_try);
+
   if (const char *env = getenv("GPSSHOGI_HOME"))
     trySetDir(result, env);
   
@@ -232,9 +236,9 @@ const std::string osl::OslConfig::makeHome()
   return result;
 }
 
-const std::string& osl::OslConfig::home()
+const std::string& osl::OslConfig::home(const std::string& init)
 {
-  static const std::string home_directory = makeHome();
+  static const std::string home_directory = makeHome(init);
   return home_directory;
 }
 
