@@ -31,7 +31,7 @@ BookInMemory::readRecursive(const HashKey& key, int index, WeightedBook& book, i
   {
     const HashKey child = key.newMakeMove(move.getMove());
     const int cv = readRecursive(child, move.getStateIndex(), book, depth+1, visit);
-    if (cv < visit_threshold || cv*scale < visit)
+    if (cv < visit_threshold || cv*scale < visit || move.getWeight() == 0)
       continue;
     children.push_back(std::make_pair(cv, move.getMove()));
     if (children.size() == children.capacity())
