@@ -5,11 +5,12 @@
 #include "osl/state/numEffectState.h"
 #include "osl/oslConfig.h"
 #include <boost/foreach.hpp>
+#include <boost/scoped_ptr.hpp>
 
 osl::record::opening::
-BookInMemory::BookInMemory()
+BookInMemory::BookInMemory(const std::string& filename)
 {
-  readAll();
+  readAll(filename);
 }
 
 osl::record::opening::
@@ -52,9 +53,9 @@ BookInMemory::readRecursive(const HashKey& key, int index, WeightedBook& book, i
 }
 
 void osl::record::opening::
-BookInMemory::readAll()
+BookInMemory::readAll(const std::string& filename)
 {
-  WeightedBook book(OslConfig::openingBook());
+  WeightedBook book(OslConfig::openingBook(filename));
   int index = book.getStartState();
   const NumEffectState state;
   readRecursive(HashKey(state), index, book, 0, 0);
@@ -73,10 +74,13 @@ BookInMemory::find(const HashKey& key, MoveVector& out) const
 
 const osl::record::opening::BookInMemory&
 osl::record::opening::
-BookInMemory::instance()
+BookInMemory::instance(const std::string& filename)
 {
-  static BookInMemory book;
-  return book;
+  static std::map<std::string,boost::shared_ptr<BookInMemory> > table;
+  boost::shared_ptr<BookInMemory> &book = table[filename];
+  if (! book)
+    book.reset(new BookInMemory(filename));
+  return *book;
 }
 
 // ;;; Local Variables:
