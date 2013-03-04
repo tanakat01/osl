@@ -92,8 +92,11 @@ namespace osl
               last_move = rv.getLastMove()->getMove();
             const NumEffectState state(*rv.getState());
             const Move move = kmove.strToMove(move_str, state, last_move);
-            if (!move.isValid())
+            if (!move.isValid()) {
+	      if (move_str.find(K_RESIGN) != move_str.npos)
+		return OK;
               return ILLEGAL;
+	    }
 	    rv.addMoveAndAdvance(move);
             move_str.clear();
           }
