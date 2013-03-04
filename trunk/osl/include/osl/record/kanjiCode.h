@@ -115,6 +115,7 @@ namespace osl
 #define K_ZA           "\xba\xc2"	  // 座
 #define K_MEIJIN       "\xcc\xbe\xbf\xcd"  // 名人
 #define K_JORYUU       "\xbd\xf7\xce\xae"  // 女流
+#define K_RESIGN       "\xc5\xea\xce\xbb"  // 投了
   } // namespace record
 } // namespace osl
 
