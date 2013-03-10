@@ -504,7 +504,11 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
       }
       boost::mutex::scoped_lock lk(searcher->mutex);
       boost::xtime xt;
+#if BOOST_VERSION < 105000
       boost::xtime_get(&xt, boost::TIME_UTC);
+#else
+      boost::xtime_get(&xt, boost::TIME_UTC_);
+#endif
       if (wait_count <= 10)
 	xt.sec += 1;		// 1 sec
       else
