@@ -69,7 +69,9 @@ CountRecorder::reportCount(std::ostream& os, double seconds) const
 {
   const double total = nodeCount() + quiescenceCount() + checkmateCount();
   os << "#total : " << total
+     << std::setprecision(10)
      << " in " << seconds << " sec., " << total/seconds << " nodes/sec."
+     << std::setprecision(4)
      << " (quiesce " << 100.0*quiescenceCount()/total << "%,"
      << " checkmate " << 100.0*checkmateCount()/total << "%)\n";
 }

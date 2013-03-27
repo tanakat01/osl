@@ -32,6 +32,7 @@ namespace osl
       // ACCESSORS
       double variance() const { return m_variance/numElements(); }
       using base_t::getAverage;
+      using base_t::average;
       using base_t::numElements;
     };
   } // namespace stat
