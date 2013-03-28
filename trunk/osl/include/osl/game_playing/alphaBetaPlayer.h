@@ -49,6 +49,17 @@ namespace osl
       const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
+
+    class AlphaBeta4Player : public SearchPlayer
+    {
+    public:
+      AlphaBeta4Player();
+      ~AlphaBeta4Player();
+      ComputerPlayer* clone() const;
+
+      const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&);
+      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
+    };
   } // namespace game_playing
 } // namespace osl
 
