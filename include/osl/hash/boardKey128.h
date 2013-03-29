@@ -56,7 +56,10 @@ namespace osl
       uint64_t boardKey64() const { return board64; }
       uint64_t signature() const { return board32; }
       /** 持駒も含んだ64bitのハッシュ */
-      uint64_t hash64() const { return board64 + (piece_stand << 1); }
+      uint64_t hash64() const { return board64 + pieceStand64(); }
+      uint64_t pieceStand64() const {
+	return Stand_Hash.toUint64(pieceStand());
+      }
       const PieceStand pieceStand() const{ return PieceStand(piece_stand); }
       const PieceStand blackStand() const { return PieceStand(piece_stand); }
       void setPieceStand(const PieceStand& p) { piece_stand=p.getFlags(); }
@@ -107,6 +110,21 @@ namespace osl
       void setRandom();    
       size_t size() const { return 2; }
       uint64_t operator[](size_t i) const { return i ? board64 : board32; }
+      struct StandHash
+      {
+	CArray<uint64_t, 19*3*3> HashMajorPawn;
+	CArray<uint64_t, 5*5*5*5> HashPiece;
+	StandHash();
+	uint64_t toUint64(PieceStand stand) const 
+	{
+	  int major_pawn = stand.get(PAWN)*9
+	    + stand.get(ROOK)*3 + stand.get(BISHOP);
+	  int pieces = stand.get(GOLD)*125 + stand.get(SILVER)*25
+	    + stand.get(KNIGHT)*5 + stand.get(LANCE);
+	  return HashMajorPawn[major_pawn] + HashPiece[pieces];
+	}
+      };
+      static const StandHash Stand_Hash;
     };
     inline bool operator==(const HashKey128& l, const HashKey128& r)
     {
