@@ -116,6 +116,7 @@ namespace osl
   eval::ml::OpenMidEndingPtypeTable eval::ml::OpenMidEndingEval::Piece_Value;
 #endif
   const hash::HashGenTable hash::Hash_Gen_Table;
+  const hash::HashKey128::StandHash hash::HashKey128::Stand_Hash;
   // PtypeTable, BoardTable -> AddEffectTable
   // PtypeTable, BoardTable -> AddEffect8Table
 #ifndef DFPNSTATONE
