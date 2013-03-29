@@ -12,9 +12,9 @@ void osl::hash::HashKey128::setRandom()
 osl::hash::HashKey128::StandHash::StandHash()
 {
   BOOST_FOREACH(uint64_t& value, HashMajorPawn)
-    value = misc::Random<unsigned long long>::newValue();
+    value = misc::Random<unsigned long long>::newValue() & ~1ull;
   BOOST_FOREACH(uint64_t& value, HashPiece)
-    value = misc::Random<unsigned long long>::newValue();
+    value = misc::Random<unsigned long long>::newValue() & ~1ull;
 }
 
 // ;;; Local Variables:
