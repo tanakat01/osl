@@ -132,7 +132,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	simpleHashRecord.o quiescenceRecord.o \
 	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \
 	alphaBeta3.o hashRejections.o moveWithComment.o \
-	alphaBeta4.o \
+	moveScore.o alphaBeta4.o \
 	moveStackRejections.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o \
 	quiescenceLog.o \
