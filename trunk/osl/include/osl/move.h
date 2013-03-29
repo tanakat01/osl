@@ -20,6 +20,13 @@
 
 namespace osl
 {
+  namespace state {
+    class SimpleState;
+  }
+  /** 16bit 表現*/
+  enum Move16 {
+    MOVE16_NONE = 0,
+  };
   /**
    * 圧縮していない moveの表現 .
    * - invalid: isInvalid 以外の演算はできない
@@ -116,6 +123,8 @@ namespace osl
       init(Square::STAND(), to, ptype, PTYPE_EMPTY, false, player);
       move_assert(isValid());
     }
+    static const Move fromMove16(Move16, const state::SimpleState&);
+    Move16 toMove16() const;
 
     const Square from() const 
     {
@@ -143,6 +152,9 @@ namespace osl
     bool isCapture() const { assert(isNormal()); return capturePtype() != PTYPE_EMPTY; }
     bool isCaptureOrPromotion() const { return isCapture() || isPromotion(); }
     bool isDrop() const { assert(isNormal()); return from().isPieceStand(); }
+    bool isPawnDrop() const {
+      return isDrop() && ptype() == PAWN;
+    }
       
     Ptype ptype() const {
       assert(! isInvalid());
