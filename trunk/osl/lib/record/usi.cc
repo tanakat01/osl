@@ -176,6 +176,12 @@ void osl::record::usi::parse(const std::string& line, NumEffectState& state)
   }
 }
 
+osl::state::NumEffectState osl::record::usi::makeState(const std::string& line){
+  osl::state::NumEffectState state;
+  parse(line,state);
+  return state;
+}
+
 void osl::record::usi::parse(const std::string& line, SimpleState& state, vector<Move>& moves)
 {
   moves.clear();

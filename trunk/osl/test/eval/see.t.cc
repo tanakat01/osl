@@ -231,6 +231,166 @@ void SeeTest::testSee()
     const int ret = See::see(state, m);
     CPPUNIT_ASSERT(ret > -Bishop*2);
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  *  *  * -KE-KY\n"
+			   "P2 * -HI *  *  * -GI-KI-OU * \n"
+			   "P3 *  *  * -FU * -KI-GI-FU-FU\n"
+			   "P4 *  * -FU * -FU-FU-FU *  * \n"
+			   "P5-FU *  * -KE *  *  *  * +FU\n"
+			   "P6 * +FU+FU+GI+FU * +FU+FU * \n"
+			   "P7+FU *  * +KI * +FU *  * +KY\n"
+			   "P8 * +OU+KI *  * +GI *  * +HI\n"
+			   "P9+KY+KE *  *  *  *  * +KE * \n"
+			   "P+00KA00FU\n"
+			   "P-00KA00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    // not pin
+    Move m = Move(Square(8,2),Square(8,5),ROOK,PTYPE_EMPTY,false,WHITE);
+    const int ret = See::see(state, m, state.pinOrOpen(WHITE),state.pinOrOpen(BLACK));
+    CPPUNIT_ASSERT(ret < 0);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-OU-KE-KI *  *  *  * -KE-KY\n"
+			   "P2-KY-GI * -KI *  *  *  *  * \n"
+			   "P3-FU-FU * -FU *  *  * -FU-FU\n"
+			   "P4 *  * -FU-GI-FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  * +FU * \n"
+			   "P6 *  * +FU *  * +GI+FU * +FU\n"
+			   "P7+FU+FU-UM+FU *  *  *  *  * \n"
+			   "P8+KY+GI *  *  * +KI * +HI * \n"
+			   "P9+OU+KE+KI *  *  *  * +KE+KY\n"
+			   "P+00HI00FU00FU\n"
+			   "P-00KA00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    // not pin
+    Move m = Move(Square(7,7),Square(8,7),PBISHOP,PAWN,false,WHITE);
+    const int ret = See::see(state, m, state.pinOrOpen(WHITE),state.pinOrOpen(BLACK));
+    CPPUNIT_ASSERT(ret < 0);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  * -KI-OU *  * -KY\n"
+			   "P2 *  *  * -GI *  * -KI+TO * \n"
+			   "P3 *  * -FU-FU-FU-FU-KE * -FU\n"
+			   "P4-FU *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6+FU * +FU *  *  *  * +HI * \n"
+			   "P7 *  * +KE+FU+FU+FU+FU * +FU\n"
+			   "P8 * -RY * +GI+OU+GI+KI *  * \n"
+			   "P9+KY-TO *  *  *  *  * +KE+KY\n"
+			   "P+00KA00KA00FU00FU\n"
+			   "P-00KI00GI00FU\n"
+			   "-\n"
+			   ).getInitialState());
+    // not pin
+    Move m = Move(Square(8,8),Square(7,7),PROOK,KNIGHT,false,WHITE);
+    const int ret = See::see(state, m, state.pinOrOpen(WHITE),state.pinOrOpen(BLACK));
+    CPPUNIT_ASSERT(ret < 0);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  * -KI-OU-GI * +RY\n"
+			   "P2 *  *  * -GI *  * -KI *  * \n"
+			   "P3 *  * -FU-FU-FU-FU-KE * -FU\n"
+			   "P4-FU *  *  *  *  *  * +HI * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6+FU * +FU *  *  *  *  *  * \n"
+			   "P7 *  *  * +FU+FU+FU+FU * +FU\n"
+			   "P8 *  *  *  * +OU+GI+KI *  * \n"
+			   "P9+KY-UM *  *  *  *  * +KE+KY\n"
+			   "P+00KA00KY00FU00FU00FU\n"
+			   "P-00KI00GI00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    // not pin
+    Move m = Move(Square(2,4),Square(2,2),PROOK,PTYPE_EMPTY,true,BLACK);
+    const int ret = See::see(state, m, state.pinOrOpen(BLACK),state.pinOrOpen(WHITE));
+    CPPUNIT_ASSERT(ret < -1000);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI *  * -KI * -KE * \n"
+			   "P2 *  *  *  *  * -OU-GI *  * \n"
+			   "P3-FU * -FU-FU * -FU * -FU-FU\n"
+			   "P4 *  *  * -KI+KY * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  * +FU *  *  *  *  * +FU\n"
+			   "P7+FU * -UM+FU * +FU+FU+FU * \n"
+			   "P8 * -RY *  * +HI *  * +OU * \n"
+			   "P9+KY+KE * +KI * +KI+GI+KE+KY\n"
+			   "P+00FU00FU\n"
+			   "P-00KA00GI00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    // not pin
+    Move m = Move(Square(5,4),Square(5,3),PLANCE,PTYPE_EMPTY,true,BLACK);
+    const int ret = See::see(state, m, state.pinOrOpen(BLACK),state.pinOrOpen(WHITE));
+    CPPUNIT_ASSERT(ret > 0);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI *  * -KI * -KE * \n"
+			   "P2 * -HI *  *  * -OU-GI *  * \n"
+			   "P3-FU * -FU-FU * -FU * -FU-FU\n"
+			   "P4 *  *  * -KI+KY * -FU *  * \n"
+			   "P5 *  *  *  * -FU *  *  *  * \n"
+			   "P6 * +UM+FU *  *  *  *  * +FU\n"
+			   "P7+FU *  * +FU * +FU+FU+FU * \n"
+			   "P8 * +GI *  * +HI+OU *  *  * \n"
+			   "P9+KY+KE * +KI * +KI+GI+KE+KY\n"
+			   "P+00FU00FU\n"
+			   "P-00KA00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    // not pin
+    Move m = Move(Square(5,8),Square(5,5),ROOK,PAWN,false,BLACK);
+    const int ret = See::see(state, m, state.pinOrOpen(BLACK),state.pinOrOpen(WHITE));
+    CPPUNIT_ASSERT(ret > 0);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  * -GI * -KY\n"
+			   "P2 * -HI * -GI *  * -KI-OU * \n"
+			   "P3-FU *  * -FU-FU * -KE-FU-FU\n"
+			   "P4 *  *  *  * -KY+KA-FU *  * \n"
+			   "P5 *  * +HI *  * -FU *  *  * \n"
+			   "P6+FU+KA * +FU *  *  *  *  * \n"
+			   "P7 * +FU *  * +FU+FU+FU+FU+FU\n"
+			   "P8 *  *  *  * +KI+OU+GI *  * \n"
+			   "P9+KY+KE *  *  * +KI * +KE-NG\n"
+			   "P+00FU00FU00FU\n"
+			   "P-00KI\n"
+			   "+\n"
+			   ).getInitialState());
+    // not pin
+    Move m = Move(Square(7,5),Square(4,5),ROOK,PAWN,false,BLACK);
+    const int ret = See::see(state, m, state.pinOrOpen(BLACK),state.pinOrOpen(WHITE));
+    CPPUNIT_ASSERT(ret > 0);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  * -KI *  *  *  * -KY\n"
+			   "P2 * -GI-OU * +UM *  * -GI * \n"
+			   "P3-FU-FU-KE * -FU-FU-KE-FU-FU\n"
+			   "P4 *  * +HI *  *  *  *  *  * \n"
+			   "P5 *  * +OU * -HI *  *  *  * \n"
+			   "P6 *  *  *  * +KA+FU *  *  * \n"
+			   "P7+FU+FU * +FU+FU-KI * +FU+FU\n"
+			   "P8 * +GI *  *  *  *  *  *  * \n"
+			   "P9+KY *  *  *  *  *  * -GI+KY\n"
+			   "P+00KE00FU00FU00FU\n"
+			   "P-00KI00KI00KE00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    // not pin
+    Move m = Move(Square(5,6),Square(6,5),BISHOP,PTYPE_EMPTY,false,BLACK);
+    const int ret = See::see(state, m, state.pinOrOpen(BLACK),state.pinOrOpen(WHITE));
+    CPPUNIT_ASSERT(ret < -1000);
+  }
 }
 
 /* ------------------------------------------------------------------------- */
