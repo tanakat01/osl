@@ -47,6 +47,7 @@ namespace osl
       void parse(const std::string& line, state::NumEffectState&);
       void parse(const std::string& line, state::SimpleState& initial, vector<Move>& moves);
 
+      state::NumEffectState makeState(const std::string& line);
       /** 
        * URIやFile systemとして使えるように、文字をescape. 
        * これはGPSShogiによる拡張であり、standardではない.
