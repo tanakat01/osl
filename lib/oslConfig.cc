@@ -5,8 +5,10 @@
 #include "osl/misc/ncores.h"
 #include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/progress/ml/newProgress.h"
+#include "osl/container/tripleInt.h"
 #include <boost/filesystem/operations.hpp>
 #include <boost/static_assert.hpp>
+#include <boost/lexical_cast.hpp>
 #include <map>
 #include <limits>
 #include <iostream>
@@ -477,6 +479,22 @@ int osl::OslConfig::dfpnMaxDepth()
 void osl::OslConfig::setDfpnMaxDepth(int new_depth)
 {
   dfpn_max_depth = new_depth;
+}
+
+std::string osl::OslConfig::configuration()
+{
+  return
+    "wordsize " +boost::lexical_cast<std::string>(OSL_WORDSIZE)+""
+# ifdef __GNUC__
+  " gcc " __VERSION__
+# endif
+#ifndef OSL_USE_SSE 
+    " nosse"
+#endif
+# ifndef NDEBUG
+    " (debug)"
+# endif  
+    ;
 }
 
 /* ------------------------------------------------------------------------- */
