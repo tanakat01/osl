@@ -93,6 +93,7 @@ namespace osl
 
     static bool healthCheck();
     static int resignThreshold();
+    static std::string configuration();
   private:
     static const std::string makeHome(const std::string& first_try="");
     static const std::string makeTest();
