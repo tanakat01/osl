@@ -105,7 +105,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
 	misc/sjis2euc.o misc/iconvConvert.o misc/binaryIO.o \
 	misc/characterEncodingConvertWin32.o misc/filePath.o misc/eucToLang.o \
-	enter_king/enterKing.o
+	enter_king/enterKing.o enter_king/enterKingUtil.o enter_king/simplePredictor.o
 # LIB_SEARCH_OBJS の方が相応しいがtables.ccの関係で LIB_BOARD_OBJS に
 # 入れる必要があるもの
 EXCEPTIONAL_SEARCH_OBJS = \
