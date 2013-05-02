@@ -123,8 +123,6 @@ double osl::enter_king::SimplePredictor::getProbability27(const osl::state::NumE
   // 玉のy軸を見て入玉からの距離でペナルティをかける
   if (my_king_y < enemyCampMin || my_king_y > enemyCampMax) {
     const int dist = (Turn==osl::BLACK)? (my_king_y - enemyCampMax) : (enemyCampMin - my_king_y);
-    // testing
-    if (dist > 3) return 0.0;
     prob += dist * normal_penalty;
   } 
 
@@ -137,13 +135,6 @@ double osl::enter_king::SimplePredictor::getProbability27(const osl::state::NumE
   if (num_pieces == 0) prob += 2 * strong_penalty;
   else if (num_pieces < 10)
     prob += ((12 - num_pieces) / 3) * normal_penalty;
-#if 0
-  //testing
-  else if (num_pieces < 3) 
-    prob += strong_penalty;
-  else if (num_pieces < 10)
-    prob += ((12 - num_pieces) / 3) * weak_penalty;
-#endif
 
   // 自玉の前方にある敵からの利きの数を計算
   // 相手の利きが多い時は入玉しにくいのでペナルティ
