@@ -53,8 +53,16 @@ void SimplePredictorTest::testBeginning()
 {
   const NumEffectState state((SimpleState(HIRATE)));
   SimplePredictor Predictor;
+  const double pb = Predictor.getProbability<BLACK>(state);
+  const double pw = Predictor.getProbability<WHITE>(state);
   CPPUNIT_ASSERT( !Predictor.predict(state,BLACK) );
   CPPUNIT_ASSERT( !Predictor.predict(state, WHITE) );
+  CPPUNIT_ASSERT( pb == pw );
+  const double pb27 = Predictor.getProbability27<BLACK>(state);
+  const double pw27 = Predictor.getProbability27<WHITE>(state);
+  CPPUNIT_ASSERT( pb27 < 0.5);
+  CPPUNIT_ASSERT( pw27 < 0.5);
+  // CPPUNIT_ASSERT( pb27 != pw27 );
 }
 
 void SimplePredictorTest::testBlackWin()
@@ -73,6 +81,7 @@ void SimplePredictorTest::testBlackWin()
 				       "+\n").getInitialState());
   SimplePredictor Predictor;
   CPPUNIT_ASSERT( Predictor.predict(state,BLACK) );
+  CPPUNIT_ASSERT( Predictor.predict27(state,BLACK) );
 }
 
 void SimplePredictorTest::testWhiteWin()
@@ -91,6 +100,7 @@ void SimplePredictorTest::testWhiteWin()
 					"-\n").getInitialState());
   SimplePredictor Predictor;
   CPPUNIT_ASSERT( Predictor.predict(state, WHITE) );
+  CPPUNIT_ASSERT( Predictor.predict27(state, WHITE) );
 }
 
 void SimplePredictorTest::testBothEnterBlackWin() {
@@ -111,6 +121,8 @@ void SimplePredictorTest::testBothEnterBlackWin() {
   SimplePredictor Predictor;
   CPPUNIT_ASSERT(Predictor.predict(state,BLACK));
   CPPUNIT_ASSERT(! Predictor.predict(state, WHITE));
+  CPPUNIT_ASSERT(Predictor.predict27(state,BLACK));
+  CPPUNIT_ASSERT(! Predictor.predict27(state, WHITE));
 }
 void SimplePredictorTest::testBothEnterWhiteWin() {
   const NumEffectState state(CsaString(
@@ -130,6 +142,8 @@ void SimplePredictorTest::testBothEnterWhiteWin() {
   SimplePredictor Predictor;
   CPPUNIT_ASSERT(! Predictor.predict(state,BLACK));
   CPPUNIT_ASSERT(Predictor.predict(state, WHITE));
+  CPPUNIT_ASSERT(Predictor.predict27(state,BLACK));
+  CPPUNIT_ASSERT(! Predictor.predict27(state, WHITE));
 }
 void SimplePredictorTest::testBothEnter() {
   const NumEffectState state(CsaString(
@@ -147,7 +161,7 @@ void SimplePredictorTest::testBothEnter() {
 				       "+\n").getInitialState());
   SimplePredictor Predictor;
   CPPUNIT_ASSERT(Predictor.predict(state,BLACK));
-  CPPUNIT_ASSERT(Predictor.predict(state, WHITE));
+  CPPUNIT_ASSERT(Predictor.predict(state,WHITE));
 }
 
 void SimplePredictorTest::testOppositionBlackCannotEnter() {
@@ -166,6 +180,7 @@ void SimplePredictorTest::testOppositionBlackCannotEnter() {
 				       "+\n").getInitialState());
   SimplePredictor Predictor;
   CPPUNIT_ASSERT(! Predictor.predict(state,BLACK));
+  CPPUNIT_ASSERT(! Predictor.predict27(state,BLACK));
 }
 void SimplePredictorTest::testOppositionWhiteCannotEnter() {
   const NumEffectState state(CsaString(
@@ -183,6 +198,7 @@ void SimplePredictorTest::testOppositionWhiteCannotEnter() {
 				       "-\n").getInitialState());
   SimplePredictor Predictor;
   CPPUNIT_ASSERT(! Predictor.predict(state, WHITE));
+  CPPUNIT_ASSERT(! Predictor.predict27(state, WHITE));
 }
 
 void SimplePredictorTest::testDistantMajorPieceBlackWin(){

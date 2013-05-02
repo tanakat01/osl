@@ -17,8 +17,12 @@ namespace osl
     template <Player Turn>
     int countPiecePointsInRange(const osl::state::NumEffectState& state, int& num_pieces, 
 				int x0, int x1, int y0, int y1);
+    int countPiecePointsInRange(const osl::state::NumEffectState& state, Player Turn, int& num_pieces, 
+				int x0, int x1, int y0, int y1);
     template <Player Turn>
     int countPiecePointsOnRow(const osl::state::NumEffectState& state,
+			      int& num_pieces, int row);
+    int countPiecePointsOnRow(const osl::state::NumEffectState& state, Player Turn, 
 			      int& num_pieces, int row);
   } //namespace enter_king
 } //namespace osl

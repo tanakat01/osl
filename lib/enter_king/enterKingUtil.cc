@@ -69,12 +69,26 @@ int osl::enter_king::countPiecePointsInRange(const osl::state::NumEffectState& s
   }
   return count;
 }
-
+int osl::enter_king::countPiecePointsInRange(const osl::state::NumEffectState& state, osl::Player Turn, 
+					     int& num_pieces, 
+					     int x0, int x1, int y0, int y1) {
+  if (Turn == osl::BLACK)
+    return osl::enter_king::countPiecePointsInRange<BLACK>(state, num_pieces, x0, x1, y0, y1);
+  else
+    return osl::enter_king::countPiecePointsInRange<WHITE>(state, num_pieces, x0, x1, y0, y1);
+}
 // row 行目の駒の点数と枚数を調べる
 template <osl::Player Turn>
 int osl::enter_king::countPiecePointsOnRow(const osl::state::NumEffectState& state,
 					   int& num_pieces, int row) {
   return osl::enter_king::countPiecePointsInRange<Turn>(state, num_pieces, 1, 9, row, row);
+}
+int osl::enter_king::countPiecePointsOnRow(const osl::state::NumEffectState& state, osl::Player Turn,
+					   int& num_pieces, int row) {
+  if (Turn == osl::BLACK)
+    return osl::enter_king::countPiecePointsOnRow<BLACK>(state, num_pieces, row);
+  else
+    return osl::enter_king::countPiecePointsOnRow<WHITE>(state, num_pieces, row);
 }
 
 namespace osl {
