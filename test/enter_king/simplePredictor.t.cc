@@ -60,8 +60,8 @@ void SimplePredictorTest::testBeginning()
   CPPUNIT_ASSERT( pb == pw );
   const double pb27 = Predictor.getProbability27<BLACK>(state);
   const double pw27 = Predictor.getProbability27<WHITE>(state);
-  CPPUNIT_ASSERT( pb27 < 0.5);
-  CPPUNIT_ASSERT( pw27 < 0.5);
+  CPPUNIT_ASSERT( pb27 < 0.1);
+  CPPUNIT_ASSERT( pw27 < 0.1);
   // CPPUNIT_ASSERT( pb27 != pw27 );
 }
 
@@ -142,8 +142,8 @@ void SimplePredictorTest::testBothEnterWhiteWin() {
   SimplePredictor Predictor;
   CPPUNIT_ASSERT(! Predictor.predict(state,BLACK));
   CPPUNIT_ASSERT(Predictor.predict(state, WHITE));
-  CPPUNIT_ASSERT(Predictor.predict27(state,BLACK));
-  CPPUNIT_ASSERT(! Predictor.predict27(state, WHITE));
+  CPPUNIT_ASSERT(! Predictor.predict27(state,BLACK));
+  CPPUNIT_ASSERT(Predictor.predict27(state, WHITE));
 }
 void SimplePredictorTest::testBothEnter() {
   const NumEffectState state(CsaString(
