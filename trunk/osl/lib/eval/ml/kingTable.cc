@@ -2041,6 +2041,11 @@ namespace osl
 
       template void King25EffectBoth::countEffectAndPiecesBoth<BLACK>(const NumEffectState&, PieceMask&, PieceMask&, int&, int&, int&, int&, int&, CArray<int, 5>&, CArray<int, 5>&);
       template void King25EffectBoth::countEffectAndPiecesBoth<WHITE>(const NumEffectState&, PieceMask&, PieceMask&, int&, int&, int&, int&, int&, CArray<int, 5>&, CArray<int, 5>&);
+
+      template MultiInt King25BothSide::
+      evalOne<BLACK>(const NumEffectState &state, const CArray<int, 5> &effects);
+      template MultiInt King25BothSide::
+      evalOne<WHITE>(const NumEffectState &state, const CArray<int, 5> &effects);
     }
   }
 }
