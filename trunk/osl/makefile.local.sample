@@ -55,6 +55,8 @@ QMAKEPATH = /Developer/Tools/Qt
 ### tcmalloc (recommended in Linux) (default: 1)
 USE_TCMALLOC = 1
 ### specify version
+# (e.g., g++ 4.7.3 Ubuntu 13.04)
+# TCMALLOC = gperftools-2.1
 TCMALLOC = google-perftools-1.7
 # TCMALLOC = tcmalloc-0.93
 
