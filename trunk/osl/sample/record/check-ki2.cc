@@ -5,6 +5,7 @@
 #include "osl/record/ki2.h"
 #include "osl/record/checkDuplicate.h"
 #include "osl/record/ki2IOError.h"
+#include "osl/record/csa.h"
 
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/foreach.hpp>
@@ -31,8 +32,9 @@ void process( const std::string& file_name)
     bool verbose = false;
     if (vm.count("verbose"))
       verbose = true;
+    bool show_each_move = vm.count("show-moves");
     if (verbose)
-      std::cout << "Processing...  " << file_name << std::endl;
+      std::cerr << "Processing...  " << file_name << std::endl;
     const osl::Ki2File ki2(file_name, verbose);
     const osl::Record& record = ki2.getRecord();
     const osl::stl::vector<osl::Move>& moves = record.getMoves();
@@ -50,6 +52,13 @@ void process( const std::string& file_name)
         std::cout << file_name << "\n";
         continue;
       }
+      if (show_each_move)
+	std::cout << move.from().x() << move.from().y()
+		  << ' ' << move.to().x() << move.to().y()
+		  << ' ' << osl::record::csa::show(move.oldPtype())
+		  << ' ' << osl::record::csa::show(move.ptype())
+		  << ' ' << osl::record::csa::show(move.capturePtype())
+		  << std::endl;
       state.makeMove(move);
     }
   } catch (osl::Ki2IOError& err) {
@@ -65,6 +74,7 @@ int main(int argc, char **argv)
   command_line_options.add_options()
     ("input-file", boost::program_options::value< std::vector<std::string> >(),
      "input files in ki2 format (.ki2)")
+    ("show-moves", "show each move")
     ("verbose,v", "Verbose mode")
     ("help,h", "Show this help message");
   boost::program_options::positional_options_description p;
