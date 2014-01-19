@@ -6,7 +6,14 @@
 #include <cppunit/extensions/HelperMacros.h>
 #include <vector>
 #include <algorithm>
-#include <boost/algorithm/cxx11/is_sorted.hpp>
+#include <boost/version.hpp>
+#if BOOST_VERSION >= 105500
+# include <boost/algorithm/cxx11/is_sorted.hpp>
+# define IS_SORTED boost::algorithm
+#else
+# include <ext/algorithm>
+# define IS_SORTED __gnu_cxx
+#endif
 #include <cassert>
 
 using namespace osl;
@@ -32,7 +39,7 @@ testReorder()
     for (int i=0; i<size; ++i)
       v.push_back(i);
     std::random_shuffle(v.begin(), v.end());
-    CPPUNIT_ASSERT(! boost::algorithm::is_sorted(v.begin(), v.end()));
+    CPPUNIT_ASSERT(! IS_SORTED::is_sorted(v.begin(), v.end()));
     vector_t indices(size);
     for (int i=0; i<size; ++i)
     {
@@ -41,7 +48,7 @@ testReorder()
       indices[i] = p-v.begin();
     }
     misc::Reorder::reorder(v.begin(), v.end(), indices);
-    CPPUNIT_ASSERT(boost::algorithm::is_sorted(v.begin(), v.end()));
+    CPPUNIT_ASSERT(IS_SORTED::is_sorted(v.begin(), v.end()));
   }
 }
 
