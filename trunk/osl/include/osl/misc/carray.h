@@ -60,9 +60,7 @@ namespace osl
       return result;
     }
   private:
-#ifndef _MSC_VER
     operator bool();		// not implemented
-#endif
   };
   template <class T> inline
   const CArrayIterator<T> operator+(const CArrayIterator<T>& iter, int diff) 
@@ -100,6 +98,11 @@ namespace osl
   inline bool operator>(CArrayIterator<T> l, CArrayIterator<T2> r)
   {
     return l.ptr > r.ptr;
+  }
+  template <class T, class T2>
+  inline bool operator>=(CArrayIterator<T> l, CArrayIterator<T2> r)
+  {
+    return l.ptr >= r.ptr;
   }
 
   /**

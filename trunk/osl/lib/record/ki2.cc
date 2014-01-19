@@ -159,8 +159,8 @@ InputStream::load(Record* rec)
 }
 
 osl::record::ki2::
-Ki2File::Ki2File(const std::string& fileName, bool verbose)
-  : verbose(verbose)
+Ki2File::Ki2File(const std::string& fileName, bool v)
+  : verbose(v)
 {
   std::ifstream ifs(fileName.c_str());
   if (! ifs)

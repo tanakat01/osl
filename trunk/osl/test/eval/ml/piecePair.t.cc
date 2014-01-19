@@ -34,19 +34,25 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairTest);
 
+namespace osl
+{
+  namespace misc
+  {
+  const CArray<int,3> operator-(const CArray<int,3>& a) 
+  {
+    CArray<int,3> ret = {{ -a[0], -a[1], -a[2], }};
+    return ret;
+  }
+  std::ostream& operator<<(std::ostream& os, const CArray<int,3>& a)
+  {
+    return os << '[' << a[0] << ',' << a[1] << ',' << a[2] << ']';
+  }
+  }
+}
+
 using namespace osl;
 using namespace osl::eval;
 using namespace osl::eval::ml;
-
-const CArray<int,3> operator-(const CArray<int,3>& a) 
-{
-  CArray<int,3> ret = {{ -a[0], -a[1], -a[2], }};
-  return ret;
-}
-std::ostream& operator<<(std::ostream& os, const CArray<int,3>& a)
-{
-  return os << '[' << a[0] << ',' << a[1] << ',' << a[2] << ']';
-}
 
 bool PiecePairTest::tableFilledSame(const PiecePair::IndexTable& table)
 {

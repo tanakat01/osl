@@ -50,7 +50,7 @@ void OpeningBookTest::testMove()
 {
   std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
-  const int max=OslConfig::inUnitTestShort ? 10 : 100;
+  const int max=OslConfig::inUnitTestShort() ? 10 : 100;
   std::string fileName;
   int i=0;
   while((ifs >> fileName) && (++i<max)) 
@@ -78,7 +78,7 @@ void OpeningBookTest::testCompactBoard()
 {
   std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
-  const int max=OslConfig::inUnitTestShort ? 10 :100;
+  const int max=OslConfig::inUnitTestShort() ? 10 :100;
   std::string fileName;
   int i=0;
   while((ifs >> fileName) && (++i<max)) 
@@ -118,7 +118,7 @@ void OpeningBookTest::testCompactBoardOrder()
 {
   std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
-  const int max=OslConfig::inUnitTestShort ? 10 : 100;
+  const int max=OslConfig::inUnitTestShort() ? 10 : 100;
   std::string fileName;
   int i=0;
   while((ifs >> fileName) && (++i<max)) 

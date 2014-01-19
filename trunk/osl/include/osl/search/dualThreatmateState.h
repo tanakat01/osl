@@ -22,11 +22,14 @@ namespace osl
     public:
       /** XXX: QuiescenceRecord への詰め込みのため */
       mutable SendOffSquare::SendOff8 sendoffs;
+      struct Flags {
 #ifdef OSL_SMP
       volatile
 #endif
-      struct Flags {
 	bool is_king_in_check:4;
+#ifdef OSL_SMP
+      volatile
+#endif
 	char static_value_type:4;
       } flags;
       explicit DualThreatmateState(ThreatmateState::Status b=ThreatmateState::UNKNOWN,
