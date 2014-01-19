@@ -116,7 +116,7 @@ charToPtypeO(char c)
 {
   const Ptype ptype = psn::charToPtype(toupper(c));
   if (ptype == PTYPE_EMPTY)
-    throw ParseError("Invalid piece character: " + c);
+    throw ParseError("Invalid piece character: " + std::string(1,c));
   const Player pl = isupper(c) ? BLACK : WHITE;
   return newPtypeO(pl, ptype);
 }
@@ -158,7 +158,7 @@ void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
         throw ParseError(word);
       x -= n;
     } else {
-      throw ParseError("usi: unknown input " + c);
+      throw ParseError("usi: unknown input " + std::string(1,c));
     }
     if (x < 0 || x > 9 || y < 0 || y > 9)
       throw ParseError(word);

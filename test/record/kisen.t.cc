@@ -101,7 +101,7 @@ void KisenTest::testGetStartDate(){
 void KisenTest::testResult(){
   KisenIpxFile kisenIpxFile(ipxFilename);
   KisenFile kisenFile(filename);
-  const size_t count=OslConfig::inUnitTestShort
+  const size_t count=OslConfig::inUnitTestShort()
     ? (size_t)100u : std::min((size_t)5000u, kisenFile.size());
   for(size_t i=0;i<count;i++){
     moves = kisenFile.getMoves(i);  

@@ -48,7 +48,7 @@ void FastCopierTest::testFile()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string filename;
-  size_t count = 0, limit = OslConfig::inUnitTestShort ? 512 : 65536;
+  size_t count = 0, limit = OslConfig::inUnitTestShort() ? 512 : 65536;
   while ((ifs >> filename) && count++ < limit) {
     if (filename == "") 
       break;

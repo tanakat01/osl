@@ -390,11 +390,11 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
   if (in_pv && root_limit >= 500+this->rootLimitBias()) {
     int depth = this->curDepth();
     if (root_limit >= 700+this->rootLimitBias() && depth <= 3) {
-      if (/*record_memorize &&*/ (depth <= 1))
+      if (/*record_memorize &&*/ depth <= 1)
 	checkmate_limit = checkmate::limitToCheckCount(3500);
-      else if (/* record_memorize &&*/ (depth == 2))
+      else if (/* record_memorize &&*/ depth == 2)
 	checkmate_limit = 1000;
-      else if (/* record_memorize &&*/ (depth == 3))
+      else if (/* record_memorize &&*/ depth == 3)
 	checkmate_limit = 200;
     }
     else if (((root_limit - curLimit()) <= 500) || (depth <= 5))

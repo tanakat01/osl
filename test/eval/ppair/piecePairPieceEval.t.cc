@@ -78,7 +78,7 @@ void PiecePairPieceEvalTest::testValues()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
-  for (int i=0;i<(OslConfig::inUnitTestShort ? 10 : 100) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 10 : 100) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
@@ -116,7 +116,7 @@ void PiecePairPieceEvalTest::testSum()
 
   const int tolerance = (40*39/2)*128/100+PtypeEvalTraits<GOLD>::val*4/5*4; // cumulative errors
   int large_errors = 0;
-  for (int i=0;i<(OslConfig::inUnitTestShort ? 20 : 400) && (ifs >> file_name) ; i++)
+  for (int i=0;i<(OslConfig::inUnitTestShort() ? 20 : 400) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;

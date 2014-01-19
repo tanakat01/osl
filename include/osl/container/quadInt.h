@@ -7,9 +7,11 @@
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
 
-#ifdef __INTEL_COMPILER
+#if (defined __INTEL_COMPILER || defined __clang__)
 #  include <emmintrin.h>
-#  define __builtin_ia32_pxor128 _mm_xor_pd
+#  ifdef __INTEL_COMPILER
+#    define __builtin_ia32_pxor128 _mm_xor_pd
+#  endif
 #  define __builtin_ia32_psubd128 _mm_sub_epi32
 #  define __builtin_ia32_paddd128 _mm_add_epi32
 #endif
