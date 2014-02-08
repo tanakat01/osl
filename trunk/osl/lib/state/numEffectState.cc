@@ -6,8 +6,10 @@
 #include "osl/effect/numSimpleEffect.tcc"
 
 #include <iostream>
+#if (defined(__i386__) || defined(__x86_64__)) && !defined(OSL_NO_SSE)
 #include <emmintrin.h>
 typedef __v2di v2di;
+#endif
 
 bool osl::state::operator==(const NumEffectState& st1,
 			    const NumEffectState& st2)
@@ -925,7 +927,7 @@ void osl::state::NumEffectState::copyFrom(const NumEffectState& src)
   (*this).used_mask=src.used_mask;
 #endif
   (*this).stand_mask=src.stand_mask;
-#if defined(__i386__) || defined(__x86_64__)
+#if (defined(__i386__) || defined(__x86_64__)) && !defined(OSL_NO_SSE)
   {  
     v2di b16=*((v2di*)&src.board[16]);
     v2di b20=*((v2di*)&src.board[20]);

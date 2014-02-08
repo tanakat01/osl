@@ -1,8 +1,10 @@
 /* numSimpleEffect.cc
  */
 #include "osl/effect/numSimpleEffect.h"
+#if (defined(__i386__) || defined(__x86_64__)) && !defined(OSL_NO_SSE)
 #include <emmintrin.h>
 typedef __v2di v2di;
+#endif
 
 void osl::effect::
 NumSimpleEffectTable::init(const SimpleState& state)
@@ -29,7 +31,7 @@ NumSimpleEffectTable::copyFrom(const NumSimpleEffectTable& src)
   this->changed_effect_pieces = src.changed_effect_pieces;
   this->effected_changed_mask = src.effected_changed_mask;
 
-#if defined(__i386__) || defined(__x86_64__)
+#if (defined(__i386__) || defined(__x86_64__)) && !defined(OSL_NO_SSE)
   {  
     v2di en0=*((v2di*)&src.effectedNumTable[0]);
     v2di en2=*((v2di*)&src.effectedNumTable[2]);
@@ -80,7 +82,7 @@ NumSimpleEffectTable::copyFrom(const NumSimpleEffectTable& src)
     (*this).effectedNumTable[i]=src.effectedNumTable[i];
 #endif
 
-#if defined(__i386__) || defined(__x86_64__)
+#if (defined(__i386__) || defined(__x86_64__)) && !defined(OSL_NO_SSE)
   {  
     v2di e18=*((v2di*)&src.effects[18]);
     v2di e20=*((v2di*)&src.effects[20]);
