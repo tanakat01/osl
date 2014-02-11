@@ -35,7 +35,7 @@ namespace osl
 	Record rec;
       public:
 	CsaFile(const std::string& fileName);
-	CsaFile(const std::istream& is);
+	CsaFile(std::istream& is);
 	~CsaFile();
 
 	Record const& getRecord() const;

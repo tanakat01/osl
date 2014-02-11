@@ -270,7 +270,7 @@ CsaFile::CsaFile(const std::string& fileName)
 }
 
 osl::record::csa::
-CsaFile::CsaFile(const std::istream& is)
+CsaFile::CsaFile(std::istream& is)
 {
   InputStream irs(is);
   irs.load(&rec);
