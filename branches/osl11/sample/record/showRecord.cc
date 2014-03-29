@@ -2,9 +2,9 @@
  * 
  */
 
+#include "osl/numEffectState.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/kisen.h"
-#include "osl/state/numEffectState.h"
 #include "osl/effect_util/effectUtil.h"
 
 #include <iostream>
@@ -16,15 +16,15 @@ using namespace osl;
 void usage(const char *prog)
 {
   using namespace std;
-  cerr << "Usage: " << prog << " [-N atmost-N-games] [-k kisenFileName] csa-filenames "
+  cerr << "Usage: " << prog << " [-N atmost-N-games] [-k kisen_fileName] csa-filenames "
        << endl;
   // kisenファイル と csaファイル を再生
   exit(1);
 }
 
-void processKifu (osl::vector<Move> const& moves)
+void processKifu (std::vector<Move> const& moves)
 {
-  NumEffectState state((SimpleState(HIRATE)));
+  NumEffectState state;
   std::cout << state << std::endl;
   for (size_t i=0; i<moves.size (); ++i)
     {
@@ -45,7 +45,7 @@ int main(int argc, char **argv)
   const char *program_name = argv[0];
   bool error_flag = false;
   bool verbose = false;
-  const char *kisenFilename = 0;
+  const char *kisen_filename = 0;
   
   extern char *optarg;
   extern int optind;
@@ -55,7 +55,7 @@ int main(int argc, char **argv)
     {
       switch(c)
 	{
-	case 'k': kisenFilename = optarg;
+	case 'k': kisen_filename = optarg;
 	  break;
 	case 'N': num_records = atoi(optarg);
 	  break;
@@ -76,15 +76,15 @@ int main(int argc, char **argv)
       size_t record_processed = 0;
       
       //最初は Kisenファイルを処理
-      if (kisenFilename)
+      if (kisen_filename)
 	{
-	  KisenFile kisenFile(kisenFilename);
+	  KisenFile kisen_file(kisen_filename);
 	  
-	  for (size_t i=0; i<kisenFile.size(); i++)
+	  for (size_t i=0; i<kisen_file.size(); i++)
 	    {
 	      if (++record_processed > num_records)
 		break;
-	      const vector<Move> moves=kisenFile.getMoves(i);
+	      const auto moves=kisen_file.moves(i);
 	      processKifu (moves);
 	    }
 	}
@@ -95,8 +95,7 @@ int main(int argc, char **argv)
 	  if (++record_processed > num_records)
 	    break;
 	  CsaFile file(argv [i]);
-	  const vector<Move> moves=file.getRecord().getMoves();
-
+	  const auto moves=file.load().moves();
 	  processKifu (moves);
 	}
     }

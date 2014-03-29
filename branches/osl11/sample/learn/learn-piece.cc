@@ -1,19 +1,16 @@
 /* learn-piece.cc
  */
-#include "osl/state/numEffectState.h"
-#include "osl/move_generator/legalMoves.h"
-#include "osl/container/moveVector.h"
+#include "osl/numEffectState.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/ki2.h"
 #include "osl/record/kakinoki.h"
 #include "osl/record/kisen.h"
 #include "osl/eval/see.h"
-#include "osl/pieceStand.h"
 #include <boost/algorithm/string/predicate.hpp>
 #include <iostream>
 using namespace osl;
 using namespace std;
-namespace csa=osl::record::csa;
+
 CArray<int,PTYPE_SIZE> weight, gradient;
 void show() {
   for (size_t i=0; i<PieceStand::order.size(); ++i) {
@@ -34,7 +31,7 @@ void show() {
 #endif
 }
 int median() {
-  osl::vector<int> copy;
+  std::vector<int> copy;
   for (int i=0; i<PTYPE_SIZE; ++i)
     if (gradient[i]!=0) copy.push_back(gradient[i]);
   sort(copy.begin(), copy.end());
@@ -82,7 +79,7 @@ void compare(Player turn, const NumEffectState& selected,
 }
 Move greedymove(const NumEffectState& state) {
   MoveVector all;
-  LegalMoves::generate(state, all);
+  state.generateLegal(all);
   int best_see = 0;
   Move best_move;
   for (size_t i=0; i<all.size(); ++i) {
@@ -112,12 +109,12 @@ void make_moves(NumEffectState& state, const MoveVector& pv) {
     state.makeMove(pv[i]);
 }
 
-void run(const osl::vector<Move>& moves) {
+void run(const std::vector<Move>& moves) {
   NumEffectState state;
   for (size_t i=0; i<moves.size(); ++i) {
     const Move selected = moves[i];
     MoveVector all;
-    LegalMoves::generate(state, all);
+    state.generateLegal(all);
 
     if (! state.hasEffectAt(alt(selected.player()), selected.to())) {
       MoveVector pv0;
@@ -145,21 +142,21 @@ int main(int argc, char **argv) {
       const char *filename = argv[i];
       if (boost::algorithm::iends_with(filename, ".csa")) {
 	const CsaFile csa(filename);
-	run(csa.getRecord().getMoves());
+	run(csa.moves());
       }
       else if (boost::algorithm::iends_with(filename, ".ki2")) {
 	const Ki2File ki2(filename);
-	run(ki2.getRecord().getMoves());
+	run(ki2.moves());
       }
       else if (boost::algorithm::iends_with(filename, ".kif")
 	       && KakinokiFile::isKakinokiFile(filename)) {
 	const KakinokiFile kif(filename);
-	run(kif.getRecord().getMoves());
+	run(kif.moves());
       }
       else if (boost::algorithm::iends_with(filename, ".kif")) {
 	KisenFile kisen(filename);
 	for (size_t j=0; j<kisen.size(); ++j)
-	  run(kisen.getMoves(j));
+	  run(kisen.moves(j));
       }
       else {
 	cerr << "Unknown file type: " << filename << "\n";

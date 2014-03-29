@@ -1,6 +1,5 @@
-#include "osl/container/moveVector.h"
-#include "osl/hash/hashKey.h"
-#include "osl/state/numEffectState.h"
+#include "osl/numEffectState.h"
+#include "osl/hashKey.h"
 #include "osl/state/historyState.h"
 #include "osl/record/kisen.h"
 #include "osl/record/csaRecord.h"
@@ -11,22 +10,20 @@
 #include <boost/accumulators/accumulators.hpp>
 #include <boost/accumulators/statistics/mean.hpp>
 #include <boost/accumulators/statistics/max.hpp>
-#include <boost/scoped_ptr.hpp>
 #include <boost/program_options.hpp>
 #include <boost/filesystem/convenience.hpp>
-#include <boost/foreach.hpp>
 #include <boost/format.hpp>
 #include <iostream>
 #include <fstream>
 
 static void 
 convert_from_first(const osl::NumEffectState& initial,
-		   const osl::vector<osl::Move> &in,
-		   osl::vector<osl::Move> &out, size_t checkmate_limit)
+		   const std::vector<osl::Move> &in,
+		   std::vector<osl::Move> &out, size_t checkmate_limit)
 {
   osl::DualDfpn dfpn;
   osl::NumEffectState state(initial);
-  BOOST_FOREACH(osl::Move move, in) 
+  for (osl::Move move: in) 
   {
     const int see = osl::See::see
       (state, move, state.pin(state.turn()), state.pin(alt(state.turn())));
@@ -41,14 +38,14 @@ convert_from_first(const osl::NumEffectState& initial,
 
 static void 
 trim_last(const osl::NumEffectState& initial,
-	  const osl::vector<osl::Move> &in,
-	  osl::vector<osl::Move> &out, size_t checkmate_limit)
+	  const std::vector<osl::Move> &in,
+	  std::vector<osl::Move> &out, size_t checkmate_limit)
 {
   if (in.empty())
     return;
   osl::DualDfpn dfpn;
   osl::HistoryState history(initial);
-  BOOST_FOREACH(osl::Move move, in) 
+  for (osl::Move move: in) 
     history.makeMove(move);
   const osl::Player last_played = in.back().player();
   int length = in.size();
@@ -75,10 +72,10 @@ static void convert(const std::vector<std::string> &input_filename,
   namespace acc = boost::accumulators;
   acc::accumulator_set<double, acc::features<acc::tag::max, acc::tag::mean> > accumulator;
   std::ofstream ofs(output_kisen_filename.c_str());
-  osl::record::OKisenStream ks(ofs);
+  osl::KisenWriter ks(ofs);
 
-  boost::scoped_ptr<osl::record::KisenIpxWriter> ipx_writer;
-  boost::scoped_ptr<std::ofstream> ipx_ofs;
+  std::unique_ptr<osl::record::KisenIpxWriter> ipx_writer;
+  std::unique_ptr<std::ofstream> ipx_ofs;
   if (output_ipx)
   {
     const boost::filesystem::path ipx_path =
@@ -94,38 +91,32 @@ static void convert(const std::vector<std::string> &input_filename,
     osl::KisenIpxFile ipx(kisen.ipxFileName());
     for (size_t j=0; j<kisen.size(); ++j) 
     {
-      osl::NumEffectState state = kisen.getInitialState();
-      osl::vector<osl::Move> moves = kisen.getMoves(j);
-      osl::vector<osl::Move> new_moves;
+      osl::NumEffectState state = kisen.initialState();
+      auto moves = kisen.moves(j);
+      std::vector<osl::Move> new_moves;
       if (trim)
 	trim_last(state, moves, new_moves, checkmate_limit);
       else
 	convert_from_first(state, moves, new_moves, checkmate_limit);
 
       osl::record::Record new_record;
-      new_record.setPlayer(osl::BLACK, ipx.getPlayer(j, osl::BLACK));
-      new_record.setPlayer(osl::WHITE, ipx.getPlayer(j, osl::WHITE));
-      new_record.setDate(ipx.getStartDate(j));
-      osl::SimpleState record_state = state;
-      osl::record::RecordVisitor visitor;
-      visitor.setState(&record_state);
-      visitor.setRecord(&new_record);
+      new_record.player[osl::BLACK] = ipx.player(j, osl::BLACK);
+      new_record.player[osl::WHITE] = ipx.player(j, osl::WHITE);
+      new_record.start_date = ipx.startDate(j);
+      new_record.record = { state, new_moves };
       for (size_t k=0; k<new_moves.size(); ++k) 
-      {
-	visitor.addMoveAndAdvance(new_moves[k]);
 	state.makeMove(new_moves[k]);
-      }
-      new_record.setResult(state.turn() == osl::BLACK
-			   ? osl::Record::WHITE_WIN : osl::Record::BLACK_WIN);
+      new_record.result = (state.turn() == osl::BLACK
+			   ? osl::Record::WhiteWin : osl::Record::BlackWin);
       accumulator(moves.size() - new_moves.size());
       if (new_moves.size() >= 256)
 	std::cerr << "long record " << j << ' ' << new_moves.size() << "\n";
-      ks.save(&new_record);
+      ks.save(new_record.record);
       if (output_ipx)
       {
 	ipx_writer->save(new_record,
-			 ipx.getRating(j, osl::BLACK),ipx.getRating(j, osl::WHITE), 
-			 ipx.getTitle(j, osl::BLACK), ipx.getTitle(j, osl::WHITE));
+			 ipx.rating(j, osl::BLACK),ipx.rating(j, osl::WHITE), 
+			 ipx.title(j, osl::BLACK), ipx.title(j, osl::WHITE));
       }
       if ((j % 1000) == 999)
 	std::cerr << input_filename[i] << " " << j

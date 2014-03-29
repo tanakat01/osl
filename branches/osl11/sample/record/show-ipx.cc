@@ -10,16 +10,16 @@ int main(int argc, char **argv)
   for (int i=1; i<argc; ++i) {
     KisenIpxFile ipx(argv[i]);
     for (size_t j=0; j<ipx.size(); ++j) {
-      if (ipx.getStartDate(j).is_special())
+      if (ipx.startDate(j).is_special())
 	std::cout << "N/A\t";
       else
-	std::cout << ipx.getStartDate(j).year() << "\t";
-      std::cout << misc::eucToLang(ipx.getPlayer(j, BLACK)) << "\t" 
-		<< misc::eucToLang(ipx.getTitle(j, BLACK)) << "\t"
-		<< ipx.getRating(j, BLACK) << "\t";
-      std::cout << misc::eucToLang(ipx.getPlayer(j, WHITE)) << "\t" 
-		<< misc::eucToLang(ipx.getTitle(j, WHITE)) << "\t"
-		<< ipx.getRating(j, WHITE) << "\n";
+	std::cout << ipx.startDate(j).year() << "\t";
+      std::cout << misc::eucToLang(ipx.player(j, BLACK)) << "\t" 
+		<< misc::eucToLang(ipx.title(j, BLACK)) << "\t"
+		<< ipx.rating(j, BLACK) << "\t";
+      std::cout << misc::eucToLang(ipx.player(j, WHITE)) << "\t" 
+		<< misc::eucToLang(ipx.title(j, WHITE)) << "\t"
+		<< ipx.rating(j, WHITE) << "\n";
     }
   }
 

@@ -1,8 +1,6 @@
 /* show-sibling.cc
  */
-#include "osl/state/numEffectState.h"
-#include "osl/move_generator/legalMoves.h"
-#include "osl/container/moveVector.h"
+#include "osl/numEffectState.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/ki2.h"
 #include "osl/record/kakinoki.h"
@@ -11,13 +9,12 @@
 #include <iostream>
 using namespace osl;
 using namespace std;
-namespace csa=osl::record::csa;
-void run(const osl::vector<Move>& moves) {
+void run(const std::vector<Move>& moves) {
   NumEffectState state;
   for (size_t i=0; i<moves.size(); ++i) {
     const Move selected = moves[i];
     MoveVector all;
-    LegalMoves::generate(state, all);
+    state.generateLegal(all);
 
     cout << "selected " << csa::show(selected) << " others";
     for (size_t j=0; j<all.size(); ++j) {
@@ -34,21 +31,21 @@ int main(int argc, char **argv) {
     const char *filename = argv[i];
     if (boost::algorithm::iends_with(filename, ".csa")) {
       const CsaFile csa(filename);
-      run(csa.getRecord().getMoves());
+      run(csa.moves());
     }
     else if (boost::algorithm::iends_with(filename, ".ki2")) {
       const Ki2File ki2(filename);
-      run(ki2.getRecord().getMoves());
+      run(ki2.moves());
     }
     else if (boost::algorithm::iends_with(filename, ".kif")
 	     && KakinokiFile::isKakinokiFile(filename)) {
       const KakinokiFile kif(filename);
-      run(kif.getRecord().getMoves());
+      run(kif.moves());
     }
     else if (boost::algorithm::iends_with(filename, ".kif")) {
       KisenFile kisen(filename);
       for (size_t j=0; j<kisen.size(); ++j)
-	run(kisen.getMoves(j));
+	run(kisen.moves(j));
     }
     else {
       cerr << "Unknown file type: " << filename << "\n";

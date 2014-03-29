@@ -1,12 +1,10 @@
 /* show-eval.cc
  */
-#include "osl/eval/ml/openMidEndingEval.h"
-#include "osl/progress/ml/newProgress.h"
+#include "osl/eval/openMidEndingEval.h"
+#include "osl/progress.h"
 #include "osl/record/csaRecord.h"
 #include "osl/container/pieceValues.h"
-#include "osl/state/numEffectState.h"
 #include "osl/oslConfig.h"
-#include "osl/pieceStand.h"
 #include "osl/record/kanjiPrint.h"
 #include <iostream>
 #include <iomanip>
@@ -102,7 +100,7 @@ void make2(const NumEffectState& state, const eval::ml::OpenMidEndingEval& eval,
 
 void show(const NumEffectState& state)
 {
-  static const boost::shared_ptr<osl::record::KIFCharacters> characters(new osl::record::KIFCharacters());
+  static const std::shared_ptr<osl::record::KIFCharacters> characters(new osl::record::KIFCharacters());
   static osl::record::KanjiPrint printer(std::cout, characters);
   static const double scale = 200.0 
     / eval::ml::OpenMidEndingEval::captureValue(newPtypeO(WHITE,PAWN));
@@ -146,8 +144,8 @@ void show(const NumEffectState& state)
 void show(const char *filename)
 {
   CsaFile file(filename);
-  const vector<osl::Move> moves = file.getRecord().getMoves();
-  NumEffectState state(file.getInitialState());
+  const auto moves = file.load().moves();
+  NumEffectState state(file.load().initialState());
   for (unsigned int i=0; i<moves.size(); i++)
   {
     show(state);

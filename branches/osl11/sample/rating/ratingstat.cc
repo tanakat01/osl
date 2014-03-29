@@ -4,12 +4,10 @@
 #include "osl/eval/progressEval.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaRecord.h"
-#include "osl/record/csaIOError.h"
 #include "osl/record/kisen.h"
 #include "osl/misc/perfmon.h"
 #include "osl/stat/histogram.h"
 #include "osl/stat/variance.h"
-#include "osl/stl/vector.h"
 
 #include <boost/format.hpp>
 #include <string>
@@ -420,7 +418,7 @@ CArray<stat::Variance, 8> top_rating_progress;
 void test_file(const FeatureSet&, const char *filename);
 void test_record(const FeatureSet& f, 
 		 const SimpleState& initial,
-		 const osl::stl::vector<osl::Move>& moves);
+		 const std::vector<osl::Move>& moves);
 
 int main(int argc, char **argv)
 {
@@ -459,14 +457,14 @@ int main(int argc, char **argv)
     KisenIpxFile ipx(kisen_file.ipxFileName());
     size_t skip = 0;
     for (size_t i=0; i<num_kisen; i++) {
-      if (ipx.getRating(i, BLACK) < min_rating 
-	  || ipx.getRating(i, WHITE) < min_rating) {
+      if (ipx.rating(i, BLACK) < min_rating 
+	  || ipx.rating(i, WHITE) < min_rating) {
 	++skip;
 	continue;
       }
       if (i % 128 == 0)
 	std::cerr << '.';
-      test_record(f, kisen_file.getInitialState(), kisen_file.getMoves(i+kisen_start));
+      test_record(f, kisen_file.initialState(), kisen_file.moves(i+kisen_start));
     }
   }
   
@@ -675,7 +673,7 @@ void test_position(const FeatureSet& f, Move next_move, Move last_move, const Ra
 
 void test_record(const FeatureSet& f, 
 		 const SimpleState& initial,
-		 const osl::stl::vector<osl::Move>& moves)
+		 const std::vector<osl::Move>& moves)
 {
   NumEffectState state(initial);
 
@@ -700,9 +698,9 @@ void test_record(const FeatureSet& f,
 
 void test_file(const FeatureSet& f, const char *filename)
 {
-  Record rec;
+  RecordMinimal record;
   try {
-    rec = CsaFile(filename).getRecord();
+    record = CsaFileMinimal(filename).load();
   }
   catch (CsaIOError& e) {
     std::cerr << "skip " << filename <<"\n";
@@ -712,7 +710,7 @@ void test_file(const FeatureSet& f, const char *filename)
   catch (...) {
     throw;
   }
-  test_record(f, rec.getInitialState(), rec.getMoves());
+  test_record(f, record.initialState(), record.moves);
 }
 
 /* ------------------------------------------------------------------------- */

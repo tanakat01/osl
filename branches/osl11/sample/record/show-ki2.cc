@@ -23,8 +23,8 @@ void process( const std::string& file_name)
   if (quiet)
     return;
 
-  const osl::Record record = ki2.getRecord();
-  const osl::stl::vector<osl::Move> moves = record.getMoves();
+  const osl::Record record = ki2.load();
+  const std::vector<osl::Move> moves = record.moves();
   std::for_each(moves.begin(), moves.end(),
                 std::cout << _1 << "\n"  );
 }
@@ -78,7 +78,7 @@ int main(int argc, char **argv)
 
   const std::vector<std::string> files =
     vm["input-file"].as< std::vector<std::string> >();
-  std::for_each(files.begin(), files.end(), bind(&process, _1));
+  std::for_each(files.begin(), files.end(), [](std::string f){ process(f); });
 
   return 0;
 }

@@ -1,11 +1,8 @@
 #include "osl/checkmate/fixedDepthSearcher.h"
 
-#include "osl/record/csaString.h"
-#include "osl/record/csaRecord.h"
-#include "osl/state/numEffectState.h"
+#include "osl/csa.h"
 #include "osl/misc/perfmon.h"
 
-#include <boost/scoped_ptr.hpp>
 #include <string>
 #include <iostream>
 #include <cstdlib>
@@ -74,8 +71,8 @@ int main(int argc, char **argv)
 
 void search(int depth, const char *filename)
 {
-  const Record rec=CsaFile(filename).getRecord();
-  NumEffectState state(rec.getInitialState());
+  const RecordMinimal record=CsaFileMinimal(filename).load();
+  NumEffectState state(record.initialState());
 
   FixedDepthSearcher searcher(state);
 

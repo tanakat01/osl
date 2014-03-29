@@ -5,13 +5,10 @@
 #include "osl/record/ki2.h"
 #include "osl/record/checkDuplicate.h"
 #include "osl/record/ki2IOError.h"
-#include "osl/record/csa.h"
+#include "osl/csa.h"
 
 #include <boost/algorithm/string/trim.hpp>
-#include <boost/foreach.hpp>
 #include <boost/program_options.hpp>
-#include <boost/lambda/lambda.hpp>
-#include <boost/lambda/bind.hpp>
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -24,8 +21,6 @@
 boost::program_options::variables_map vm;
 osl::record::CheckDuplicate check_duplicate;
 
-using namespace boost::lambda;
-
 void process( const std::string& file_name)
 {
   try {
@@ -36,8 +31,8 @@ void process( const std::string& file_name)
     if (verbose)
       std::cerr << "Processing...  " << file_name << std::endl;
     const osl::Ki2File ki2(file_name, verbose);
-    const osl::Record& record = ki2.getRecord();
-    const osl::stl::vector<osl::Move>& moves = record.getMoves();
+    const osl::Record& record = ki2.load();
+    const auto& moves = record.moves();
 
     if (check_duplicate.regist(moves)) {
       std::cerr << "Found a duplicated play: " << file_name << "\n";
@@ -45,7 +40,7 @@ void process( const std::string& file_name)
     }
 
     osl::NumEffectState state;
-    BOOST_FOREACH(const osl::Move& move, moves)
+    for (const osl::Move move: moves)
     {
       if (!state.isValidMove(move, false))
       {
@@ -55,9 +50,9 @@ void process( const std::string& file_name)
       if (show_each_move)
 	std::cout << move.from().x() << move.from().y()
 		  << ' ' << move.to().x() << move.to().y()
-		  << ' ' << osl::record::csa::show(move.oldPtype())
-		  << ' ' << osl::record::csa::show(move.ptype())
-		  << ' ' << osl::record::csa::show(move.capturePtype())
+		  << ' ' << osl::csa::show(move.oldPtype())
+		  << ' ' << osl::csa::show(move.ptype())
+		  << ' ' << osl::csa::show(move.capturePtype())
 		  << std::endl;
       state.makeMove(move);
     }
@@ -121,7 +116,7 @@ int main(int argc, char **argv)
   }
 
   // main
-  std::for_each(files.begin(), files.end(), bind(&process, _1));
+  std::for_each(files.begin(), files.end(), [](std::string f){ process(f); });
 
   check_duplicate.print(std::cout);
 
