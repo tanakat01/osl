@@ -1,11 +1,11 @@
 /**
  * 王手判定の速さを見る
  */
-#include "osl/state/numEffectState.h"
+#include "osl/numEffectState.h"
 #include "osl/move_generator/allMoves.h"
-#include "osl/move_action/store.h"
+#include "osl/move_generator/move_action.h"
 #include "osl/move_classifier/check_.h"
-#include "osl/record/csaString.h"
+#include "osl/csa.h"
 #include "osl/misc/perfmon.h"
 #include <iostream>
 #include <cstdio>
@@ -38,7 +38,7 @@ int main(int argc,char **argv)
 		    "P9+KY *  *  *  *  *  * +KE * \n"
 		    "P+00KI00GI00GI00GI00KE00KE00FU00FU00FU00KI\n"
 		    "P-00KA00KA00KI00FU00FU00FU00FU00KI\n"
-		    "-\n").getInitialState()));
+		    "-\n").initialState()));
 
   MoveVector moves;
   GenerateAllMoves::generate(state.turn(),state,moves);
@@ -57,4 +57,5 @@ int main(int argc,char **argv)
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
+// ;;; coding:utf-8
 // ;;; End:

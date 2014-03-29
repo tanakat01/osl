@@ -3,13 +3,9 @@
 #include "osl/record/kanjiPrint.h"
 #include "osl/record/kanjiCode.h"
 #include "osl/record/ki2.h"
-#include "osl/record/csa.h"
 #include "osl/record/csaRecord.h"
-#include "osl/record/csaIOError.h"
 #include "osl/misc/iconvConvert.h"
 #include <boost/program_options.hpp>
-#include <boost/lambda/lambda.hpp>
-#include <boost/lambda/bind.hpp>
 #include <sstream>
 #include <iostream>
 #include <iomanip>
@@ -86,15 +82,15 @@ void run(const std::string& filename)
 	      << "\r\n";
   }
   try {
-    CsaFile file(filename.c_str());
-    record::Record record = file.getRecord();
-    vector<Move> moves;
-    vector<int> time;
-    vector<record::SearchInfo> search_info;
-    vector<std::string> raw_comments;
-    record.getMoves(moves, time, raw_comments, search_info);
+    CsaFile file(filename);
+    auto record = file.load();
+    std::vector<Move> moves;
+    std::vector<int> time;
+    std::vector<record::SearchInfo> search_info;
+    std::vector<std::string> raw_comments;
+    record.load(moves, time, raw_comments, search_info);
     
-    NumEffectState state(file.getInitialState());
+    NumEffectState state(file.initialState());
     CArray<int,2> total = {{0,0}};
     for (size_t i=0; i<moves.size(); ++i) {
       if (! moves[i].isNormal() || ! state.isValidMove(moves[i]))
@@ -104,7 +100,7 @@ void run(const std::string& filename)
       ss << std::setw(4) << std::setfill(' ') << i+1 << ' '
 	 << record::StandardCharacters::suji[to.x()]
 	 << record::StandardCharacters::dan[to.y()];
-      ss << record::ki2::show(moves[i].oldPtype());
+      ss << ki2::show(moves[i].oldPtype());
       if (moves[i].isPromotion())
 	ss << K_NARU;
       const Square from = moves[i].from();
@@ -135,7 +131,7 @@ void run(const std::string& filename)
 	  if (move.isInvalid() 
 	      || (! move.isPass() && ! copy.isValidMove(move)))
 	    break;
-	  ss << record::ki2::show(move, copy, j ? search_info[i].moves[j-1] : moves[i]);
+	  ss << ki2::show(move, copy, j ? search_info[i].moves[j-1] : moves[i]);
 	  copy.makeMove(move);
 	}
 	ss << "\r\n";

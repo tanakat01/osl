@@ -1,12 +1,10 @@
-#include "osl/container/moveVector.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/checkDuplicate.h"
 
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/functional/hash.hpp>
-#include "boost/foreach.hpp"
-#include "boost/format.hpp"
-#include "boost/multi_array.hpp"
+#include <boost/format.hpp>
+#include <boost/multi_array.hpp>
 #include <boost/program_options.hpp>
 #include <fstream>
 #include <iostream>
@@ -16,7 +14,7 @@
 static const unsigned int MAX_PLAYERS = 20; 
 
 /**< player and his/her id */
-typedef osl::stl::hash_map<std::string, unsigned int, boost::hash<std::string> > players_t;
+typedef std::unordered_map<std::string, unsigned int> players_t;
 static players_t players;
 
 /**< player_a, player_b, a's black 0 or white 1, [wins, losses, others] */
@@ -86,7 +84,7 @@ void increment(unsigned int black,
 }
 
 GameResult getGameResult(const std::string& csa_file,
-                         const osl::vector<osl::Move>& moves)
+                         const std::vector<osl::Move>& moves)
 {
   std::ifstream in(csa_file.c_str());
   if (!in)
@@ -120,15 +118,15 @@ GameResult getGameResult(const std::string& csa_file,
 void readFile(const std::string& csa_file,
               osl::record::CheckDuplicate& duplicates)
 {
-  const osl::record::csa::CsaFile csa(csa_file);
-  const osl::record::Record& record = csa.getRecord();
-  const osl::vector<osl::Move> moves = record.getMoves();
+  const osl::CsaFile csa(csa_file);
+  const auto& record = csa.load();
+  const auto moves = record.moves();
  
   if (duplicates.regist(moves))
     return;
 
-  const std::string& black = record.getPlayer(osl::BLACK);
-  const std::string& white = record.getPlayer(osl::WHITE);
+  const std::string& black = record.player[osl::BLACK];
+  const std::string& white = record.player[osl::WHITE];
 
   const unsigned int black_id = setPlayer(black);
   const unsigned int white_id = setPlayer(white);
@@ -257,7 +255,7 @@ int main(int argc, char **argv)
 
   osl::record::CheckDuplicate check_duplicate;
 
-  BOOST_FOREACH(const std::string& file, files)
+  for (const std::string& file: files)
   {
     readFile(file, check_duplicate);
   }

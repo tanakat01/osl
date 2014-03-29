@@ -1,9 +1,8 @@
 /* show-eval.cc
  */
-#include "osl/eval/ml/openMidEndingEval.h"
-#include "osl/progress/ml/newProgress.h"
+#include "osl/eval/openMidEndingEval.h"
+#include "osl/progress.h"
 #include "osl/record/csaRecord.h"
-#include "osl/state/numEffectState.h"
 #include "osl/stat/variance.h"
 #include "osl/oslConfig.h"
 #include <iostream>
@@ -90,8 +89,8 @@ void finish()
 void show(const char *filename)
 {
   CsaFile file(filename);
-  const vector<osl::Move> moves = file.getRecord().getMoves();
-  NumEffectState state(file.getInitialState());
+  const auto moves = file.load().moves();
+  NumEffectState state(file.load().initialState());
   for (unsigned int i=0; i<moves.size(); i++)
   {
     show(state);

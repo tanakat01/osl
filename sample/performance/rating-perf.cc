@@ -4,7 +4,6 @@
 #include "osl/effect_util/sendOffSquare.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaRecord.h"
-#include "osl/record/csaIOError.h"
 #include "osl/stat/average.h"
 #include "osl/misc/perfmon.h"
 
@@ -121,9 +120,9 @@ void test_position(const FeatureSet& f, Move next_move, Move last_move, const Ra
 
 void test_file(const FeatureSet& f, const char *filename)
 {
-  Record rec;
+  RecordMinimal record;
   try {
-    rec = CsaFile(filename).getRecord();
+    record = CsaFileMinimal(filename).load();
   }
   catch (CsaIOError& e) {
     std::cerr << "skip " << filename <<"\n";
@@ -134,8 +133,8 @@ void test_file(const FeatureSet& f, const char *filename)
     throw;
   }
   
-  NumEffectState state(rec.getInitialState());
-  const osl::stl::vector<osl::Move> moves=rec.getMoves();
+  NumEffectState state(record.initialState());
+  const auto& moves=record.moves;
 
   RatingEnv env;
   env.make(state);

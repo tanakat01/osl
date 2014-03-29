@@ -1,12 +1,8 @@
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/proofDisproof.h"
-#include "osl/move_generator/legalMoves.h"
-#include "osl/record/csaRecord.h"
-#include "osl/state/numEffectState.h"
+#include "osl/csa.h"
 
 #include <boost/program_options.hpp>
-#include <boost/scoped_ptr.hpp>
-#include <boost/foreach.hpp>
 #include <boost/progress.hpp>
 #include <sstream>
 #include <iostream>
@@ -68,7 +64,7 @@ int main(int argc, char **argv)
     return 1;
   }
   boost::progress_display progress(filenames.size());
-  BOOST_FOREACH(const std::string& filename, filenames) {
+  for (const std::string& filename: filenames) {
     run(filename);
     ++progress;
   }
@@ -82,7 +78,7 @@ std::string write_file(const NumEffectState& state, Move move, size_t count)
   std::ofstream os(ss.str().c_str());
   os << state;
   if (search_proof)
-    os << record::csa::show(move) << "\n";
+    os << csa::show(move) << "\n";
   os << "' " << count << " nodes\n";
   return ss.str();
 }
@@ -103,20 +99,20 @@ bool find_problem(DualDfpn& dfpn, NumEffectState& state)
 }
 void run(const std::string& filename)
 {
-  CsaFile file(filename);
-  const vector<Move> moves=file.getRecord().getMoves();
+  CsaFileMinimal file(filename);
+  const auto moves=file.moves();
   NumEffectState state;
   DualDfpn dfpn;
   size_t moved = 0;
-  BOOST_FOREACH(Move move, moves) {
+  for (Move move: moves) {
     state.makeMove(move);
     if (++moved < 50 || state.inCheck())
       continue;
     if (search_proof) {
       MoveVector legal_moves;
-      LegalMoves::generate(state, legal_moves);
+      state.generateLegal(legal_moves);
       std::random_shuffle(legal_moves.begin(), legal_moves.end());
-      BOOST_FOREACH(Move a, legal_moves) {
+      for (Move a: legal_moves) {
 	NumEffectState copy(state);
 	copy.makeMove(a);
 	if (copy.inCheck())

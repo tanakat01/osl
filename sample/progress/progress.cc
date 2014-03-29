@@ -1,7 +1,7 @@
-#include "osl/eval/ml/openMidEndingEval.h"
+#include "osl/eval/openMidEndingEval.h"
+#include "osl/progress.h"
 #include "osl/game_playing/alphaBetaPlayer.h"
 #include "osl/game_playing/gameState.h"
-#include "osl/progress/ml/newProgress.h"
 #include "osl/record/kisen.h"
 #include "osl/search/moveWithComment.h"
 #include "osl/sennichite.h"
@@ -47,8 +47,8 @@ int main(int argc, char **argv)
   }
 
   osl::record::KisenFile kisen(kisen_filename);
-  osl::state::NumEffectState state(kisen.getInitialState());
-  osl::stl::vector<osl::Move> moves = kisen.getMoves(kisen_index);
+  osl::NumEffectState state(kisen.initialState());
+  std::vector<osl::Move> moves = kisen.moves(kisen_index);
 
   osl::progress::ml::NewProgress::setUp();
   osl::progress::ml::NewProgress progress(state);

@@ -3,47 +3,23 @@ OSL_HOME = ..
 -include $(OSL_HOME)/makefile.local
 include $(OSL_HOME)/makefile.conf
 
-# type make RELEASE=yes to build optimized programs
-# type make DEBUG=yes to build programs for debugging
-
-LDFLAGS +=  -L$(OSL_LIB_DIR)
-LOADLIBES += -lboost_thread$(BOOST_POSTFIX_MT) -lboost_program_options$(BOOST_POSTFIX) -lboost_regex$(BOOST_POSTFIX) -lm 
-
-ifndef RELEASE
-CXXOPTFLAGS ?= -O -DDEBUG
-else
-CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
-endif
-
-ifneq ($(CXX),icc)
-## gcc
-ifdef RELEASE
-WARNING_FLAGS += -Werror $(WARN_INLINE)
-else
-OTHERFLAGS = $(DEBUGFLAGS)
-endif
-OTHERFLAGS += -pipe $(CPUOPTION)
-ifndef PROF
-CXXOPTFLAGS += -fomit-frame-pointer
-endif
-endif
-
-CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(WARNING_FLAGS) $(OTHERFLAGS) $(CXXOPTFLAGS) \
-	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
+LDFLAGS += -L../full/osl -L../std/osl -L../core/osl
+LOADLIBES += -losl_full -losl_std -losl_core $(BOOST_LIBS) -lboost_program_options $(LDLIBS)
+INCLUDES += -I$(OSL_HOME)/full -I$(OSL_HOME)/std -I$(OSL_HOME)/core
 
 PERFORMANCE_SRCS = isCheckPerf.cc \
-  pin_perf.cc uniqueStorePerf.cc \
+  pin_perf.cc \
   progress_perf.cc rating-perf.cc see-perf.cc simpleMovePerf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc  fixedDepthSearchPerf.cc
-EVAL_SRCS = show-state.cc show-progresseval.cc show-eval.cc  show-eval2.cc \
+EVAL_SRCS = show-state.cc show-progresseval.cc show-eval.cc  \
   openmidending-stat.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
-	printPtypeO.cc hash-dump.cc
+	printPtypeO.cc 
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc openingStatistics.cc \
 	compare-book.cc show-moves.cc
 RATING_SRCS = ratingstat.cc probability.cc topn.cc
-CHECKMATE_SRCS = dfpnstat.cc fixed-checkmate.cc fixed-checkmate2.cc make-problems.cc
+CHECKMATE_SRCS = dfpnstat.cc fixed-checkmate.cc  make-problems.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc csa-to-kisen.cc kisen-to-csa.cc \
 	      count-win-loss.cc win-rate-openingbook-weight-level.cc \
@@ -91,9 +67,6 @@ checkmate/dfpnstatone-static: checkmate/dfpnstatone.cc checkmate/dfpnstat.cc
 	$(CXX) -o $@ $(CXXFLAGS) $(OSL_HOME_FLAGS) $(LDFLAGS) $< $(LDLIBS) $(FILE_TCMALLOC)  $(LOADLIBES)
 
 
-$(SEARCH_PROGRAMS): $(FILE_OSL_ALL)
-$(BOARD_PROGRAMS): $(FILE_OSL_BOARD)
-
 clean: 
 	rm -f core *.o */*.o $(PROGRAMS) nohup.out *~
 distclean: clean 
@@ -101,3 +74,6 @@ distclean: clean
 
 -include $(patsubst %.cc,.deps/%.cc.d,$(BOARD_SRCS))
 -include $(patsubst %.cc,.deps/%.cc.d,$(SEARCH_SRCS))
+
+# hash-dump.cc
+# fixed-checkmate2.cc
