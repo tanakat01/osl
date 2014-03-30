@@ -55,7 +55,7 @@ namespace osl
 		      Player player)
       {
 	const Square king = state.kingSquare(alt(player));
-	int ry = (move.to().y() - king.y())*playerToMul(player);
+	int ry = (move.to().y() - king.y())*osl::sign(player);
 	if (ry == 0) return 0;
 	return ry > 0 ? 1 : -1;
       }

@@ -45,7 +45,7 @@ namespace osl
     }
     template<Player P>
     const Offset getOffset(Direction dir) const{
-      return getOffsetForBlack(dir)*playerToMul(P);
+      return getOffsetForBlack(dir)*sign(P);
     }
     const Offset getOffset(Player pl,Direction dir) const{
       if (pl==BLACK)

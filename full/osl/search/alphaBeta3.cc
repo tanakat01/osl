@@ -187,8 +187,8 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
       consumed = new_consumed;
       if (table_common->verboseLevel() > 1)
 	std::cerr << i << " sec " << diff << " " << new_consumed 
-		  << " mpn " << mpn.getAverage() << " " << mpn_cut.getAverage() 
-		  << " " << last_alpha_update.getAverage() << "\n";
+		  << " mpn " << mpn.average() << " " << mpn_cut.average() 
+		  << " " << last_alpha_update.average() << "\n";
       best_move = searchRoot(i);
 
       if (hasSchedule()) {
@@ -214,8 +214,8 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
   consumed = new_consumed;
   if (table_common->verboseLevel() > 1) {
     std::cerr << "finish" << " sec " << diff << " " << new_consumed 
-	      << " mpn " << mpn.getAverage() << " " << mpn_cut.getAverage() 
-	      << " " << last_alpha_update.getAverage() << "\n";
+	      << " mpn " << mpn.average() << " " << mpn_cut.average() 
+	      << " " << last_alpha_update.average() << "\n";
     std::cerr << "table " << table.table.size() << " " << table.probe_success << " " << table.probe_fail
 	      << "\n";
     recorder.finishSearch(best_move, consumed, table_common->verboseLevel() > 1);

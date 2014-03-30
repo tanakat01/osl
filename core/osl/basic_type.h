@@ -20,14 +20,10 @@ namespace osl{
     // assert(n == 0 || n == 1)
     return static_cast<Player>(-n);
   }
-  constexpr int playerToMul(Player player){
+  constexpr int sign(Player player){
     // int ret=1+(static_cast<int>(player)<<1);
     // assert(ret==1 || ret== -1);
     return 1+(static_cast<int>(player)<<1);
-  }
-  constexpr int playerToSign(Player player)
-  {
-    return playerToMul(player);
   }
   constexpr int playerToMask(Player player){
     return static_cast<int>(player);

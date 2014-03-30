@@ -25,8 +25,8 @@ SRCS = $(patsubst %.cc,checkmate/%.cc,$(CHECKMATE_SRC)) \
  $(patsubst %.cc,record/%.cc,$(RECORD_SRC)) \
  centering5x3.t.cc centering3x3.t.cc pathEncoding.t.cc \
  book/miniBoard.t.cc        misc/base64.t.cc         progress/effect5x3d.t.cc \
- book/miniBoardChar50.t.cc  progress/effect5x3.t.cc  progress/ptypeProgress.t.cc
-
+ book/miniBoardChar50.t.cc  progress/effect5x3.t.cc  progress/ptypeProgress.t.cc \
+ moveStack.t.cc moveLogProbVector.t.cc
 
 TEST_OBJS = $(patsubst %.cc,%.o,$(SRCS))
 OBJS = testAll.o $(TEST_OBJS)

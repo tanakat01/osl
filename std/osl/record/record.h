@@ -46,13 +46,13 @@ namespace osl
       void setMoveTime(int);
       Move lastMove() const { return moves().empty() ? Move() : moves().back(); }
 
-      void load(std::vector<Move>& moves, std::vector<int>& times) {
+      void load(std::vector<Move>& moves, std::vector<int>& times) const {
 	moves = record.moves;
 	times = this->times;
       }
       void load(std::vector<Move>& moves, std::vector<int>& times,
 		std::vector<std::string>& comments,
-		std::vector<SearchInfo>& move_info) {
+		std::vector<SearchInfo>& move_info) const {
 	load(moves, times);
 	comments = this->comments;
 	move_info = this->move_info;

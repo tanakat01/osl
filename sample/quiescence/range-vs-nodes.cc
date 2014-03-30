@@ -144,8 +144,8 @@ public:
   {
     const std::string n = name();    
     fprintf(stderr, "%s\t%8.3f\t%8.3f\t%10.3f\t%8.3f\n",
-	    n.c_str(), width.getAverage(), nodes.getAverage(),
-	    diff.getAverage(), accuracy.getAverage());
+	    n.c_str(), width.average(), nodes.average(),
+	    diff.average(), accuracy.average());
   };
 };
 

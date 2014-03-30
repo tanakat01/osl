@@ -20,7 +20,7 @@ namespace osl
       }
       ~Ratio();
       void add(bool success) { ave.add(success ? 1.0 : 0.0); }
-      double ratio() const { return ave.getAverage(); }
+      double ratio() const { return ave.average(); }
       void show() const;
       void clear() { ave.clear(); }
     };

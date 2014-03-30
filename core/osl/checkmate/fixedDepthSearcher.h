@@ -13,15 +13,15 @@ namespace osl
   {
     struct NoProofPieces
     {
-      static void setAttackLeaf(Move best_move, PieceStand& proof_pieces) {
+      static void setAttackLeaf(Move /*best_move*/, PieceStand& /*proof_pieces*/) {
       }
-      static void attack(Move best_move, PieceStand, PieceStand& proof_pieces) {
+      static void attack(Move /*best_move*/, PieceStand, PieceStand& /*proof_pieces*/) {
       }
       static void setLeaf(const NumEffectState&, Player, PieceStand, PieceStand&) {
       }
-      static void clear(PieceStand& proof_pieces) {
+      static void clear(PieceStand& /*proof_pieces*/) {
       }
-      static void updateMax(PieceStand child, PieceStand& proof_pieces) {
+      static void updateMax(PieceStand /*child*/, PieceStand& /*proof_pieces*/) {
       }
       static void addMonopolizedPieces(const NumEffectState&, Player, PieceStand,
 				       PieceStand&) {

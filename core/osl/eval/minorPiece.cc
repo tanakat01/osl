@@ -2322,9 +2322,9 @@ SilverFork::matchRook(const NumEffectState& state, Piece rook,
       continue;
     silver_drop = next;
     if (p.ptype() == ROOK)
-      return std::make_pair(playerToMul(owner), 0);
+      return std::make_pair(sign(owner), 0);
     if (p.ptype() == GOLD)
-      return std::make_pair(playerToMul(owner), state.hasEffectAt(owner, next2) ? 1 : 2);
+      return std::make_pair(sign(owner), state.hasEffectAt(owner, next2) ? 1 : 2);
   }
   return std::make_pair(0,0);
 }
@@ -2359,7 +2359,7 @@ SilverFork::matchGold(const NumEffectState& state, Piece gold,
       const bool recaputure = guarded
 	|| (p.ptype() == GOLD && state.hasEffectAt(owner, next2))
 	|| (np.canMoveOn(owner) && ! state.hasEffectAt(alt(owner), next));
-      return std::make_pair(playerToMul(owner), 3 + recaputure);
+      return std::make_pair(sign(owner), 3 + recaputure);
     }
   }
   return std::make_pair(0,0);
@@ -2689,7 +2689,7 @@ KnightFork::evalOne(const NumEffectState &state, bool has_knight,
   for (int y=y_min; y<=y_max; ++y){
     if (pieces[y].size() < 2)
       continue;
-    const int y_drop = y - playerToMul(Defense)*2;
+    const int y_drop = y - sign(Defense)*2;
     for (size_t i=0; i<pieces[y].size(); ++i) 
     {
       const Piece pi = pieces[y][i];
@@ -3014,9 +3014,9 @@ Promotion37::evalOne(const NumEffectState &state, int rank)
   MultiInt ret;
   for (int p=PTYPE_BASIC_MIN; p<=PTYPE_MAX; ++p) {
     if (count[p] > 0)
-      ret += table[p]*playerToMul(P);
+      ret += table[p]*sign(P);
     if (count[p] > 1)
-      ret += table[p-8]*(playerToMul(P)*(count[p]-1));
+      ret += table[p-8]*(sign(P)*(count[p]-1));
   }
   return ret;
 }

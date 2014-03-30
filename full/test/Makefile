@@ -41,7 +41,7 @@ SRCS = $(patsubst %.cc,eval/%.cc,$(EVAL_SRC)) \
  $(patsubst %.cc,search/%.cc,$(SEARCH_SRC)) \
  $(patsubst %.cc,threatmate/%.cc,$(TP_SRC)) \
  enter_king/simplePredictor.t.cc  stat/twoDimensionalStatistics.t.cc \
- repetitionCounter.t.cc
+ repetitionCounter.t.cc misc/math.t.cc
 
 TEST_OBJS = $(patsubst %.cc,%.o,$(SRCS))
 OBJS = testAll.o $(TEST_OBJS)

@@ -378,7 +378,7 @@ namespace osl
       for (int i=0; i<sc_length_2d; ++i) {
 	for (int j=0; j<sc_length_2d; ++j) {
 	  // os << std::setw(5) << std::setprecision(3) << variance[i*sc_length_2d+j].getAverage();
-	  os << std::setw(5) << static_cast<int>(variance[i*sc_length_2d+j].getAverage());
+	  os << std::setw(5) << static_cast<int>(variance[i*sc_length_2d+j].average());
 	}
 	os << "\n";
       }
@@ -476,11 +476,11 @@ int main(int argc, char **argv)
   }
 
   std::cout << "\n"
-	    << "average moves/position " << moves.getAverage() << "\n"
-	    << "average order " << order.getAverage() << "\n"
-	    << "average selected score " << selected_score.getAverage() << "\n"
+	    << "average moves/position " << moves.average() << "\n"
+	    << "average order " << order.average() << "\n"
+	    << "average selected score " << selected_score.average() << "\n"
 	    << "min selected score " << min_selected.value() << "\n"
-	    << "average top score " << top_score.getAverage() << "\n"
+	    << "average top score " << top_score.average() << "\n"
 	    << "min top score " << min_top.value() << "\n"
 	    << "max top score (notakeback) " << max_notakeback.value() << "\n"
 	    << "max top score (nocapture) " << max_nocapture.value() << "\n";
@@ -523,7 +523,7 @@ int main(int argc, char **argv)
   }
   std::cout << "top rating for each progress8\n";
   for (size_t i=0; i<top_rating_progress.size(); ++i)
-    std::cout << "progress8 " << i << "\tave. " << std::setprecision(3) << top_rating_progress[i].getAverage()
+    std::cout << "progress8 " << i << "\tave. " << std::setprecision(3) << top_rating_progress[i].average()
 	      << "\tsigma " << sqrt(top_rating_progress[i].variance()) << "\n";
 }
 

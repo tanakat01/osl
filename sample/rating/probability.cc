@@ -95,7 +95,7 @@ void show(const NumEffectState& state, Move next, const progress::Effect5x3& pro
 void show_statistics()
 {
   for (int i=0; i<16; ++i)
-    std::cout << "top " << i << " " << top_rated[i].getAverage() << "\n";
+    std::cout << "top " << i << " " << top_rated[i].average() << "\n";
 }
 
 

@@ -1533,7 +1533,7 @@ namespace osl
       {
 	const int a = state->countEffect(Turn, m.to()) + m.isDrop();
 	const int d = state->countEffect(alt(Turn), m.to());
-	const int to_y = playerToMul(Turn)*m.to().y();
+	const int to_y = sign(Turn)*m.to().y();
 	const int to_x = (5 - abs(5-m.to().x()))*2 + (m.to().x() > 5);
 	int from_to = (to_y*16+to_x)*256;
 	if (m.isDrop())

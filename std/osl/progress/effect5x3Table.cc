@@ -89,8 +89,8 @@ namespace osl
 	  /**
 	   * 白の場合は方向を反転
 	   */
-	  Offset32 o32(Board_Table.getDxForBlack(d)*playerToMul(pl),
-		       Board_Table.getDyForBlack(d)*playerToMul(pl));
+	  Offset32 o32(Board_Table.getDxForBlack(d)*sign(pl),
+		       Board_Table.getDyForBlack(d)*sign(pl));
 	  Direction longD=Board_Table.getLongDirection<BLACK>(o32);
 	  if((Ptype_Table.getMoveMask(getPtype(ptypeO))&
 	      dirToMask(shortToLong(d)))!=0){

@@ -45,11 +45,11 @@ namespace osl
 	elements = e;
       }
       // ACCESSORS
-      double getAverage() const	{ return mean; }
       double average() const	{ return mean; }
       int numElements() const	{ return elements; }
     };
   } // namespace stat
+  using stat::Average;
 } // namespace osl
 
 

@@ -73,13 +73,13 @@ int main(int argc, char **argv)
   }
 
   std::cout << "\n"
-	    << "average moves/position " << moves.getAverage() << "\n"
-	    << "average order " << order.getAverage() << "\n"
-	    << "average selected score " << selected_score.getAverage() << "\n"
+	    << "average moves/position " << moves.average() << "\n"
+	    << "average order " << order.average() << "\n"
+	    << "average selected score " << selected_score.average() << "\n"
 	    << "min selected score " << min_selected << "\n"
-	    << "average top score " << top_score.getAverage() << "\n";
-  std::cout << "average cycles/position " << cycles.getAverage() << "\n"
-	    << "average cycles/position/move " << cycles_per_move.getAverage()
+	    << "average top score " << top_score.average() << "\n";
+  std::cout << "average cycles/position " << cycles.average() << "\n"
+	    << "average cycles/position/move " << cycles_per_move.average()
 	    << "\n";
 }
 

@@ -68,8 +68,8 @@ int main(int argc, char **argv)
     test_file(argv[i]);
   }
 
-  std::cout << "average cycles/position " << cycles.getAverage() << "\n"
-	    << "average cycles/position/move " << cycles_per_move.getAverage()
+  std::cout << "average cycles/position " << cycles.average() << "\n"
+	    << "average cycles/position/move " << cycles_per_move.average()
 	    << "\n";
 }
 
