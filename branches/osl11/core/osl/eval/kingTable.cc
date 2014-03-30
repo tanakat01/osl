@@ -1972,8 +1972,8 @@ BishopExchangeSilverKing::evalOne(const NumEffectState &state, int offset)
   int silver_index
     = indexSilver((silver[0].x() > silver[1].x()) ? silver[0] : silver[1]);
   int index = offset + (king_index*81+silver_index)*90;
-  return table[index + rook_index0] * playerToMul(KingOwner)
-    + table[index + 45 + rook_index1] * playerToMul(KingOwner);
+  return table[index + rook_index0] * sign(KingOwner)
+    + table[index + 45 + rook_index1] * sign(KingOwner);
 }
 
 
@@ -1988,7 +1988,7 @@ EnterKingDefense::evalOne(const NumEffectState &state)
     return 0;
   CArray2d<int, 2, 2> count = {{{{ 0 }}}};
   for (int x=std::max(1, king.x()-2); x<=std::min(9, king.x()+2); ++x) {
-    for (int y=king.y()-2*playerToMul(KingOwner); 1; y-=playerToMul(KingOwner)) {
+    for (int y=king.y()-2*sign(KingOwner); 1; y-=sign(KingOwner)) {
       const Piece p = state.pieceAt(Square(x, y));
       if (p.isEdge())
 	break;
@@ -1998,10 +1998,10 @@ EnterKingDefense::evalOne(const NumEffectState &state)
     }
   }
   const int c = king.squareForBlack(KingOwner).y() - 4;
-  return table[c*(std::min(7, count[0][0]))] * playerToMul(KingOwner)
-    + table[c*(8 +std::min(7, count[0][1]))] * playerToMul(KingOwner)
-    + table[c*(16+std::min(7, count[1][0]))] * playerToMul(KingOwner)
-    + table[c*(24+std::min(7, count[1][1]))] * playerToMul(KingOwner);
+  return table[c*(std::min(7, count[0][0]))] * sign(KingOwner)
+    + table[c*(8 +std::min(7, count[0][1]))] * sign(KingOwner)
+    + table[c*(16+std::min(7, count[1][0]))] * sign(KingOwner)
+    + table[c*(24+std::min(7, count[1][1]))] * sign(KingOwner);
 }
 
 int osl::eval::ml::

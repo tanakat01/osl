@@ -127,7 +127,7 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
   saveSearchResult(state, best_move);
   static const int resign_value = OslConfig::resignThreshold();
   if (! state.state().inCheck() && best_move.move.isNormal()
-      && best_move.value*playerToMul(state.state().turn()) < -resign_value) 
+      && best_move.value*sign(state.state().turn()) < -resign_value) 
   {
     ++almost_resign_count;
     if (almost_resign_count >= 3)

@@ -17,7 +17,7 @@ BOOST_AUTO_TEST_CASE(HashRandomTestSetUp)
     
     for (size_t i=0; i<HashRandom::Length; ++i)
 	var.add(HashRandom::value(i));
-    BOOST_CHECK_CLOSE(1.0, 1.0+var.getAverage(), 20);
+    BOOST_CHECK_CLOSE(1.0, 1.0+var.average(), 20);
     BOOST_CHECK_CLOSE(sigma, sqrt(var.variance()), 20);
 }
 

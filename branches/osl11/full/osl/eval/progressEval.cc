@@ -709,7 +709,7 @@ ProgressEvalGeneral<Opening>::calculateEnterKingBonus(
       return 0;
   }
 
-  return PtypeEvalTraits<PAWN>::val * 16 * playerToMul(P) * 4;
+  return PtypeEvalTraits<PAWN>::val * 16 * sign(P) * 4;
 }
 
 // P is defense player
@@ -724,7 +724,7 @@ ProgressEvalGeneral<Opening>::calculateMiddleKingBonus(
   if ((P == BLACK && king.y() >= 6 && major_pieces == 4) ||
       (P == WHITE && king.y() <= 4 && major_pieces == 0))
   {
-    return PtypeEvalTraits<PAWN>::val * 2 * 16 * playerToMul(P);
+    return PtypeEvalTraits<PAWN>::val * 2 * 16 * sign(P);
   }
   return 0;
 }

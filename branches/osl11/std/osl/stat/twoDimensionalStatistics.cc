@@ -77,31 +77,31 @@ size() const
 double osl::stat::TwoDimensionalStatistics::
 averageX() const
 {
-  return m_data->m_x.getAverage();
+  return m_data->m_x.average();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 averageY() const
 {
-  return m_data->m_y.getAverage();
+  return m_data->m_y.average();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 averageX2() const
 {
-  return m_data->m_x2.getAverage();
+  return m_data->m_x2.average();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 averageY2() const
 {
-  return m_data->m_y2.getAverage();
+  return m_data->m_y2.average();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 averageXY() const
 {
-  return m_data->m_xy.getAverage();
+  return m_data->m_xy.average();
 }
 
 double osl::stat::TwoDimensionalStatistics::

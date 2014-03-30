@@ -133,8 +133,8 @@ void show_statistics()
 {
   for (size_t i=0; i<top_rated.size(); ++i)
     std::cout << "top " << i 
-	      << " " << top_rated[i].getAverage()*100.0 
-	      << " " << active[i].getAverage()*100.0 
+	      << " " << top_rated[i].average()*100.0 
+	      << " " << active[i].average()*100.0 
 	      << "\n";
 }
 

@@ -26,7 +26,7 @@ Threatmate::knight2Step(const NumEffectState& state, Move move, Square king)
 {
   if (move.ptype() != KNIGHT)
     return false;
-  const int y = king.y() + playerToMul(state.turn())*4;
+  const int y = king.y() + sign(state.turn())*4;
   if (y != move.to().y())
     return false;
   const int x = move.to().x();

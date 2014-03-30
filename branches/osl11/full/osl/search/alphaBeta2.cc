@@ -1862,12 +1862,12 @@ computeBestMoveIteratively(int limit, const int step,
       if (this->table->verboseLevel() > 2) {
 	std::cerr << "<= " 
 		  << csa::show(search_move.move());
-	std::cerr << std::setprecision(4) << "  mpn " << this->mpn.getAverage() 
-		  << " cut " << this->mpn_cut.getAverage()
-		  << " alpha " << this->alpha_update.getAverage()
-		  << " last " << this->last_alpha_update.getAverage()
-		  << " ext " << 100.0*this->ext.getAverage() << "%"
-		  << " ext_limit " << this->ext_limit.getAverage()
+	std::cerr << std::setprecision(4) << "  mpn " << this->mpn.average() 
+		  << " cut " << this->mpn_cut.average()
+		  << " alpha " << this->alpha_update.average()
+		  << " last " << this->last_alpha_update.average()
+		  << " ext " << 100.0*this->ext.average() << "%"
+		  << " ext_limit " << this->ext_limit.average()
 		  << " mem " << OslConfig::memoryUseRatio()*100.0;
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
@@ -2013,12 +2013,12 @@ computeBestMoveIteratively(int limit, const int step,
 finish:
   if (this->table->verboseLevel() > 1) {
     std::cerr << "<= " << csa::show(last_best_move);
-    std::cerr << std::setprecision(4) << "  mpn " << this->mpn.getAverage()
-	      << " cut " << this->mpn_cut.getAverage()
-	      << " alpha " << this->alpha_update.getAverage()
-	      << " last " << this->last_alpha_update.getAverage()
-	      << " ext " << this->ext.getAverage()
-	      << " ext_limit " << this->ext_limit.getAverage()
+    std::cerr << std::setprecision(4) << "  mpn " << this->mpn.average()
+	      << " cut " << this->mpn_cut.average()
+	      << " alpha " << this->alpha_update.average()
+	      << " last " << this->last_alpha_update.average()
+	      << " ext " << this->ext.average()
+	      << " ext_limit " << this->ext_limit.average()
 	      << " mem " << OslConfig::memoryUseRatio()*100.0;
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT

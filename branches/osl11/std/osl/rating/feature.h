@@ -210,7 +210,7 @@ namespace osl
 	    || rook2.owner() == move.player()
 	    || rook2.square().x() != move.to().x())
 	  return false;
-	return (move.to().y() - rook2.square().y())*playerToMul(move.player()) > 0;
+	return (move.to().y() - rook2.square().y())*sign(move.player()) > 0;
       }
     };
 

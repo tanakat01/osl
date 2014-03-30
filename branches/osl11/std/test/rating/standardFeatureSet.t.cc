@@ -114,11 +114,11 @@ static void testFile(std::string const& filename)
   }
   if (OslConfig::verbose()) {
     std::cout << filename 
-	      << " average order " << order_average.getAverage() << "\n";
-    if (order_average.getAverage() >= 10)
+	      << " average order " << order_average.average() << "\n";
+    if (order_average.average() >= 10)
       stat.show(std::cout);
   }
-  BOOST_CHECK(order_average.getAverage() < 10);
+  BOOST_CHECK(order_average.average() < 10);
   all_average.merge(order_average);
 }
 
@@ -130,7 +130,7 @@ BOOST_AUTO_TEST_CASE(StandardFeatureSetTestCover)
   for(int i=0;i<100 && (ifs >> filename) ; i++){
     testFile(OslConfig::testCsaFile(filename));
   }
-  BOOST_CHECK(all_average.getAverage() < 6);
+  BOOST_CHECK(all_average.average() < 6);
 }
 
 BOOST_AUTO_TEST_CASE(StandardFeatureSetTestPass)

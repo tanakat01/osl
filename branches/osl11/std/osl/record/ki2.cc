@@ -207,10 +207,10 @@ const std::string osl::ki2::show(Move m, const NumEffectState& state,
 	continue;
       int index_x = 1, index_y = 1;
       if (p.square().x() != to.x())
-	index_x = ((p.square().x() - to.x()) * playerToMul(player) > 0)
+	index_x = ((p.square().x() - to.x()) * sign(player) > 0)
 	  ? 2 : 0;
       if (p.square().y() != to.y())
-	index_y = ((p.square().y() - to.y()) * playerToMul(player) > 0)
+	index_y = ((p.square().y() - to.y()) * sign(player) > 0)
 	  ? 2 : 0;
       if (p.square() == from)
 	my_x = index_x, my_y = index_y;
@@ -220,7 +220,7 @@ const std::string osl::ki2::show(Move m, const NumEffectState& state,
     if (y_count[my_y] == 1) {
       if (from.y() == to.y()) 
 	ret += K_YORU;
-      else if ((to.y() - from.y())*playerToMul(player) > 0)
+      else if ((to.y() - from.y())*sign(player) > 0)
 	ret += K_HIKU;
       else
 	ret += K_UE;
@@ -229,7 +229,7 @@ const std::string osl::ki2::show(Move m, const NumEffectState& state,
       if (from.x() == to.x()) {
 	if (isPromoted(ptype) && isMajor(ptype)) {
 	  const Piece l = state.pieceAt
-	    (Square(from.x() - playerToMul(player), from.y()));
+	    (Square(from.x() - sign(player), from.y()));
 	  if (l.isOnBoardByOwner(player) && l.ptype() == ptype)
 	    ret += K_HIDARI;
 	  else
@@ -238,23 +238,23 @@ const std::string osl::ki2::show(Move m, const NumEffectState& state,
 	else 
 	  ret += K_SUGU;
       }
-      else if ((to.x() - from.x())*playerToMul(player) > 0)
+      else if ((to.x() - from.x())*sign(player) > 0)
 	ret += K_MIGI;
       else
 	ret += K_HIDARI;
     }
     else if (from.x() == to.x()) {
-      if ((to.y() - from.y())*playerToMul(player) > 0)
+      if ((to.y() - from.y())*sign(player) > 0)
 	ret += K_HIKU;
       else
 	ret += K_SUGU;
     }
     else {
-      if ((to.x() - from.x())*playerToMul(player) > 0)
+      if ((to.x() - from.x())*sign(player) > 0)
 	ret += K_MIGI;
       else
 	ret += K_HIDARI;
-      if ((to.y() - from.y())*playerToMul(player) > 0)
+      if ((to.y() - from.y())*sign(player) > 0)
 	ret += K_HIKU;
       else
 	ret += K_UE;

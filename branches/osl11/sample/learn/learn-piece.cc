@@ -60,7 +60,7 @@ void count(const NumEffectState& state, CArray<int,PTYPE_SIZE>& out) {
   out.fill(0);
   for (int i=0; i<Piece::SIZE; ++i) {
     Piece p = state.pieceOf(i);
-    out[p.ptype()] += playerToSign(p.owner());
+    out[p.ptype()] += sign(p.owner());
   }
 }
 void compare(Player turn, const NumEffectState& selected, 
@@ -70,7 +70,7 @@ void compare(Player turn, const NumEffectState& selected,
   count(not_selected, c1);
   int evaldiff = 0;
   for (int i=0; i<PTYPE_SIZE; ++i) {
-    diff[i] = (c0[i] - c1[i])*playerToSign(turn);
+    diff[i] = (c0[i] - c1[i])*sign(turn);
     evaldiff += diff[i] * weight[i];
   }
   if (evaldiff > 0) return;

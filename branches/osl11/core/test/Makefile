@@ -22,8 +22,8 @@ SRCS = $(patsubst %.cc,move_generator/%.cc,$(MOVE_GENERATOR_SRCS)) \
  board.t.cc      enterKing.t.cc  numEffectState.t.cc  player.t.cc    quadInt.t.cc \
  carray.t.cc     hashKey.t.cc    piece.t.cc           progress.t.cc  usi.t.cc \
  csa.t.cc        king8Info.t.cc  pieceMask.t.cc       psn.t.cc \
- direction.t.cc  move.t.cc       pieceStand.t.cc      ptype.t.cc
-
+ direction.t.cc  move.t.cc       pieceStand.t.cc      ptype.t.cc \
+ fixedCapacityVector.t.cc ptypeOSquareVector.t.cc
 
 TEST_OBJS = $(patsubst %.cc,%.o,$(SRCS))
 OBJS = testAll.o $(TEST_OBJS)

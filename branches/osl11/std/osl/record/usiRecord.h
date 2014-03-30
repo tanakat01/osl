@@ -4,6 +4,7 @@
 #define OSL_USI_RECORD_H
 
 #include "osl/record/record.h"
+#include "osl/usi.h"
 #include <string>
 
 namespace osl

@@ -510,11 +510,11 @@ NewProgress::promotion37One(const NumEffectState& state, int rank)
   for (int p=PTYPE_BASIC_MIN; p<=PTYPE_MAX; ++p) {
     if (count[p] > 0) {
       promotion37 += promotion37_weight[p];
-      promotion37_eval += feature_t::table[p]*playerToMul(P);
+      promotion37_eval += feature_t::table[p]*sign(P);
     }
     if (count[p] > 1) {
       promotion37 += promotion37_weight[p-8]*(count[p]-1);
-      promotion37_eval += feature_t::table[p-8]*(playerToMul(P)*(count[p]-1));
+      promotion37_eval += feature_t::table[p-8]*(sign(P)*(count[p]-1));
     }
   }
 }

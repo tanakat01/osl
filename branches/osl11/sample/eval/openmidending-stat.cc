@@ -78,11 +78,11 @@ void finish()
     for (int s=0; s<4; ++s)
       std::cout << OpenMidEndingEvalDebugInfo::name((OpenMidEndingEvalDebugInfo::StageFeature)i)
 		<< s
-		<< " " << stage_features[i][s].getAverage()
+		<< " " << stage_features[i][s].average()
 		<< " " << sqrt(stage_features[i][s].variance()) << "\n";
   for (int i=0; i<OpenMidEndingEvalDebugInfo::PROGRESS_INDEPENDENT_FEATURE_LIMIT; ++i)
     std::cout << OpenMidEndingEvalDebugInfo::name((OpenMidEndingEvalDebugInfo::ProgressIndependentFeature)i)
-	      << " " << progress_independent_features[i].getAverage()
+	      << " " << progress_independent_features[i].average()
 	      << " " << sqrt(progress_independent_features[i].variance()) << "\n";
 }
 

@@ -658,11 +658,11 @@ FeatureSet::showStatistics(std::ostream& os) const
   for (size_t i=0; i<groups.size(); ++i) {
     os << groups[i].group_name << "\t";
     for (int p=0; p<8; ++p) {
-      os << "  " << variance_match[i][p].getAverage() 
+      os << "  " << variance_match[i][p].average() 
 	 << "  " << sqrt(variance_match[i][p].variance())
-	 << "  " << frequency[i][p].getAverage() << "  ";
+	 << "  " << frequency[i][p].average() << "  ";
     }
-    os << "\t" << variance_all[i].getAverage() 
+    os << "\t" << variance_all[i].average() 
        << "\t" << sqrt(variance_all[i].variance())
        << "\n";
   }
