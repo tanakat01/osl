@@ -449,7 +449,8 @@ bool osl::SimpleState::isValidMove(Move move,bool show_error) const
 #ifndef MINIMAL
 bool osl::SimpleState::dump() const
 {
-  return std::cerr << *this << "\n";
+  std::cerr << *this << "\n";
+  return !std::cerr.fail();
 }
 #endif
   

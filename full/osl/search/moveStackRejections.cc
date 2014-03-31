@@ -4,10 +4,7 @@
 #include "osl/misc/lightMutex.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/oslConfig.h"
-
-#ifdef SHOW_PROBE_COUNTER
 #include <iostream>
-#endif
 
 
 std::ostream& osl::search::operator<<(std::ostream& os,osl::search::OnBoardElement const& mp)

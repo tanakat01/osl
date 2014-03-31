@@ -4,6 +4,7 @@
 #include "osl/progress.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/bits/king8Info.h"
+#include <cmath>
 
 const double predictor_coef[5][9] = 
   {

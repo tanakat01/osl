@@ -59,7 +59,7 @@ CsaClient::readAndProcessCommand()
   if (! is)
   {
     const char *message = "istream error (maybe closed)";
-    std::cerr << message << std::cerr;
+    std::cerr << message << std::endl;
     logger->writeComment(message);
     throw EndGame();
   }

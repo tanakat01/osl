@@ -56,7 +56,7 @@ struct osl::checkmate::DualDfpn::OraclePool
 #ifdef OSL_SMP
   mutable std::mutex mutex;
 #endif  
-  typedef std::unordered_map<HashKey, List> table_t;
+  typedef std::unordered_map<HashKey, List, std::hash<HashKey>> table_t;
   table_t table;
   Player defender;
   void setAttack(Player attack) 
@@ -159,7 +159,7 @@ struct osl::checkmate::DualDfpn::Shared
   std::unique_ptr<DfpnParallel> parallel_search;
 #endif
   typedef std::forward_list<PathEncoding> disproof_list_t;
-  typedef std::unordered_map<HashKey, disproof_list_t> disproof_table_t;
+  typedef std::unordered_map<HashKey, disproof_list_t, std::hash<HashKey>> disproof_table_t;
   disproof_table_t disproof_table;
 
   Shared() : main_node_count(0), simulation_count(0), last_gc(0), gc_threshold(10),
@@ -382,7 +382,7 @@ DualDfpn::findProof(int node_limit, const NumEffectState& state,
   assert(state.turn() == P);
   // oracle
   Dfpn& dfpn = prepareDfpn(P);
-  const OraclePool::List l = shared->pool[P].probe(state);
+  const OraclePool::List l(shared->pool[P].probe(state));
   const PieceStand attack_stand = (P==BLACK) ? key.blackStand() : PieceStand(WHITE, state);
   int num_tried = 0;
   for (size_t i=0; i<l.size(); ++i)

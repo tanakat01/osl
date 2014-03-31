@@ -8,7 +8,7 @@
 #include "osl/eval/weights.h"
 #include "osl/eval/evalStagePair.h"
 #include "osl/numEffectState.h"
-
+#include <cstdlib>
 namespace osl
 {
   namespace eval

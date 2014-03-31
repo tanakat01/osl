@@ -72,7 +72,7 @@ namespace osl
     };
     struct CompactHashTable	// todo: open hash
     {
-      typedef std::unordered_map<HashKey, CompactRecord> table_t;
+      typedef std::unordered_map<HashKey, CompactRecord, std::hash<HashKey>> table_t;
       table_t table;
       mutable int probe_success, probe_fail;
       CompactHashTable() : probe_success(0), probe_fail(0)

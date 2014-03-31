@@ -65,8 +65,8 @@ template <class T>
 struct osl::misc::BinaryReader<T>::State
 {
   boost::iostreams::filtering_streambuf<boost::iostreams::input> filter;
-  boost::scoped_ptr<std::istream> in;
-  boost::scoped_ptr<boost::archive::text_iarchive> ia;
+  std::unique_ptr<std::istream> in;
+  std::unique_ptr<boost::archive::text_iarchive> ia;
   explicit State(std::istream &is)
   {
     if (!is)
@@ -80,7 +80,8 @@ struct osl::misc::BinaryReader<T>::State
   {
     if (! in || ! *in)
       return false;
-    return (*ia) >> data, *in;
+    (*ia) >> data;
+    return ! in->fail();
   }
 };
 

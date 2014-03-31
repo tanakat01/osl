@@ -8,7 +8,7 @@
 
 
 typedef osl::RepetitionCounter::list_t list_t;
-typedef std::unordered_map<osl::HashKey,list_t> map_t;
+typedef std::unordered_map<osl::HashKey,list_t,std::hash<osl::HashKey>> map_t;
 
 struct osl::RepetitionCounter::Table : public map_t
 {

@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 typedef __v2di v2di;
 #endif
+#include <iostream>
 
 void osl::effect::
 NumSimpleEffectTable::init(const SimpleState& state)

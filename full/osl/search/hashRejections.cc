@@ -9,7 +9,7 @@ struct osl::search::HashRejections::Table
   {
     PieceStand black_stand;    
   };
-  typedef std::unordered_map<hash::BoardKey, Entry> table_t;
+  typedef std::unordered_map<BoardKey, Entry, std::hash<BoardKey>> table_t;
   table_t table;
 };
 
@@ -20,7 +20,7 @@ struct osl::search::HashRejections::RootTable
     PieceStand black_stand;
     HashKey parent;
   };
-  typedef std::unordered_map<hash::BoardKey, Entry> table_t;
+  typedef std::unordered_map<BoardKey, Entry, std::hash<BoardKey>> table_t;
   table_t table;
 };
 

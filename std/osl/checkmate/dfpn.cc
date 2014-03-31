@@ -106,7 +106,7 @@ namespace osl
       return log2(n);
     }
 #ifdef DFPN_DEBUG
-    struct NodeIDTable : public std::unordered_map<HashKey, int> 
+    struct NodeIDTable : public std::unordered_map<HashKey, int, std::hash<HashKey>> 
     {
       size_t cur;
       NodeIDTable() : cur(0) {}
@@ -268,7 +268,7 @@ namespace osl
     };
     class DfpnPathTable 
     {
-      typedef std::unordered_map<BoardKey, DfpnPathList> table_t;
+      typedef std::unordered_map<BoardKey, DfpnPathList, std::hash<BoardKey>> table_t;
       table_t table;
       size_t total_size;
       size_t gc_threshold;
@@ -867,7 +867,6 @@ template <osl::Player A>
 void osl::checkmate::DfpnTable::
 List::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const
 {
-  std::cerr << "search proof oracles after " << last_move << " size " << size() << "\n";
 #ifdef USE_TBB_HASH
   SCOPED_LOCK(lk,mutex);
 #endif
@@ -883,7 +882,7 @@ List::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_mov
 }
 #endif
 
-struct osl::checkmate::DfpnTable::Table : public std::unordered_map<BoardKey, List> 
+struct osl::checkmate::DfpnTable::Table : public std::unordered_map<BoardKey, List, std::hash<BoardKey>> 
 {
   Player attack;
   explicit Table(Player a=BLACK) : attack(a) {}
@@ -912,9 +911,10 @@ DfpnTable::~DfpnTable()
 void osl::checkmate::
 DfpnTable::setGrowthLimit(size_t new_limit)
 {
-  growth_limit = new_limit; 
-  for (int i=0; i<DIVSIZE; ++i)
+  growth_limit = new_limit;
+  for (int i=0; i<DIVSIZE; ++i) {
     table[i].rehash(new_limit/DIVSIZE+new_limit/DIVSIZE/128+1);
+  }
 }
 
 void osl::checkmate::

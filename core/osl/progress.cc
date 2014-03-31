@@ -271,7 +271,7 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
   for (int i=2; i<10; ++i)
     pawn_facing_weight[i] += pawn_facing_weight[i-1];
 
-  initialized_flag = is;
+  initialized_flag = !is.fail();
   if (!initialized_flag)
   {
     std::cerr << "Failed to load NewProgress data " << read_count

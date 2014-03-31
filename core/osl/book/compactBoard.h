@@ -1,6 +1,7 @@
 #ifndef _COMPACT_BOARD_H
 #define _COMPACT_BOARD_H
 #include "osl/simpleState.h"
+#include <vector>
 #include <string>
 
 namespace osl

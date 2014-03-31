@@ -4,6 +4,7 @@
 #define OSL_BOOKINMEMORY_H
 #include "osl/hashKey.h"
 #include <unordered_map>
+#include <string>
 
 namespace osl
 {
@@ -13,7 +14,7 @@ namespace osl
     class BookInMemory
     {
       typedef CArray<Move,8> moves_t;
-      typedef std::unordered_map<HashKey,moves_t> table_t;
+      typedef std::unordered_map<HashKey,moves_t,std::hash<HashKey>> table_t;
       table_t table;
     public:
       ~BookInMemory();

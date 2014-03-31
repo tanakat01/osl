@@ -2,6 +2,7 @@
  */
 #include "osl/annotate/analysesResult.h"
 #include "osl/container.h"
+#include <iostream>
 
 bool osl::annotate::operator==(const AnalysesResult& l, const AnalysesResult& r)
 {

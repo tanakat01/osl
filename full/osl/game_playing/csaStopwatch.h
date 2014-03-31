@@ -3,7 +3,7 @@
 #ifndef GAME_PLAYING_CSASTOPWATCH_H
 #define GAME_PLAYING_CSASTOPWATCH_H
 #include "osl/misc/milliSeconds.h"
-
+#include <cmath>
 namespace osl
 {
   namespace game_playing

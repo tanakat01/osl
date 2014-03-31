@@ -3,6 +3,7 @@
 #include "osl/mobility/mobilityTable.h"
 #include "osl/bits/ptypeTable.h"
 #include "osl/bits/boardTable.h"
+#include <iostream>
 
 osl::mobility::MobilityTable::MobilityTable(osl::SimpleState const& state)
 {

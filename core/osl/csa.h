@@ -2,6 +2,7 @@
 #define OSL_CSA_H
 
 #include "osl/numEffectState.h"
+#include <vector>
 #include <string>
 #include <iosfwd>
 #include <stdexcept>

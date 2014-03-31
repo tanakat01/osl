@@ -1,4 +1,5 @@
 #include "osl/eval/king8.h"
+#include <cstdlib>
 using osl::MultiInt;
 using osl::MultiIntPair;
 

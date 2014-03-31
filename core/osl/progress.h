@@ -5,6 +5,7 @@
 #include "osl/numEffectState.h"
 #include "osl/eval/midgame.h"
 #include "osl/container.h"
+#include <cstdlib>
 namespace osl
 {
   namespace progress
