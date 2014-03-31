@@ -10,13 +10,13 @@ namespace osl
   {
     class CsaStopwatch
     {
-      MilliSeconds start;
+      time_point start;
     public:
-      CsaStopwatch() : start(MilliSeconds::now())
+      CsaStopwatch() : start(clock::now())
       {
       }
       int read() {
-	double elapsed = start.elapsedSeconds();
+	double elapsed = elapsedSeconds(start);
 	int ret = (int)floor(elapsed);
 	return std::max(1, ret);
       }

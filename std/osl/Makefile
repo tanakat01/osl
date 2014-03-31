@@ -10,7 +10,7 @@ INCLUDES += -I.. -I../../core
 HASH_SRC = \
  hashKeyStack.cc hashRandomPair.cc
 MISC_SRC = \
- base64.cc  eucToLang.cc  filePath.cc  iconvConvert.cc  sjis2euc.cc milliSeconds.cc
+ base64.cc  eucToLang.cc  filePath.cc  iconvConvert.cc  sjis2euc.cc 
 CHECKMATE_SRC = \
  dfpn.cc          dualDfpn.cc           pieceCost.cc         proofTreeDepthDfpn.cc \
  dfpnParallel.cc   proofNumberTable.cc checkmateIfCapture.cc fixedDepthSolverExt.cc

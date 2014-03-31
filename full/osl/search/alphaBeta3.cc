@@ -153,7 +153,7 @@ evalValue() const
 {
   ++eval_count;
   if ((eval_count % (1<<18) == 0) || stop_by_alarm)
-    if (this->timeAssigned().standard.toSeconds() - this->elapsed() < 0.3 || stop_by_alarm)
+    if (toSeconds(this->timeAssigned().standard) - this->elapsed() < 0.3 || stop_by_alarm)
       throw misc::NoMoreTime();
   return tree[depth].eval.value();
 }
@@ -164,7 +164,7 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
 			   const TimeAssigned& assign,
 			   MoveWithComment */*additional_info*/)
 {
-  this->setStartTime(MilliSeconds::now());
+  this->setStartTime(clock::now());
   this->setTimeAssign(assign);
 
   mpn.clear();
@@ -192,7 +192,7 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
       best_move = searchRoot(i);
 
       if (hasSchedule()) {
-	const double current_time_left = this->timeAssigned().standard.toSeconds()-this->elapsed();
+	const double current_time_left = toSeconds(this->timeAssigned().standard)-this->elapsed();
 	const double coef = nextIterationCoefficient();
 	if (current_time_left < new_consumed * coef) {
 	  if (table_common->verboseLevel() > 1)

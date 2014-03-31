@@ -123,7 +123,7 @@ namespace osl
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
       /** @return time consumed in milliseconds */
-      const MilliSeconds::Interval setUpTable(const GameState&, int pawn_value);
+      const milliseconds setUpTable(const GameState&, int pawn_value);
       template <class Searcher>
       const MoveWithComment search(const GameState&, const search::TimeAssigned&);
       template <class Searcher>
@@ -132,7 +132,7 @@ namespace osl
       static int pawnValue();
       template <class Searcher>
       static int pawnValueOfTurn(Player turn);
-      const search::TimeAssigned adjust(const search::TimeAssigned& org, const MilliSeconds::Interval& elapsed);
+      const search::TimeAssigned adjust(const search::TimeAssigned& org, const milliseconds& elapsed);
     public:
       virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&)=0;
       void setRootIgnoreMoves(const MoveVector *rim, bool prediction) 
@@ -148,7 +148,7 @@ namespace osl
       int secondsForThisMove(const GameState& state, int limit, int elapsed, int byoyomi) const;
 
       void setTimeAssign(const search::TimeAssigned& new_assign);
-      const MilliSeconds startTime() const;
+      const time_point startTime() const;
     };
 
   } // namespace game_playing

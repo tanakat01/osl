@@ -323,7 +323,7 @@ namespace osl
 				      const int step=100, 
 				      int initialLimit=600,
 				      size_t nodeLimit=1600000,
-				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)),
+				      const TimeAssigned& assign=TimeAssigned(milliseconds(60*1000)),
 				      MoveWithComment *additional_info=0);
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
       void setRootIgnoreMoves(const MoveVector *rim, bool prediction) 

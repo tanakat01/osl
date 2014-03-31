@@ -310,7 +310,7 @@ DualDfpn::runGC(bool verbose, size_t memory_use_ratio_1000)
       || (total*unit_size*3 < current_use
 	  && total*unit_size*8 < OslConfig::memoryUseLimit()))
     return;
-  MilliSeconds start = MilliSeconds::now();
+  time_point start = clock::now();
   {
     {
 #  ifdef OSL_SMP
@@ -362,7 +362,7 @@ DualDfpn::runGC(bool verbose, size_t memory_use_ratio_1000)
   }
   if (! verbose) 
     return;
-  const double elapsed = start.elapsedSeconds();
+  const double elapsed = elapsedSeconds(start);
   if (removed > 10000 || elapsed > 0.1)
     std::cerr << " GC " << removed
 	      << " entries " << std::setprecision(3)

@@ -10,29 +10,29 @@ namespace osl
   {
   class CsaTime
   {
-    MilliSeconds start, opmove, mymove;
+    time_point start, opmove, mymove;
     long mytimeleft, optimeleft;
   public:
     explicit CsaTime(long timeleft) 
       : mytimeleft(timeleft), optimeleft(timeleft)
     {
-      mymove = opmove = start = MilliSeconds::now();
+      mymove = opmove = start = clock::now();
     }
     CsaTime(long myTimeLeft, long opTimeLeft) 
       : mytimeleft(myTimeLeft), optimeleft(opTimeLeft)
     {
-      mymove = opmove = start = MilliSeconds::now();
+      mymove = opmove = start = clock::now();
     }
     long makeOpMove() {
-      opmove = MilliSeconds::now();
-      long ret = (long)floor((opmove - mymove).toSeconds());
+      opmove = clock::now();
+      long ret = (long)floor(toSeconds(opmove - mymove));
       if (ret == 0) { ret = 1; }
       optimeleft -= ret;
       return ret;
     }
     long makeMyMove() {
-      mymove = MilliSeconds::now();
-      long ret = (long)floor((mymove - opmove).toSeconds());
+      mymove = clock::now();
+      long ret = (long)floor(toSeconds(mymove - opmove));
       if(ret == 0) { ret = 1; }
       mytimeleft -= ret;
       return ret;

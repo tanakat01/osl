@@ -28,7 +28,7 @@ namespace osl
       std::string deferred;
       double silent_period;
       bool extended;
-      MilliSeconds depth0;
+      time_point depth0;
       std::ostream& os;
       boost::asio::ip::udp::socket *udp_socket;
       boost::asio::ip::udp::endpoint *udp_endpoint;

@@ -482,7 +482,7 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 #endif
   if (checkmate_limit > 100 && checkmate_limit > checkmate_afford) {
 #ifndef NDEBUG
-    if (checkmate_afford > 0 && this->timeAssigned().standard.toSeconds() >= 10.0)
+    if (checkmate_afford > 0 && toSeconds(this->timeAssigned().standard) >= 10.0)
       std::cerr << "adjust checkmate near timeover " << checkmate_limit << " => " << checkmate_afford << "\n";
 #endif
     checkmate_limit = checkmate_afford;
@@ -1753,7 +1753,7 @@ computeBestMoveIteratively(int limit, const int step,
 			   const TimeAssigned& assign,
 			   MoveWithComment *additional_info)
 {
-  this->setStartTime(MilliSeconds::now());
+  this->setStartTime(clock::now());
   this->setTimeAssign(assign);
   if (this->table->verboseLevel() > 2)
   {
@@ -1762,8 +1762,8 @@ computeBestMoveIteratively(int limit, const int step,
     std::cerr << "AlphaBeta2 " << ctime_r(&now, ctime_buf);
   }
   if (this->table->isVerbose()) {
-    std::cerr << " time assign/max " << this->timeAssigned().standard.toSeconds()
-	      << "/" << this->timeAssigned().max.toSeconds()
+    std::cerr << " time assign/max " << toSeconds(this->timeAssigned().standard)
+	      << "/" << toSeconds(this->timeAssigned().max)
 	      << " multipv " << this->multi_pv
 	      << " iteration " << this->nextIterationCoefficient()
 	      << " mem " << std::fixed << std::setprecision(2)
@@ -1831,7 +1831,7 @@ computeBestMoveIteratively(int limit, const int step,
 	  PVCheckmateStatus need_more_verify = PVStable;
 	  CArray<bool, 2> king_in_threat;
 	  int verify_node_limit = limit <= (1200 + this->rootLimitBias()) ? 10000 : 40000;
-	  if (this->timeAssigned().standard.toSeconds() < 20)
+	  if (toSeconds(this->timeAssigned().standard) < 20)
 	    verify_node_limit /= 4;
 #ifdef DONT_USE_CHECKMATE
 	  break;
@@ -1882,7 +1882,7 @@ computeBestMoveIteratively(int limit, const int step,
       bool time_over = false;
       if (this->hasSchedule()) {
 	const double elapsed = this->elapsed();
-	const double current_time_left = this->timeAssigned().standard.toSeconds() - elapsed;
+	const double current_time_left = toSeconds(this->timeAssigned().standard) - elapsed;
 	double coef = this->nextIterationCoefficient();
 	if (! this->isStableNow())
 	  coef = std::min(0.5, coef);
@@ -1956,7 +1956,7 @@ computeBestMoveIteratively(int limit, const int step,
 	  PVCheckmateStatus need_more_verify = PVStable;
 	  CArray<bool, 2> king_in_threat;
 	  int verify_node_limit = limit <= (1200 + this->rootLimitBias()) ? 10000 : 40000;
-	  if (this->timeAssigned().standard.toSeconds() < 20)
+	  if (toSeconds(this->timeAssigned().standard) < 20)
 	    verify_node_limit /= 4;
 #ifdef DONT_USE_CHECKMATE
 	  break;
@@ -2201,9 +2201,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     int checkmate_max = 30000*std::max(limit - 300 - this->rootLimitBias(), 0)/100;
     if (limit >= 1000 + this->rootLimitBias())
       checkmate_max = std::min(400000, 60000*(limit - 800 - this->rootLimitBias())/100);
-    if (this->timeAssigned().standard.toSeconds() < 20) {
+    if (toSeconds(this->timeAssigned().standard) < 20) {
       checkmate_node /= 4;
-      if (this->timeAssigned().standard.toSeconds() < 10)
+      if (toSeconds(this->timeAssigned().standard) < 10)
 	checkmate_node /= 2;
     }
     checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);

@@ -123,7 +123,7 @@ namespace osl
       bool isFinished() const { return status == FINISHED; }
 
       void setTimeAssign(const search::TimeAssigned&);
-      const MilliSeconds startTime();
+      const time_point startTime();
       const Move currentMove() const;
 
       SearchPlayer* currentPlayer() { return player.get(); }

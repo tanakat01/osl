@@ -339,7 +339,7 @@ namespace osl
       player.setTableLimit(100000, 200);
   
       game_playing::GameState state(src);
-      search::TimeAssigned time(MilliSeconds::Interval(seconds*1000));
+      search::TimeAssigned time(milliseconds(seconds*1000));
       return player.searchWithSecondsForThisMove(state, time);
     }
   }

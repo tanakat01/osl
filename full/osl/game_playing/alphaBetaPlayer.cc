@@ -30,7 +30,7 @@ AlphaBeta2ProgressEvalPlayer::clone() const
 const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
-  const MilliSeconds::Interval consumed
+  const milliseconds consumed
     = setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().turn()));
   const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
@@ -78,7 +78,7 @@ AlphaBeta2OpenMidEndingEvalPlayer::clone() const
 const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta2OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
-  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().turn()));
+  const milliseconds consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().turn()));
   const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
@@ -135,7 +135,7 @@ AlphaBeta3OpenMidEndingEvalPlayer::clone() const
 const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta3OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
-  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().turn()));
+  const milliseconds consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().turn()));
   const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
@@ -181,7 +181,7 @@ AlphaBeta4Player::clone() const
 const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta4Player::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
-  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta4>(gs.state().turn()));
+  const milliseconds consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta4>(gs.state().turn()));
   const search::TimeAssigned msec(adjust(org, consumed));
   searcher.reset();
   try 
