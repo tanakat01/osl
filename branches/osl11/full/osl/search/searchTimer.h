@@ -14,17 +14,17 @@ namespace osl
   {
     struct TimeAssigned
     {
-      MilliSeconds::Interval standard, max;
+      milliseconds standard, max;
       TimeAssigned() 
-	: standard(MilliSeconds::Interval::infinity()),
-	  max(MilliSeconds::Interval::infinity())
+	: standard(milliseconds::max()),
+	  max(milliseconds::max())
       {
       }
-      explicit TimeAssigned(MilliSeconds::Interval assign) 
+      explicit TimeAssigned(milliseconds assign) 
 	: standard(assign), max(assign)
       {
       }
-      TimeAssigned(MilliSeconds::Interval s, MilliSeconds::Interval m) 
+      TimeAssigned(milliseconds s, milliseconds m) 
 	: standard(s), max(m)
       {
       }
@@ -34,7 +34,7 @@ namespace osl
     {
       enum StopReason { NotStopped, NoMoreTime, NoMoreMemory, StopByOutside };
       /** 探索開始時刻 */
-      MilliSeconds start_time;
+      time_point start_time;
       /** 探索予定時間 */
       TimeAssigned assigned;
       /** 時間が何倍残っていたら次のiteration に進むか */
@@ -45,7 +45,7 @@ namespace osl
       volatile int last_memory_use1000;
       
       // work area
-      MilliSeconds last_tested;
+      time_point last_tested;
       uint64_t next_node_count;
       double nps;
       volatile bool stable;
@@ -54,7 +54,7 @@ namespace osl
       mutable Mutex mutex;
 
       SearchTimerCommon() 
-	: start_time(MilliSeconds::now()), 
+	: start_time(clock::now()), 
 	  next_iteration_coefficient(4.0), stop_all(0), stop_reason(NotStopped),
 	  node_count_hard_limit(std::numeric_limits<uint64_t>::max()),
 	  last_memory_use1000(0), stable(true)
@@ -73,7 +73,7 @@ namespace osl
 	SCOPED_LOCK(lk,shared_timer->mutex);
 	shared_timer->assigned = a;
       }
-      void setStartTime(MilliSeconds start) {
+      void setStartTime(time_point start) {
 	SCOPED_LOCK(lk,shared_timer->mutex);
 	shared_timer->start_time = start;
 	shared_timer->next_node_count = 0;
@@ -85,22 +85,22 @@ namespace osl
       bool isStableNow() const { return shared_timer->stable; }
       bool hasSchedule() const {
 	SCOPED_LOCK(lk,shared_timer->mutex);
-	return ! shared_timer->assigned.standard.isInfinity();
+	return shared_timer->assigned.standard < milliseconds::max();
       }
       const TimeAssigned& timeAssigned() const
       {
 	SCOPED_LOCK(lk,shared_timer->mutex);
 	return shared_timer->assigned;
       }
-      const MilliSeconds startTime() const {
+      const time_point startTime() const {
 	SCOPED_LOCK(lk,shared_timer->mutex);
 	return shared_timer->start_time;
       }
-      double elapsed(MilliSeconds now) const 
+      double elapsed(time_point now) const 
       {
-	return (now - shared_timer->start_time).toSeconds();
+	return toSeconds(now - shared_timer->start_time);
       }
-      double elapsed() const { return elapsed(MilliSeconds::now()); }
+      double elapsed() const { return elapsed(clock::now()); }
 
       void setNextIterationCoefficient(double new_value) {
 	SCOPED_LOCK(lk,shared_timer->mutex);
@@ -140,13 +140,13 @@ namespace osl
       }
       int nodeAffordable() const
       {
-	const MilliSeconds now = MilliSeconds::now();
+	const time_point now = clock::now();
 #ifdef OSL_USE_RACE_DETECTOR
 	SCOPED_LOCK(lk,shared_timer->mutex);
 #endif
 	const double nps = shared_timer->nps;
 	const double left 
-	  = (shared_timer->start_time + shared_timer->assigned.max - now).toSeconds();
+	  = toSeconds(shared_timer->start_time + shared_timer->assigned.max - now);
 	return std::max(0, static_cast<int>(nps * left));
       }
       /** メモリとノード数の関係を調整.　探索中は利用不可．*/

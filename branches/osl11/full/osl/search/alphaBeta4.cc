@@ -20,7 +20,7 @@ computeBestMoveIteratively(int /*limit*/, int /*step*/, int /*initial_limit*/,
 			   const TimeAssigned& assign,
 			   MoveWithComment */*additional_info*/)
 {
-  this->setStartTime(MilliSeconds::now());
+  this->setStartTime(clock::now());
   this->setTimeAssign(assign);
   return Move();
 }

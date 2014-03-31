@@ -83,9 +83,9 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
   for (const std::shared_ptr<search::SearchMonitor>& m: config.monitors)
     searcher.addMonitor(m);
   int deepening_step_for_this_move = config.deepening_step;
-  if (! msec.standard.isInfinity())
+  if (msec.standard < milliseconds::max())
   {
-    if (msec.standard.toSeconds() < 10.0)
+    if (toSeconds(msec.standard) < 10.0)
       deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
   searcher.setNextIterationCoefficient(config.next_iteration_coefficient);

@@ -105,7 +105,7 @@ SearchPlayer::resetRecorder(search::CountRecorder *new_recorder)
 }
 
 const osl::search::TimeAssigned osl::game_playing::
-SearchPlayer::adjust(const search::TimeAssigned& org, const MilliSeconds::Interval& consumed)
+SearchPlayer::adjust(const search::TimeAssigned& org, const milliseconds& consumed)
 {
   if (consumed < org.standard/8)
     return search::TimeAssigned(org.standard - consumed, org.max - consumed);
@@ -115,10 +115,10 @@ SearchPlayer::adjust(const search::TimeAssigned& org, const MilliSeconds::Interv
 				org.max - consumed);
 }
 
-const osl::MilliSeconds::Interval osl::game_playing::
+const osl::milliseconds osl::game_playing::
 SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
 {
-  const MilliSeconds started = MilliSeconds::now();
+  const time_point started = clock::now();
   time_t t = time(0);
   char ctime_buf[64];
   if (table_ptr.get() && table_ptr->verboseLevel() > 2)
@@ -168,7 +168,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   if (table_ptr->verboseLevel() > 2)
   {
     t = time(0);
-    std::cerr << "setup done in " << (MilliSeconds::now() - started).toSeconds()
+    std::cerr << "setup done in " << toSeconds(clock::now() - started)
 	      << " sec.  " << ctime_r(&t, ctime_buf) 
 	      << std::flush;
   }
@@ -176,7 +176,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   if (OslConfig::evalRandom())
     HashRandom::setUp(1.0*OslConfig::evalRandom()*pawn_value/100);
 #endif
-  return MilliSeconds::now() - started;
+  return duration_cast<milliseconds>(clock::now() - started);
 }
 
 void osl::game_playing::
@@ -328,8 +328,8 @@ SearchPlayer::assignTime(const GameState& state, int limit, int elapsed,
   const int seconds_max = (byoyomi && (limit - elapsed) < byoyomi)
     ? seconds_for_this_move
     : std::min(seconds_for_this_move*5, std::max(seconds_for_this_move, (limit-elapsed)/2));
-  return search::TimeAssigned(MilliSeconds::Interval(seconds_for_this_move*1000),
-			      MilliSeconds::Interval(seconds_max*1000));
+  return search::TimeAssigned(milliseconds(seconds_for_this_move*1000),
+			      milliseconds(seconds_max*1000));
 }
 
 const osl::search::MoveWithComment osl::game_playing::
@@ -364,14 +364,14 @@ SearchPlayer::setTimeAssign(const search::TimeAssigned& new_assign)
     searcher->setTimeAssign(new_assign);
   }
 }
-const osl::MilliSeconds osl::game_playing::
+const osl::time_point osl::game_playing::
 SearchPlayer::startTime() const
 {
   if (searcher)
   {
     return searcher->startTime();
   }
-  return MilliSeconds();
+  return time_point();
 }
 
 #ifdef USE_NTESUKI

@@ -8,12 +8,9 @@
 #include <stack>
 namespace osl
 {
-  namespace record
+  namespace book
   {
-    namespace opening
-    {
-      class WeightedBook;
-    }
+    class WeightedBook;
   }
   namespace game_playing
   {

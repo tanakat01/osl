@@ -238,7 +238,7 @@ SearchAllMoves::testMove(Move predicted_move)
     StatusLock lk(&status, &mutex, SEARCH2);
     if (seconds <= 0)
       seconds = 120;
-    const MilliSeconds::Interval msec(seconds*1000);
+    const milliseconds msec(seconds*1000);
     result = 
       player->searchWithSecondsForThisMove(*state, search::TimeAssigned(msec, msec*5));
   }
@@ -319,7 +319,7 @@ SearchAllMoves::setTimeAssign(const search::TimeAssigned& new_assign)
     player->setTimeAssign(new_assign);
   }
 }
-const osl::MilliSeconds osl::game_playing::SpeculativeAllMoves::
+const osl::time_point osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::startTime()
 {
   if (player && status != FINISHED)
@@ -327,7 +327,7 @@ SearchAllMoves::startTime()
     waitRunning();
     return player->startTime();
   }
-  return MilliSeconds();
+  return time_point();
 }
 
 const osl::Move osl::game_playing::SpeculativeAllMoves::
@@ -430,32 +430,32 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
     if (! allowed || ! searcher)
       return MoveWithComment(Move::INVALID());
   }
-  last_search_seconds = (int)ceil(wait_for.standard.toSeconds());
+  last_search_seconds = (int)ceil(toSeconds(wait_for.standard));
   has_byoyomi = (byoyomi > 0);
   
   const time_t start_time = time(0);
-  const MilliSeconds start_time_msec = MilliSeconds::now();
+  const time_point start_time_msec = clock::now();
   assert(last_move.isNormal());
   const MoveWithComment *result = 0;
   bool stop_now = false;
   if (searcher->currentMove() != last_move)
   {
     stop_now = true;
-    wait_for = search::TimeAssigned(MilliSeconds::Interval(0));
+    wait_for = search::TimeAssigned(milliseconds(0));
   }
   // const time_t standard_time = start_time + ceil(wait_for.standard.toSeconds());
-  const time_t stop_time = start_time + static_cast<int>(ceil(wait_for.max.toSeconds()));
+  const time_t stop_time = start_time + static_cast<int>(ceil(toSeconds(wait_for.max)));
 
-  const MilliSeconds started = searcher->startTime();
+  const time_point started = searcher->startTime();
   const bool already_finished = searcher->isFinished();
   if (! already_finished)
   {
     char ctime_buf[64];
-    std::cerr << "wait for (" << wait_for.standard.toSeconds()
-	      << "/" << wait_for.max.toSeconds()
+    std::cerr << "wait for (" << toSeconds(wait_for.standard)
+	      << "/" << toSeconds(wait_for.max)
 	      << ") "
 	      << ctime_r(&stop_time, ctime_buf);
-    const MilliSeconds::Interval diff = (start_time_msec - started);
+    const milliseconds diff = duration_cast<milliseconds>(start_time_msec - started);
     wait_for.standard = wait_for.standard + diff;
     wait_for.max = wait_for.max + diff;
     searcher->setTimeAssign(wait_for);

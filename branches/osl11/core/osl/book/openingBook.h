@@ -226,6 +226,8 @@ namespace osl
       static const int BOARD_SIZE = 41 * 4;
     };
   } // book
+  using book::CompactBoard;
+  using book::WeightedBook;
 } // namespace osl
 #endif // _OPENING_BOOK_H
 // ;;; Local Variables:

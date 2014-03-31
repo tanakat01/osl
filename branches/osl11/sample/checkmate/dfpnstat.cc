@@ -176,7 +176,7 @@ void testWinOrLose(const char *filename,
       && ! my_king.isPieceStand() && state.inCheck(P))
   {
     // 相手から王手がかかっている
-    MilliSeconds timer = MilliSeconds::now();
+    time_point timer = clock::now();
     misc::PerfMon clock;
     result = searcher.hasEscapeMove(state, HashKey(state), path, limit, Move::PASS(alt(P)));
     total_cycles += clock.stop();
@@ -200,7 +200,7 @@ void testWinOrLose(const char *filename,
 
   Move checkmate_move;
   std::vector<Move> pv;
-  MilliSeconds timer = MilliSeconds::now();
+  time_point timer = clock::now();
   PerfMon clock;
   result = searcher.
     hasCheckmateMove(state, HashKey(state), path, limit, checkmate_move, Move(), &pv);

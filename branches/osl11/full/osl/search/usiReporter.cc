@@ -73,13 +73,13 @@ UsiReporter::rootMove(std::ostream& os, Move cur, bool allow_frequent_display)
 {
   if (OslConfig::usiModeInSilent())
     return;
-  static MilliSeconds prev;
+  static time_point prev;
   if (! allow_frequent_display) 
   {
-    MilliSeconds now = MilliSeconds::now();
+    time_point now = clock::now();
     {
       SCOPED_LOCK(lk, usi_root_move_mutex);
-      if ((now - prev).toSeconds() < 0.5)
+      if (toSeconds(now - prev) < 0.5)
 	return;
       prev = now;
     }
@@ -123,7 +123,7 @@ UsiMonitor::~UsiMonitor()
 void osl::search::
 UsiMonitor::showDeferred(bool forced)
 {
-  if ((!forced && depth0.elapsedSeconds() < silent_period)
+  if ((!forced && elapsedSeconds(depth0) < silent_period)
       || deferred.empty())
     return;
   os << deferred << std::flush;
@@ -143,10 +143,10 @@ UsiMonitor::newDepth(int depth)
 {
   last_root_move = Move();
   if (depth == 0) {
-    depth0 = MilliSeconds::now();
+    depth0 = clock::now();
     return;
   }
-  if (depth0.elapsedSeconds() >= silent_period) {
+  if (elapsedSeconds(depth0) >= silent_period) {
     showDeferred();
     UsiReporter::newDepth(os, depth);
   }
@@ -156,7 +156,7 @@ void osl::search::
 UsiMonitor::showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last,
 		   const bool *threatmate_first, const bool *threatmate_last)
 {
-  const bool defer = depth0.elapsedSeconds() < silent_period;
+  const bool defer = elapsedSeconds(depth0) < silent_period;
   std::ostringstream ss;
   if (extended)
     UsiReporter::showPVExtended(ss, depth, node_count, elapsed, value, cur, first, last, 

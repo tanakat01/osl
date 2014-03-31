@@ -71,7 +71,7 @@ int search(const char *state_str, int seconds, int verbose, char *move)
   player.setDepthLimit(2000, 400, 200);
 
   osl::game_playing::GameState state(osl::CsaString(state_str).initialState());
-  osl::Move best_move = player.searchWithSecondsForThisMove(state, osl::search::TimeAssigned(osl::MilliSeconds::Interval(seconds*1000))).move;
+  osl::Move best_move = player.searchWithSecondsForThisMove(state, osl::search::TimeAssigned(osl::milliseconds(seconds*1000))).move;
 
   const std::string best_move_str = osl::csa::show(best_move);
   sprintf(move, "%s", best_move_str.c_str());

@@ -90,9 +90,9 @@ osl::search::TimeAssigned osl::game_playing::SpeculativeSearchPlayer::
 standardSearchSeconds(const GameState& state, int limit, int elapsed, int byoyomi) const
 {
   search::TimeAssigned result = main_player->assignTime(state, limit, elapsed, byoyomi);
-  if (result.standard.value() > 2000) {
-    result.standard = result.standard - MilliSeconds::Interval(500);
-    result.max = result.max - MilliSeconds::Interval(500);
+  if (result.standard > milliseconds(2000)) {
+    result.standard = result.standard - milliseconds(500);
+    result.max = result.max - milliseconds(500);
   }
   return result;
 }
@@ -113,7 +113,7 @@ selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
 
   const search::TimeAssigned wait_for = consistent 
     ? standardSearchSeconds(state, limit, elapsed, byoyomi)
-    : search::TimeAssigned(MilliSeconds::Interval(0));
+    : search::TimeAssigned(milliseconds(0));
   
   if (last_move.isNormal())
     result = speculative->waitResult(last_move, wait_for, *main_player,
