@@ -5,6 +5,7 @@
 #include "osl/search/alphaBeta2.h"
 #include "osl/search/alphaBeta3.h"
 #include "osl/search/alphaBeta4.h"
+#include "osl/search/usiProxy.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/pieceEval.h"
@@ -203,6 +204,53 @@ AlphaBeta4Player::isReasonableMove(const GameState& gs,
   setUpTable(gs, pawnValueOfTurn<AlphaBeta4>(gs.state().turn()));
   AlphaBeta4 searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
 				  *recorder_ptr);  
+  return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
+}
+
+/* ------------------------------------------------------------------------- */
+
+osl::game_playing::
+UsiProxyPlayer::UsiProxyPlayer()
+{
+}
+
+osl::game_playing::
+UsiProxyPlayer::~UsiProxyPlayer()
+{
+}
+
+osl::game_playing::ComputerPlayer* osl::game_playing::
+UsiProxyPlayer::clone() const 
+{
+  return cloneIt(*this);
+}
+
+const osl::search::MoveWithComment osl::game_playing::
+UsiProxyPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
+{
+  using search::UsiProxy;
+  const milliseconds consumed = setUpTable(gs, pawnValueOfTurn<UsiProxy>(gs.state().turn()));
+  const search::TimeAssigned msec(adjust(org, consumed));
+  searcher.reset();
+  try 
+  {
+    searcher.reset(new UsiProxy(gs.state(), *checkmate_ptr, table_ptr.get(),
+				  *recorder_ptr));
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of UsiProxy failed\n";
+  }
+  return SearchPlayer::search<UsiProxy>(gs, msec);
+}
+
+bool osl::game_playing::
+UsiProxyPlayer::isReasonableMove(const GameState& gs,
+				   Move move, int pawn_sacrifice)
+{
+  setUpTable(gs, pawnValueOfTurn<search::UsiProxy>(gs.state().turn()));
+  search::UsiProxy searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
+			    *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
 

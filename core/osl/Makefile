@@ -14,7 +14,7 @@ MOBILITY_SRC = mobilityTable.cc
 CHECKMATE_SRC = fixedDepthSearcher.cc immediateCheckmate.cc immediateCheckmateTable.cc \
  proofDisproof.cc
 MOVE_GENERATOR_SRC = capture_.cc escape_.cc allMoves.cc drop.cc pieceOnBoard.cc \
-  addEffectWithEffect.cc 
+  addEffectWithEffect.cc promote_.cc
 BOOK_SRC = bookInMemory.cc  compactBoard.cc  openingBook.cc
 BITS_SRC = \
  align16New.cc  boardTable.cc        mask.cc             pieceStand.cc \

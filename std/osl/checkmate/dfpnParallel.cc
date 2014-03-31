@@ -11,7 +11,7 @@ DfpnParallel::DfpnParallel(size_t threads)
   : table(0), num_threads(threads), state(0)
 {
   if (threads == 0)
-    num_threads = OslConfig::numCPUs();
+    num_threads = OslConfig::concurrency();
   workers.reset(new Dfpn[num_threads]);
   for (size_t i=0; i<num_threads; ++i)
     workers[i].setParallel(i, &shared);

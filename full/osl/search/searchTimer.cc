@@ -27,6 +27,7 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
   if (shared_timer->next_node_count > node_count)
     return;
   const double elapsed = this->elapsed();
+  
   if (elapsed > toSeconds(shared_timer->assigned.max)
       || (shared_timer->stable && elapsed > toSeconds(shared_timer->assigned.standard))
       || node_count > shared_timer->node_count_hard_limit) {

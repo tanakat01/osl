@@ -130,7 +130,7 @@ void osl::OslConfig::setNumCPUs(int ncpu)
   num_cpu = ncpu;
 }
 
-int osl::OslConfig::numCPUs()
+int osl::OslConfig::concurrency()
 {
   if (num_cpu > MaxThreads)
     std::cerr << "ncpu " << num_cpu << " > " << "MaxThreads " << MaxThreads << "\n";

@@ -19,6 +19,7 @@
 #include "osl/eval/see.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/checkmate/immediateCheckmate.h"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
 #include "osl/csa.h"
 #include "osl/record/ki2.h"
 #include "osl/record/kanjiCode.h"
@@ -1362,7 +1363,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
       / eval_t::captureValue(newPtypeO(alt(P),PAWN));
     CArray<bool, MaxDepth> threatmate = {{ 0 }};
     find_threatmate(*this->table, currentHash(), pv[0], threatmate);
-    for (const std::shared_ptr<SearchMonitor>& monitor: this->monitors())
+    for (const auto& monitor: this->monitors())
       monitor->showPV(root_limit/200, this->recorder.allNodeCount(),
 		      this->elapsed(), static_cast<int>(result*scale), 
 		      m, &*pv[0].begin(), &*pv[0].end(),
@@ -1388,8 +1389,7 @@ addMultiPV(Player P, int result, Move m)
       / eval_t::captureValue(newPtypeO(alt(P),PAWN));
     CArray<bool, MaxDepth> threatmate = {{ 0 }};
     find_threatmate(*this->table, currentHash(), pv[0], threatmate);
-    for (const std::shared_ptr<SearchMonitor>& monitor:
-		  this->monitors())
+    for (const auto& monitor:this->monitors())
       monitor->showPV(root_limit/200, this->recorder.allNodeCount(),
 		      this->elapsed(), static_cast<int>(result*scale), 
 		      m, &*pv[0].begin(), &*pv[0].end(),
@@ -1602,8 +1602,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
     if (this->elapsed() > 1.0)
     {
       std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-      for (const std::shared_ptr<SearchMonitor>& monitor:
-		    this->monitors())
+      for (const auto& monitor:this->monitors())
 	monitor->rootMove(m.move());
     }
     if (this->multi_pv) {
@@ -2051,8 +2050,7 @@ finish:
 #ifndef GPSONE
   {
     std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-    for (const std::shared_ptr<SearchMonitor>& monitor:
-		  this->monitors())
+    for (const auto& monitor:this->monitors())
       monitor->searchFinished();
   }
 #endif
@@ -2067,8 +2065,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef GPSONE
   {
     std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-    for (const std::shared_ptr<SearchMonitor>& monitor:
-		  this->monitors())
+    for (const auto& monitor:this->monitors())
       monitor->newDepth(limit/200);
   }
 #endif
@@ -2111,8 +2108,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       const double scale = OslConfig::usiOutputPawnValue()*2.0
 	/ this->eval.captureValue(newPtypeO(alt(P),PAWN));
       std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-      for (const std::shared_ptr<SearchMonitor>& monitor:
-		    this->monitors())
+      for (const auto& monitor:this->monitors())
 	monitor->showPV(1, this->recorder.allNodeCount(),
 			this->elapsed(), static_cast<int>(result*scale), 
 			best_move.move(), 0, 0, 0, 0);
@@ -2185,8 +2181,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef GPSONE
       if (this->hasMonitor() && !this->prediction_for_speculative_search) {
 	std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-	for (const std::shared_ptr<SearchMonitor>& monitor:
-		      this->monitors())
+	for (const auto& monitor:this->monitors())
 	  monitor->rootForcedMove(best_move.move());
       }
 #endif
@@ -2231,8 +2226,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	this->shared_root->last_root_value_update = this->winByCheckmate(alt(P));
 #ifndef GPSONE
 	std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-	for (const std::shared_ptr<SearchMonitor>& monitor:
-		      this->monitors())
+	for (const auto& monitor:this->monitors())
 	  monitor->rootLossByCheckmate();
 #endif
 	return this->winByCheckmate(alt(P));
@@ -2323,8 +2317,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef GPSONE
 	{
 	  std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-	  for (const std::shared_ptr<SearchMonitor>& monitor:
-			this->monitors())
+	  for (const auto& monitor:this->monitors())
 	    monitor->rootFirstMove(moves[0].move());
 	}
 #endif
@@ -2345,8 +2338,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  if (this->hasMonitor() && !this->prediction_for_speculative_search) {
 	    const double scale = OslConfig::usiOutputPawnValue()*2.0
 	      / this->eval.captureValue(newPtypeO(alt(P),PAWN));
-	    for (const std::shared_ptr<SearchMonitor>& monitor:
-			  this->monitors())
+	    for (const auto& monitor:this->monitors())
 	      monitor->showFailLow(this->root_limit/200, this->recorder.allNodeCount(),
 				   this->elapsed(),static_cast<int>(result*scale),
 				   moves[0].move());
@@ -2365,8 +2357,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef GPSONE
       {
 	std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-	for (const std::shared_ptr<SearchMonitor>& monitor:
-		      this->monitors())
+	for (const auto& monitor:this->monitors())
 	  monitor->rootMove(m.move());
       }
 #endif
@@ -2398,8 +2389,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef GPSONE
     {
       std::lock_guard<std::mutex> lk(OslConfig::lock_io);
-      for (const std::shared_ptr<SearchMonitor>& monitor:
-		    this->monitors())
+      for (const auto& monitor:this->monitors())
 	monitor->depthFinishedNormally(limit/200);
     }
 #endif
@@ -2445,8 +2435,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     const double scale = OslConfig::usiOutputPawnValue()*2.0
       / this->eval.captureValue(newPtypeO(alt(P),PAWN));
     const int value = this->winByCheckmate(alt(P));
-    for (const std::shared_ptr<SearchMonitor>& monitor:
-		  this->monitors())
+    for (const auto& monitor:this->monitors())
       monitor->showPV(limit/200, this->recorder.allNodeCount(),
 		      this->elapsed(), static_cast<int>(value*scale), 
 		      Move::INVALID(), 0, 0, 0, 0);

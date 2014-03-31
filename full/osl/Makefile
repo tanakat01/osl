@@ -28,7 +28,7 @@ SEARCH_SRC = \
  bigramKillerMove.cc             quiescenceLog.cc        timeControl.cc \
  breakThreatmate.cc              quiescenceRecord.cc     usiReporter.cc \
  dualThreatmateState.cc          quiescenceSearch2.cc \
- limitToCheckCount.cc
+ limitToCheckCount.cc  usiProxy.cc interimReport.cc
 EVAL_SRC = \
  endgame/attackDefense.cc endgame/attackKing.cc endgame/defenseKing.cc \
  endgame/kingPieceTable.cc pieceEval.cc ppair/piecePairEvalBase.cc \
