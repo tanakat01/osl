@@ -18,7 +18,7 @@ namespace osl
      */
     class CheckDuplicate
     {
-      typedef std::unordered_map<HashKey, std::vector<PathEncoding> > keymap_t;
+      typedef std::unordered_map<HashKey, std::vector<PathEncoding>, std::hash<HashKey>> keymap_t;
       /** container of moves */
       keymap_t keys;
       /** couter for registing (trials) */

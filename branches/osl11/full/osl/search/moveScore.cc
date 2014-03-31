@@ -14,6 +14,7 @@
 #include "osl/move_generator/drop.h"
 #include "osl/move_generator/drop.tcc"
 #include <algorithm>
+#include <functional>
 
 osl::search::MoveScore* osl::search::MoveScore::
 sortPositive(MoveScore *first, MoveScore *last) 

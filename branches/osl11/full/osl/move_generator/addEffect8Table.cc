@@ -1,5 +1,6 @@
 #include "osl/move_generator/addEffect8Table.h"
 #include "osl/oslConfig.h"
+#include <cstdlib>
 osl::move_generator::addeffect8::AddEffect8Table osl::move_generator::Add_Effect8_Table;
 static osl::SetUpRegister _initializer([](){ 
   osl::move_generator::Add_Effect8_Table.init();

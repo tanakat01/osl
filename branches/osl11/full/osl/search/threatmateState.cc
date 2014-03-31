@@ -2,6 +2,7 @@
  */
 #include "osl/search/threatmateState.h"
 #include "osl/csa.h"
+#include <iostream>
 
 const osl::CArray<osl::search::ThreatmateState::Status,5*2> 
 osl::search::ThreatmateState::transition = {{

@@ -19,7 +19,7 @@ BOOK_SRC = bookInMemory.cc  compactBoard.cc  openingBook.cc
 BITS_SRC = \
  align16New.cc  boardTable.cc        mask.cc             pieceStand.cc \
  binaryIO.cc    centering5x3.cc      numSimpleEffect.cc  pieceTable.cc \
- bitXmask.cc    effectedNumTable.cc  offset32.cc         ptypeTable.cc \
+ bitXmask.cc    effectedNumTable.cc           ptypeTable.cc \
  boardMask.cc   king8Info.cc         pieceMask.cc        squareCompressor.cc \
  tables.cc
 SRCS = 	$(patsubst %.cc,bits/%.cc,$(BITS_SRC)) \

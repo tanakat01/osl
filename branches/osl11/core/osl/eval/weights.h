@@ -4,6 +4,7 @@
 #define OSL_EVAL_WEIGHTS_H
 
 #include "osl/eval/midgame.h"
+#include <vector>
 #include <valarray>
 #include <cassert>
 

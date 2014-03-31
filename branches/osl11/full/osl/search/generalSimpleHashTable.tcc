@@ -12,7 +12,7 @@
 template <typename Record>
 struct osl::container::GeneralSimpleHashTable<Record>::Table 
 {
-  typedef std::unordered_map<HashKey, Record> table_t;
+  typedef std::unordered_map<HashKey, Record, std::hash<HashKey>> table_t;
   typedef typename table_t::const_iterator const_iterator;
 #ifdef OSL_SMP
   typedef osl::misc::LightMutex Mutex;

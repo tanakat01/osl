@@ -3,6 +3,7 @@
 #include "osl/bits/effectedNumTable.h"
 #include "osl/bits/ptypeTable.h"
 #include "osl/bits/boardTable.h"
+#include <iostream>
 
 void
 osl::effect::EffectedNumTable::clear()

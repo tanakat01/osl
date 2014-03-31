@@ -3,6 +3,7 @@
 #ifndef MOBILITY_BISHOP_MOBILITY_H
 #define MOBILITY_BISHOP_MOBILITY_H
 #include "osl/mobility/countMobility.h"
+#include <cstdlib>
 
 namespace osl
 {

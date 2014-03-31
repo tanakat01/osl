@@ -14,10 +14,10 @@
 struct osl::checkmate::ProofTreeDepthDfpn::Table
 {
   boost::scoped_array<NumEffectState> state;
-  typedef std::unordered_map<HashKey, std::pair<int, Move> > map_t;
-  typedef std::pair<const HashKey, std::pair<int, Move> > entry_t;
+  typedef std::unordered_map<HashKey, std::pair<int, Move>, std::hash<HashKey>> map_t;
+  typedef std::pair<const HashKey, std::pair<int, Move>> entry_t;
   typedef std::forward_list<const entry_t*> list_t;
-  typedef std::unordered_map<BoardKey, list_t> index_t;
+  typedef std::unordered_map<BoardKey, list_t, std::hash<BoardKey>> index_t;
   map_t depth_table;
   index_t depth_index;
   const DfpnTable& table;

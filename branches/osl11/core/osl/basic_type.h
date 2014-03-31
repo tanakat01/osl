@@ -1,7 +1,7 @@
 #ifndef OSL_BASIC_TYPE_H
 #define OSL_BASIC_TYPE_H
 #include "osl/config.h"
-#include <boost/utility/enable_if.hpp>
+#include <type_traits>
 #include <cassert>
 #include <iosfwd>
 namespace osl{
@@ -727,19 +727,19 @@ namespace osl
       return (uintValue()&0xf)==(Y+1);
     }
     template<int Y>
-    bool yLe(typename boost::enable_if_c<Y != 2>::type * =0) {
+    typename std::enable_if<Y!=2,bool>::type yLe() {
       return (uintValue()&0xf)<=(Y+1);
     }
     template<int Y>
-    bool yLe(typename boost::enable_if_c<Y == 2>::type * =0) {
+    typename std::enable_if<Y==2,bool>::type yLe() {
       return (uintValue()&0xc)==0;
     }
     template<int Y>
-    bool yGe(typename boost::enable_if_c<Y!=7>::type * =0) {
+    typename std::enable_if<Y!=7,bool>::type yGe() {
       return (uintValue()&0xf)>=(Y+1);
     }
     template<int Y>
-    bool yGe(typename boost::enable_if_c<Y==7>::type * =0) {
+    typename std::enable_if<Y==7,bool>::type yGe() {
       return (uintValue()&0x8)!=0;
     }
     template <Player P, Direction D>

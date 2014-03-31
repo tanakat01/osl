@@ -16,6 +16,10 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#ifdef __APPLE__
+#  include <libgen.h>
+#endif
+
 
 struct osl::search::UsiProxy::Proxy
 {
@@ -40,7 +44,9 @@ struct osl::search::UsiProxy::Proxy
       close(pipe_out[0]);
       close(pipe_out[1]);
       close(2);
-      execlp( program.c_str(), basename(program.c_str()), NULL );
+      char buf[1024]; // broken basename requring (non-const) char *
+      strcpy(buf, program.c_str());
+      execlp( program.c_str(), ::basename(buf), NULL );
       throw std::runtime_error("error execlp in child");
     }
     else {
@@ -296,7 +302,7 @@ std::vector<osl::Move> osl::search::UsiProxy::toCSA(const std::vector<std::strin
       work.makeMove(move);
     }
     catch (std::exception& e) {
-      std::cerr << "UsiProxy::toCSA " << e.what() << std::cerr;
+      std::cerr << "UsiProxy::toCSA " << e.what() << std::endl;
       break;
     }
   }

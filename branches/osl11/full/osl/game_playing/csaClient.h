@@ -3,7 +3,7 @@
 #ifndef GAME_PLAYING_CSACLIENT_H
 #define GAME_PLAYING_CSACLIENT_H
 #include "osl/game_playing/cuiClient.h"
-
+#include <string>
 namespace osl
 {
   namespace game_playing

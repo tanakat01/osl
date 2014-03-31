@@ -17,6 +17,7 @@
 #include <iomanip>
 #include <iostream>
 #include <cstdio>
+#include <cmath>
 
 osl::move_probability::
 FeatureSet::FeatureSet()
@@ -153,7 +154,7 @@ load(const char *base_filename, double * weights) const
       break;
     }
   }
-  return is;
+  return !is.fail();
 }
 
 bool osl::move_probability::FeatureSet::

@@ -7,7 +7,7 @@
 #include "osl/numEffectState.h"
 #include "osl/eval/weights.h"
 #include "osl/eval/midgame.h"
-
+#include <cstdlib>
 namespace osl
 {
   namespace eval
