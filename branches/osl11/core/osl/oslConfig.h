@@ -41,7 +41,7 @@ namespace osl
 
     static void showOslHome();
     static void setNumCPUs(int ncpu);
-    static int numCPUs();
+    static int concurrency();
 
     static int dfpnMaxDepth();
     static void setDfpnMaxDepth(int);

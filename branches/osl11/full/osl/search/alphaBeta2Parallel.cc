@@ -76,7 +76,7 @@ osl::search::AlphaBeta2ParallelCommon::
 AlphaBeta2ParallelCommon() 
   : smp_idle(0), quit(false), 
     parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
-    living_threads(0), max_threads(OslConfig::numCPUs()), max_thread_group(5),
+    living_threads(0), max_threads(OslConfig::concurrency()), max_thread_group(5),
     split_min_limit(400), my_id(parallel_counter.valueAndinc()), started(false)
 {
   job.fill(0);

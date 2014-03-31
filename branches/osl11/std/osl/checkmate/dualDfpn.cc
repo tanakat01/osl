@@ -511,7 +511,7 @@ DualDfpn::isWinningStateParallel(int node_limit, const NumEffectState& state,
     std::lock_guard<std::mutex> lk(shared->mutex);
 #endif
     if (! shared->parallel_search)
-      shared->parallel_search.reset(new DfpnParallel(std::min(OslConfig::numCPUs(), 8)));
+      shared->parallel_search.reset(new DfpnParallel(std::min(OslConfig::concurrency(), 8)));
 #ifdef DFPN_SHARE_TABLE
     shared->parallel_search->setTable(&(shared->table[P]));
 #else

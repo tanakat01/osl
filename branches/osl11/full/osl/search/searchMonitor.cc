@@ -56,7 +56,7 @@ void osl::search::SearchMonitor::searchFinished()
 
 //
 void osl::search::CerrMonitor::
-showPV(int depth, size_t /*node_count*/, double elapsed, int value, Move cur,
+showPV(int depth, size_t node_count, double elapsed, int value, Move cur,
        const Move *first, const Move *last, 
        const bool */*threatmate_first*/, const bool */*threatmate_last*/)
 {
@@ -67,7 +67,8 @@ showPV(int depth, size_t /*node_count*/, double elapsed, int value, Move cur,
   for (int i=0; i<last-first; ++i) {
     std::cerr << csa::show(first[i]);
   }
-  std::cerr << " " << elapsed << 's' << std::endl;
+  std::cerr << " " << elapsed << 's'
+	    << " nps=" << node_count/elapsed << std::endl;
 }
 
 
