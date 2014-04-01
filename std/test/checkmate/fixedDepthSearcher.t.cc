@@ -1,6 +1,7 @@
 /* fixedDepthSearcher.t.cc
  */
 #include "osl/checkmate/fixedDepthSolverExt.h"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
 #include "osl/csa.h"
 #include "osl/oslConfig.h"
 

@@ -2,6 +2,7 @@
 #include "osl/search/fixedEval.h"
 #include "osl/oslConfig.h"
 #include <boost/test/unit_test.hpp>
+#include <iostream>
 using namespace osl;
 using namespace osl::search;
 

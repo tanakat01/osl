@@ -9,6 +9,7 @@
 #include <boost/test/unit_test.hpp>
 #include <algorithm>
 #include <fstream>
+#include <iostream>
 
 using namespace osl;
 using namespace osl::search;
