@@ -8,6 +8,7 @@ bool init_unit_test()
 {
   osl::OslConfig::setInUnitTest(long_test ? 2 : 1);
   osl::OslConfig::showOslHome();
+  osl::OslConfig::setUp();
   osl::OslConfig::setVerbose(false);
   return true;
 }

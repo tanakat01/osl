@@ -82,7 +82,7 @@ BOOST_AUTO_TEST_CASE(OpeningBookTestCompactBoard)
       osl::book::CompactBoard board(state);
       BOOST_CHECK_EQUAL(static_cast<const osl::SimpleState&>(state), board.state());
 
-      std::ostringstream oss(std::ostringstream::out);
+      std::ostringstream oss;
       osl::book::CompactBoard reconstructed_board;
       oss << board;
       std::istringstream iss(oss.str());
@@ -113,7 +113,7 @@ BOOST_AUTO_TEST_CASE(OpeningBookTestCompactBoardOrder)
       state.makeMove(m);
       osl::book::CompactBoard board(state);
 
-      std::ostringstream oss(std::ostringstream::out);
+      std::ostringstream oss;
       oss << board;
       // test uniquness of CompactBoard representationg for given state.
       const std::string s = oss.str();
@@ -137,9 +137,10 @@ BOOST_AUTO_TEST_CASE(OpeningBookTestCompactBoardOrder)
       // We need to do SimpleState -> CompactBoard convesion because
       // that's where sorting happens.
       osl::book::CompactBoard reconstructed_board(tmp_board.state());
-      std::ostringstream oss2(std::ostringstream::out);
+      std::ostringstream oss2;
       oss2 << reconstructed_board;
-      BOOST_CHECK_EQUAL(oss.str(), oss2.str());
+      BOOST_CHECK_EQUAL(oss.str().size(), oss2.str().size());
+      BOOST_REQUIRE_EQUAL(oss.str(), oss2.str());
     }
   }
 }

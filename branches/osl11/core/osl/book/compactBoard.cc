@@ -1,6 +1,4 @@
 #include "osl/book/compactBoard.h"
-// #include "osl/misc/base64.h"
-// #include <boost/dynamic_bitset.hpp>
 #include <iostream>
 #include <algorithm>
 #include <sstream>
@@ -8,7 +6,7 @@
 int osl::book::
 OPiece::position2Bits(const Square& pos)
 {
-  return pos.isPieceStand() ? 0 : pos.x() << 4 | pos.y(); // 8 bits
+  return pos.isPieceStand() ? 0 : ((pos.x() << 4) | pos.y()); // 8 bits
 }
 
 osl::Square osl::book::
@@ -27,36 +25,17 @@ namespace osl
 
     struct opiece_sort
     { 
-      bool operator()(const OPiece& l, const OPiece& r)
-      {
-	// need to special case pieces on stand
-	if (l.square() == Square::STAND() || r.square() == Square::STAND())
-	  {
-	    if (l.square() == Square::STAND() && r.square() != Square::STAND())
-	      return true;
-	    else if (l.square() != Square::STAND() && r.square() == Square::STAND())
-	      return false;
-	    else
-	      {
-		if (l.owner() != r.owner())
-		  return l.owner() == WHITE;
-		return l.ptype() < r.ptype();
-	      }
-	  }
-	else
-	  {
-	    if (l.square().x() < r.square().x())
-	      return true;
-	    else if (l.square().x() > r.square().x())
-	      return false;
-	    else
-	      {
-		if (l.square().y() <= r.square().y())
-		  return true;
-		else
-		  return false;
-	      }
-	  }
+      bool operator()(const OPiece& l, const OPiece& r) {
+	if (l.square() == Square::STAND() || r.square() == Square::STAND()) {
+	  if (l.square() != r.square())
+	    return l.square() == Square::STAND();
+	  if (l.owner() != r.owner())
+	    return l.owner() == WHITE;
+	  return l.ptype() < r.ptype();
+	}
+	if (l.square().x() != r.square().x())
+	  return l.square().x() < r.square().x();
+	return l.square().y() < r.square().y();
       }
     };
   }
