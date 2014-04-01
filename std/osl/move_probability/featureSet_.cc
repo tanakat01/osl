@@ -154,7 +154,7 @@ load(const char *base_filename, double * weights) const
       break;
     }
   }
-  return !is.fail();
+  return static_cast<bool>(is);
 }
 
 bool osl::move_probability::FeatureSet::

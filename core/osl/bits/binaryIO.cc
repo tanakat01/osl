@@ -81,7 +81,7 @@ struct osl::misc::BinaryReader<T>::State
     if (! in || ! *in)
       return false;
     (*ia) >> data;
-    return ! in->fail();
+    return static_cast<bool>(*in);
   }
 };
 
