@@ -1,11 +1,10 @@
-#include "osl/container/moveVector.h"
-#include "osl/misc/math.h"
+//#include "osl/misc/math.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/checkDuplicate.h"
 #include "osl/record/record.h"
 #include "osl/record/searchInfo.h"
+#include "osl/misc/math.h"
 #include <boost/algorithm/string/trim.hpp>
-#include <boost/foreach.hpp>
 #include <boost/program_options.hpp>
 #include <fstream>
 #include <iostream>
@@ -32,15 +31,14 @@ void logValue(const std::string& player,
  */
 void readFile(const std::string& csa_file, map_t& map)
 {
-  const osl::record::csa::CsaFile csa(csa_file);
-  const osl::record::Record& record = csa.getRecord();
+  const osl::CsaFile csa(csa_file);
+  const auto& record = csa.load();
 
   // black
-  for (size_t i=0; i < record.moveRecordSize(); i += 2) {
-    const osl::record::MoveRecord *mr = record.moveOf(i);
-    if (mr->info.isValid()) {
-      const std::string player = record.getPlayer(osl::BLACK);
-      const int eval = mr->info.value;
+  for (size_t i=0; i < record.moves().size(); i += 2) {
+    if (record.move_info[i].isValid()) {
+      const std::string player = record.player[osl::BLACK];
+      const int eval = record.move_info[i].value;
       pair_t& pair    = map[player];
       value_t& values = pair.first;
       values.push_back(eval);
@@ -50,11 +48,10 @@ void readFile(const std::string& csa_file, map_t& map)
     }
   }
   // white
-  for (size_t i=1; i < record.moveRecordSize(); i += 2) {
-    const osl::record::MoveRecord *mr = record.moveOf(i);
-    if (mr->info.isValid()) {
-      const std::string player = record.getPlayer(osl::WHITE);
-      const int eval = mr->info.value;
+  for (size_t i=1; i < record.moves().size(); i += 2) {
+    if (record.move_info[i].isValid()) {
+      const std::string player = record.player[osl::WHITE];
+      const int eval = record.move_info[i].value;
       pair_t& pair    = map[player];
       value_t& values = pair.second;
       values.push_back(eval);
@@ -67,7 +64,7 @@ void readFile(const std::string& csa_file, map_t& map)
 
 void showResult(const map_t& map)
 {
-  BOOST_FOREACH(const map_t::value_type& vt, map) {
+  for (const map_t::value_type& vt: map) {
     std::cout << "===== " << vt.first << " =====\n";
     {
       int sum, mean, var, std_dev, skew, kurt; 
@@ -132,7 +129,7 @@ int main(int argc, char **argv)
   }
 
   map_t map;
-  BOOST_FOREACH(const std::string& file, files) {
+  for (const std::string& file: files) {
     readFile(file, map);
   }
 

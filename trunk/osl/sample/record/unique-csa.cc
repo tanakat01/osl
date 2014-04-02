@@ -1,8 +1,6 @@
-#include "osl/container/moveVector.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/checkDuplicate.h"
 #include <boost/algorithm/string/trim.hpp>
-#include <boost/foreach.hpp>
 #include <boost/program_options.hpp>
 #include <iostream>
 #include <string>
@@ -15,9 +13,9 @@
 bool readFile(const std::string& csa_file,
               osl::record::CheckDuplicate& duplicates)
 {
-  const osl::record::csa::CsaFile csa(csa_file);
-  const osl::record::Record& record = csa.getRecord();
-  const osl::vector<osl::Move> moves = record.getMoves();
+  const osl::CsaFileMinimal csa(csa_file);
+  const auto& record = csa.load();
+  const auto moves = record.moves;
  
   return !duplicates.regist(moves);
 }
@@ -71,7 +69,7 @@ int main(int argc, char **argv)
 
   osl::record::CheckDuplicate check_duplicate;
 
-  BOOST_FOREACH(const std::string& file, files) {
+  for (const std::string& file: files) {
     if (readFile(file, check_duplicate))
       std::cout << file << std::endl;
   }

@@ -1,12 +1,10 @@
-#include "osl/container/moveVector.h"
-#include "osl/hash/hashKey.h"
-#include "osl/state/numEffectState.h"
+#include "osl/numEffectState.h"
+#include "osl/hashKey.h"
 #include "osl/record/ki2.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/kisen.h"
 #include "osl/record/kakinoki.h"
-#include "osl/record/csaRecord.h"
 #include "osl/record/checkDuplicate.h"
-#include "osl/record/csaIOError.h"
 #include "osl/record/kanjiCode.h"
 #include "osl/misc/filePath.h"
 //#include "osl/misc/eucToLang.h"
@@ -14,23 +12,20 @@
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/date_time/gregorian/gregorian.hpp>
-#include <boost/scoped_ptr.hpp>
 #include <boost/program_options.hpp>
 #include <boost/filesystem/convenience.hpp>
-#include <boost/foreach.hpp>
 #include <boost/format.hpp>
 #include <boost/progress.hpp>
-#include <boost/regex.hpp>
+#include <regex>
 #include <deque>
 #include <exception>
 #include <iostream>
 #include <fstream>
-#include <tr1/unordered_map>
 
 std::vector<std::string> good_tournaments;
 bool accept_tournament(const std::string& name) 
 {
-  BOOST_FOREACH(const std::string& tournament, good_tournaments) {
+  for (const std::string& tournament: good_tournaments) {
     if (tournament.find(name) == 0)
       return true;
     else if (tournament.find(name) != tournament.npos)
@@ -50,37 +45,37 @@ std::string heuristic_find_title(osl::Record& record, osl::Player player)
       K_K6 K_KANMURI, K_K7 K_KANMURI, K_K8 K_KANMURI, K_K9 K_KANMURI, 
       K_JORYUU,
     }};
-  std::string name = record.getPlayer(player);
+  std::string name = record.player[player];
   std::string title_found = "";
-  BOOST_FOREACH(const char *title, titles) {
+  for (const char *title: titles) {
     if (boost::algorithm::iends_with(name, title)) {
       title_found = title + title_found;
       name.resize(name.size() - strlen(title));
     }
   }
-  record.setPlayer(player, name);
+  record.player[player] = name;
   return title_found;
 }
 
 void run(osl::record::Record& record,
-	 osl::record::OKisenStream& ks,
-	 boost::scoped_ptr<osl::record::KisenIpxWriter>& ipx_writer,
+	 osl::KisenWriter& ks,
+	 std::unique_ptr<osl::KisenIpxWriter>& ipx_writer,
 	 osl::record::CheckDuplicate& check_duplicates,
 	 int default_rating, int min_year, int max_year)
 {
-  boost::gregorian::date date = record.getDate();
+  boost::gregorian::date date = record.start_date;
   if (min_year > 0 && (date.is_special() || date.year() < min_year))
     return;
   if (max_year > 0 && (date.is_special() || date.year() > max_year))
     return;
   // 重複チェック 
-  const osl::vector<osl::Move>& moves = record.getMoves();
+  const std::vector<osl::Move>& moves = record.moves();
   if (check_duplicates.regist(moves))
     return;
 
   std::string black_title = heuristic_find_title(record, osl::BLACK);
   std::string white_title = heuristic_find_title(record, osl::WHITE);
-  ks.save(&record);
+  ks.save(record.record);
   if (ipx_writer)
   {
     ipx_writer->save(record, default_rating, default_rating,
@@ -94,10 +89,10 @@ static void convert(const std::string &kisen_filename,
 		    int default_rating, int min_year, int max_year)
 {
   std::ofstream ofs(kisen_filename.c_str());
-  osl::record::OKisenStream ks(ofs);
+  osl::KisenWriter ks(ofs);
 
-  boost::scoped_ptr<osl::record::KisenIpxWriter> ipx_writer;
-  boost::scoped_ptr<std::ofstream> ipx_ofs;
+  std::unique_ptr<osl::record::KisenIpxWriter> ipx_writer;
+  std::unique_ptr<std::ofstream> ipx_ofs;
   if (output_ipx)
   {
     const boost::filesystem::path ipx_path =
@@ -108,8 +103,8 @@ static void convert(const std::string &kisen_filename,
   }
 
   boost::progress_display progress(files.size());
-  boost::regex date_time_regex("/(20[0-9][0-9]/[0-9][0-9]/[0-9][0-9])/");
-  // boost::regex date_time_regex(".");
+  std::regex date_time_regex("/(20[0-9][0-9]/[0-9][0-9]/[0-9][0-9])/");
+  // std::regex date_time_regex(".");
   for (size_t i = 0; i < files.size(); ++i, ++progress)
   {
     try
@@ -123,12 +118,13 @@ static void convert(const std::string &kisen_filename,
 	  osl::KisenFile kisen(filename);
 	  osl::KisenIpxFile ipx(kisen.ipxFileName());
 	  for (size_t j=0; j<kisen.size(); ++j) {
-	    osl::record::Record record(kisen.getInitialState(), kisen.getMoves(j));
-	    record.setPlayer(osl::BLACK, ipx.getPlayer(j, osl::BLACK)
-			     + ipx.getTitle(j, osl::BLACK));
-	    record.setPlayer(osl::WHITE, ipx.getPlayer(j, osl::WHITE)
-			     + ipx.getTitle(j, osl::WHITE));
-	    record.setDate(ipx.getStartDate(j));
+	    osl::record::Record record;
+	    record.record = {kisen.initialState(), kisen.moves(j)};
+	    record.player[osl::BLACK] = ipx.player(j, osl::BLACK)
+			     + ipx.title(j, osl::BLACK);
+	    record.player[osl::WHITE] = ipx.player(j, osl::WHITE)
+			     + ipx.title(j, osl::WHITE);
+	    record.start_date = ipx.startDate(j);
 	    run(record, ks, ipx_writer, check_duplicates,
 		default_rating, min_year, max_year);
 	  }
@@ -142,33 +138,33 @@ static void convert(const std::string &kisen_filename,
       }
       if (boost::algorithm::iends_with(filename, ".csa"))
       {
-        const osl::record::csa::CsaFile csa(filename);
-        record = csa.getRecord();
+        const osl::CsaFile csa(filename);
+        record = csa.load();
       }
       else if (boost::algorithm::iends_with(filename, ".ki2"))
       {
         const osl::Ki2File ki2(filename);
-        record = ki2.getRecord();
+        record = ki2.load();
 	// std::cerr << osl::misc::eucToLang(record.tounamentName()) << "\n";
-	if (! accept_tournament(record.tounamentName()))
+	if (! accept_tournament(record.tounament_name))
 	  continue;
       }
       else if (boost::algorithm::iends_with(filename, ".kif"))
       {
         const osl::KakinokiFile kif(filename);
-        record = kif.getRecord();
+        record = kif.load();
       }
       else
       {
         std::cerr << "Unknown file type: " << filename << "\n";
         continue;
       }
-      if (record.getDate().is_special()) {
-	boost::smatch match;
-	if (boost::regex_search(filename, match, date_time_regex)) {
+      if (record.start_date.is_special()) {
+	std::smatch match;
+	if (std::regex_search(filename, match, date_time_regex)) {
 	  std::string s(match[1].first, match[1].second);
 	  std::cerr << "use date in path " << s << "\n";
-	  record.setDate(boost::gregorian::from_string(s));
+	  record.start_date = boost::gregorian::from_string(s);
 	}
       }
       run(record, ks, ipx_writer, check_duplicates, default_rating, min_year, max_year);
