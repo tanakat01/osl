@@ -1,19 +1,13 @@
 #include "osl/checkmate/dfpn.h"
 #include "osl/checkmate/dfpnParallel.h"
-#include "osl/record/csaString.h"
-#include "osl/record/csaRecord.h"
-#include "osl/record/csaIOError.h"
-#include "osl/state/numEffectState.h"
+#include "osl/csa.h"
 #include "osl/misc/perfmon.h"
 #include "osl/misc/milliSeconds.h"
 
-#include "osl/move_generator/legalMoves.h"
 #include "osl/checkmate/dfpnRecord.h"
 #include "osl/hash/hashRandomPair.h"
 #include "osl/oslConfig.h"
 
-#include <boost/scoped_ptr.hpp>
-#include <boost/foreach.hpp>
 #include <string>
 #include <iostream>
 #include <iomanip>
@@ -143,7 +137,7 @@ void analyzeCheckmate(DfpnSearch& searcher, const NumEffectState& state, Move ch
   std::cerr << record.proof_disproof << " " << std::bitset<64>(record.solved) << "\n";
 
   MoveVector moves;
-  LegalMoves::generate(new_state, moves);
+  new_state.generateLegal(moves);
   for (size_t i=0; i<moves.size(); ++i) {
     NumEffectState tmp = new_state;
     tmp.makeMove(moves[i]);
@@ -172,7 +166,7 @@ void testWinOrLose(const char *filename,
 		   DfpnSearch& searcher,
 		   const SimpleState& sstate, int limit,
 		   ProofDisproof& result, Move& best_move,
-		   const vector<Move>& moves)
+		   const std::vector<Move>& moves)
 {
   const Player P = sstate.turn();
   NumEffectState state(sstate);
@@ -182,7 +176,7 @@ void testWinOrLose(const char *filename,
       && ! my_king.isPieceStand() && state.inCheck(P))
   {
     // 相手から王手がかかっている
-    MilliSeconds timer = MilliSeconds::now();
+    time_point timer = clock::now();
     misc::PerfMon clock;
     result = searcher.hasEscapeMove(state, HashKey(state), path, limit, Move::PASS(alt(P)));
     total_cycles += clock.stop();
@@ -205,8 +199,8 @@ void testWinOrLose(const char *filename,
   }
 
   Move checkmate_move;
-  vector<Move> pv;
-  MilliSeconds timer = MilliSeconds::now();
+  std::vector<Move> pv;
+  time_point timer = clock::now();
   PerfMon clock;
   result = searcher.
     hasCheckmateMove(state, HashKey(state), path, limit, checkmate_move, Move(), &pv);
@@ -222,7 +216,7 @@ void testWinOrLose(const char *filename,
       std::cerr << checkmate_move << "\n";
       for (size_t i=0; i<pv.size(); ++i) {
 	std::cerr << std::setw(4) << std::setfill(' ') << i+1
-		  << ' ' << record::csa::show(pv[i]) << " ";
+		  << ' ' << csa::show(pv[i]) << " ";
 	if (i % 6 == 5) 
 	  std::cerr << "\n";
       }
@@ -249,11 +243,11 @@ template <class DfpnSearch>
 void search(DfpnSearch& searcher, const char *filename)
 {
   NumEffectState state;
-  vector<Move> moves;
+  std::vector<Move> moves;
   try {
-    CsaFile file(filename);
-    state = file.getInitialState();
-    moves = file.getRecord().getMoves();
+    CsaFileMinimal file(filename);
+    state = file.initialState();
+    moves = file.moves();
     int forward_here = std::min(forward_moves, (int)moves.size());
     for (int i=0; i<forward_here; ++i)
       state.makeMove(moves[i]);
@@ -290,7 +284,7 @@ void search(DfpnSearch& searcher, const char *filename)
 	    << "\t" << table_used << "\t" << real_seconds
 	    << " " << result;
   if (best_move.isNormal())
-    std::cout << " " << record::csa::show(best_move);
+    std::cout << " " << csa::show(best_move);
   std::cout << "\n" << std::flush;
 }
 

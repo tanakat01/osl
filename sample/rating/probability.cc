@@ -3,9 +3,8 @@
 #include "osl/rating/featureSet.h"
 #include "osl/rating/ratingEnv.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/state/numEffectState.h"
-#include "osl/stl/vector.h"
-#include "osl/record/csa.h"
+#include "osl/numEffectState.h"
+#include "osl/csa.h"
 #include "osl/record/kisen.h"
 #include "osl/progress/effect5x3.h"
 #include "osl/stat/average.h"
@@ -29,8 +28,8 @@ int main()
   for (size_t i=0; i<num_kisen; i++) {
     if (i % 16 == 0) 
       std::cerr << '.';
-    NumEffectState state(kisen_file.getInitialState());
-    const osl::vector<Move> moves = kisen_file.getMoves(i);
+    NumEffectState state(kisen_file.initialState());
+    const std::vector<Move> moves = kisen_file.moves(i);
     RatingEnv env;
     env.make(state);
     progress::Effect5x3 progress(state);
@@ -49,12 +48,12 @@ int main()
   show_statistics();
 }
 
-vector<double> rating_to_probability(const RatedMoveVector& moves)
+std::vector<double> rating_to_probability(const RatedMoveVector& moves)
 {
   double sum = 0;
   for (size_t i=0; i<moves.size(); ++i)
     sum += pow(10, moves[i].rating()/400.0);
-  vector<double> result(moves.size());
+  std::vector<double> result(moves.size());
   for (size_t i=0; i<moves.size(); ++i) 
     result[i] = pow(10, moves[i].rating()/400.0) / sum;
   return result;
@@ -71,7 +70,7 @@ void show(const NumEffectState& state, Move next, const progress::Effect5x3& pro
   env.make(state);
 
   feature_set.generateRating(state, env, 2000, moves);
-  vector<double> probability = rating_to_probability(moves);
+  std::vector<double> probability = rating_to_probability(moves);
   const RatedMove *rm = moves.find(next);
   top_rated[progress.progress16().value()].add(rm && rm == &moves[0]);
   if (rm)
@@ -80,11 +79,11 @@ void show(const NumEffectState& state, Move next, const progress::Effect5x3& pro
     std::cout << state;
     if (verbose > 1) {
       for (size_t i=0; i<probability.size(); ++i) {
-	std::cout << record::csa::show(moves[i].move()) << " " << probability[i] << "\n";
+	std::cout << csa::show(moves[i].move()) << " " << probability[i] << "\n";
       }
     }
     std::cout << "max " << probability.front() << " min " << probability.back()
-	      << " selected " << record::csa::show(next) << " ";
+	      << " selected " << csa::show(next) << " ";
     if (rm)
       std::cout << probability[rm - &moves[0]] << "\n";
     else
@@ -96,7 +95,7 @@ void show(const NumEffectState& state, Move next, const progress::Effect5x3& pro
 void show_statistics()
 {
   for (int i=0; i<16; ++i)
-    std::cout << "top " << i << " " << top_rated[i].getAverage() << "\n";
+    std::cout << "top " << i << " " << top_rated[i].average() << "\n";
 }
 
 

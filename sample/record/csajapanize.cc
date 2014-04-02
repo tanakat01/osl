@@ -1,9 +1,8 @@
 /* csajapanize.cc
  */
-#include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/record.h"
 #include "osl/record/ki2.h"
-#include "osl/record/csaIOError.h"
 #include "osl/misc/iconvConvert.h"
 #include <string>
 #include <iostream>
@@ -11,10 +10,10 @@
 using namespace osl;
 using record::SearchInfo;
 void process(int move_number, const NumEffectState& src,
-	     const vector<Move>& history,
+	     const std::vector<Move>& history,
 	     const SearchInfo& info) 
 {
-    vector<Move> moves = info.moves;
+    auto moves = info.moves;
     if (moves.empty())
 	return;
     std::ostringstream ss;
@@ -22,11 +21,11 @@ void process(int move_number, const NumEffectState& src,
     for (int i=0; i<move_number; ++i)
 	state.makeMove(history[i]);
     ss << "[(" << move_number+1 << ") "
-       << record::ki2::show(history[move_number], state)
+       << ki2::show(history[move_number], state)
        << "] " << info.value << ' ';
     state.makeMove(history[move_number]);
     for (size_t i=0; i<moves.size(); ++i) {
-	ss << record::ki2::show(moves[i],
+	ss << ki2::show(moves[i],
 				  state, i ? moves[i-1] : history[move_number]);
 	state.makeMove(moves[i]);
     }
@@ -42,18 +41,19 @@ int main() {
 	all += line + "\n";
 	if (line[0] == '#') break;
 	try {
-	    CsaString csa(all.c_str());
-	    record::Record record = csa.getRecord();
-	    vector<Move> moves;
-	    vector<int> times;
-	    vector<std::string> comments;
-	    vector<SearchInfo> info;
-	    record.getMoves(moves, times, comments, info);
+	    std::istringstream is(all);
+	    CsaFile csa(is);
+	    record::Record record = csa.load();
+	    std::vector<Move> moves;
+	    std::vector<int> times;
+	    std::vector<std::string> comments;
+	    std::vector<SearchInfo> info;
+	    record.load(moves, times, comments, info);
 	    if (info.empty() || info.back().moves.empty())
 		continue;
 	    while (last_output < (int)info.size()) {
 		if (last_output > 0)
-		    process(last_output, csa.getInitialState(),
+		    process(last_output, csa.initialState(),
 			    moves, info[last_output]);
 		++last_output;
 	    }

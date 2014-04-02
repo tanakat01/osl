@@ -1,9 +1,8 @@
 /* show-eval.cc
  */
-#include "osl/eval/ml/openMidEndingEval.h"
-#include "osl/progress/ml/newProgress.h"
+#include "osl/eval/openMidEndingEval.h"
+#include "osl/progress.h"
 #include "osl/record/csaRecord.h"
-#include "osl/state/numEffectState.h"
 #include "osl/stat/variance.h"
 #include "osl/oslConfig.h"
 #include <iostream>
@@ -79,19 +78,19 @@ void finish()
     for (int s=0; s<4; ++s)
       std::cout << OpenMidEndingEvalDebugInfo::name((OpenMidEndingEvalDebugInfo::StageFeature)i)
 		<< s
-		<< " " << stage_features[i][s].getAverage()
+		<< " " << stage_features[i][s].average()
 		<< " " << sqrt(stage_features[i][s].variance()) << "\n";
   for (int i=0; i<OpenMidEndingEvalDebugInfo::PROGRESS_INDEPENDENT_FEATURE_LIMIT; ++i)
     std::cout << OpenMidEndingEvalDebugInfo::name((OpenMidEndingEvalDebugInfo::ProgressIndependentFeature)i)
-	      << " " << progress_independent_features[i].getAverage()
+	      << " " << progress_independent_features[i].average()
 	      << " " << sqrt(progress_independent_features[i].variance()) << "\n";
 }
 
 void show(const char *filename)
 {
   CsaFile file(filename);
-  const vector<osl::Move> moves = file.getRecord().getMoves();
-  NumEffectState state(file.getInitialState());
+  const auto moves = file.load().moves();
+  NumEffectState state(file.load().initialState());
   for (unsigned int i=0; i<moves.size(); i++)
   {
     show(state);

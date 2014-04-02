@@ -1,21 +1,20 @@
 #include "osl/game_playing/winCountTracer.h"
-#include "osl/record/opening/openingBook.h"
-#include "osl/record/psn.h"
-#include "osl/state/numEffectState.h"
+#include "osl/numEffectState.h"
+#include "osl/book/openingBook.h"
+#include "osl/usi.h"
 #include "osl/oslConfig.h"
 
 #include <iostream>
 
 using namespace osl;
 using namespace osl::game_playing;
-using namespace osl::record;
-using namespace osl::record::opening;
+using namespace osl::book;
 
 void printStats(WinCountBook& book, int index)
 {
-  std::cout << "Win: " << book.getWinCount(index)
+  std::cout << "Win: " << book.winCount(index)
 	    << "\t"
-	    << "Lose: " << book.getLoseCount(index)
+	    << "Lose: " << book.loseCount(index)
 	    << std::endl;
 }
 
@@ -23,7 +22,7 @@ void printNextMoves(WinCountBook& book, WinCountTracer& tracer,
 		    NumEffectState* state)
 {
   std::cout << "<moves>" << std::endl;
-  vector<OBMove> moves = book.getMoves(tracer.stateIndex());
+  auto moves = book.moves(tracer.stateIndex());
   if (moves.size() == 0)
     {
       std::cout << "No more moves in the book" << std::endl;
@@ -32,13 +31,13 @@ void printNextMoves(WinCountBook& book, WinCountTracer& tracer,
   for (size_t i = 0; i < moves.size(); i++)
     {
       std::cout << "<move>" << std::endl;
-      std::cout << psn::show(moves[i].getMove()) << std::endl;
-      printStats(book, moves[i].getStateIndex());
+      std::cout << psn::show(moves[i].move) << std::endl;
+      printStats(book, moves[i].stateIndex());
 
       if (state != NULL)
 	{
 	  NumEffectState newState(*state);
-	  newState.makeMove(moves[i].getMove());
+	  newState.makeMove(moves[i].move);
 	  std::cout << "<board>" << std::endl;
 	  std::cout << newState << std::endl;
 	  std::cout << "</board>" << std::endl;

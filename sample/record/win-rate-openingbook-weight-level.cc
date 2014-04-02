@@ -1,12 +1,10 @@
-#include "osl/container/moveVector.h"
 #include "osl/oslConfig.h"
 #include "osl/game_playing/weightTracer.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/checkDuplicate.h"
-#include "osl/record/opening/openingBook.h"
+#include "osl/book/openingBook.h"
 
 #include <boost/algorithm/string/trim.hpp>
-#include <boost/foreach.hpp>
 #include <boost/format.hpp>
 #include <boost/multi_array.hpp>
 #include <boost/program_options.hpp>
@@ -102,7 +100,7 @@ void Result::showLevels(std::ostream& out,
   vector.erase(empty.base(), vector.end());
 
   unsigned int level = 1;
-  BOOST_FOREACH(const WinLoss& wl, vector) {
+  for (const WinLoss& wl: vector) {
     out << boost::format("%2d: %s\n") % level++ % wl;
   }
 }
@@ -149,7 +147,7 @@ void Result::printByLevel(std::ostream& out) const
 // Global variables
 // ==============================================
 static Result result;
-osl::record::opening::WeightedBook book(osl::OslConfig::openingBook());
+osl::book::WeightedBook book(osl::OslConfig::openingBook());
 
 
 // ==============================================
@@ -157,7 +155,7 @@ osl::record::opening::WeightedBook book(osl::OslConfig::openingBook());
 // ==============================================
 
 GameResult getGameResult(const std::string& csa_file,
-                         const vector<Move>& moves)
+                         const std::vector<Move>& moves)
 {
   std::ifstream in(csa_file.c_str());
   if (!in)
@@ -188,27 +186,27 @@ GameResult getGameResult(const std::string& csa_file,
 }
 
 
-void increment(const vector<Move>& moves, 
+void increment(const std::vector<Move>& moves, 
                const Player player,
                const bool win)
 {
-  int stateIndex = book.getStartState();
+  int stateIndex = ::book.startState();
   Player turn = BLACK;
   unsigned int depth = 1;
 
-  BOOST_FOREACH(const Move& move, moves) {
-    osl::record::opening::WeightedBook::WMoveContainer wmoves =
-      book.getMoves(stateIndex, (player == turn ? false : true));
+  for (const Move& move: moves) {
+    osl::book::WeightedBook::WMoveContainer wmoves =
+	::book.moves(stateIndex, (player == turn ? false : true));
     std::sort(wmoves.begin(), wmoves.end(), 
-              osl::record::opening::WMoveSort());
+              osl::book::WMoveSort());
 
     /*
      * It ends if a move that is not included in the book is played.
      */
-    osl::record::opening::WeightedBook::WMoveContainer::iterator found =
+    osl::book::WeightedBook::WMoveContainer::iterator found =
       wmoves.begin();
     for (/*none*/; found != wmoves.end(); ++found) {
-      if (found->getMove() == move) 
+      if (found->move == move) 
         break;
     } 
     if (found == wmoves.end())
@@ -227,7 +225,7 @@ void increment(const vector<Move>& moves,
      */
     turn = alt(turn);
     depth += 1;
-    stateIndex = found->getStateIndex();
+    stateIndex = found->stateIndex();
   } // each move
 }
 
@@ -236,9 +234,9 @@ void readFile(const std::string& player_name,
               const std::string& csa_file,
               osl::record::CheckDuplicate& duplicates)
 {
-  const osl::record::csa::CsaFile csa(csa_file);
-  const osl::record::Record& record = csa.getRecord();
-  const vector<Move> moves = record.getMoves();
+  const osl::CsaFile csa(csa_file);
+  const auto& record = csa.load();
+  const auto moves = record.moves();
  
   const GameResult gr = getGameResult(csa_file, moves);
   if (gr == OTHERS)
@@ -247,8 +245,8 @@ void readFile(const std::string& player_name,
   if (duplicates.regist(moves))
     return;
 
-  const std::string& black = record.getPlayer(BLACK);
-  const std::string& white = record.getPlayer(WHITE);
+  const std::string& black = record.player[BLACK];
+  const std::string& white = record.player[WHITE];
 
   Player player = BLACK;
   bool win = true;
@@ -326,7 +324,7 @@ int main(int argc, char **argv)
 
   osl::record::CheckDuplicate check_duplicate;
 
-  BOOST_FOREACH(const std::string& file, files)
+  for (const std::string& file: files)
   {
     readFile(player_name, file, check_duplicate);
   }

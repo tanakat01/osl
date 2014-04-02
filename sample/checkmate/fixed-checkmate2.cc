@@ -1,11 +1,8 @@
 #include "osl/checkmate/fixedDepthSearcher2.h"
 
-#include "osl/record/csaString.h"
-#include "osl/record/csaRecord.h"
-#include "osl/state/numEffectState.h"
+#include "osl/record/csa.h"
 #include "osl/misc/perfmon.h"
 
-#include <boost/scoped_ptr.hpp>
 #include <string>
 #include <iostream>
 #include <cstdlib>

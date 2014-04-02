@@ -1,7 +1,6 @@
 /* convert.cc
  */
-#include "osl/misc/binaryIO.h"
-#include <boost/foreach.hpp>
+#include "osl/bits/binaryIO.h"
 #include <iostream>
 #include <vector>
 #include <cassert>
@@ -37,7 +36,7 @@ void to_text()
   std::vector<T> data;
   osl::misc::BinaryReader<T> reader(std::cin);
   while (reader.read(data)) {
-    BOOST_FOREACH(T value, data) {
+    for (T value: data) {
       write_line(value);
     }
     if (data.size() < reader.blockSize())
