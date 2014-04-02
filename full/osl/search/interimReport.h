@@ -1,7 +1,7 @@
 /* interimReport.h
  */
-#ifndef GPSSHOGI_INTERIMREPORT_H
-#define GPSSHOGI_INTERIMREPORT_H
+#ifndef OSL_INTERIMREPORT_H
+#define OSL_INTERIMREPORT_H
 
 #include "osl/basic_type.h"
 #include <functional>
@@ -39,10 +39,10 @@ namespace osl
       pv_table alternatives;
       std::string last_string, result_line;
       /** sign of best_value: relative in UsiSlave, fixed in SearchNode */
-      std::atomic_int depth_head;
-      std::atomic_llong node_count;
-      std::atomic<double> elapsed;
-      std::atomic_bool stopped, aborted, last_message_ignored;
+      volatile int depth_head;
+      volatile uint64_t node_count;
+      volatile double elapsed;
+      volatile bool stopped, aborted, last_message_ignored;
 
       explicit InterimReport(int owner=-1);
       ~InterimReport();
@@ -65,7 +65,7 @@ namespace osl
   }
 }
 
-#endif /* GPSSHOGI_INTERIMREPORT_H */
+#endif /* OSL_INTERIMREPORT_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

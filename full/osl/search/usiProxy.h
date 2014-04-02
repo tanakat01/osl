@@ -29,8 +29,10 @@ namespace osl
       static std::mutex mutex;
       static std::queue<std::shared_ptr<Proxy>> proxy_pool;
       static std::string default_program;
+      static std::vector<std::string> initial_commands;
     public:
-      static void setUp(const std::string& program="");
+      static void setUp(const std::string& program="",
+			const std::vector<std::string>& initial_commands={});
 
       // interface required for game_playing::SearchPlayer
       typedef DualDfpn checkmate_t;

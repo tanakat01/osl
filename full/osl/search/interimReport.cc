@@ -231,18 +231,7 @@ set(osl::Player turn, const InterimReport& src)
   if (this == &src)
     return;
 
-  // *this = src;
-  owner = src.owner;
-  pv = src.pv;
-  alternatives = src.alternatives;
-  last_string = src.last_string;
-  result_line = src.result_line;
-  depth_head = src.depth_head.load();
-  node_count = src.node_count.load();
-  elapsed = src.elapsed.load();
-  stopped = src.stopped.load();
-  aborted = src.aborted.load();
-  last_message_ignored = src.last_message_ignored.load();
+  *this = src;
 
   pv.score *= sign(turn);
   for (pv_table::value_type& v: alternatives) {

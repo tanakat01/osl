@@ -5,6 +5,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/usi.h"
 #include <boost/algorithm/string.hpp>
+#include <boost/filesystem/operations.hpp>
 #include <iostream>
 #include <stdexcept>
 #include <thread>
@@ -67,6 +68,8 @@ struct osl::search::UsiProxy::Proxy
       }
       writeLine("setoption name Threads value "
 		+std::to_string(OslConfig::concurrency()));
+      for (auto command: initial_commands)
+	writeLine(command);
       writeLine("isready");
       while (true) {
 	auto line = readLineMayBlock();
@@ -139,12 +142,19 @@ struct osl::search::UsiProxy::Proxy
 
 std::queue<std::shared_ptr<osl::search::UsiProxy::Proxy>> osl::search::UsiProxy::proxy_pool;
 std::string osl::search::UsiProxy::default_program = OSL_HOME "/../gpsfish_dev/src/gpsfish";
+std::vector<std::string> osl::search::UsiProxy::initial_commands;
 std::mutex osl::search::UsiProxy::mutex;
 
-void osl::search::UsiProxy::setUp(const std::string& program) {
+void osl::search::UsiProxy::setUp(const std::string& program,
+				  const std::vector<std::string>& commands) {
+  if (program != ""
+      && ! boost::filesystem::exists(program))
+    throw std::runtime_error("UsiProxy::setUp "+program+" not found");
+
   std::lock_guard<std::mutex> lk(mutex);
   if (program != "")
     default_program = program;
+  initial_commands = commands;
 }
 
 osl::search::UsiProxy::
@@ -229,7 +239,7 @@ computeBestMoveIteratively(int limit, int step,
       for (const auto& monitor: this->monitors())
 	monitor->showPV(info.depth_head, info.node_count,
 			info.elapsed, info.pv.score, 
-			info.pv.empty() ? Move() : usi::strToMove(info.pv.moves[0], state),
+			pv.empty() ? Move() : *pv.begin(),
 			&*pv.begin(), &*pv.begin()+pv.size(), nullptr, nullptr);      
       try {
 	throwIfNoMoreTime(info.node_count);
