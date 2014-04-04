@@ -44,7 +44,7 @@ struct osl::search::UsiProxy::Proxy
       close(pipe_in[1]);
       close(pipe_out[0]);
       close(pipe_out[1]);
-      close(2);
+      // close(2);
       char buf[1024]; // broken basename requring (non-const) char *
       strcpy(buf, program.c_str());
       execlp( program.c_str(), ::basename(buf), NULL );
@@ -52,6 +52,8 @@ struct osl::search::UsiProxy::Proxy
     }
     else {
       // parent
+      close(pipe_in[1]);
+      close(pipe_out[0]);
       out = fdopen(pipe_out[1], "w");
       in = fdopen(pipe_in[0], "r");
       setvbuf(out, NULL, _IONBF, 0);
@@ -64,6 +66,7 @@ struct osl::search::UsiProxy::Proxy
       while (true) {
 	auto line = readLineMayBlock();
 	if (line == "usiok") break;
+	if (line == "") throw std::runtime_error("UsiProxy usi failed");
 	// std::cerr << "< " << line << std::endl;
       }
       writeLine("setoption name Threads value "
@@ -74,7 +77,8 @@ struct osl::search::UsiProxy::Proxy
       while (true) {
 	auto line = readLineMayBlock();
 	if (line == "readyok") break;
-	// std::cerr << "< " << line << std::endl;
+	if (line == "") throw std::runtime_error("UsiProxy isready failed");
+	std::cerr << "< " << line << std::endl;
       }
     }
   }
@@ -125,8 +129,13 @@ struct osl::search::UsiProxy::Proxy
   std::condition_variable condition;
   std::string readLineInThread() {
     char buff[2048];
-    if (quit || fgets(buff, sizeof(buff), in) == NULL)
+    if (quit)
       return "";
+    if (fgets(buff, sizeof(buff), in) == NULL) {
+      quit = true;
+      std::cerr << "< (eof)\n";
+      return "";
+    }
     std::string ans = buff;
     boost::algorithm::trim(ans);
     if (ans.find("info ") != 0)
