@@ -1788,6 +1788,24 @@ BOOST_AUTO_TEST_CASE(EffectUtilTestSafeCaptureNotByKing)
 		       (WHITE, target));
 }
 
+BOOST_AUTO_TEST_CASE(StateTestFindCheapThreatPromoted)
+{  
+  const NumEffectState state(CsaString(
+				     "P1-KY *  *  * -OU * -FU *  * \n"
+				     "P2 *  * -KI * -KI-GI-KI *  * \n"
+				     "P3-FU-FU * -FU-FU-FU *  *  * \n"
+				     "P4 *  * +KE *  *  *  *  * -FU\n"
+				     "P5 * -KE *  *  *  *  *  *  * \n"
+				     "P6 * +FU *  *  *  *  *  *  * \n"
+				     "P7+FU * +FU+FU *  * +RY-NG+FU\n"
+				     "P8 * +GI+KI *  *  *  * +HI * \n"
+				     "P9+KY+KE *  *  * +KY * +OU+KY\n"
+				     "P+00KA00KA00GI00FU00FU\n"
+				     "P-00KE00FU00FU00FU00FU\n"
+				     "+\n").initialState());
+  BOOST_CHECK_EQUAL(state[Square(2,8)], state.findCheapAttack(BLACK, Square(2,7)));
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
