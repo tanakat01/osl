@@ -102,6 +102,7 @@ std::ostream& osl::book::operator<<(std::ostream& os, const WMove& w)
   writeInt(os, w.weight);
   return os;
 }
+#endif
 
 std::istream& osl::book::operator>>(std::istream& is, WMove& w)
 {
@@ -110,7 +111,6 @@ std::istream& osl::book::operator>>(std::istream& is, WMove& w)
   w.weight = readInt(is);
   return is;
 }
-#endif
 
 osl::book::
 WeightedBook::WeightedBook(const char *filename)

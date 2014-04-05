@@ -1077,6 +1077,7 @@ bool osl::NumEffectState::isOpenCheck(Move move) const
   return ConditionAdaptor<OpenCheck>::isMember(*this, move);
 }
 
+#ifndef MINIMAL
 void osl::NumEffectState::generateAllUnsafe(MoveVector& out) const
 {
   move_action::Store store(out);
@@ -1112,7 +1113,7 @@ void osl::NumEffectState::generateWithFullUnpromotions(MoveVector& moves) const
       moves.push_back(move.unpromote());
   }
 }
-
+#endif
 
 void osl::NumEffectState::
 findEffect(Player P, Square target, PieceVector& out) const
