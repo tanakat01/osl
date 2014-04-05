@@ -124,17 +124,15 @@ NumEffectState::selectCheapPiece(PieceMask effect) const
   if (effect.none())
     return pieceOf(king.bsf()+PtypeFuns<KING>::indexNum*32);
   // depends on current piece numbers: <FU 0>, KE 18, GI 22, KI 26, <OU 30>, <KY 32>, KA 36, HI 38, 
-#if OSL_WORDSIZE == 64
   const int index = 0;
-#else
-  const int index = effect.getMask(0).any() ? 0 : 1;
-#endif
   ppieces = effect.getMask(index) & promoted.getMask(index);
   pieces = effect.getMask(index) & ~ppieces;
-  const int num = pieces.any() 
-    ? (ppieces.any() ? std::min(pieces.bsf(),ppieces.bsf()) : pieces.bsf()) 
-    : ppieces.bsf();
-  return pieceOf(num + index*32);
+  if (pieces.none() || ppieces.none())
+    return pieceOf(pieces.any() ? pieces.bsf() : ppieces.bsf());
+  const int num = pieces.bsf(), nump = ppieces.bsf();
+  if (Piece_Table.getPtypeOf(num) == Piece_Table.getPtypeOf(nump))
+    return pieceOf(num);
+  return pieceOf(std::min(num, nump));
 }
 
 const osl::Piece osl::
