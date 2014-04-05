@@ -14,12 +14,11 @@
 #include <chrono>
 #include <atomic>
 #include <queue>
+#include <system_error>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#ifdef __APPLE__
-#  include <libgen.h>
-#endif
+#include <libgen.h>
 
 
 struct osl::search::UsiProxy::Proxy
@@ -47,8 +46,14 @@ struct osl::search::UsiProxy::Proxy
       // close(2);
       char buf[1024]; // broken basename requring (non-const) char *
       strcpy(buf, program.c_str());
-      execlp( program.c_str(), ::basename(buf), NULL );
-      throw std::runtime_error("error execlp in child");
+      if (int err = chdir(::dirname(buf))) {
+	std::cerr << "chdir failed " << dirname(buf) << std::endl;
+	throw std::system_error(std::error_code(errno, std::system_category()), "chdir");
+      }
+      strcpy(buf, program.c_str());
+      std::string base = std::string("./") + ::basename(buf);
+      int err = execlp( base.c_str(), base.c_str(), NULL );
+      throw std::system_error(std::error_code(errno, std::system_category()), "execlp");
     }
     else {
       // parent
