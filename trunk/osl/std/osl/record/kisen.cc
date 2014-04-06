@@ -50,6 +50,9 @@ osl::Move osl::record::KisenUtils::convertMove(SimpleState const& state,int c0,i
   }
   else{
     assert(0x65<=c1);
+    if (!(1<=c0&&c0<=0x51)) {
+      throw CsaIOError("unknown kisen move "+std::to_string((int)c0));
+    }
     assert(1<=c0&&c0<=0x51);
     Square to=convertSquare(c0);
     Ptype ptype=PTYPE_EMPTY;

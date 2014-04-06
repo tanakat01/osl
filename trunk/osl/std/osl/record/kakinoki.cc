@@ -66,7 +66,7 @@ KakinokiFile::parseLine(SimpleState& state, Record& record,
     }
     if (s.find(K_KISEN K_COLON) == 0)
     {
-      record.tounament_name = s.substr(6);
+      record.tournament_name = s.substr(6);
       return;
     }
     if (s.find(K_KAISHI K_NICHIJI K_COLON) == 0) {

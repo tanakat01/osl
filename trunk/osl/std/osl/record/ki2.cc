@@ -45,7 +45,7 @@ osl::ki2::Ki2File::parseLine(NumEffectState& state, Record& record, KanjiMove& k
   }
   else if (line.size() > 6 && line.substr(0,6) == (K_KISEN K_COLON))
   {
-    record.tounament_name = line.substr(6);
+    record.tournament_name = line.substr(6);
     return OK;
   }
   else if (line.size() > 8 && line.substr(0,8) == (K_TEAIWARI K_COLON))

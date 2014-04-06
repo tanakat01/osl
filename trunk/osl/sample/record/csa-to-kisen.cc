@@ -148,7 +148,7 @@ static void convert(const std::string &kisen_filename,
         const osl::Ki2File ki2(filename);
         record = ki2.load();
 	// std::cerr << osl::misc::eucToLang(record.tounamentName()) << "\n";
-	if (! accept_tournament(record.tounament_name))
+	if (! accept_tournament(record.tournament_name))
 	  continue;
       }
       else
