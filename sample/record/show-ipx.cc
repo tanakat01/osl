@@ -2,6 +2,7 @@
  */
 #include "osl/record/kisen.h"
 #include "osl/misc/eucToLang.h"
+#include <boost/date_time/gregorian/gregorian.hpp>
 #include <iostream>
 using namespace osl;
 
@@ -13,7 +14,7 @@ int main(int argc, char **argv)
       if (ipx.startDate(j).is_special())
 	std::cout << "N/A\t";
       else
-	std::cout << ipx.startDate(j).year() << "\t";
+	std::cout << ipx.startDate(j) << "\t";
       std::cout << misc::eucToLang(ipx.player(j, BLACK)) << "\t" 
 		<< misc::eucToLang(ipx.title(j, BLACK)) << "\t"
 		<< ipx.rating(j, BLACK) << "\t";

@@ -25,7 +25,7 @@ namespace osl
       std::vector<std::string> comments;
       std::vector<SearchInfo> move_info;
 
-      std::string version, initial_comment, tounament_name;
+      std::string version, initial_comment, tournament_name;
       CArray<std::string,2> player;
       ResultType result;
       boost::gregorian::date start_date; // default : not_a_date_time
