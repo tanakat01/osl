@@ -16,6 +16,10 @@ osl::record::Record::~Record()
 
 void osl::record::Record::setMoveComment(const std::string& msg)
 {
+  if (moves().empty()) {
+    addWithNewLine(initial_comment, msg);
+    return;
+  }
   comments.resize(moves().size());
   comments.back() = msg;
 }

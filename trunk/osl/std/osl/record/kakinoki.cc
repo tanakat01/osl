@@ -71,7 +71,7 @@ KakinokiFile::parseLine(SimpleState& state, Record& record,
     }
     if (s.find(K_KAISHI K_NICHIJI K_COLON) == 0) {
       boost::gregorian::date date =
-	boost::gregorian::from_string(s.substr(strlen(K_KAISHI K_NICHIJI K_COLON)));
+	boost::gregorian::from_string(s.substr(strlen(K_KAISHI K_NICHIJI K_COLON),10));
       record.start_date = date;
       return;
     }
@@ -108,7 +108,10 @@ KakinokiFile::parseLine(SimpleState& state, Record& record,
   // moves
   if (s[0] == '*') 
   {
-    record.setMoveComment(s.substr(1));
+    if (record.moves().empty())
+      Record::addWithNewLine(record.initial_comment, s.substr(1));
+    else
+      record.setMoveComment(s.substr(1));
     return;
   }
   if (s[0] != ' ') 
@@ -262,6 +265,7 @@ KakinokiFile::isKakinokiFile(const std::string& filename)
   return line.find("Kifu for Windows") != line.npos
     || line.find("KIFU") != line.npos
     || line.find(K_SENKEI) == 0
+    || line.find(K_TEAIWARI) == 0
     || (line.find("#") == 0 && line.find(K_KIFU) != line.npos);
 }
 
