@@ -6,6 +6,7 @@
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/eval/see.h"
 #include "osl/misc/filePath.h"
+#include "osl/oslConfig.h"
 
 #include <boost/accumulators/accumulators.hpp>
 #include <boost/accumulators/statistics/mean.hpp>
@@ -13,16 +14,18 @@
 #include <boost/program_options.hpp>
 #include <boost/filesystem/convenience.hpp>
 #include <boost/format.hpp>
+#include <queue>
+#include <future>
 #include <iostream>
 #include <fstream>
 
-static void 
-convert_from_first(const osl::NumEffectState& initial,
+static std::vector<osl::Move>
+convert_from_first(osl::NumEffectState state,
 		   const std::vector<osl::Move> &in,
-		   std::vector<osl::Move> &out, size_t checkmate_limit)
+		   size_t checkmate_limit)
 {
   osl::DualDfpn dfpn;
-  osl::NumEffectState state(initial);
+  std::vector<osl::Move> out;
   for (osl::Move move: in) 
   {
     const int see = osl::See::see
@@ -34,15 +37,17 @@ convert_from_first(const osl::NumEffectState& initial,
 			      osl::HashKey(state), osl::PathEncoding(state.turn())))
       break;
   }
+  return out;
 }
 
-static void 
-trim_last(const osl::NumEffectState& initial,
+static std::vector<osl::Move>
+trim_last(osl::NumEffectState initial,
 	  const std::vector<osl::Move> &in,
-	  std::vector<osl::Move> &out, size_t checkmate_limit)
+	  size_t checkmate_limit)
 {
+  std::vector<osl::Move> out;
   if (in.empty())
-    return;
+    return out;
   osl::DualDfpn dfpn;
   osl::HistoryState history(initial);
   for (osl::Move move: in) 
@@ -56,13 +61,16 @@ trim_last(const osl::NumEffectState& initial,
     if (! current.inCheck())
       break;
     if (! dfpn.isLosingState(checkmate_limit, current, 
-			     osl::HashKey(current), osl::PathEncoding(last_played)))
+			     osl::HashKey(current), osl::PathEncoding(current.turn())))
       break;
     history.unmakeMove();
     history.unmakeMove();
+    if (length + 50 < in.size())
+      break;
   }
   out = in;
   out.resize(length);
+  return out;
 }
 
 static void convert(const std::vector<std::string> &input_filename,
@@ -86,29 +94,46 @@ static void convert(const std::vector<std::string> &input_filename,
   }
 
   for (size_t i = 0; i < input_filename.size(); ++i)
-  {
+  {    
     osl::KisenFile kisen(input_filename[i]);
     osl::KisenIpxFile ipx(kisen.ipxFileName());
+    std::queue<std::future<std::vector<osl::Move>>> queue;
+    const osl::NumEffectState initial = kisen.initialState();
+    size_t started = 0, concurrency = osl::OslConfig::concurrency();
+    while (started < std::min(concurrency, kisen.size())) {
+      auto moves = kisen.moves(started++);
+      queue.emplace(std::async(std::launch::async, [=](){
+	  if (trim)
+	    return trim_last(initial, moves, checkmate_limit);
+	  else
+	    return convert_from_first(initial, moves, checkmate_limit);
+	  }));
+    }
     for (size_t j=0; j<kisen.size(); ++j) 
     {
-      osl::NumEffectState state = kisen.initialState();
-      auto moves = kisen.moves(j);
-      std::vector<osl::Move> new_moves;
-      if (trim)
-	trim_last(state, moves, new_moves, checkmate_limit);
-      else
-	convert_from_first(state, moves, new_moves, checkmate_limit);
-
+      auto new_moves = queue.front().get();
+      queue.pop();
+      if (started<kisen.size()) {
+	auto moves = kisen.moves(started++);
+	queue.emplace(std::async(std::launch::async, [=](){
+	    if (trim)
+	      return trim_last(initial, moves, checkmate_limit);
+	    else
+	      return convert_from_first(initial, moves, checkmate_limit);
+	    }));
+      }
       osl::record::Record new_record;
       new_record.player[osl::BLACK] = ipx.player(j, osl::BLACK);
       new_record.player[osl::WHITE] = ipx.player(j, osl::WHITE);
       new_record.start_date = ipx.startDate(j);
+      osl::NumEffectState state = kisen.initialState();
       new_record.record = { state, new_moves };
       for (size_t k=0; k<new_moves.size(); ++k) 
 	state.makeMove(new_moves[k]);
       new_record.result = (state.turn() == osl::BLACK
 			   ? osl::Record::WhiteWin : osl::Record::BlackWin);
-      accumulator(moves.size() - new_moves.size());
+      // std::cerr << "debug " << j << ' ' << kisen.moves(j).size() << ' ' << new_moves.size() << "\n";
+      accumulator(kisen.moves(j).size() - new_moves.size());
       if (new_moves.size() >= 256)
 	std::cerr << "long record " << j << ' ' << new_moves.size() << "\n";
       ks.save(new_record.record);
@@ -134,6 +159,7 @@ int main(int argc, char **argv)
   bool output_ipx, trim;
   std::string kisen_filename;
   size_t checkmate_limit;
+  int concurrency;
   boost::program_options::options_description command_line_options;
   command_line_options.add_options()
     ("trim-from-last",
@@ -149,6 +175,9 @@ int main(int argc, char **argv)
     ("checkmate-limit,l",
      boost::program_options::value<size_t>(&checkmate_limit)->default_value(1000),
      "Whether output IPX file in addition to KIF file")
+    ("num-cpus,N",
+     boost::program_options::value<int>(&concurrency)->default_value(std::thread::hardware_concurrency()),
+     "concurrency")
     ("input-file", boost::program_options::value< std::vector<std::string> >(),
      "input files in kisen format")
     ("help", "Show help message");
@@ -183,6 +212,9 @@ int main(int argc, char **argv)
   std::vector<std::string> files;
   if (vm.count("input-file"))
     files = vm["input-file"].as<std::vector<std::string> >();
+
+  osl::OslConfig::setUp();
+  osl::OslConfig::setNumCPUs(concurrency);
 
   convert(files, kisen_filename, checkmate_limit, output_ipx, trim);
   return 0;

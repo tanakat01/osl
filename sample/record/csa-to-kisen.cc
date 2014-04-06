@@ -7,7 +7,7 @@
 #include "osl/record/checkDuplicate.h"
 #include "osl/record/kanjiCode.h"
 #include "osl/misc/filePath.h"
-//#include "osl/misc/eucToLang.h"
+#include "osl/oslConfig.h"
 
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/algorithm/string/trim.hpp>
@@ -16,7 +16,8 @@
 #include <boost/filesystem/convenience.hpp>
 #include <boost/format.hpp>
 #include <boost/progress.hpp>
-#include <regex>
+#include <boost/regex.hpp>
+// #include <regex>
 #include <deque>
 #include <exception>
 #include <iostream>
@@ -103,17 +104,21 @@ static void convert(const std::string &kisen_filename,
   }
 
   boost::progress_display progress(files.size());
-  std::regex date_time_regex("/(20[0-9][0-9]/[0-9][0-9]/[0-9][0-9])/");
-  // std::regex date_time_regex(".");
+  boost::regex date_time_regex("/(20[0-9][0-9]/[0-9][0-9]/[0-9][0-9])/");
   for (size_t i = 0; i < files.size(); ++i, ++progress)
   {
+    const std::string& filename = files[i];
     try
     {
       osl::record::Record record;
-      const std::string& filename = files[i];
       if (boost::algorithm::iends_with(filename, ".kif")) 
       {
-	try 
+	if (osl::KakinokiFile::isKakinokiFile(filename))
+	{
+	  const osl::KakinokiFile kif(filename);
+	  record = kif.load();
+	}
+	else
 	{
 	  osl::KisenFile kisen(filename);
 	  osl::KisenIpxFile ipx(kisen.ipxFileName());
@@ -131,12 +136,9 @@ static void convert(const std::string &kisen_filename,
 	  if (kisen.size() > 0)
 	    continue;		// it was actually kisen file, going to next file
 	}
-	catch (...) 
-	{
-	}
 	// fall through
       }
-      if (boost::algorithm::iends_with(filename, ".csa"))
+      else if (boost::algorithm::iends_with(filename, ".csa"))
       {
         const osl::CsaFile csa(filename);
         record = csa.load();
@@ -149,21 +151,15 @@ static void convert(const std::string &kisen_filename,
 	if (! accept_tournament(record.tounament_name))
 	  continue;
       }
-      else if (boost::algorithm::iends_with(filename, ".kif"))
-      {
-        const osl::KakinokiFile kif(filename);
-        record = kif.load();
-      }
       else
       {
         std::cerr << "Unknown file type: " << filename << "\n";
         continue;
       }
       if (record.start_date.is_special()) {
-	std::smatch match;
-	if (std::regex_search(filename, match, date_time_regex)) {
+	boost::smatch match;
+	if (boost::regex_search(filename, match, date_time_regex)) {
 	  std::string s(match[1].first, match[1].second);
-	  std::cerr << "use date in path " << s << "\n";
 	  record.start_date = boost::gregorian::from_string(s);
 	}
       }
@@ -265,7 +261,7 @@ int main(int argc, char **argv)
       files.push_back(line);
     }
   }
-
+  osl::OslConfig::setUp();
   osl::record::CheckDuplicate check_duplicate;
   convert(kisen_filename, files, output_ipx, check_duplicate, default_rating,
 	  min_year, max_year);

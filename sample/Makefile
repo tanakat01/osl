@@ -4,7 +4,7 @@ OSL_HOME = ..
 include $(OSL_HOME)/makefile.conf
 
 LDFLAGS += -L../full/osl -L../std/osl -L../core/osl
-LOADLIBES += -losl_full -losl_std -losl_core $(BOOST_LIBS) -lboost_program_options $(LDLIBS)
+LOADLIBES += -losl_full -losl_std -losl_core $(BOOST_LIBS) -lboost_regex -lboost_program_options $(LDLIBS)
 INCLUDES += -I$(OSL_HOME)/full -I$(OSL_HOME)/std -I$(OSL_HOME)/core
 
 PERFORMANCE_SRCS = isCheckPerf.cc \
@@ -56,6 +56,7 @@ PROGRAMS = $(BOARD_PROGRAMS) $(SEARCH_PROGRAMS)
 CC = $(CXX)
 
 all: $(BOARD_PROGRAMS) $(SEARCH_PROGRAMS)
+$(PROGRAMS): $(FILE_OSL_ALL)
 
 # CC, LDFLAGS, LOADLIBES を定義しておくと
 # %.o から % を勝手に作ってくれるので

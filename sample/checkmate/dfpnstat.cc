@@ -87,6 +87,7 @@ int main(int argc, char **argv)
     usage(program_name);
     return 1;
   }
+  osl::OslConfig::setUp();
   OslConfig::setDfpnMaxDepth(1600);	// sufficient for microcosmos
   if (dovetailing_prob > 0)
     HashRandomPair::setUp(dovetailing_seed, dovetailing_prob);
@@ -180,7 +181,7 @@ void testWinOrLose(const char *filename,
     misc::PerfMon clock;
     result = searcher.hasEscapeMove(state, HashKey(state), path, limit, Move::PASS(alt(P)));
     total_cycles += clock.stop();
-    real_seconds = timer.elapsedSeconds();
+    real_seconds = elapsedSeconds(timer);
 
     if (verbose)
       std::cerr << result << "\n";
@@ -205,7 +206,7 @@ void testWinOrLose(const char *filename,
   result = searcher.
     hasCheckmateMove(state, HashKey(state), path, limit, checkmate_move, Move(), &pv);
   total_cycles += clock.stop();
-  real_seconds = timer.elapsedSeconds();
+  real_seconds = elapsedSeconds(timer);
   if (verbose)
     std::cerr << result << "\n";
 

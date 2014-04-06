@@ -5,11 +5,6 @@
 #include <boost/filesystem/convenience.hpp>
 #include <iostream>
 
-#if 0
-      CArray<unsigned char, 512> cbuf;
-	std::copy(&readbuf[0],&readbuf[512],&cbuf[0]);
-#endif
-
 osl::Square osl::record::KisenUtils::convertSquare( int pos ){
   assert(1<=pos && pos<=0x51);
   int y=((pos-1)/9)+1, x=((pos-1)%9)+1;
