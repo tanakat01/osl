@@ -76,6 +76,10 @@ struct osl::search::UsiProxy::Proxy
       }
       writeLine("setoption name Threads value "
 		+std::to_string(OslConfig::concurrency()));
+      if (OslConfig::concurrency() == 1)
+	writeLine("setoption name Hash value "
+		  +std::to_string(OslConfig::memoryUseLimit()/1024/1024
+				  / (std::thread::hardware_concurrency()*2)));
       for (auto command: initial_commands)
 	writeLine(command);
       writeLine("isready");
