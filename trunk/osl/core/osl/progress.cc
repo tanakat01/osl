@@ -501,7 +501,7 @@ NewProgress::promotion37One(const NumEffectState& state, int rank)
     const int d = state.countEffect(alt(P), target);
     if (a > 0 && a == d)
       a += AdditionalEffect::hasEffect(state, target, P);
-    if (a < d)
+    if (a <= d)
       continue;
     const Ptype ptype = state.findCheapAttack(P, target).ptype();
     if (isPiece(ptype) && ! isPromoted(ptype))
