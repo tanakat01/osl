@@ -565,7 +565,7 @@ namespace osl
 	  {
 	    const Piece up_piece = state.pieceAt(up);
 	    if (up_piece.isEmpty() &&
-		(state.hasEffectByPtype<PAWN>(alt(P), up) ||
+		(state.hasEffectByPtypeStrict<PAWN>(alt(P), up) ||
 		 !state.isPawnMaskSet<alt(P)>(silver.square().x())))
 	    {
 	      const int x_diff =
