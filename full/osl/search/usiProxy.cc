@@ -163,7 +163,7 @@ std::string osl::search::UsiProxy::default_program = OSL_HOME "/../gpsfish_dev/s
 std::vector<std::string> osl::search::UsiProxy::initial_commands;
 std::mutex osl::search::UsiProxy::mutex;
 
-void osl::search::UsiProxy::setUp(const std::string& program,
+bool osl::search::UsiProxy::setUp(const std::string& program,
 				  const std::vector<std::string>& commands) {
   if (program != ""
       && ! boost::filesystem::exists(program))
@@ -173,6 +173,8 @@ void osl::search::UsiProxy::setUp(const std::string& program,
   if (program != "")
     default_program = program;
   initial_commands = commands;
+
+  return boost::filesystem::exists(default_program);
 }
 
 osl::search::UsiProxy::
