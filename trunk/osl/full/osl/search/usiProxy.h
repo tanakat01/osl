@@ -31,8 +31,17 @@ namespace osl
       static std::string default_program;
       static std::vector<std::string> initial_commands;
     public:
-      static void setUp(const std::string& program="",
+      /**
+       * Regits a USI program.
+       *
+       * @param program path to a usi program.
+       *                (default $OSL_HOME/../gpsfish_dev/src/gpsfish)
+       * @param initial_commands commands to send at start up
+       * @return true if an appropriate program exists; otherwise, false
+       */
+      static bool setUp(const std::string& program="",
 			const std::vector<std::string>& initial_commands={});
+      static std::string getProgram() { return default_program; }
 
       // interface required for game_playing::SearchPlayer
       typedef DualDfpn checkmate_t;
