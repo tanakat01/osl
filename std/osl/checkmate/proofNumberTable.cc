@@ -10,10 +10,14 @@
 osl::checkmate::ProofNumberTable osl::checkmate::Proof_Number_Table;
 osl::checkmate::EdgeTable osl::checkmate::Edge_Table;
 
-static osl::SetUpRegister _initializer([](){ 
-    osl::checkmate::Proof_Number_Table.init(); 
-    osl::checkmate::Edge_Table.init(); 
-});
+namespace {
+  namespace ProofNumberTable {
+    osl::SetUpRegister _initializer([](){ 
+	osl::checkmate::Proof_Number_Table.init(); 
+	osl::checkmate::Edge_Table.init(); 
+      });
+  }
+}
 
 namespace osl
 {

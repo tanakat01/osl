@@ -7,7 +7,12 @@
 
 osl::PathEncodingTable osl::Path_Encoding_Table;
 
-static osl::SetUpRegister _initializer([](){ osl::Path_Encoding_Table.init(); });
+namespace
+{
+  namespace PathEncoding {
+    osl::SetUpRegister _initializer([](){ osl::Path_Encoding_Table.init(); });
+  }
+}
 
 void osl::PathEncodingTable::
 init()
