@@ -4,7 +4,12 @@
 #include "osl/oslConfig.h"
 osl::effect_util::Neighboring8Direct::Table osl::effect_util::Neighboring8Direct::table;
 
-static osl::SetUpRegister _initializer([](){ osl::effect_util::Neighboring8Direct::init(); });
+namespace
+{
+  namespace Neighboring8Direct {
+    osl::SetUpRegister _initializer([](){ osl::effect_util::Neighboring8Direct::init(); });
+  }
+}
 
 void osl::effect_util::Neighboring8Direct::
 init()
