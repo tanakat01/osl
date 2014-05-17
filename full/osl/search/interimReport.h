@@ -40,7 +40,7 @@ namespace osl
       std::string last_string, result_line;
       /** sign of best_value: relative in UsiSlave, fixed in SearchNode */
       volatile int depth_head;
-      volatile uint64_t node_count;
+      volatile int64_t node_count;
       volatile double elapsed;
       volatile bool stopped, aborted, last_message_ignored;
 
