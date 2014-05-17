@@ -10,6 +10,10 @@
 #include "osl/container/moveStack.h"
 #include "osl/sennichite.h"
 #include <iostream>
+#ifdef _WIN32
+#include <ctime>
+#include <cstring>
+#endif
 
 osl::game_playing::
 CsaClient::CsaClient(ComputerPlayer *black, ComputerPlayer *white,

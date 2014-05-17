@@ -1,15 +1,21 @@
 How to compile using Mingw
 ==========================
 
+This document depicts how to compile OSL and GPSShogi with Mingw cross
+compiler on Debian/Linux, targeting Windows. It is recommended to use Debian
+sid version for cross compiling (as GPSShogi developers do). Using virtual
+machines such as VirtualBox would be convenient to run Debian sid of an
+unstable flavor.
+
 Setup Mingw
 -----------
 
-Mingw cross compile on Debian/Linux, targeting to Windows.
+* Install mingw and cmake
 
-* Install mingw
-
-$ sudo aptitude install mingw-w64-dev
+$ sudo apt-get install mingw-w64-dev cmake
 $ cp ./Toolchain-i686-mingw32.cmake.sample ~/Toolchain-i686-mingw32.cmake
+
+CMake is used as a build tool.
 
 
 Build dependencies
@@ -33,7 +39,7 @@ Build dependencies
 % sudo cp target/lib/libbz2.a /usr/i686-w64-mingw32/lib
 
 
-2. Boost 1.46.1
+2. Boost 1.54.0
 
 - ~/local/src/boost_1_46_1
 % chmod 755 */.sh
@@ -66,5 +72,4 @@ $ make package
 
 
 ---
-2011-07-31  Daigo Moriwaki <daigo at debian dot org>
-
+2014-05-17  Daigo Moriwaki <daigo at debian dot org>

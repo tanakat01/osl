@@ -9,6 +9,8 @@
 #include <bitset>
 #ifdef _WIN32
 # include <malloc.h>
+# include <chrono>
+# include <thread>
 #endif
 
 #define DEBUG_SMP 0
@@ -204,7 +206,7 @@ threadStart()
       std::cerr << "wait for thread " << i << " started\n";
       const int microseconds = (j+1)*100000;
 #ifdef _WIN32
-      boost::this_thread::sleep(boost::posix_time::microseconds(microseconds));
+      std::this_thread::sleep_for(std::chrono::microseconds(microseconds));
 #else
       usleep(microseconds);
 #endif
