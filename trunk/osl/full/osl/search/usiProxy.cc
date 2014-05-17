@@ -57,13 +57,13 @@ struct osl::search::UsiProxy::Proxy
       // close(2);
       char buf[1024]; // broken basename requring (non-const) char *
       strcpy(buf, program.c_str());
-      if (int err = chdir(::dirname(buf))) {
+      if (chdir(::dirname(buf))) {
 	std::cerr << "chdir failed " << dirname(buf) << std::endl;
 	throw std::system_error(std::error_code(errno, std::system_category()), "chdir");
       }
       strcpy(buf, program.c_str());
       std::string base = std::string("./") + ::basename(buf);
-      int err = execlp( base.c_str(), base.c_str(), NULL );
+      /*int err =*/ execlp( base.c_str(), base.c_str(), NULL );
       throw std::system_error(std::error_code(errno, std::system_category()), "execlp");
     }
     else {
