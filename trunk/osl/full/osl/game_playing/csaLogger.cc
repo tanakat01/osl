@@ -7,6 +7,10 @@
 #include "osl/csa.h"
 #include "osl/sennichite.h"
 #include <iostream>
+#ifdef _WIN32
+#include <ctime>
+#include <cstring>
+#endif
 
 osl::game_playing::
 CsaLogger::CsaLogger(std::ostream& os)

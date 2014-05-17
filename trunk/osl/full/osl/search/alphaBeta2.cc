@@ -34,6 +34,11 @@
 #include <iostream>
 #include <iomanip>
 
+#ifdef _WIN32
+#include <chrono>
+#include <thread>
+#endif
+
 #define search_assert(x, m) assert((x) || SearchState2::abort(m))
 
 typedef osl::search::RealizationProbability Probabilities_t;
@@ -85,7 +90,7 @@ AlphaBeta2Tree(const NumEffectState& s, checkmate_t& c,
     {
       std::cerr << "panic " << i << " allocation of AlphaBeta2Parallel failed\n";
 #ifdef _WIN32
-      std::this_thread::sleep(boost::posix_time::seconds(1));
+      std::this_thread::sleep_for(std::chrono::seconds(1));
 #else
       sleep(1);
 #endif

@@ -8,6 +8,9 @@
 #include <boost/utility.hpp>
 #include <iostream>
 #include <ctime>
+#ifdef _WIN32
+#include <cstring>
+#endif
 
 osl::game_playing::
 WeightTracer::WeightTracer(WeightedBook& b, bool v,

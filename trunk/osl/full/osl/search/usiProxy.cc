@@ -16,10 +16,20 @@
 #include <queue>
 #include <system_error>
 #include <sys/types.h>
-#include <sys/wait.h>
+#ifdef _WIN32
+#  include <io.h>
+#  include <fcntl.h>
+#  define pipe(fds) _pipe(fds, 5000, _O_TEXT) 
+#else
+#  include <sys/wait.h>
+#endif
 #include <unistd.h>
 #include <libgen.h>
 
+/*
+ * Not yet supported in Windows. fork() should be replaced by
+ * CreateProcess().
+ */
 
 struct osl::search::UsiProxy::Proxy
 {
@@ -31,6 +41,7 @@ struct osl::search::UsiProxy::Proxy
   std::atomic_bool quit;
   
   Proxy(const std::string& name) : program(name), current(nullptr) {
+#ifndef _WIN32
     ::pipe(pipe_in);
     ::pipe(pipe_out);
     std::cerr << "new proxy " << program << std::endl;
@@ -90,6 +101,7 @@ struct osl::search::UsiProxy::Proxy
 	std::cerr << "< " << line << std::endl;
       }
     }
+#endif
   }
   ~Proxy() {
     writeLine("quit");
