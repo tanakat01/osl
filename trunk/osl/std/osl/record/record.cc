@@ -26,7 +26,9 @@ void osl::record::Record::setMoveComment(const std::string& msg)
 void osl::record::Record::setMoveInfo(const SearchInfo& info)
 {
   move_info.resize(moves().size());
-  move_info.back() = info;
+  if (!move_info.empty()) {
+    move_info.back() = info;
+  }
 }
 void osl::record::Record::setMoveTime(int s)
 {
