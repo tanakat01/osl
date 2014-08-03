@@ -56,6 +56,10 @@ osl::record::CsaFile::makeInfo(const SimpleState& initial,
     {
       // fall through
     }
+    catch(usi::ParseError &e)
+    {
+      // fall through
+    }
     std::cerr << "drop illegal move in comment " << s << std::endl;
     break;
   }
