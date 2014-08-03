@@ -1,6 +1,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/simpleState.h"
 #include "osl/oslConfig.h"
+#include "osl/usi.h"
 #include <boost/algorithm/string/classification.hpp>
 #include <boost/algorithm/string/split.hpp>
 #include <boost/algorithm/string/trim.hpp>
@@ -26,14 +27,20 @@ osl::record::CsaFile::makeInfo(const SimpleState& initial,
   std::string s;
   while (is >> s)
   {
-    if (s == csa::show(last_move)) // effective only if s is the first move in a comment
+    if (s == csa::show(last_move) ||
+        s == usi::show(last_move)) // effective only if s is the first move in a comment
       continue;
     last_move = Move::INVALID();
     try
     {
-      const Move move = ((s == "%PASS" || /* gekisashi */ s == "<PASS>")
-			 ? Move::PASS(state.turn())
-			 : csa::strToMove(s, state));
+      Move move;
+      if (s == "%PASS" || /* gekisashi */ s == "<PASS>" || s == "PASS") {
+        move = Move::PASS(state.turn());
+      } else if (s[0] == '+' || s[0] == '-') {
+        move = csa::strToMove(s, state);
+      } else {
+        move = usi::strToMove(s, state);
+      }
       if (move.isPass()
 	  || (move.isNormal() && state.isValidMove(move,false)))
       {
