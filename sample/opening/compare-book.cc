@@ -34,7 +34,7 @@ void printUsage(std::ostream& out,
       << std::endl;
 }
 
-typedef std::unordered_map<osl::HashKey,int> table_t;
+typedef std::unordered_map<osl::HashKey,int,std::hash<osl::HashKey>> table_t;
 void store(osl::book::WeightedBook& book, table_t& table, std::vector<int>& parents)
 {
   WMoveContainer moves = book.moves(book.startState());
