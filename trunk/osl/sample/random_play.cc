@@ -1,7 +1,6 @@
 /* random_play.cc
  */
 #include "osl/numEffectState.h"
-#include "osl/effect_util/effectUtil.h"
 #include "osl/csa.h"
 #include <string>
 #include <iostream>
@@ -47,7 +46,7 @@ int main()
 {
   srandom(time(0));
 
-  NumEffectState state((SimpleState(HIRATE)));
+  NumEffectState state;
   std::string line;
   while (true)
   {
