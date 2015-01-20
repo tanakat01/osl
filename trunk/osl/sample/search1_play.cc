@@ -3,10 +3,10 @@
 #include "osl/numEffectState.h"
 #include "osl/eval/openMidEndingEval.h"
 #include "osl/csa.h"
+#include "osl/book/bookInMemory.h"
+#include "osl/random.h"
 #include <string>
 #include <iostream>
-#include <random>
-#include <sys/time.h>
 using namespace osl;
 
 /**
@@ -29,8 +29,17 @@ int evaluate(const NumEffectState& state)
   return e.value();
 }
 
+const bool use_book = true;
 Move selectMove(const NumEffectState& original, const MoveVector& moves)
 {
+  if (use_book) {
+    const BookInMemory& book = BookInMemory::instance();
+    osl::HashKey key(original);
+    osl::MoveVector moves;
+    book.find(key, moves);
+    if(!moves.empty())
+      return moves[osl::time_seeded_random()%moves.size()];
+  }
   /** 先手+1, 後手-1 */
   const int sgn = sign(original.turn());
   int best_value = 0;
@@ -39,7 +48,7 @@ Move selectMove(const NumEffectState& original, const MoveVector& moves)
     NumEffectState state = original;
     state.makeMove(move);
     int value = evaluate(state);
-    if (best_move == Move() || best_value < value) {
+    if (best_move == Move() || sgn*best_value < sgn*value) {
       best_move = move;
       best_value = value;
     }
