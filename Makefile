@@ -1,9 +1,11 @@
 -include makefile.local
 include makefile.conf
-all : 
+all: 
 	$(MAKE) -C core/osl
 	$(MAKE) -C std/osl
 	$(MAKE) -C full/osl
+debug:
+	$(MAKE) DEBUG=t all make-test
 clean:
 	$(MAKE) -C core/osl clean
 	$(MAKE) -C std/osl clean
