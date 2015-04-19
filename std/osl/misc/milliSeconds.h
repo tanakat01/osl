@@ -23,7 +23,7 @@ namespace osl
       return duration_cast<std::chrono::duration<double>>(duration).count();
     }
     template <class Duration>
-    inline int msec(Duration duration) {
+    inline long msec(Duration duration) {
       return duration_cast<milliseconds>(duration).count();
     }
     inline double elapsedSeconds(time_point start) {
