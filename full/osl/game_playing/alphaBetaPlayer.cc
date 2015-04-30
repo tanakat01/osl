@@ -212,6 +212,7 @@ AlphaBeta4Player::isReasonableMove(const GameState& gs,
 osl::game_playing::
 UsiProxyPlayer::UsiProxyPlayer()
 {
+  search::UsiProxy::reserveOne();
 }
 
 osl::game_playing::

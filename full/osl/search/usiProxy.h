@@ -63,6 +63,7 @@ namespace osl
       void setHistory(const MoveStack& h);
       void enableMultiPV(unsigned int) {}
       std::vector<Move> toCSA(const std::vector<std::string>&) const;
+      static void reserveOne();
     };    
   }
 }
