@@ -91,7 +91,6 @@ struct osl::search::UsiProxy::Proxy
 	writeLine("setoption name Hash value "
 		  +std::to_string(OslConfig::memoryUseLimit()/1024/1024
 				  / (std::thread::hardware_concurrency()*2)));
-      writeLine("setoption name OwnBook value false");
       for (auto command: initial_commands)
 	writeLine(command);
       writeLine("isready");
@@ -188,14 +187,6 @@ bool osl::search::UsiProxy::setUp(const std::string& program,
   initial_commands = commands;
 
   return boost::filesystem::exists(default_program);
-}
-
-void osl::search::UsiProxy::
-reserveOne()
-{
-  std::lock_guard<std::mutex> lk(mutex);
-  if (proxy_pool.empty())
-    proxy_pool.push(std::make_shared<Proxy>(default_program));
 }
 
 osl::search::UsiProxy::
