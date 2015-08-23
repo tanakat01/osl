@@ -301,7 +301,7 @@ namespace osl{
 
 
   const PtypeO PTYPEO_EMPTY=newPtypeO(BLACK,PTYPE_EMPTY);
-  const PtypeO PTYPEO_EDGE=newPtypeO(WHITE,PTYPE_EDGE);
+  const PtypeO PTYPEO_EDGE __attribute__((unused)) = newPtypeO(WHITE,PTYPE_EDGE);
   
   std::ostream& operator<<(std::ostream& os,const PtypeO ptypeO);
   
