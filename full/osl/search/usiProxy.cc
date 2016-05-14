@@ -40,7 +40,8 @@ struct osl::search::UsiProxy::Proxy
   UsiProxy *current;
   std::atomic_bool quit;
   
-  Proxy(const std::string& name) : program(name), current(nullptr) {
+  Proxy(const std::string& name) : program(name), current(nullptr),
+				   quit(false) {
 #ifndef _WIN32
     ::pipe(pipe_in);
     ::pipe(pipe_out);
