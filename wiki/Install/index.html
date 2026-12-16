@@ -34,10 +34,11 @@
 <ol class="list2 list-indent1"><li>oslとgpsshogiを同じディレクトリで展開して，osl/data が gpsshogi/data を指すようにシンボリックリンクを張って下さい．
 <pre>cd osl
 ln -s ../gpsshogi/data</pre></li>
-<li>osl/data のデータを osl/public-dataとして展開してください
-<pre>http://gps.tanaka.ecc.u-tokyo.ac.jp/cgi-bin/viewvc.cgi/data/?view=tar をダウンロード
-gzip -d &lt; osl-data.tar.gz | tar xvf -
-mv data osl/public-data</pre></li></ol></li></ul>
+<li><a href="https://github.com/tanakat01/osl/tree/svn/archive/data">OpenShogiLib の公開テストデータ</a>を <code>osl/public-data</code> に配置します。展開した <code>osl</code> と同じ親ディレクトリから、次のコマンドを実行します。
+<pre>git clone --depth 1 --branch svn/archive --filter=blob:none --sparse https://github.com/tanakat01/osl.git osl-svn-archive
+git -C osl-svn-archive sparse-checkout set data
+mkdir -p osl/public-data
+cp -a osl-svn-archive/data/. osl/public-data/</pre></li></ol></li></ul>
 
 <div class="jumpmenu"><a href="#navigator">↑</a></div><h3 id="content_1_4">サンプルプログラムの実行<a class="anchor_super" id="m84bd72f" href="./#m84bd72f" title="m84bd72f" style="user-select:none;">†</a></h3>
 <pre>cd sample
